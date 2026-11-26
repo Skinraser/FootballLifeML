@@ -9,7 +9,7 @@
     "Fill-in for the vacant 16th place: the level below (Linafa) has no single final table; its 2025-26 champion AD Rosario (Naranjo) was promoted, so the place goes to the 2025-26 Linafa Clausura final runner-up Municipal Coto Brus (lost 0-0, 1-3 to Rosario). This is a rule-based fill-in; Coto Brus does not really play in the Liga de Ascenso.",
     "Leaving the Liga de Ascenso: Deportivo Upala FC (relegated to Linafa, replaced by the Linafa champion) and Municipal Liberia (licence denied). Neither level is in the database.",
     "Santa Cruz PFA is the club playing as Santa Cruz (Breakers) / PFA Antioquia; Pitbulls FC is Pitbulls de Santa Bárbara (licensed as A.D. Barva) - both assumed to be the same entities as the database's clubs.",
-    "Thin squads (no squad list found anywhere: no Wikipedia squad, the Liga de Ascenso has no reachable registration list, Soccerway/Flashscore squad pages are not readable): AD Rosario has only 6 players (Linafa final and semi-final scorers, June 2026), Municipal Coto Brus only 1 (its scorer in the Linafa final). Approximate values: birth years of Keyrrom Arauz, Rubén Silva, Luis Zúñiga, Aimar Camacho and Joshua Morales are guesses from a typical squad year; all positions of these new players are the CMF placeholder. Luis Alfredo Rodriguez (1993-02-06) and Keylor Ramírez (2000-01-09) use the birth dates of the free agents of those names in the database, assumed to be the same players.",
+    "Thin squads (no squad list found anywhere: no Wikipedia squad, the Liga de Ascenso has no reachable registration list, Soccerway/Flashscore squad pages are not readable): AD Rosario has only 6 players (Linafa final and semi-final scorers, June 2026), Municipal Coto Brus only 1 (its scorer in the Linafa final). Approximate values: birth years of Keyrrom Arauz, Rubén Silva, Luis Zúñiga, Aimar Camacho and Joshua Morales are guesses from a typical squad year; the positions of these new players are unknown, written \"?\" (spread over what the squad lacks on import). Luis Alfredo Rodriguez (1993-02-06) and Keylor Ramírez (2000-01-09) use the birth dates of the free agents of those names in the database, assumed to be the same players.",
     "Squad top-ups not done: Pitbulls FC (12 players) and Santa Cruz PFA (15) - no sourced current squad found.",
     "2026-10-27: at the user's request, 42 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -179,7 +179,7 @@
               "name": "Keyrrom Arauz",
               "birth_date": "1999",
               "nationality": "Costa Rica",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
               ]
@@ -197,7 +197,7 @@
               "name": "Rubén Silva",
               "birth_date": "1999",
               "nationality": "Costa Rica",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/",
                 "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
@@ -207,7 +207,7 @@
               "name": "Luis Zúñiga",
               "birth_date": "1999",
               "nationality": "Costa Rica",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
               ]
@@ -225,7 +225,7 @@
               "name": "Aimar Camacho",
               "birth_date": "2002",
               "nationality": "Costa Rica",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
               ]
@@ -372,7 +372,7 @@
               "name": "Joshua Morales",
               "birth_date": "2000",
               "nationality": "Costa Rica",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
               ]

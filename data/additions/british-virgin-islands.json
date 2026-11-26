@@ -1,0 +1,169 @@
+{
+  "country": 136,
+  "name": "British Virgin Islands",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the BVIFA National Football League is not modelled; only Virgin Gorda United, the BVI's 2026 CFU Club Shield entrant, is added, alone in a new one-club league so it can be imported. 2026-27 has 11 clubs (Panthers, Islanders, Wolues, Rebels, Virgin Gorda United, Avengers, Sugar Boys, Lion Heart, Old Madrid, One Love United, Positive FC), started 31 Oct 2026 (https://rsssf.org/tablesb/brmaagd2027.html).",
+    "VG United 2025-26 league finish: 3rd (43 pts; Lion Heart 45, Islanders 44); they also won the 2026 BVIFA Super Cup (1-0 v Panthers, 24 May) and the 2026 Presidents Cup final v Wolues (28 Jun) (https://rsssf.org/tablesb/brmaagd2026.html, https://www.virginislandsnewsonline.com/en/news/vg-united-wolues-fc-to-contest-final-of-presidents-cup-today).",
+    "Current champion: Lion Heart FC (2025-26, clinched 10 May 2026 with 2-1 v VG United) (https://www.virginislandsnewsonline.com/en/news/lionheart-fc-are-the-2025-2026-bvifa-national-league-champions).",
+    "2026 Shield qualification: as 2024-25 BVIFA National League champions (survey of RSSSF; the BVI entry came from the previous completed season). Lost 0-2 to Elite SC (Cayman) on 24 Jul 2026; the opening goal was an own goal by T'Khoi ('T'Khoy') Morton (https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield).",
+    "Squad: 13 players from national-football-teams.com's Virgin Gorda United pages for 2025/26 and 2026/27 (exact birth dates). Jaden Abrams and Quelahni Nickie are on the 2025/26 list only. NFT gives only the group, so players are written DF / MF and the game spreads group-only players across the squad on import. No forwards are listed there and none were found in the press, so the career's youth top-up fills the attack.",
+    "Kit approximate: 'green & white' (VINO, 28 Jun 2026) - taken as green shirt, white shorts, green socks."
+  ],
+  "leagues": [
+    {
+      "league": "BVIFA National Football League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 11,
+      "sources": [
+        "https://rsssf.org/tablesb/brmaagd2027.html",
+        "https://rsssf.org/tablesb/brmaagd2026.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Virgin Gorda United",
+          "short_name": "VG United",
+          "home_kit": "plain #008000 #ffffff #008000",
+          "sources": [
+            "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html",
+            "https://rsssf.org/tablesb/brmaagd2026.html",
+            "https://www.virginislandsnewsonline.com/en/news/vg-united-wolues-fc-to-contest-final-of-presidents-cup-today"
+          ],
+          "players": [
+            {
+              "name": "Daniel Gilford",
+              "birth_date": "2001-03-03",
+              "nationality": "British Virgin Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Mekhi Walters",
+              "birth_date": "2003-03-06",
+              "nationality": "British Virgin Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Jaden Abrams",
+              "birth_date": "2007-04-20",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Sean Samuel",
+              "birth_date": "2007-01-05",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Giovanni Grant",
+              "birth_date": "2002-12-28",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Jumaane Morton",
+              "birth_date": "1995-12-24",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "T'Khoi Morton",
+              "birth_date": "2007-10-10",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Quelahni Nickie",
+              "birth_date": "2004-02-19",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Latriel Williams",
+              "birth_date": "2008-09-10",
+              "nationality": "British Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Sheldon Toney",
+              "birth_date": "2004-07-22",
+              "nationality": "British Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Joel Mars",
+              "birth_date": "2007-02-16",
+              "nationality": "British Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Adrian Padilla",
+              "birth_date": "2006-02-15",
+              "nationality": "British Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            },
+            {
+              "name": "Levon Williams",
+              "birth_date": "2004-04-27",
+              "nationality": "British Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3116/2025_1/Virgin_Gorda_United.html",
+                "https://www.national-football-teams.com/club/3116/2026_1/Virgin_Gorda_United.html"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

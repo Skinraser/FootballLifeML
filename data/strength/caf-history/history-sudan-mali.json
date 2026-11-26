@@ -1,0 +1,60 @@
+{
+  "Sudan": {
+    "2024/25": {
+      "table": ["Al-Hilal Omdurman", "Al-Merreikh Omdurman", "Al-Ahli Wad Madani", "Al-Zamala SC Umm Ruwaba", "Al-Amal SC Atbara", "Hay Al-Wadi Nyala", "Al-Merghani Kassala", "Al-Merreikh Al-Obeid", "Hilal Al-Sahil SC", "Umm Mughad Al-Kamlin", "Al-Rabta SC Kosti", "Al-Hilal El-Fasher", "Haidoub FC", "Al-Shorta Al-Qadarif", "Al-Hilal SC Al-Manaqil", "Al-Ahli Khartoum", "Al-Falah Atbara", "Al-Ahli Merowe", "Kober SC Khartoum", "Hay Al-Arab Port Sudan", "Al-Merreikh Nyala", "Al-Ahli Shendi"],
+      "source": "https://rsssf.org/tabless/soed2025.html",
+      "note": "Calendar-year 2025 season, put under 2024/25 (it decided the 2025/26 CAF entrants). Four regional groups (East, West, North, Nile River) 10 Jan-19 Feb 2025, top two to an 8-club single round-robin Elite League (4-22 Jul 2025). Al-Hilal and Al-Merreikh Omdurman skipped the groups (they played the 2024/25 Mauritanian league as guests). Elite: Hilal, Merreikh and Ahli Wad Madani all on 14 pts, Hilal champion on head-to-head. Hilal Al-Sahil and Umm Mughad Al-Kamlin qualified from groups but were excluded/withdrew before the Elite League (placed 9-10). Places 11+ = group-stage non-qualifiers ordered by group points (Rabta 14, Fasher 12, Haidoub 12, Shorta 9, Manaqil 9, Ahli Khartoum 9, Falah 9, Merowe 6, Kober 4); last three relegated (Hay Al-Arab 8, Merreikh Nyala 6, Ahli Shendi 5). Merreikh Nyala is not the DB's Al-Merreikh Kosti."
+    },
+    "2023/24": {
+      "table": ["Al-Hilal Omdurman", "Al-Merreikh Omdurman", "Hay Al-Wadi Nyala"],
+      "source": "https://rsssf.org/tabless/soed2024.html",
+      "note": "No national league: the league was suspended by the war. A 3-club 'Super League' in Dar es Salaam (25-30 Jun 2024) chose the CAF entrants: Hilal 6 pts, Merreikh 3 (withdrew from the last match, awarded 2-0 to Hilal), Hay Al-Wadi 0; Tuti withdrew. Wikipedia counts Al-Hilal as 2023-24 champion; RSSSF calls it not an official championship. The rest of the league has no ranking - carry the 2022/23 order for the other clubs if needed."
+    },
+    "2022/23": {
+      "table": ["Al-Hilal Omdurman", "Al-Merreikh Omdurman", "Hay Al-Arab Port Sudan", "Haidoub FC", "Al-Ahli Khartoum", "Hay Al-Wadi Nyala", "Al-Hilal El-Fasher", "Al-Amal SC Atbara", "Kober SC Khartoum", "Al-Shorta Al-Qadarif", "Hilal Al-Sahil SC", "Wad Nobawi", "Al-Falah Atbara", "Al-Ahli Shendi", "Tuti SC Khartoum", "Al-Ahli Merowe", "Al-Rabta SC Kosti", "Zuma Khartoum"],
+      "source": "https://rsssf.org/tabless/soed2023.html",
+      "note": "18-club double round-robin, abandoned at round 29 when the war broke out in April 2023 (rounds 30-34 not played; clubs had 19-29 games). Table at abandonment; Hilal 53 pts (20 games) ahead of Merreikh 48 (19 games). RSSSF marks Hilal [C]; Wikipedia and the RSSSF champions list call the season cancelled/abandoned with no champion. CAF entries for 2023/24 followed this order (Hilal, Merreikh CL; Hay Al-Arab, Haidoub CC)."
+    }
+  },
+  "Mali": {
+    "2024/25": {
+      "table": ["Stade Malien de Bamako", "Djoliba Athlétic Club", "USFAS", "Réal Bamako", "Onze Créateurs", "AS Bakaridjan", "Binga Football Club", "US Bougouba", "AS Police Bamako", "Afrique Foot Élite", "US Bougouni", "AS Korofina", "Football Club Diarra", "Étoiles du Mandé Kolokani"],
+      "source": "https://rsssf.org/tablesm/mali2025.html",
+      "note": "14 clubs, double round-robin, completed. Stade Malien 58, Djoliba 54, USFAS 44. AS Police (9th) dissolved / absorbed into USFAS after the season, so FC Diarra (13th) was reprieved; Étoiles du Mandé relegated. Promoted for 2025/26: Derby Académie and FC Mali Coura."
+    },
+    "2023/24": {
+      "table": ["Djoliba Athlétic Club", "Stade Malien de Bamako", "Réal Bamako", "AS Bakaridjan", "US Bougouba", "Afrique Foot Élite", "AS Korofina", "Binga Football Club", "USFAS", "US Bougouni", "Onze Créateurs", "AS Police Bamako", "ATS Koro", "CO Bamako", "USC Kita", "AS Black Stars Badalabougou"],
+      "source": "https://rsssf.org/tablesm/mali2024.html",
+      "note": "16 clubs, double round-robin, completed. Djoliba 69, Stade Malien 58, Réal 51. Bottom four relegated (league cut to 14)."
+    },
+    "2022/23": {
+      "table": ["Réal Bamako", "Djoliba Athlétic Club", "USFAS", "AS Bakaridjan", "Onze Créateurs", "Afrique Foot Élite", "Binga Football Club", "US Bougouni", "Stade Malien de Bamako", "AS Korofina", "AS Police Bamako", "USC Kita", "AS Black Stars Badalabougou", "CO Bamako", "Lafia Club", "Yeelen Olympique"],
+      "source": "https://rsssf.org/tablesm/mali2023.html",
+      "note": "16 clubs, double round-robin, completed. Réal 62, Djoliba 59. Lafia and Yeelen relegated; US Bougouba and ATS Koro promoted. Stade Malien won the cup (1-0 v Onze Créateurs). No cancelled seasons 2022-2025 (the last ones were 2017 abandoned and 2018 not played)."
+    }
+  },
+  "continental": [
+    "2022-23 CL: Al-Hilal Omdurman - group stage, 3rd in Group B (10 pts, out on head-to-head with Al Ahly); beat Saint George and Young Africans in qualifying.",
+    "2022-23 CL: Al-Merreikh Omdurman - group stage, 4th in Group D (5 pts).",
+    "2022-23 CL: Djoliba - second round, lost 2-3 agg to CR Belouizdad; dropped to CC play-off round, lost 0-4 agg to AS FAR.",
+    "2022-23 CC: Hilal Al-Sahil SC - second round, lost 0-9 agg to Pyramids (beat Geita Gold in round 1).",
+    "2022-23 CC: Al-Ahli Khartoum - first round, lost 0-3 agg to Al Akhdar.",
+    "2022-23 CC: Réal Bamako - group stage, 3rd in Group D (5 pts).",
+    "2023-24 CL: Al-Hilal Omdurman - group stage, 3rd in Group C (5 pts).",
+    "2023-24 CL: Al-Merreikh Omdurman - second round, lost 0-3 agg to Young Africans.",
+    "2023-24 CL: Réal Bamako - second round, lost 1-4 agg to FC Nouadhibou.",
+    "2023-24 CC: Hay Al-Arab Port Sudan - withdrew in first round (war).",
+    "2023-24 CC: Haidoub FC - first round, lost 0-1 agg to Al Merreikh Juba.",
+    "2023-24 CC: Stade Malien - quarter-final, 2nd in Group D (10 pts), lost 2-3 agg to Dreams FC.",
+    "2024-25 CL: Al-Hilal Omdurman - quarter-final, 1st in Group A (10 pts), lost 0-2 agg to Al Ahly.",
+    "2024-25 CL: Al-Merreikh Omdurman - second round, lost 2-4 agg to AS FAR.",
+    "2024-25 CL: Djoliba - group stage, 4th in Group D (2 pts).",
+    "2024-25 CC: no Sudanese entrant; Stade Malien - group stage, 4th in Group B (4 pts).",
+    "2025-26 CL: Al-Hilal Omdurman - quarter-final, 1st in Group C (11 pts), lost 1-2 agg to RS Berkane (1-1 away, 0-1 home in Kigali).",
+    "2025-26 CL: Al-Merreikh Omdurman - first round, lost 0-1 agg to Saint-Éloi Lupopo.",
+    "2025-26 CL: Stade Malien - quarter-final, 1st in Group D (11 pts), lost 2-3 agg to Mamelodi Sundowns.",
+    "2025-26 CC: Al-Ahli Wad Madani - first round, lost 1-3 agg to Étoile du Sahel.",
+    "2025-26 CC: Al-Zamala SC Umm Ruwaba - first round, out on away goals (2-2 agg) to Dekedaha.",
+    "2025-26 CC: Djoliba - group stage, 3rd in Group A (4 pts)."
+  ]
+}

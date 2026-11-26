@@ -8,7 +8,7 @@
     "Division 1 VV: 16 clubs (16 every season since the 2024/25 split). Database lacks Jong Cercle and OH Leuven U23 (both added as new clubs; reserve sides two levels below their first teams). Database's 14 clubs all in the real line-up (Mandel United, Heist, Harelbeke promoted; Hasselt up, Diegem and Ninove down were already out of the database league).",
     "Division 1 FFA (database: ACFF): 12 clubs (12 every season since 2024/25). Database's 9 clubs all in the real line-up (incl. RWDM and Olympic Charleroi relegated from the CPL, Onhaye and Flénu promoted). New: SL16 FC (Standard U23), Union SG B, Zébra Élites (Charleroi U23).",
     "No database club leaves any league; all line-up clubs in the database have 19+ players, so no squad top-ups were needed.",
-    "Approximate values: Union SG B players Jesse Herzeel, Noah Stassin, Gabriel De Carvalho, Mateo Delph Rivera, Noa Recchia, Nathan Huygevelde, Soulaimane Berradi, Pedro Pinto (club site U23 list, no dates) have birth year 2007 as a U23-squad estimate and nationality Belgium as a placeholder (Pinto: Portugal by name, unconfirmed); positions from the club site's line groups (Delph Rivera, Recchia, Huygevelde, Berradi, Pinto listed as midfielders -> CMF). Piotr Zabrowarny (besoccer: 'F. Zabrowarny', 21, Poland), Houdaïfa Laytouss (21), Tibe D'Haeseleer (17), Rafael Devisate (21, Brazil), Mads Skøtt (21, Denmark), Yanis Di Franco (18) have birth years from besoccer ages. Lander Van Camp (Jong Cercle), Tijn Janssen (OHL U23), Naim Marzouk (Zébra Élites): birth year 2007 and position CMF are placeholders.",
+    "Approximate values: Union SG B players Jesse Herzeel, Noah Stassin, Gabriel De Carvalho, Mateo Delph Rivera, Noa Recchia, Nathan Huygevelde, Soulaimane Berradi, Pedro Pinto (club site U23 list, no dates) have birth year 2007 as a U23-squad estimate and nationality Belgium as a placeholder (Pinto: Portugal by name, unconfirmed); positions from the club site's line groups (Delph Rivera, Recchia, Huygevelde, Berradi, Pinto listed as midfielders -> MF). Piotr Zabrowarny (besoccer: 'F. Zabrowarny', 21, Poland), Houdaïfa Laytouss (21), Tibe D'Haeseleer (17), Rafael Devisate (21, Brazil), Mads Skøtt (21, Denmark), Yanis Di Franco (18) have birth years from besoccer ages. Lander Van Camp (Jong Cercle), Tijn Janssen (OHL U23), Naim Marzouk (Zébra Élites): birth year 2007 is a placeholder and the position is unknown (\"?\", spread over what the squad lacks on import). Players whose only source is a club site (cerclebrugge.be, rusg.brussels, sporting-charleroi.be, ohleuven.com) have only the site's line group, so they are written DF, MF or FW and the game spreads these group-only players across the squad on import; besoccer's detailed positions are kept.",
     "Union SG B: besoccer lists more names only by initial (M. Roete, D. Tshilanda, W. Jaouhari, N. Mulumba, N. Zbakh, R. Rosado, M. Marini, N. Chifor, K. Mayonga, T. Gegra, A. Adou, F. Rosado, I. Asnouss, B. Kvist) - not added for lack of full names. First-team-registered players (Kavlashvili, Sekou Keita, Chambaere) left out. Mohammed Dassy: besoccer lists him at Diegem Sport but the club site still has him in the U23 squad - check on review.",
     "Reserve squads mix U23/U21/U18 players; players registered with their club's first team were left out where identified (e.g. Lavalée, Zeqiri, Mazure, Goemaere, Noah Sy at SL16; Rafael Teugels at Zébra Élites). SL16 roster is from besoccer's 2026-27 squad page.",
     "Sources for line-ups: Wikipedia 2026-27 season pages (Pro League, Challenger Pro League, Division 1), Belgian Division 1 article, Sporza (reform and RWDM licence), Soccerway Division 1 ACFF fixtures (12 clubs confirmed). soccer365.ru could not be reached via search."
@@ -293,7 +293,7 @@
               "name": "Arthur Leliaert",
               "birth_date": "2006-08-23",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -323,7 +323,7 @@
               "name": "Ilias Ben Sadik",
               "birth_date": "2007-07-18",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -343,7 +343,7 @@
               "name": "Sam Behaeghe",
               "birth_date": "2005-03-14",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "height": 196,
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
@@ -353,7 +353,7 @@
               "name": "Ibrahim Kalil Sy",
               "birth_date": "2007-01-01",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -362,7 +362,7 @@
               "name": "Thor Owczarek",
               "birth_date": "2007-11-24",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -371,7 +371,7 @@
               "name": "Barrie Falidu",
               "birth_date": "2008-05-05",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -380,7 +380,7 @@
               "name": "Mathias De Leyn",
               "birth_date": "2008-03-04",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -422,7 +422,7 @@
               "name": "Emmanuel Ouedraogo",
               "birth_date": "2007-11-24",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
@@ -432,7 +432,7 @@
               "name": "Ismael Diallo",
               "birth_date": "2009-09-01",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -441,7 +441,7 @@
               "name": "Matei Barbat",
               "birth_date": "2010-02-04",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -450,7 +450,7 @@
               "name": "Benoît Bekaert",
               "birth_date": "2008-04-16",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -459,7 +459,7 @@
               "name": "Gilles Van Steenland",
               "birth_date": "2008-03-17",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -479,7 +479,7 @@
               "name": "Dré Callens",
               "birth_date": "2005-01-30",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -488,7 +488,7 @@
               "name": "Elhadji Koné",
               "birth_date": "2006-01-03",
               "nationality": "Mali",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -497,7 +497,7 @@
               "name": "Ilian Temperman",
               "birth_date": "2007-02-02",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
@@ -507,7 +507,7 @@
               "name": "Fady Ouazzani",
               "birth_date": "2008-02-28",
               "nationality": "Morocco",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -516,7 +516,7 @@
               "name": "Alama Bayo",
               "birth_date": "2006-02-02",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
@@ -526,7 +526,7 @@
               "name": "Prince Zagadou",
               "birth_date": "2008-07-05",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
@@ -536,7 +536,7 @@
               "name": "Lander Van Camp",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://cerclebrugge.be/teams/young-cercle/"
               ]
@@ -826,7 +826,7 @@
               "name": "Tijn Janssen",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://ohleuven.com/teams/u23/kern/"
               ]
@@ -1387,7 +1387,7 @@
               "name": "Noah Stassin",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1396,7 +1396,7 @@
               "name": "Gabriel De Carvalho",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1415,7 +1415,7 @@
               "name": "Mateo Delph Rivera",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1424,7 +1424,7 @@
               "name": "Noa Recchia",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1433,7 +1433,7 @@
               "name": "Nathan Huygevelde",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1442,7 +1442,7 @@
               "name": "Soulaimane Berradi",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1451,7 +1451,7 @@
               "name": "Pedro Pinto",
               "birth_date": "2007",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://rusg.brussels/en/teams"
               ]
@@ -1557,7 +1557,7 @@
               "name": "Jérémie N'Guettia",
               "birth_date": "2008-04-06",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/jeremie-nguettia/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1567,7 +1567,7 @@
               "name": "Paul Inael Moulot",
               "birth_date": "2008-01-12",
               "nationality": "France",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/paul-inael-moulot/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1577,7 +1577,7 @@
               "name": "Marc-Allan Fauben",
               "birth_date": "2008-06-01",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/marc-allan-fauben/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1587,7 +1587,7 @@
               "name": "Luca Rousseaux",
               "birth_date": "2009-05-12",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/luca-rousseaux/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1597,7 +1597,7 @@
               "name": "Rafael Incognito",
               "birth_date": "2008-05-05",
               "nationality": "Belgium",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/rafael-incognito/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1607,7 +1607,7 @@
               "name": "Ryan George",
               "birth_date": "2004-05-16",
               "nationality": "France",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/ryan-george/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1617,7 +1617,7 @@
               "name": "Yassine Hidraoui",
               "birth_date": "2007-01-05",
               "nationality": "Spain",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/akachar-hidraoui/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1627,7 +1627,7 @@
               "name": "Yani Miguel",
               "birth_date": "2008-11-14",
               "nationality": "Netherlands",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/yani-miguel/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1637,7 +1637,7 @@
               "name": "Léandre Kayinamura",
               "birth_date": "2008-12-28",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/leandre-kayinamura/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1647,7 +1647,7 @@
               "name": "Andrea Mahaux",
               "birth_date": "2008-05-09",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/andrea-mahaux/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1657,7 +1657,7 @@
               "name": "Oscar Latteur",
               "birth_date": "2009-07-03",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/oscar-latteur/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1667,7 +1667,7 @@
               "name": "Sami Kolgjini",
               "birth_date": "2007-10-15",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/sami-kolgjini/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1677,7 +1677,7 @@
               "name": "Matteo Noto",
               "birth_date": "2007-09-27",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/matteo-noto/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1687,7 +1687,7 @@
               "name": "Sacha Miantezila",
               "birth_date": "2007-03-08",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/sacha-miantezila/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1697,7 +1697,7 @@
               "name": "Thomas Lutte",
               "birth_date": "2004-07-09",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/thomas-lutte/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1707,7 +1707,7 @@
               "name": "Théo Pungu",
               "birth_date": "2009-06-09",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/theo-pungu/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1717,7 +1717,7 @@
               "name": "Solal Thereau",
               "birth_date": "2008-08-09",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/solal-thereau/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1727,7 +1727,7 @@
               "name": "Léandro Diaz",
               "birth_date": "2010-04-11",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/leandro-diaz/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1737,7 +1737,7 @@
               "name": "Ahmed Mulumba",
               "birth_date": "2007-05-09",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/ahmed-mulumba/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1747,7 +1747,7 @@
               "name": "Yoan Apo Djongambo",
               "birth_date": "2008-07-01",
               "nationality": "Belgium",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sporting-charleroi.be/joueur/yoan-apo-djongambo/",
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
@@ -1757,7 +1757,7 @@
               "name": "Naim Marzouk",
               "birth_date": "2007",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sporting-charleroi.be/equipes/zebra-elites/"
               ]

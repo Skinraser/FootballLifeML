@@ -285,6 +285,437 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KSA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Taawoun"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UAE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Wahda"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "QAT"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Rayyan"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IRN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Gol Gohar"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UZB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Nasaf"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IRQ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Shorta"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Faisaly"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BHR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Muharraq",
+     "Al-Khaldiya"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "OMA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Seeb",
+     "Al-Nahda"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KUW"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kuwait SC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IND"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "East Bengal",
+     "FC Goa"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TKM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Arkadag"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KUW"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Arabi Kuwait"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JPN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC Machida Zelvia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC Seoul"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "THA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "BG Pathum United"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Shanghai Shenhua"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AUS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Melbourne Victory"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MAS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kuching City"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VIE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "The Cong-Viettel FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SIN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Lion City Sailors",
+     "Tampines Rovers"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HKG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kitchee",
+     "Tai Po"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Svay Rieng",
+     "Phnom Penh Crown"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IDN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Persib Bandung"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PHI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acl2-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Manila Digger FC"
+    ]
    }
   ],
   "holders": [

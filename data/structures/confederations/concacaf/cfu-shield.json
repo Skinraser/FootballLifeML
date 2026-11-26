@@ -9,22 +9,52 @@
    {
     "ranks": [],
     "members": [
-     "AIA",
-     "ARU",
+     "JAM",
+     "TRI",
+     "DOM",
+     "HAI",
+     "SUR"
+    ],
+    "places": [
+     {
+      "slot": "S1",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
      "ATG",
+     "ARU",
+     "BRB",
+     "CUW",
+     "PUR"
+    ],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AIA",
      "BAH",
      "BER",
-     "BRB",
      "CAY",
      "CUB",
-     "CUW",
      "DMA",
      "GRN",
      "GUY",
      "LCA",
      "MSR",
-     "PUR",
      "SKN",
+     "SXM",
      "TCA",
      "VGB",
      "VIN",
@@ -33,9 +63,383 @@
     "places": [
      {
       "slot": "CH",
-      "stage": "shield-ko",
+      "stage": "shield-r1",
       "count": 1
      }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Mount Pleasant"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TRI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Prisons FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DOM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Delfines del Este"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AIA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Roaring Lions FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VGB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Virgin Gorda United"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Elite Sports Club"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DMA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Dublanc FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GRN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "St. John's Sports"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GUY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Slingerz Football Club"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "LCA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "La Clery Football League"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SKN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "St. Paul's United"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SXM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "SCSA Eagles"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VIN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "North Leeward Predators FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TCA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "SWA Sharks FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VIR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Helenites SC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ATG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "All Saints United FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ARU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "SV Britannia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Weymouth Wales FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CUW"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "CVV Inter Willemstad"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PUR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Metropolitan FA"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HAI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Racing FC Gonaïves"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SUR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "shield-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "SV Robinhood"
     ]
    }
   ],
@@ -43,19 +447,112 @@
   "extra": [],
   "members": [],
   "notes": [
-   "For the Caribbean's smaller leagues"
+   "The five professional leagues each send their best club not already in the Caribbean Cup (S1, in each country's file); the Shield is settled after the Caribbean Cup, so it is the next club down",
+   "Every other association sends one club (CH). Most have no league here: their country file names one club, their 2026 entrant, as the default",
+   "Byes to the round of 16 as in 2026: the professional leagues' clubs and Antigua and Barbuda, Aruba, Barbados, Curaçao and Puerto Rico. The 2026 byes went by club ranking, which is not published; here they go by association",
+   "2026: Haiti's real entrant, Baltimore SC (runner-up), withdrew and is not in the data; Racing FC Gonaïves, the next club after Violette AC (in the Caribbean Cup), stands in"
   ]
  },
  "stages": [
   {
-   "id": "shield-ko",
-   "name": "Knockout rounds",
+   "id": "shield-r1",
+   "name": "First round",
    "kind": "knockout",
-   "legs": 2,
-   "extra_time": true,
+   "legs": 1,
+   "extra_time": false,
    "away_goals": false,
    "penalties": true,
-   "neutral": false,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "open",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "shield-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-16"
+   ],
+   "notes": [
+    "The 12 associations without a bye (16 named; Bahamas, Bermuda, Cuba and Montserrat had no entrant in 2026 and have no club here)",
+    "Really 23-24 Jul in Trinidad and Tobago; all single matches, a draw straight to penalties"
+   ],
+   "verify": []
+  },
+  {
+   "id": "shield-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "open",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "shield-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-21"
+   ],
+   "notes": [
+    "The 6 first-round winners and the 10 clubs with byes; really 25-26 Jul"
+   ],
+   "verify": []
+  },
+  {
+   "id": "shield-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "open",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "shield-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-23"
+   ],
+   "notes": [
+    "Really 28 Jul"
+   ],
+   "verify": []
+  },
+  {
+   "id": "shield-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
    "points": {},
    "tiebreakers": [],
    "draw": "open",
@@ -68,11 +565,13 @@
      "next": false
     }
    ],
-   "dates": [],
-   "notes": [],
-   "verify": [
-    "the format before the final"
-   ]
+   "dates": [
+    "2026-07-28"
+   ],
+   "notes": [
+    "Really 31 Jul"
+   ],
+   "verify": []
   },
   {
    "id": "shield-final",
@@ -80,10 +579,10 @@
    "kind": "final",
    "clubs": 2,
    "legs": 1,
-   "extra_time": true,
+   "extra_time": false,
    "away_goals": false,
    "penalties": true,
-   "neutral": false,
+   "neutral": true,
    "points": {},
    "tiebreakers": [],
    "draw": "",
@@ -103,15 +602,18 @@
     }
    ],
    "dates": [
-    "2026-08-02"
+    "2026-07-30"
    ],
-   "notes": [],
+   "notes": [
+    "Single match; a draw goes straight to penalties",
+    "Really 2 Aug; played on 30 Jul here so the finalists are in before the Caribbean Cup group stage is drawn on 4 Aug"
+   ],
    "verify": []
   }
  ],
  "verify": [
-  "the size (20 or 22 clubs) and who may enter: Mount Pleasant (JAM) won it in 2026 as Caribbean Cup holder",
-  "No country in the field has clubs in the game, so it is not played yet; the professional leagues' next clubs (Jamaica, Trinidad and Tobago, the Dominican Republic, Haiti, Suriname), who really enter with byes to the round of 16, are to be added later"
+  "Mount Pleasant (JAM) won 2026, 1-0 against Delfines del Este (DOM)",
+  "Dates are moved a week earlier than the real ones (23 Jul - 2 Aug), so the final is played before the Caribbean Cup draw"
  ],
  "past_winners": [
   {

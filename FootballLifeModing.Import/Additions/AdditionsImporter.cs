@@ -80,7 +80,8 @@ public static class AdditionsImporter
             var birth = BirthDate(p.BirthDate);
             string? problem = null;
             if (birth == null) problem = $"birth date '{p.BirthDate}' isn't yyyy-mm-dd or yyyy";
-            else if (!Schemas.Positions.Contains(p.Position)) problem = $"position '{p.Position}' isn't one of {string.Join(" ", Schemas.Positions)}";
+            else if (!Schemas.Positions.Contains(p.Position) && !PositionSpread.IsGroup(p.Position))
+                problem = $"position '{p.Position}' isn't one of {string.Join(" ", Schemas.Positions)}, or DF MF FW when only the group is known";
             else if (p.Nationality.Length > 0 && !nations.ContainsKey(p.Nationality) && !creatable.ContainsKey(p.Nationality))
                 problem = $"nationality '{p.Nationality}' isn't a nation in the database or data/nations.csv";
             // a bare year can only match on the year
@@ -260,11 +261,13 @@ public static class AdditionsImporter
                     }, tx);
                     Record(conn, tx, source, planned.Key, "club", clubId.Value, at);
                     clubsAdded++;
-                    // the squad comes with the club; players the database has elsewhere only when picked
-                    foreach (var (p, pp) in club.Players.Zip(planned.Players))
+                    // the squad comes with the club; players the database has elsewhere only when picked.
+                    // Those known only by their group are spread across the squad (PositionSpread)
+                    var spread = PositionSpread.Spread(club.Players.Select(Spreadable).ToList());
+                    foreach (var (p, pp, i) in club.Players.Zip(planned.Players).Select((x, i) => (x.First, x.Second, i)))
                         if (pp.Status == AdditionStatus.Pending)
                         {
-                            AddPlayer(db, tx, source, pp.Key, p, clubId.Value, NationOf, plannedLeague.EstimateLevel, at);
+                            AddPlayer(db, tx, source, pp.Key, Placed(p, spread.GetValueOrDefault(i)), clubId.Value, NationOf, plannedLeague.EstimateLevel, at);
                             playersAdded++;
                         }
                 }
@@ -284,10 +287,13 @@ public static class AdditionsImporter
             foreach (var (squad, planned) in league.SquadAdditions.Zip(plannedLeague.Squads))
             {
                 if (planned.ClubId == null) continue;
-                foreach (var (p, pp) in squad.Players.Zip(planned.Players))
+                // the club's players already in the database count towards its shape
+                var there = SquadOf(conn, tx, planned.ClubId.Value);
+                var spread = PositionSpread.Spread(there.Concat(squad.Players.Select(Spreadable)).ToList());
+                foreach (var (p, pp, i) in squad.Players.Zip(planned.Players).Select((x, i) => (x.First, x.Second, i)))
                 {
                     if (!wanted.Contains(pp.Key) || pp.Status != AdditionStatus.Pending) continue;
-                    AddPlayer(db, tx, source, pp.Key, p, planned.ClubId.Value, NationOf, plannedLeague.EstimateLevel, at);
+                    AddPlayer(db, tx, source, pp.Key, Placed(p, spread.GetValueOrDefault(there.Count + i)), planned.ClubId.Value, NationOf, plannedLeague.EstimateLevel, at);
                     playersAdded++;
                 }
                 playersMoved += MovePicked(db, tx, source, planned.Players, wanted, planned.ClubId.Value, at);
@@ -309,7 +315,9 @@ public static class AdditionsImporter
                 if (pp.Status == AdditionStatus.Pending)
                 {
                     var level = squad.ClubId == null ? own.EstimateLevel : EstimateLevel(conn, leagueId, 3, []);
-                    AddPlayer(db, tx, source, pp.Key, p, squad.ClubId, NationOf, level, at);
+                    var there = squad.ClubId is { } ownClub ? SquadOf(conn, tx, ownClub) : [];
+                    var spread = PositionSpread.Spread([.. there, Spreadable(p)]);
+                    AddPlayer(db, tx, source, pp.Key, Placed(p, spread.GetValueOrDefault(there.Count)), squad.ClubId, NationOf, level, at);
                     playersAdded++;
                 }
                 else if (pp.Status == AdditionStatus.Exists && pp.ExistingId is { } existingId)
@@ -328,8 +336,88 @@ public static class AdditionsImporter
         // the new players' level follows from the rated players now around them (and a move changes those)
         if (playersAdded + playersMoved + clubsMoved > 0)
             EstimatedRatings.Rerate(db, conn.Query<long>("SELECT id FROM club WHERE competition_id IN @touched", new { touched }, tx).ToList(), tx);
+        // the group-only players just added were spread already: Respread leaves them alone
+        var spreadNow = conn.Query<string>("SELECT item FROM addition WHERE source = @source AND at = @at AND decision = 'added' AND entity = 'player'",
+            new { source, at }, tx).ToHashSet();
+        var groupKeys = file.Leagues.SelectMany(l => l.MissingClubs.SelectMany(c => c.Players.Select(p => (Club: c.Name, P: p)))
+                .Concat(l.SquadAdditions.SelectMany(q => q.Players.Select(p => (Club: q.Club, P: p)))))
+            .Concat(file.Players.Select(p => (Club: p.Club is { Length: > 0 } c ? c : NoClub, P: p)))
+            .Where(x => PositionSpread.IsGroup(x.P.Position)).Select(x => PlayerKey(x.Club, x.P))
+            .Where(spreadNow.Contains).ToList();
+        if (groupKeys.Count > 0)
+        {
+            var doneKey = $"positions_spread:{source}";
+            var done = (db.GetMeta(doneKey) ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            db.SetMeta(doneKey, string.Join('\n', done.Union(groupKeys)), tx);
+        }
         tx.Commit();
         return (clubsAdded, playersAdded, playersMoved + clubsMoved);
+    }
+
+    /// <summary>
+    /// Gives the players a file knows only by their group ("DF", "MF", "FW") and that were accepted
+    /// before such players were spread (written as CB, CMF or CF then) a position the way a new club
+    /// gets them (PositionSpread), and re-estimates their ratings. Each player once; one whose
+    /// position has been edited since is left alone. Returns how many were moved.
+    /// </summary>
+    public static int Respread(WorldDb db, AdditionsFile file)
+    {
+        var conn = db.Connection;
+        var source = SourceOf(file.Country);
+        var doneKey = $"positions_spread:{source}";
+        var done = (db.GetMeta(doneKey) ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+        var grouped = file.Leagues.SelectMany(l => l.MissingClubs.SelectMany(c => c.Players.Select(p => (Club: c.Name, P: p)))
+                .Concat(l.SquadAdditions.SelectMany(q => q.Players.Select(p => (Club: q.Club, P: p)))))
+            .Concat(file.Players.Select(p => (Club: p.Club is { Length: > 0 } c ? c : NoClub, P: p)))
+            .Where(x => PositionSpread.IsGroup(x.P.Position))
+            .Select(x => (Key: PlayerKey(x.Club, x.P), x.P))
+            .Where(x => !done.Contains(x.Key))
+            .ToList();
+        if (grouped.Count == 0) return 0;
+        var ids = conn.Query<(string Item, long Id)>("SELECT item, entity_id FROM addition WHERE source = @source AND decision = 'added' AND entity_id IS NOT NULL",
+            new { source }).GroupBy(x => x.Item).ToDictionary(g => g.Key, g => g.First().Id);
+        // a club the file has since renamed ("Berane" for "FK Berane 1920"): its players by name and
+        // birth date, when only one accepted player of the country has them
+        static string Person(string key) => string.Join('/', key.Split('/').TakeLast(2));
+        var byPerson = ids.GroupBy(x => Person(x.Key)).Where(g => g.Count() == 1)
+            .ToDictionary(g => g.Key, g => g.First().Value);
+        foreach (var (key, _) in grouped)
+            if (!ids.ContainsKey(key) && byPerson.TryGetValue(Person(key), out var id))
+                ids[key] = id;
+        var edited = conn.Query<long>("SELECT DISTINCT entity_id FROM edit_log WHERE entity = 'player' AND field = 'registered_position' AND undone = 0 AND origin <> @Origin", new { Origin }).ToHashSet();
+        // the accepted ones, with the group they really have
+        var targets = grouped.Where(x => ids.ContainsKey(x.Key) && !edited.Contains(ids[x.Key]))
+            .ToDictionary(x => ids[x.Key], x => x.P);
+
+        var moved = 0;
+        var clubs = new HashSet<long>();
+        using var tx = conn.BeginTransaction();
+        foreach (var club in conn.Query<(long Id, long? Club)>("SELECT id, club_id FROM player WHERE id IN @ids", new { ids = targets.Keys }, tx)
+                     .GroupBy(x => x.Club))
+        {
+            var squad = conn.Query<(long Id, long Position, string Name)>(
+                    club.Key is { } cid ? "SELECT id, registered_position, name FROM player WHERE club_id = @cid"
+                                        : "SELECT id, registered_position, name FROM player WHERE id IN @ids",
+                    new { cid = club.Key, ids = club.Select(x => x.Id) }, tx)
+                .ToList();
+            // what the file knows of a player steers him (the database's foot and height are estimates)
+            var spread = PositionSpread.Spread(squad.Select(x => targets.TryGetValue(x.Id, out var p)
+                ? Spreadable(p) : new PositionSpread.Player(Schemas.Positions[(int)x.Position], null, null, x.Name)).ToList());
+            foreach (var (i, (main, others)) in spread)
+            {
+                var changes = new Dictionary<string, object?> { ["registered_position"] = (long)Array.IndexOf(Schemas.Positions, main) };
+                foreach (var pos in Schemas.Positions)
+                    changes[Schemas.PositionColumn(pos)] = pos == main ? 2L : others.Contains(pos) ? 1L : 0L;
+                db.Update(Schemas.Player, squad[i].Id, changes, Origin, tx);
+                moved++;
+            }
+            if (club.Key is { } c) clubs.Add(c);
+        }
+        if (clubs.Count > 0) EstimatedRatings.Rerate(db, clubs.ToList(), tx);
+        // a player not accepted yet is spread when he is
+        db.SetMeta(doneKey, string.Join('\n', done.Concat(grouped.Where(x => ids.ContainsKey(x.Key)).Select(x => x.Key))), tx);
+        tx.Commit();
+        return moved;
     }
 
     /// <summary>Marks clubs or players as rejected, so they stop showing as pending. Returns how many.</summary>
@@ -437,4 +525,22 @@ public static class AdditionsImporter
     static string MoveKey(string league, string club) => $"move:{league}/{club}";
     static string LeagueKey(string league) => $"league:{league}";
     static string PlayerKey(string club, PlayerAddition p) => $"player:{club}/{p.Name}/{p.BirthDate}";
+
+    static PositionSpread.Player Spreadable(PlayerAddition p) => new(p.Position, p.Height, p.Foot, p.Name);
+
+    /// <summary>A club's players in the database, as the spread counts them.</summary>
+    static List<PositionSpread.Player> SquadOf(SqliteConnection conn, SqliteTransaction tx, long clubId) =>
+        conn.Query<(long Position, string Name)>(
+                "SELECT registered_position, name FROM player WHERE club_id = @clubId", new { clubId }, tx)
+            .Select(x => new PositionSpread.Player(Schemas.Positions[(int)x.Position], null, null, x.Name))
+            .ToList();
+
+    /// <summary>The player with the position the spread gave him, if he had only a group.</summary>
+    static PlayerAddition Placed(PlayerAddition p, (string Main, string[] Others) at) =>
+        at.Main is not { Length: > 0 } ? p : new PlayerAddition
+        {
+            Name = p.Name, BirthDate = p.BirthDate, Nationality = p.Nationality, Club = p.Club, Generated = p.Generated,
+            Height = p.Height, Foot = p.Foot, Sources = p.Sources,
+            Position = at.Main, OtherPositions = [.. at.Others.Union(p.OtherPositions).Where(x => x != at.Main && !PositionSpread.IsGroup(x))],
+        };
 }

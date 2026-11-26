@@ -7,7 +7,7 @@
     "Calendar-year leagues: the state leagues are the 2026 season as it started (Feb-Mar 2026). Mt Druitt Town Rangers play 2026 League One as Western City Rangers (soccer365/Sofascore still use the old name).",
     "NNSW Northern League One: the database league mixed NPL Northern NSW clubs (Belmont Swansea, Kahibah) with Northern League One clubs; it now holds the real 2026 Northern League One. NPL Northern NSW itself is not in the database.",
     "Reserve/academy sides (Brisbane Roar Youth, Melbourne City Youth, Sydney FC Youth, Western Sydney Wanderers Youth, Central Coast Mariners Academy, Newcastle Jets Youth) all play below their A-League parents, as the rule requires. Their squads are the players Sofascore records as playing for them in the 2026 NPL (team roster + league player stats) or named in Football NSW 2026 round reviews, minus anyone on the parent's current A-League roster on Sofascore (those stay with the first team). Some of them are in the database at the parent or another club and would be moved on import (same name and birth date).",
-    "Birth dates: where the database already has a player of the same name and a birth date within two years of the source's, the database's date is used so he is recognised (Sofascore dates for these leagues are sometimes a day or months off). Positions from Sofascore rosters; players taken from league stats or match reports without a stated position get CMF as a placeholder (GK/defender/forward where the report says so).",
+    "Birth dates: where the database already has a player of the same name and a birth date within two years of the source's, the database's date is used so he is recognised (Sofascore dates for these leagues are sometimes a day or months off). Positions from Sofascore rosters; players taken from league stats or match reports without a stated position get \"?\" (unknown, spread over what the squad lacks on import; GK/DF/FW where the report says so); group-only players are written DF/MF/FW and spread across the squad by the game on import.",
     "Thin new squads (couldn't find more: Sofascore has no rosters/stats for NSW League One or Northern League One, soccer365 squads are from 2023, Flashscore and FotMob show no squads, the Dribl match centre did not load): Central Coast Mariners Academy, Newcastle Jets Youth, Hurstville ZFC, Prospect United, Bulls FC Academy, New Lambton FC (10) and Newcastle Croatia (8) only have the players named in 2026 Football NSW / Northern NSW Football round reviews and previews.",
     "Approximate birth years (no date found anywhere; year = squad's typical year): Nelson Deng (Brisbane Roar Youth), Jory Schneider (Brisbane Roar Youth), Jackson O'Reilly (Brisbane Roar Youth), Maximus Stefanaras (Brisbane Roar Youth), Carter Hammond (Brisbane Roar Youth), Oscar Myers (Brisbane Roar Youth), Riley Bond (Brisbane Roar Youth), lanni valkanis (Brisbane Roar Youth), Jack Flanagan (Brisbane Roar Youth), Tano Miller (Brisbane Roar Youth), Harry Marshall (Brisbane Roar Youth), Mitchell Bright (Brisbane Roar Youth), Andrew Peter Withers (Bentleigh Greens), Dimitri Rellos (Bentleigh Greens), Sam Grella (Bentleigh Greens), Jack McKernan (Bentleigh Greens), Joshua Whiteley (Caroline Springs George Cross), Jonathan Alevras (Caroline Springs George Cross), Sebastian Hernando (Caroline Springs George Cross), Jerard Bozinov (Caroline Springs George Cross), Rian Korcari (Melbourne City Youth), Dimitri Vlanes (Melbourne City Youth), Harley Truong (Melbourne City Youth), Ashton Filies (Melbourne City Youth), Rinor Kutleshi (Melbourne City Youth), Dhilan Calleja (Melbourne City Youth), Aaron Cartwright (Melbourne City Youth), Nahom Yohannes (Melbourne City Youth), Fraser Brown (Melbourne City Youth), Nikola Djurovic (Melbourne City Youth), Thomas Nasso (Melbourne City Youth), Jake Pilovski (Melbourne City Youth), Deng Agook (Melbourne City Youth), Christian Souvlis (Melbourne City Youth), Dominic Aravanis (Melbourne City Youth), Kai Satilmis (Melbourne City Youth), Luca Yates (Melbourne City Youth), Harry Valentine (Melbourne City Youth), Lucas Blazevic (Bulls FC Academy), Trypp McLachlan (Bulls FC Academy), Ezra Frimpong (Bulls FC Academy), Joshua Lakis (Bulls FC Academy), Charley Kassis (Bulls FC Academy), Harry Thorpe (Central Coast Mariners Academy), Tobias Peil (Central Coast Mariners Academy), Joshua Attard (Hurstville ZFC), Matthew Nikolovski (Hurstville ZFC), Nagib Kassir (Hurstville ZFC), Paul Gagro (Hurstville ZFC), Max Buratto (Hurstville ZFC), Michael Neil (Hurstville ZFC), Nicholas Badolato (Newcastle Jets Youth), Lucas Scicluna (Newcastle Jets Youth), William Kauter (Newcastle Jets Youth), Robert D'Angelo (Prospect United), Tom Ruperto (Prospect United), Michael Singh (Prospect United), Leo Hirose (Prospect United), Gabriel Vulcik (Prospect United), Daniel-Ray Djurovic (Prospect United), Liam Bajada (Prospect United), Antonio Orlando (Prospect United), Stefan Giglio (Prospect United), Jakob Petterson (Prospect United), Taye Ashton Hedley (Sydney FC Youth), Adrian Trovato (Sydney FC Youth), Joshua Brazete (Sydney FC Youth), Ryan Buttigieg (Sydney FC Youth), Josef Sikora (Sydney FC Youth), Orson Conroy (Sydney FC Youth), Samuel Goldberg (Western Sydney Wanderers Youth), Bradley Marszal (Western Sydney Wanderers Youth), Nathan Robson (Western Sydney Wanderers Youth), Chienglet Gum Chienglet (New Lambton FC), Jeongbin Kim (New Lambton FC), Max Brideson (New Lambton FC), Dylan Christofferson (New Lambton FC), Joey Seo (New Lambton FC), Jackson McClymont (New Lambton FC), Raima Itabasi (New Lambton FC), Beau McDonald (Newcastle Croatia), Michael Sessions (Newcastle Croatia), Nick Cowburn (Newcastle Croatia), Wesley Pryce (Newcastle Croatia), Luke Jovcevski (Newcastle Croatia), Ethan Gilmore (Newcastle Croatia), Yuhei Sato (Newcastle Croatia).",
     "2026-10-27: at the user's request, 53 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -162,7 +162,7 @@
               "name": "Nelson Deng",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -182,7 +182,7 @@
               "name": "Jory Schneider",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -212,7 +212,7 @@
               "name": "Jackson O'Reilly",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -222,7 +222,7 @@
               "name": "Maximus Stefanaras",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -262,7 +262,7 @@
               "name": "Carter Hammond",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -272,7 +272,7 @@
               "name": "Oscar Myers",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -292,7 +292,7 @@
               "name": "Riley Bond",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -302,7 +302,7 @@
               "name": "lanni valkanis",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -342,7 +342,7 @@
               "name": "Jack Flanagan",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -352,7 +352,7 @@
               "name": "Tano Miller",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -362,7 +362,7 @@
               "name": "Harry Marshall",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -372,7 +372,7 @@
               "name": "Mitchell Bright",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/brisbane-roar/5968",
                 "https://www.sofascore.com/football/tournament/australia/npl-queensland/1268"
@@ -518,7 +518,7 @@
               "name": "Andrew Peter Withers",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bentleigh-greens/92921"
               ]
@@ -755,7 +755,7 @@
               "name": "Dimitri Rellos",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bentleigh-greens/92921"
               ]
@@ -783,7 +783,7 @@
               "name": "Sam Grella",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bentleigh-greens/92921"
               ]
@@ -810,7 +810,7 @@
               "name": "Jack McKernan",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bentleigh-greens/92921"
               ]
@@ -958,7 +958,7 @@
               "name": "Jonathan Alevras",
               "birth_date": "2001",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/caroline-springs-george-cross-fc/380933"
               ]
@@ -1052,7 +1052,7 @@
               "name": "Sebastian Hernando",
               "birth_date": "2001",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/caroline-springs-george-cross-fc/380933"
               ]
@@ -1080,7 +1080,7 @@
               "name": "Jerard Bozinov",
               "birth_date": "2001",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/caroline-springs-george-cross-fc/380933"
               ]
@@ -1099,7 +1099,7 @@
               "name": "Rian Korcari",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1119,7 +1119,7 @@
               "name": "Dimitri Vlanes",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1139,7 +1139,7 @@
               "name": "Harley Truong",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1149,7 +1149,7 @@
               "name": "Ashton Filies",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1159,7 +1159,7 @@
               "name": "Rinor Kutleshi",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1189,7 +1189,7 @@
               "name": "Dhilan Calleja",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1199,7 +1199,7 @@
               "name": "Aaron Cartwright",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1229,7 +1229,7 @@
               "name": "Nahom Yohannes",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1239,7 +1239,7 @@
               "name": "Fraser Brown",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1269,7 +1269,7 @@
               "name": "Nikola Djurovic",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1279,7 +1279,7 @@
               "name": "Thomas Nasso",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1289,7 +1289,7 @@
               "name": "Jake Pilovski",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1319,7 +1319,7 @@
               "name": "Deng Agook",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1329,7 +1329,7 @@
               "name": "Christian Souvlis",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1339,7 +1339,7 @@
               "name": "Dominic Aravanis",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1349,7 +1349,7 @@
               "name": "Kai Satilmis",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1369,7 +1369,7 @@
               "name": "Luca Yates",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1379,7 +1379,7 @@
               "name": "Harry Valentine",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/melbourne-city-youth/202540",
                 "https://www.sofascore.com/football/tournament/australia/npl-victoria/1275"
@@ -1634,7 +1634,7 @@
               "name": "Lucas Blazevic",
               "birth_date": "2006",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bulls-fc-academy/507915",
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
@@ -1644,7 +1644,7 @@
               "name": "Trypp McLachlan",
               "birth_date": "2006",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bulls-fc-academy/507915",
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
@@ -1654,7 +1654,7 @@
               "name": "Ezra Frimpong",
               "birth_date": "2006",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/bulls-fc-academy/507915",
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
@@ -1737,7 +1737,7 @@
               "name": "Charley Kassis",
               "birth_date": "2006",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/08/30/round-30-review-league-one-mens-4/"
               ]
@@ -1783,7 +1783,7 @@
               "name": "Ahmad Elhelou",
               "birth_date": "2006-08-14",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://footballnsw.com.au/2026/03/16/round-6-review-league-one-mens-5/"
               ]
@@ -1846,7 +1846,7 @@
               "name": "Harry Thorpe",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/07/05/round-22-review-league-one-mens-5/"
               ]
@@ -1873,7 +1873,7 @@
               "name": "Tobias Peil",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/central-coast-mariners-academy/92216"
               ]
@@ -1993,7 +1993,7 @@
               "name": "Joshua Attard",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
               ]
@@ -2011,7 +2011,7 @@
               "name": "Nagib Kassir",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
               ]
@@ -2092,7 +2092,7 @@
               "name": "Max Buratto",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/07/05/round-22-review-league-one-mens-5/"
               ]
@@ -2101,7 +2101,7 @@
               "name": "Jonathan Maras",
               "birth_date": "2003-03-21",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://footballnsw.com.au/2026/04/26/round-12-review-league-one-mens-5/"
               ]
@@ -2110,7 +2110,7 @@
               "name": "Michael Neil",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/04/26/round-12-review-league-one-mens-5/"
               ]
@@ -2179,7 +2179,7 @@
               "name": "Nicholas Badolato",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
               ]
@@ -2206,7 +2206,7 @@
               "name": "Lucas Scicluna",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/04/26/round-12-review-league-one-mens-5/"
               ]
@@ -2242,7 +2242,7 @@
               "name": "William Kauter",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/08/30/round-30-review-league-one-mens-4/"
               ]
@@ -2357,7 +2357,7 @@
               "name": "Robert D'Angelo",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/02/03/football-nsw-league-one-mens-2026-season-preview/"
               ]
@@ -2411,7 +2411,7 @@
               "name": "Tom Ruperto",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/03/09/round-5-review-league-one-mens-5/"
               ]
@@ -2420,7 +2420,7 @@
               "name": "Michael Singh",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/05/03/round-13-review-league-one-mens-5/"
               ]
@@ -2429,7 +2429,7 @@
               "name": "Leo Hirose",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://footballnsw.com.au/2026/05/03/round-13-review-league-one-mens-5/"
               ]
@@ -2438,7 +2438,7 @@
               "name": "Gabriel Vulcik",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/05/03/round-13-review-league-one-mens-5/"
               ]
@@ -2447,7 +2447,7 @@
               "name": "Daniel-Ray Djurovic",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://footballnsw.com.au/2026/06/21/round-20-review-league-one-mens-5/"
               ]
@@ -2465,7 +2465,7 @@
               "name": "Liam Bajada",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://footballnsw.com.au/2026/07/19/round-24-review-league-one-mens-4/"
               ]
@@ -2483,7 +2483,7 @@
               "name": "Antonio Orlando",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://footballnsw.com.au/2026/07/19/round-24-review-league-one-mens-4/"
               ]
@@ -2510,7 +2510,7 @@
               "name": "Jakob Petterson",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://footballnsw.com.au/2026/08/09/round-27-review-league-one-mens-3/"
               ]
@@ -2661,7 +2661,7 @@
               "name": "Taye Ashton Hedley",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -2712,7 +2712,7 @@
               "name": "Adrian Trovato",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -2732,7 +2732,7 @@
               "name": "Joshua Brazete",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -2827,7 +2827,7 @@
               "name": "Ryan Buttigieg",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -2858,7 +2858,7 @@
               "name": "Josef Sikora",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -2889,7 +2889,7 @@
               "name": "Orson Conroy",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/sydney-fc-academy/248825",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -3015,7 +3015,7 @@
               "name": "Samuel Goldberg",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/western-sydney-wanderers-academy/253150",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -3130,7 +3130,7 @@
               "name": "Nathan Robson",
               "birth_date": "2007",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/western-sydney-wanderers-academy/253150",
                 "https://www.sofascore.com/football/tournament/australia/npl-new-south-wales/1274"
@@ -3307,7 +3307,7 @@
               "name": "Chienglet Gum Chienglet",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden"
               ]
@@ -3316,7 +3316,7 @@
               "name": "Jeongbin Kim",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller"
               ]
@@ -3334,7 +3334,7 @@
               "name": "Dylan Christofferson",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller"
               ]
@@ -3343,7 +3343,7 @@
               "name": "Joey Seo",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller"
               ]
@@ -3352,7 +3352,7 @@
               "name": "Jackson McClymont",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller"
               ]
@@ -3379,7 +3379,7 @@
               "name": "Raima Itabasi",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-18-review-final-day-drama-lakes-snatch-promotion-wallsend"
               ]
@@ -3503,7 +3503,7 @@
               "name": "Michael Sessions",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells"
               ]
@@ -3521,7 +3521,7 @@
               "name": "Nick Cowburn",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-one-review-croatia-claim-debut-win-roosters-stun-bluebells"
               ]
@@ -3530,7 +3530,7 @@
               "name": "Wesley Pryce",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-16-review-lakes-produce-dominant-display-over-new-lambton"
               ]
@@ -3539,7 +3539,7 @@
               "name": "Luke Jovcevski",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-16-review-lakes-produce-dominant-display-over-new-lambton"
               ]
@@ -3548,7 +3548,7 @@
               "name": "Ethan Gilmore",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-four-review-motivated-bluebells-down-croatia-while-golden"
               ]
@@ -3557,7 +3557,7 @@
               "name": "Yuhei Sato",
               "birth_date": "2000",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://northernnswfootball.com.au/news/hit1069-northern-league-one-catch-round-review-lakes-move-one-step-closer-promotion-gunners"
               ]

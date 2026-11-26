@@ -6,7 +6,7 @@
     "Azeri Premier League 2026-27: 12 clubs, as in every season since 2023-24 (soccer365 2025/26 and 2026/27 tables, Wikipedia). The 12 are exactly the database's 12 (Şəfa promoted as 2025-26 First League champion; Karvan relegated and already in the database's First League). Nothing changes.",
     "Azeri First League 2026-27: 10 clubs, the usual size (10 in 2023-24, 2024-25, 2025-26 and 2026-27 per soccer365; pfl.az league 53 lists the same 10). In: Gəncəbasar and Xankəndi (new to the database). Out: Cəbrayıl, DİFAİ (Difai Ağsu, in the 2025-26 First League) and Şamaxı-2 are not in the 2026-27 First League; level 3 isn't in the database, so they leave to no league. DİFAİ therefore isn't topped up.",
     "Squads of Gəncəbasar (23) and Xankəndi (20) are the players named in pfl.az match data (e.g. game 6995, Gəncəbasar 2-1 Xankəndi). pfl.az gives no birth dates or positions; birth dates, positions and heights come from the same-named player the database already has (most as free agents or at other Azerbaijani clubs; they are recognised and moved on import). Emin Məcidzadə and Musa Musazadə move from DİFAİ.",
-    "Approximate (no database match, no date found): Gəncəbasar - Dileyn Açimi (Cameroon) 2001, Rüfət Tahirov 2001, İslam Nəcəfli 2003, Antoni Hunpe (Nigeria) 2000, Paulo Quimbila (Angola) 2000, Derek Osei (Ghana) 2000, Kristupas Padegimas (Lithuania) 2008 - the database has a Kristupas Padegimas born 2008-06-12 at NK Celje; not confirmed to be the same, so only the year is given; Xankəndi - Bəhruz Teymurov 1994 (approximate in the database too), Kristian Kamta (Cameroon) 2000, Mesoma Solomon (Nigeria) 2001, Ramazan Həsənov 2003. Their positions are CMF placeholders. soccer365's Gəncəbasar squad page is last season's and was not used.",
+    "Approximate (no database match, no date found): Gəncəbasar - Dileyn Açimi (Cameroon) 2001, Rüfət Tahirov 2001, İslam Nəcəfli 2003, Antoni Hunpe (Nigeria) 2000, Paulo Quimbila (Angola) 2000, Derek Osei (Ghana) 2000, Kristupas Padegimas (Lithuania) 2008 - the database has a Kristupas Padegimas born 2008-06-12 at NK Celje; not confirmed to be the same, so only the year is given; Xankəndi - Bəhruz Teymurov 1994 (approximate in the database too), Kristian Kamta (Cameroon) 2000, Mesoma Solomon (Nigeria) 2001, Ramazan Həsənov 2003. Their positions are unknown, written \"?\" (spread over what the squad lacks on import), except Kristupas Padegimas and Bəhruz Teymurov, whose positions are the same-named database players'. soccer365's Gəncəbasar squad page is last season's and was not used.",
     "Level 3 (II Liqa) is not in the database.",
     "2026-10-27: at the user's request, 2 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -195,7 +195,7 @@
               "name": "Dileyn Açimi",
               "birth_date": "2001",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -315,7 +315,7 @@
               "name": "Rüfət Tahirov",
               "birth_date": "2001",
               "nationality": "Azerbaijan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -336,7 +336,7 @@
               "name": "İslam Nəcəfli",
               "birth_date": "2003",
               "nationality": "Azerbaijan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -368,7 +368,7 @@
               "name": "Antoni Hunpe",
               "birth_date": "2000",
               "nationality": "Nigeria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -388,7 +388,7 @@
               "name": "Paulo Quimbila",
               "birth_date": "2000",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -398,7 +398,7 @@
               "name": "Derek Osei",
               "birth_date": "2000",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -584,7 +584,7 @@
               "name": "Kristian Kamta",
               "birth_date": "2000",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -616,7 +616,7 @@
               "name": "Mesoma Solomon",
               "birth_date": "2001",
               "nationality": "Nigeria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
@@ -626,7 +626,7 @@
               "name": "Ramazan Həsənov",
               "birth_date": "2003",
               "nationality": "Azerbaijan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://pfl.az/api/v1/games/show/6995?withActions=true",
                 "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"

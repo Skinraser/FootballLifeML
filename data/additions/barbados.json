@@ -1,9 +1,313 @@
 {
   "country": 107,
   "name": "Barbados",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "Barbados' top two levels (BFA Premier League, Division One) are not in the database. 'BFA Division Two' (Youth Milan) is level 3 and out of scope. Nothing to add."
+    "Barbados' league is not modelled: Weymouth Wales FC, the 2026 CFU Club Shield entrant, sits alone in a new one-club 'Barbados Premier League' so it can be imported and is Barbados' default Shield entrant. 'BFA Division Two' (Youth Milan, level 3) is already in the database and untouched.",
+    "2026 league finish: Weymouth Wales were champions of the 2026 BFA Premier League (10 clubs, Jan-May 2026), 43 pts, a fifth straight title, ahead of Kickstart Rush 36 (https://rsssf.org/tablesb/barb2026.html, https://www.cbc.bb/sports/weymouth-wales-secure-fifth-straight-league-title/).",
+    "Current champion: Weymouth Wales (2026). The 2027 season starts in January 2027. The 2026 BFA Champions Cup went to Paradise, 2-1 v Wales in the final (https://barbadostoday.bb/2026/06/29/paradise-fight-back-to-beat-wales-in-champions-cup-final/).",
+    "2026 Shield qualification: as 2025 league champions (and 2025 Shield runners-up); in the 2026 Shield (Trinidad and Tobago) they beat SV Britannia 1-1 (4-3 pens) in the Round of 16 and lost 1-0 to Mount Pleasant in the quarter-final (https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals, https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals).",
+    "Squad: the official Concacaf 2025 Caribbean Cup roster (28 players, exact birth dates; the roster gives only lines, so players are written DF / MF / FW and the game spreads group-only players across the squad on import). Confirmed again in 2026 by match reports or caps: Armando Lashley, Ackeel Applewhaite, Akeem Hill, Kemar Headley, Rommell Bynoe, Mario Williams (back from a six-month loan-style deal at AC Port of Spain, Oct 2025), Jaheim Neblett. The rest have no 2026 report (Barbados Today was mostly unreachable) and no report of leaving, so they are kept.",
+    "Left out: Andre Applewhaite (on the 2025 roster; joined Connecticut United FC, MLS Next Pro, from Feb 2026 - https://jamaica-gleaner.com/article/sports/20251229/barbadian-star-signs-deal-play-connecticut-united-fc) and Walton Burrowes (b. 1978, on the 2025 roster at 47; most likely a registration of a veteran/coach rather than a squad player).",
+    "Approximate data: Kemar Chase and Rico Barrow have no position on the roster (\"?\", spread over what the squad lacks on import); Rashad Jules (2026 signing, three straight stoppage-time winners in spring 2026) has a placeholder birth year 2000 and position FW. Romario Small's names are swapped on the roster (last name ROMARIO, first SMALL). Kit is approximate: Wikipedia's kit image is green-striped; shown as plain green/white.",
+    "Earlier research (2026-10-26) found Barbados' top two levels missing from the database."
   ],
-  "leagues": []
+  "leagues": [
+    {
+      "league": "Barbados Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesb/barb2026.html",
+        "https://www.cbc.bb/sports/weymouth-wales-secure-fifth-straight-league-title/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Weymouth Wales FC",
+          "short_name": "Weymouth Wales",
+          "home_kit": "plain #1b7a3a #ffffff #1b7a3a",
+          "sources": [
+            "https://www.concacaf.com/caribbean-cup/news/club-rosters-confirmed-for-2025-concacaf-caribbean-cup/",
+            "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+            "https://en.wikipedia.org/wiki/Weymouth_Wales_FC"
+          ],
+          "players": [
+            {
+              "name": "Kishmar Primus",
+              "birth_date": "1998-04-09",
+              "nationality": "Barbados",
+              "position": "GK",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Ricardio Morris",
+              "birth_date": "1993-04-24",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Hadan Holligan",
+              "birth_date": "1995-10-16",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Jaheim Neblett",
+              "birth_date": "2002-09-30",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://ca.soccerway.com/player/neblett-jaheim/YaolqrCO",
+                "https://www.11v11.com/teams/barbados/tab/stats/option/appearances/season/2026/"
+              ]
+            },
+            {
+              "name": "Akeem Hill",
+              "birth_date": "1996-11-01",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://barbadostoday.bb/2026/03/18/wales-thrash-bagatelle-to-move-up-to-fourth/"
+              ]
+            },
+            {
+              "name": "Ackeel Applewhaite",
+              "birth_date": "1999-07-17",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://www.cbc.bb/sports/weymouth-wales-edge-ellerton-to-stay-top-of-premier-league/"
+              ]
+            },
+            {
+              "name": "Romario Harewood",
+              "birth_date": "1994-08-17",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Armando Lashley",
+              "birth_date": "1991-11-08",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals",
+                "https://us.soccerway.com/player/lashley-armando/zecLLcIc/"
+              ]
+            },
+            {
+              "name": "Kemar Headley",
+              "birth_date": "1993-12-14",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://barbadostoday.bb/2026/05/18/headley-scores-crucial-goal-on-historic-night-in-premier-league/"
+              ]
+            },
+            {
+              "name": "Rommell Bynoe",
+              "birth_date": "1994-10-31",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://barbadostoday.bb/2026/04/27/wales-edge-brittons-hill-to-stay-atop-premier-league/"
+              ]
+            },
+            {
+              "name": "Romario Small",
+              "birth_date": "1994-12-16",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Shaquille Stewart",
+              "birth_date": "1994-10-06",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Jante James",
+              "birth_date": "1998-01-26",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Elijah Downey",
+              "birth_date": "1999-03-17",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Rasheed Williams",
+              "birth_date": "1999-02-04",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Rashad Smith",
+              "birth_date": "1996-07-31",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Mario Williams",
+              "birth_date": "1992-08-19",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://barbadostoday.bb/2026/06/29/paradise-fight-back-to-beat-wales-in-champions-cup-final/"
+              ]
+            },
+            {
+              "name": "Shakib Kellman",
+              "birth_date": "1999-05-31",
+              "nationality": "Barbados",
+              "position": "GK",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Najee Holder",
+              "birth_date": "1998-10-05",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Kemar Chase",
+              "birth_date": "1991-11-30",
+              "nationality": "Barbados",
+              "position": "?",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Nathan Skeete",
+              "birth_date": "2002-11-29",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Coby Mayers",
+              "birth_date": "2002-03-27",
+              "nationality": "Barbados",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Zeco Edmee",
+              "birth_date": "1990-08-09",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Nicoli Brathwaite",
+              "birth_date": "2000-12-24",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Shaquan Phillips",
+              "birth_date": "2002-02-04",
+              "nationality": "Barbados",
+              "position": "GK",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Ramar Millar",
+              "birth_date": "1996-03-14",
+              "nationality": "Barbados",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Omari Eastmond",
+              "birth_date": "1986-04-12",
+              "nationality": "Barbados",
+              "position": "GK",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Rico Barrow",
+              "birth_date": "1991-03-06",
+              "nationality": "Barbados",
+              "position": "?",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf"
+              ]
+            },
+            {
+              "name": "Rashad Jules",
+              "birth_date": "2000",
+              "nationality": "Barbados",
+              "position": "FW",
+              "sources": [
+                "https://www.cbc.bb/sports/weymouth-wales-edge-ellerton-to-stay-top-of-premier-league/",
+                "https://barbadostoday.bb/2026/05/04/jules-scores-late-winner-for-defending-champs/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
 }

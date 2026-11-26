@@ -1,0 +1,157 @@
+{
+  "country": 104,
+  "name": "Antigua and Barbuda",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the Antigua and Barbuda Premier Division is not in the database; it is created here as 'Antigua Premier Division' with one club, All Saints United, Antigua and Barbuda's 2026 CFU Club Shield entrant and its default Shield entrant. 2026-27 has 10 clubs (Grenades, Potters Tigers, Bullets, Hoppers, Garden Stars, Green City, Freemansville Scorpions, All Saints United, Aston Villa, Old Road); round 1 on 11 Oct 2026 (RSSSF antig2027).",
+    "All Saints United 2025-26 finish: 2nd, 56 pts, three behind Grenades (59); Grenades won the last-round meeting 3-1 on 9 May 2026 (RSSSF antig2026; Wikipedia club page also says 2nd). GioScore's claim that All Saints won 2025-26 is wrong (it shows All Saints' 56 points). The Jamaica Gleaner's 'two-time defending champions' refers to earlier titles, not 2025-26.",
+    "League's current champion: Grenades (2025-26) (https://rsssf.org/tablesa/antig2026.html).",
+    "2026 Shield qualification: as the 2025-26 runner-up behind Grenades (no published reason why the runner-up went; RSSSF marks All Saints '[C]' without defining it). All Saints United were drawn against Mount Pleasant (JAM) in the Round of 16 (abstvradio, 16 Jun 2026) but WITHDREW from the tournament before it; Mount Pleasant got a bye to the quarter-finals (Jamaica Observer, 24 Jul 2026: https://www.jamaicaobserver.com/2026/07/24/mt-pleasant-secure-bye-cfu-club-shield-competition/). Mount Pleasant went on to win the 2026 Shield.",
+    "Squad sources: the Antigua senior squad for the Nov 2025 Concacaf Series (Wikipedia current-squad table, club All Saints United: Martin, Drew, O'Garro, Graham, S. Knight, Deterville, Bishop, K. Knight); national-football-teams' All Saint's United 2025-26 page (Challenger, Tomlinson); the 2025 CFU Club Shield (27 Jul 2025, All Saints 3-1 SCSA Eagles: Tiquan Isaac and Raheem Deterville scored, Challenger forced the own goal); the June 2025 World Cup qualifier squad (Bishop, Cordice listed at All Saints United). FotMob has Deterville at All Saints since Jul 2024. The Antigua Observer (403 here), national-football-teams and fbref could not be read directly, and no 2026 match report naming All Saints players was found; Malcolm Stewart scored twice in an undated Observer report and is left out.",
+    "Approximate data: all birth dates are exact from published profiles, but Tiquan Isaac's (2002-02-06, Fichajes, spelled 'Issac') has a single source. Positions: the sources give only groups, so players are written DF / MF / FW and the game spreads group-only players across the squad on import; Deterville is listed MF by FotMob but is the league's leading scorer, so FW; Tomlinson is listed both midfield and centre-back (MF); Isaac has no position (\"?\", spread over what the squad lacks on import). Roneba Cordice's evidence at the club is from June 2025 only.",
+    "Kit colours not found (Wikipedia has only kit images); no home_kit. Head coach: Schyan Jeffers (abstvradio 2026; Wikipedia says Saverius Teach)."
+  ],
+  "leagues": [
+    {
+      "league": "Antigua Premier Division",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesa/antig2027.html",
+        "https://rsssf.org/tablesa/antig2026.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "All Saints United FC",
+          "short_name": "All Saints",
+          "sources": [
+            "https://en.wikipedia.org/wiki/All_Saints_United_F.C.",
+            "https://rsssf.org/tablesa/antig2026.html",
+            "https://abstvradio.com/all-saints-united-prepare-for-stern-test-in-cfu-club-shield/"
+          ],
+          "players": [
+            {
+              "name": "Jayden Martin",
+              "birth_date": "2002-11-07",
+              "nationality": "Antigua and Barbuda",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            },
+            {
+              "name": "Zafique Drew",
+              "birth_date": "2003-08-30",
+              "nationality": "Antigua and Barbuda",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            },
+            {
+              "name": "Jahzinho O'Garro",
+              "birth_date": "2002-12-12",
+              "nationality": "Antigua and Barbuda",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            },
+            {
+              "name": "Leroy Graham",
+              "birth_date": "1999-12-07",
+              "nationality": "Antigua and Barbuda",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            },
+            {
+              "name": "Roneba Cordice",
+              "birth_date": "2005-11-25",
+              "nationality": "Antigua and Barbuda",
+              "position": "DF",
+              "sources": [
+                "https://antiguaobserver.com/townsend-deterville-and-griffith-headline-benna-boys-selections-for-fifa-world-cup-qualifier",
+                "https://www.11v11.com/players/roneba-cordice-272513/"
+              ]
+            },
+            {
+              "name": "Kendukar Challenger",
+              "birth_date": "1998-01-24",
+              "nationality": "Antigua and Barbuda",
+              "position": "DMF",
+              "sources": [
+                "https://national-football-teams.com/app.php/old/club/10197/2025_1/All_Saint_S_United.html",
+                "https://rsssf.org/tablesc/carclub2025.html",
+                "https://www.concacaf.com/news/arnett-gardens-club-franciscain-get-big-wins-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Shalon Knight",
+              "birth_date": "2000-03-04",
+              "nationality": "Antigua and Barbuda",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            },
+            {
+              "name": "Sean Tomlinson",
+              "birth_date": "2004-03-25",
+              "nationality": "Antigua and Barbuda",
+              "position": "MF",
+              "sources": [
+                "https://national-football-teams.com/app.php/old/club/10197/2025_1/All_Saint_S_United.html",
+                "https://www.11v11.com/players/sean-tomlinson-275185/"
+              ]
+            },
+            {
+              "name": "Tiquan Isaac",
+              "birth_date": "2002-02-06",
+              "nationality": "Antigua and Barbuda",
+              "position": "?",
+              "sources": [
+                "https://rsssf.org/tablesc/carclub2025.html",
+                "https://www.fichajes.com/jugador/tiquan-issac/"
+              ]
+            },
+            {
+              "name": "Raheem Deterville",
+              "birth_date": "1999-12-01",
+              "nationality": "Antigua and Barbuda",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team",
+                "https://rsssf.org/tablesc/carclub2025.html",
+                "https://www.fotmob.com/players/931250",
+                "https://antiguaobserver.com/veteran-quinton-griffith-and-premier-divisions-leading-scorer-raheem-deterville-headline-fas-nations-league-selections"
+              ]
+            },
+            {
+              "name": "D'Andre Bishop",
+              "birth_date": "2002-10-02",
+              "nationality": "Antigua and Barbuda",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team",
+                "https://antiguaobserver.com/townsend-deterville-and-griffith-headline-benna-boys-selections-for-fifa-world-cup-qualifier"
+              ]
+            },
+            {
+              "name": "Karique Knight",
+              "birth_date": "2005-04-03",
+              "nationality": "Antigua and Barbuda",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Antigua_and_Barbuda_national_football_team"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

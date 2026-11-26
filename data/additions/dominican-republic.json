@@ -7,7 +7,7 @@
     "Size decision: 8 is the usual size. The LDF is a franchise league without automatic promotion, and its recent sizes were 8 (2022), 9 (2023), 8 (2024), 10 (2025-26, cut to 9 after San Cristóbal's expulsion) and 8 (2026-27). 10 was only reached once in the last five seasons, so 8 is used and no fill-ins are made. If the user treats 10 as the standard, the two places would go to the best independent (non-reserve) clubs of the 2025-26 LDF Expansión. Its top six were all reserve sides of LDF clubs. Deportivo Santo Domingo was the best-placed independent club seen (12 points, 3rd in Group A with one round left), but no final table was found.",
     "Leaving (all to_league null, since the LDF Expansión is not in the database): San Cristóbal FC (= Atlético San Cristóbal, expelled during 2025-26 after a FIFA sanction / match-manipulation case and relegated to the LDF Expansión), Club Atlético Pantoja (one-season break), Atlético SF (Atlético San Francisco, an old LDF franchise not in the league in recent seasons).",
     "Squad top-ups for Atlético Vega Real and Jarabacoa FC come from the official LDF 2026-27 squad pages (ligadominicanadefutbol.com, Genius Sports data with birth dates). Names are shortened to first name plus first surname. Players the database already has (same birth date) use the database's name so they are recognised and moved: Gabriel Peguero and Gregori Mercado (Delfines), Juan David Díaz (Cibao), Frantz Louka, Maximiliano Jérez, Alejandro Rodríguez, Eliam Martínez and Anniel Rojas (Pantoja), Carlos Liriano (O&M), Miguel Ángel Vasquez (Moca), and free agents César García, José Calvo, Richerly De Los Santos, Marc Nieves and Federico De Luca. Players already at the club (Ottoniel Figueroa, Victor Morales, Steven Martínez, Yerson García, Ronald = Ronal Suárez 1998, Sharif Merlano) are not repeated.",
-    "Approximate values: the LDF pages give no positions (only Frantz Louka, 'Mediocampo'). Database positions are used where the player exists, Ramón Frías is GK from his shirt number 1 (a guess), and everyone else is CMF as a placeholder. The LDF pages also give no nationality. Dominican Republic is assumed for new players except Eliader Dorlus and Dieulemps Jean (Haiti, from earlier ESPN Vega Real data and their names) and Sergio Cardona (Colombia, from his name; unconfirmed). Augustin Fernandez and Adrian Levy-Salamanca are set as Dominican but unconfirmed."
+    "Approximate values: the LDF pages give no positions (only Frantz Louka, 'Mediocampo'). Database positions are used where the player exists, Ramón Frías is GK from his shirt number 1 (a guess), and everyone else, known only as a player, has position \"?\" (unknown), which the game spreads over whatever the squad lacks on import. The LDF pages also give no nationality. Dominican Republic is assumed for new players except Eliader Dorlus and Dieulemps Jean (Haiti, from earlier ESPN Vega Real data and their names) and Sergio Cardona (Colombia, from his name; unconfirmed). Augustin Fernandez and Adrian Levy-Salamanca are set as Dominican but unconfirmed."
   ],
   "leagues": [
     {
@@ -86,7 +86,7 @@
               "name": "José Francisco",
               "birth_date": "2000-05-11",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -131,7 +131,7 @@
               "name": "Julio Rosario",
               "birth_date": "2002-08-27",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -140,7 +140,7 @@
               "name": "Dariel Cortorreal",
               "birth_date": "2004-01-16",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -149,7 +149,7 @@
               "name": "Wilson Espinal",
               "birth_date": "2004-12-27",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -158,7 +158,7 @@
               "name": "Luis Ortiz",
               "birth_date": "2006-03-27",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -167,7 +167,7 @@
               "name": "Leudi Durán",
               "birth_date": "2005-10-11",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -176,7 +176,7 @@
               "name": "Alan Martínez",
               "birth_date": "2006-10-02",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -185,7 +185,7 @@
               "name": "Eliader Dorlus",
               "birth_date": "1997-11-12",
               "nationality": "Haiti",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -203,7 +203,7 @@
               "name": "Luis Reyes",
               "birth_date": "2004-04-25",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -212,7 +212,7 @@
               "name": "Augustin Fernandez",
               "birth_date": "2004-10-20",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -221,7 +221,7 @@
               "name": "Dieulemps Jean",
               "birth_date": "1987-02-07",
               "nationality": "Haiti",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -230,7 +230,7 @@
               "name": "Ramón García",
               "birth_date": "2000-02-05",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -248,7 +248,7 @@
               "name": "Luis De Olio",
               "birth_date": "2006-04-18",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -257,7 +257,7 @@
               "name": "Albert Peña",
               "birth_date": "2008-11-06",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -266,7 +266,7 @@
               "name": "Richard Suárez",
               "birth_date": "1999-06-23",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -275,7 +275,7 @@
               "name": "Jarlyn Durán",
               "birth_date": "2010-02-17",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -284,7 +284,7 @@
               "name": "Erinson Genao",
               "birth_date": "2007-11-12",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -293,7 +293,7 @@
               "name": "Brainer Dotel",
               "birth_date": "2001-03-06",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
               ]
@@ -310,7 +310,7 @@
               "name": "Mario Marte",
               "birth_date": "2000-04-10",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -328,7 +328,7 @@
               "name": "Raholy Mejía",
               "birth_date": "1998-07-26",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -355,7 +355,7 @@
               "name": "Jorge Blanc",
               "birth_date": "2002-06-15",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -364,7 +364,7 @@
               "name": "Darlin Evangelista",
               "birth_date": "2009-03-29",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -382,7 +382,7 @@
               "name": "Junior Arias",
               "birth_date": "2009-11-16",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -418,7 +418,7 @@
               "name": "Enmanuel Ramos",
               "birth_date": "2008-03-13",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -427,7 +427,7 @@
               "name": "Richard De La Cruz",
               "birth_date": "1999-02-23",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -436,7 +436,7 @@
               "name": "Denny Peña",
               "birth_date": "2009-10-17",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -454,7 +454,7 @@
               "name": "Eudes Villar",
               "birth_date": "2009-10-02",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -463,7 +463,7 @@
               "name": "Neit Paulino",
               "birth_date": "2009-05-01",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -472,7 +472,7 @@
               "name": "Adrian Levy-Salamanca",
               "birth_date": "2002-01-08",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -499,7 +499,7 @@
               "name": "Sergio Cardona",
               "birth_date": "2004-02-25",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -508,7 +508,7 @@
               "name": "Josewin Mejía",
               "birth_date": "2009-02-10",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]
@@ -517,7 +517,7 @@
               "name": "Roelby Mendoza",
               "birth_date": "2009-05-24",
               "nationality": "Dominican Republic",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
               ]

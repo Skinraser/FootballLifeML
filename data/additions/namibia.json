@@ -1,12 +1,17 @@
 {
   "country": 78,
   "name": "Namibia",
-  "researched": "2026-10-26",
+  "researched": "2026-11-26",
   "notes": [
-    "The 2026-27 Namibia Premiership club list wasn't found; the clubs promoted from the First Division are unknown. The 2025-26 list minus relegated United Africa Tigers, Life Fighters and Rundu Chiefs gives 13 known clubs.",
-    "KK Palace (Ondangwa) played the 2025-26 Premiership but isn't in the database; it's added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for this club.",
-    "Life Fighters FC and Rundu Chiefs FC are in the database's Premier Division but were relegated after 2025-26. 'Tigers SC Windhoek' may be United Africa Tigers (also relegated); check it.",
-    "Most database clubs have fewer than 16 players (1 to 12), but no current squad lists were found (search budget ran out). Squad additions are left undone.",
+    "2026-27 Namport Namibia Premier Football League (16 clubs, kicked off 7 November 2026 after the NFA postponed it from 24 October; no end date published, the NFA's 2026-27 calendar runs to 31 July 2027): African Stars, Blue Waters, Bucks Buccaneers, Eeshoke Chula Chula, Eleven Arrows, FC Ongos, KK Palace, Khomas Nampol, Mighty Gunners, Millennium Julinho (= Julinho Athletic FC), Okahandja United, Tigers (= Tigers SC Windhoek), UNAM, plus promoted KK United (North East stream), Onambula United (North West stream) and Young Brazilians (Southern stream). Sources: futbol24 and Global Sports Archive tables, New Era 6 Nov 2026, RSSSF.",
+    "Leaving the Premier Division: Life Fighters FC and Rundu Chiefs FC (relegated 2025-26, 15th and 16th) and Young African FC (12th, sold its top-flight status to Tigers and plays the Southern Stream First Division in 2026-27). 'Tigers SC Windhoek' is Tigers / United Africa Tigers: relegated 14th, it stays up by taking Young African's place (Republikein 21 Aug 2026, RSSSF).",
+    "RSSSF lists Eleven Warriors as North West stream champions, but the 2026-27 tables and fixtures have Onambula United, which New Era says came up from the North West stream; Onambula is used.",
+    "2025-26 final table (30 games): 1 African Stars 58, 2 Eeshoke Chula Chula 57, 3 Mighty Gunners 49, 4 FC Ongos 48, 5 KK Palace 45, 6 Blue Waters 44, 7 UNAM 43, 8 Eleven Arrows 41, 9 Julinho 40, 10 Bucks Buccaneers 39, 11 Okahandja United 36, 12 Young African 33, 13 Khomas Nampol 33, 14 Tigers 27, 15 Life Fighters 25, 16 Rundu Chiefs 23. NFA Cup final 27 June 2026, Independence Stadium: UNAM 2-1 KK Palace. Standard Bank Top 8 final 23 May 2026: Mighty Gunners 2-1 UNAM.",
+    "Squads: no club squad lists are published for this league (Soccerway, Global Sports Archive, Wikipedia have none; Transfermarkt couldn't be read). Players come from the national team's current squad and recent call-ups (Wikipedia, March-September 2026), 2026 NFA Cup / Top 8 / league match reports (May-November 2026) and UNAM's season preview (New Era, 6 Nov 2026). African Stars (18) needs none.",
+    "Approximate data: every birth date given only as '2000' is a placeholder year (no age published); Vickson Shivute was 26 in March 2026 (1999 or 2000). Positions: GK where a source says goalkeeper; DF/MF/FW where the national-team list gives a group; Chimbi Ndoga is a left winger (LWF) and Edmar Kamatuka, Janovane September, Roberto Rugam, Vickson Shivute, Kalaluka Kalumbwekwa and Bongani Tsowaseb strikers/attackers (FW); everyone else (match scorers, UNAM's preview list) is an MF placeholder. Nationality is Namibia except Nchimunya Chindima (Zambia, assumed from the name); Bolonda Mohammed's and Yakubu Haimidu's nationalities are unknown (Namibia placeholder).",
+    "Moves of players the database already has (same name and birth date, so the Additions screen offers the move): Edmar Kamatuka and Gianluca Kahingunga from African Stars to Bucks Buccaneers and UNAM; Simon Elago from FC Ongos to Khomas Nampol; Dynamo Fredericks from Jwaneng Galaxy to FC Ongos; Carl (Tjipe) Karuuombe from SK Gonio to UNAM (Wikipedia still had him at Gonio in October; New Era lists him at UNAM in November); Ruhuka Ngatangwe ('Ruhaka Ngatangue') from Kakamas Juventus to UNAM; Steven Damaseb and Romin Berndt from free agency to Blue Waters and Khomas Nampol.",
+    "Not added: Wendell Rudath now plays for Bucks Buccaneers (Wikipedia, The Namibian 9 Nov 2026), but the database has him at African Stars born 1995-07-10 while Wikipedia gives 1995-10-07; move him by hand. Database players who have left: Paulus Amutenya (UNAM, now Gaborone United), Sergio Damaseb (Mighty Gunners, now Simba Bhora), Junior Petrus (Blue Waters, now Simba Bhora), Erastus Kulula (Blue Waters, now Liria Prizren), Lawrence Doeseb and Vevangapi Mbuende are at African Stars as in the database. Alfeus Leevi is ambiguous (the database has an Alf Leevi 2001-01-18 at Chula Chula and an Alfeus Leevi 2001-01-08 at Simba Bhora) and is left out.",
+    "Young Brazilians and Onambula United are added without players (no named player found: only Young Brazilians' captain 'Mbuende', surname only); KK United has two match scorers only. KK Palace, KK United, Young Brazilians, Onambula United and Eleven Arrows remain far below 16 real players.",
     "The First Division isn't in the database."
   ],
   "leagues": [
@@ -16,7 +21,11 @@
       "real_clubs": 16,
       "sources": [
         "https://en.wikipedia.org/wiki/2025%E2%80%9326_Namibia_Premiership",
-        "https://fr.wikipedia.org/wiki/Championnat_de_Namibie_de_football_2025-2026"
+        "https://www.rsssf.org/tablesn/nami2026.html",
+        "https://www.futbol24.com/national/Namibia/Premier-League/2026-2027",
+        "https://globalsportsarchive.com/en/soccer/team/kk-palace-sc/67761/",
+        "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/",
+        "https://africasoccer.com/?p=641154"
       ],
       "missing_clubs": [
         {
@@ -24,12 +33,858 @@
           "short_name": "KK Palace",
           "sources": [
             "https://en.wikipedia.org/wiki/2025%E2%80%9326_Namibia_Premiership",
-            "https://fr.wikipedia.org/wiki/Championnat_de_Namibie_de_football_2025-2026"
+            "https://www.rsssf.org/tablesn/nami2026.html",
+            "https://www.futbol24.com/national/Namibia/Premier-League/2026-2027"
+          ],
+          "players": [
+            {
+              "name": "Elias Hambongo",
+              "birth_date": "1999-05-29",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://globalsportsarchive.com/en/soccer/team/kk-palace-sc/67761/squad/"
+              ]
+            },
+            {
+              "name": "Vickson Shivute",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://neweralive.na/kk-palaces-vickson-carrying-shivute-legacy/",
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Kalaluka Kalumbwekwa",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/",
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            },
+            {
+              "name": "Bongani Tsowaseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            },
+            {
+              "name": "Nchimunya Chindima",
+              "birth_date": "2000",
+              "nationality": "Zambia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Alpheus Nangolo",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Leo Iitembu",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "George Antonya",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "KK United FC",
+          "short_name": "KK United",
+          "sources": [
+            "https://www.rsssf.org/tablesn/nami2026.html",
+            "https://www.nampa.org/text/22925895",
+            "https://www.futbol24.com/national/Namibia/Premier-League/2026-2027"
+          ],
+          "players": [
+            {
+              "name": "Pius Kapwita",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Yiwandi Andreas",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Young Brazilians FC",
+          "short_name": "Young Brazilians",
+          "sources": [
+            "https://www.rsssf.org/tablesn/nami2026.html",
+            "https://neweralive.na/young-brazilians-return-to-npfl/",
+            "https://www.futbol24.com/national/Namibia/Premier-League/2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Onambula United FC",
+          "short_name": "Onambula United",
+          "sources": [
+            "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/",
+            "https://omutumwa.com/2026/11/kk-palace-to-kick-off-with-onambula-at-oshakati/",
+            "https://www.futbol24.com/national/Namibia/Premier-League/2026-2027"
           ],
           "players": []
         }
       ],
-      "squad_additions": []
+      "squad_additions": [
+        {
+          "club": "Blue Waters SC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://www.footballdatabase.eu/en/club/team/5528-blue_waters/2026-2027",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+            "https://www.namibtimes.net/blue-waters-claim-coastal-derby-bragging-rights/"
+          ],
+          "players": [
+            {
+              "name": "Sam Ndahangwapo",
+              "birth_date": "2000-09-24",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Steven Damaseb",
+              "birth_date": "2002-10-11",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://www.footballdatabase.eu/en/club/team/5528-blue_waters/2026-2027"
+              ]
+            },
+            {
+              "name": "Sabinus Luyango",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://www.namibtimes.net/blue-waters-claim-coastal-derby-bragging-rights/"
+              ]
+            },
+            {
+              "name": "Kapuuo Kasora",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Dorian Nanuseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Tobias Mundjele",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Bucks Buccaneers FC",
+          "sources": [
+            "https://allafrica.com/stories/202606230391.html",
+            "https://neweralive.na/buccaneers-gunners-make-early-statement/",
+            "https://www.namibian.com.na/bucks-steal-the-show/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Edmar Kamatuka",
+              "birth_date": "2002-07-26",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://neweralive.na/buccaneers-gunners-make-early-statement/"
+              ]
+            },
+            {
+              "name": "Owen Damaseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://neweralive.na/buccaneers-gunners-make-early-statement/"
+              ]
+            },
+            {
+              "name": "Janovane September",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://neweralive.na/buccaneers-gunners-make-early-statement/"
+              ]
+            },
+            {
+              "name": "Chimbi Ndoga",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "LWF",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://neweralive.na/buccaneers-gunners-make-early-statement/"
+              ]
+            },
+            {
+              "name": "Isedni Tsuseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Eeshoke Chula Chula FC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "David Aingwafa",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Festus Petrus",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Johannes Shiyave",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Eleven Arrows FC",
+          "sources": [
+            "https://allafrica.com/stories/202605060443.html"
+          ],
+          "players": [
+            {
+              "name": "Andreas Amunyela",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://allafrica.com/stories/202605060443.html"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FC Ongos",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://neweralive.na/ongos-off-to-winning-start-in-league/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Jonas Mateus",
+              "birth_date": "1996-02-10",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Dwain Kinda",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Nicodemus Haikali",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://neweralive.na/ongos-off-to-winning-start-in-league/"
+              ]
+            },
+            {
+              "name": "Dynamo Fredericks",
+              "birth_date": "1992-04-04",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Julinho Athletic FC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://www.namibian.com.na/bucks-steal-the-show/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Mattias Ndaudako",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Simon Ndumba",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Johani Satiza",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Khomas Nampol FC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://www.namibian.com.na/bucks-steal-the-show/",
+            "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/",
+            "https://www.namibian.com.na/khomas-nampol-lose-key-signings-due-to-police-training/"
+          ],
+          "players": [
+            {
+              "name": "Simon Elago",
+              "birth_date": "2002-10-07",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/khomas-nampol-lose-key-signings-due-to-police-training/"
+              ]
+            },
+            {
+              "name": "Deacon Kakuenje",
+              "birth_date": "2003-10-13",
+              "nationality": "Namibia",
+              "position": "DF",
+              "sources": [
+                "https://www.namibian.com.na/khomas-nampol-lose-key-signings-due-to-police-training/",
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Michael Jonas",
+              "birth_date": "2006-06-17",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/khomas-nampol-lose-key-signings-due-to-police-training/",
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Given Mutuezu",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/khomas-nampol-lose-key-signings-due-to-police-training/",
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Romin Berndt",
+              "birth_date": "2002-01-28",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Mighty Gunners FC",
+          "sources": [
+            "https://allafrica.com/stories/202605060443.html",
+            "https://allafrica.com/stories/202606230391.html",
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://neweralive.na/buccaneers-gunners-make-early-statement/",
+            "https://www.namibian.com.na/bucks-steal-the-show/",
+            "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Beverly Shetukana",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Barnard Horaseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://www.namibian.com.na/bucks-steal-the-show/"
+              ]
+            },
+            {
+              "name": "George Marselino",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/bucks-steal-the-show/",
+                "https://neweralive.na/buccaneers-gunners-make-early-statement/"
+              ]
+            },
+            {
+              "name": "Simon Nambondi",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Mutani Kariseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/",
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            },
+            {
+              "name": "Indji Moses",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Fillipus Geiseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Deon Gariseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://allafrica.com/stories/202605060443.html"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Okahandja United",
+          "sources": [
+            "https://allafrica.com/stories/202606230391.html",
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://www.namibian.com.na/okahandja-united-urged-to-avoid-relegation-slip/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Utupuka Kavita",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://www.namibian.com.na/okahandja-united-urged-to-avoid-relegation-slip/",
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            },
+            {
+              "name": "Josef Lumbu",
+              "birth_date": "1999-02-22",
+              "nationality": "Namibia",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Chris Haoseb",
+              "birth_date": "2005-10-27",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/",
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            },
+            {
+              "name": "Gerland Kaengurova",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Bolonda Mohammed",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Tigers SC Windhoek",
+          "sources": [
+            "https://neweralive.na/stars-dominate-league/",
+            "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+          ],
+          "players": [
+            {
+              "name": "Yakubu Haimidu",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/upsets-as-title-race-takes-shape/"
+              ]
+            },
+            {
+              "name": "Junias Theophilus",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/stars-dominate-league/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "University of Namibia FC",
+          "sources": [
+            "https://allafrica.com/stories/202606230391.html",
+            "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+            "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/",
+            "https://www.namibian.com.na/bucks-steal-the-show/",
+            "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/",
+            "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+          ],
+          "players": [
+            {
+              "name": "Ruhuka Ngatangwe",
+              "birth_date": "2001-12-02",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Marius Boonzaire",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Vuyolwethu Dyantyi",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Owen Gariseb",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "GK",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Simeon Ekandjo",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "Nestor Iyambo",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team",
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Gianluca Kahingunga",
+              "birth_date": "1999-01-17",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Carl Karuuombe",
+              "birth_date": "2001-09-21",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/",
+                "https://en.wikipedia.org/wiki/Namibia_national_football_team"
+              ]
+            },
+            {
+              "name": "David El-jay Konneth",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Aphawe Innocent",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Ruben Shaanika",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Louigiano Mbaendavi",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Naftali Dausab",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Usuta Baire",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Celu Diamantino",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Tjimbinodjo Musirika",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Jomo Tjiveta",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://neweralive.na/new-kids-on-the-block-ready-for-baptism-of-fire/"
+              ]
+            },
+            {
+              "name": "Roberto Rugam",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "FW",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/",
+                "https://www.namibian.com.na/gunners-crowned-standard-bank-top-8-champions/"
+              ]
+            },
+            {
+              "name": "Vinomaandero Kandjou",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/",
+                "https://www.namibian.com.na/bucks-steal-the-show/"
+              ]
+            },
+            {
+              "name": "Romario Namib",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Paulus Shikonga",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://www.namibian.com.na/hard-work-pays-off-for-unam/"
+              ]
+            },
+            {
+              "name": "Eduardo Namib",
+              "birth_date": "2000",
+              "nationality": "Namibia",
+              "position": "MF",
+              "sources": [
+                "https://allafrica.com/stories/202606230391.html"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

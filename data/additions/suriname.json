@@ -1,0 +1,1001 @@
+{
+  "country": 139,
+  "name": "Suriname",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: 'Suriname Major League' (SML), the professional top flight run by the SVB since February 2024. The SVB Eerste Divisie (the old top flight until 2024) is now level 2, so the database league is the SML, not the Eerste Divisie.",
+    "2026-27 line-up: 11 clubs (SML announcement 25 Sep 2026, Suriname Herald; RSSSF 2026/27). PVV returned after sitting out 2025-26 (no licence applied for); Coronie Boys (2025-26 Eerste Divisie champion) admitted on appeal after first being refused a licence. FC Leiding (Eerste Divisie runner-up via a play-off) is shown as 'excluded' by RSSSF and is not in the SML's list, so it is not included.",
+    "Format 2026-27 (Suriname Herald 15 Sep 2026, written when 10 clubs were announced): a double round robin, then a split: top six play two more rounds among themselves, the rest two more rounds among themselves; points carry over and the club with most points is champion (no title play-off this season). With 11 clubs the bottom group is presumably 5. Relegation for 2026-27 was not published anywhere found.",
+    "Points deductions this season (RSSSF): Inter Wanica, Leo Victor and Robinhood -3 each for licensing infringements.",
+    "Broki: the full 31-man Concacaf Caribbean Cup 2026 roster (Aug 2026) with official birth dates. Concacaf registers Warian dos Santos Souza, Alan Lucas Cirilo da Costa, Marcos Pessoa Boaventura and Felipe Alves de Sousa Viotti as SUR (kept), though they are Brazilian-born (ESPN lists Alan as Brazil). Concacaf gives only GK/DF/MF/FW, so players are written GK/DF/MF/FW (the game spreads group-only players across the squad on import), except Alan (no. 10) as AMF. Three Brazilians signed in Jan 2026 (Rosa Douglas Mesqueta, Irailton Nascimento Gomes Junior, Alex da Silva) are not on the August roster, so are left out. Coach Sérgio Rodrigues left in Oct 2026.",
+    "Robinhood: the Wikipedia 'First-team squad 2026' list, with birth dates from Robinhood's Concacaf Caribbean Cup 2025 roster where the names match (Soeberman = Soebarman, Pryor = Prijor, Muesa = Meusa, Furgell = Furgel). Wikipedia's 'Cyrano Heye' is taken to be Eugenne Heye (GK, b. 1998-01-03, Concacaf 2025 roster) - unconfirmed. Plus Leandro Rodrigues (scored in the CFU Club Shield, July 2026) and Darrel Sijpenhof (scored in the May 2026 final). Approximate (year only): Naiem Helstone, Carlos da Silva, Jamilhio Rigters (26 in Jan 2026 -> 1999), Jenairo Ligeon, Leandro Rodrigues, Darrel Sijpenhof. Leandro Rodrigues' and Carlos da Silva's nationality (Brazil) is a guess from the name / Wikipedia flag. Ravello Zijler is listed DF on Wikipedia but FW on the Concacaf roster and was 2025 and 2025-26 top scorer, so FW.",
+    "Other clubs: no squad list could be found (Transfermarkt, Soccerway, Sofascore and FotMob would not load, sml.sr is a JavaScript app). Players come from Surinamese news (Suriname Herald, Keynews, Suriname Times), the SML Awards 2025 and RSSSF scorers. All their birth years are approximate placeholders (no birth dates published) except Serfinjo Pinas (Concacaf 2025 roster); positions are from the text (goalkeeper, winger, defender, midfielder) or FW for scorers, MF otherwise (group only: DF / MF / FW, spread across the squad by the game on import). Ivenzo Comvalius (29) and Roscello Vlijter (26) were aged in an Aug 2026 report; Brian Elshot was 25 in Jan 2026.",
+    "Weaker confirmations: Leo Victor's Drenthe/Odang/Haabo/Nelzon and the Suriname Times top-scorer list are undated articles from the 2025-26 season (they call Inter Moengotapoe the reigning champion). Transvaal's Bhoi and Hecbert scored for Transvaal in the CFU Club Shield in July 2025; Alvaro Keizerweerd scored for Transvaal then and was sent off as a substitute in the June 2026 cup final (one summary put him at Voorwaarts; Transvaal is more likely). Farrento Prika (Notch) collapsed in a match in April 2026 and was treated in Cayenne; whether he plays again is unknown. Transvaal's Nigerian striker Ademola Kuti is left out: contract ended April 2026.",
+    "PVV: did not play 2025-26; Faustino Benali, Kevin Palan and Riquelme Antomoi are from its 2025 season (Mgabe Adjako from the same match report is now at Broki). Their 2026-27 squad may differ.",
+    "Flora and Coronie Boys: no player could be confirmed; left empty for the career's youth top-up. Inter Moengotapoe's Shaquille Cairo moved to Broki (on Broki's 2026 roster).",
+    "Home kits are from the Wikipedia infobox colours (approximate): Robinhood green shirt, red shorts and socks; Transvaal white (socks black per Wikipedia, though the club colours are green and white); Leo Victor orange; Notch white/blue/white; Voorwaarts yellow-black stripes; Broki white/black/red; Flora white/green/black; Inter Wanica white/blue/yellow; PVV white/light blue. Inter Moengotapoe (shorts and socks red, shirt not given) and Coronie Boys have no kit."
+  ],
+  "leagues": [
+    {
+      "league": "Suriname Major League",
+      "level": 1,
+      "real_clubs": 11,
+      "sources": [
+        "https://rsssf.org/tabless/suri2027.html",
+        "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+        "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+        "https://rsssf.org/tabless/suri2026.html",
+        "https://en.wikipedia.org/wiki/Suriname_Major_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "SV Broki",
+          "short_name": "Broki",
+          "home_kit": "plain #ffffff #000000 #ff0000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster",
+            "https://en.wikipedia.org/wiki/S.V._Broki"
+          ],
+          "players": [
+            {
+              "name": "Nevon Esperansie",
+              "birth_date": "2004-04-24",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Abraham Graves",
+              "birth_date": "1999-10-05",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Olliano Ligeon",
+              "birth_date": "2003-06-10",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Cyrano Beeldstroo",
+              "birth_date": "2002-06-29",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Mgabe Adjako",
+              "birth_date": "2004-07-13",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Jeame Naana",
+              "birth_date": "1996-10-01",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Warian dos Santos Souza",
+              "birth_date": "1996-06-14",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Shaquille Cairo",
+              "birth_date": "2001-10-16",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Alan Lucas Cirilo da Costa",
+              "birth_date": "1993-05-19",
+              "nationality": "Suriname",
+              "position": "AMF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Franklin Singodikromo",
+              "birth_date": "2001-11-26",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Allierio Belfor",
+              "birth_date": "1999-05-04",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Jonathan Wielkens",
+              "birth_date": "1997-04-04",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Obedy Prijor",
+              "birth_date": "1999-07-17",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Anthony Blijd",
+              "birth_date": "1994-07-07",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Djerobe Linga",
+              "birth_date": "1994-06-20",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Guillermo Linger",
+              "birth_date": "2001-08-22",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Enferny Schmeltz",
+              "birth_date": "1998-11-30",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Ogario Bodji",
+              "birth_date": "2001-09-09",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Rufaro Adipi",
+              "birth_date": "1998-07-06",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Emiel Vrede",
+              "birth_date": "2001-04-23",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Jovan Haabo",
+              "birth_date": "1998-08-11",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Shaquille Stein",
+              "birth_date": "2000-07-07",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Michel Doekoe",
+              "birth_date": "2008-04-06",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Enrico Artist",
+              "birth_date": "1995-03-23",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Shaquille Petrusi",
+              "birth_date": "2001-02-24",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Marcos David Pessoa Boaventura",
+              "birth_date": "1996-12-28",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Grayson Sotong",
+              "birth_date": "2003-03-06",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Felipe Alves de Sousa Viotti",
+              "birth_date": "2002-02-23",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Gianny Pinas",
+              "birth_date": "2003-01-20",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Sifillion Soekhoe",
+              "birth_date": "1996-02-29",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster"
+              ]
+            },
+            {
+              "name": "Arian Santana da Silva",
+              "birth_date": "1995-08-26",
+              "nationality": "Brazil",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.concacaf.com/competitions/caribbean-cup/clubs/sv-broki/roster",
+                "https://www.srherald.com/sport/2026/01/07/braziliaanse-enclave-bij-broki/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Robinhood",
+          "short_name": "Robinhood",
+          "home_kit": "plain #006600 #ff0000 #ff0000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/S.V._Robinhood"
+          ],
+          "players": [
+            {
+              "name": "Jonathan Fonkel",
+              "birth_date": "2005-04-15",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/"
+              ]
+            },
+            {
+              "name": "Eugenne Heye",
+              "birth_date": "1998-01-03",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Roshiano Soebarman",
+              "birth_date": "1998-08-02",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Furgel Sedoc",
+              "birth_date": "1992-01-16",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Naiem Helstone",
+              "birth_date": "2002",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Raviek Prijor",
+              "birth_date": "2004-03-07",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Ackenie Meusa",
+              "birth_date": "1993-07-26",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Melvino Pengel",
+              "birth_date": "2005-12-31",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Ravello Zijler",
+              "birth_date": "2004-01-16",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/",
+                "https://www.srherald.com/sport/2026/05/27/rampstart-broki-eindigt-in-landstitel-en-concacaf-voetbal/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals"
+              ]
+            },
+            {
+              "name": "Renske Adipi",
+              "birth_date": "1999-08-01",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://keynews.sr/robinhood-treft-caribisch-kampioen-mount-pleasant-in-halve-finale/"
+              ]
+            },
+            {
+              "name": "Carlos da Silva",
+              "birth_date": "1998",
+              "nationality": "Brazil",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Ismael Perre",
+              "birth_date": "2003-02-23",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Joel Matabadal",
+              "birth_date": "2004-02-10",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Dimitrio Andro",
+              "birth_date": "2003-07-24",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://keynews.sr/robinhood-treft-caribisch-kampioen-mount-pleasant-in-halve-finale/"
+              ]
+            },
+            {
+              "name": "Jamilhio Rigters",
+              "birth_date": "1999",
+              "nationality": "Suriname",
+              "position": "LWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://www.srherald.com/sport/2026/01/11/thuis-is-thuis-jamilhio-rigters-terug-bij-robinhood/",
+                "https://www.srherald.com/sport/2026/03/24/robinhood-verpest-iphone-feestje-notch/"
+              ]
+            },
+            {
+              "name": "Gilberto Cronie",
+              "birth_date": "1996-12-18",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals"
+              ]
+            },
+            {
+              "name": "Jenairo Ligeon",
+              "birth_date": "2003",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Mauro Luan Nascimento dos Santos",
+              "birth_date": "1997-05-16",
+              "nationality": "Brazil",
+              "position": "FW",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://en.wikipedia.org/wiki/S.V._Robinhood"
+              ]
+            },
+            {
+              "name": "Leandro Rodrigues",
+              "birth_date": "1998",
+              "nationality": "Brazil",
+              "position": "FW",
+              "sources": [
+                "https://keynews.sr/robinhood-treft-caribisch-kampioen-mount-pleasant-in-halve-finale/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals"
+              ]
+            },
+            {
+              "name": "Darrel Sijpenhof",
+              "birth_date": "2003",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.srherald.com/sport/2026/05/27/rampstart-broki-eindigt-in-landstitel-en-concacaf-voetbal/",
+                "https://rsssf.org/tabless/suri2026.html"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Leo Victor",
+          "short_name": "Leo Victor",
+          "home_kit": "plain #ff6000 #ff6000 #ff6000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/S.V._Leo_Victor"
+          ],
+          "players": [
+            {
+              "name": "Triatcheno Drenthe",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt",
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel"
+              ]
+            },
+            {
+              "name": "Adriano Odang",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt"
+              ]
+            },
+            {
+              "name": "Cerezo Haabo",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt"
+              ]
+            },
+            {
+              "name": "Ufendi Nelzon",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt"
+              ]
+            },
+            {
+              "name": "Brian Elshot",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2026/01/11/thuis-is-thuis-jamilhio-rigters-terug-bij-robinhood/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inter Moengotapoe",
+          "short_name": "IMT",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/Inter_Moengotapoe"
+          ],
+          "players": [
+            {
+              "name": "Anduelo Amoeferie",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/",
+                "https://en.wikipedia.org/wiki/2024_Inter_Moengotapoe_season"
+              ]
+            },
+            {
+              "name": "Jerrel Wijks",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/20/robinhood-verlengt-record-naar-tien-titels-in-de-presidents-cup/"
+              ]
+            },
+            {
+              "name": "Donnegy Fer",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel",
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt"
+              ]
+            },
+            {
+              "name": "Rievaldo Doorson",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel"
+              ]
+            },
+            {
+              "name": "Tochero Kompagnie",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.surinametimes.com/artikel/leo-victor-overklast-landskampioen-imt"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Notch",
+          "short_name": "Notch",
+          "home_kit": "plain #ffffff #0000ff #ffffff",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/S.V._Notch"
+          ],
+          "players": [
+            {
+              "name": "Serfinjo Pinas",
+              "birth_date": "2006-09-14",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://mcusercontent.com/78d3589fb61466b549ff752e5/files/848a4f70-67d0-15e4-4397-72103d42c9e4/25_CC_Rosters.pdf",
+                "https://keynews.sr/nv-notch-legt-serfinjo-pinas-voor-usd-20-000-vast-en-schrijft-transfergeschiedenis/",
+                "https://www.srherald.com/sport/2026/08/15/notch-haalt-comvalius-en-vlijter/"
+              ]
+            },
+            {
+              "name": "Ivenzo Comvalius",
+              "birth_date": "1997",
+              "nationality": "Suriname",
+              "position": "LWF",
+              "sources": [
+                "https://www.srherald.com/sport/2026/08/15/notch-haalt-comvalius-en-vlijter/"
+              ]
+            },
+            {
+              "name": "Roscello Vlijter",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2026/08/15/notch-haalt-comvalius-en-vlijter/"
+              ]
+            },
+            {
+              "name": "Marfier Hupsel",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/",
+                "https://www.srherald.com/sport/2026/03/24/robinhood-verpest-iphone-feestje-notch/"
+              ]
+            },
+            {
+              "name": "Donovan Pinas",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel"
+              ]
+            },
+            {
+              "name": "Farrento Prika",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://keynews.sr/farrento-prika-onderweg-naar-cayenne-voor-verdere-behandeling/",
+                "https://www.srherald.com/sport/2026/04/07/sml-en-notch-kibbelen-na-bewusteloos-neervallen-voetballer/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Transvaal",
+          "short_name": "Transvaal",
+          "home_kit": "plain #ffffff #ffffff #000000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/S.V._Transvaal"
+          ],
+          "players": [
+            {
+              "name": "Paolo Sousa Santos",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/"
+              ]
+            },
+            {
+              "name": "Jannick Pika",
+              "birth_date": "2002",
+              "nationality": "Suriname",
+              "position": "LWF",
+              "sources": [
+                "https://keynews.sr/analyse-transvaal-in-transformatie-gaat-het-dit-seizoen-eindelijk-weer-lukken/",
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            },
+            {
+              "name": "Jenilio Tevreden",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://keynews.sr/analyse-transvaal-in-transformatie-gaat-het-dit-seizoen-eindelijk-weer-lukken/"
+              ]
+            },
+            {
+              "name": "Cherano Esajas",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            },
+            {
+              "name": "Sergino Eduard",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            },
+            {
+              "name": "Giorgio Bhoi",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "DF",
+              "sources": [
+                "https://rsssf.org/tablesc/carclub2025.html"
+              ]
+            },
+            {
+              "name": "Jamairo Hecbert",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://rsssf.org/tablesc/carclub2025.html"
+              ]
+            },
+            {
+              "name": "Alvaro Keizerweerd",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://rsssf.org/tablesc/carclub2025.html",
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Voorwaarts",
+          "short_name": "Voorwaarts",
+          "home_kit": "plain #ffff00 #000000 #000000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/S.V._Voorwaarts"
+          ],
+          "players": [
+            {
+              "name": "Dechamar Hunte",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.srherald.com/sport/2026/10/11/voorwaarts-wint-presidents-cup-en-ontvangt-us-15-000-van-president-simons/",
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/",
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel"
+              ]
+            },
+            {
+              "name": "Gianni Forster",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            },
+            {
+              "name": "Quiliano Stedenburg",
+              "birth_date": "2000",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2026/06/18/prijsdroogte-voorbij-voorwaarts-pakt-eerste-hoofdprijs-in-24-jaar/"
+              ]
+            },
+            {
+              "name": "Endro Esperansie",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/"
+              ]
+            },
+            {
+              "name": "Jual Pengel",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pengel-mengt-zich-vol-in-strijd-om-topscorerstitel"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Flora FC",
+          "short_name": "Flora",
+          "home_kit": "plain #ffffff #007733 #000000",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/Flora_FC"
+          ],
+          "players": []
+        },
+        {
+          "name": "Inter Wanica",
+          "short_name": "Inter Wanica",
+          "home_kit": "plain #ffffff #0000ff #ffff00",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/N.V._Dash_F.C._Inter_Wanica"
+          ],
+          "players": [
+            {
+              "name": "Iglacio Alspeer",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "GK",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PVV",
+          "short_name": "PVV",
+          "home_kit": "plain #ffffff #6eb9e9 #6eb9e9",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://en.wikipedia.org/wiki/Politie_Voetbal_Vrienden"
+          ],
+          "players": [
+            {
+              "name": "Faustino Benali",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "MF",
+              "sources": [
+                "https://www.srherald.com/sport/2025/10/16/suriname-major-league-kroont-uitschieters-seizoen-2025/",
+                "https://www.srherald.com/sport/2025/02/19/bliksemstart-transvaal-in-sml/"
+              ]
+            },
+            {
+              "name": "Kevin Palan",
+              "birth_date": "1998",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pvv-verslaat-broki-overtuigend"
+              ]
+            },
+            {
+              "name": "Riquelme Antomoi",
+              "birth_date": "2003",
+              "nationality": "Suriname",
+              "position": "FW",
+              "sources": [
+                "https://www.surinametimes.com/artikel/pvv-verslaat-broki-overtuigend"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Coronie Boys",
+          "short_name": "Coronie Boys",
+          "sources": [
+            "https://rsssf.org/tabless/suri2027.html",
+            "https://www.srherald.com/sport/2026/09/15/pvv-terug-in-suriname-major-league-coronie-boys-in-wachtkamer/",
+            "https://www.srherald.com/sport/2026/09/25/officieel-coronie-boys-promoveert-naar-suriname-major-league/",
+            "https://www.srherald.com/sport/2026/03/19/coronieboys-eerstedivisiekampioen-beslissingswedstrijd-om-semikampioenschap/",
+            "https://en.wikipedia.org/wiki/S.V._Coronie_Boys"
+          ],
+          "players": []
+        }
+      ],
+      "new": true
+    }
+  ]
+}

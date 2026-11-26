@@ -120,8 +120,9 @@ public class WorldGrowthTests
         var game = new CareerGame(db, structures);
         game.Start("Manager", clubs[0], seed: 5);
         var club = clubs[^1];
-        // a squad well past the head count that triggers a top-up, and not one keeper in it
-        db.Connection.Execute("UPDATE player SET club_id = NULL WHERE club_id = @club AND registered_position = 0", new { club });
+        // a squad well past the head count that triggers a top-up, and not one keeper in it: its
+        // keepers are re-registered as defenders, so the head count stays at the full squad
+        db.Connection.Execute("UPDATE player SET registered_position = 1 WHERE club_id = @club AND registered_position = 0", new { club });
         Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @club", new { club }) >= CareerGame.MinSquad);
 
         game.FillThinSquads(new DateOnly(Season + 1, 6, 30));

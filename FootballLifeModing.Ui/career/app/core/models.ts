@@ -1455,3 +1455,28 @@ export interface ClubRank {
 }
 
 export interface WorldOverviewView { leagues: WorldLeagueRow[]; ranking: ClubRank[]; you: ClubRank | null }
+
+/** The Transfer Centre: every move in the world in one window (CareerGame.TransferCentre.cs). */
+export interface TransferSide { id: number; name: string; nationId: number; country: string; confederation: string; leagueId: number | null; league: string | null }
+export interface TransferDeal {
+  id: number; date: string; playerId: number; player: string; position: string; line: string; age: number;
+  nation: string | null; nationId: number | null;
+  /** How your scouts read him: "68" for a man you know, "61–75" for one you do not. */
+  level: string; fee: number; type: 'Transfer' | 'Free' | 'Loan';
+  /** Null when he came as a free agent. */
+  from: TransferSide | null; to: TransferSide; yours: boolean; tags: string[];
+}
+export interface TransferFacet { key: string; name: string; deals: number }
+export interface TransferCentreView {
+  period: string; periodLabel: string; periods: { key: string; label: string }[]; window: string | null; daysLeft: number | null;
+  confederations: TransferFacet[]; countries: TransferFacet[]; leagues: TransferFacet[];
+  summary: { spent: number; paid: number; deals: number; loans: number; free: number; average: number; record: TransferDeal | null };
+  headlines: TransferDeal[];
+  rows: TransferDeal[]; total: number; page: number; pages: number; topFee: number;
+  byLeague: { id: number; name: string; spent: number }[];
+  net: { club: TransferSide; net: number }[];
+}
+export interface TransferCentreQuery {
+  period?: string; confederation?: string; country?: number; league?: number; type?: string; line?: string;
+  q?: string; mine?: boolean; sort?: string; asc?: boolean; page?: number;
+}

@@ -65,7 +65,7 @@ public sealed partial class CareerGame
         }
 
         var years = Cycle.YearsOf(competition);
-        foreach (var row in competition.Entry.Rows)
+        foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
         foreach (var place in row.Places.Where(p => p.Stage == stage.Id))
         foreach (var member in row.Members)
             for (var n = 0; n < Math.Max(1, place.Count); n++)

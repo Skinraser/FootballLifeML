@@ -1,0 +1,172 @@
+{
+  "country": 131,
+  "name": "St Lucia",
+  "researched": "2026-11-25",
+  "notes": [
+    "One-club league: only La Clery, St Lucia's 2026 CFU Club Shield entrant, is added so it can be imported; the rest of the SLFA SemiPro League (Premier / Tier I, 10 clubs) is not modelled. 2026 Premier clubs named in The Voice reports: La Clery, Vieux Fort South, Gros Islet, Dennery, Soufriere, Central Castries, Mabouya Valley, Anse La Raye, Vieux Fort North, Canaries.",
+    "La Clery 2025: 1st in the regular table (18 games, 38 pts), then won the play-offs: semi-final 2-1 v Canaries (6 Dec 2025), final 1-1, 4-3 pens v Vieux Fort South (13 Dec 2025) - https://rsssf.org/tabless/stlucia2025.html. 2026 season (3rd edition) still running: 6th with 22 pts in mid-November with two regular-season rounds left, outside the top-4 semi-final places - https://thevoiceslu.com/2026/11/teams-jostle-in-spfl-qualifiers-challenge/.",
+    "Current champion: La Clery (2025 SemiPro Premier League; also inaugural 2024 champions) - https://rsssf.org/tabless/stlucia2025.html, https://ground.news/article/la-clery-retain-premier-league-title-in-national-day-thriller.",
+    "2026 Shield qualification: as 2025 SemiPro Premier League champions (the Premier League winner represents St Lucia in the CFU Club Shield) - https://en.wikipedia.org/wiki/Saint_Lucia_SemiPro_Football_League. Shield 2026 (Trinidad): round 1 beat Roaring Lions (Anguilla) 2-1, 23 Jul 2026, Ato Boldon Stadium, Couva (Degazon 16' pen, 25'); round of 16 lost 0-2 to SV Robinhood (Suriname), 25 Jul 2026, Hasely Crawford Stadium, Port of Spain - out. In the 2025 Shield La Clery drew 1-1 with Real Rincon (St Romain) in Group A.",
+    "Squad: no published roster was found (Concacaf/CFU rosters, Soccerway and national-football-teams gave none). Players are those named in 2025-2026 CFU Club Shield reports, The Voice SPFL match reports and the Wikipedia St Lucia national-team squad (March 2026, club La Clery). Exact birth dates (Wikipedia): Devone St. Prix, Doneal Lionel, Mervin St. Romain, Malik St. Prix. Approximate (birth year 2000 placeholder; position FW for scorers, others \"?\" (unknown, spread over what the squad lacks on import)). Group-only players are written DF / MF / FW and the game spreads group-only players across the squad on import: Uhann Degazon, Yanic Noel, Baggio Edward, Sebastien Ribot, Erickson Magloire, Dante Frizz, Andrus Remy, Ronham Cooper, Johnathan Allen.",
+    "Name variants: Concacaf calls the Shield scorer 'Shaquille Degazon', the CFU report and The Voice 'Uhann Degazon' - taken as one player, filed as Uhann Degazon. 'Yanick Noel' (The Voice, Aug 2026) = Yanic Noel. Doneal Lionel is probably the 'Donil Lionel' named in the league's 2024 awards. Canius Sandiford (named in a survey as a La Clery national-team player) could not be confirmed on the current Wikipedia page or its 2026 revisions and is left out. Andrus Remy, Ronham Cooper and Johnathan Allen are confirmed only for 2025.",
+    "Kit: not added. A fan kit database lists a blue/black 2025 away kit; home colours not found."
+  ],
+  "leagues": [
+    {
+      "league": "SLFA SemiPro League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tabless/stlucia2025.html",
+        "https://en.wikipedia.org/wiki/Saint_Lucia_SemiPro_Football_League",
+        "https://thevoiceslu.com/2026/10/dennery-takes-command-as-new-spfl-premier-league-leaders/",
+        "https://thevoiceslu.com/2026/11/teams-jostle-in-spfl-qualifiers-challenge/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "La Clery Football League",
+          "short_name": "La Clery",
+          "sources": [
+            "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals",
+            "https://en.wikipedia.org/wiki/2026_CFU_Club_Shield",
+            "https://rsssf.org/tabless/stlucia2025.html"
+          ],
+          "players": [
+            {
+              "name": "Devone St. Prix",
+              "birth_date": "1997-09-01",
+              "nationality": "St Lucia",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Saint_Lucia_national_football_team",
+                "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/",
+                "https://thevoiceslu.com/2026/08/la-clery-dominates-in-spfl-challenge/"
+              ]
+            },
+            {
+              "name": "Doneal Lionel",
+              "birth_date": "1998-07-30",
+              "nationality": "St Lucia",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Saint_Lucia_national_football_team"
+              ]
+            },
+            {
+              "name": "Mervin St. Romain",
+              "birth_date": "2005-12-26",
+              "nationality": "St Lucia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Saint_Lucia_national_football_team",
+                "https://www.cfufootball.org/cfu-club-shield/news/sv-real-rincon-and-la-cleary-draw-1-1/",
+                "https://thevoiceslu.com/2026/08/la-clery-dominates-in-spfl-challenge/"
+              ]
+            },
+            {
+              "name": "Malik St. Prix",
+              "birth_date": "1995-07-17",
+              "nationality": "St Lucia",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Malik_St._Prix",
+                "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/"
+              ]
+            },
+            {
+              "name": "Uhann Degazon",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+                "https://thevoiceslu.com/2026/11/the-excitement-of-the-spfl/"
+              ]
+            },
+            {
+              "name": "Yanic Noel",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://thevoiceslu.com/2026/08/la-clery-dominates-in-spfl-challenge/",
+                "https://thevoiceslu.com/2026/09/vf-south-tops-spfl-points-table/",
+                "https://thevoiceslu.com/2026/08/tough-contest-in-spfl-challenge/"
+              ]
+            },
+            {
+              "name": "Baggio Edward",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/",
+                "https://thevoiceslu.com/2026/08/la-clery-dominates-in-spfl-challenge/"
+              ]
+            },
+            {
+              "name": "Sebastien Ribot",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://thevoiceslu.com/2026/10/dennery-takes-command-as-new-spfl-premier-league-leaders/"
+              ]
+            },
+            {
+              "name": "Erickson Magloire",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "?",
+              "sources": [
+                "https://thevoiceslu.com/2026/08/la-clery-dominates-in-spfl-challenge/"
+              ]
+            },
+            {
+              "name": "Dante Frizz",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "?",
+              "sources": [
+                "https://www.cfufootball.org/cfu-club-shield/news/la-clery-fc-defeat-roaring-lions-to-reach-the-cfu-club-shield-round-of-16/"
+              ]
+            },
+            {
+              "name": "Andrus Remy",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://thevoiceslu.com/2025/07/la-clery-to-compete-in-cfu-club-shield-challenge/",
+                "https://slusemiprofootball.com/?p=220"
+              ]
+            },
+            {
+              "name": "Ronham Cooper",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "?",
+              "sources": [
+                "https://www.cfufootball.org/cfu-club-shield/news/sv-real-rincon-and-la-cleary-draw-1-1/"
+              ]
+            },
+            {
+              "name": "Johnathan Allen",
+              "birth_date": "2000",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://thevoiceslu.com/2025/09/la-clery-dominates-gros-islet-in-spfl-clash/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     "SuperSport Druga NL (3rd level) 2026-27 has 16 clubs, all in the database's Croatian Third League. The database also lists HNK Đakovo Croatia and NK Lokomotiva Rijeka there, but neither plays in the 2026-27 Druga NL (left as is).",
     "Druga NL squad additions (NK Koprivnica, NK Uljanik Pula, NK Slavonija Požega) come from the HNS semafor club pages (official 2026/27 registrations with SuperSport Druga NL appearances, as of 27 Oct 2026) and the semafor player pages (full birth dates, birthplaces). Included: registered goalkeepers and outfield players with at least 2 league appearances or 90 minutes (plus Lovro Černušak and Jakov Matoković, 45 min each, at Požega). Left out as fringe (1 short appearance or none): Koprivnica's Matija Kovač; Uljanik's Roko Anić, Paul Antić, Toni Brajković, Mateo Maras, Mutari Momoh, Petar Grgić; Požega's Patrik Čakalić, Josip Gašparović, Mihael Kapraljević, Roko Raguž, Donnat Tomas.",
     "Many of these players are dual-registered/loaned youngsters whose parent club the database already has (Koprivnica: NK Slaven Belupo; Uljanik: NK Istra 1961) or are listed at old clubs. They are given with the database's exact name and birth date, so the review screen offers to move them; reject them to keep them at the parent club. Names follow the database where it differs from semafor (Joseph Calusic = semafor 'Joseph Anthony Calusic'; Lovro Loncaric = 'Lovro Lončarić'). For these, position/nationality/height are the database's.",
-    "Approximate values (semafor marks only goalkeeper v outfield player): positions are CMF placeholders for Romeo Matić (NK Koprivnica), Noa Berić (NK Uljanik Pula), Marino Mihočević (NK Uljanik Pula), Andrej Pekica (NK Uljanik Pula), Teo Žiković (NK Uljanik Pula), Lovro Černušak (NK Slavonija Požega), Jakov Matoković (NK Slavonija Požega), Matej Perić (NK Slavonija Požega), Luka Romić (NK Slavonija Požega), Sebastian Šokić (NK Slavonija Požega). Nationality is assumed Croatia for new players born in Croatia, and for Romeo Matić (born Bad Nauheim, Germany: nationality uncertain). Birth dates are all exact (semafor).",
+    "Approximate values (semafor marks only goalkeeper v outfield player): positions are unknown, written \"?\" (spread over what the squad lacks on import), for Romeo Matić (NK Koprivnica), Noa Berić (NK Uljanik Pula), Marino Mihočević (NK Uljanik Pula), Andrej Pekica (NK Uljanik Pula), Teo Žiković (NK Uljanik Pula), Lovro Černušak (NK Slavonija Požega), Jakov Matoković (NK Slavonija Požega), Matej Perić (NK Slavonija Požega), Luka Romić (NK Slavonija Požega), Sebastian Šokić (NK Slavonija Požega). Nationality is assumed Croatia for new players born in Croatia, and for Romeo Matić (born Bad Nauheim, Germany: nationality uncertain). Birth dates are all exact (semafor).",
     "Teo Žiković (Uljanik, semafor born 2008-02-05) is added as new; the database has a Teo Žiković born 2006-06-14 at NK Istra 1961 which may be the same person with a wrong birth date.",
     "Database players at these clubs who are not on their 2026/27 semafor registrations (probably left): NK Koprivnica: Luka Liklin, Hrvoje Kudumija, Lovro Lazar, Filip Štritar, Ivan Vrkić, Mihael Perić (Jakov Krstanović is registered but semafor lists him now at NK Podravina). NK Uljanik Pula: Ivan Giljanović, Daniel Duvnjak, David Terlević (Marko Cukon now NK Buje, Loren Maružin now NK Pazinka-Pazin, after early-season games). NK Slavonija Požega: Ivan Petković, Lovro Matoš."
   ],
@@ -483,7 +483,7 @@
               "name": "Romeo Matić",
               "birth_date": "2005-10-31",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/1224164/romeo-matic/",
                 "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
@@ -622,7 +622,7 @@
               "name": "Noa Berić",
               "birth_date": "2008-03-18",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/395636/noa-beric/",
                 "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
@@ -665,7 +665,7 @@
               "name": "Marino Mihočević",
               "birth_date": "2007-10-27",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/418043/marino-mihocevic/",
                 "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
@@ -686,7 +686,7 @@
               "name": "Andrej Pekica",
               "birth_date": "2008-03-12",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/420138/andrej-pekica/",
                 "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
@@ -762,7 +762,7 @@
               "name": "Teo Žiković",
               "birth_date": "2008-02-05",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/389522/teo-zikovic/",
                 "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
@@ -811,7 +811,7 @@
               "name": "Lovro Černušak",
               "birth_date": "2009-03-21",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/432396/lovro-cernusak/",
                 "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
@@ -832,7 +832,7 @@
               "name": "Jakov Matoković",
               "birth_date": "2009-12-21",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/419742/jakov-matokovic/",
                 "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
@@ -842,7 +842,7 @@
               "name": "Matej Perić",
               "birth_date": "2006-01-23",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/378899/matej-peric/",
                 "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
@@ -863,7 +863,7 @@
               "name": "Luka Romić",
               "birth_date": "2007-04-27",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/398707/luka-romic/",
                 "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
@@ -873,7 +873,7 @@
               "name": "Sebastian Šokić",
               "birth_date": "2007-12-15",
               "nationality": "Croatia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://semafor.hns.family/igraci/445449/sebastian-sokic/",
                 "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"

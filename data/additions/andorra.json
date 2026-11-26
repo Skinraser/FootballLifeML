@@ -10,7 +10,7 @@
     "Most players of both new clubs are already in the database (same name and birth date), mostly as free agents, so they show as 'exists already' and won't be re-added; names were matched to the database's spellings on purpose. After accepting the clubs, move them by hand: free agents Josep Gomes, Eric Vales, Cucu (= Ricard Fernández), Joel Ferreira, Ivan Guzmán, Antoine Lemarié, Rafa Palao, Franco de Jesús to Casa de Portugal; Alejandro Carranza, Alexandre Alfaiate, Miguel Gonçalves, Emili García, Chema (Chema Ramírez), Bruno Caballero (listed by Flashscore as Sebastián Santos), Alan Arreola, Gianni Giglio, Alejandro Huerta, Xexi, Emanuel Balentín, Roberto Gomes, Sergio Moreno, Arlan Kadima (Arlan Mpata), Àlex Rente, Daniel Rojas, Leonardo Salguero, Aarón Sánchez, Fábio Serra to Sporting Escaldes.",
     "Players listed at other database clubs who moved to Casa de Portugal in 2026: Alex Jauregui, Jordi Betriu (from F.C. Ordino), Guille Torres (from Inter Club d'Escaldes), Álex Ruiz (from Fútbol Club Santa Coloma), Reinaldo Ahumada (from Mavlon FC Andorra), Manuel Tutu (database has him at H. Alicante). Sporting Escaldes: Jota Luz (João Luz) from F.C. Ordino.",
     "Monsif Khttar: the database has a Monsif Khttar born 1999-09-07 at Chieti (Italy); Flashscore gives 09.07.1999, so this may be the same player with day and month swapped. He is added as new; reject him if he's the same.",
-    "Positions: Flashscore only gives GK/defender/midfielder/forward; for players already in the database their registered position was used, otherwise defender = CB, midfielder = CMF, forward = CF. Nationalities are Flashscore's flag country, or the database's for players already in it.",
+    "Positions: Flashscore only gives GK/defender/midfielder/forward; for players already in the database their registered position was used, otherwise group-only players are written DF/MF/FW and spread across the squad by the game on import. Nationalities are Flashscore's flag country, or the database's for players already in it.",
     "No club has fewer than 16 players in the database, so no squad additions.",
     "Size: 10 clubs, the usual size (10 every season since 2023-24, 8 before). 2026-27 line-up: the 8 database clubs other than UE Santa Coloma, plus CE Casa de Portugal (promoted champions) and Sporting Club d'Escaldes (took UE Santa Coloma's place after its administrative relegation, confirmed by the FAF appeals committee in Aug 2026, before the season). Confirmed by futboltotal's 2026/27 table and alto.ad/Wikipedia. CF Esperança stayed up via the promotion/relegation play-off.",
     "APPROXIMATE: Sporting Escaldes GK Rúben Gonçalves (placeholder year 2000, nationality Portugal from the name) and defender Aiman Serrokh (placeholder year 2000, nationality Spain as a placeholder): no birth dates or nationalities found.",
@@ -82,7 +82,7 @@
               "name": "Adrià Cosialls",
               "birth_date": "2001-01-30",
               "nationality": "Spain",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/cosialls-adria/MahVHxpk/"
               ]
@@ -91,7 +91,7 @@
               "name": "Àlex Gelabert",
               "birth_date": "2008-04-20",
               "nationality": "Andorra",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/gelabert-alex/zoPPM4Ji/"
               ]
@@ -100,7 +100,7 @@
               "name": "Sergio Sánchez",
               "birth_date": "2003-03-20",
               "nationality": "Spain",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/garcia-sanchez-sergio/n9lFrAMT/"
               ]
@@ -136,7 +136,7 @@
               "name": "Emilio Tame",
               "birth_date": "2004-11-09",
               "nationality": "Mexico",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.flashscore.com/player/tame-emilio/0K8Iq0zB/"
               ]
@@ -192,7 +192,7 @@
               "name": "Diego Messoussi",
               "birth_date": "2003-07-20",
               "nationality": "Spain",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.flashscore.com/player/guerrero-diego/nZJNYpIG/"
               ]
@@ -201,7 +201,7 @@
               "name": "Monsif Khttar",
               "birth_date": "1999-07-09",
               "nationality": "Morocco",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.flashscore.com/player/monsif-khttar/xM3eblW3/"
               ]
@@ -308,7 +308,7 @@
               "name": "Anuar Tame",
               "birth_date": "2007-07-10",
               "nationality": "Mexico",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/tame-anuar/4QG9VdPi/"
               ]
@@ -317,7 +317,7 @@
               "name": "Ezequiel Vargas",
               "birth_date": "1996-03-13",
               "nationality": "Argentina",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/vargas-ezequiel/jqIbG4No/"
               ]
@@ -461,7 +461,7 @@
               "name": "Aiman Serrokh",
               "birth_date": "2000",
               "nationality": "Spain",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/team/sporting-escaldes/Or1zrumM/squad/"
               ]

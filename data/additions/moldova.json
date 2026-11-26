@@ -5,12 +5,12 @@
   "notes": [
     "Super Liga 2026/27 (8): all clubs are in the database. FC Real Sireţi plays in the Super Liga but is in the database's 'Moldovan Liga 1 Group A' (15 players) - its squad additions are listed under the Super Liga. CSF Spartanii-Sportul is in the database's Super Liga but plays Liga 1 in 2026/27 (Soccerway shows a 'Sparta Selemet' in Liga 1, probably the same club).",
     "Liga 1 2026/27 (second pass, 2026-10-26): 11 clubs. FMF Group A: Vulturii Cutezători, Iskra Rîbniţa, FCM Ungheni, Zimbru-2, Univer Comrat, Spartanii-Sportul (Selemet); Group B: Oguz, Stăuceni, Făleşti, Naţional Ialoveni, Victoria (Ialoveni; the database's 'FC Victoria Chişinău'). All Liga 1 entries are filed under 'Moldovan Liga 1 Group A' (the database's Liga 1 groups are to be merged into it); 'Moldovan Liga 1 Group B' is left empty on purpose. FC Floreşti did NOT start the season: it told the FMF on ~1 Aug 2026 it would not play and was excluded from Liga 1 on 12 Aug 2026 (sent to the district championship) - it plays no Liga 1 match in 2026/27 and gets no additions; it stays in the database's Liga 1 list and should be moved out. Vulturii Cutezători and Naţional Ialoveni are missing from the database and are added with squads. Olimp Comrat and Sheriff-2 (database Liga 1) play Liga 2. CSF Spartanii-Sportul is in the database's Super Liga but plays Liga 1 (its additions are listed here).",
-    "Liga 1 squads were built from the FMF (COMET) match reports of all 54 Liga 1 matches played to 24 Oct 2026 (fmf.md/cdn/matches/...pdf: players who were on at least 2 match sheets), with birth dates, nationality and positions from BeSoccer player pages (besoccer.com) or, for players the database already has elsewhere, the database's own birth date (so the review screen offers a move). Left out for lack of a birth date: Bogdan Braga (GK), Alexandru Vrabii (Iskra); Nichita Lebedev (GK), Mihai Crivoi (Zimbru-2); Alexandru Grîu, Valeriu Ţurcanu (Vulturii); Victor Cuzin, Ştefan Onea, Valentin Iacovlev, Cristian Condurache, Răzvan Cărăruş, Dorin Donica (Stăuceni); Amir Shamasneh (Victoria); Andrei Axenti (Făleşti); Cristian Stancă, Augustin Chira, Vlad Angheluţă, Daniel Traista, Ibrahim Mahamane (Spartanii); Adrian Roman, Cezar Nicolai, Damian Balţean (Naţional). Overlaps with the Real Sireţi list above: Marin Stan (10 Liga 1 matches for Vulturii in 2026/27) and Nicolae Roizman (4 for Iskra) are also listed there - accept only one. Dan Pîslă is listed at Stăuceni (played for Vulturii earlier this season). Positions are from BeSoccer's position or squad group (Defender=CB, Midfielder=CMF, Striker=CF) and the FMF goalkeeper flag; the FMF report spelling of names was kept where it differs (e.g. Dmitri Maneacov).",
+    "Liga 1 squads were built from the FMF (COMET) match reports of all 54 Liga 1 matches played to 24 Oct 2026 (fmf.md/cdn/matches/...pdf: players who were on at least 2 match sheets), with birth dates, nationality and positions from BeSoccer player pages (besoccer.com) or, for players the database already has elsewhere, the database's own birth date (so the review screen offers a move). Left out for lack of a birth date: Bogdan Braga (GK), Alexandru Vrabii (Iskra); Nichita Lebedev (GK), Mihai Crivoi (Zimbru-2); Alexandru Grîu, Valeriu Ţurcanu (Vulturii); Victor Cuzin, Ştefan Onea, Valentin Iacovlev, Cristian Condurache, Răzvan Cărăruş, Dorin Donica (Stăuceni); Amir Shamasneh (Victoria); Andrei Axenti (Făleşti); Cristian Stancă, Augustin Chira, Vlad Angheluţă, Daniel Traista, Ibrahim Mahamane (Spartanii); Adrian Roman, Cezar Nicolai, Damian Balţean (Naţional). Overlaps with the Real Sireţi list above: Marin Stan (10 Liga 1 matches for Vulturii in 2026/27) and Nicolae Roizman (4 for Iskra) are also listed there - accept only one. Dan Pîslă is listed at Stăuceni (played for Vulturii earlier this season). Positions are from BeSoccer's position or squad group and the FMF goalkeeper flag; group-only players are written DF/MF/FW and spread across the squad by the game on import (players the database already has keep its position); the FMF report spelling of names was kept where it differs (e.g. Dmitri Maneacov).",
     "Liga 2 2026/27 is a single 15-club league (no Sud/Nord split); the database's 'Moldovan Liga 2 Sud' stands for it. Missing: FC Ţarigrad, Atletico Bălţi, Speranţa Drochia, Maiac Chirsova, CF Edineţ, EFA Visoca, Locomotiva Ocniţa, CMF Cahul, Steaua Nordului Izvoare - no squad source found, none added. Real Succes, Socol Copceac and FCM Ungheni-2 (database Liga 2 Sud) are not in Liga 2 2026/27. The Liga 2 clubs in the database all have fewer than 16 players; no squads were found.",
     "2026-10-27: applied. Liga 1 Groups A and B merged into one league 'Moldovan Liga 1' (database source name stays 'Moldovan Liga 1 Group A'); Real Sireţi moved to the Super Liga, Spartanii-Sportul to Liga 1; Floreşti, Olimp Comrat and Sheriff-2 left without a league.",
-    "2026-10-27: Sheriff-2 regulars on 5+ of 11 Liga 2 match sheets with no published birth date get an approximate year (2007, the squad's typical year) and, for outfield players, a placeholder position CMF (the sheets only mark goalkeepers); the user prefers real players with approximate data over leaving them out.",
+    "2026-10-27: Sheriff-2 regulars on 5+ of 11 Liga 2 match sheets with no published birth date get an approximate year (2007, the squad's typical year) and, for outfield players, the group-only position MF (the sheets only mark goalkeepers; the game spreads such players across the squad on import); the user prefers real players with approximate data over leaving them out.",
     "2026-11-03: Liga 2 2026/27 is one league of 15 clubs (FMF, Sofascore), played as a double round robin of 30 rounds from 18 Jul 2026. It isn't in the database yet: it is created as 'Moldovan Liga 2' with the first club accepted. Sheriff-2 (in the database's Liga 1, where it filled the 12th place) and Olimp Comrat (in no league) move into it, which leaves Liga 1 with its real 11 clubs (Group A 6, Group B 5). FC Floreşti stays out of every league: it was excluded in August 2026.",
-    "2026-11-03: Liga 2 squads come from the FMF match reports (COMET) of all 105 matches played to 31 Oct 2026: every player on at least 2 of a club's sheets, and a player on two clubs' sheets is listed under the one with more. Exact birth dates, positions, heights and feet come from Sofascore (for 14 players of Sheriff-2, Speranța Drochia and Olimp) or from the database's own player of the same name (39 players, listed so the review screen offers to move them; a few may be namesakes - check before moving). For the other ~300 players no birth date is published: they get an approximate year, the median of their club's known years kept between 1995 and 2003 (2007 for Sheriff-2). The sheets only mark goalkeepers, so outfield positions are approximate, from the shirt number most worn (2 RB, 3 LB, 4/5 CB, 6 DMF, 8 CMF, 10 AMF, 7/11 wingers, 9 CF) and, where that says nothing, CMF; every club is given at least six defenders and a striker from its regulars. Kits only for Speranța (red/teal) and Olimp (white/navy); Sofascore has none for the others. Club names: CSFCJT Atletico is FC Atletico Bălți, CF Maiak is CF Maiak Chirsova.",
+    "2026-11-03: Liga 2 squads come from the FMF match reports (COMET) of all 105 matches played to 31 Oct 2026: every player on at least 2 of a club's sheets, and a player on two clubs' sheets is listed under the one with more. Exact birth dates, positions, heights and feet come from Sofascore (for 14 players of Sheriff-2, Speranța Drochia and Olimp) or from the database's own player of the same name (39 players, listed so the review screen offers to move them; a few may be namesakes - check before moving). For the other ~300 players no birth date is published: they get an approximate year, the median of their club's known years kept between 1995 and 2003 (2007 for Sheriff-2). The sheets only mark goalkeepers, so outfield positions are approximate, from the shirt number most worn (2 RB, 3 LB, 6 DMF, 10 AMF, 7/11 wingers); a guess that only names a group (4/5 defender, 8 midfielder, 9 striker, or nothing) is written DF/MF/FW and spread across the squad by the game on import; every club is given at least six defenders and a striker from its regulars. Kits only for Speranța (red/teal) and Olimp (white/navy); Sofascore has none for the others. Club names: CSFCJT Atletico is FC Atletico Bălți, CF Maiak is CF Maiak Chirsova.",
     "2026-11-04: Liga 1 is kept at twelve (user's choice). Its real 2026/27 field is eleven (FMF Group A six; Group B six with FC Floreşti, excluded on 12 Aug 2026), and Sheriff-2, which used to fill the twelfth place, plays Liga 2. The place goes to EFA Visoca, the best club of 2025/26 Liga 2 not already in Liga 1 (2nd of the North group, 40 points; the winners Vulturii and Naţional are in Liga 1, the South's 2nd Real Succes withdrew). It plays Group B, where Floreşti was. Liga 2 is then fourteen in the database.",
     "FC Floreşti is in the database with eight players and no goalkeeper. Twelve made-up men fill it to twenty: they are marked generated, their birth years are approximate, and their ratings are estimated at the league's average."
   ],
@@ -61,7 +61,7 @@
               "name": "Stefan Burghiu",
               "birth_date": "1991-03-28",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/burghiu-stefan/6sv1Fuq5/"
               ]
@@ -70,7 +70,7 @@
               "name": "Nicolai Covalschi",
               "birth_date": "2004-04-17",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/covalschi-nicolai/63G9rtrU/"
               ]
@@ -79,7 +79,7 @@
               "name": "Evelin Pisica",
               "birth_date": "2007-08-05",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/pisica-evelin/lnnjVDTC/"
               ]
@@ -88,7 +88,7 @@
               "name": "Andrei Arabadji",
               "birth_date": "2003-12-08",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/arabadji-andrei/ULD0u1kT/"
               ]
@@ -97,7 +97,7 @@
               "name": "Artiom Bilinschii",
               "birth_date": "1996-11-19",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/bilinschii-artiom/vFWBoRf3/"
               ]
@@ -106,7 +106,7 @@
               "name": "Dumitru Bivol",
               "birth_date": "2001-10-03",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/bivol-dumitru/04iKH5j3/"
               ]
@@ -115,7 +115,7 @@
               "name": "Corneliu Cotogoi",
               "birth_date": "2001-06-23",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/cotogoi-corneliu/fgKqSozA/"
               ]
@@ -124,7 +124,7 @@
               "name": "Nichita Covali",
               "birth_date": "2002-09-07",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/covali-nichita/4YFGiDxp/"
               ]
@@ -133,7 +133,7 @@
               "name": "Daniel Lisu",
               "birth_date": "2002-04-02",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/lisu-daniel/rmizoxGA/"
               ]
@@ -142,7 +142,7 @@
               "name": "Lucian Radu",
               "birth_date": "2005-11-01",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/radu-lucian/8EJ5e975/"
               ]
@@ -151,7 +151,7 @@
               "name": "Nicolae Roizman",
               "birth_date": "2000-10-01",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/roizman-nicolae/UqYAYs4b/"
               ]
@@ -160,7 +160,7 @@
               "name": "Bogdan Rosca",
               "birth_date": "2008-06-02",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/rosca-bogdan/EPqDxzA8/"
               ]
@@ -169,7 +169,7 @@
               "name": "Andrei Rusnac",
               "birth_date": "1996-09-22",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/rusnac-andrei/dK0fON12/"
               ]
@@ -178,7 +178,7 @@
               "name": "Andrei Sosnovschi",
               "birth_date": "2006-02-02",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/sosnovschi-andrei/dtRqjeul/"
               ]
@@ -187,7 +187,7 @@
               "name": "Maxim Blajchin",
               "birth_date": "2001-08-28",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/blajchin-maxim/vXEbxVWn/"
               ]
@@ -196,7 +196,7 @@
               "name": "Antonii Casco",
               "birth_date": "2007-05-01",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/casco-antonii/8SvY7vuc/"
               ]
@@ -205,7 +205,7 @@
               "name": "Daniel Dosca",
               "birth_date": "2003-02-20",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/dosca-daniel/bRHAW1RR/"
               ]
@@ -214,7 +214,7 @@
               "name": "Marin Stan",
               "birth_date": "1997-07-30",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/stan-marin/tQshFUvb/"
               ]
@@ -278,7 +278,7 @@
               "name": "Constantin Burdujel",
               "birth_date": "1986-08-01",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/constantin-burdujel-3865219",
                 "https://fmf.md/cdn/matches/50661/CSF%20Spartanii-Sportul%20-%20Vulturii%20Cutezatori.pdf"
@@ -297,7 +297,7 @@
               "name": "Vladislav Satalchin",
               "birth_date": "1996-02-03",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/vladislav-satalchin-3808608",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -316,7 +316,7 @@
               "name": "Andrian Lașcu",
               "birth_date": "1987-10-09",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/andrian-lascu-3808662",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -326,7 +326,7 @@
               "name": "Cristian Obada",
               "birth_date": "1992-06-06",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://www.besoccer.com/player/cristian-obada-3808663",
@@ -346,7 +346,7 @@
               "name": "Florin Florea",
               "birth_date": "2009-05-17",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/florin-florea-3865175",
                 "https://fmf.md/cdn/matches/50655/Vulturii%20Cutezatori%20-%20FCM%20Ungheni.pdf"
@@ -374,7 +374,7 @@
               "name": "Vladimir Vasilevschi",
               "birth_date": "2000-02-20",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vladimir-vasilevschi-3865173",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -384,7 +384,7 @@
               "name": "Denis Secureanu",
               "birth_date": "2004-02-14",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/d-secureanu-3164489",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -394,7 +394,7 @@
               "name": "Dionisie Lencauțan",
               "birth_date": "2008-03-08",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/dionisie-lencautan-3808665",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -422,7 +422,7 @@
               "name": "Veaceslav Beștanco",
               "birth_date": "2004-10-19",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/veaceslav-bestanco-3808664",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -463,7 +463,7 @@
               "name": "Andrei Prepeliță",
               "birth_date": "1989-07-24",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/andrei-prepeli-580190",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -473,7 +473,7 @@
               "name": "Fiodor Trofim",
               "birth_date": "1986-06-14",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/fiodor-trofim-3538183",
                 "https://fmf.md/cdn/matches/50686/FC%20Na%C8%9Bional%20Ialoveni%20-%20FC%20Oguz.pdf"
@@ -483,7 +483,7 @@
               "name": "Iaroslav Strungaru",
               "birth_date": "2005-08-14",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/iaroslav-strungaru-3808601",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -516,7 +516,7 @@
               "name": "Alex Graur",
               "birth_date": "2006-08-13",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/alex-graur-3808603",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -526,7 +526,7 @@
               "name": "Dan Covali",
               "birth_date": "2000-10-16",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/d-covali-3412858",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -536,7 +536,7 @@
               "name": "Daniel Blendarencu",
               "birth_date": "2009-12-15",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/daniel-blendarencu-3865183",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -546,7 +546,7 @@
               "name": "Gheorghe Vacarciuc",
               "birth_date": "1996-05-23",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/gheorghe-vacarciuc-3865185",
                 "https://fmf.md/cdn/matches/50701/FC%20Oguz%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -556,7 +556,7 @@
               "name": "Marius Crețu",
               "birth_date": "2006-12-24",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/marius-cretu-3808606",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -566,7 +566,7 @@
               "name": "Maxim Musteață",
               "birth_date": "2007-03-28",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/maxim-musteata-3865186",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -576,7 +576,7 @@
               "name": "Nicolae Solomon",
               "birth_date": "2009-06-27",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/nicolae-solomon-3865182",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -586,7 +586,7 @@
               "name": "Veaceslav Guțanu",
               "birth_date": "2009-05-16",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/veaceslav-gutanu-3865184",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -596,7 +596,7 @@
               "name": "Vitalie Tonu",
               "birth_date": "1988-03-15",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/v-tonu-661624",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -639,7 +639,7 @@
               "name": "Adrian Rusu",
               "birth_date": "2001-12-07",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/a-rusu-3412861",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -649,7 +649,7 @@
               "name": "Andrian Dodan",
               "birth_date": "2007-12-22",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/andrian-dodan-3808604",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -659,7 +659,7 @@
               "name": "Constantin-Iuliu Cebotari",
               "birth_date": "1996-07-22",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/c-cebotari-3391692",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -669,7 +669,7 @@
               "name": "Daniel Motelică",
               "birth_date": "2009-12-17",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/daniel-motilica-3865217",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -679,7 +679,7 @@
               "name": "Maxim Roman",
               "birth_date": "2008-10-11",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/maxim-roman-3808794",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -689,7 +689,7 @@
               "name": "Vladislav Melnicenco",
               "birth_date": "2007-04-01",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/vladislav-melnicenco-3808654",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -728,7 +728,7 @@
               "name": "Dominic Moroi",
               "birth_date": "2006-06-27",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/d-moroi-3327741",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -738,7 +738,7 @@
               "name": "Gabriel Ursu",
               "birth_date": "2006-04-16",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/g-ursu-3606704",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -748,7 +748,7 @@
               "name": "Marius Carchilan",
               "birth_date": "2007-09-11",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/marius-carchilan-3865205",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -758,7 +758,7 @@
               "name": "Gleb Pavlov",
               "birth_date": "2007-04-15",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/gleb-pavlov-3808704",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -768,7 +768,7 @@
               "name": "Mihail Badan",
               "birth_date": "2007-10-06",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/mihail-badan-3865204",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -778,7 +778,7 @@
               "name": "Nichita Sandețchi",
               "birth_date": "2005-05-14",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 186,
               "sources": [
                 "https://www.besoccer.com/player/n-sandetchi-3244900"
@@ -815,7 +815,7 @@
               "name": "Ryan Matheus",
               "birth_date": "2003-06-16",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ryan-matheus-3274176",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -852,7 +852,7 @@
               "name": "Thiago Lacerda",
               "birth_date": "2004-01-22",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "foot": "Right",
               "sources": [
@@ -901,7 +901,7 @@
               "name": "Ilia Pavlov",
               "birth_date": "2001-02-26",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/i-pavlov-3391874",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -920,7 +920,7 @@
               "name": "Adrian Enache",
               "birth_date": "2005-12-23",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/adrian-enache-3808652",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -930,7 +930,7 @@
               "name": "Artiom Sigal",
               "birth_date": "2005-05-25",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/artiom-sigal-3865178",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -940,7 +940,7 @@
               "name": "Sergiu Babin",
               "birth_date": "2007-10-18",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/s-babin-3695900",
                 "https://fmf.md/cdn/matches/50645/FCM%20Ungheni%20-%20CF%20Univer.pdf"
@@ -962,7 +962,7 @@
               "name": "Artiom Zvezdenco",
               "birth_date": "2009-05-31",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/artiom-zvezdenco-3865176",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -972,7 +972,7 @@
               "name": "Bogdan Placinta",
               "birth_date": "2010-01-23",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/bogdan-placinta-3865177",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -982,7 +982,7 @@
               "name": "Denis Vatavu",
               "birth_date": "1996-09-01",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/d-vatavu-3502034",
                 "https://fmf.md/cdn/matches/50670/FCM%20Ungheni%20-%20Vulturii%20Cutezatori.pdf"
@@ -1021,7 +1021,7 @@
               "name": "Bogdan Puiu",
               "birth_date": "2008-09-22",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/bogdan-puiu-3625543",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1031,7 +1031,7 @@
               "name": "Ilie Negru",
               "birth_date": "2007-09-16",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "foot": "Right",
               "sources": [
@@ -1043,7 +1043,7 @@
               "name": "Ion Ciorbă",
               "birth_date": "2008-09-17",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/ion-ciorba-3865197",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1053,7 +1053,7 @@
               "name": "Matei Perciun",
               "birth_date": "2009-10-28",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/matei-perciun-3876030",
                 "https://fmf.md/cdn/matches/50664/FCM%20Ungheni%20-%20Zimbru-2.pdf"
@@ -1063,7 +1063,7 @@
               "name": "Sergiu Ungureanu",
               "birth_date": "2007-10-08",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "height": 188,
               "foot": "Right",
               "sources": [
@@ -1075,7 +1075,7 @@
               "name": "Sorin Lipca",
               "birth_date": "2008-01-21",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/s-lipcha-3601085",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1085,7 +1085,7 @@
               "name": "Alexandru Robu",
               "birth_date": "2008-08-02",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/alexandru-robu-3801644",
                 "https://fmf.md/cdn/matches/50666/Zimbru-2%20-%20Vulturii%20Cutezatori.pdf"
@@ -1095,7 +1095,7 @@
               "name": "Arsenii Dașcenco",
               "birth_date": "2008-03-06",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/arsenii-dascenco-3865199",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1105,7 +1105,7 @@
               "name": "Artemii Mura",
               "birth_date": "2008-09-04",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/a-mura-3762355",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1115,7 +1115,7 @@
               "name": "Bogdan Butucel",
               "birth_date": "2008-04-25",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/bogdan-butucel-3865198",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1125,7 +1125,7 @@
               "name": "Cristian Martin",
               "birth_date": "2004-12-22",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Left",
               "sources": [
                 "https://www.besoccer.com/player/c-martin-3412846",
@@ -1136,7 +1136,7 @@
               "name": "Ion Prisacari",
               "birth_date": "2008-01-12",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ion-prisacari-3625549",
                 "https://fmf.md/cdn/matches/50644/Zimbru-2%20-%20FC%20Iskra.pdf"
@@ -1146,7 +1146,7 @@
               "name": "Macar Obrejan",
               "birth_date": "2007-07-17",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "foot": "Right",
               "sources": [
@@ -1158,7 +1158,7 @@
               "name": "Marc Andronic",
               "birth_date": "2007-06-23",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/m-andronic-3695899",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1168,7 +1168,7 @@
               "name": "Sebastian Suruceanu",
               "birth_date": "2008-01-25",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "foot": "Right",
               "sources": [
@@ -1180,7 +1180,7 @@
               "name": "Sergiu Lungu",
               "birth_date": "2007-03-15",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/sergiu-lungu-3865200",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1199,7 +1199,7 @@
               "name": "Daniil Prohnițchi",
               "birth_date": "2007-11-14",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/daniil-prohnitchi-3865202",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1209,7 +1209,7 @@
               "name": "Maxim Spînu",
               "birth_date": "2008-02-08",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/maxim-spinu-3865201",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1219,7 +1219,7 @@
               "name": "Nichita Caragheorghi",
               "birth_date": "2007-10-04",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/nichita-caragheorghi-3276273",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1238,7 +1238,7 @@
               "name": "Tamer Wati",
               "birth_date": "2008-03-06",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/tamer-wati-3625556",
                 "https://fmf.md/cdn/matches/50669/Zimbru-2%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1286,7 +1286,7 @@
               "name": "Dmitri Gaidarji",
               "birth_date": "1995-03-01",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/d-gaydarzhin-903509",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1305,7 +1305,7 @@
               "name": "Stanislav Cavlac",
               "birth_date": "2006-09-04",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/stanislav-cavlac-3808831",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1345,7 +1345,7 @@
               "name": "Adrian Josu",
               "birth_date": "2006-08-11",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/a-josu-3804821",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1355,7 +1355,7 @@
               "name": "Alexandr Gheorghiev",
               "birth_date": "2005-08-18",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/alexandr-gheorghiev-3808830",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1365,7 +1365,7 @@
               "name": "Cătălin Achiruș",
               "birth_date": "2004-06-27",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/c-achirus-3391719",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1375,7 +1375,7 @@
               "name": "Dmitri Dragni",
               "birth_date": "2005-08-10",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/dmitri-dragni-3808824",
                 "https://fmf.md/cdn/matches/50668/CF%20Univer%20-%20FC%20Iskra.pdf"
@@ -1385,7 +1385,7 @@
               "name": "Ilia Peni",
               "birth_date": "2007-07-30",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ilia-peni-3865203",
                 "https://fmf.md/cdn/matches/50652/CSF%20Spartanii-Sportul%20-%20CF%20Univer.pdf"
@@ -1395,7 +1395,7 @@
               "name": "Mihail Botnarenco",
               "birth_date": "1998-11-04",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Right",
               "sources": [
                 "https://www.besoccer.com/player/m-botnarenco-3272674",
@@ -1426,7 +1426,7 @@
               "name": "Iuri Stancev",
               "birth_date": "2001-10-30",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "foot": "Right",
               "sources": [
@@ -1438,7 +1438,7 @@
               "name": "Roman Iavian",
               "birth_date": "2006-07-01",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "foot": "Right",
               "sources": [
@@ -1469,7 +1469,7 @@
               "name": "Cristian Dodon",
               "birth_date": "2006-04-05",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/cristian-dodon-3865193",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1479,7 +1479,7 @@
               "name": "Ghenadie Ursu",
               "birth_date": "2008-03-19",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/ghenadie-ursu-3865195",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1489,7 +1489,7 @@
               "name": "Gheorghe Ursu",
               "birth_date": "2007-08-06",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/gheorghe-ursu-3808657",
                 "https://fmf.md/cdn/matches/50661/CSF%20Spartanii-Sportul%20-%20Vulturii%20Cutezatori.pdf"
@@ -1499,7 +1499,7 @@
               "name": "Mihail Coadă",
               "birth_date": "2007-12-03",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/mihail-coada-3865194",
                 "https://fmf.md/cdn/matches/50647/C%20Iskra%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1509,7 +1509,7 @@
               "name": "Vladimir Andronic",
               "birth_date": "2010-07-27",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/vladimir-andronic-3876026",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1519,7 +1519,7 @@
               "name": "Alexei Pasecinic",
               "birth_date": "2007-02-16",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/alexei-pasecinic-3808658",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1529,7 +1529,7 @@
               "name": "Andrei Nicolaenco",
               "birth_date": "2007-01-12",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/andrei-nicolaenco-3865189",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1539,7 +1539,7 @@
               "name": "Andrei Timuș",
               "birth_date": "2007-01-31",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/andrei-timus-3865190",
                 "https://fmf.md/cdn/matches/50657/FCM%20Ungheni%20-%20CSF%20Spartanii-Sportul.pdf"
@@ -1549,7 +1549,7 @@
               "name": "Cristian Roșca",
               "birth_date": "2008-09-13",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/cristian-rosca-3865188",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1559,7 +1559,7 @@
               "name": "Cătălin Cebanu",
               "birth_date": "2006-10-21",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/catalin-cebanu-3865196",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1569,7 +1569,7 @@
               "name": "David Răileanu",
               "birth_date": "2006-02-09",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/david-raileanu-3865192",
                 "https://fmf.md/cdn/matches/50652/CSF%20Spartanii-Sportul%20-%20CF%20Univer.pdf"
@@ -1579,7 +1579,7 @@
               "name": "Ion Botnaru",
               "birth_date": "2006-08-04",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ion-botnaru-3808653",
                 "https://fmf.md/cdn/matches/50661/CSF%20Spartanii-Sportul%20-%20Vulturii%20Cutezatori.pdf"
@@ -1589,7 +1589,7 @@
               "name": "Răzvan Chitic",
               "birth_date": "2009-09-04",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/razvan-chitic-3865187",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1599,7 +1599,7 @@
               "name": "Zachary Applewhaite",
               "birth_date": "2004-08-20",
               "nationality": "Barbados",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://www.besoccer.com/player/z-applewhite-3497137"
@@ -1630,7 +1630,7 @@
               "name": "Devonte Richards",
               "birth_date": "2002-09-27",
               "nationality": "Barbados",
-              "position": "CF",
+              "position": "FW",
               "height": 188,
               "sources": [
                 "https://www.besoccer.com/player/d-richards-863098",
@@ -1641,7 +1641,7 @@
               "name": "Lucian Pasat",
               "birth_date": "2007-11-19",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/lucian-pasat-3808655",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1660,7 +1660,7 @@
               "name": "Vasile Caraman",
               "birth_date": "2007-01-28",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/v-caraman-3795698",
                 "https://fmf.md/cdn/matches/50662/CSF%20Spartanii-Sportul%20-%20FC%20Iskra.pdf"
@@ -1698,7 +1698,7 @@
               "name": "Alexandr Șveț",
               "birth_date": "1982-10-29",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/alexandr-svet-3808800",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1708,7 +1708,7 @@
               "name": "Artiom Elțov",
               "birth_date": "2003-03-01",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/a-eltov-3562397",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1718,7 +1718,7 @@
               "name": "Artiom Turta",
               "birth_date": "1999-02-23",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/a-turta-3391696",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1728,7 +1728,7 @@
               "name": "Dmitri Popovici",
               "birth_date": "1983-08-05",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "foot": "Right",
               "sources": [
@@ -1778,7 +1778,7 @@
               "name": "Adrian Mîrza",
               "birth_date": "2005-09-09",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/a-mirza-3562348",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1797,7 +1797,7 @@
               "name": "Daniil Poian",
               "birth_date": "2002-09-26",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "foot": "Right",
               "sources": [
@@ -1827,7 +1827,7 @@
               "name": "Nichita Cedîrean",
               "birth_date": "2006-08-25",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/nikita-cedirean-3808829",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1837,7 +1837,7 @@
               "name": "Valentin Ceavdari",
               "birth_date": "2001-08-19",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/valentin-ceavdari-3808638",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -1932,7 +1932,7 @@
               "name": "Dumitru Ciobanu",
               "birth_date": "2004-04-01",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/d-ciobanu-3688850",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -1969,7 +1969,7 @@
               "name": "Claudiu Maciura",
               "birth_date": "2007-12-28",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/claudiu-maciura-3865180",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -1997,7 +1997,7 @@
               "name": "Ionuț Mîrzenco",
               "birth_date": "2008-05-15",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ionut-mirzenco-3865179",
                 "https://fmf.md/cdn/matches/50713/FC%20Stauceni%20-%20FC%20Na%C8%9Bional%20Ialoveni.pdf"
@@ -2007,7 +2007,7 @@
               "name": "Ivan Stoianov",
               "birth_date": "2005-08-05",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "foot": "Right",
               "sources": [
@@ -2019,7 +2019,7 @@
               "name": "Marius Mamaliga",
               "birth_date": "2006-02-01",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/m-mamaliga-3688853",
                 "https://fmf.md/cdn/matches/50697/FC%20F%C4%83le%C8%99ti%20-%20FC%20Stauceni.pdf"
@@ -2038,7 +2038,7 @@
               "name": "Vladislav Șopronco",
               "birth_date": "2009-04-24",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vladislav-sopronco-3865181",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2081,7 +2081,7 @@
               "name": "Dumitru Tonofrei",
               "birth_date": "1995-04-22",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/d-tonofrei-3436980",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2134,7 +2134,7 @@
               "name": "Anatol Sîma",
               "birth_date": "1986-09-24",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/anatol-sima-3865213",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2144,7 +2144,7 @@
               "name": "Cristian Bologa",
               "birth_date": "2006-07-01",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/c-bologa-3688868",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2154,7 +2154,7 @@
               "name": "Cristian Milea",
               "birth_date": "2007-04-01",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/c-milea-3688869",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2164,7 +2164,7 @@
               "name": "Denis Dumenico",
               "birth_date": "1996-05-07",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/d-dumenico-3391749",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2183,7 +2183,7 @@
               "name": "Vladimir Grăchilă",
               "birth_date": "2008-03-21",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vladimir-grachila-3865212",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2204,7 +2204,7 @@
               "name": "Daniel Găină",
               "birth_date": "2003-05-31",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/daniel-gaina-3808821",
                 "https://fmf.md/cdn/matches/50712/FC%20Stauceni%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2214,7 +2214,7 @@
               "name": "Robert Turava",
               "birth_date": "1985-11-14",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/r-turava-3391750",
                 "https://fmf.md/cdn/matches/50702/FC%20Victoria%20-%20FC%20F%C4%83le%C8%99ti.pdf"
@@ -2263,7 +2263,7 @@
               "name": "Daniil Sevcenco",
               "birth_date": "2007-06-01",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://www.besoccer.com/player/d-sevcenco-3688848",
@@ -2292,7 +2292,7 @@
               "name": "Andrei Bîrcă",
               "birth_date": "1994-05-29",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/a-birca-3412859",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2302,7 +2302,7 @@
               "name": "Aureliu Cojocaru",
               "birth_date": "2009-05-20",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/aureliu-cojocaru-3865208",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2321,7 +2321,7 @@
               "name": "Gleb Bucicov",
               "birth_date": "2005-07-26",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/g-bucicov-3762353",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2331,7 +2331,7 @@
               "name": "Ion Pahomea",
               "birth_date": "2003-04-17",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/ion-pahomea-3865223",
                 "https://fmf.md/cdn/matches/50710/FC%20Na%C8%9Bional%20Ialoveni%20-%20FC%20Victoria.pdf"
@@ -2341,7 +2341,7 @@
               "name": "Mihail Brînză",
               "birth_date": "2008-10-03",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/mihail-brinza-3865209",
                 "https://fmf.md/cdn/matches/50705/FC%20Stauceni%20-%20FC%20Victoria.pdf"
@@ -2351,7 +2351,7 @@
               "name": "Nicolae Chiriac",
               "birth_date": "1995-10-02",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/nicolae-chiriac-3865207",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2361,7 +2361,7 @@
               "name": "Nicolae Stegorescu",
               "birth_date": "2003-11-11",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "foot": "Right",
               "sources": [
@@ -2382,7 +2382,7 @@
               "name": "Sergiu Budeanu",
               "birth_date": "2002-08-18",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/s-budeanu-3391886",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2392,7 +2392,7 @@
               "name": "Toma Gîrbu",
               "birth_date": "1993-03-13",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/t-girbu-3412863",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2402,7 +2402,7 @@
               "name": "Vasile Luchian",
               "birth_date": "2006-01-23",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vasile-luchian-3865206",
                 "https://fmf.md/cdn/matches/50687/FC%20F%C4%83le%C8%99ti%20-%20FC%20Victoria.pdf"
@@ -2412,7 +2412,7 @@
               "name": "Vasile Sula",
               "birth_date": "1997-11-17",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vasile-sula-3865210",
                 "https://fmf.md/cdn/matches/50710/FC%20Na%C8%9Bional%20Ialoveni%20-%20FC%20Victoria.pdf"
@@ -2422,7 +2422,7 @@
               "name": "Vladislav Cuțu",
               "birth_date": "2008-07-03",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/vladislav-cutu-3865211",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2441,7 +2441,7 @@
               "name": "Eugen Sidorenco",
               "birth_date": "1989-03-19",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "foot": "Right",
               "sources": [
@@ -2453,7 +2453,7 @@
               "name": "Ion Veveriță",
               "birth_date": "2005-07-31",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/i-veverita-3412848",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2463,7 +2463,7 @@
               "name": "Luigi Ciobanu",
               "birth_date": "2008-04-23",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/luigi-ciobanu-3808822",
                 "https://fmf.md/cdn/matches/50715/FC%20Victoria%20-%20FC%20Oguz.pdf"
@@ -2549,7 +2549,7 @@
               "name": "Alexei Prodius",
               "birth_date": "2008-12-16",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/prodius-alexei/zqOyfcbO/",
                 "https://fmf.md/cdn/matches/50512/Sheriff-2%20-%20FC%20%C8%9Aarigrad.pdf"
@@ -2569,7 +2569,7 @@
               "name": "Denis Dzubetchi",
               "birth_date": "2007-07-03",
               "nationality": "Moldova",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.flashscore.com/player/dzubetchi-denis/OOSydRS9/",
                 "https://fmf.md/cdn/matches/50499/FC%20Congaz%20-%20Sheriff-2.pdf"
@@ -2646,7 +2646,7 @@
               "name": "Artiom Aftenii",
               "birth_date": "2009-12-14",
               "nationality": "Moldova",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.flashscore.com/player/afteni-artiom/IyLsPAoL/",
                 "https://fmf.md/cdn/matches/50512/Sheriff-2%20-%20FC%20%C8%9Aarigrad.pdf"
@@ -2673,7 +2673,7 @@
               "name": "Nichita Gherasimov",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2700,7 +2700,7 @@
               "name": "Vladislav Babaev",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2709,7 +2709,7 @@
               "name": "Timur Chirlan",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2718,7 +2718,7 @@
               "name": "Maxim Calașnicov",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2727,7 +2727,7 @@
               "name": "Serghei Voicov",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2736,7 +2736,7 @@
               "name": "Gleb Petcov",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2745,7 +2745,7 @@
               "name": "Vladimir Cecetchin",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2754,7 +2754,7 @@
               "name": "Vitali Dimov",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2763,7 +2763,7 @@
               "name": "Vasilii Agatiev",
               "birth_date": "2007",
               "nationality": "Moldova",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ]
@@ -2978,7 +2978,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -2987,7 +2987,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3023,7 +3023,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3032,7 +3032,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3041,7 +3041,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3050,7 +3050,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -3059,7 +3059,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3068,7 +3068,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3086,7 +3086,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3095,7 +3095,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3104,7 +3104,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3122,7 +3122,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3158,7 +3158,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             }
           ]
@@ -3207,7 +3207,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1998"
             },
             {
@@ -3234,7 +3234,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1998"
             },
             {
@@ -3270,7 +3270,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1998"
             },
             {
@@ -3288,7 +3288,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1998"
             },
             {
@@ -3306,7 +3306,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1998"
             },
             {
@@ -3315,7 +3315,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1998"
             },
             {
@@ -3324,7 +3324,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1998"
             },
             {
@@ -3342,7 +3342,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1998"
             },
             {
@@ -3351,7 +3351,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1998"
             },
             {
@@ -3378,7 +3378,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1998"
             },
             {
@@ -3396,7 +3396,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1998"
             },
             {
@@ -3414,7 +3414,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1998"
             },
             {
@@ -3451,7 +3451,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1997"
             },
             {
@@ -3496,7 +3496,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1997"
             },
             {
@@ -3514,7 +3514,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3523,7 +3523,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3550,7 +3550,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997"
             },
             {
@@ -3559,7 +3559,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997"
             },
             {
@@ -3577,7 +3577,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3604,7 +3604,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3640,7 +3640,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3649,7 +3649,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3658,7 +3658,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997"
             },
             {
@@ -3714,7 +3714,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002"
             },
             {
@@ -3741,7 +3741,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002"
             },
             {
@@ -3773,7 +3773,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002"
             },
             {
@@ -3800,7 +3800,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002"
             },
             {
@@ -3809,7 +3809,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002"
             },
             {
@@ -3857,7 +3857,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002"
             },
             {
@@ -3893,7 +3893,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002"
             },
             {
@@ -3902,7 +3902,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002"
             }
           ]
@@ -3939,7 +3939,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -3948,7 +3948,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3957,7 +3957,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -3966,7 +3966,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -3984,7 +3984,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -3993,7 +3993,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4002,7 +4002,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4020,7 +4020,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4029,7 +4029,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4047,7 +4047,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4065,7 +4065,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4074,7 +4074,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4083,7 +4083,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4092,7 +4092,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4119,7 +4119,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             }
           ]
@@ -4156,7 +4156,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -4165,7 +4165,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -4174,7 +4174,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4183,7 +4183,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4192,7 +4192,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4210,7 +4210,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4282,7 +4282,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -4291,7 +4291,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003"
             },
             {
@@ -4318,7 +4318,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4327,7 +4327,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003"
             },
             {
@@ -4336,7 +4336,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4345,7 +4345,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -4354,7 +4354,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4363,7 +4363,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003"
             },
             {
@@ -4372,7 +4372,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -4392,7 +4392,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             }
           ]
@@ -4420,7 +4420,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4438,7 +4438,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4447,7 +4447,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4456,7 +4456,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4465,7 +4465,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4474,7 +4474,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4483,7 +4483,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4501,7 +4501,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4510,7 +4510,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4564,7 +4564,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4573,7 +4573,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4591,7 +4591,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4618,7 +4618,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             }
           ]
@@ -4655,7 +4655,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4682,7 +4682,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4691,7 +4691,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4700,7 +4700,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4709,7 +4709,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4718,7 +4718,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4727,7 +4727,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4745,7 +4745,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4763,7 +4763,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4799,7 +4799,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4808,7 +4808,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4835,7 +4835,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4844,7 +4844,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4853,7 +4853,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4908,7 +4908,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4935,7 +4935,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -4953,7 +4953,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4962,7 +4962,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4971,7 +4971,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -4980,7 +4980,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -4989,7 +4989,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5007,7 +5007,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5016,7 +5016,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5025,7 +5025,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5070,7 +5070,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5088,7 +5088,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5097,7 +5097,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5106,7 +5106,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5133,7 +5133,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             }
           ]
@@ -5179,7 +5179,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5188,7 +5188,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5197,7 +5197,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5215,7 +5215,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5224,7 +5224,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5251,7 +5251,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5269,7 +5269,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5287,7 +5287,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5296,7 +5296,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5323,7 +5323,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5332,7 +5332,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5350,7 +5350,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5423,7 +5423,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5432,7 +5432,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5450,7 +5450,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5459,7 +5459,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5477,7 +5477,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5504,7 +5504,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5513,7 +5513,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5531,7 +5531,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5540,7 +5540,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5549,7 +5549,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5558,7 +5558,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5567,7 +5567,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5576,7 +5576,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5585,7 +5585,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5603,7 +5603,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5612,7 +5612,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5649,7 +5649,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5658,7 +5658,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1995"
             },
             {
@@ -5676,7 +5676,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1995"
             },
             {
@@ -5685,7 +5685,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5703,7 +5703,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5712,7 +5712,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5721,7 +5721,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1995"
             },
             {
@@ -5730,7 +5730,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1995"
             },
             {
@@ -5757,7 +5757,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5784,7 +5784,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1995"
             },
             {
@@ -5793,7 +5793,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1995"
             },
             {
@@ -5839,7 +5839,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5866,7 +5866,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5875,7 +5875,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5884,7 +5884,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5893,7 +5893,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5902,7 +5902,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5911,7 +5911,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -5929,7 +5929,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             },
             {
@@ -5947,7 +5947,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5956,7 +5956,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5974,7 +5974,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -5983,7 +5983,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1999"
             },
             {
@@ -6001,7 +6001,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1999"
             },
             {
@@ -6010,7 +6010,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1999"
             }
           ]
@@ -6085,7 +6085,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -6103,7 +6103,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             },
             {
@@ -6156,7 +6156,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -6174,7 +6174,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003"
             },
             {
@@ -6216,7 +6216,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -6225,7 +6225,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -6254,7 +6254,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -6292,7 +6292,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003"
             },
             {
@@ -6301,7 +6301,7 @@
               "sources": [
                 "https://fmf.md/home/competitii/masculin/liga-2-1782306996"
               ],
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003"
             }
           ]

@@ -49,15 +49,17 @@ One JSON file per country in `data/additions/` (`<country>.json`, snake_case key
 
 Squads list only real people who play for the club. A confirmed player whose exact birth date or
 position isn't published still goes in: his birth date is an approximate year (stored as approximate)
-and his position the best clue or CMF as a placeholder, with the file's notes saying which values are
-approximate.
+and his position the best clue, with the file's notes saying which values are approximate. A player
+whose source gives only his group (defender, midfielder, forward: Concacaf's rosters,
+national-football-teams.com, a match report) is written `"DF"`, `"MF"` or `"FW"`, never a guessed
+CB, CMF or CF.
 
 `PLAYER` is:
 
 ```jsonc
 { "name": "Juan Pérez", "birth_date": "2001-03-14",    // or "2001" when only the year is known
   "nationality": "Spain",                                // the name as in data/nations.csv
-  "position": "CB",                                      // GK CB LB RB DMF CMF LMF RMF AMF LWF RWF SS CF
+  "position": "CB",                                      // GK CB LB RB DMF CMF LMF RMF AMF LWF RWF SS CF, or DF MF FW
   "other_positions": [ "RB" ], "height": 185, "foot": "Right",
   "sources": [ "https://…" ] }
 ```
@@ -102,6 +104,15 @@ players under `"players"` instead of leagues:
   first team, a promoted club's players still at their old club), the screen says where, and
   picking them moves them to the club once it's in the database. A move is an ordinary logged
   edit, so it shows on the Changes screen and can be undone there.
+- **Group-only positions** (`DF`, `MF`, `FW`) are spread across the club's squad when it comes in
+  (`PositionSpread`). The positions a squad of about 25 needs (four centre-backs, two of each
+  full-back, three central, two defensive and two attacking midfielders, one of each wide midfielder,
+  three centre-forwards and two of each winger), less those its sourced players already fill, go first.
+  A known foot sends a player to his side, and a known height of 184 or more to the centre. Each also
+  gets the positions next to his main one as second-best (a spread left-back can play CB and LMF). The
+  same squad always gets the same positions. Players accepted before this rule, when a file still wrote
+  CB, CMF or CF for a group, are spread the same way once their file says DF, MF or FW. This happens
+  when the Additions screen loads, once per player, unless his position has been edited since.
 - **Ratings:** added players get abilities from `PlayerEstimate`, shaped by their position and set
   so their level is their league's average from rated players, or a default by level. Younger and
   older players come out a little lower. They're marked **Ratings are estimated** and can be edited

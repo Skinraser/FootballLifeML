@@ -3,7 +3,7 @@
  "name": "Djibouti",
  "researched": "2026-10-26",
  "notes": [
-  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines only, so group-only players are written DF/MF/FW and spread across the squad by the game on import.",
   "Latest known season on GSA is 2025/26 (10 clubs). Missing from the database: FC Arta, FC Obock and AS JJ Sapeur Pompier; no squads found for them (0-1 players), so they are not added.",
   "Squad additions use GSA's 2025/26 squads (no 2026/27 squads published yet).",
   "Level 2 is not in the database: skipped."
@@ -55,7 +55,7 @@
        "name": "Youssouf Batio",
        "birth_date": "1992",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/youssouf-batio/66543/"
        ]
@@ -64,7 +64,7 @@
        "name": "Ali Youssouf",
        "birth_date": "1995",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ali-youssouf/173569/"
        ]
@@ -73,7 +73,7 @@
        "name": "Moussa Araita",
        "birth_date": "1997",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/moussa-araita/482218/"
        ]
@@ -82,7 +82,7 @@
        "name": "Yabeh Siad",
        "birth_date": "1998",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/yabeh-siad/335102/"
        ]
@@ -91,7 +91,7 @@
        "name": "Idriss Houmed",
        "birth_date": "1997",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/idriss-houmed/559589/"
        ]
@@ -100,7 +100,7 @@
        "name": "Mohamed Said",
        "birth_date": "2006",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-said/7957923/"
        ]
@@ -109,7 +109,7 @@
        "name": "Saleh Bourhan",
        "birth_date": "1997",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/saleh-bourhan/340126/"
        ]
@@ -118,7 +118,7 @@
        "name": "Yonis Moussa",
        "birth_date": "1997",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/yonis-moussa/335105/"
        ]
@@ -127,7 +127,7 @@
        "name": "Hamza Abdi",
        "birth_date": "1992",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/hamza-abdi/94405/"
        ]
@@ -136,7 +136,7 @@
        "name": "Mohamed Salem",
        "birth_date": "1998",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-salem/173574/"
        ]
@@ -145,7 +145,7 @@
        "name": "Mohamed Hassan",
        "birth_date": "2002",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-hassan/8141636/"
        ]
@@ -154,7 +154,7 @@
        "name": "Abdillahi Youssouf",
        "birth_date": "2003",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdillahi-youssouf/552761/"
        ]
@@ -171,7 +171,7 @@
        "name": "Gilles N'Guessan",
        "birth_date": "1992",
        "nationality": "Côte d'Ivoire",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/gilles-nguessan/235792/"
        ]
@@ -180,7 +180,7 @@
        "name": "Alexandre Song",
        "birth_date": "1987",
        "nationality": "Cameroon",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/alexandre-song/860/"
        ]
@@ -189,7 +189,7 @@
        "name": "Ahmed Mohamed",
        "birth_date": "1991",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ahmed-mohamed/238113/"
        ]
@@ -198,7 +198,7 @@
        "name": "Mogueh Idriss",
        "birth_date": "2000",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mogueh-idriss/335099/"
        ]
@@ -207,7 +207,7 @@
        "name": "Omar Mohamed",
        "birth_date": "2003",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/omar-mohamed/8043129/"
        ]
@@ -216,7 +216,7 @@
        "name": "Abdichakour Ibrahim",
        "birth_date": "2004",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdichakour-ibrahim/8042333/"
        ]
@@ -225,7 +225,7 @@
        "name": "Abdi Mouhoumed Omar",
        "birth_date": "1995",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdi-mouhoumed-omar/335106/"
        ]
@@ -234,7 +234,7 @@
        "name": "Mourad Abdoulkader",
        "birth_date": "1996",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mourad-abdoulkader/482220/"
        ]
@@ -243,7 +243,7 @@
        "name": "Salomon Kalou",
        "birth_date": "1985",
        "nationality": "Côte d'Ivoire",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/salomon-kalou/466/"
        ]
@@ -252,7 +252,7 @@
        "name": "Mohamed Fouad",
        "birth_date": "2000",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-fouad/335661/"
        ]
@@ -278,7 +278,7 @@
        "name": "Djimaleh Awaleh",
        "birth_date": "1995",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/djimaleh-awaleh/581521/"
        ]
@@ -287,7 +287,7 @@
        "name": "Ahmed Mohamed",
        "birth_date": "2002-12-13",
        "nationality": "Djibouti",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-ahmed/8115012/"
        ]
@@ -296,7 +296,7 @@
        "name": "Awaleh Hosh",
        "birth_date": "2001",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/awaleh-hosh/592264/"
        ]
@@ -313,7 +313,7 @@
        "name": "Ali Houmed",
        "birth_date": "1993",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ali-houmed/482219/"
        ]
@@ -322,7 +322,7 @@
        "name": "Fouad Moussa",
        "birth_date": "1993",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/fouad-moussa/335096/"
        ]
@@ -331,7 +331,7 @@
        "name": "Abdi Omar",
        "birth_date": "2005",
        "nationality": "Djibouti",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdi-omar/552764/"
        ]
@@ -340,7 +340,7 @@
        "name": "Kenedid Abdoulaziz",
        "birth_date": "2003",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/kenedid-abdoulaziz/335107/"
        ]
@@ -349,7 +349,7 @@
        "name": "Mohamed Guedi",
        "birth_date": "2005",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-guedi/552755/"
        ]
@@ -358,7 +358,7 @@
        "name": "Maarouf Abass",
        "birth_date": "2003",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/maarouf-abass/552769/"
        ]
@@ -375,7 +375,7 @@
        "name": "Moussa Amoud",
        "birth_date": "2001",
        "nationality": "Djibouti",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/moussa-amoud/8001358/"
        ]

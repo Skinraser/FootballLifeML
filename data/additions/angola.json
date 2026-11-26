@@ -7,7 +7,7 @@
     "Clubs out: Luanda City (14th), Redonda FC (15th) and Guelson FC (16th) were relegated after 2025/26 to the Segundona, which is not in the database (to_league null). Clubs in: Recreativo da Caála (Segundona champions), FC Cabinda (Segundona finalist, back after about 14 years) and FC Luanda (won the promotion play-off 1-0 against Sporting de Luanda). None is in the database.",
     "FC Cabinda (Futebol Clube de Cabinda, founded 1955) is a different club from Sporting Clube de Cabinda: RSSSF, Wikipedia and Correio Kianda call the promoted club FC Cabinda/FC de Cabinda, while soccer365.ru labels it “Sporting de Cabinda” (its old club page). FC Luanda is a different club from the relegated Luanda City (Wikipedia’s link from Luanda City to F.C. Luanda is wrong; FC Luanda came up from the Segundona).",
     "Squads could not be found: no squad list or match line-up for the three new clubs was reachable (Jornal dos Desportos and ANGOP did not respond, zerozero/ogol block automated access, soccer365 has no current squads for them, Wikipedia’s Caála player list stops at 2020/21). Only goal scorers named in 2026/27 Girabola reports are added: Recreativo da Caála 2 (Benvindo, Félix), FC Luanda 2 (Gelson Cabeto, Baptista), FC Cabinda 0. These clubs need squads from another source before they are usable.",
-    "Approximate values: all four players have the placeholder year 1999 (no age published) and CMF as a placeholder position; nationality Angola is assumed. Benvindo, Félix and Baptista are known by single names in the reports.",
+    "Approximate values: all four players have the placeholder year 1999 (no age published) and position \"?\" (nothing known; spread over what the squad lacks on import); nationality Angola is assumed. Benvindo, Félix and Baptista are known by single names in the reports.",
     "No squad additions: every database club in the line-up has 16 or more players.",
     "2026-10-27: at the user's request, 62 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -313,7 +313,7 @@
               "name": "Benvindo",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://correiokianda.info/caala-cilindra-lunda-sul-e-arranca-primeira-vitoria-no-girabola-com-reviravolta/"
               ]
@@ -322,7 +322,7 @@
               "name": "Félix",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://correiokianda.info/caala-cilindra-lunda-sul-e-arranca-primeira-vitoria-no-girabola-com-reviravolta/"
               ]
@@ -501,7 +501,7 @@
               "name": "Gelson Cabeto",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://correiokianda.info/1-o-de-agosto-assume-lideranca-do-girabola-a-condicao-apos-vencer-fc-luanda/"
               ]
@@ -510,7 +510,7 @@
               "name": "Baptista",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://correiokianda.info/interclube-mantem-arranque-perfeito-e-junta-se-aos-lideres-do-girabola/",
                 "https://correiokianda.info/petro-procura-novo-triunfo-no-girabola-diante-da-academica-do-lobito/"

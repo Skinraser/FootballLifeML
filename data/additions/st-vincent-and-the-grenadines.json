@@ -1,0 +1,259 @@
+{
+  "country": 132,
+  "name": "St Vincent and the Grenadines",
+  "researched": "2026-11-25",
+  "notes": [
+    "One club only: North Leeward Predators, St Vincent's 2026 CFU Club Shield entrant, in a one-club league so it can be imported. The rest of the league is not modelled.",
+    "League name: kept as 'SVGFF Premier Division' (the name given for the database). From 2026 the top flight is the Vincy Soccer Premier League (VSPL, first edition 30 Jan-12 Jun 2026, 10 clubs, double round robin). Source: https://rsssf.org/tabless/stvin2026.html",
+    "League finish: North Leeward Predators were 4th of 10 in the 2026 VSPL (33 points). Source: https://rsssf.org/tabless/stvin2026.html",
+    "Current champion: System 3 FC, inaugural 2026 VSPL champions (42 points). Source: https://annsvg.com/index.php/2026/06/22/system-3-fc-crowned-inaugural-vincy-soccer-premier-league-champions/",
+    "Shield qualification: as 2024/25 SVGFF Premier Division (National Club Championships) champions. Sources: https://www.searchlight.vc/sports/2025/05/16/north-leeward-predators-grab-premiership-title-pocket-30000/ and https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+    "2026 Shield: beat SCSA Eagles (Sint Maarten) 3-1 in the first round (Mingot, Franklyn, Spring). Source: https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+    "Squad: the 22-man Shield squad Searchlight published on 24 Jul 2026 (grouped GK/DF/MF/FW) plus Gavin Browne (scored for the Predators in the VSPL on 31 Jan 2026, not in the Shield squad). Spellings as Searchlight: Wikipedia writes 'Addeen Charles' and 'Kennijha Joseph'. Koby Mingot scored for Layou in a Jan 2026 VSPL match but is in the Predators' July 2026 squad and scored for them in the Shield.",
+    "Exact birth dates (Wikipedia national-team page): Diel Spring, Kennija Joseph, Adeen Charles, Kirtney Franklyn. Everyone else has an approximate birth year (2000, a placeholder) and a position from Searchlight's group, written DF / MF / FW (the game spreads group-only players across the squad on import). Kirtney Franklyn is listed as a midfielder by Wikipedia (then at Britton's Hill United, Barbados) but as a striker by Searchlight; filed FW.",
+    "Wikipedia's 'North Leeward Predators FC' article carries a squad list of made-up names (e.g. 'Windell Pilkay', 'Boy Vincentin'); it was ignored. No kit colours were found, so no home_kit."
+  ],
+  "leagues": [
+    {
+      "league": "SVGFF Premier Division",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tabless/stvin2026.html",
+        "https://annsvg.com/index.php/2026/06/22/system-3-fc-crowned-inaugural-vincy-soccer-premier-league-champions/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "North Leeward Predators FC",
+          "short_name": "NL Predators",
+          "sources": [
+            "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+            "https://rsssf.org/tabless/stvin2026.html"
+          ],
+          "players": [
+            {
+              "name": "Samir Bristol",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "GK",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_national_football_team"
+              ]
+            },
+            {
+              "name": "Jadiel Chance",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "GK",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Allisko Samuel",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "GK",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Terrance Williams",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Chanis Frazer",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Ronaldo Franklyn",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Kishorn Durham",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Anthony Edwards",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Javier Chance",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Sydroy Bentick",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Alroy Solomon",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "DF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Diel Spring",
+              "birth_date": "2000-12-26",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "MF",
+              "height": 169,
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+                "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_national_football_team",
+                "https://en.wikipedia.org/wiki/Diel_Spring"
+              ]
+            },
+            {
+              "name": "Kennija Joseph",
+              "birth_date": "2000-08-10",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "MF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_national_football_team"
+              ]
+            },
+            {
+              "name": "Adeen Charles",
+              "birth_date": "1996-03-17",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "MF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_national_football_team"
+              ]
+            },
+            {
+              "name": "Dareem Pierre",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "MF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Kenyon Lynch",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "MF",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Kirtney Franklyn",
+              "birth_date": "2005-03-05",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+                "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines_national_football_team"
+              ]
+            },
+            {
+              "name": "Koby Mingot",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Deshad Simmons",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Gideon Richards",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Javon Cato",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Naveed Williams",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/07/24/north-leeward-predators-head-south-compete-cfu-shield/"
+              ]
+            },
+            {
+              "name": "Gavin Browne",
+              "birth_date": "2000",
+              "nationality": "St Vincent and the Grenadines",
+              "position": "FW",
+              "sources": [
+                "https://www.searchlight.vc/sports/2026/02/06/system-three-shows-early-form-vspl/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

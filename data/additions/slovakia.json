@@ -7,8 +7,8 @@
     "Slovak First Division 2026-27: the database line-up is right. Dukla Banská Bystrica promoted as 2. liga champion, Tatran Prešov relegated (lost the play-off to Komárno). Sources: Wikipedia 2026-27 Niké liga, teraz.sk.",
     "Slovak Second Division 2026-27: Slávia TU Košice was relegated to the 3. liga East (not in the database) and leaves; MFK Bytča (3. liga Central champion) is the missing club and is added. Galanta (West) and Humenné (East) were the other promoted clubs and are already in the database. Tatran Prešov came down from the Niké liga. Sources: Wikipedia 2026-27 2. liga, forzapitch 2. liga table (16 clubs, no Slávia), futbalnet.",
     "'ŠK Slovan Bratislava U21' is taken to be Slovan Bratislava B; Žilina B and Slovan B play one level below their first teams, so the reserve rule holds.",
-    "Squads come from the Slovak FA registration system (futbalnet on sportnet.sme.sk), researched 2026-10-26: positions only GK/CB/CMF/CF, birth dates are years only (approximate), no heights or feet. Where the database already has the same person (same name, birth year within one), his exact database date is used so the import recognises and moves him.",
-    "Added with approximate values: Robert Severa (Bytča), Marek Beránek and Miroslav Tomek (Galanta) are on futbalnet without a shown nationality or position: nationality Slovakia and position CMF are placeholders.",
+    "Squads come from the Slovak FA registration system (futbalnet on sportnet.sme.sk), researched 2026-10-26: positions only groups (written GK/DF/MF/FW and spread across the squad by the game on import; players the database already has keep its position), birth dates are years only (approximate), no heights or feet. Where the database already has the same person (same name, birth year within one), his exact database date is used so the import recognises and moves him.",
+    "Added with approximate values: Robert Severa (Bytča), Marek Beránek and Miroslav Tomek (Galanta) are on futbalnet without a shown nationality or position: nationality Slovakia is a placeholder and the position is \"?\" (unknown, spread over what the squad lacks on import).",
     "Issah Mohammed (2006) is registered on futbalnet both at Žilina B and Bytča (loan); he is listed only at Bytča.",
     "Žilina B: futbalnet lists every registered senior of the club; only players born 2003 or later were kept, to avoid first-team players.",
     "Earlier research (2026-10-26) also covered a level-3 Slovak Lower Division, which this database does not have; that part was dropped."
@@ -126,7 +126,7 @@
               "name": "Andrej Knapec",
               "birth_date": "2005",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d6580a886dc8b7238318b60/andrej-knapec/"
               ]
@@ -135,7 +135,7 @@
               "name": "Vasyl Subotenko",
               "birth_date": "2003",
               "nationality": "Ukraine",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/62220ca45324cae380b834b4/vasyl-subotenko/"
               ]
@@ -144,7 +144,7 @@
               "name": "Kiano Falcao Casamalhuapa",
               "birth_date": "2006",
               "nationality": "United States",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/66f7009c20ce36d070915a4e/kianofalcao-casamalhuapa/"
               ]
@@ -171,7 +171,7 @@
               "name": "Orion Patrick Mc Hugh",
               "birth_date": "2001",
               "nationality": "United States",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a69f7fca9b7c73915b9e0ab/orionpatrickmc-hugh/"
               ]
@@ -180,7 +180,7 @@
               "name": "Richard Hečko",
               "birth_date": "2003",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d657d8786dc8b723830d0e4/richard-hecko/"
               ]
@@ -189,7 +189,7 @@
               "name": "Matej Pavlík",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d6581db86dc8b723831bd09/matej-pavlik/"
               ]
@@ -207,7 +207,7 @@
               "name": "Rastislav Planeta",
               "birth_date": "1985",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d655c6186dc8b723829c85d/rastislav-planeta/"
               ]
@@ -216,7 +216,7 @@
               "name": "Alex Mičienka",
               "birth_date": "2006",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658de286dc8b723833de5a/alex-micienka/"
               ]
@@ -225,7 +225,7 @@
               "name": "Jakub Hrtánek",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65820186dc8b723831c2e1/jakub-hrtanek/"
               ]
@@ -234,7 +234,7 @@
               "name": "Samuel Kaštan",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65853886dc8b72383255ba/samuel-kastan/"
               ]
@@ -243,7 +243,7 @@
               "name": "Cesar Gustavo Luna Olmos",
               "birth_date": "2006",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/69b2bfd22d75b679882142ff/cesargustavoluna-olmos/"
               ]
@@ -252,7 +252,7 @@
               "name": "Gabriel Gaňa",
               "birth_date": "2003",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d657a8e86dc8b72383015bb/gabriel-gana/"
               ]
@@ -261,7 +261,7 @@
               "name": "Jozef Chrenko",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658ee886dc8b7238340b3d/jozef-chrenko/"
               ]
@@ -270,7 +270,7 @@
               "name": "Arthur Miroslav Boženík",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d6596e886dc8b723835303a/arthurmiroslav-bozenik/"
               ]
@@ -279,7 +279,7 @@
               "name": "Matej Zajac",
               "birth_date": "2005",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65873a86dc8b723832b1ba/matej-zajac/"
               ]
@@ -288,7 +288,7 @@
               "name": "Michal Hrmo",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d5696ee9a5ee058dc02bdc0/michal-hrmo/"
               ]
@@ -297,7 +297,7 @@
               "name": "Gabriel Leonard Danuleasa",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a6c9429a9b7c73915ba8295/gabrielleonard-danuleasa/"
               ]
@@ -324,7 +324,7 @@
               "name": "Solomon Gyan",
               "birth_date": "2008",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6aaa4a7cda066579ea668657/solomon-gyan/"
               ]
@@ -342,7 +342,7 @@
               "name": "Alejandro Quiroz Laosa",
               "birth_date": "2007",
               "nationality": "Spain",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a630187901ea953037e7be2/alejandroquiroz-laosa/"
               ]
@@ -351,7 +351,7 @@
               "name": "Luis Felipe Leal Dias",
               "birth_date": "1997",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5e14d9327ad8b85a6baf2184/luisfelipeleal-dias/"
               ]
@@ -360,7 +360,7 @@
               "name": "Robert Severa",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/k/mfk-bytca/tim/dospeli-m-a/hraci/"
               ]
@@ -397,7 +397,7 @@
               "name": "Kristián Mego",
               "birth_date": "2002",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65759086dc8b72382ec9d1/kristian-mego/"
               ]
@@ -406,7 +406,7 @@
               "name": "David Murár",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d657e2f86dc8b723830fcbf/david-murar/"
               ]
@@ -415,7 +415,7 @@
               "name": "Jozef Balog",
               "birth_date": "2002",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65821886dc8b723831c90c/jozef-balog/"
               ]
@@ -433,7 +433,7 @@
               "name": "Michal Cehula",
               "birth_date": "2001",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d5695729a5ee058dc02b53f/michal-cehula/"
               ]
@@ -451,7 +451,7 @@
               "name": "Ronald Kočík",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d657fd186dc8b72383163de/ronald-kocik/"
               ]
@@ -460,7 +460,7 @@
               "name": "Damian Biliczký",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65932a86dc8b723834b48d/damian-biliczky/"
               ]
@@ -469,7 +469,7 @@
               "name": "Samuel Benovič",
               "birth_date": "2001",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65758e86dc8b72382ec7f5/samuel-benovic/"
               ]
@@ -487,7 +487,7 @@
               "name": "Roman Kollárik",
               "birth_date": "2006",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65895186dc8b72383310dc/roman-kollarik/"
               ]
@@ -514,7 +514,7 @@
               "name": "Patrik Müllner",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65788386dc8b72382f8e5b/patrik-mullner/"
               ]
@@ -523,7 +523,7 @@
               "name": "Dárius Rusko",
               "birth_date": "2004",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65758f86dc8b72382ec953/darius-rusko/"
               ]
@@ -532,7 +532,7 @@
               "name": "Nentaka Danjuma Bangs",
               "birth_date": "2006",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6982503c13c8446fe667d1b8/nentakadanjuma-bangs/"
               ]
@@ -541,7 +541,7 @@
               "name": "Muhammed Bajo",
               "birth_date": "2002",
               "nationality": "Gambia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6425829748779bb6010f54ed/muhammed-bajo/"
               ]
@@ -550,7 +550,7 @@
               "name": "Lukáš Botlo",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658cc386dc8b723833acdb/lukas-botlo/"
               ]
@@ -559,7 +559,7 @@
               "name": "Marek Beránek",
               "birth_date": "2003-05-16",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
               ]
@@ -568,7 +568,7 @@
               "name": "Miroslav Tomek",
               "birth_date": "2001-11-01",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
               ]
@@ -621,7 +621,7 @@
               "name": "Matúš Pavlík",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658f0386dc8b7238341016/matus-pavlik/"
               ]
@@ -630,7 +630,7 @@
               "name": "Lukáš Žilinčík",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d6590f886dc8b7238346621/lukas-zilincik/"
               ]
@@ -648,7 +648,7 @@
               "name": "Tadeáš Korenčík",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658e8386dc8b723833fb3e/tadeas-korencik/"
               ]
@@ -657,7 +657,7 @@
               "name": "Johan Per Magnus Albin",
               "birth_date": "2003",
               "nationality": "Sweden",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a97d8950c8c39fc24ae2fd6/johanpermagnus-albin/"
               ]
@@ -666,7 +666,7 @@
               "name": "Sebastian Pavlus",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65935c86dc8b723834ba20/sebastian-pavlus/"
               ]
@@ -675,7 +675,7 @@
               "name": "Yusif Haruna Nablise",
               "birth_date": "2008",
               "nationality": "Ghana",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a870c0fe79286beb27ae81e/yusifharuna-nablise/"
               ]
@@ -684,7 +684,7 @@
               "name": "Marcus Arnold Traore",
               "birth_date": "2006",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/67b826ffb5188503be28ef58/marcusarnold-traore/"
               ]
@@ -693,7 +693,7 @@
               "name": "Ben Sowah Adjei",
               "birth_date": "2008",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/6a63529d901ea953037ea3b4/bensowah-adjei/"
               ]
@@ -702,7 +702,7 @@
               "name": "Mário Charamza",
               "birth_date": "2010",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d6593b386dc8b723834c72f/mario-charamza/"
               ]
@@ -711,7 +711,7 @@
               "name": "Abdul Majid Ibrahim",
               "birth_date": "2007",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/69959c2fee0d7d0fc57304d8/abdulmajid-ibrahim/"
               ]
@@ -720,7 +720,7 @@
               "name": "Dominik Pecsuk",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658b3486dc8b7238336783/dominik-pecsuk/"
               ]
@@ -729,7 +729,7 @@
               "name": "Marko Václavek",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65946b86dc8b723834dd4c/marko-vaclavek/"
               ]
@@ -747,7 +747,7 @@
               "name": "Tobias Hrobárik",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65969786dc8b72383523db/tobias-hrobarik/"
               ]
@@ -756,7 +756,7 @@
               "name": "Tobias Kopecký",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658d3286dc8b723833c07c/tobias-kopecky/"
               ]
@@ -765,7 +765,7 @@
               "name": "Alex Vrábel",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65942986dc8b723834d502/alex-vrabel/"
               ]
@@ -783,7 +783,7 @@
               "name": "Talla Diouf",
               "birth_date": "2007",
               "nationality": "Senegal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/69cbeb052d75b679882290bd/talla-diouf/"
               ]
@@ -792,7 +792,7 @@
               "name": "Dominik Kmeť",
               "birth_date": "2007",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658c9d86dc8b723833a501/dominik-kmet/"
               ]
@@ -801,7 +801,7 @@
               "name": "Šimon Koribský",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658b2186dc8b7238336260/simon-koribsky/"
               ]
@@ -810,7 +810,7 @@
               "name": "Gianluigi Barčík",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d65962486dc8b7238351395/gianluigi-barcik/"
               ]
@@ -819,7 +819,7 @@
               "name": "Marco Prekop",
               "birth_date": "2009",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658e4986dc8b723833eedd/marco-prekop/"
               ]
@@ -837,7 +837,7 @@
               "name": "Lukáš Michalík",
               "birth_date": "2008",
               "nationality": "Slovakia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://sportnet.sme.sk/futbalnet/clen/5d658e2186dc8b723833e81e/lukas-michalik/"
               ]

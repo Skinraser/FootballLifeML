@@ -1,0 +1,82 @@
+{
+  "country": 137,
+  "name": "US Virgin Islands",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "US Virgin Islands has no league here: only Helenites SC, its 2026 CFU Club Shield entrant, is in the data, so the season and windows are a placeholder"
+    ]
+  },
+  "leagues": [],
+  "groups": [],
+  "cups": [
+    {
+      "id": "vir-shield",
+      "name": "US Virgin Islands Shield place",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "f",
+          "league": "",
+          "selection": "all",
+          "clubs": [
+            "Helenites SC",
+            "Raymix SC"
+          ]
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "not a real cup: it names Helenites SC, the 2026 CFU Club Shield entrant and the country's one club in the data, and Raymix SC (2025 final runners-up), which is not in the data yet. Until more clubs are added, Helenites SC wins it by default and so is the country's Shield entrant",
+        "the league is not modelled yet (docs/leagues-to-add.md)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "US Virgin Islands Premier League",
+      "reason": "only Helenites SC is in the data, added so the country has a CFU Club Shield entrant; the rest of the league is to be added later"
+    }
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "Helenites SC, the country's default CFU Club Shield entrant"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
+}

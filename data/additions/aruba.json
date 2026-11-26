@@ -1,18 +1,280 @@
 {
   "country": 105,
   "name": "Aruba",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "Aruba's top level (Division di Honor) is not in the database, so it is skipped. Division Uno (level 2) is in the database with 2 clubs (SV Jong Aruba, SV Sporting); its 2026-27 membership and squads could not be researched.",
-    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+    "Aruba's league is not modelled: SV Britannia, the 2026 CFU Club Shield entrant, is the country's only club and sits alone in a new one-club 'Aruban Division di Honor' so it can be imported; it is Aruba's default Shield entrant.",
+    "Britannia 2025/26 finish: champions. Regular stage 2nd (19 pts, behind Dakota), Gold League ('Calle 6') 1st, Calle 4 through, final 17 Jul 2026 Britannia 3-1 Sporting (RSSSF https://rsssf.org/tablesa/aruba2026.html).",
+    "League's current champion: SV Britannia (2025/26). 2026/27 (10 clubs, started 23 Oct 2026) is under way (https://rsssf.org/tablesa/aruba2027.html).",
+    "2026 Shield qualification: as Aruban champions (2025/26 title; they were also 2024/25 champions and entered the 2025 Shield as such). In the 2026 Shield (Trinidad, Jul 2026) they lost the Round of 16 to Weymouth Wales 1-1, 3-4 on penalties on 25 Jul 2026 (Edgardo Peralta scored) (https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals).",
+    "Squad: Sofascore's current Britannia squad (built from match line-ups, 2025/26) plus Edgardo Peralta (2026 Shield scorer) and Stiven Rua (Opta/La Nación: registered with Britannia from Jul 2025, played the 2025 Shield). Ethan Tromp is the only Britannia player in Aruba's call-ups of the last year (Nov 2025). Left out: Josthan Maduro (Britannia in 2025, at SteDoCo in Aruba's Sep 2026 squad), Richard De Sousa (2025 Shield scorer, not in the current Sofascore squad) and the rest of Wikipedia's May 2025 list without newer evidence.",
+    "Approximate data: exact birth dates only for Ashton Charles, Ethan Tromp, Ericson Croes, Stiven Rua, Pieter Susebeek. Edhyon Hersilia is '2006' (ESPN shows 11/4/2006, day/month order unclear). All others have '2000' as a placeholder year. Sofascore gives only each player's group (Peralta is a defender per Wikipedia), so positions are written DF / MF / FW and the game spreads group-only players across the squad on import.",
+    "Nationality guesses: Vielma (VEN), Montoya Cano and Peralta (COL) are from Wikipedia's squad; Sofascore counts 7 foreigners, so Wladimir Ramirez, Daniel Briceño, Allan Jesus Vasquez Mendoza, Ruben Antonio Garcia Abreu and Over Garcia (Spanish double surnames, Venezuelan coach Renier Paraez) are filed as Venezuela - a guess. The goalkeeper is shown by Sofascore as 'Ashton Gian- Franco Cathalina', filed as Ashton Cathalina.",
+    "Kit approximate: club colours yellow and red (Wikipedia); shirt yellow with red shorts assumed.",
+    "Aruba's top level (Division di Honor) is not in the database, so it is skipped. Division Uno (level 2) is in the database with 2 clubs (SV Jong Aruba, SV Sporting); its 2026-27 membership and squads could not be researched."
   ],
   "leagues": [
     {
-      "league": "Aruban Division Uno",
-      "level": 2,
-      "real_clubs": 2,
-      "sources": [],
-      "missing_clubs": [],
+      "league": "Aruban Division di Honor",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesa/aruba2027.html",
+        "https://rsssf.org/tablesa/aruba2026.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "SV Britannia",
+          "short_name": "Britannia",
+          "home_kit": "plain #ffd700 #c8102e #ffd700",
+          "sources": [
+            "https://en.wikipedia.org/wiki/SV_Britannia",
+            "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+            "https://rsssf.org/tablesa/aruba2026.html",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals"
+          ],
+          "players": [
+            {
+              "name": "Ashton Cathalina",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://globalsportsarchive.com/en/soccer/athlete/ashton-cathalina/7955716/career"
+              ]
+            },
+            {
+              "name": "Ashton Charles",
+              "birth_date": "1995-03-22",
+              "nationality": "Aruba",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia",
+                "https://www.espn.com/soccer/player/_/id/384641/ashton-charles",
+                "https://id.soccerway.com/pemain/charles-ashton/CI2mM9xp"
+              ]
+            },
+            {
+              "name": "Edhyon Hersilia",
+              "birth_date": "2006",
+              "nationality": "Aruba",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia",
+                "https://africa.espn.com/football/player/stats/_/id/391050/edhyon-hersilia"
+              ]
+            },
+            {
+              "name": "Jeremy Trimon",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Zeshawn Supriana",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Wladimir Ramirez",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Derwin Donato",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Edgardo Peralta",
+              "birth_date": "2000",
+              "nationality": "Colombia",
+              "position": "DF",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/prison-services-weymouth-wales-sv-robinhood-advance-to-cfu-club-shield-quarterfinals",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Ethan Tromp",
+              "birth_date": "2002-01-17",
+              "nationality": "Aruba",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/Aruba_national_football_team",
+                "https://canchallena.lanacion.com.ar/jugador/ethan-tromp-2uegxmi0vto325j5z1ut816cq/"
+              ]
+            },
+            {
+              "name": "Ericson Croes",
+              "birth_date": "1999-11-28",
+              "nationality": "Aruba",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://canchallena.lanacion.com.ar/jugador/ericson-croes-7c68a12nc9r1es4jy7409w6lm/"
+              ]
+            },
+            {
+              "name": "Stiven Rua",
+              "birth_date": "1990-05-12",
+              "nationality": "Aruba",
+              "position": "MF",
+              "height": 177,
+              "sources": [
+                "https://canchallena.lanacion.com.ar/jugador/stiven-rua-qx1r9j2ceiqrt8osz1zi8wk5/",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Jonathan Ruiz",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Jairo Roy Castillo",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Born Wayneston De Nobrega",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Daniel Briceño",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Allan Jesus Vasquez Mendoza",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Reangelo Boekhoudt",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia",
+                "https://rsssf.org/tablesc/carclub2025.html"
+              ]
+            },
+            {
+              "name": "Pieter Susebeek",
+              "birth_date": "1992-02-20",
+              "nationality": "Aruba",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia",
+                "https://www.11v11.com/players/pieter-susebeek-274476/"
+              ]
+            },
+            {
+              "name": "Miguel Vielma",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Sebastian Montoya Cano",
+              "birth_date": "2000",
+              "nationality": "Colombia",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286",
+                "https://en.wikipedia.org/wiki/SV_Britannia"
+              ]
+            },
+            {
+              "name": "Wesley Illes",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Ruben Antonio Garcia Abreu",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Over Garcia",
+              "birth_date": "2000",
+              "nationality": "Venezuela",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            },
+            {
+              "name": "Carlson López",
+              "birth_date": "2000",
+              "nationality": "Aruba",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/football/team/sv-britannia-piedra-plat/451286"
+              ]
+            }
+          ]
+        }
+      ],
       "squad_additions": []
     }
   ]

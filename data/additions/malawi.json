@@ -1,14 +1,17 @@
 {
   "country": 72,
   "name": "Malawi",
-  "researched": "2026-10-26",
+  "researched": "2026-11-26",
   "notes": [
-    "The current Super League season runs 25 April 2026 to 20 February 2027, with 16 clubs. 12 are in the database (CIVO United = Civil Service United FC, MAFC = MAFCO FC).",
-    "Promoted Masters Security FC and Mitundu Baptist FC, and Karonga United FC, are missing and are added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for these clubs.",
-    "Promoted Red Lions Zomba is in the database as 'Red Lions FC' in Malawian Lower Divisions; move it to the Super League. Not added again.",
-    "Mighty Tigers FC (Azam Tigers) and Mzuzu City Hammers are still in the database's Super League but were relegated after 2025 (with Songwe Border United).",
-    "Most database clubs have fewer than 16 players (1 to 14), but no current squad lists were found (search budget ran out; Wikipedia's Silver Strikers squad dates from 2021 with no birth dates). Squad additions are left undone.",
-    "Level 2 is three regional leagues; 'Malawian Lower Divisions' (2 clubs) isn't one of them, so it was skipped."
+    "Season 2026/27 (FDH Bank Premiership, ex TNM Super League; FDH Bank took over the sponsorship): 25 April 2026 to 20 February 2027 (SULOM fixture list; FAM says the season, cups included, closes 21 March 2027). 16 clubs. A transitional season towards an August-May calendar. After 19 rounds (1 Nov 2026): 1 Bullets 42, 2 Wanderers 39, 3 Silver Strikers 36, 4 Blue Eagles 35 ... 14 Kamuzu Barracks 17, 15 Creck 17, 16 MAFCO 16.",
+    "Last completed season, 2025 (5 Apr - 27 Dec 2025): 1 Mighty Wanderers 69, 2 Nyasa Big Bullets 66, 3 Silver Strikers 64, 4 Blue Eagles 48, 5 Civil Service United 47, 6 Karonga United 44, 7 Ekhaya 42, 8 Creck 42, 9 Moyale Barracks 40, 10 Kamuzu Barracks 39, 11 Chitipa United 37, 12 Dedza Dynamos 32, 13 MAFCO 31, 14 Mzuzu City Hammers 28 (rel.), 15 Mighty Tigers 27 (rel.), 16 Songwe Border United 6 (rel.).",
+    "Cups: FDH Bank Cup 2025 final (9 Nov 2025): Silver Strikers 1-1 Mighty Wanderers, Silver won 5-4 on penalties. Airtel Top 8 2025 final (20 Jul 2025): Bullets 1-1 Silver Strikers, Bullets won 4-3 on penalties. Charity Shield 2026 (18 Apr 2026): Wanderers 1-0 Bullets. The 2026/27 FDH Bank Cup is not yet decided.",
+    "Database mapping: CIVO United = Civil Service United FC; MAFC = MAFCO FC; Dedza Dynamos now plays as Goshen City Dedza Dynamos. Missing and added: Karonga United FC, Masters Security FC (Lilongwe; bought promoted Baka City's place, coach Peter Mponda), Luanar Mitundu FC (promoted Mitundu Baptist, merged with LUANAR FC in April 2026). Red Lions Zomba is 'Red Lions FC' in Malawian Lower Divisions: moved here (moved_clubs) and its squad is under squad_additions.",
+    "Relegated after 2025 and still in the database's Super League: Mighty Tigers FC and Mzuzu City Hammers (drop them). Songwe Border United was also relegated and is not in the database.",
+    "Squads come mostly from 2026 match line-ups printed by nyasabigbullets.com and silverstrikers.mw, plus club signing news, Malawi U20/U23/senior call-ups and Malawian press. Most players have no published age: their birth year is a placeholder ('2000', or U23 = 2005, U20 = 2007, or 2026 minus a stated age) and many positions are DF/MF/FW groups taken from line-up order; each player's 'note' says which values are approximate.",
+    "Database players now at another club (move, not added again): Oscar Petro (Bullets -> Civil Service United), Clever Mkungula (Bullets -> Ekhaya), Friday Osagie (Dedza -> Chitipa United), Tathedwa Willard (Creck -> Dedza), Rashid Chiromo (FOMO -> Kamuzu Barracks), Precious Sambani and Stain Davie (Silver -> Masters), Mike Mkwate and Hassan Kajoke (Bullets -> Masters), Miracle Gabeya (Creck -> Masters, less certain). Patrick Phiri at Masters is probably the database's Patrick Phiri (Civil Service United) and was not added.",
+    "Left in 2026 but still in the database: Uchizi Vunga (Silver -> CAPS United), McDonald Lameck (Silver -> Hardrock, Zimbabwe), Innocent Shema and Duncan Nyoni (left Silver).",
+    "Level 2 is the NBS Bank National Division League (Red Lions were its first champions); 'Malawian Lower Divisions' (2 clubs) isn't it, so it was skipped."
   ],
   "leagues": [
     {
@@ -16,39 +19,3292 @@
       "level": 1,
       "real_clubs": 16,
       "sources": [
+        "https://rsssf.org/tablesm/malaw2026.html",
+        "https://rsssf.org/tablesm/malaw2025.html",
         "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
-        "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+        "https://sulommw.com/competition/fdh-bank-premiership-2026-27/",
+        "https://nyasabigbullets.com/first-team/2026-27-season-kick-off-date-confirmed"
       ],
       "missing_clubs": [
         {
           "name": "Karonga United FC",
           "short_name": "Karonga Utd",
           "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
-            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+            "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united",
+            "https://mwnation.com/airtel-top-8-last-4-filled/",
+            "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
           ],
-          "players": []
+          "players": [
+            {
+              "name": "Eddie Jamu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga",
+                "https://nyasabigbullets.com/match-reports/weekend-wrap-domestic-wins-and-a-historic-finish-in-morocco"
+              ],
+              "note": "starting GK 16 Aug 2026; the weekend wrap calls him 'Owen Jamu' - first name uncertain; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Gracian Kazembe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "unused sub, shirt 1; GK position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Pilirani Thulu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "captain; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Innocent Chitete",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Yusuf Adesola Abdul-Waheed",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united"
+              ],
+              "note": "scored v Luanar Mitundu 2026; nationality not stated (name suggests Nigeria); position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "William Mwalwimba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Elias Muywanga",
+              "birth_date": "2006",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups",
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga",
+                "https://globalsportsarchive.com/en/soccer/athlete/elias-muywanga/7954751/"
+              ],
+              "note": "defender in Malawi U23 squad Sept 2026; birth year from GSA age 20; spelled Ellias in line-up"
+            },
+            {
+              "name": "Casto Kayuni",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Elick Mandanda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united",
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "scored v Creck 2026; spelled Erick in the line-up; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Kennedy Mwakabaghe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united",
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "2 league goals 2026; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Steven Steven",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "name as printed in line-up; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lovemore Ngolombe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Micheal Mwalilino",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Chimwemwe Myombe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Raphael Nkhoma",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Anthony Mwalilino",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Thomson Khunga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Samson Sokanya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Godfrey Sibale",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups",
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga"
+              ],
+              "note": "described as forward (ex Chatoloma Admarc), top scorer 2026; listed among midfielders in U23 squad; spelled 'Godfry Siwale' in line-up; birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Lenox Kiwambe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-karonga-united",
+                "https://mwnation.com/airtel-top-8-last-4-filled/"
+              ],
+              "note": "also spelled Lennox; scored twice v Silver in Airtel Top 8 2026; attacking player; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Alex Benson",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kondowe-makes-the-difference-in-karonga",
+                "https://ground.news/article/sibales-last-gasp-header-hands-karonga-united-first-home-victory"
+              ],
+              "note": "scored v Wanderers 2026; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            }
+          ]
         },
         {
           "name": "Masters Security FC",
-          "short_name": "Masters Security",
+          "short_name": "Masters",
           "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
-            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+            "https://rsssf.org/tablesm/malaw2026.html",
+            "https://sulommw.com/club/masters-fc/",
+            "https://mwnation.com/masters-rope-in-mponda/",
+            "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+            "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc"
           ],
-          "players": []
+          "players": [
+            {
+              "name": "Richard Chimbamba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc-2"
+              ],
+              "note": "goalkeeper, ex-Bullets; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Austin Chirambo",
+              "birth_date": "2003",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/club-news/transfer-news-chirambo-joins-masters-fc",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters"
+              ],
+              "note": "23-year-old goalkeeper (Sep 2026) -> year approx; permanent move from Bullets"
+            },
+            {
+              "name": "Henry Chiwaya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "LB",
+              "sources": [
+                "https://nyasabigbullets.com/club-news/transfer-news-chiwaya-joins-masters-fc-on-loan",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters"
+              ],
+              "note": "left-back on loan from Bullets to end of 2026/27; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Khumbo Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://mwnation.com/bullets-wanderers-register-wins-in-title-chase/",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc-2"
+              ],
+              "note": "named defender; joined from Bullets midseason; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Chisomo Mpachika",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://www.nyasatimes.com/muyaba-orchestrates-two-goals-for-masters/",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc"
+              ],
+              "note": "defender, captain in June; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Sunny Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters"
+              ],
+              "note": "position not stated in sources; placeholder group (listed in back line of XI, 1 Nov 2026); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Damiano Kunje",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://mwnation.com/bullets-up-2-places/",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters"
+              ],
+              "note": "Masters midfielder; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Rafik Namwera",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-previews/preview-bullets-vs-masters",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc-2"
+              ],
+              "note": "'experienced midfielder' (also spelled Rafick/Rafiq); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Hastings Ndau",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://www.maraviexpress.com/masters-fcs-21-year-old-winger-hastings-ndau-scored-first-hat-trick-of-fdh-bank-premiership/",
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc-2"
+              ],
+              "note": "21-year-old winger (May 2026) -> year approx; club top scorer"
+            },
+            {
+              "name": "Stimella Muyira",
+              "birth_date": "2004",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "Malawi U23 call-up as midfielder (listed as 'Sthera Muyira (Masters FC)'); year approx from U23"
+            },
+            {
+              "name": "Frank Sanudi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://malawi24.com/2026/11/22/mitundu-stun-masters/"
+              ],
+              "note": "position not stated in sources; placeholder group; scored v Bullets 1 Nov 2026; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Vincent Mark",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Blessings Mofolo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-mafco"
+              ],
+              "note": "moved from MAFCO midseason; in MAFCO's midfield line in May; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Sydney Yobu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Innocent Msowoya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc-2"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Phillimon Ndhlovu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://www.nyasatimes.com/masters-climb-into-fdh-premiership-top-five-with-narrow-win-over-civo-service-united/"
+              ],
+              "note": "position not stated in sources; placeholder group; winner v Civil Service Aug 2026; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Luke Chima",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-billiat-brilliance-seals-victory-over-masters",
+                "https://malawi24.com/2026/11/22/mitundu-stun-masters/"
+              ],
+              "note": "position not stated in sources; placeholder group; scored v Luanar Mitundu 22 Nov 2026; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Chikaiko Batson",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://malawi24.com/2026/09/05/late-drama-but-no-breakthrough-as-red-lions-masters-play-out-draw/"
+              ],
+              "note": "position not stated in sources; placeholder group; also spelled Batison; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Enock Kaonga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://mwnation.com/masters-go-top-silver-draw-against-nomads/",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-masters-fc"
+              ],
+              "note": "position not stated in sources; placeholder group; scored v Dedza May 2026; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Ben Manyozo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc",
+                "https://malawi24.com/2026/10/10/mponda-warns-masters-against-complacency-ahead-of-dedza-trip/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mabuchi Msiska",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mwansa Mwamba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-masters-fc"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Abraham Makumba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://malawi24.com/2026/11/22/mitundu-stun-masters/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            }
+          ]
         },
         {
-          "name": "Mitundu Baptist FC",
-          "short_name": "Mitundu Baptist",
+          "name": "Luanar Mitundu FC",
+          "short_name": "Luanar Mitundu",
           "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
-            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+            "https://www.maraviexpress.com/?p=57763",
+            "https://sulommw.com/club/luanar-mitundu/",
+            "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu"
           ],
-          "players": []
+          "players": [
+            {
+              "name": "Emmanuel Kanthiti",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://www.maraviexpress.com/nyasa-big-bullets-ephraim-kondowe-leads-race-for-the-fdh-bank-premiership-golden-boot/"
+              ],
+              "note": "Luanar goalkeeper; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Omary Hamis",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://mwnation.com/wanderers-bounce-back/"
+              ],
+              "note": "came on for injured GK Chirambo, May 2026; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Tamandani Ngulube",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "CB",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu"
+              ],
+              "note": "centre-back per Bullets profile; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Leo Kachikho",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://www.maraviexpress.com/mighty-wanderers-coach-bob-mpinganjira-back-with-a-win/"
+              ],
+              "note": "captain; position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Loyd Siyeni",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Limbani Mujahid Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Precious Segula",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Samson Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://mwnation.com/wanderers-bounce-back/"
+              ],
+              "note": "position not stated in sources; placeholder group; possibly the 'Samuel Phiri' who scored v Silver; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Emmanuel Nyakutepa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu",
+                "https://malawi24.com/2026/11/22/mitundu-stun-masters/"
+              ],
+              "note": "attacking player per Bullets profile (group FW); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Raheem Mtondera",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu",
+                "https://www.maraviexpress.com/nbs-bank-ndl-2025-golden-boot-winner-raheem-mtondera-announces-his-debut-appearance-in-top-flight-with-a-brace/"
+              ],
+              "note": "striker, NDL 2025 Golden Boot (also spelled Rahim); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Emmanuel Chikadza",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://www.maraviexpress.com/mitundu-fc-register-first-victory-in-their-debut-appearance-in-elite-premiership/",
+                "https://malawi24.com/2026/11/22/mitundu-stun-masters/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Fletchar Bandawe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Charles Mbewe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Simeon Singa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Nicholas Kalondole",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-no-breakthrough-as-bullets-take-a-point-in-dedza",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu"
+              ],
+              "note": "position not stated in sources; placeholder group; also spelled Kalondore; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Moses Nyirenda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu",
+                "https://www.maraviexpress.com/nbs-bank-ndl-2025-golden-boot-winner-raheem-mtondera-announces-his-debut-appearance-in-top-flight-with-a-brace/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Vincent Nyangulu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-luanar-mitundu",
+                "https://mwnation.com/wanderers-bounce-back/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            }
+          ]
         }
       ],
-      "squad_additions": []
+      "squad_additions": [
+        {
+          "club": "Silver Strikers FC",
+          "sources": [
+            "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+            "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+            "https://nyasabigbullets.com/?p=32120",
+            "https://silverstrikers.mw/2026/03/06/mikuwa-joins-silver-strikers/"
+          ],
+          "players": [
+            {
+              "name": "Charles Thom",
+              "birth_date": "1999",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://globalsportsarchive.com/en/soccer/athlete/charles-thom/221174/"
+              ],
+              "note": "birth year approximate from age 27 (GSA)"
+            },
+            {
+              "name": "Christopher Mikuwa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://silverstrikers.mw/2026/03/06/mikuwa-joins-silver-strikers/",
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/"
+              ],
+              "note": "birth year approximate from age 26 (club, Mar 2026); signed from MAFCO"
+            },
+            {
+              "name": "Dan Sandukira",
+              "birth_date": "2001-08-10",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://globalsportsarchive.com/en/soccer/athlete/daniel-sandukira/8050554/"
+              ],
+              "note": "Wikipedia/brief DOB; club spells Sandukila"
+            },
+            {
+              "name": "Eric Atsigah",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://www.panafricafootball.com/?p=94342",
+                "https://silverstrikers.mw/2026/08/15/match-report-silver-strikers-3-0-ekhaya-fc/"
+              ],
+              "note": "no age found; long-term knee injury (Nov 2026)"
+            },
+            {
+              "name": "Lumbani Nyondo",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/03/06/lumbani-nyondo-is-a-banker/",
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "birth year approximate from age 21 (club, Mar 2026); described as fullback"
+            },
+            {
+              "name": "Innocent Mtonga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/31/match-report-red-lions-0-1-silver-strikers/",
+                "https://globalsportsarchive.com/en/soccer/athlete/innocent-mtonga/8050558/"
+              ],
+              "note": "birth year approximate from age 26 (GSA)"
+            },
+            {
+              "name": "Chikondi Likambale",
+              "birth_date": "2007",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/09/07/four-silver-strikers-players-named-in-malawi-u-20-provisional-squad/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "birth year approximate: Malawi U-20 provisional squad Sep 2026; promoted from reserves"
+            },
+            {
+              "name": "Innocent Smart",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://silverstrikers.mw/2026/10/31/match-report-red-lions-0-1-silver-strikers/"
+              ],
+              "note": "no age found; promoted from reserves 2026"
+            },
+            {
+              "name": "Felix Dumakude",
+              "birth_date": "2002",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/31/match-report-red-lions-0-1-silver-strikers/",
+                "https://globalsportsarchive.com/en/soccer/athlete/felix-dumakude/246207/"
+              ],
+              "note": "birth year approximate from age 24 (GSA)"
+            },
+            {
+              "name": "Lameck Gamphani",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/03/20/gamphani-jnr-joins-silver-strikers/",
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/"
+              ],
+              "note": "no age found (top-flight debut 2021); attacking midfielder; also \"Lameck Gamphani Junior\""
+            },
+            {
+              "name": "Christopher Gototo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/08/15/match-report-silver-strikers-3-0-ekhaya-fc/"
+              ],
+              "note": "no age found; knee injury (Nov 2026)"
+            },
+            {
+              "name": "Yankho Billiat",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/03/18/billiat-completes-move-to-the-central-bankers/",
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "no age found; from Civil Service United; \"defender-cum-midfielder\""
+            },
+            {
+              "name": "Precious Kapunda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/31/match-report-red-lions-0-1-silver-strikers/"
+              ],
+              "note": "no age found; promoted from reserves 2026; also spelled Kupunda/Kupumba"
+            },
+            {
+              "name": "Austin Yasin",
+              "birth_date": "2007",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/09/07/four-silver-strikers-players-named-in-malawi-u-20-provisional-squad/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "birth year approximate: Malawi U-20 provisional squad Sep 2026; also spelled Yassin"
+            },
+            {
+              "name": "Chinsinsi Maonga",
+              "birth_date": "2002",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/",
+                "https://globalsportsarchive.com/en/soccer/athlete/chinsinsi-maonga/246211/"
+              ],
+              "note": "birth year approximate from age 24 (GSA); club also spells Chinsisi"
+            },
+            {
+              "name": "Lasuli Jali",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://globalsportsarchive.com/en/soccer/athlete/lassuli-jali/8050551/"
+              ],
+              "note": "birth year approximate from age 21 (GSA); also Lassuli"
+            },
+            {
+              "name": "Oblen Khumbula",
+              "birth_date": "2001",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/09/18/silver-strikers-sign-oblen-khumbula-on-a-three-year-deal/",
+                "https://silverstrikers.mw/2026/10/31/match-report-red-lions-0-1-silver-strikers/",
+                "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/"
+              ],
+              "note": "birth year approximate from age 25 (club, Sep 2026); signed from Moyale Barracks; match reports call him Aubrey Khumbula; article calls him both forward and midfielder"
+            },
+            {
+              "name": "Emmanuel Allan",
+              "birth_date": "2003",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-allan/8050560/"
+              ],
+              "note": "birth year approximate from age 23 (GSA)"
+            },
+            {
+              "name": "Andrew Joseph",
+              "birth_date": "2002-08-01",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "DOB from brief (Wikipedia)"
+            },
+            {
+              "name": "Charles Chipala",
+              "birth_date": "1999",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/",
+                "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/",
+                "https://globalsportsarchive.com/en/soccer/athlete/charles-chipala/8050561/"
+              ],
+              "note": "birth year approximate from age 27 (GSA)"
+            },
+            {
+              "name": "Mally Kasongo",
+              "birth_date": "2003",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/03/09/mally-kasongo-joins-silver-strikers/",
+                "https://silverstrikers.mw/2026/04/23/mgangira-names-30-man-squad-for-2026-27-season/"
+              ],
+              "note": "birth year approximate from age 23 (club, Mar 2026); foot injury Aug-Sep 2026, not seen since"
+            },
+            {
+              "name": "Daah Rashid Junior",
+              "birth_date": "2001",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/09/01/daah-rashid-jnr-joins-silver-strikers/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/"
+              ],
+              "note": "birth year approximate from age 25 (club, Sep 2026); from LUANAR Mitundu; nationality not stated (name may suggest Ghana) - Malawi used by default"
+            },
+            {
+              "name": "Robert Saizi",
+              "birth_date": "2003-07-05",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://silverstrikers.mw/2026/09/11/silver-strikers-rope-in-saizi/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://silverstrikers.mw/2026/10/01/robert-saizi-joins-flames-camp/"
+              ],
+              "note": "DOB from brief (Wikipedia, which lists MF); club calls him forward; from Zanaco, Malawi call-up Oct 2026"
+            }
+          ]
+        },
+        {
+          "club": "Blue Eagles FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2",
+            "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+            "https://en.africatopsports.com/2027-afcon-pasuwa-names-malawi-for-south-sudan-angola-qualifiers/"
+          ],
+          "players": [
+            {
+              "name": "Precious Masamba",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://en.africatopsports.com/2027-afcon-pasuwa-names-malawi-for-south-sudan-angola-qualifiers/",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://globalsportsarchive.com/en/soccer/athlete/precious-masamba/8238684/"
+              ],
+              "note": "birth year approximate from age 21 (GSA); Malawi call-ups 2026"
+            },
+            {
+              "name": "Charles Chisale",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; unused substitute 11 Oct 2026; position not stated (shirt 25) - GK is NOT confirmed, placeholder MF safer"
+            },
+            {
+              "name": "Bennet Konyo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://silverstrikers.mw/2026/05/10/match-report-blue-eagles-1-0-silver-strikers/",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2"
+              ],
+              "note": "no age found; Silver club report calls him defender (Nov 2026), Bullets preview describes attacking runs; spelled Benet in one line-up"
+            },
+            {
+              "name": "Fahad Mcheka",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2"
+              ],
+              "note": "no age found; defender; spelled Farhad/Fahad Mtcheka"
+            },
+            {
+              "name": "Ajussa Kalowa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://en.africatopsports.com/2027-afcon-pasuwa-names-malawi-for-south-sudan-angola-qualifiers/",
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; defender, Malawi squad Sep 2026"
+            },
+            {
+              "name": "Davie Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://silverstrikers.mw/2026/05/10/match-report-blue-eagles-1-0-silver-strikers/"
+              ],
+              "note": "no age found; also David Phiri; position from line-up order (back line) - weak"
+            },
+            {
+              "name": "Lanken Mwale",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://www.teamstats.net/match-report/blue-eagles-football-club-v-mighty-tigers-510652"
+              ],
+              "note": "no age found; also Ranken Mwale; attacking midfielder in Dec 2025 line-ups"
+            },
+            {
+              "name": "Webster Nzunda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://silverstrikers.mw/2026/05/10/match-report-blue-eagles-1-0-silver-strikers/",
+                "https://silverstrikers.mw/2026/05/07/match-week-3-blue-eagles-vs-silver-strikers/"
+              ],
+              "note": "no age found; left attacking midfielder (teamstats 2025), debut top-flight season 2026"
+            },
+            {
+              "name": "Matias Nyirenda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://www.teamstats.net/match-report/blue-eagles-football-club-v-kamuzu-barracks-fc-510611"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Innocent Dzambira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Chikondi Mwamphachi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Arthur Moffat",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/11/21/match-report-silver-strikers-3-2-standard-bank-blue-eagles/",
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Ellias Muywanga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Geoffrey Maluwa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2"
+              ],
+              "note": "no age found; suspended Oct 2026; position not stated - MF placeholder"
+            },
+            {
+              "name": "Ibrahim Kachere",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; unused sub; position not stated - MF placeholder"
+            },
+            {
+              "name": "Tonic Viyuyi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/?p=30850",
+                "https://www.nyasatimes.com/golden-boot-showdown-viyuyi-and-kondowe-dead-level-at-the-top/",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2"
+              ],
+              "note": "no age found; striker, league joint top scorer Oct 2026"
+            },
+            {
+              "name": "Pius Saka",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2",
+                "https://nyasabigbullets.com/?p=30825"
+              ],
+              "note": "no age found; winger/forward"
+            },
+            {
+              "name": "Stasha Chibala",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2"
+              ],
+              "note": "no age found; scored v Dedza 2026; spelled Stacia Chibala in line-up; position not stated - FW placeholder from scoring"
+            },
+            {
+              "name": "Samuel Viyuyi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; sub 88 min; position not stated - FW placeholder"
+            },
+            {
+              "name": "Chrispin Singano",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; came on for winger Saka; position not stated - FW placeholder"
+            },
+            {
+              "name": "Lajab Mussah",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-gumbo-kondowe-fire-bullets-to-the-summit"
+              ],
+              "note": "no age found; sub 88 min; position not stated - MF placeholder"
+            }
+          ]
+        },
+        {
+          "club": "Civil Service United FC",
+          "sources": [
+            "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+            "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-civil-service-united",
+            "https://nyasabigbullets.com/club-news/transfer-news-dastan-joins-civil-service-united-on-loan"
+          ],
+          "players": [
+            {
+              "name": "Rahaman John",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; ex-Bullets reserves (joined Bangwe 2023); also Rahman John"
+            },
+            {
+              "name": "Richard Mwaila",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; shirt 1, unused sub - GK presumed from number; weak"
+            },
+            {
+              "name": "John Dambuleni",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; position not stated - DF placeholder from line-up order"
+            },
+            {
+              "name": "Kesten Simbi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; ex-Bullets; position not stated - DF placeholder"
+            },
+            {
+              "name": "Chifundo Damba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; position not stated - DF placeholder"
+            },
+            {
+              "name": "Gracious Kapachika",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; position not stated - DF placeholder"
+            },
+            {
+              "name": "Kelvin Kadzinje",
+              "birth_date": "1999",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://globalsportsarchive.com/en/soccer/athlete/kelvin-kadzinje/246205/"
+              ],
+              "note": "birth year approximate from age 27 (GSA)"
+            },
+            {
+              "name": "Andrew Khalika",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; unused sub; position not stated - DF placeholder"
+            },
+            {
+              "name": "Joseph Ziwa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://www.maraviexpress.com/mighty-wanderers-push-to-2nd-place-of-fdh-bank-premiership-after-beating-kamuzu-barracks-2-0/"
+              ],
+              "note": "no age found; scored v Blue Eagles Aug 2026; position not stated - MF placeholder"
+            },
+            {
+              "name": "Thomson Magombo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Frank Chizuze",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-civil-service-united"
+              ],
+              "note": "no age found; midfield/attack per Bullets preview"
+            },
+            {
+              "name": "Muhammad Biyason",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-civil-service-united"
+              ],
+              "note": "no age found; named as attacking midfield option Oct 2026"
+            },
+            {
+              "name": "Emmanuel Muyira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Shukurani Mwawa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Vincent Chiniko",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Khumbo Mhone",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-civil-service-united"
+              ],
+              "note": "no age found; winger, joined from Moyale Barracks 2025"
+            },
+            {
+              "name": "Madalitso Maso",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; position not stated - FW placeholder"
+            },
+            {
+              "name": "Precious Chiudza",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; called forward by Bullets report"
+            },
+            {
+              "name": "Saulos Moyo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-civil-service-united",
+                "https://www.maraviexpress.com/mighty-wanderers-push-to-2nd-place-of-fdh-bank-premiership-after-beating-kamuzu-barracks-2-0/"
+              ],
+              "note": "no age found; club top scorer, experienced attacker; also Saulosi"
+            },
+            {
+              "name": "Precious Chipungu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; position not stated - FW placeholder"
+            },
+            {
+              "name": "China Chirwa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/report-civil-service-united-2-2-bullets",
+                "https://silverstrikers.mw/2026/06/20/match-report-civil-service-united-1-1-silver-strikers/"
+              ],
+              "note": "no age found; position not stated - FW placeholder"
+            },
+            {
+              "name": "Dastan Banda",
+              "birth_date": "2001",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/club-news/transfer-news-dastan-joins-civil-service-united-on-loan",
+                "https://nyasabigbullets.com/match-reports/report-master-winner-moves-bullets-four-clear"
+              ],
+              "note": "birth year approximate from age 25; on loan from FCB Nyasa Big Bullets for 2nd half of 2026/27 (check whether DB has him at Bullets)"
+            }
+          ]
+        },
+        {
+          "club": "Kamuzu Barracks FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+            "https://silverstrikers.mw/2026/04/25/match-report-kamuzu-barracks-0-2-silver-strikers/",
+            "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/",
+            "https://times.mw/sulom-cracks-whip-on-kamuzu-barracks/"
+          ],
+          "players": [
+            {
+              "name": "Hastings Banda",
+              "birth_date": "2002",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+                "https://globalsportsarchive.com/en/soccer/athlete/hastings-banda/246214/"
+              ],
+              "note": "birth year approximate from age 24 (GSA, which lists him as goalkeeper under Civil Service); shirt 23, first in KB line-up Jun 2026"
+            },
+            {
+              "name": "Jafali Mpelera",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; position not stated - DF placeholder from line-up order"
+            },
+            {
+              "name": "Herbert Wayekha",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+                "https://www.nyasatimes.com/late-master-goal-sends-bullets-top-silver-held-by-kb/",
+                "https://silverstrikers.mw/2026/10/24/match-report-silver-strikers-0-0-kamuzu-barracks/"
+              ],
+              "note": "no age found; called defender (Nyasa Times Oct 2026)"
+            },
+            {
+              "name": "Samuel Chibvunde",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; position not stated - DF placeholder from line-up order"
+            },
+            {
+              "name": "Samuel Gundah",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; captain; position not stated - DF placeholder from line-up order"
+            },
+            {
+              "name": "Mike Mtonyo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://times.mw/sulom-cracks-whip-on-kamuzu-barracks/",
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+                "https://silverstrikers.mw/2026/04/25/match-report-kamuzu-barracks-0-2-silver-strikers/"
+              ],
+              "note": "no age found; KB defender banned Nov 2026; also Michael Mtonyo / Mike Ntonyo"
+            },
+            {
+              "name": "Hope Namadzunda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; came on for defender Wayekha; position not stated - DF placeholder"
+            },
+            {
+              "name": "Gregory Nachipo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+                "https://oddslot.com/football/match/super-league/kamuzu-barracks/mafco/26-jul-2026/"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Francis John Mchema",
+              "birth_date": "2004",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets",
+                "https://silverstrikers.mw/2026/03/07/silver-strikers-dominate-at-the-fam-football-awards/"
+              ],
+              "note": "birth year guessed: nominated Best Young Player 2025 (FAM awards Mar 2026), no age; listed as Mchema John Francis; position not stated - MF placeholder"
+            },
+            {
+              "name": "Gerald Chirwa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Christopher Mtambo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; position not stated - MF placeholder"
+            },
+            {
+              "name": "Francis Lackson",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://silverstrikers.mw/2026/04/25/match-report-kamuzu-barracks-0-2-silver-strikers/"
+              ],
+              "note": "no age found; booked v Silver Apr 2026; position not stated - MF placeholder"
+            },
+            {
+              "name": "Bright Songa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-kamuzu-barracks-1-2-bullets"
+              ],
+              "note": "no age found; shirt 77; position not stated - FW placeholder"
+            },
+            {
+              "name": "Kelvin Hanganda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://www.nyasatimes.com/golden-boot-showdown-viyuyi-and-kondowe-dead-level-at-the-top/",
+                "https://oddslot.com/football/match/super-league/kamuzu-barracks/mafco/26-jul-2026/",
+                "https://www.nyasatimes.com/late-master-goal-sends-bullets-top-silver-held-by-kb/"
+              ],
+              "note": "no age found; 5 league goals by Oct 2026"
+            }
+          ]
+        },
+        {
+          "club": "MAFCO FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+            "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-mafco"
+          ],
+          "players": [
+            {
+              "name": "Owen Mbale",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://mwnation.com/tight-race/"
+              ],
+              "note": "goalkeeper; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Benjamin Nsaku",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "goalkeeper (May 2026); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Orton Jere",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "unused sub, no. 31; GK not confirmed - placeholder; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Vitumbiko Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "back-line group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Eustace Mwale",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "back-line group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Geoffrey Kadzitche",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Innocent Makawano",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Duncan Mwale",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "midfield group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Walusungu Mpata",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "midfield group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Paul Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-mafco",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "'experienced', physical presence in central areas; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Awalu Alli",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Francis Black",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Lumbani Mkandawire",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Henry Mulaleya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Alexander Sukwambe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Wakisa Kalinga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Ben Mbewe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco",
+                "https://www.nyasatimes.com/wanderers-move-top-after-second-half-surge-past-civo/",
+                "https://globalsportsarchive.com/en/soccer/athlete/ben-mbewe/184031/"
+              ],
+              "note": "MF per GSA; full name Ben Sheba Mbewe; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Zikani Sichinga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-mafco"
+              ],
+              "note": "forward per Bullets profile; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Prince Kachere",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco",
+                "https://www.nyasatimes.com/wanderers-move-top-after-second-half-surge-past-civo/"
+              ],
+              "note": "front-line group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Innocent Kafunda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "front-line group from May XI; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Clifford Msowoya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco",
+                "https://mwnation.com/masters-go-top-silver-draw-against-nomads/"
+              ],
+              "note": "position not stated in sources; placeholder group; scorer; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Chifundo Moloson",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-tsimba-double-sends-bullets-back-to-the-summit"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Kingsley Nkhonjera",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-0-mafco"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            }
+          ]
+        },
+        {
+          "club": "Chitipa United",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa",
+            "https://nyasabigbullets.com/top-stories/opponents-watch-inside-chitipa-united"
+          ],
+          "players": [
+            {
+              "name": "John Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "starting GK 9 Aug 2026; NOTE a 'John Banda' is in the DB at Blue Eagles - could be the same name/different person, reviewer to check; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Godfrey Kwiyokwa",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "captain; U23 list spells 'Godfrey Kiokwa' and lists him as midfielder (played in the back four on 9 Aug); birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Isaac Simfukwe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "printed 'J. Issac Simfukwe'; in back-four block of line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Nelson Sikaona",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "in back-four block of line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Blessings Joseph",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "in back-four block of line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Zenga Manda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa",
+                "https://nyasabigbullets.com/top-stories/opponents-watch-inside-chitipa-united",
+                "https://nyasabigbullets.com/news/billiat-earns-october-premiership-player-of-the-month-nomination"
+              ],
+              "note": "attacking player, Oct 2026 POTM nominee; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Olamba Ngesi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa",
+                "https://nyasabigbullets.com/top-stories/opponents-watch-inside-chitipa-united"
+              ],
+              "note": "also spelled Ngese; 2 goals 2026; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Augustine Njongoroh",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Kenson Mlenga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Chancy Kaonga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa",
+                "https://nyasabigbullets.com/top-stories/opponents-watch-inside-chitipa-united"
+              ],
+              "note": "scored 2026; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Joseph Mbagha",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/top-stories/opponents-watch-inside-chitipa-united"
+              ],
+              "note": "scored 2026 league goal; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Bostoni Daniel",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Winfore Ng'ambi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Jerrings Kayira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Vitumbiko Katuya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Temitope Ojeyinka Ebenezer",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "unused sub; nationality not stated (name suggests Nigeria); position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Tuntufye Mwakifwamba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Suzgo Mwakasinga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Tuntufye Mwalilino",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Kondwa Mwamlima Ikwanga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-two-goal-burst-fires-bullets-past-chitipa"
+              ],
+              "note": "booked 80' v Bullets 9 Aug 2026 (not in printed XI/bench); position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            }
+          ]
+        },
+        {
+          "club": "Moyale Barracks FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-moyale-barracks",
+            "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+          ],
+          "players": [
+            {
+              "name": "Jeremiah Simfukwe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "starting GK 31 May 2026 (listed first before ';'); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Black Alisen",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "captain; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lovemore Jere",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Jimmy Viyuyi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Chisomo Chiwanda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lesman Singini",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Brown Magaga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-moyale-barracks"
+              ],
+              "note": "'experienced winger' (Nov 2026); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lusekelo Malema",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-moyale-barracks",
+                "https://globalsportsarchive.com/en/soccer/athlete/lusekelo-malema/366987/"
+              ],
+              "note": "wide attacker per Nov 2026 preview (GSA says defender, ex Karonga); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lucky Mkandawire",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-moyale-barracks",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "forward/winger, scored v Bullets 31 May 2026; birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Chifundo Makawa",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "forward in U23 squad; birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Right James",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub, shirt 9; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Dumisan Chizizi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Clifford Chimulambe",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Joseph Chilongo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Peter Mughogho",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub, shirt 40; GK position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Austin Hattack",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Khumalo Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "George Nyirenda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-moyale-barracks"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            }
+          ]
+        },
+        {
+          "club": "Ekhaya FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+            "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+            "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-ekhaya-fc",
+            "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups",
+            "https://nyasabigbullets.com/internationals/eight-bullets-players-earn-malawi-u20-call-ups"
+          ],
+          "players": [
+            {
+              "name": "Joshua Waka",
+              "birth_date": "2004-07-24",
+              "nationality": "Malawi",
+              "position": "GK",
+              "height": 183,
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-blue-eagles-2",
+                "https://globalsportsarchive.com/en/soccer/athlete/joshua-waka/550560/"
+              ],
+              "note": "moved from Blue Eagles to Ekhaya (Bullets site, Oct 2026); DOB from brief"
+            },
+            {
+              "name": "Amos Sande",
+              "birth_date": "2007",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/internationals/eight-bullets-players-earn-malawi-u20-call-ups",
+                "https://globalsportsarchive.com/en/soccer/athlete/amos-sande/7954736/"
+              ],
+              "note": "U20 list names him 'Sande Amos Willrd (Ekhaya FC)'; birth year from GSA age 19"
+            },
+            {
+              "name": "Andrew Lameck",
+              "birth_date": "2003",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-ekhaya-fc"
+              ],
+              "note": "captain, defender, ex Bullets Reserves; birth year from age 23 (Bullets preview)"
+            },
+            {
+              "name": "Hermas Masinja",
+              "birth_date": "2006-02-19",
+              "nationality": "Malawi",
+              "position": "RB",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "'20-year-old right-back'; DOB from brief"
+            },
+            {
+              "name": "Vincent Salawila",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "in back-four block of 19 Jul 2026 line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Aubrey Simbi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "in back-four block of 19 Jul 2026 line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Isaiah Nyirenda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "in back-four block of 19 Jul 2026 line-up; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Happy Mphepo",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "defender in U23 squad; birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Joseph Saiwa",
+              "birth_date": "2005",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "defender in U23 squad; birth year approximate: Malawi U23 (2027 AFCON U23 / 2028 Olympic cycle) squad, Sept 2026"
+            },
+            {
+              "name": "Charles Mafaiti",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "DF per brief (national team page); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Fanizo Mwansambo",
+              "birth_date": "2000-12-30",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ekhaya-fc/67652/squad",
+                "https://globalsportsarchive.com/en/soccer/athlete/fanizo-mwansambo/8019952/"
+              ],
+              "note": "weakest evidence: only GSA squad + brief's national-team page; not in the 2026 match-day squads seen"
+            },
+            {
+              "name": "Moses Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "MF per brief; no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "James Lumbe",
+              "birth_date": "2007",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya",
+                "https://nyasabigbullets.com/internationals/eight-bullets-players-earn-malawi-u20-call-ups"
+              ],
+              "note": "midfielder in U20 squad; birth year approximate: Malawi U20 squad, Sept 2026"
+            },
+            {
+              "name": "Chimwemwe Chunga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya",
+                "https://ground.news/article/counters-control-send-ekhaya-into-airtel-top-8-final_db37b7"
+              ],
+              "note": "scored in Top 8 semi v Karonga 2026; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Samuel Khedira Rukura",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Blessings Malinda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Allen Chihana",
+              "birth_date": "2002-04-06",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat"
+              ],
+              "note": "joined before 2026 season; DOB from brief"
+            },
+            {
+              "name": "Wongani Kaponya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc"
+              ],
+              "note": "came on for Chihana; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Alfred Chizinga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc"
+              ],
+              "note": "came on for Chihana; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Lucky Tizola",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-1-1-ekhaya-fc",
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "unused sub, shirt 13 (likely back-up GK); position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Davie Juwawo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            },
+            {
+              "name": "Gift Chunga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-exit-airtel-top-8-after-ekhaya-shootout-defeat",
+                "https://nyasabigbullets.com/match-reports/report-bullets-share-spoils-with-ekhaya"
+              ],
+              "note": "unused sub; position is a placeholder (line-up gives no role); no age in any source: birth year 2000 placeholder"
+            }
+          ]
+        },
+        {
+          "club": "Creck Sporting Club",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-creck-sporting-club",
+            "https://mwnation.com/?p=404528",
+            "https://sulommw.com/club/creck-sc/"
+          ],
+          "players": [
+            {
+              "name": "Emmance Nyirenda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-creck-sporting-club"
+              ],
+              "note": "birth year unknown, placeholder 2000; goalkeeper (Opponents Watch, Jul 2026)"
+            },
+            {
+              "name": "Akuzike Lifa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-creck-sporting-club"
+              ],
+              "note": "birth year unknown, placeholder 2000; midfielder per Opponents Watch (young prospect)"
+            },
+            {
+              "name": "Frank Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Hardy Ng'andu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Jauma Edward",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Arnold Kiyama Son",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile); name as printed"
+            },
+            {
+              "name": "Talandila Chigaula",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Patrick Mupanzi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-creck-sporting-club"
+              ],
+              "note": "birth year unknown, placeholder 2000; midfielder per Opponents Watch (which calls him 'Frank Mupanzi'); line-up gives Patrick"
+            },
+            {
+              "name": "Auspicious Kadzongola",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 4 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Ramadhan Ntafu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://mwnation.com/?p=404528"
+              ],
+              "note": "birth year unknown, placeholder 2000; front-line in line-up, scored v Masters FC (Jun 2026)"
+            },
+            {
+              "name": "Harvey Nasiyaya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://mwnation.com/?p=404528"
+              ],
+              "note": "birth year unknown, placeholder 2000; front-line in line-up, scored v Masters FC (Jun 2026)"
+            },
+            {
+              "name": "Laurent Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-creck-sporting-club"
+              ],
+              "note": "birth year unknown, placeholder 2000; attacker, ex Blue Eagles (Opponents Watch)"
+            },
+            {
+              "name": "Kelvin Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (substitute)"
+            },
+            {
+              "name": "Clever Chikwata",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (substitute)"
+            },
+            {
+              "name": "Ishmael Hassan",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (substitute)"
+            },
+            {
+              "name": "Ademola Ajibola",
+              "birth_date": "2002",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "height": 175,
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting",
+                "https://nigeriasoccernet.com/ademola-ajibola-the-rising-midfield-general-with-european-dreams-2?amp=1"
+              ],
+              "note": "birth year approximate from age 23 in Jun 2025 (NigeriaSoccernet); defensive midfielder stated; nationality inferred from Nigerian career (ex Sunshine Stars)"
+            },
+            {
+              "name": "Trouble Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Hassan Hussen",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Maxwell Gustava",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute); likely the 'Maxwell Gustavo' who was at Blue Eagles in Feb 2026"
+            },
+            {
+              "name": "Ramadan Ally",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-2-0-creck-sporting"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            }
+          ]
+        },
+        {
+          "club": "Dedza Dynamos FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+            "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/",
+            "https://sulommw.com/club/goshen-city-dedza-dynamos/"
+          ],
+          "players": [
+            {
+              "name": "Dennis Brino Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; goalkeeper (25 Jul 2026)"
+            },
+            {
+              "name": "Christopher Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/"
+              ],
+              "note": "birth year unknown, placeholder 2000; captain, called 'the defender' in the report"
+            },
+            {
+              "name": "Sunganani Geoffrey",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Peter Zulu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Marko Chiwaya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile); scored winner v Bullets; spelled 'Maccray Chiwaya' by MBC 2025"
+            },
+            {
+              "name": "God'swill Kanyika",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Aggry Msowoya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+                "https://mbc.mw/?p=31301"
+              ],
+              "note": "birth year unknown, placeholder 2000; also spelled Aggrey; described as a defender in 2025 reports, line-up row suggests midfield"
+            },
+            {
+              "name": "Edward Dakalira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile)"
+            },
+            {
+              "name": "Lughano Kaira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/"
+              ],
+              "note": "birth year unknown, placeholder 2000; position inferred from line-up row in the 25 Jul 2026 Bullets report (not a profile); set-piece taker"
+            },
+            {
+              "name": "Wellington Chimutu",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (substitute)"
+            },
+            {
+              "name": "Precious Kwalenga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (substitute for a forward)"
+            },
+            {
+              "name": "George Mboma",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (replaced striker Mpinganjira)"
+            },
+            {
+              "name": "Ibrahim Sadiki",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Sinto Simon Chipole",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Lewa Nkosi",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat",
+                "https://mbc.mw/lewa-joins-dedza-on-loan/"
+              ],
+              "note": "birth year unknown, placeholder 2000; printed 'Lewa Mkosi' in line-up; forward on loan from Ekhaya FC (2026)"
+            },
+            {
+              "name": "Chriss Lwemba",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Blessings Juma",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Grayson Msowoya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-unbeaten-run-ends-in-dedza-defeat"
+              ],
+              "note": "birth year unknown, placeholder 2000; position not sourced, placeholder (unused substitute)"
+            },
+            {
+              "name": "Donnex Mwakasinga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/"
+              ],
+              "note": "birth year unknown, placeholder 2000; Dedza goalkeeper in the Feb 2026 Castel Cup semi (2025/26 season); not seen in a 2026/27 line-up - weaker"
+            },
+            {
+              "name": "Gift Magola",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/"
+              ],
+              "note": "birth year unknown, placeholder 2000; scored for Dedza Feb 2026; 'G. Magola' also listed as scorer in the Aug 2026 1-1 v Creck (rotowire mirror) - weaker; position not sourced, placeholder"
+            },
+            {
+              "name": "Bright Masebo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://mbc.mw/dynamos-on-queue-for-final-castel-sip/",
+                "https://mbc.mw/?p=31301"
+              ],
+              "note": "birth year unknown, placeholder 2000; Dedza scorer 2025 and man of the match Feb 2026; not seen in a 2026/27 line-up - weaker; position not sourced, placeholder"
+            }
+          ]
+        },
+        {
+          "club": "Red Lions FC",
+          "sources": [
+            "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+            "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions",
+            "https://times.mw/under-20-call-up-dominance-excites-ekhaya/",
+            "https://nyasabigbullets.com/club-news/manganyera-joins-red-lions-on-loan"
+          ],
+          "players": [
+            {
+              "name": "Precious Mitolo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://www.maraviexpress.com/nyasa-big-bullets-ephraim-kondowe-leads-race-for-the-fdh-bank-premiership-golden-boot/"
+              ],
+              "note": "goalkeeper; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Nenani Juwaya",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "GK",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "unused sub wearing no. 1 - GK assumed; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mavuto Henry Kamunga",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://www.maraviexpress.com/dedza-dynamos-continue-to-struggle-in-fdh-bank-premiership-2026/"
+              ],
+              "note": "captain; group from line-up (4-5-1 line-up order in https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Chembezi Chihoma",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "group from line-up (4-5-1 line-up order in https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Shukurani Mussa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://www.maraviexpress.com/still-no-breakaway-leader-at-the-top-of-fdh-bank-premiership-2026-after-matchweek-11/"
+              ],
+              "note": "also 'Shukran Mussa'; group from line-up; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "James Emmanuel",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "group from line-up; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Ratif Afik Shalif",
+              "birth_date": "2007",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://times.mw/under-20-call-up-dominance-excites-ekhaya/"
+              ],
+              "note": "defender in Malawi U20 call-up naming Red Lions; year approx from U20"
+            },
+            {
+              "name": "Hanky Machira",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "group from line-up; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Fred Banda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions"
+              ],
+              "note": "group from line-up; scored opening day; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mphatso Magaleta",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions"
+              ],
+              "note": "former Bullets midfielder; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Matamando Mwatchipisa",
+              "birth_date": "2004",
+              "nationality": "Malawi",
+              "position": "AMF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions",
+                "https://nyasabigbullets.com/internationals/bullets-trio-earn-malawi-u23-call-ups"
+              ],
+              "note": "'attacking midfielder' on loan from Ekhaya; U23 call-up -> year approx"
+            },
+            {
+              "name": "Safton Chintokoma",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://www.maraviexpress.com/mighty-wanderers-coach-bob-mpinganjira-back-with-a-win/"
+              ],
+              "note": "group from line-up; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Kaliwo Harawa",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://www.maraviexpress.com/mitundu-fc-register-first-victory-in-their-debut-appearance-in-elite-premiership/"
+              ],
+              "note": "no. 9, lone forward in line-up; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Calisto Kaliwo",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions"
+              ],
+              "note": "'attacker' (also Kalisto); no. 19, distinct from Kaliwo Harawa; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mathews Simbeye",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://nyasabigbullets.com/fixtures/opponents-watch-inside-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group; also 'Matthews Simbeyi'; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Dan Nyambose",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "FW",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions",
+                "https://malawi24.com/2026/09/05/late-drama-but-no-breakthrough-as-red-lions-masters-play-out-draw/"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Anthony Phiri",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mphatso Chikwata",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Davie Chikaonda",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "James Mwetse",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group (no. 2); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Mustapha Baison",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "DF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group (no. 4); no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Vincent Mdoka",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/match-reports/report-bullets-0-0-red-lions"
+              ],
+              "note": "position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            },
+            {
+              "name": "Henzie Manganyera",
+              "birth_date": "2000",
+              "nationality": "Malawi",
+              "position": "MF",
+              "sources": [
+                "https://nyasabigbullets.com/club-news/manganyera-joins-red-lions-on-loan"
+              ],
+              "note": "on loan from Bullets to end of 2026/27; position not stated in sources; placeholder group; no age in sources; birth year placeholder 2000"
+            }
+          ]
+        }
+      ],
+      "moved_clubs": [
+        {
+          "club": "Red Lions FC",
+          "sources": [
+            "https://rsssf.org/tablesm/malaw2026.html",
+            "https://sulommw.com/club/red-lions/"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -237,6 +237,118 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void Clubs_sent_in_before_a_competition_begins_do_not_shut_out_its_own_entrants()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // the senior competition takes every association's champion, and the two finalists of a
+        // feeder for the runners-up of the two best — whose final is played before the senior
+        // competition's first night (the CFU Club Shield and the Caribbean Cup)
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var senior = body.Competitions[0];
+        senior.Entry.Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "CH", Stage = "tcl-grp" }] }];
+        senior.Stages[0].Clubs = 6;
+        var feeder = new CompetitionDef
+        {
+            Id = "tsh", Name = "Test Shield", Short = "TSH", Kind = "club", Edition = senior.Edition,
+            Entry = new EntryRules
+            {
+                Ranking = "tbf-assoc",
+                Rows = [new AccessRow { Ranks = [1, 2], Places = [new SlotPlace { Slot = "N2", Stage = "tsh-final" }] }],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "tsh-final", Name = "Final", Kind = "final", Legs = 1, Clubs = 2, Neutral = true,
+                    Dates = [$"{Season}-09-01"],
+                    Out = [new Flow { Who = "winners", To = "tcl-grp" }, new Flow { Who = "losers", To = "tcl-grp" }],
+                },
+            ],
+        };
+        body.Competitions = [senior, feeder];
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        PlayOut(game, club);
+
+        var entered = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tcl' AND stage = 'tcl-grp'",
+            new { Season }).ToList();
+        var finalists = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tsh'", new { Season }).ToList();
+        Assert.Equal(2, finalists.Count);
+        Assert.Equal(6, entered.Count);
+        Assert.All(finalists, f => Assert.Contains(f, entered));
+    }
+
+    [Fact]
+    public void A_club_in_a_competition_of_another_part_of_the_year_can_still_enter()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // a summer competition whose final is played before the main one begins, with the field
+        // the file names (the CFU Club Shield, played in July, and the Champions Cup's spring):
+        // its clubs are not in the main competition at the same time, so they may enter it too
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var main = body.Competitions[0];
+        main.Entry.Rows =
+        [
+            new AccessRow
+            {
+                Ranks = [1, 1],
+                Places =
+                [
+                    new SlotPlace { Slot = "CH", Stage = "tcl-grp" }, new SlotPlace { Slot = "N2", Stage = "tcl-grp" },
+                    new SlotPlace { Slot = "N3", Stage = "tcl-grp" }, new SlotPlace { Slot = "N4", Stage = "tcl-grp" },
+                ],
+            },
+        ];
+        main.Stages[0].Clubs = 4;
+        var summer = new CompetitionDef
+        {
+            Id = "tsu", Name = "Test Summer Cup", Short = "TSU", Kind = "club", Edition = main.Edition,
+            Entry = new EntryRules
+            {
+                Ranking = "tbf-assoc",
+                Rows =
+                [
+                    new AccessRow { Members = ["TSA"], Places = [new SlotPlace { Slot = "named", Stage = "tsu-final" }], Edition = Season, Clubs = ["TSA Club 0"] },
+                    new AccessRow { Members = ["TSB"], Places = [new SlotPlace { Slot = "named", Stage = "tsu-final" }], Edition = Season, Clubs = ["TSB Club 0"] },
+                ],
+            },
+            Stages =
+            [
+                new StageDef { Id = "tsu-final", Name = "Final", Kind = "final", Legs = 1, Clubs = 2, Neutral = true, Dates = [$"{Season}-08-01"] },
+            ],
+        };
+        body.Competitions = [main, summer];
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        PlayOut(game, club);
+
+        var tsaClub0 = db.Connection.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'TSA Club 0'");
+        var inSummer = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tsu'", new { Season }).ToList();
+        var inMain = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tcl' AND stage = 'tcl-grp'", new { Season }).ToList();
+        Assert.Contains(tsaClub0, inSummer);
+        Assert.Equal(4, inMain.Count);
+        Assert.Contains(tsaClub0, inMain);
+    }
+
+    [Fact]
     public void The_field_is_the_champion_and_runner_up_of_every_association()
     {
         var (tmp, db, structures, clubs) = Continent(Season);

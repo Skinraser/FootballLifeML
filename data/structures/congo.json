@@ -1,0 +1,201 @@
+{
+  "country": 98,
+  "name": "Congo",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "no 2026/27 calendar published yet (FECOFOOT was allowed to restart in June 2026 'in line with the international calendar'); season and transfer-window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cgo-1",
+      "name": "Congolese Championnat National",
+      "source": [
+        "Congolese Championnat National"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-11-14",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real Ligue 1 was planned with 16 clubs for 2025/26 (14 before); the database has 11, played as a double round robin. Real clubs missing from the data include FC Racine, JS Poto-Poto, Patronage Sainte-Anne, Kintélé FA (KFA), Munisport, Nico-Nicoyé and others",
+        "Ligue 2 (level 2) is not in the data, so Ligue 1 is the whole pyramid and nobody goes down",
+        "match dates approximate; the league has usually run from about November to June"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "cgo-coupe",
+      "name": "Coupe du Congo",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "cgo-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real 2026 cup had 16 clubs, including clubs not in the data (Munisport, Patronage Sainte-Anne...): four groups of four, then quarter-finals (6-7 Aug), semi-finals (10 Aug, Kinkala) and the final (14 Aug, Brazzaville). Played here as a straight knockout of the 11 league clubs, so the opening round has byes",
+        "round dates approximate; the real final is usually played around Independence Day (15 August), after the league ends"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "cgo-coupe"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cgo-1",
+        "clubs": [
+          "Vita Club Mokanda",
+          "Étoile du Congo",
+          "JS Talangaï",
+          "Inter Club",
+          "AC Léopards de Dolisie",
+          "AS Otôho d'Oyo",
+          "CSMD Diables Noirs",
+          "CARA Brazzaville"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cgo-coupe",
+        "winner": "CARA Brazzaville",
+        "runner_up": "JS Talangaï"
+      }
+    ],
+    "verify": [
+      "No official 2025/26 league exists: FECOFOOT's 16-club Ligue 1 never got going (stadiums closed in October 2025) and the minister's June 2026 note says the season could not be held. The only 2025/26 league was a ministry ad hoc Ligue 1 in two zones (Jan-Mar 2026, not recognised by FECOFOOT, CAF or FIFA), abandoned before its final stage, no champion (RSSSF kong2025.html).",
+      "The table is that tournament's two zones merged by points per game: V.Club Mokanda (zone B 1st, 2.50), Étoile du Congo (zone A 1st, 2.40), JS Talangaï (A, 2.10), Interclub (A, 2.09), Léopards (B, 1.63), Otohô (A, 1.60), Diables Noirs (A, 1.50), CARA (A, 0.90). Please check before using; leaving the table out would fall back on strength (Otohô first).",
+      "'Inter Club' taken as Interclub de Brazzaville (zone A); Inter Club de Pointe-Noire was 3rd in zone B.",
+      "AS Vegas, Football Club de Kondzo and AS Red Stars did not play the ad hoc tournament and are left out (they come after by strength).",
+      "Cup: Coupe du Congo 2026 final, 14 Aug 2026, Brazzaville: CARA 1-1 JS Talangaï, CARA won 3-2 on penalties (RSSSF kong2026.html; RFI via AllAfrica 2026-08-15). CARA's first cup since 1992."
+    ]
+  }
+}

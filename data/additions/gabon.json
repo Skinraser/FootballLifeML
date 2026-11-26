@@ -1,25 +1,664 @@
 {
  "country": 62,
  "name": "Gabon",
- "researched": "2026-10-26",
+ "researched": "2026-11-26",
  "notes": [
-  "2026/27 National Foot 1 on Soccerway has 12 clubs: Bitam, FC Libreville, Lozo, Mbéri Sportif, Missile, Ogooué, Oyem AC, Pélican Lambaréné, Stade Mandji, Stade Migovéen, US Oyem, Vautour.",
-  "Missing from the database: FC Libreville, Missile FC, Ogooué FC, Oyem AC and AS Pélican. No squads are published (GSA 0-1 players, Soccerway none), so none is added.",
-  "AS Bouénguidi Sport, AS Dikaki, AS Mangasport, Football Canon 105 and Lambaréné AC played 2025/26 (fr.wikipedia) but are not in Soccerway's 2026/27 list; left in place (not verified elsewhere).",
-  "No squads found for the database clubs with fewer than 16 players (Cercle Mbéri, Dikaki, Canon 105, Lambaréné AC, Lozo, Migovéen, US Bitam, US Oyem): GSA lists 1-4 players each. Nothing added.",
-  "Level 2 is not in the database: skipped."
+  "2026/27 National Foot 1 has 14 clubs (RSSSF, fr.wikipedia): the 2025/26 field less relegated AS Bouénguidi Sport (13th) and AS Dikaki (14th), plus National Foot 2 champion CF Mounana and runner-up Missile FC. Bouénguidi and Dikaki are in the database and should leave the league.",
+  "Missing from the database: Oyem AC and Ogooué FC (both promoted for 2025/26) and CF Mounana and Missile FC (promoted for 2026/27). Their squads come from Transfermarkt's 2026/27 pages, which are thin (3-16 players); several players there are database players who moved (e.g. Muller Dinda, Desny Yanga Yanga, Johan Lengoualama, Donald Nzé, Vivien Inounou) and will be offered as moves.",
+  "Soccerway's 2026/27 list (Bitam, FC Libreville, Lozo, Mbéri, Missile, Ogooué, Oyem AC, Pélican Lambaréné, Mandji, Migovéen, US Oyem, Vautour) is incomplete (no Mangasport or CF Mounana). Its 'Pélican Lambaréné' is Lambaréné AC (Transfermarkt's AS Pélican page is 'Lambaréné Athletic Club') and 'FC Libreville' is FC 105 Libreville (Football Canon 105).",
+  "2025/26 (7 March - 6 September 2026): 1 Mangasport 58, 2 Stade Mandji 55, 3 Vautour Club 45, 4 Oyem AC 43 ... 12 US Bitam 25, 13 Bouénguidi 20, 14 Dikaki 5. Cup: fr.wikipedia says Mangasport won the 2025/26 Coupe du Gabon, but no final, runner-up or date was found and earlier reports said the cup wasn't held; unconfirmed.",
+  "2026/27 starts 28 November 2026 (LINAFP communiqué of 5 November, after postponements from 10 and 24 October); the July calendar ended the season on 22 May 2027.",
+  "Rick Martel Allogho Mba (US Oyem, Transfermarkt 1996-06-16) is the database's Rick Allogho Mba (Mangasport, 1996-05-15); birth dates differ. Ulric Calixt Assoumou (FC 105) is the database's Ulrich Assoumou (Stade Mandji); Lilian Meviane Ndong (Lambaréné AC) is its Lilian Ndong (Stade Mandji).",
+  "Positions written DF/MF/FW are Transfermarkt's group-only entries. Birth years alone (Andry Bibang) are Transfermarkt's 1 January placeholders. Players listed without any birth date (Vicalor Odzalambaye, Oyem AC; El-Reccessito Ngouandjila Moungoto and Chafiou Houessou Aboudou, FC 105; Gauthier Mambenda Boudonga, Lambaréné AC) were left out.",
+  "No source lists Stade Migovéen's squad (1 database player); nothing added. Level 2 is not in the database: skipped."
  ],
  "leagues": [
   {
    "league": "Gabonese National Foot 1",
    "level": 1,
-   "real_clubs": 12,
+   "real_clubs": 14,
    "sources": [
-    "https://www.soccerway.com/gabon/championnat-d1/",
-    "https://fr.wikipedia.org/wiki/Championnat_du_Gabon_de_football_2025-2026"
+    "https://rsssf.org/tablesg/gab2026.html",
+    "https://fr.wikipedia.org/wiki/Championnat_du_Gabon_de_football_2025-2026",
+    "https://www.gabonreview.com/national-foot-la-linafp-fixe-la-reprise-du-championnat-au-28-novembre/",
+    "https://gabonmediatime.com/national-foot-la-linafp-devoile-le-calendrier-de-la-saison-2026-2027/",
+    "https://www.soccerway.com/gabon/championnat-d1/"
    ],
-   "missing_clubs": [],
-   "squad_additions": []
+   "missing_clubs": [
+    {
+     "name": "Oyem AC",
+     "short_name": "Oyem AC",
+     "sources": [
+      "https://www.transfermarkt.com/oyem-ac/kader/verein/139579/saison_id/2026/plus/1",
+      "https://rsssf.org/tablesg/gab2026.html"
+     ],
+     "players": [
+      {
+       "name": "Verseau Lignongo",
+       "birth_date": "1997-03-24",
+       "nationality": "Congo",
+       "position": "CB",
+       "sources": [
+        "https://www.transfermarkt.com/verseau-lignongo/profil/spieler/1337647"
+       ]
+      },
+      {
+       "name": "Muller Dinda",
+       "birth_date": "1995-09-22",
+       "nationality": "Gabon",
+       "position": "LB",
+       "height": 170,
+       "foot": "Left",
+       "sources": [
+        "https://www.transfermarkt.com/muller-dinda/profil/spieler/210067"
+       ]
+      },
+      {
+       "name": "Loïc Mombe",
+       "birth_date": "2000-08-27",
+       "nationality": "Gabon",
+       "position": "DMF",
+       "height": 168,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/loic-mombe/profil/spieler/961096"
+       ]
+      },
+      {
+       "name": "Franck Bombok",
+       "birth_date": "1999-10-27",
+       "nationality": "Cameroon",
+       "position": "MF",
+       "sources": [
+        "https://www.transfermarkt.com/franck-bombok/profil/spieler/1337103"
+       ]
+      },
+      {
+       "name": "Dieuveil Ngazania",
+       "birth_date": "2006-03-23",
+       "nationality": "Congo",
+       "position": "CMF",
+       "sources": [
+        "https://www.transfermarkt.com/dieuveil-ngazania/profil/spieler/1134145"
+       ]
+      },
+      {
+       "name": "Laurent Cedric Sahui",
+       "birth_date": "1992-05-20",
+       "nationality": "Côte d'Ivoire",
+       "position": "FW",
+       "height": 173,
+       "sources": [
+        "https://www.transfermarkt.com/laurent-cedric-sahui/profil/spieler/496529"
+       ]
+      },
+      {
+       "name": "Jean-Jaures Golly",
+       "birth_date": "1998-03-15",
+       "nationality": "Côte d'Ivoire",
+       "position": "CF",
+       "height": 178,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/jean-jaures-golly/profil/spieler/1060613"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ogooué FC",
+     "short_name": "Ogooué",
+     "sources": [
+      "https://www.transfermarkt.com/ogooue-fc/kader/verein/142217/saison_id/2026/plus/1",
+      "https://rsssf.org/tablesg/gab2026.html"
+     ],
+     "players": [
+      {
+       "name": "Vivien Aubin Inounou",
+       "birth_date": "1996-11-30",
+       "nationality": "Gabon",
+       "position": "DF",
+       "sources": [
+        "https://www.transfermarkt.com/vivien-aubin-inounou/profil/spieler/844470"
+       ]
+      },
+      {
+       "name": "Lipengue Makinda",
+       "birth_date": "2004-05-22",
+       "nationality": "Gabon",
+       "position": "CF",
+       "sources": [
+        "https://www.transfermarkt.com/lipengue-makinda/profil/spieler/961095"
+       ]
+      },
+      {
+       "name": "Christ Vivien Baze Ibata",
+       "birth_date": "1999-06-02",
+       "nationality": "Congo",
+       "position": "FW",
+       "sources": [
+        "https://www.transfermarkt.com/christ-vivien-baze-ibata/profil/spieler/1337216"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "CF Mounana",
+     "short_name": "Mounana",
+     "sources": [
+      "https://www.transfermarkt.com/cf-mounana/kader/verein/38445/saison_id/2026/plus/1",
+      "https://rsssf.org/tablesg/gab2026.html"
+     ],
+     "players": [
+      {
+       "name": "Patrick Menene",
+       "birth_date": "1998-04-22",
+       "nationality": "Gabon",
+       "position": "GK",
+       "height": 179,
+       "sources": [
+        "https://www.transfermarkt.com/patrick-menene/profil/spieler/427939"
+       ]
+      },
+      {
+       "name": "Gesril Andome",
+       "birth_date": "2003-01-19",
+       "nationality": "Gabon",
+       "position": "GK",
+       "sources": [
+        "https://www.transfermarkt.com/gesril-andome/profil/spieler/1141538"
+       ]
+      },
+      {
+       "name": "Franck Obambou",
+       "birth_date": "1995-06-26",
+       "nationality": "Gabon",
+       "position": "CB",
+       "height": 183,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/franck-obambou/profil/spieler/308359"
+       ]
+      },
+      {
+       "name": "Dieudonné Nkoume",
+       "birth_date": "1991-04-10",
+       "nationality": "Gabon",
+       "position": "CB",
+       "height": 182,
+       "sources": [
+        "https://www.transfermarkt.com/dieudonne-nkoume/profil/spieler/254260"
+       ]
+      },
+      {
+       "name": "Mamadou Doumbia",
+       "birth_date": "1995-02-28",
+       "nationality": "Mali",
+       "position": "CB",
+       "height": 188,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/mamadou-doumbia/profil/spieler/366120"
+       ]
+      },
+      {
+       "name": "Lionel Christian Ivora Bouka",
+       "birth_date": "1999-02-11",
+       "nationality": "Gabon",
+       "position": "LB",
+       "sources": [
+        "https://www.transfermarkt.com/lionel-christian-ivora-bouka/profil/spieler/427962"
+       ]
+      },
+      {
+       "name": "Franck Engongah",
+       "birth_date": "1993-07-26",
+       "nationality": "Gabon",
+       "position": "DMF",
+       "height": 170,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/franck-engongah/profil/spieler/210068"
+       ]
+      },
+      {
+       "name": "Brian Audlin Djissikadie",
+       "birth_date": "1998-02-20",
+       "nationality": "Gabon",
+       "position": "MF",
+       "sources": [
+        "https://www.transfermarkt.com/brian-audlin-djissikadie/profil/spieler/427952"
+       ]
+      },
+      {
+       "name": "Léonard Thierry Nkori",
+       "birth_date": "1995-09-07",
+       "nationality": "Gabon",
+       "position": "MF",
+       "sources": [
+        "https://www.transfermarkt.com/leonard-thierry-nkori/profil/spieler/568775"
+       ]
+      },
+      {
+       "name": "Abdoul Bance",
+       "birth_date": "1995-05-09",
+       "nationality": "Burkina Faso",
+       "position": "DMF",
+       "sources": [
+        "https://www.transfermarkt.com/abdoul-bance/profil/spieler/935140"
+       ]
+      },
+      {
+       "name": "Louis Ameka",
+       "birth_date": "1996-10-03",
+       "nationality": "Gabon",
+       "position": "AMF",
+       "height": 174,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/louis-ameka/profil/spieler/427948"
+       ]
+      },
+      {
+       "name": "Aboubacar Traoré",
+       "birth_date": "1992-12-10",
+       "nationality": "Burkina Faso",
+       "position": "AMF",
+       "height": 175,
+       "sources": [
+        "https://www.transfermarkt.com/aboubacar-traore/profil/spieler/131995"
+       ]
+      },
+      {
+       "name": "Valdo Bitsaka",
+       "birth_date": "1997-01-01",
+       "nationality": "Gabon",
+       "position": "AMF",
+       "sources": [
+        "https://www.transfermarkt.com/valdo-bitsaka/profil/spieler/961094"
+       ]
+      },
+      {
+       "name": "Johan Lengoualama",
+       "birth_date": "1992-09-29",
+       "nationality": "Gabon",
+       "position": "CF",
+       "height": 185,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/johan-lengoualama/profil/spieler/210075"
+       ]
+      },
+      {
+       "name": "Desny Yanga Yanga",
+       "birth_date": "2000-11-15",
+       "nationality": "Gabon",
+       "position": "CF",
+       "height": 178,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/desny-yanga-yanga/profil/spieler/727173"
+       ]
+      },
+      {
+       "name": "Michel Batiebo",
+       "birth_date": "1994-09-28",
+       "nationality": "Burkina Faso",
+       "position": "CF",
+       "sources": [
+        "https://www.transfermarkt.com/michel-batiebo/profil/spieler/731886"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Missile FC",
+     "short_name": "Missile",
+     "sources": [
+      "https://www.transfermarkt.com/missile-fc/kader/verein/34324/saison_id/2026/plus/1",
+      "https://rsssf.org/tablesg/gab2026.html"
+     ],
+     "players": [
+      {
+       "name": "William Loussoueke",
+       "birth_date": "1986-03-03",
+       "nationality": "Gabon",
+       "position": "GK",
+       "sources": [
+        "https://www.transfermarkt.com/william-loussoueke/profil/spieler/81235"
+       ]
+      },
+      {
+       "name": "Donald Nzé",
+       "birth_date": "1992-04-05",
+       "nationality": "Gabon",
+       "position": "GK",
+       "height": 183,
+       "sources": [
+        "https://www.transfermarkt.com/donald-nze/profil/spieler/513309"
+       ]
+      },
+      {
+       "name": "Jerry Nzamba",
+       "birth_date": "1992-12-10",
+       "nationality": "Gabon",
+       "position": "MF",
+       "sources": [
+        "https://www.transfermarkt.com/jerry-nzamba/profil/spieler/568773"
+       ]
+      },
+      {
+       "name": "Abdoul Aziz Djilbeogo",
+       "birth_date": "1987-08-12",
+       "nationality": "Burkina Faso",
+       "position": "FW",
+       "sources": [
+        "https://www.transfermarkt.com/abdoul-aziz-djilbeogo/profil/spieler/317346"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": [
+    {
+     "club": "AO Cercle Mbéri Sportif",
+     "sources": [
+      "https://www.transfermarkt.com/centre-mberie-sportif-club/kader/verein/13596/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Yohan Nolwenn Nkoghe Mbatchi",
+       "birth_date": "2004-05-21",
+       "nationality": "Gabon",
+       "position": "RWF",
+       "height": 182,
+       "foot": "Left",
+       "sources": [
+        "https://www.transfermarkt.com/yohan-nolwenn-nkoghe-mbatchi/profil/spieler/1103951"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Football Canon 105",
+     "sources": [
+      "https://www.transfermarkt.com/fc-105-libreville/kader/verein/13578/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Ruud Tsoumbou",
+       "birth_date": "2003-12-20",
+       "nationality": "Gabon",
+       "position": "GK",
+       "sources": [
+        "https://www.transfermarkt.com/ruud-tsoumbou/profil/spieler/1060608"
+       ]
+      },
+      {
+       "name": "Benjamine Munya Yinkfu",
+       "birth_date": "1994-12-28",
+       "nationality": "Cameroon",
+       "position": "GK",
+       "sources": [
+        "https://www.transfermarkt.com/benjamine-munya-yinkfu/profil/spieler/1491670"
+       ]
+      },
+      {
+       "name": "Rodrigue Bly",
+       "birth_date": "2002-02-05",
+       "nationality": "Gabon",
+       "position": "GK",
+       "sources": [
+        "https://www.transfermarkt.com/rodrigue-bly/profil/spieler/1172016"
+       ]
+      },
+      {
+       "name": "Ulric Calixt Assoumou",
+       "birth_date": "2000-10-28",
+       "nationality": "Gabon",
+       "position": "DF",
+       "sources": [
+        "https://www.transfermarkt.com/ulric-calixt-assoumou/profil/spieler/844459"
+       ]
+      },
+      {
+       "name": "Sylvain Brunel Mouloumbou",
+       "birth_date": "2005-05-16",
+       "nationality": "Gabon",
+       "position": "CB",
+       "height": 190,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/sylvain-brunel-mouloumbou/profil/spieler/1491671"
+       ]
+      },
+      {
+       "name": "Jasmin Loundou",
+       "birth_date": "2004-06-25",
+       "nationality": "Gabon",
+       "position": "CB",
+       "sources": [
+        "https://www.transfermarkt.com/jasmin-loundou/profil/spieler/1491707"
+       ]
+      },
+      {
+       "name": "Yowane Ongoumou",
+       "birth_date": "2004-07-18",
+       "nationality": "Gabon",
+       "position": "RB",
+       "sources": [
+        "https://www.transfermarkt.com/yowane-ongoumou/profil/spieler/1491674"
+       ]
+      },
+      {
+       "name": "Jordany Mfoumou",
+       "birth_date": "2004-03-02",
+       "nationality": "Gabon",
+       "position": "AMF",
+       "height": 182,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/jordany-mfoumou/profil/spieler/1491709"
+       ]
+      },
+      {
+       "name": "Chyrs Warren LeGrand",
+       "birth_date": "1996-02-02",
+       "nationality": "Gabon",
+       "position": "LWF",
+       "height": 170,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/chyrs-warren-legrand/profil/spieler/1491711"
+       ]
+      },
+      {
+       "name": "Yannick Angoume",
+       "birth_date": "2001-06-05",
+       "nationality": "Gabon",
+       "position": "LWF",
+       "height": 176,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/yannick-angoume/profil/spieler/1359513"
+       ]
+      },
+      {
+       "name": "Samuel Armah",
+       "birth_date": "2000-05-01",
+       "nationality": "Ghana",
+       "position": "CF",
+       "height": 173,
+       "sources": [
+        "https://www.transfermarkt.com/samuel-armah/profil/spieler/578101"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Lambaréné AC",
+     "sources": [
+      "https://www.transfermarkt.com/as-pelican/kader/verein/38455/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Lilian Meviane Ndong",
+       "birth_date": "1998-07-08",
+       "nationality": "Gabon",
+       "position": "DF",
+       "sources": [
+        "https://www.transfermarkt.com/lilian-meviane-ndong/profil/spieler/1060614"
+       ]
+      },
+      {
+       "name": "Alain Miyogho",
+       "birth_date": "2000-10-24",
+       "nationality": "Gabon",
+       "position": "AMF",
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/alain-miyogho/profil/spieler/633885"
+       ]
+      },
+      {
+       "name": "Malick Evouna",
+       "birth_date": "1992-11-28",
+       "nationality": "Gabon",
+       "position": "CF",
+       "height": 180,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/malick-evouna/profil/spieler/254254"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Lozo Sport FC",
+     "sources": [
+      "https://www.transfermarkt.com/lozo-sports/kader/verein/66376/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Jean Daniel Nyeck",
+       "birth_date": "1997-09-27",
+       "nationality": "Cameroon",
+       "position": "GK",
+       "height": 190,
+       "sources": [
+        "https://www.transfermarkt.com/jean-daniel-nyeck/profil/spieler/1072186"
+       ]
+      },
+      {
+       "name": "Joseph Momaso",
+       "birth_date": "1985-12-09",
+       "nationality": "Cameroon",
+       "position": "LWF",
+       "height": 177,
+       "foot": "Left",
+       "sources": [
+        "https://www.transfermarkt.com/joseph-momaso/profil/spieler/225920"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "US Bitam",
+     "sources": [
+      "https://www.transfermarkt.com/us-bitam/kader/verein/13621/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Freddy Darry Ngomo Obiang",
+       "birth_date": "2005-03-04",
+       "nationality": "Gabon",
+       "position": "CF",
+       "sources": [
+        "https://www.transfermarkt.com/freddy-darry-ngomo-obiang/profil/spieler/1491676"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "US d'Oyem",
+     "sources": [
+      "https://www.transfermarkt.com/union-sportive-doyem/kader/verein/32748/saison_id/2026/plus/1"
+     ],
+     "players": [
+      {
+       "name": "Morel Obame",
+       "birth_date": "2000-12-16",
+       "nationality": "Gabon",
+       "position": "DF",
+       "sources": [
+        "https://www.transfermarkt.com/morel-obame/profil/spieler/934837"
+       ]
+      },
+      {
+       "name": "Stane Essono",
+       "birth_date": "1998-05-28",
+       "nationality": "Gabon",
+       "position": "RB",
+       "height": 180,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/stane-essono/profil/spieler/1034281"
+       ]
+      },
+      {
+       "name": "Andry Bibang",
+       "birth_date": "2009",
+       "nationality": "Gabon",
+       "position": "MF",
+       "sources": [
+        "https://www.transfermarkt.com/andry-bibang/profil/spieler/1627742"
+       ]
+      },
+      {
+       "name": "Junior Prince Sime",
+       "birth_date": "1997-07-20",
+       "nationality": "Cameroon",
+       "position": "CMF",
+       "height": 184,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/junior-prince-sime/profil/spieler/1099990"
+       ]
+      },
+      {
+       "name": "Mario Bernard Mandrault",
+       "birth_date": "1998-08-18",
+       "nationality": "Gabon",
+       "position": "SS",
+       "height": 180,
+       "foot": "Left",
+       "sources": [
+        "https://www.transfermarkt.com/mario-bernard-mandrault/profil/spieler/530606"
+       ]
+      },
+      {
+       "name": "Rick Martel Allogho Mba",
+       "birth_date": "1996-06-16",
+       "nationality": "Gabon",
+       "position": "FW",
+       "sources": [
+        "https://www.transfermarkt.com/rick-martel-allogho-mba/profil/spieler/568715"
+       ]
+      },
+      {
+       "name": "Gabriel Meye",
+       "birth_date": "2001-08-19",
+       "nationality": "Gabon",
+       "position": "FW",
+       "height": 176,
+       "foot": "Right",
+       "sources": [
+        "https://www.transfermarkt.com/gabriel-meye/profil/spieler/737603"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -104,6 +104,241 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MEX"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Toluca"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Inter Miami",
+     "Seattle Sounders"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CRC"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Alajuelense"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r16",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Mount Pleasant"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MEX"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "América",
+     "Monterrey",
+     "Cruz Azul",
+     "Tigres UANL",
+     "Pumas UNAM"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Philadelphia Union",
+     "San Diego FC",
+     "Vancouver Whitecaps",
+     "FC Cincinnati",
+     "LAFC",
+     "Nashville SC",
+     "LA Galaxy"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Vancouver FC",
+     "Atlético Ottawa",
+     "Forge FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GUA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Xelajú"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HON"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Real España",
+     "Olimpia Tegucigalpa"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CRC"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Cartaginés"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Sporting San Miguelito"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DOM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Universidad O&M"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TRI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Defence Force"
+    ]
    }
   ],
   "holders": [],

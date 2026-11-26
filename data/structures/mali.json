@@ -1,0 +1,206 @@
+{
+  "country": 73,
+  "name": "Mali",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-08-01",
+        "closes": "2026-11-20"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "season and transfer-window dates approximate; FEMAFOOT postponed the 2026/27 kick-off (planned 10 Oct 2026) to a date not yet announced, and the 2025/26 season ran 21 Nov 2025 - 15 Jun 2026"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mli-1",
+      "name": "Malian Ligue 1",
+      "source": [
+        "Malian Ligue 1"
+      ],
+      "level": 1,
+      "clubs": 13,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-11-21",
+        "last": "2027-06-13"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real 2026/27 Ligue 1 has 14 clubs; promoted CS Bamako and AS Sigui Kayes are not in the database, and US Bougouni (relegated after 2025/26) still is, so the game league is the database's 13 clubs in a double round robin",
+        "Ligue 2 (level 2) is not in the data, so Ligue 1 is the whole pyramid and nobody goes down (really the bottom two are relegated)",
+        "match dates approximate; the kick-off was postponed from 10 Oct 2026 with no new date, and the season usually runs from November to June"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "mli-coupe",
+      "name": "Coupe du Mali",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "mli-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup (65th edition in 2026) has regional phases, then a federal phase of 32 clubs (March), 16 (April), quarter-finals (May), semi-finals and a final at Stade Mamadou Konaté in late May; Ligue 2 and regional clubs are not in the data, so the game starts at the round of 16 with byes",
+        "round dates approximate, after the 2026 edition"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "mli-coupe"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "Mali is 10th in CAF's ranking: 2 Champions League + 2 Confederation Cup places; champion and runner-up to the CL, third and cup winner to the CC"
+      ]
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mli-1",
+        "clubs": [
+          "Djoliba Athlétic Club",
+          "Stade Malien de Bamako",
+          "Réal Bamako",
+          "Football Club Diarra",
+          "Binga Football Club",
+          "USFAS",
+          "AS Korofina",
+          "US Bougouba",
+          "Derby Football Académie",
+          "AS Bakaridjan",
+          "Afrique Foot Élite",
+          "Onze Créateurs",
+          "US Bougouni"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mli-coupe",
+        "winner": "Djoliba Athlétic Club",
+        "runner_up": "Football Club Diarra"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF (rsssf.org/tablesm/mali2026.html) and fr.wikipedia 'Championnat du Mali de football 2025-2026': Djoliba 59, Stade Malien 50, Réal 49, FC Diarra 44, Binga 43, USFAS 42, Korofina 33, Bougouba 31, Derby Académie 29, Bakaridjan 27, AFE 27, Onze Créateurs 26, FC Mali Coura 20, US Bougouni 16.",
+      "FC Mali Coura (13th, relegated) is not in the database and is left out; US Bougouni (14th, relegated) is kept as it is still in the database's Ligue 1.",
+      "Cup: final 30 May 2026, Stade Mamadou Konaté: Djoliba 2-0 FC Diarra (RSSSF, africasoccer.com). Djoliba won the double; their CW place is a duplicate of CH."
+    ]
+  }
+}

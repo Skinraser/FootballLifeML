@@ -1,0 +1,1463 @@
+{
+ "source": "https://dataviz.theanalyst.com/opta-power-rankings/league-meta.json (data behind https://theanalyst.com/articles/strongest-football-leagues-in-the-world-opta-power-rankings)",
+ "date": "2026-11-26 (file last-modified Thu, 26 Nov 2026 07:43 GMT; Opta updates daily)",
+ "scale": "rating = seasonAverageRating: average Opta Power Ranking of the league's teams, 0-100 global team scale (100 = best club in the world). rank = globalRank among all 455 leagues Opta rates (second and lower tiers included, so top divisions have gaps). One entry per country: its highest-rated league. Oceania left out. Sudan also has a second listed top flight \"Sudani Premier League\" 62.5 #200.",
+ "leagues": [
+  {
+   "country": "England",
+   "league": "English Premier League",
+   "confederation": "Europe",
+   "rating": 92.6,
+   "rank": 1,
+   "teams": 20
+  },
+  {
+   "country": "Spain",
+   "league": "Spanish La Liga",
+   "confederation": "Europe",
+   "rating": 88.2,
+   "rank": 2,
+   "teams": 20
+  },
+  {
+   "country": "Germany",
+   "league": "German Bundesliga",
+   "confederation": "Europe",
+   "rating": 87.8,
+   "rank": 3,
+   "teams": 18
+  },
+  {
+   "country": "Italy",
+   "league": "Italian Serie A",
+   "confederation": "Europe",
+   "rating": 87.2,
+   "rank": 4,
+   "teams": 20
+  },
+  {
+   "country": "France",
+   "league": "French Ligue 1",
+   "confederation": "Europe",
+   "rating": 86.8,
+   "rank": 5,
+   "teams": 18
+  },
+  {
+   "country": "Brazil",
+   "league": "Brazilian Serie A",
+   "confederation": "South America",
+   "rating": 84.9,
+   "rank": 6,
+   "teams": 20
+  },
+  {
+   "country": "Belgium",
+   "league": "Belgian Jupiler Pro League",
+   "confederation": "Europe",
+   "rating": 84.3,
+   "rank": 7,
+   "teams": 18
+  },
+  {
+   "country": "Argentina",
+   "league": "Liga Profesional Argentina",
+   "confederation": "South America",
+   "rating": 84.0,
+   "rank": 8,
+   "teams": 30
+  },
+  {
+   "country": "Portugal",
+   "league": "Portuguese Primeira Liga",
+   "confederation": "Europe",
+   "rating": 83.0,
+   "rank": 9,
+   "teams": 18
+  },
+  {
+   "country": "Turkey",
+   "league": "Turkish Super Lig",
+   "confederation": "Europe",
+   "rating": 81.9,
+   "rank": 11,
+   "teams": 18
+  },
+  {
+   "country": "Netherlands",
+   "league": "Dutch Eredivisie",
+   "confederation": "Europe",
+   "rating": 81.9,
+   "rank": 12,
+   "teams": 18
+  },
+  {
+   "country": "Norway",
+   "league": "Norwegian Eliteserien",
+   "confederation": "Europe",
+   "rating": 81.4,
+   "rank": 13,
+   "teams": 16
+  },
+  {
+   "country": "Mexico",
+   "league": "Mexican Primera",
+   "confederation": "N/C America",
+   "rating": 81.2,
+   "rank": 14,
+   "teams": 19
+  },
+  {
+   "country": "USA",
+   "league": "US Major League Soccer",
+   "confederation": "N/C America",
+   "rating": 81.1,
+   "rank": 15,
+   "teams": 30
+  },
+  {
+   "country": "Poland",
+   "league": "Polish Ekstraklasa",
+   "confederation": "Europe",
+   "rating": 81.1,
+   "rank": 16,
+   "teams": 18
+  },
+  {
+   "country": "Colombia",
+   "league": "Colombia Primera A",
+   "confederation": "South America",
+   "rating": 81.0,
+   "rank": 17,
+   "teams": 20
+  },
+  {
+   "country": "Ecuador",
+   "league": "Ecuador Liga Pro",
+   "confederation": "South America",
+   "rating": 80.9,
+   "rank": 18,
+   "teams": 16
+  },
+  {
+   "country": "Denmark",
+   "league": "Danish Superligaen",
+   "confederation": "Europe",
+   "rating": 80.8,
+   "rank": 19,
+   "teams": 12
+  },
+  {
+   "country": "Switzerland",
+   "league": "Brack Super League",
+   "confederation": "Europe",
+   "rating": 80.6,
+   "rank": 21,
+   "teams": 12
+  },
+  {
+   "country": "Greece",
+   "league": "Greek Super League",
+   "confederation": "Europe",
+   "rating": 80.3,
+   "rank": 22,
+   "teams": 14
+  },
+  {
+   "country": "Czechia",
+   "league": "Czech First League",
+   "confederation": "Europe",
+   "rating": 80.3,
+   "rank": 23,
+   "teams": 16
+  },
+  {
+   "country": "Austria",
+   "league": "Austrian Bundesliga",
+   "confederation": "Europe",
+   "rating": 79.8,
+   "rank": 24,
+   "teams": 12
+  },
+  {
+   "country": "Chile",
+   "league": "Chile Primera",
+   "confederation": "South America",
+   "rating": 79.6,
+   "rank": 25,
+   "teams": 16
+  },
+  {
+   "country": "Russia",
+   "league": "Russian Premier League",
+   "confederation": "Europe",
+   "rating": 79.6,
+   "rank": 26,
+   "teams": 16
+  },
+  {
+   "country": "Croatia",
+   "league": "Croatia Prva HNL",
+   "confederation": "Europe",
+   "rating": 79.5,
+   "rank": 27,
+   "teams": 10
+  },
+  {
+   "country": "Paraguay",
+   "league": "Paraguay Primera División",
+   "confederation": "South America",
+   "rating": 79.4,
+   "rank": 28,
+   "teams": 12
+  },
+  {
+   "country": "Japan",
+   "league": "Japanese J1 League",
+   "confederation": "Asia",
+   "rating": 79.2,
+   "rank": 30,
+   "teams": 20
+  },
+  {
+   "country": "Hungary",
+   "league": "Hungarian Liga NB I",
+   "confederation": "Europe",
+   "rating": 79.0,
+   "rank": 31,
+   "teams": 12
+  },
+  {
+   "country": "Sweden",
+   "league": "Swedish Allsvenskan",
+   "confederation": "Europe",
+   "rating": 78.9,
+   "rank": 32,
+   "teams": 16
+  },
+  {
+   "country": "Uruguay",
+   "league": "Uruguay Liga AUF",
+   "confederation": "South America",
+   "rating": 78.6,
+   "rank": 33,
+   "teams": 16
+  },
+  {
+   "country": "Cyprus",
+   "league": "Cypriot Division 1",
+   "confederation": "Europe",
+   "rating": 78.1,
+   "rank": 34,
+   "teams": 14
+  },
+  {
+   "country": "Peru",
+   "league": "Peru Liga 1",
+   "confederation": "South America",
+   "rating": 77.2,
+   "rank": 36,
+   "teams": 18
+  },
+  {
+   "country": "Saudi Arabia",
+   "league": "Saudi Arabian League",
+   "confederation": "Asia",
+   "rating": 76.8,
+   "rank": 39,
+   "teams": 18
+  },
+  {
+   "country": "Morocco",
+   "league": "Botola Pro",
+   "confederation": "Africa",
+   "rating": 76.7,
+   "rank": 40,
+   "teams": 16
+  },
+  {
+   "country": "Scotland",
+   "league": "Scottish Premiership",
+   "confederation": "Europe",
+   "rating": 76.7,
+   "rank": 41,
+   "teams": 12
+  },
+  {
+   "country": "Egypt",
+   "league": "Egyptian Premier League",
+   "confederation": "Africa",
+   "rating": 76.4,
+   "rank": 42,
+   "teams": 20
+  },
+  {
+   "country": "Costa Rica",
+   "league": "Costa Rica Primera Division",
+   "confederation": "N/C America",
+   "rating": 76.4,
+   "rank": 43,
+   "teams": 11
+  },
+  {
+   "country": "Israel",
+   "league": "Israeli Ligat Ha'al",
+   "confederation": "Europe",
+   "rating": 76.3,
+   "rank": 45,
+   "teams": 14
+  },
+  {
+   "country": "Bolivia",
+   "league": "Bolivia Primera División",
+   "confederation": "South America",
+   "rating": 76.2,
+   "rank": 46,
+   "teams": 17
+  },
+  {
+   "country": "Romania",
+   "league": "Romania Liga I",
+   "confederation": "Europe",
+   "rating": 76.2,
+   "rank": 47,
+   "teams": 17
+  },
+  {
+   "country": "Venezuela",
+   "league": "Venezuela Primera División",
+   "confederation": "South America",
+   "rating": 76.1,
+   "rank": 48,
+   "teams": 14
+  },
+  {
+   "country": "Algeria",
+   "league": "Algerian Ligue 1",
+   "confederation": "Africa",
+   "rating": 76.0,
+   "rank": 49,
+   "teams": 16
+  },
+  {
+   "country": "Slovakia",
+   "league": "Slovakia 1. liga",
+   "confederation": "Europe",
+   "rating": 75.7,
+   "rank": 51,
+   "teams": 12
+  },
+  {
+   "country": "Azerbaijan",
+   "league": "Azerbaijan Premier League",
+   "confederation": "Europe",
+   "rating": 75.4,
+   "rank": 53,
+   "teams": 12
+  },
+  {
+   "country": "South Korea",
+   "league": "Korean K-League 1",
+   "confederation": "Asia",
+   "rating": 75.2,
+   "rank": 54,
+   "teams": 12
+  },
+  {
+   "country": "Bulgaria",
+   "league": "Bulgaria First League",
+   "confederation": "Europe",
+   "rating": 75.0,
+   "rank": 55,
+   "teams": 14
+  },
+  {
+   "country": "UAE",
+   "league": "UAE Pro League",
+   "confederation": "Asia",
+   "rating": 74.8,
+   "rank": 56,
+   "teams": 14
+  },
+  {
+   "country": "Serbia",
+   "league": "Serbian Super Liga",
+   "confederation": "Europe",
+   "rating": 74.6,
+   "rank": 57,
+   "teams": 14
+  },
+  {
+   "country": "Ukraine",
+   "league": "Ukraine Premier League",
+   "confederation": "Europe",
+   "rating": 74.3,
+   "rank": 58,
+   "teams": 16
+  },
+  {
+   "country": "Guatemala",
+   "league": "Guatemala Liga Nacional",
+   "confederation": "N/C America",
+   "rating": 74.3,
+   "rank": 59,
+   "teams": 12
+  },
+  {
+   "country": "Albania",
+   "league": "Albanian Kategoria Superiore",
+   "confederation": "Europe",
+   "rating": 73.9,
+   "rank": 62,
+   "teams": 10
+  },
+  {
+   "country": "Slovenia",
+   "league": "Slovenia PrvaLiga",
+   "confederation": "Europe",
+   "rating": 73.8,
+   "rank": 63,
+   "teams": 11
+  },
+  {
+   "country": "South Africa",
+   "league": "South Africa PSL",
+   "confederation": "Africa",
+   "rating": 73.7,
+   "rank": 64,
+   "teams": 16
+  },
+  {
+   "country": "Honduras",
+   "league": "Honduras Liga Nacional",
+   "confederation": "N/C America",
+   "rating": 73.7,
+   "rank": 65,
+   "teams": 13
+  },
+  {
+   "country": "Iran",
+   "league": "Persian Gulf Pro League",
+   "confederation": "Asia",
+   "rating": 72.9,
+   "rank": 68,
+   "teams": 18
+  },
+  {
+   "country": "Finland",
+   "league": "Finnish Veikkausliiga",
+   "confederation": "Europe",
+   "rating": 72.6,
+   "rank": 70,
+   "teams": 12
+  },
+  {
+   "country": "Bosnia and Herzegovina",
+   "league": "Bosnia and Herzegovina Premijer Liga",
+   "confederation": "Europe",
+   "rating": 72.4,
+   "rank": 71,
+   "teams": 10
+  },
+  {
+   "country": "Qatar",
+   "league": "Qatar Stars League",
+   "confederation": "Asia",
+   "rating": 72.3,
+   "rank": 73,
+   "teams": 12
+  },
+  {
+   "country": "Kosovo",
+   "league": "Kosovan Superliga",
+   "confederation": "Europe",
+   "rating": 72.2,
+   "rank": 74,
+   "teams": 12
+  },
+  {
+   "country": "Ireland",
+   "league": "Irish Premier League",
+   "confederation": "Europe",
+   "rating": 71.5,
+   "rank": 79,
+   "teams": 10
+  },
+  {
+   "country": "Australia",
+   "league": "Australian A-League Men",
+   "confederation": "Asia",
+   "rating": 71.4,
+   "rank": 80,
+   "teams": 12
+  },
+  {
+   "country": "Kazakhstan",
+   "league": "Kazakhstan Premier League",
+   "confederation": "Europe",
+   "rating": 71.3,
+   "rank": 82,
+   "teams": 16
+  },
+  {
+   "country": "Tunisia",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 71.0,
+   "rank": 85,
+   "teams": 16
+  },
+  {
+   "country": "Ghana",
+   "league": "Ghana Premier League",
+   "confederation": "Africa",
+   "rating": 70.9,
+   "rank": 86,
+   "teams": 19
+  },
+  {
+   "country": "Nigeria",
+   "league": "Nigerian Premier League",
+   "confederation": "Africa",
+   "rating": 70.9,
+   "rank": 87,
+   "teams": 24
+  },
+  {
+   "country": "Belarus",
+   "league": "Belarus Premier League",
+   "confederation": "Europe",
+   "rating": 70.9,
+   "rank": 88,
+   "teams": 16
+  },
+  {
+   "country": "North Macedonia",
+   "league": "Macedonian First League",
+   "confederation": "Europe",
+   "rating": 70.6,
+   "rank": 90,
+   "teams": 10
+  },
+  {
+   "country": "Iceland",
+   "league": "Icelandic Besta deild",
+   "confederation": "Europe",
+   "rating": 70.5,
+   "rank": 91,
+   "teams": 12
+  },
+  {
+   "country": "Armenia",
+   "league": "Armenian Premier League",
+   "confederation": "Europe",
+   "rating": 70.0,
+   "rank": 95,
+   "teams": 12
+  },
+  {
+   "country": "Iraq",
+   "league": "Iraqi League",
+   "confederation": "Asia",
+   "rating": 69.7,
+   "rank": 96,
+   "teams": 23
+  },
+  {
+   "country": "Uzbekistan",
+   "league": "Super League",
+   "confederation": "Asia",
+   "rating": 69.7,
+   "rank": 97,
+   "teams": 16
+  },
+  {
+   "country": "Panama",
+   "league": "LPF",
+   "confederation": "N/C America",
+   "rating": 69.6,
+   "rank": 98,
+   "teams": 11
+  },
+  {
+   "country": "Georgia",
+   "league": "Georgian Premier League",
+   "confederation": "Europe",
+   "rating": 69.5,
+   "rank": 99,
+   "teams": 10
+  },
+  {
+   "country": "Zimbabwe",
+   "league": "Zimbabwe Premier Soccer League",
+   "confederation": "Africa",
+   "rating": 69.4,
+   "rank": 100,
+   "teams": 18
+  },
+  {
+   "country": "El Salvador",
+   "league": "El Salvador Primera Division",
+   "confederation": "N/C America",
+   "rating": 69.4,
+   "rank": 101,
+   "teams": 14
+  },
+  {
+   "country": "Zambia",
+   "league": "Zambia Super League",
+   "confederation": "Africa",
+   "rating": 69.4,
+   "rank": 102,
+   "teams": 22
+  },
+  {
+   "country": "Lithuania",
+   "league": "Lithuanian Toplyga",
+   "confederation": "Europe",
+   "rating": 69.2,
+   "rank": 105,
+   "teams": 10
+  },
+  {
+   "country": "China",
+   "league": "Chinese Super League",
+   "confederation": "Asia",
+   "rating": 69.1,
+   "rank": 107,
+   "teams": 16
+  },
+  {
+   "country": "Latvia",
+   "league": "Latvian Virsliga",
+   "confederation": "Europe",
+   "rating": 69.0,
+   "rank": 109,
+   "teams": 10
+  },
+  {
+   "country": "Mali",
+   "league": "Première Division",
+   "confederation": "Africa",
+   "rating": 68.9,
+   "rank": 111,
+   "teams": 16
+  },
+  {
+   "country": "Côte d'Ivoire",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 68.6,
+   "rank": 113,
+   "teams": 18
+  },
+  {
+   "country": "Tanzania",
+   "league": "Ligi kuu Bara",
+   "confederation": "Africa",
+   "rating": 68.5,
+   "rank": 114,
+   "teams": 19
+  },
+  {
+   "country": "Jordan",
+   "league": "League",
+   "confederation": "Asia",
+   "rating": 68.4,
+   "rank": 115,
+   "teams": 10
+  },
+  {
+   "country": "Angola",
+   "league": "Angolan Girabola",
+   "confederation": "Africa",
+   "rating": 68.4,
+   "rank": 117,
+   "teams": 19
+  },
+  {
+   "country": "Senegal",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 68.3,
+   "rank": 118,
+   "teams": 18
+  },
+  {
+   "country": "Jamaica",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 68.1,
+   "rank": 121,
+   "teams": 16
+  },
+  {
+   "country": "Malta",
+   "league": "Maltese League",
+   "confederation": "Europe",
+   "rating": 67.8,
+   "rank": 125,
+   "teams": 12
+  },
+  {
+   "country": "Thailand",
+   "league": "Thai League 1",
+   "confederation": "Asia",
+   "rating": 67.8,
+   "rank": 126,
+   "teams": 16
+  },
+  {
+   "country": "Canada",
+   "league": "Canadian Premier League",
+   "confederation": "N/C America",
+   "rating": 67.8,
+   "rank": 127,
+   "teams": 8
+  },
+  {
+   "country": "Nicaragua",
+   "league": "Primera Division",
+   "confederation": "N/C America",
+   "rating": 67.8,
+   "rank": 128,
+   "teams": 11
+  },
+  {
+   "country": "Burkina Faso",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 67.7,
+   "rank": 129,
+   "teams": 19
+  },
+  {
+   "country": "Bahrain",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 67.6,
+   "rank": 130,
+   "teams": 12
+  },
+  {
+   "country": "Togo",
+   "league": "Championnat National",
+   "confederation": "Africa",
+   "rating": 67.2,
+   "rank": 134,
+   "teams": 14
+  },
+  {
+   "country": "Vietnam",
+   "league": "V.League 1",
+   "confederation": "Asia",
+   "rating": 67.1,
+   "rank": 135,
+   "teams": 14
+  },
+  {
+   "country": "Indonesia",
+   "league": "Indonesia Super League",
+   "confederation": "Asia",
+   "rating": 67.0,
+   "rank": 136,
+   "teams": 18
+  },
+  {
+   "country": "Moldova",
+   "league": "Moldovan Super Liga",
+   "confederation": "Europe",
+   "rating": 66.9,
+   "rank": 137,
+   "teams": 8
+  },
+  {
+   "country": "Guinea",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 66.9,
+   "rank": 139,
+   "teams": 14
+  },
+  {
+   "country": "Mozambique",
+   "league": "Moçambola",
+   "confederation": "Africa",
+   "rating": 66.9,
+   "rank": 140,
+   "teams": 15
+  },
+  {
+   "country": "Syria",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 66.8,
+   "rank": 142,
+   "teams": 18
+  },
+  {
+   "country": "Dominican Republic",
+   "league": "Liga Mayor",
+   "confederation": "N/C America",
+   "rating": 66.7,
+   "rank": 143,
+   "teams": 10
+  },
+  {
+   "country": "Oman",
+   "league": "Professional League",
+   "confederation": "Asia",
+   "rating": 66.6,
+   "rank": 145,
+   "teams": 16
+  },
+  {
+   "country": "Haiti",
+   "league": "Ligue Haïtienne",
+   "confederation": "N/C America",
+   "rating": 66.6,
+   "rank": 146,
+   "teams": 14
+  },
+  {
+   "country": "Montenegro",
+   "league": "Montenegro First League",
+   "confederation": "Europe",
+   "rating": 66.5,
+   "rank": 149,
+   "teams": 10
+  },
+  {
+   "country": "Kuwait",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 66.2,
+   "rank": 151,
+   "teams": 12
+  },
+  {
+   "country": "Uganda",
+   "league": "Uganda Premier League",
+   "confederation": "Africa",
+   "rating": 66.0,
+   "rank": 152,
+   "teams": 20
+  },
+  {
+   "country": "Libya",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 65.7,
+   "rank": 154,
+   "teams": 40
+  },
+  {
+   "country": "Luxembourg",
+   "league": "Luxembourg Division Nationale",
+   "confederation": "Europe",
+   "rating": 65.4,
+   "rank": 156,
+   "teams": 16
+  },
+  {
+   "country": "Faroe Islands",
+   "league": "Faroe Islands Premier League",
+   "confederation": "Europe",
+   "rating": 65.1,
+   "rank": 157,
+   "teams": 10
+  },
+  {
+   "country": "Ethiopia",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 64.9,
+   "rank": 160,
+   "teams": 19
+  },
+  {
+   "country": "Benin",
+   "league": "Championnat National",
+   "confederation": "Africa",
+   "rating": 64.8,
+   "rank": 162,
+   "teams": 20
+  },
+  {
+   "country": "DR Congo",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 64.7,
+   "rank": 164,
+   "teams": 34
+  },
+  {
+   "country": "Kenya",
+   "league": "Kenya Premier League",
+   "confederation": "Africa",
+   "rating": 64.6,
+   "rank": 165,
+   "teams": 19
+  },
+  {
+   "country": "Sudan",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 64.6,
+   "rank": 166,
+   "teams": 20
+  },
+  {
+   "country": "Grenada",
+   "league": "Premier Division",
+   "confederation": "N/C America",
+   "rating": 64.5,
+   "rank": 167,
+   "teams": 12
+  },
+  {
+   "country": "Estonia",
+   "league": "Estonian Premium liiga",
+   "confederation": "Europe",
+   "rating": 64.3,
+   "rank": 171,
+   "teams": 10
+  },
+  {
+   "country": "Mauritania",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 64.1,
+   "rank": 174,
+   "teams": 16
+  },
+  {
+   "country": "Gabon",
+   "league": "Championnat D1",
+   "confederation": "Africa",
+   "rating": 64.1,
+   "rank": 176,
+   "teams": 16
+  },
+  {
+   "country": "Antigua and Barbuda",
+   "league": "Premier Division",
+   "confederation": "N/C America",
+   "rating": 63.8,
+   "rank": 180,
+   "teams": 14
+  },
+  {
+   "country": "Congo",
+   "league": "Ligue 1",
+   "confederation": "Africa",
+   "rating": 63.7,
+   "rank": 182,
+   "teams": 14
+  },
+  {
+   "country": "Malaysia",
+   "league": "Malaysian Super League",
+   "confederation": "Asia",
+   "rating": 63.4,
+   "rank": 183,
+   "teams": 14
+  },
+  {
+   "country": "Madagascar",
+   "league": "Pro League",
+   "confederation": "Africa",
+   "rating": 63.1,
+   "rank": 191,
+   "teams": 15
+  },
+  {
+   "country": "Gambia",
+   "league": "GFA League",
+   "confederation": "Africa",
+   "rating": 63.0,
+   "rank": 193,
+   "teams": 16
+  },
+  {
+   "country": "Lebanon",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 62.9,
+   "rank": 194,
+   "teams": 15
+  },
+  {
+   "country": "Martinique",
+   "league": "Division d'Honneur",
+   "confederation": "N/C America",
+   "rating": 62.9,
+   "rank": 195,
+   "teams": 17
+  },
+  {
+   "country": "Northern Ireland",
+   "league": "Northern Ireland Premiership",
+   "confederation": "Europe",
+   "rating": 62.9,
+   "rank": 196,
+   "teams": 12
+  },
+  {
+   "country": "Cabo Verde",
+   "league": "Campeonato Nacional",
+   "confederation": "Africa",
+   "rating": 62.6,
+   "rank": 197,
+   "teams": 12
+  },
+  {
+   "country": "Cameroon",
+   "league": "Elite One",
+   "confederation": "Africa",
+   "rating": 62.6,
+   "rank": 199,
+   "teams": 12
+  },
+  {
+   "country": "French Guiana",
+   "league": "Régional 1",
+   "confederation": "N/C America",
+   "rating": 62.3,
+   "rank": 202,
+   "teams": 17
+  },
+  {
+   "country": "Andorra",
+   "league": "Andorran First Division",
+   "confederation": "Europe",
+   "rating": 62.2,
+   "rank": 203,
+   "teams": 10
+  },
+  {
+   "country": "Suriname",
+   "league": "Suriname Major League",
+   "confederation": "N/C America",
+   "rating": 62.2,
+   "rank": 205,
+   "teams": 11
+  },
+  {
+   "country": "Puerto Rico",
+   "league": "Liga Puerto Rico",
+   "confederation": "N/C America",
+   "rating": 62.1,
+   "rank": 206,
+   "teams": 11
+  },
+  {
+   "country": "Aruba",
+   "league": "Division di Honor",
+   "confederation": "N/C America",
+   "rating": 62.0,
+   "rank": 207,
+   "teams": 11
+  },
+  {
+   "country": "India",
+   "league": "Indian Super League",
+   "confederation": "Asia",
+   "rating": 61.9,
+   "rank": 208,
+   "teams": 13
+  },
+  {
+   "country": "Burundi",
+   "league": "Ligue A",
+   "confederation": "Africa",
+   "rating": 61.8,
+   "rank": 209,
+   "teams": 19
+  },
+  {
+   "country": "Botswana",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 61.8,
+   "rank": 210,
+   "teams": 19
+  },
+  {
+   "country": "Malawi",
+   "league": "Super League",
+   "confederation": "Africa",
+   "rating": 61.6,
+   "rank": 214,
+   "teams": 19
+  },
+  {
+   "country": "Eswatini",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 61.4,
+   "rank": 218,
+   "teams": 19
+  },
+  {
+   "country": "Singapore",
+   "league": "Singapore Premier League",
+   "confederation": "Asia",
+   "rating": 61.4,
+   "rank": 219,
+   "teams": 8
+  },
+  {
+   "country": "Liberia",
+   "league": "LFA First Division",
+   "confederation": "Africa",
+   "rating": 61.2,
+   "rank": 220,
+   "teams": 19
+  },
+  {
+   "country": "Lesotho",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 61.0,
+   "rank": 223,
+   "teams": 18
+  },
+  {
+   "country": "Wales",
+   "league": "Welsh Premier League",
+   "confederation": "Europe",
+   "rating": 60.3,
+   "rank": 227,
+   "teams": 16
+  },
+  {
+   "country": "Yemen",
+   "league": "Yemeni League",
+   "confederation": "Asia",
+   "rating": 59.9,
+   "rank": 230,
+   "teams": 14
+  },
+  {
+   "country": "Turkmenistan",
+   "league": "Ýokary Liga",
+   "confederation": "Asia",
+   "rating": 59.7,
+   "rank": 234,
+   "teams": 8
+  },
+  {
+   "country": "Philippines",
+   "league": "PFL",
+   "confederation": "Asia",
+   "rating": 59.1,
+   "rank": 238,
+   "teams": 12
+  },
+  {
+   "country": "Mauritius",
+   "league": "Mauritian League",
+   "confederation": "Africa",
+   "rating": 59.1,
+   "rank": 239,
+   "teams": 12
+  },
+  {
+   "country": "Hong Kong, China",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 58.9,
+   "rank": 241,
+   "teams": 11
+  },
+  {
+   "country": "British Virgin Islands",
+   "league": "BVIFA National League",
+   "confederation": "N/C America",
+   "rating": 58.8,
+   "rank": 243,
+   "teams": 11
+  },
+  {
+   "country": "St. Kitts and Nevis",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 58.7,
+   "rank": 244,
+   "teams": 12
+  },
+  {
+   "country": "São Tomé e Príncipe",
+   "league": "Campeonato Nacional",
+   "confederation": "Africa",
+   "rating": 58.5,
+   "rank": 245,
+   "teams": 18
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "league": "TT Premier League",
+   "confederation": "N/C America",
+   "rating": 57.9,
+   "rank": 249,
+   "teams": 13
+  },
+  {
+   "country": "Sierra Leone",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 57.5,
+   "rank": 255,
+   "teams": 20
+  },
+  {
+   "country": "Tajikistan",
+   "league": "Vysshaya Liga",
+   "confederation": "Asia",
+   "rating": 57.4,
+   "rank": 256,
+   "teams": 13
+  },
+  {
+   "country": "Guadeloupe",
+   "league": "Division d'Honneur",
+   "confederation": "N/C America",
+   "rating": 57.1,
+   "rank": 258,
+   "teams": 17
+  },
+  {
+   "country": "Curaçao",
+   "league": "Curaçao Promé Divishon",
+   "confederation": "N/C America",
+   "rating": 56.7,
+   "rank": 261,
+   "teams": 10
+  },
+  {
+   "country": "Djibouti",
+   "league": "Division 1",
+   "confederation": "Africa",
+   "rating": 55.6,
+   "rank": 273,
+   "teams": 10
+  },
+  {
+   "country": "Gibraltar",
+   "league": "Gibraltar Premier Division",
+   "confederation": "Europe",
+   "rating": 55.5,
+   "rank": 274,
+   "teams": 12
+  },
+  {
+   "country": "Cuba",
+   "league": "Primera Division",
+   "confederation": "N/C America",
+   "rating": 55.3,
+   "rank": 277,
+   "teams": 6
+  },
+  {
+   "country": "Barbados",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 53.8,
+   "rank": 294,
+   "teams": 10
+  },
+  {
+   "country": "Turks and Caicos Islands",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 53.6,
+   "rank": 298,
+   "teams": 10
+  },
+  {
+   "country": "Guyana",
+   "league": "GFF Elite League",
+   "confederation": "N/C America",
+   "rating": 53.4,
+   "rank": 301,
+   "teams": 10
+  },
+  {
+   "country": "Bermuda",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 52.9,
+   "rank": 306,
+   "teams": 11
+  },
+  {
+   "country": "Cayman Islands",
+   "league": "CIFA Premier League",
+   "confederation": "N/C America",
+   "rating": 52.9,
+   "rank": 307,
+   "teams": 13
+  },
+  {
+   "country": "Belize",
+   "league": "Premier League",
+   "confederation": "N/C America",
+   "rating": 52.4,
+   "rank": 310,
+   "teams": 8
+  },
+  {
+   "country": "Kyrgyz Republic",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 52.3,
+   "rank": 311,
+   "teams": 16
+  },
+  {
+   "country": "Cambodia",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 51.8,
+   "rank": 313,
+   "teams": 11
+  },
+  {
+   "country": "Myanmar",
+   "league": "National League",
+   "confederation": "Asia",
+   "rating": 51.7,
+   "rank": 316,
+   "teams": 15
+  },
+  {
+   "country": "Réunion",
+   "league": "Regionale 1",
+   "confederation": "Africa",
+   "rating": 51.5,
+   "rank": 318,
+   "teams": 14
+  },
+  {
+   "country": "Somalia",
+   "league": "Somali Premier League",
+   "confederation": "Africa",
+   "rating": 51.0,
+   "rank": 322,
+   "teams": 12
+  },
+  {
+   "country": "Chinese Taipei",
+   "league": "Taiwan Football Premier League",
+   "confederation": "Asia",
+   "rating": 50.8,
+   "rank": 325,
+   "teams": 9
+  },
+  {
+   "country": "Nepal",
+   "league": "National League",
+   "confederation": "Asia",
+   "rating": 49.9,
+   "rank": 334,
+   "teams": 17
+  },
+  {
+   "country": "Bangladesh",
+   "league": "Bangladesh Premier League",
+   "confederation": "Asia",
+   "rating": 48.9,
+   "rank": 349,
+   "teams": 13
+  },
+  {
+   "country": "Sri Lanka",
+   "league": "Super League",
+   "confederation": "Asia",
+   "rating": 46.8,
+   "rank": 373,
+   "teams": 10
+  },
+  {
+   "country": "Maldives",
+   "league": "Dhivehi Premier League",
+   "confederation": "Asia",
+   "rating": 46.4,
+   "rank": 378,
+   "teams": 13
+  },
+  {
+   "country": "Macao",
+   "league": "Primeira Divisão",
+   "confederation": "Asia",
+   "rating": 45.7,
+   "rank": 385,
+   "teams": 10
+  },
+  {
+   "country": "San Marino",
+   "league": "San Marino Campionato",
+   "confederation": "Europe",
+   "rating": 44.6,
+   "rank": 397,
+   "teams": 16
+  },
+  {
+   "country": "Dominica",
+   "league": "DFA Premier League",
+   "confederation": "N/C America",
+   "rating": 44.4,
+   "rank": 400,
+   "teams": 10
+  },
+  {
+   "country": "Mongolia",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 44.4,
+   "rank": 401,
+   "teams": 11
+  },
+  {
+   "country": "Guam",
+   "league": "G League",
+   "confederation": "Asia",
+   "rating": 40.3,
+   "rank": 416,
+   "teams": 14
+  },
+  {
+   "country": "Brunei Darussalam",
+   "league": "Super League",
+   "confederation": "Asia",
+   "rating": 39.5,
+   "rank": 420,
+   "teams": 14
+  },
+  {
+   "country": "Seychelles",
+   "league": "Premier League",
+   "confederation": "Africa",
+   "rating": 31.4,
+   "rank": 439,
+   "teams": 12
+  },
+  {
+   "country": "Bhutan",
+   "league": "Premier League",
+   "confederation": "Asia",
+   "rating": 31.3,
+   "rank": 440,
+   "teams": 10
+  },
+  {
+   "country": "Laos",
+   "league": "Lao League",
+   "confederation": "Asia",
+   "rating": 25.8,
+   "rank": 445,
+   "teams": 12
+  }
+ ]
+}

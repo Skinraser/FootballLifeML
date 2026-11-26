@@ -8,7 +8,7 @@
     "All ten staying database clubs have 16+ players; no squad additions.",
     "Squads: Wikipedia club pages (squad lists dated Sept-Oct 2026) cross-checked with Soccerway 2026-27 squad pages; birth dates from Soccerway. soccer365's squads for these clubs are stale (former players) and were not used for players.",
     "Approximate birth years (no birth date found; the club's median squad year used): Airbus UK Broughton: Jacob Carroll 2002; Ammanford AFC: Gruffudd Morgan 1999; Ammanford AFC: Harri Rowe 1999; Ammanford AFC: Gruff Newman 1999; Ammanford AFC: Jacob Protheroe 1999; Ammanford AFC: Jack Long 1999; Ammanford AFC: Oliver Williams 1999; Cambrian United: Logan Roberts 2000; Cambrian United: Samual Jones 2000; Holywell Town: Jacob Byron 2001; Holywell Town: Elliot Collins 2001; Llandudno FC: Cammron Morris 1997; Llandudno FC: Jayden Lloyd 1997; Llandudno FC: Leon Hughes 1997; Llandudno FC: Tom Monks 1997; Llandudno FC: Jack Fisher 1997; Trefelin BGC: Declan Evans 2004; Trefelin BGC: Jacob Jones 2004; Trefelin BGC: Owen Thomas 2004; Trefelin BGC: Joshua Williams-Richards 2004; Trefelin BGC: Luca Pockett 2004. Ammanford's Harri Rowe: Soccerway has two different entries, so his year is approximate too.",
-    "Positions are coarse (GK/CB/CMF/CF) from the DF/MF/FW groups on the sources; nationality follows Wikipedia's flags where listed, otherwise Soccerway."
+    "Positions are only the sources' GK/DF/MF/FW groups and are written so, spread across the squad by the game on import (players the database already has keep its position); nationality follows Wikipedia's flags where listed, otherwise Soccerway."
   ],
   "leagues": [
     {
@@ -149,7 +149,7 @@
               "name": "Brandon Diau",
               "birth_date": "1993-06-02",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/diau-brandon/dIg9uwMr/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -159,7 +159,7 @@
               "name": "Jordan Evans",
               "birth_date": "1995-09-23",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/evans-jordan/OWPAJfY4/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -169,7 +169,7 @@
               "name": "Kieran Evans",
               "birth_date": "1998-04-06",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/evans-kieran/ImLh9v19/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -189,7 +189,7 @@
               "name": "Nathan Williams",
               "birth_date": "1998-01-23",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/williams-nathan/4IDQ82mn/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -209,7 +209,7 @@
               "name": "Oliver Calland",
               "birth_date": "2007-04-17",
               "nationality": "England",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/calland-oliver/GMediug3/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -239,7 +239,7 @@
               "name": "Joe Palmer",
               "birth_date": "1999-08-13",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/palmer-joe/GKZh3I61/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -249,7 +249,7 @@
               "name": "George Peers",
               "birth_date": "2000-09-23",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/peers-george/Uuwnrr6q/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -259,7 +259,7 @@
               "name": "Sam Rickett",
               "birth_date": "2002-12-12",
               "nationality": "England",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/rickett-sam/UL5EtWzS/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -289,7 +289,7 @@
               "name": "James Hughes",
               "birth_date": "2008-04-27",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/hughes-james/nmmOfWjU/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -299,7 +299,7 @@
               "name": "Ollie Lanceley",
               "birth_date": "2001-02-01",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/lansley-oliver/4O2Vbdxh/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -319,7 +319,7 @@
               "name": "Jake Roberts",
               "birth_date": "1996-09-06",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/roberts-jake-ryan/tz6Hm9qn/",
                 "https://en.wikipedia.org/wiki/Airbus_UK_Broughton_F.C."
@@ -388,7 +388,7 @@
               "name": "Lucas Davies",
               "birth_date": "2005-02-12",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/davies-lucas/27k4NRNP/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -398,7 +398,7 @@
               "name": "Owain Lyn Davies",
               "birth_date": "2005-03-14",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/davies-owain/fakmjp0c/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -418,7 +418,7 @@
               "name": "Matthew Delaney",
               "birth_date": "2000-06-05",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/delaney-matthew/ClVBRg24/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -438,7 +438,7 @@
               "name": "Matthew Fisher",
               "birth_date": "1989-03-05",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/fisher-mathew/0ftwiko0/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -448,7 +448,7 @@
               "name": "Joe Hopkins",
               "birth_date": "1991-04-30",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/hopkins-josef/zyv08dtJ/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -458,7 +458,7 @@
               "name": "Luc Owen",
               "birth_date": "2006-08-30",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/owen-luc/YaPdBKD0/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -478,7 +478,7 @@
               "name": "Elliott Scotcher",
               "birth_date": "1994-03-03",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/scotcher-elliot/EuNwMkn3/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -488,7 +488,7 @@
               "name": "Callum Shirt",
               "birth_date": "2004-09-08",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/shirt-c/EVngj3QI/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -498,7 +498,7 @@
               "name": "Luke Sylvester",
               "birth_date": "1998-09-12",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/sylvester-luke/KWnaYtz1/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -508,7 +508,7 @@
               "name": "Callum Thomas",
               "birth_date": "2004-01-16",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/thomas-callum/ziv7H1Mf/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -538,7 +538,7 @@
               "name": "Charlie Davies",
               "birth_date": "2000-01-03",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/davies-charlie-lyneil/Uu6tll2l/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -548,7 +548,7 @@
               "name": "Rhys Davies",
               "birth_date": "1999-08-17",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/davies-rhys/WdOD8k0s/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -558,7 +558,7 @@
               "name": "Adam John",
               "birth_date": "1997-12-14",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/john-adam/fDrn1jAR/",
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
@@ -588,7 +588,7 @@
               "name": "Gruffudd Morgan",
               "birth_date": "1999",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
               ]
@@ -597,7 +597,7 @@
               "name": "Harri Rowe",
               "birth_date": "1999",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
               ]
@@ -606,7 +606,7 @@
               "name": "Gruff Newman",
               "birth_date": "1999",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
               ]
@@ -615,7 +615,7 @@
               "name": "Jacob Protheroe",
               "birth_date": "1999",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
               ]
@@ -624,7 +624,7 @@
               "name": "Jack Long",
               "birth_date": "1999",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Ammanford_A.F.C."
               ]
@@ -671,7 +671,7 @@
               "name": "Josh Beecher",
               "birth_date": "2006-05-19",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/beecher-josh/hjutxBIP/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -681,7 +681,7 @@
               "name": "Danny Birch",
               "birth_date": "1996-08-17",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/birch-daniel/Q1vk2aer/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -691,7 +691,7 @@
               "name": "Harrison Bright",
               "birth_date": "2004-02-23",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/bright-harrison/UJ0iJvPJ/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -721,7 +721,7 @@
               "name": "Jake Morris",
               "birth_date": "2004-09-14",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/morris-jake/OfZciSJE/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -731,7 +731,7 @@
               "name": "Camillo Strinati",
               "birth_date": "1992-12-30",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/strinati-cam/jcj3cApJ/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -741,7 +741,7 @@
               "name": "Jay Woodford",
               "birth_date": "2000-07-02",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/woodford-jay/CIorgmXP/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -751,7 +751,7 @@
               "name": "Jarrard Wright",
               "birth_date": "1992-09-13",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/wright-jarrad/fHf1twaR/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -771,7 +771,7 @@
               "name": "Dylan Edwards",
               "birth_date": "2002-09-15",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/edwards-dylan/OnR068pR/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -781,7 +781,7 @@
               "name": "Ashley Evans",
               "birth_date": "1989-07-18",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/evans-ashley/h2znGXFC/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -841,7 +841,7 @@
               "name": "Kieran Lewis",
               "birth_date": "1993-06-26",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/lewis-kieran/nPo0Wq6o/"
               ]
@@ -850,7 +850,7 @@
               "name": "Frazer Thomas",
               "birth_date": "2003-04-28",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/frazer-thomas/nyNNRJ7G/",
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
@@ -890,7 +890,7 @@
               "name": "Logan Roberts",
               "birth_date": "2000",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Cambrian_United_F.C."
               ]
@@ -928,7 +928,7 @@
               "name": "Casey Bedford",
               "birth_date": "2008-06-03",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/bedford-casey/xhUrtlnp/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -938,7 +938,7 @@
               "name": "Mikey Davies",
               "birth_date": "2004-09-23",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/davies-mikey/Cxg94YM5/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -958,7 +958,7 @@
               "name": "Harvey Morris",
               "birth_date": "2005-09-01",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/morris-harvey/SxXulIsh/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -988,7 +988,7 @@
               "name": "Tom Bibby",
               "birth_date": "1998-03-17",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/bibby-thomas/zTMcY0ap/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1008,7 +1008,7 @@
               "name": "Alfie Edwards",
               "birth_date": "2004-05-13",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/edwards-alfie/EB24CuhD/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1028,7 +1028,7 @@
               "name": "Dominic McGiveron",
               "birth_date": "1996-03-07",
               "nationality": "England",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/mcgiveron-dominic/ID9PkwHf/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1048,7 +1048,7 @@
               "name": "Thuso Nyoni",
               "birth_date": "2002-04-07",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/nyoni-thuso/tvK09YXQ/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1058,7 +1058,7 @@
               "name": "Sam Baker",
               "birth_date": "2004-12-02",
               "nationality": "England",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/baker-sam/noAn9Q8r/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1078,7 +1078,7 @@
               "name": "Caio Hughes",
               "birth_date": "2001-10-13",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/hughes-caio/I5Y5miB7/",
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
@@ -1137,7 +1137,7 @@
               "name": "Jacob Byron",
               "birth_date": "2001",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Holywell_Town_F.C."
               ]
@@ -1184,7 +1184,7 @@
               "name": "Iwan Cartwright",
               "birth_date": "1996-08-09",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/cartwright-iwan/dlATkbw7/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1204,7 +1204,7 @@
               "name": "Nicholas Grogan",
               "birth_date": "2003-11-13",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/grogan-nick/EmbpI9JN/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1214,7 +1214,7 @@
               "name": "Kieran Lloyd",
               "birth_date": "2002-10-13",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/lloyd-kieran/Us4iMHO5/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1234,7 +1234,7 @@
               "name": "Anthony Stephens",
               "birth_date": "1994-01-21",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/stephens-anthony/IgVBC5W4/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1244,7 +1244,7 @@
               "name": "Tom Stephens",
               "birth_date": "1997-11-20",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/stephens-tom/GOI6fBpT/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1254,7 +1254,7 @@
               "name": "Joe Faux",
               "birth_date": "1996-08-06",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/faux-joe/K46dvDhm/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1264,7 +1264,7 @@
               "name": "Niall Flint",
               "birth_date": "1997-08-15",
               "nationality": "England",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/flint-niall/xOXehrsJ/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1284,7 +1284,7 @@
               "name": "Ben Maher",
               "birth_date": "1995-09-28",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/maher-ben/GbdPzWmr/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1294,7 +1294,7 @@
               "name": "Jordan Pownall",
               "birth_date": "2003-10-29",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/pownall-jordan/xYR9or6c/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1304,7 +1304,7 @@
               "name": "Ross Weaver",
               "birth_date": "1996-07-31",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/weaver-ross/t2q970Tp/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1314,7 +1314,7 @@
               "name": "Marc Williams",
               "birth_date": "1988-07-27",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/williams-marc/IDoF2lym/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1324,7 +1324,7 @@
               "name": "Harvey Bennett",
               "birth_date": "2006-02-02",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/bennett-harvey/llB1xZXD/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1334,7 +1334,7 @@
               "name": "Mark Cadwallader",
               "birth_date": "1988-07-08",
               "nationality": "England",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/cadwallader-mark/AeWX129o/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1344,7 +1344,7 @@
               "name": "Liam Higgins",
               "birth_date": "2003-01-15",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/higgins-liam/hYxJaj8c/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1354,7 +1354,7 @@
               "name": "Cody Ruberto",
               "birth_date": "1990-10-29",
               "nationality": "Italy",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/ruberto-cody/WQbnohGr/",
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
@@ -1394,7 +1394,7 @@
               "name": "Cammron Morris",
               "birth_date": "1997",
               "nationality": "England",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
               ]
@@ -1403,7 +1403,7 @@
               "name": "Jayden Lloyd",
               "birth_date": "1997",
               "nationality": "England",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
               ]
@@ -1412,7 +1412,7 @@
               "name": "Leon Hughes",
               "birth_date": "1997",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
               ]
@@ -1421,7 +1421,7 @@
               "name": "Tom Monks",
               "birth_date": "1997",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Llandudno_F.C."
               ]
@@ -1479,7 +1479,7 @@
               "name": "Osian Davies",
               "birth_date": "2009-09-25",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/davies-osian/vs4WKEed/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1489,7 +1489,7 @@
               "name": "Kane Owen",
               "birth_date": "1994-10-22",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/owen-kane/6ov9fTll/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1499,7 +1499,7 @@
               "name": "Morgan Thomas",
               "birth_date": "2007-07-01",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/thomas-morgan/4rKs7Y9r/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1509,7 +1509,7 @@
               "name": "Bayan Aman",
               "birth_date": "2005-07-01",
               "nationality": "St Lucia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/aman-bayan/Q7BZXHyT/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1519,7 +1519,7 @@
               "name": "Louis Caramella-Gerrard",
               "birth_date": "1992-09-04",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/gerrard-louis/f1sYukdt/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1539,7 +1539,7 @@
               "name": "Declan Horgan-Evans",
               "birth_date": "1999-08-04",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/horgan-evans-declan/zJ5GVBM4/"
               ]
@@ -1548,7 +1548,7 @@
               "name": "Daniel John",
               "birth_date": "2006-04-04",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/john-daniel/t4iBgPR4/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1568,7 +1568,7 @@
               "name": "Shaun MacDonald",
               "birth_date": "1988-06-17",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/macdonald-shaun/ATb1RKn8/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1578,7 +1578,7 @@
               "name": "Kori Parker",
               "birth_date": "2005-02-08",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/parker-kori/fkzSRgUL/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1598,7 +1598,7 @@
               "name": "Tyler Brock",
               "birth_date": "1998-11-01",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/brock-tyler/dlQOzEZ6/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1608,7 +1608,7 @@
               "name": "Kostya Georgievsky",
               "birth_date": "1996-06-28",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/georgievsky-kostya/xYO88vqs/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1618,7 +1618,7 @@
               "name": "Lucas Parkhouse",
               "birth_date": "2010-06-05",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/parkhouse-lucas/f5KGGGqC/"
               ]
@@ -1627,7 +1627,7 @@
               "name": "Louis Phillips",
               "birth_date": "2005-11-21",
               "nationality": "England",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/phillips-louis/x6yGx51k/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1637,7 +1637,7 @@
               "name": "Roan Piper",
               "birth_date": "2004-09-25",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/piper-roan/ARRDjvnO/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1647,7 +1647,7 @@
               "name": "Lewys Ware",
               "birth_date": "2004-11-08",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/ware-lewys/69PA5W7f/",
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
@@ -1657,7 +1657,7 @@
               "name": "Declan Evans",
               "birth_date": "2004",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
               ]
@@ -1666,7 +1666,7 @@
               "name": "Jacob Jones",
               "birth_date": "2004",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
               ]
@@ -1675,7 +1675,7 @@
               "name": "Owen Thomas",
               "birth_date": "2004",
               "nationality": "Wales",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
               ]
@@ -1684,7 +1684,7 @@
               "name": "Joshua Williams-Richards",
               "birth_date": "2004",
               "nationality": "Wales",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
               ]
@@ -1693,7 +1693,7 @@
               "name": "Luca Pockett",
               "birth_date": "2004",
               "nationality": "Wales",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Trefelin_B.G.C."
               ]

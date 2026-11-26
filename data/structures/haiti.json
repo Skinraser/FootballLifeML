@@ -1,0 +1,169 @@
+{
+  "country": 120,
+  "name": "Haiti",
+  "season": {
+    "starts": "2026-09-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-09-15",
+        "closes": "2026-11-07"
+      },
+      {
+        "opens": "2027-02-01",
+        "closes": "2027-02-28"
+      }
+    ],
+    "verify": [
+      "transfer windows are assumed from when signings were announced: no LHF/FHF dates were found"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "hai-1",
+      "name": "Ligue Haïtienne",
+      "source": [
+        "Ligue Haïtienne"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Ouverture",
+            "rounds": 1,
+            "dates": {
+              "first": "2026-11-08",
+              "last": "2027-01-24"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2027-02-14"
+            }
+          },
+          {
+            "name": "Clôture",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-02-28",
+              "last": "2027-04-25"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-11-08",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Championnat National D1 Paryaj Lakay, run by the Ligue Haïtienne de Football since 2025-26",
+        "APPROXIMATED: each series is really two regional groups of six (Grand Nord, Grand Sud), a double round robin of 10, then quarter-finals, semi-finals and a final; here the twelve play one round robin and the top eight a two-legged knockout",
+        "no relegation or promotion was announced, and there is no second tier in the data",
+        "the league is not in the database yet: data/additions/haiti.json creates it (new league, 12 clubs) once its clubs are accepted",
+        "match dates are approximate; matches are often postponed for security reasons"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "name": "Coupe d'Haïti",
+      "reason": "not played since 2010"
+    }
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Clôture",
+            "result": "champion"
+          },
+          "note": "the Clôture champion, to the Caribbean Cup"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "CFU Club Shield: the best club not already in the Caribbean Cup"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "the champion goes to the Caribbean Cup and the runner-up to the Shield (2026: Violette AC won both series; Baltimore SC, runner-up, entered the Shield and withdrew). Which series counts when two clubs win one each is not published: the Clôture, the later one, is used"
+      ]
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "hai-1",
+        "clubs": [
+          "Violette AC",
+          "Baltimore SC",
+          "Racing FC Gonaïves",
+          "FC Juventus des Cayes",
+          "Tempête FC",
+          "Don Bosco FC",
+          "Cavaly AS",
+          "FICA",
+          "AS Capoise",
+          "America des Cayes",
+          "Ouanaminthe FC",
+          "Racing Club Haïtien",
+          "Real Hope FA",
+          "Cosmopolites SC"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "no official season table exists: the order is derived (titles and finals, then play-off places in both series); Violette AC won the Ouverture and the Clôture, both against Baltimore SC",
+      "Baltimore SC and Cosmopolites SC dropped out for administrative reasons and are not in the data"
+    ]
+  }
+}

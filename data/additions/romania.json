@@ -10,7 +10,7 @@
     "Reserve sides: Bacău II (Seria I) below FC Bacău (Liga II); Sepsi II, Oţelul II, Dinamo 1948 II, Voluntari II, FCSB II, U Craiova II below their Liga I first teams; Politehnica Timişoara II (Seria VII) below Politehnica Timişoara (Liga II). No rule-4 conflicts.",
     "16 new clubs (all 2026/27 Liga III, none in the database under any spelling): Bradul Putna, CSM Paşcani, Corona Braşov, Carpaţi Covasna, Petrolul Berca, Progresul Drăgăneşti, Viitorul Corbeanca, Portul Constanţa, Omega Sport Bucureşti, Oxigen Bucureşti, CS Drobeta-Turnu Severin, Petrolul Hârtieşti, Politehnica Timişoara II, Nera Bogodinţ, Academica Recea, Transilvania Sport Academy (Oradea).",
     "Squad sources: Sofascore team squads (with birth dates for Paşcani, Carpaţi Covasna, Petrolul Berca, Progresul Drăgăneşti, Portul Constanţa, Omega Sport, Oxigen, CS Drobeta) and 2026/27 match reports in local press (crainou.ro, monitorulsv.ro, szekelyhon.ro, evenimentulmuscelean.ro, caon.ro, graiul.ro, 2mnews.ro), Corona Braşov's official squad list (coronabrasov.ro) with dates from Soccerway.",
-    "Approximate values: a birth date given only as a year is approximate. Year-only dates were set from the squad's typical age: Bradul Putna 2000 (LPS Suceava juniors Apetrei, Panciuc, Anton 2007); Paşcani extras from the June 2026 promotion squad 2000 (Robert Amarii 2003: Sofascore lists him twice with two dates); Corona academy players (Vasu, Barnea, Dragomir, Cîrstian, Voicu, Naste, Dragoş Popa) 2006; Carpaţi Brânzan, Tăgîrţă 2000; Viitorul Corbeanca 2002; Petrolul Hârtieşti 2007 (squad average age about 19); Politehnica Timişoara II 2008 (average 18.7); Nera Bogodinţ 2003; Academica Recea 2004; Transilvania Sport Academy 2004 (average 22.3); CSM Deva additions 2000 (average 26.8). Positions: Sofascore's groups mapped to GK / CB (defender) / CMF (midfielder) / CF (forward); for clubs from match reports, positions follow the lineup order (goalkeeper first, then defence, midfield, attack) and substitutes are CMF placeholders.",
+    "Approximate values: a birth date given only as a year is approximate. Year-only dates were set from the squad's typical age: Bradul Putna 2000 (LPS Suceava juniors Apetrei, Panciuc, Anton 2007); Paşcani extras from the June 2026 promotion squad 2000 (Robert Amarii 2003: Sofascore lists him twice with two dates); Corona academy players (Vasu, Barnea, Dragomir, Cîrstian, Voicu, Naste, Dragoş Popa) 2006; Carpaţi Brânzan, Tăgîrţă 2000; Viitorul Corbeanca 2002; Petrolul Hârtieşti 2007 (squad average age about 19); Politehnica Timişoara II 2008 (average 18.7); Nera Bogodinţ 2003; Academica Recea 2004; Transilvania Sport Academy 2004 (average 22.3); CSM Deva additions 2000 (average 26.8). Positions: Sofascore gives only groups, written GK / DF / MF / FW; for clubs from match reports, the group follows the lineup order (goalkeeper first, then defence, midfield, attack) and substitutes (Bradul Putna, Petrolul Hârtieşti, Academica Recea) have no known position and are '?' (spread over what the squad lacks on import). Group-only players are spread across the squad by the game on import; players the database already has keep its position.",
     "Thin new squads (fewer than 16, could not find more): Viitorul Corbeanca 7 (Sofascore lists 6; Romanian Wikipedia has only initials; plus scorer Alexandru Ioniţă), Oxigen Bucureşti 14. Players named only by surname or initial were left out: Bradul Putna (Nisioi, Creţu), Carpaţi Covasna (June list members not seen since), Nera Bogodinţ (M. Banac, G. Gomboş, B. Odejobi, F. Lucica, A. Pleşca, D. Martinescu, I. Cristea), Academica Recea (Breban GK, Mocanu, Mondragon, Dragoş), Viitorul Corbeanca (R. Dumitru), Paşcani (Lamine Bah, Jerome Mbadza: nationality unknown), Academica Recea (Mambulu Exploit: nationality unknown). Six Portul Constanţa entries on Sofascore with placeholder birth years 2015-2019 (Constantin Coman, Robert Popa, Eduard Petrea, Andrei Dragomir, David Munteanu, Zafer Abdulchelam) and Progresul Drăgăneşti's Inaki Cojocaru (2011) and Paşcani's Artemie Garbatiuc (b. 1978, stale) were left out.",
     "Database spellings reused so existing players are recognised: Gicu Grozav, Rareş Enceanu, Alexandru Mateiu, Andrei Lascu, Bogdan Rusu, Vadim Covalciuc (Corona); Mediop (Paşcani); Andrei Lipovanu (Paşcani); Valentin Lungoci, Lucian Murgoci, Alexandru Drăguţ (Berca); Alexandru Iordănescu (Omega). Corona's Daniel Dumbravă has Soccerway's date for 'Florin Dumbravă' (same player).",
     "Liga I and Liga II need no squad additions (every club has 16+ players). CSM Deva (12 players) gets 14 from its Sofascore squad, birth years approximate.",
@@ -309,7 +309,7 @@
               "name": "Iustin Panciuc",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -319,7 +319,7 @@
               "name": "Mugur Florescu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -329,7 +329,7 @@
               "name": "Emanuel Zaharia",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -339,7 +339,7 @@
               "name": "Ştefan Mihalciuc",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -349,7 +349,7 @@
               "name": "Ionel Ungurianu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -359,7 +359,7 @@
               "name": "Eduard Ciobanu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -369,7 +369,7 @@
               "name": "Alexandru Savin",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -379,7 +379,7 @@
               "name": "Florin Plămadă",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -389,7 +389,7 @@
               "name": "Alexandru Anton",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -399,7 +399,7 @@
               "name": "Codrin Cărăuşu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -409,7 +409,7 @@
               "name": "Obed Cîrstean",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -419,7 +419,7 @@
               "name": "Raul Mironescu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -429,7 +429,7 @@
               "name": "Alexandru Ciuştea",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -439,7 +439,7 @@
               "name": "Georgel Hopulele",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -449,7 +449,7 @@
               "name": "Ionel Stoian",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -459,7 +459,7 @@
               "name": "Cristi Butnariu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
                 "https://www.monitorulsv.ro/bradul-putna-abordeaza-liga-a-iii-a-cu-o-echipa-mult-schimbata-in-comparatie-cu-sezonul-precedent_5c4e5b/"
@@ -519,7 +519,7 @@
               "name": "Robert Amarii",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -539,7 +539,7 @@
               "name": "Andi Gabriel Hotoi",
               "birth_date": "2003-10-28",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -549,7 +549,7 @@
               "name": "Andrei Tomac",
               "birth_date": "2000-01-13",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -579,7 +579,7 @@
               "name": "Ionuţ Curpan",
               "birth_date": "2001-01-07",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -589,7 +589,7 @@
               "name": "Ionuţ Codreanu",
               "birth_date": "2002-01-08",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -609,7 +609,7 @@
               "name": "Alexandru Purcariu",
               "birth_date": "2002-01-09",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -629,7 +629,7 @@
               "name": "Gabriel Babata",
               "birth_date": "2003-01-24",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -639,7 +639,7 @@
               "name": "Paul Ungureanu",
               "birth_date": "2005-07-28",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -649,7 +649,7 @@
               "name": "Ionuţ Enachi",
               "birth_date": "2004-01-29",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -659,7 +659,7 @@
               "name": "Lucian Apostol",
               "birth_date": "2001-05-26",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -699,7 +699,7 @@
               "name": "Teodor Grigoroaea",
               "birth_date": "2005-04-14",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -719,7 +719,7 @@
               "name": "Iulian Ciubotaru",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -729,7 +729,7 @@
               "name": "Cătălin Aeroaiei",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -739,7 +739,7 @@
               "name": "Eusebiu Mercaş",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -749,7 +749,7 @@
               "name": "Codruţ Cârjă",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -759,7 +759,7 @@
               "name": "Dănuţ Tăcuţanu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -769,7 +769,7 @@
               "name": "Denis Panciuc",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-pascani/447117",
                 "https://www.bzi.ro/judetul-iasi-are-inca-o-echipa-care-va-juca-in-liga-a-3-a-csm-pascani-a-promovat-dupa-doua-victorii-cu-cimentul-bicaz-5562248"
@@ -935,7 +935,7 @@
               "name": "Andrei Vasu",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -946,7 +946,7 @@
               "name": "Vlad Barnea",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -957,7 +957,7 @@
               "name": "Darius Dragomir",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -979,7 +979,7 @@
               "name": "Bogdan Cîrstian",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -990,7 +990,7 @@
               "name": "Adrian Voicu",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1034,7 +1034,7 @@
               "name": "Raul Gavârliţă",
               "birth_date": "1999-08-18",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1067,7 +1067,7 @@
               "name": "Mario Matsumoto",
               "birth_date": "2008-02-22",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1089,7 +1089,7 @@
               "name": "Andrei Naste",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1100,7 +1100,7 @@
               "name": "Eduard Şerbănoiu",
               "birth_date": "2008-09-22",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1144,7 +1144,7 @@
               "name": "Dragoş Popa",
               "birth_date": "2006",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
                 "https://soccer365.ru/clubs/8049/&tab=players",
@@ -1177,7 +1177,7 @@
               "name": "Szilárd Bujdosó",
               "birth_date": "2003-08-18",
               "nationality": "Hungary",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1188,7 +1188,7 @@
               "name": "Ákos Keresztély",
               "birth_date": "2004-01-11",
               "nationality": "Hungary",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1210,7 +1210,7 @@
               "name": "Raul Trandafir",
               "birth_date": "2009-04-19",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1221,7 +1221,7 @@
               "name": "Tamás Zangui",
               "birth_date": "2007-08-07",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1232,7 +1232,7 @@
               "name": "Tivadar Farczádi",
               "birth_date": "1996-11-28",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1243,7 +1243,7 @@
               "name": "Andrei Dedu",
               "birth_date": "2003-11-11",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1276,7 +1276,7 @@
               "name": "Zsombor Ferencz",
               "birth_date": "2007-09-19",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1287,7 +1287,7 @@
               "name": "Bence Tánczos",
               "birth_date": "2008-01-08",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1309,7 +1309,7 @@
               "name": "Robert Veres",
               "birth_date": "2003-06-26",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1353,7 +1353,7 @@
               "name": "Mihăiţă Stroe-Râncă",
               "birth_date": "2002-10-08",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1364,7 +1364,7 @@
               "name": "George Julan",
               "birth_date": "1999-05-10",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1386,7 +1386,7 @@
               "name": "Cristian Popică",
               "birth_date": "2008-12-23",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1430,7 +1430,7 @@
               "name": "Cosmin Brânzan",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1441,7 +1441,7 @@
               "name": "Bogdan Tăgîrţă",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
                 "https://sport.szekelyhon.ro/labdarugas/kapott-egy-negyest-idegenben-a-kovasznai-karpatok",
@@ -1583,7 +1583,7 @@
               "name": "Atche Amichia",
               "birth_date": "2004-11-01",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
                 "https://www.campusbuzau.ro/fara-greseala-dupa-primele-doua-runde-berca-victorie-si-la-pauiesti/"
@@ -1603,7 +1603,7 @@
               "name": "Radu Marian",
               "birth_date": "2008-01-20",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
                 "https://www.campusbuzau.ro/fara-greseala-dupa-primele-doua-runde-berca-victorie-si-la-pauiesti/"
@@ -1613,7 +1613,7 @@
               "name": "Alin Iacob",
               "birth_date": "1998-06-26",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
                 "https://www.campusbuzau.ro/fara-greseala-dupa-primele-doua-runde-berca-victorie-si-la-pauiesti/"
@@ -1623,7 +1623,7 @@
               "name": "Dedan Koko",
               "birth_date": "2003-04-15",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
                 "https://www.campusbuzau.ro/fara-greseala-dupa-primele-doua-runde-berca-victorie-si-la-pauiesti/"
@@ -1723,7 +1723,7 @@
               "name": "Mădălin Cloşcă",
               "birth_date": "2007-10-19",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
                 "https://www.campusbuzau.ro/fara-greseala-dupa-primele-doua-runde-berca-victorie-si-la-pauiesti/"
@@ -1801,7 +1801,7 @@
               "name": "Yanis Răducanu",
               "birth_date": "2008-07-04",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1821,7 +1821,7 @@
               "name": "Mihai Ene",
               "birth_date": "1996-09-04",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1841,7 +1841,7 @@
               "name": "George Ninca",
               "birth_date": "1992-10-13",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1851,7 +1851,7 @@
               "name": "Cristian Vrăjitoarea",
               "birth_date": "2003-01-01",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1861,7 +1861,7 @@
               "name": "Robert Tangulea",
               "birth_date": "2000-10-20",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1871,7 +1871,7 @@
               "name": "Vasile Adrian Popescu",
               "birth_date": "2000-08-31",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1901,7 +1901,7 @@
               "name": "Alexandru Păunescu",
               "birth_date": "2009-02-02",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1921,7 +1921,7 @@
               "name": "Albert Ghiţă",
               "birth_date": "2004-02-02",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1931,7 +1931,7 @@
               "name": "Ştefan Boeriu",
               "birth_date": "2008-10-08",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1941,7 +1941,7 @@
               "name": "Sorin Marian Grigoraş",
               "birth_date": "2000-09-04",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1951,7 +1951,7 @@
               "name": "Rareş Stancu",
               "birth_date": "2002-03-06",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -1961,7 +1961,7 @@
               "name": "Valentin Savu",
               "birth_date": "1994-12-18",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
                 "https://soccer365.ru/competitions/686/"
@@ -2025,7 +2025,7 @@
               "name": "Mihai Terchilă",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2035,7 +2035,7 @@
               "name": "Iordan Solomon",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2045,7 +2045,7 @@
               "name": "Nicuşor Filip",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2055,7 +2055,7 @@
               "name": "Eduard Serbul",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2065,7 +2065,7 @@
               "name": "David Soprovici",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2085,7 +2085,7 @@
               "name": "Alexandru Ioniţă",
               "birth_date": "2002",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
                 "https://www.ultras24.ro/liga-3-un-numar-de-18-partide-se-disputa-azi-in-runda-a-7-a-primul-meci-incepe-la-ora-13-00-iar-ultimul-se-va-juca-in-nocturna-vezi-programul-etapei/"
@@ -2318,7 +2318,7 @@
               "name": "Narcis Lăcătuş",
               "birth_date": "2004-01-14",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2338,7 +2338,7 @@
               "name": "Alexandru Georgian Muscă",
               "birth_date": "1996-03-27",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2378,7 +2378,7 @@
               "name": "Radu Brătianu",
               "birth_date": "2005-02-01",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2388,7 +2388,7 @@
               "name": "George Rîpeanu",
               "birth_date": "2002-04-19",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2398,7 +2398,7 @@
               "name": "Ervin Abdula",
               "birth_date": "2005-01-20",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2408,7 +2408,7 @@
               "name": "Dumitru Gheorghe",
               "birth_date": "1998-09-16",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2418,7 +2418,7 @@
               "name": "Alin Florea",
               "birth_date": "2003-11-25",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2428,7 +2428,7 @@
               "name": "Iulian Cazacu",
               "birth_date": "2000-08-07",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2448,7 +2448,7 @@
               "name": "Liviu Bică",
               "birth_date": "2005-02-22",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2468,7 +2468,7 @@
               "name": "Andrei Airinei",
               "birth_date": "2009-01-02",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2478,7 +2478,7 @@
               "name": "Albert Amza",
               "birth_date": "2007-03-09",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2488,7 +2488,7 @@
               "name": "Claudiu Rizea",
               "birth_date": "1997-01-02",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2498,7 +2498,7 @@
               "name": "Alexandru Dimcică",
               "birth_date": "2007-01-02",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
                 "https://soccer365.ru/competitions/686/"
@@ -2651,7 +2651,7 @@
               "name": "Baudoin Kanda",
               "birth_date": "1993-04-17",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-omega-sport-bucuresti/831451",
                 "https://soccer365.ru/competitions/686/"
@@ -2691,7 +2691,7 @@
               "name": "Ianis Amet",
               "birth_date": "2009-02-20",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-omega-sport-bucuresti/831451",
                 "https://soccer365.ru/competitions/686/"
@@ -2711,7 +2711,7 @@
               "name": "Costin Chiochină",
               "birth_date": "1998-05-06",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-omega-sport-bucuresti/831451",
                 "https://soccer365.ru/competitions/686/"
@@ -2791,7 +2791,7 @@
               "name": "Daniel Ilie",
               "birth_date": "1997-11-14",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-omega-sport-bucuresti/831451",
                 "https://soccer365.ru/competitions/686/"
@@ -2879,7 +2879,7 @@
               "name": "Andrei Claudiu Rontea",
               "birth_date": "1997-01-16",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2909,7 +2909,7 @@
               "name": "Mario Silvester",
               "birth_date": "2009-01-16",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2929,7 +2929,7 @@
               "name": "Ricardo Grigorescu",
               "birth_date": "2006-08-01",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2939,7 +2939,7 @@
               "name": "George Budea",
               "birth_date": "2008-01-02",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2959,7 +2959,7 @@
               "name": "Ianis Croitoru",
               "birth_date": "2006-07-08",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2969,7 +2969,7 @@
               "name": "George Călinţaru",
               "birth_date": "1989-02-26",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -2979,7 +2979,7 @@
               "name": "Cristian Ion",
               "birth_date": "2007-09-13",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
                 "https://soccer365.ru/competitions/686/"
@@ -3210,7 +3210,7 @@
               "name": "Junior Kedzie",
               "birth_date": "2004-11-04",
               "nationality": "Ghana",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3220,7 +3220,7 @@
               "name": "Yahaya Saleh",
               "birth_date": "1999-06-17",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3240,7 +3240,7 @@
               "name": "Constantin Ciolacu",
               "birth_date": "2007-01-18",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3260,7 +3260,7 @@
               "name": "Eric Tibu",
               "birth_date": "2004-10-10",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3290,7 +3290,7 @@
               "name": "Robert Nartey",
               "birth_date": "2007-08-23",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3310,7 +3310,7 @@
               "name": "Cătălin Tronea",
               "birth_date": "2005-01-28",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3330,7 +3330,7 @@
               "name": "Bismark Mensah",
               "birth_date": "2006-03-10",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3340,7 +3340,7 @@
               "name": "Luca Screciu",
               "birth_date": "2007-11-13",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3350,7 +3350,7 @@
               "name": "Raoul Faur",
               "birth_date": "2004-09-03",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3360,7 +3360,7 @@
               "name": "Eduard Brucă",
               "birth_date": "2007-03-19",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3370,7 +3370,7 @@
               "name": "Rareş Fotin",
               "birth_date": "2007-09-09",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3380,7 +3380,7 @@
               "name": "Denis Benga",
               "birth_date": "2005-07-22",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3390,7 +3390,7 @@
               "name": "Mubark Kadiri",
               "birth_date": "2004-12-05",
               "nationality": "Ghana",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3400,7 +3400,7 @@
               "name": "Mbele Okala",
               "birth_date": "2001-06-23",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-drobeta-turnu-severin/1125617",
                 "https://soccer365.ru/competitions/686/"
@@ -3440,7 +3440,7 @@
               "name": "Adrian Antone",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3450,7 +3450,7 @@
               "name": "Ionuţ Ivan",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3460,7 +3460,7 @@
               "name": "Denis Duţescu",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3470,7 +3470,7 @@
               "name": "Daniel Lungu",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3480,7 +3480,7 @@
               "name": "Codruţ Turcin",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3490,7 +3490,7 @@
               "name": "Mario Constantin",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3500,7 +3500,7 @@
               "name": "Ionuţ Botă",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3510,7 +3510,7 @@
               "name": "Antonio Stan",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3520,7 +3520,7 @@
               "name": "Abdoulaye Fopalap",
               "birth_date": "2007",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3530,7 +3530,7 @@
               "name": "Ianis Niţă",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3540,7 +3540,7 @@
               "name": "Emilian Crivineanu",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3550,7 +3550,7 @@
               "name": "Denis Manole",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3560,7 +3560,7 @@
               "name": "Ştefan Mozăceanu",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3570,7 +3570,7 @@
               "name": "Dragoş Tecuceanu",
               "birth_date": "2007",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3580,7 +3580,7 @@
               "name": "Moffo Konlack",
               "birth_date": "2007",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
                 "https://evenimentulmuscelean.ro/2026/09/06/petrolul-hartiesti-invinsa-la-limita-de-minerul-lupeni-oaspetii-au-castigat-pe-teren-dar-au-plecat-acasa-si-cu-o-lectie-de-fair-play/"
@@ -3727,7 +3727,7 @@
               "name": "Sebastian Avrămescu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3737,7 +3737,7 @@
               "name": "Antonio Pojar",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3747,7 +3747,7 @@
               "name": "Fabian Marincu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3757,7 +3757,7 @@
               "name": "Eric Adam",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3767,7 +3767,7 @@
               "name": "Andrei Gavrilă",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3777,7 +3777,7 @@
               "name": "Adrian Dudău",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3787,7 +3787,7 @@
               "name": "Rareş Fiţ",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3797,7 +3797,7 @@
               "name": "Alexandru Micşa",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3807,7 +3807,7 @@
               "name": "Cosmin Mihăescu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3817,7 +3817,7 @@
               "name": "Bogdan Creţu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3827,7 +3827,7 @@
               "name": "Matteo Ciucur",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3837,7 +3837,7 @@
               "name": "Aurel Vlaicu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3847,7 +3847,7 @@
               "name": "Robert Dîrlea",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3857,7 +3857,7 @@
               "name": "Alexandru Burlacu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3867,7 +3867,7 @@
               "name": "Mateo Stanciu",
               "birth_date": "2008",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-stiinta-politehnica-timisoara-ii/450466",
                 "https://soccer365.ru/competitions/686/"
@@ -3946,7 +3946,7 @@
               "name": "Ronaldinho Stoia",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -3957,7 +3957,7 @@
               "name": "Mouhamed Toure",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -3968,7 +3968,7 @@
               "name": "Allen Dalipi",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -3979,7 +3979,7 @@
               "name": "Abel Ursu",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -3990,7 +3990,7 @@
               "name": "Alexandru Avramovici",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4001,7 +4001,7 @@
               "name": "Mattia Galliano",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4012,7 +4012,7 @@
               "name": "Mouhamed Ndoye",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4023,7 +4023,7 @@
               "name": "Horaţiu Florea",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4034,7 +4034,7 @@
               "name": "Alfredo Vărgatu",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4045,7 +4045,7 @@
               "name": "Patrick Cristea",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4056,7 +4056,7 @@
               "name": "Bogdan Szijj",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4067,7 +4067,7 @@
               "name": "Andrei Tîrnă",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4078,7 +4078,7 @@
               "name": "Mario Chiratc",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4111,7 +4111,7 @@
               "name": "Casian Murgu",
               "birth_date": "2003",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
                 "https://caon.ro/nera-bogodint-remiza-la-debutul-in-liga-3/2446633/",
@@ -4181,7 +4181,7 @@
               "name": "Raul Clemeniuc",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4191,7 +4191,7 @@
               "name": "Vlad Toma",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4201,7 +4201,7 @@
               "name": "Aurel June",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4211,7 +4211,7 @@
               "name": "Silviu Mureşan",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4221,7 +4221,7 @@
               "name": "Andrei Roşu",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4231,7 +4231,7 @@
               "name": "Joel Goly",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4241,7 +4241,7 @@
               "name": "Raul Chiţimia",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4251,7 +4251,7 @@
               "name": "Denis Negrilă",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4261,7 +4261,7 @@
               "name": "Mario Bacrău",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4271,7 +4271,7 @@
               "name": "Attila Györfi",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4281,7 +4281,7 @@
               "name": "Alexandru Circov",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4291,7 +4291,7 @@
               "name": "Alexandru Juncan",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4301,7 +4301,7 @@
               "name": "Gábor Juhos",
               "birth_date": "2000",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/csm-deva/233570",
                 "https://soccer365.ru/competitions/686/"
@@ -4419,7 +4419,7 @@
               "name": "Cezar Oros",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4429,7 +4429,7 @@
               "name": "Cezar Bud",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4439,7 +4439,7 @@
               "name": "Luis Leş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4449,7 +4449,7 @@
               "name": "David Simion",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4459,7 +4459,7 @@
               "name": "Carlo Erdei",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4469,7 +4469,7 @@
               "name": "Sergiu Ciocan",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4479,7 +4479,7 @@
               "name": "Casian Bere",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4489,7 +4489,7 @@
               "name": "David Zoicaş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4499,7 +4499,7 @@
               "name": "Alexandru Mărieş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4509,7 +4509,7 @@
               "name": "Matei Robu",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4519,7 +4519,7 @@
               "name": "Andrei Orosz",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4529,7 +4529,7 @@
               "name": "Rareş Vălean",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4539,7 +4539,7 @@
               "name": "Sebastian Avram-Terheş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4549,7 +4549,7 @@
               "name": "Matei Bogdan",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4559,7 +4559,7 @@
               "name": "Darius Gherman",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4569,7 +4569,7 @@
               "name": "Bogdan Andras",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4579,7 +4579,7 @@
               "name": "Raul Blidar",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4589,7 +4589,7 @@
               "name": "Mario Coza",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4599,7 +4599,7 @@
               "name": "Darius Câmpean",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4609,7 +4609,7 @@
               "name": "Mario Suket",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4619,7 +4619,7 @@
               "name": "Mihai Cirţiu",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4629,7 +4629,7 @@
               "name": "George Nemeş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4639,7 +4639,7 @@
               "name": "Răzvan Buda",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4649,7 +4649,7 @@
               "name": "Sofian Ţânţaş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4659,7 +4659,7 @@
               "name": "Darius Oros",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.graiul.ro/2026/08/03/academica-recea-primul-amical-prima-victorie/",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4679,7 +4679,7 @@
               "name": "Andrei Şumălan",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4689,7 +4689,7 @@
               "name": "Patrick Boroş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4699,7 +4699,7 @@
               "name": "Ricardo Bartha",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4709,7 +4709,7 @@
               "name": "Daniel Duma",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4719,7 +4719,7 @@
               "name": "Patrick Toda",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4729,7 +4729,7 @@
               "name": "Dávid Bóné",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4739,7 +4739,7 @@
               "name": "Denis Cociuba",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4749,7 +4749,7 @@
               "name": "Ştefan Gabor",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4759,7 +4759,7 @@
               "name": "Cyrus Habakuk",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4769,7 +4769,7 @@
               "name": "Laurenţiu Prundaru",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4779,7 +4779,7 @@
               "name": "Iannis Negruţ",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4789,7 +4789,7 @@
               "name": "Antonio Ardelean",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4799,7 +4799,7 @@
               "name": "Sebastian Iuga",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4809,7 +4809,7 @@
               "name": "Raul Ember",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4819,7 +4819,7 @@
               "name": "Bogdan Hogaş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4829,7 +4829,7 @@
               "name": "Albert Catană",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4839,7 +4839,7 @@
               "name": "Antonio Păscuţ",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4849,7 +4849,7 @@
               "name": "Eduard Opriş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4859,7 +4859,7 @@
               "name": "Lucian Şipoş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4869,7 +4869,7 @@
               "name": "James Austin",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4879,7 +4879,7 @@
               "name": "Denis Nagy",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4889,7 +4889,7 @@
               "name": "Sergiu Bactăr",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4899,7 +4899,7 @@
               "name": "Andrei Catană",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4909,7 +4909,7 @@
               "name": "Laviniu Dărăban",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4919,7 +4919,7 @@
               "name": "Elias Madar",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4929,7 +4929,7 @@
               "name": "Florin Pop",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4939,7 +4939,7 @@
               "name": "Alexandru Dragoş",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4949,7 +4949,7 @@
               "name": "David Bitay",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"
@@ -4959,7 +4959,7 @@
               "name": "George Micula",
               "birth_date": "2004",
               "nationality": "Romania",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/acs-transilvania-sport-academy/485505",
                 "https://2mnews.ro/prima-victorie-acasa-academica-recea-castiga-categoric-a-doua-partida-din-actuala-editie-si-avanseaza-in-clasamentul-seriei/"

@@ -5,7 +5,7 @@
   "notes": [
     "Liga Nacional 2026-27 (Apertura 2026): 12 clubs. The size went from 11 (2025-26: 10 plus Choloma added before the season) to 12 by the clubs' unanimous decision at the LIII Asamblea Ordinaria on 19 June 2026, which also picked Atlético Independiente (Siguatepeque) as the invited club, so 12 is an officially agreed format change. Checked against soccer365.ru (competition 598), es.wikipedia Torneo Apertura 2026 (Honduras) and ESPN's hon.1 team list.",
     "Liga Nacional moves: CD Victoria La Ceiba relegated (10th) to the Liga de Ascenso; Estrella Roja (Danlí; the database's Estrella Roja Araulí) promoted; Atlético Independiente invited. Both incoming clubs come from the database's Liga de Ascenso by db_id. Genesis Policía Nacional is Génesis PN (Comayagua/La Paz).",
-    "Estrella Roja top-up from ESPN's Apertura 2026 registration list (players the database already has at the club left out). Positions there are only GK/DF/MF/FW: defenders CB, midfielders CMF, forwards CF as placeholders; one unlisted position (Selvin Licona) CMF. Long registered names shortened to first name + first surname. Approximate birth year 1998 (squad's typical year) for: Selvin Licona, Víctor Moreira, José Paz, Leo Juárez, Edgar Sabillón, Franklin Murillo, Jimmy López Chimilio, Elian Amador, Micher Antúnez, Cristhian Sierra, Joseph Yahir Padilla, Brayan Rosales, Raúl Benítez, José Gutiérrez, Éder Méndez, Arnol Ávila, Óscar Rosales, Jarry Esteban Duarte, Edilson Gómez, Bryan Rosales, Dagoberto Durón, Leonel Valladares. Nationality Honduras assumed where ESPN gives none, except Nahuel Luna (Argentina, as in the database), Raúl Benítez (Argentina, ESPN) and Didier Viveros (left empty). Jared Velásquez is taken to be the database's Jared Velázquez (2003-02-17, now at CD Hondupino) and given that date so he is moved.",
+    "Estrella Roja top-up from ESPN's Apertura 2026 registration list (players the database already has at the club left out). Positions there are only GK/DF/MF/FW: group-only players are written DF/MF/FW and spread across the squad by the game on import; one unlisted position (Selvin Licona) MF. Long registered names shortened to first name + first surname. Approximate birth year 1998 (squad's typical year) for: Selvin Licona, Víctor Moreira, José Paz, Leo Juárez, Edgar Sabillón, Franklin Murillo, Jimmy López Chimilio, Elian Amador, Micher Antúnez, Cristhian Sierra, Joseph Yahir Padilla, Brayan Rosales, Raúl Benítez, José Gutiérrez, Éder Méndez, Arnol Ávila, Óscar Rosales, Jarry Esteban Duarte, Edilson Gómez, Bryan Rosales, Dagoberto Durón, Leonel Valladares. Nationality Honduras assumed where ESPN gives none, except Nahuel Luna (Argentina, as in the database), Raúl Benítez (Argentina, ESPN) and Didier Viveros (left empty). Jared Velásquez is taken to be the database's Jared Velázquez (2003-02-17, now at CD Hondupino) and given that date so he is moved.",
     "Liga de Ascenso 2026-27: 34 clubs in three regional groups (A 12, B 11, C 11), from es.wikipedia's 2026-27 participant list; all 16 octavos qualifiers named by Deportes TVC (24 Oct 2026) are in it. The infobox there still says 36 and 'three groups of twelve' (older text). This level has no fixed size: 2024-25 had about 30-35 clubs in four zones, 2025-26 about 36 in six groups, 2026-27 34 in three groups, so real_clubs is this season's real count and there is no fill-in.",
     "Liga de Ascenso clubs leaving: Atlético Independiente and Estrella Roja Araulí to the Liga Nacional; CD Atlético Junior relegated to the Liga Mayor (La Prensa, March 2026); CD Real Juventud (Santa Bárbara) presumably the 'CD Real (Santa Bárbara)' relegated in the same list; CD San Juan Huracán, FC Leones HT6, Olimpia Occidental and Oro Verde FC are not in any 2026-27 group (relegated at the end of 2025-26 or category sold; the exact reason could not be confirmed). Palestino FC took over Atlético Esperanzano's category. CD Victoria comes down from the Liga Nacional.",
     "Honduras Lower Leagues was deleted from the database by the user, so it has no entry.",
@@ -95,7 +95,7 @@
               "name": "Selvin Licona",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -122,7 +122,7 @@
               "name": "Leo Juárez",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -131,7 +131,7 @@
               "name": "Edgar Sabillón",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -140,7 +140,7 @@
               "name": "Franklin Murillo",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -149,7 +149,7 @@
               "name": "Jimmy López Chimilio",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -158,7 +158,7 @@
               "name": "Elian Amador",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -176,7 +176,7 @@
               "name": "Micher Antúnez",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -194,7 +194,7 @@
               "name": "Cristhian Sierra",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -203,7 +203,7 @@
               "name": "Joseph Yahir Padilla",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -212,7 +212,7 @@
               "name": "Brayan Rosales",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -249,7 +249,7 @@
               "name": "Raúl Benítez",
               "birth_date": "1998",
               "nationality": "Argentina",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -258,7 +258,7 @@
               "name": "Maikel García",
               "birth_date": "1999-04-11",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -267,7 +267,7 @@
               "name": "José Gutiérrez",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -276,7 +276,7 @@
               "name": "Éder Méndez",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -285,7 +285,7 @@
               "name": "Arnol Ávila",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -294,7 +294,7 @@
               "name": "Óscar Rosales",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -303,7 +303,7 @@
               "name": "Jarry Esteban Duarte",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -312,7 +312,7 @@
               "name": "Edilson Gómez",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -321,7 +321,7 @@
               "name": "Bryan Rosales",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -330,7 +330,7 @@
               "name": "Dagoberto Durón",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]
@@ -339,7 +339,7 @@
               "name": "Leonel Valladares",
               "birth_date": "1998",
               "nationality": "Honduras",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
               ]

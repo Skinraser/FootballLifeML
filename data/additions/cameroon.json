@@ -6,7 +6,7 @@
     "Elite One 2026/27 (started 17 Oct 2026): 14 clubs. The size was cut from 16 (2024/25) to 14 from 2025/26 by FECAFOOT's championship regulations (four relegated, two promoted at the end of 2024/25), so 14 is the agreed format (2025/26 and 2026/27). French Wikipedia and soccer365.ru list the same 14 clubs.",
     "Name matches: 'Aigle Royal' = Aigle Royal de la Menoua (Dschang); 'Aigle Royal de Moungo' = Aigle Nkongsamba; 'Stade Rénard de Melong' = Stade Renard; 'Gazelle FC de Garoua' = Gazelle FA de Garoua.",
     "Relegated after 2025/26: AS Fortuna (Mfou) and Fauve Azur Elite, to Elite Two (not in the database). Promoted: US Abong-Mbang (Union Sportive d'Abong-Mbang) and APEJES FC de Mfou, both new to the database.",
-    "APEJES squad: Global Sports Archive's 2026/27 Elite One squad (30 players, re-read on 2026-10-27). GSA gives only ages, so all birth dates are approximate years (2026 minus age); positions are GSA lines (DF→CB, MF→CMF, FW→CF). Eric Mefoe (29) may be the database's Éric Mefoe of Aigle Royal (1996-11-05); not confirmed. Three APEJES approximate years equal database players' birth years, so the review screen will offer to move them: Jean Daniel Enama (free agent), Francky Manga (Gazelle FC de Garoua) and Joseph Ngadena (Colombe Sportive); plausible but unconfirmed.",
+    "APEJES squad: Global Sports Archive's 2026/27 Elite One squad (30 players, re-read on 2026-10-27). GSA gives only ages, so all birth dates are approximate years (2026 minus age); positions are GSA lines only, so group-only players are written DF/MF/FW and spread across the squad by the game on import. Eric Mefoe (29) may be the database's Éric Mefoe of Aigle Royal (1996-11-05); not confirmed. Three APEJES approximate years equal database players' birth years, so the review screen will offer to move them: Jean Daniel Enama (free agent), Francky Manga (Gazelle FC de Garoua) and Joseph Ngadena (Colombe Sportive); plausible but unconfirmed.",
     "US Abong-Mbang: only one player could be confirmed (Robert Aymard Tamatieu, GSA, age 34, so birth year 1992 is approximate). GSA lists no other player, soccer365 shows no squad and match reports (camfoot.com) name none, so the new club is added with a one-man squad; it needs a squad before it is usable.",
     "2026-10-27: at the user's request, 21 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -108,7 +108,7 @@
               "name": "Robert Aymard Tamatieu",
               "birth_date": "1992",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/robert-aymard-tamatieu/8036410/"
               ]
@@ -323,7 +323,7 @@
               "name": "Jean Daniel Enama",
               "birth_date": "2003",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jean-daniel-enama/7984297/"
               ]
@@ -332,7 +332,7 @@
               "name": "Daniel Ebongue Ngonja",
               "birth_date": "2007",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/daniel-ebongue-ngonja/8227514/"
               ]
@@ -341,7 +341,7 @@
               "name": "Landry Ateba",
               "birth_date": "2009",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/landry-ateba/8227512/"
               ]
@@ -350,7 +350,7 @@
               "name": "Hakim William Sinkep",
               "birth_date": "2009",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/hakim-william-sinkep/8227507/"
               ]
@@ -359,7 +359,7 @@
               "name": "Noël Olivier Epouma",
               "birth_date": "2008",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/noel-olivier-epouma/8225081/"
               ]
@@ -368,7 +368,7 @@
               "name": "Jacques Mezi Effoudou",
               "birth_date": "2006",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jacques-mezi-effoudou/8225079/"
               ]
@@ -377,7 +377,7 @@
               "name": "Rufin Bekono",
               "birth_date": "2004",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/rufin-bekono/7843554/"
               ]
@@ -386,7 +386,7 @@
               "name": "Gaëtan Bekolo Essama",
               "birth_date": "2003",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/gaetan-bekolo-essama/8036532/"
               ]
@@ -395,7 +395,7 @@
               "name": "Eric Mefoe",
               "birth_date": "1997",
               "nationality": "Cameroon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/eric-mefoe/8132162/"
               ]
@@ -404,7 +404,7 @@
               "name": "Marco Bediebe",
               "birth_date": "2006",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/marco-bediebe/8226109/"
               ]
@@ -413,7 +413,7 @@
               "name": "Francky Manga",
               "birth_date": "2006",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/francky-manga/7963574/"
               ]
@@ -422,7 +422,7 @@
               "name": "Tommy Bayiha Nguimbous",
               "birth_date": "2007",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/tommy-bayiha-nguimbous/8227511/"
               ]
@@ -431,7 +431,7 @@
               "name": "Jean Kamga",
               "birth_date": "2003",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jean-kamga/8225073/"
               ]
@@ -440,7 +440,7 @@
               "name": "Howard Bessolo Onana",
               "birth_date": "2009",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/howard-bessolo-onana/8227515/"
               ]
@@ -449,7 +449,7 @@
               "name": "Joseph Foalem Fotso",
               "birth_date": "2004",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/joseph-foalem-fotso/8225067/"
               ]
@@ -458,7 +458,7 @@
               "name": "Michel Mba",
               "birth_date": "2010",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/michel-mba/8156229/"
               ]
@@ -467,7 +467,7 @@
               "name": "Joseph Ngadena",
               "birth_date": "2006",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/joseph-ngadena/8018733/"
               ]
@@ -476,7 +476,7 @@
               "name": "Bernard Ntem Boukar",
               "birth_date": "2010",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bernard-ntem-boukar/8227513/"
               ]
@@ -485,7 +485,7 @@
               "name": "Tambi Bechem Agbor",
               "birth_date": "2005",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/tambi-bechem-agbor/8225076/"
               ]
@@ -494,7 +494,7 @@
               "name": "Samuel Madang Bidjanga",
               "birth_date": "2005",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/samuel-madang-bidjanga/8225077/"
               ]
@@ -503,7 +503,7 @@
               "name": "Sofiane Makoun",
               "birth_date": "2007",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sofiane-makoun/8227510/"
               ]
@@ -512,7 +512,7 @@
               "name": "Igor Assoumou Ovono",
               "birth_date": "2003",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/igor-assoumou-ovono/8227503/"
               ]
@@ -521,7 +521,7 @@
               "name": "Francis Blaouwe",
               "birth_date": "2008",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/francis-blaouwe/8227498/"
               ]
@@ -530,7 +530,7 @@
               "name": "Kylian Ateba",
               "birth_date": "2010",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kylian-ateba/8227495/"
               ]
@@ -539,7 +539,7 @@
               "name": "Parfait Akono Lang",
               "birth_date": "1999",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/parfait-akono-lang/8227492/"
               ]
@@ -548,7 +548,7 @@
               "name": "Brice Sadio",
               "birth_date": "2002",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/brice-sadio/8225065/"
               ]
@@ -557,7 +557,7 @@
               "name": "Aminou Danladi Idi",
               "birth_date": "2008",
               "nationality": "Cameroon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/aminou-danladi-idi/8227518/"
               ]

@@ -1,26 +1,185 @@
 {
   "country": 137,
   "name": "US Virgin Islands",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "USVI football is played in the St. Croix and St. Thomas leagues, whose top sides meet in the USVI Premier League. The database has the Premier League (CAPA, 4 players) and the St. Thomas League (Laraza, New Vibes, Raymix). Current club lists and squads could not be found; nothing added.",
-    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+    "One club only: Helenites SC, the USVI 2026 CFU Club Shield entrant, in a one-club league so it can be imported. The rest of the league is not modelled. The file's old entries ('US Virgin Islands Premier League' with no clubs and 'USVIR Saint Thomas League') were leagues of a game file the database does not have; they are replaced by this one new league.",
+    "League: the USVISF Premier League has a St Croix and a St Thomas division whose top two meet in a 'Big Four' knockout. 2026/27 (21 Nov 2026-14 Mar 2027) has 9 clubs: St Croix - Rovers SC, CAPA, Helenites SC, Skills FC, Prankton SC; St Thomas - New Vibes SC, Raymix SC, Castaways SC, Massey SA. Source: https://en.wikipedia.org/wiki/2026_USVISF_Premier_League_season",
+    "League finish: 2025 champions - 2nd in the St Croix division behind CAPA, then beat New Vibes 4-0 in the Big Four semi-final and Raymix 9-2 in the final (12 Oct 2025), their 6th title. Sources: https://www.rsssf.org/tablesu/usamaagd2025.html, https://stcroixsource.com/?p=457986",
+    "Current champion: Helenites SC (2025; the 2026/27 season has just started). Source: https://www.rsssf.org/tablesu/usamaagd2025.html",
+    "Shield qualification: as 2025 USVISF Premier League champions. 2026 Shield: beat St. Paul's United Strikers (St Kitts) 3-0 in the first round. Source: https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+    "Squad: players named for Helenites in St Croix Source reports of the 2025 season (Jun-Oct 2025) and Concacaf's 2026 Shield report. Exact birth dates only for William Shaffer and Yannic Elizee (Wikipedia national-team page, recent call-ups, club Helenites, Nov 2025). Everyone else has a placeholder birth year (2000; Elizee was 15-16, the others are unknown) and a guessed group-only position (FW for scorers, MF otherwise; Dante Nicholas DF because he conceded a penalty), which the game spreads across the squad on import. Raejae Joseph is a long-time international (17 caps since 2018) but no birth date was found.",
+    "Names as reported: Concacaf writes 'Pierre Ander-Evenson' (the given/family order is unclear); Source writes 'Schaffer', Wikipedia 'Shaffer' (Wikipedia used); 'Denali Nicholas' (GK) and 'Dante Nicholas' are filed as two players.",
+    "Left out: goalkeeper Whelan Joseph (b. 2002-10-08) played for Helenites in the Oct 2025 Big Four but Wikipedia's March 2026 national squad has him at Ponce FC (Puerto Rico).",
+    "Kit: Wikipedia infobox - blue shirt with white stripes, white shorts, white socks (stored as plain blue)."
   ],
   "leagues": [
     {
       "league": "US Virgin Islands Premier League",
       "level": 1,
-      "real_clubs": 1,
-      "sources": [],
-      "missing_clubs": [],
-      "squad_additions": []
-    },
-    {
-      "league": "USVIR Saint Thomas League",
-      "level": 1,
-      "real_clubs": 3,
-      "sources": [],
-      "missing_clubs": [],
+      "new": true,
+      "real_clubs": 9,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_USVISF_Premier_League_season",
+        "https://www.rsssf.org/tablesu/usamaagd2025.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Helenites SC",
+          "short_name": "Helenites",
+          "home_kit": "plain #0000ff #ffffff #ffffff",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Helenites_SC",
+            "https://stcroixsource.com/?p=457986",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+          ],
+          "players": [
+            {
+              "name": "Denali Nicholas",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "GK",
+              "sources": [
+                "https://stcroixsource.com/?p=457986"
+              ]
+            },
+            {
+              "name": "Dante Nicholas",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "DF",
+              "sources": [
+                "https://stcroixsource.com/2025/10/12/helenites-overwhelm-short-handed-new-vibes-to-reach-big-4-final/"
+              ]
+            },
+            {
+              "name": "William Shaffer",
+              "birth_date": "2001-07-05",
+              "nationality": "US Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/United_States_Virgin_Islands_national_soccer_team",
+                "https://stcroixsource.com/?p=457986",
+                "https://stcroixsource.com/2025/10/12/helenites-overwhelm-short-handed-new-vibes-to-reach-big-4-final/"
+              ]
+            },
+            {
+              "name": "Yannic Elizee",
+              "birth_date": "2009-01-30",
+              "nationality": "US Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/United_States_Virgin_Islands_national_soccer_team",
+                "https://stcroixsource.com/?p=457986",
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            },
+            {
+              "name": "Darnell John",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://stcroixsource.com/?p=457986",
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            },
+            {
+              "name": "Alejandro Harper",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Julius Brown",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "MF",
+              "sources": [
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            },
+            {
+              "name": "Cade Winchester",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/?p=457986",
+                "https://stcroixsource.com/2025/10/12/helenites-overwhelm-short-handed-new-vibes-to-reach-big-4-final/"
+              ]
+            },
+            {
+              "name": "Raejae Joseph",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/?p=457986",
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/",
+                "https://en.wikipedia.org/wiki/United_States_Virgin_Islands_national_soccer_team"
+              ]
+            },
+            {
+              "name": "Romario Atkinson",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/2025/10/12/helenites-overwhelm-short-handed-new-vibes-to-reach-big-4-final/"
+              ]
+            },
+            {
+              "name": "Pierre Ander-Evenson",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Jaden Mckree",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Mackean St. Croix",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            },
+            {
+              "name": "Ahmad Yusuf",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            },
+            {
+              "name": "Cleus Oville",
+              "birth_date": "2000",
+              "nationality": "US Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://stcroixsource.com/2025/06/16/helenites-dominate-lrvi-draws-in-week-2-of-usvisf-mens-premier-league/"
+              ]
+            }
+          ]
+        }
+      ],
       "squad_additions": []
     }
   ]

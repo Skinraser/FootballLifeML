@@ -87,7 +87,9 @@ public class BodyStructureTests
         var concacaf = all.Single(b => b.Id == "concacaf");
         var cnl = concacaf.Competitions.Single(c => c.Id == "cnl");
         // CONCACAF's forty-one, 16/16/9, League A's four best in the ranking straight to the quarter-finals
-        Assert.Equal(41, cnl.Entry.Rows.Sum(r => r.Places.Sum(p => p.Count)));
+        Assert.Equal(41, cnl.Entry.Rows.Where(r => r.Edition == null).Sum(r => r.Places.Sum(p => p.Count)));
+        // and the 2026/27 edition's real leagues, 16/16/9
+        Assert.Equal([16, 16, 9], cnl.Entry.Rows.Where(r => r.Edition == 2026).Select(r => r.Members.Count));
         Assert.Equal([("cnl-a", 4, "cnl-qf")], cnl.Byes.Select(y => (y.Stage, y.Count, y.To)));
         // the Gold Cup takes nobody off the ranking: the Nations League and its prelims fill fifteen
         // places, and the sixteenth is a guest

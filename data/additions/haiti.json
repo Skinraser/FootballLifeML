@@ -1,0 +1,2857 @@
+{
+  "country": 120,
+  "name": "Haiti",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the top flight is officially the 'Championnat National D1 Paryaj Lakay' (Paryaj Lakay is the title sponsor), run since 2025-26 by the Ligue Haïtienne de Football (LHF) under the FHF. It is created here as 'Ligue Haïtienne' (its usual English/Wikipedia name, sponsor-free); rename if the database prefers 'Haitian D1'.",
+    "Line-up 2026-27 (2nd LHF edition, kicked off 8 Nov 2026): 12 clubs in two regional groups of six. Group A (Nord): AS Capoise, FICA, Real Hope FA, Ouanaminthe FC, Racing FC (Gonaïves), Tempête FC. Group B (Sud): Violette AC, Don Bosco FC, Racing Club Haïtien, Cavaly AS, America des Cayes, FC Juventus des Cayes. Baltimore SC (2025-26 runner-up) and Cosmopolites SC (2025-26 Nord group) do not take part 'because of administrative problems' (Haiti-Tempo, 5 Nov 2026); no relegation or promotion was announced. AS Mirebalais (exiled to Hinche) asked to return and was left out.",
+    "Format 2026-27: each group plays a double round robin (10 rounds, 8 Nov-27 Dec 2026), then quarter-finals, semi-finals and a final decide the Série d'Ouverture champion; a Série de Clôture follows (about Feb/Mar-May/Jun 2027). In 2025-26 each series had a regional group stage, a 4-club playoff group per region and a two-leg final between the two playoff winners.",
+    "Squads: Violette AC is taken from the official 2026 Concacaf Caribbean Cup roster (Aug 2026, exact birth dates) plus Roberto Louima (Transfermarkt, joined Oct 2026), Talson Charleus (named in the May 2026 title squad) and Dieuvens Resil (Concacaf U-20 roster, July 2026, club Violette AC). Other clubs: Transfermarkt squad pages (exact birth dates; positions from Transfermarkt where it gives a detailed one; its group-only 'Defender' / 'Midfielder' / 'Striker', like the Concacaf roster's lines, are written DF / MF / FW and the game spreads group-only players across the squad on import) filtered to players with recent evidence (a 2025-27 match report, a national youth call-up, the LHF website roster, a Transfermarkt entry created or a move dated 2024 or later), plus players named in 2025-26 and 2026-27 match reports and transfer news (Haiti-Tempo, HaitiLibre/iciHaiti).",
+    "Left out on purpose: Transfermarkt/LHF-site entries born before 1990 with nothing recent (e.g. Michael Louis, Tony Valsaint, Jean Julien Jospy, Mysson Fénélus, Kens Germain, Jean Garry Rubin, Odilès Jean-Junior, Yves-Marie Clervin) - likely stale; Transfermarkt-only entries born before 1995 with no recent evidence; coaches the LHF site lists as players (Hérold Charles Junior at Tempête, Jackson Jean - now Racing FC coach); players reported gone: Charldo Saint-Fort (to the USA), Emerson Tibert (Antigua), Kervenson Louissaint (loan to Caledonia AIA, T&T), Roobens Philogène left Ouanaminthe (listed at AS Capoise), Willinx Joseph left Ouanaminthe, Jacksonder Fils-Aimé (FICA contract revoked Mar 2026), Claudeson Céus left Racing FC, Gregory Saint-Fleur and John Olivier (listed at their new club Cavaly), Widlet Jean (U-17 list says ASNO), Guivemy Joseph (Violette's best GK of the 2025-26 Ouverture but not on the Aug 2026 Caribbean Cup roster). Marc-Arthur Alcimé (b. 2008-02-11, RB) is left out: Real Hope in Apr 2026, 'Les Cayes FC' on the July 2026 Concacaf U-20 roster, America des Cayes on the LHF site - club unsettled.",
+    "Approximate data: players named only in match reports or on the LHF website have an approximate birth year (match-report names: 2000 as a placeholder, a few 2002-2004 for youngsters; LHF-site names: 2026 minus the age shown) and a best-guess position (scorers FW, others MF unless the report gives a role). Per club: Real Hope FA: Caleb Jean-Baptiste, Geraldson Desamours, Denickson Garçon; AS Capoise: Mythyelson Augustin, Jeff Alcimé, Marc Helor Alcenat, Charlson Louis St Vil, Bassista Michel, Mayard Sainvil, Marc Henry Saint-Juste, Bertrand Vilgrain, Wendy Prospère; FICA: Sandinho Saint-Jean, Taylor Fils-Aimé, Patrickson Augustin, Djouvens Rinvil, Jephté Bertrand, Jacob Jevely, Rubens Faméux, Evenson Dalys; Tempête FC: Mervens Stamar, Sauvens Paul, Boutros Orelus, Wisnadin Augustin, Guerlens Pierre, Marc Antonio Fleurismé, Marc Ferson Orval, Yvenson Aristide, Alex Ostin, Rosemond Olive, Ben Igor Fils-Aimé, Gerson Michel; Racing FC Gonaïves: Kenley Marx Rénélus, Rijkaardy Dorival, Wendersam Télémaque, Mackson Oscar Jean, Frantz François; Ouanaminthe FC: Kedjhon Colas, Carlo Jean; Don Bosco FC: Dickerson Deronettes, Jocking Auguste, Élysée Morilus, Douby Chéry; Cavaly AS: Redondio Roodlin Alliance, Marc Saul Saint-Fleur, James Jean, Kevin Charlemagne, Woodeley Sainta, Valdo Chéry, Joberto Montrose, Wutsen Joseph, Eddy Kings Louis, Anderson Joseph, Wiltchens Lamour, Jean Denickson Dajolly; America des Cayes: Ernst Clergé, Mike Mednard, Hypolite Charles, Jean Max Guerrier, Alix Michel; FC Juventus des Cayes: Mately Picard, Joseph Stanley Jean-Baptiste, John Sterlin Célestin, Wesley Ismaël; Racing Club Haïtien: Wilbens Destinoble, Gerly Elien, Roubens Jean Fleuriot, Marckenson Edouard, Fils-Aimé Thermidor, Martelly Charles, Marlos Casséus, Patrick Dort, Peterson Desrivière, Junior Alexandre, Joseph Delgado, Anderley André, Dasmy Erlin.",
+    "Identity guesses to check: Bensnider Eliscar (b. 2008-12-09, on Violette's Transfermarkt page) is taken to be the 'Eliscar Bens Naidar / Ben-Naider Elisca' who scored for Don Bosco on 8 Nov 2026; Rijkaardy Dorival scored for Don Bosco in Mar 2026 and for Racing FC in Nov 2026 (listed at Racing FC); Miralex Pierre (b. 1997-08-15, Transfermarkt Racing CH) scored for Don Bosco in 2026 (listed at Don Bosco); Mackenson Rosier (b. 1998-09-07, Transfermarkt Racing FC) is Racing CH's top scorer in 2026-27 (listed at Racing CH); Bachmy Joseph (Transfermarkt AS Capoise) scored for Don Bosco in Mar 2026 (listed at Don Bosco); Georgy Joseph (Transfermarkt Cavaly, b. 1993-10-10) is named a Juventus player in Nov 2026; Josué Anglade (AS Capoise in Feb 2026, Cavaly AS on the July 2026 Concacaf roster) listed at Cavaly; Fredely Baptiste = 'Fredlin Baptiste' (Ouanaminthe scorer); Juventus' 'Alexis Wesley' (HaitiLibre) vs 'Wesley Ismaël' (Haiti-Tempo) - filed as Wesley Ismaël; Jachaziel Séraphin scored for Juventus in Mar 2026 but Transfermarkt has him joining Real Hope on 1 Nov 2026 (filed at Real Hope).",
+    "Kits are approximate: Wikipedia infobox colours where given (Violette's blue shirt actually has white stripes; Don Bosco amber with black stripes), otherwise the club colours on the LHF website (Real Hope white/blue, FICA green/yellow, Juventus black/white, Racing CH blue/white).",
+    "Thin squads: America des Cayes (6), FICA (13), Racing FC (13), Racing CH (16) - no roster was found; the career tops them up with youth players."
+  ],
+  "leagues": [
+    {
+      "league": "Ligue Haïtienne",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://www.haitilibre.com/en/news-48807-haiti-footballd-4-start-of-the-lhf-d1-championship-schedule-teams-etc.html",
+        "https://www.icihaiti.com/en/news-48644-icihaiti-football-launch-date-of-the-2nd-edition-of-the-d1-paryaj-lakay.html",
+        "https://haititempo.com/foot-lhf-plein-feu-sur-la-journee-inaugurale/",
+        "https://www.lenational.org/article/sport/3127/les-grandes-dates-a-retenir-pour-la-serie-douverture",
+        "https://www.juno7.ht/championnat-haitien-d1-8-novembre-2026/",
+        "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+        "https://rsssf.org/tablesh/haiti2026.html",
+        "https://en.wikipedia.org/wiki/Ligue_Ha%C3%AFtienne",
+        "https://www.liguehaitienne.com/en/teams"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Violette AC",
+          "short_name": "Violette",
+          "home_kit": "plain #1937fe #1937fe #1937fe",
+          "sources": [
+            "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+            "https://www.transfermarkt.com/violette-athletic-club/kader/verein/14182/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Violette_AC",
+            "https://www.haitilibre.com/en/news-47495-haiti-violette-crowned-closing-series-champions-against-baltimore-[4-0].html"
+          ],
+          "players": [
+            {
+              "name": "Dukens Pierre",
+              "birth_date": "2004-10-05",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1020508"
+              ]
+            },
+            {
+              "name": "Fernando Cicéron",
+              "birth_date": "2003-12-26",
+              "nationality": "Haiti",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1015452"
+              ]
+            },
+            {
+              "name": "Jerry Anis",
+              "birth_date": "2002-07-08",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577424"
+              ]
+            },
+            {
+              "name": "Woodensky Pierre",
+              "birth_date": "2004-12-30",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1017735"
+              ]
+            },
+            {
+              "name": "Jean Simon Morisset",
+              "birth_date": "1998-07-11",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1598876"
+              ]
+            },
+            {
+              "name": "Roberto Jean",
+              "birth_date": "1998-11-24",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577429"
+              ]
+            },
+            {
+              "name": "Jean-Fabrice Védrine",
+              "birth_date": "2002-05-08",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/866545"
+              ]
+            },
+            {
+              "name": "Wensley Raymonette",
+              "birth_date": "2006-11-03",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1584716"
+              ]
+            },
+            {
+              "name": "Mikenlove Jean Jules",
+              "birth_date": "2008-11-23",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1520087"
+              ]
+            },
+            {
+              "name": "Daison Norestant",
+              "birth_date": "2004-10-10",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577422"
+              ]
+            },
+            {
+              "name": "Clavens Exantus",
+              "birth_date": "2008-06-21",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1520086"
+              ]
+            },
+            {
+              "name": "Stay Plaisimond",
+              "birth_date": "1999-01-27",
+              "nationality": "Haiti",
+              "position": "RWF",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577427"
+              ]
+            },
+            {
+              "name": "Miche-Naider Chéry",
+              "birth_date": "1997-11-13",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/747525"
+              ]
+            },
+            {
+              "name": "Stanley Delille",
+              "birth_date": "2002-08-10",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1584717"
+              ]
+            },
+            {
+              "name": "Gandy Servius",
+              "birth_date": "2006-02-25",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Maxime Jeanty",
+              "birth_date": "2005-10-27",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577426"
+              ]
+            },
+            {
+              "name": "Elyvens Déjean",
+              "birth_date": "1996-10-20",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/902190"
+              ]
+            },
+            {
+              "name": "Lorvensky Lebrun",
+              "birth_date": "2000-07-17",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Gouly Elien",
+              "birth_date": "2000-07-12",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577423"
+              ]
+            },
+            {
+              "name": "Stevenson Germeille",
+              "birth_date": "1998-07-24",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 170,
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577428"
+              ]
+            },
+            {
+              "name": "Jean Leriche",
+              "birth_date": "2003-01-27",
+              "nationality": "Haiti",
+              "position": "LB",
+              "other_positions": [
+                "LWF"
+              ],
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1020593"
+              ]
+            },
+            {
+              "name": "Bastacov Siméon",
+              "birth_date": "2003-10-03",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Marc Marcier",
+              "birth_date": "2004-05-26",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/1577425"
+              ]
+            },
+            {
+              "name": "Kelly Clergé",
+              "birth_date": "2000-01-05",
+              "nationality": "Haiti",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/628827"
+              ]
+            },
+            {
+              "name": "Molensky Cima",
+              "birth_date": "2001-09-11",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Steeven Saba",
+              "birth_date": "1993-02-24",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "height": 170,
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf",
+                "https://www.transfermarkt.com/x/profil/spieler/587902"
+              ]
+            },
+            {
+              "name": "Clivens Mézilice",
+              "birth_date": "2004-01-14",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Bolensky Saintilus",
+              "birth_date": "2002-03-29",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Jean Gardy Innocent",
+              "birth_date": "1998-02-18",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/wgcd2l4fdtvhwifx9luk.pdf"
+              ]
+            },
+            {
+              "name": "Roberto Louima",
+              "birth_date": "1997-04-03",
+              "nationality": "Haiti",
+              "position": "CF",
+              "height": 172,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/377513"
+              ]
+            },
+            {
+              "name": "Talson Charleus",
+              "birth_date": "2001-06-15",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/902165",
+                "https://haititempo.com/foot-lhf-violette-ac-confirme-sa-suprematie/"
+              ]
+            },
+            {
+              "name": "Dieuvens Resil",
+              "birth_date": "2008-01-05",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Real Hope FA",
+          "short_name": "Real Hope",
+          "home_kit": "plain #ffffff #1f3f99 #ffffff",
+          "sources": [
+            "https://www.transfermarkt.com/real-hope-football-academy/kader/verein/55480/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://haititempo.com/foot-lhf-le-real-hope-fa-mieux-arme-cette-saison/"
+          ],
+          "players": [
+            {
+              "name": "Valendi Odélus",
+              "birth_date": "1994-12-01",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/390547",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Richie Kerly Valcourt",
+              "birth_date": "2008-03-22",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1374928",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Carlos Bre",
+              "birth_date": "2008-01-12",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520092",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Mackenson Pierre",
+              "birth_date": "1995-10-19",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907031"
+              ]
+            },
+            {
+              "name": "Mario Blaise",
+              "birth_date": "2000-12-13",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907070"
+              ]
+            },
+            {
+              "name": "Jimmylson Guillaume",
+              "birth_date": "2001-11-10",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/972263"
+              ]
+            },
+            {
+              "name": "Sylnick Pierre",
+              "birth_date": "2004-06-06",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1020511"
+              ]
+            },
+            {
+              "name": "Colo Myson",
+              "birth_date": "2006-09-06",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1320055"
+              ]
+            },
+            {
+              "name": "Jachaziel Séraphin",
+              "birth_date": "1998-08-25",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451206"
+              ]
+            },
+            {
+              "name": "Dave Bernard",
+              "birth_date": "2008-10-30",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1475768"
+              ]
+            },
+            {
+              "name": "Rikanel Chéry",
+              "birth_date": "2006-08-25",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1106484",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Elison Duce",
+              "birth_date": "1997-12-23",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/747526",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Peterson Pierre-Louis",
+              "birth_date": "2001-06-13",
+              "nationality": "Haiti",
+              "position": "CB",
+              "height": 189,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/628829",
+                "https://haititempo.com/foot-lhf-le-real-hope-fa-mieux-arme-cette-saison/",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Calixte Richkard",
+              "birth_date": "1996-10-27",
+              "nationality": "Haiti",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/832296",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Huguens Michel",
+              "birth_date": "1994-01-07",
+              "nationality": "Haiti",
+              "position": "LB",
+              "height": 175,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690225",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Denso Ulysse",
+              "birth_date": "1998-11-20",
+              "nationality": "Haiti",
+              "position": "RB",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/496851",
+                "https://www.liguehaitienne.com/en/teams/real-hope-fa/squad"
+              ]
+            },
+            {
+              "name": "Johnson Jeudi",
+              "birth_date": "1998-12-12",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 170,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/581299",
+                "https://haititempo.com/foot-lhf-le-real-hope-fa-mieux-arme-cette-saison/"
+              ]
+            },
+            {
+              "name": "Serge Lucien",
+              "birth_date": "2000-02-05",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/972244"
+              ]
+            },
+            {
+              "name": "Raphael Intervil",
+              "birth_date": "2006-11-02",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310299",
+                "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+                "https://haititempo.com/foot-lhf-le-real-hope-fa-mieux-arme-cette-saison/"
+              ]
+            },
+            {
+              "name": "John Peter Charles",
+              "birth_date": "2008-11-16",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520085",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Ramy Fabilus",
+              "birth_date": "2008-09-27",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520093",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Schneilorens Lebrun",
+              "birth_date": "2006-12-17",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1106477"
+              ]
+            },
+            {
+              "name": "Steeve Mondestin",
+              "birth_date": "2001-07-03",
+              "nationality": "Haiti",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/972243",
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Yveto Dort",
+              "birth_date": "1997-08-27",
+              "nationality": "Haiti",
+              "position": "LMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1015438"
+              ]
+            },
+            {
+              "name": "Woodson Félix",
+              "birth_date": "2008-11-09",
+              "nationality": "Haiti",
+              "position": "SS",
+              "height": 167,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1475769",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Watz Leazard",
+              "birth_date": "2003-06-17",
+              "nationality": "Haiti",
+              "position": "CF",
+              "height": 188,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1020592",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Edgar Castellanos",
+              "birth_date": "1995-05-31",
+              "nationality": "Venezuela",
+              "position": "CF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/330733"
+              ]
+            },
+            {
+              "name": "Angelo Éxilus",
+              "birth_date": "1999-02-27",
+              "nationality": "Haiti",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/866544",
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Saintelis Bernard",
+              "birth_date": "1998-03-10",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907030"
+              ]
+            },
+            {
+              "name": "Edmondo Dorvilus",
+              "birth_date": "1999-08-30",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907032"
+              ]
+            },
+            {
+              "name": "Elikenson Jean",
+              "birth_date": "2007-06-06",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520094",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Oxéma Valens",
+              "birth_date": "2004-11-26",
+              "nationality": "Haiti",
+              "position": "FW",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310305"
+              ]
+            },
+            {
+              "name": "Juan Narea",
+              "birth_date": "1993-07-11",
+              "nationality": "Venezuela",
+              "position": "FW",
+              "height": 177,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310306"
+              ]
+            },
+            {
+              "name": "Stanley Joseph",
+              "birth_date": "1999-11-14",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/851443"
+              ]
+            },
+            {
+              "name": "Caleb Jean-Baptiste",
+              "birth_date": "2004",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html"
+              ]
+            },
+            {
+              "name": "Geraldson Desamours",
+              "birth_date": "2002",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Denickson Garçon",
+              "birth_date": "2002",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-violette-ac-fouette-le-cheval-rouge-premier-faux-pas-du-baltimore-sc-pas-de-vainqueur-dans-le-derby-cayen/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AS Capoise",
+          "short_name": "Capoise",
+          "home_kit": "plain #ffff00 #000000 #ffff00",
+          "sources": [
+            "https://www.transfermarkt.com/as-capoise/kader/verein/35263/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/as-capoise/squad",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://rsssf.org/tablesh/haiti2025.html",
+            "https://en.wikipedia.org/wiki/AS_Capoise"
+          ],
+          "players": [
+            {
+              "name": "Markensly Toussaint",
+              "birth_date": "2006-11-09",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1020514"
+              ]
+            },
+            {
+              "name": "Marckidens Tanis",
+              "birth_date": "2007-04-20",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520090",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf",
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html"
+              ]
+            },
+            {
+              "name": "Stanley Volcin",
+              "birth_date": "2007-12-28",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520095",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Alexandre Charles",
+              "birth_date": "1993-12-18",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/477084",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Wenson Ferdinand",
+              "birth_date": "1992-02-27",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690223",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Douly Celifort",
+              "birth_date": "1999-05-13",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690232",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Wadnel Claxcemus",
+              "birth_date": "2000-03-15",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907092",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Mackenley Louis",
+              "birth_date": "1992-05-15",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690224",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Stanley Sinois Jean",
+              "birth_date": "1996-10-24",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907023",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Nicolson Noel",
+              "birth_date": "1996-09-08",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690235",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Manchini Telfort",
+              "birth_date": "1994-09-30",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/347593",
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Judelin Piergile",
+              "birth_date": "1998-03-06",
+              "nationality": "Haiti",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907017"
+              ]
+            },
+            {
+              "name": "Francy Pierre",
+              "birth_date": "1997-12-07",
+              "nationality": "Haiti",
+              "position": "LB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354750"
+              ]
+            },
+            {
+              "name": "Ivenet Noel",
+              "birth_date": "1997-03-06",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/488974"
+              ]
+            },
+            {
+              "name": "Jean Wisner Derival",
+              "birth_date": "1996-03-13",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/581297"
+              ]
+            },
+            {
+              "name": "Roobens Philogène",
+              "birth_date": "1995-12-24",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309753",
+                "https://haititempo.com/foot-d1-ouanaminthe-perd-son-symbole-paloulou-sen-va-apres-15-annees/",
+                "https://haititempo.com/foot-lhf-les-arbitres-femmes-a-lhonneur-lors-de-la-2e-journee/"
+              ]
+            },
+            {
+              "name": "Mythyelson Augustin",
+              "birth_date": "2004",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/as-capoise/squad"
+              ]
+            },
+            {
+              "name": "Jeff Alcimé",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Marc Helor Alcenat",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Charlson Louis St Vil",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Bassista Michel",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+                "https://haititempo.com/foot-lhf-asc-et-america-gagnent-leur-derby-racing-ch-sauve-le-nul/"
+              ]
+            },
+            {
+              "name": "Mayard Sainvil",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-asc-et-america-gagnent-leur-derby-racing-ch-sauve-le-nul/"
+              ]
+            },
+            {
+              "name": "Marc Henry Saint-Juste",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-debuts-convaincants-pour-le-violette-ac-ouanaminthe-fc-et-las-capoise/"
+              ]
+            },
+            {
+              "name": "Bertrand Vilgrain",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-un-4e-acte-ponctue-par-des-nuls/"
+              ]
+            },
+            {
+              "name": "Wendy Prospère",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-america-fc-en-playoffs-pas-de-vainqueur-dans-le-derby-capois-premiere-victoire-pour-les-cosmopolites/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FICA",
+          "short_name": "FICA",
+          "home_kit": "plain #008000 #ffff00 #008000",
+          "sources": [
+            "https://www.transfermarkt.com/football-inter-club-association/kader/verein/49310/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/fica/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+            "https://en.wikipedia.org/wiki/Football_Inter_Club_Association"
+          ],
+          "players": [
+            {
+              "name": "Sténio Laurent",
+              "birth_date": "1998-12-30",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690268"
+              ]
+            },
+            {
+              "name": "Dalas Aristil",
+              "birth_date": "2001-07-10",
+              "nationality": "Haiti",
+              "position": "DF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1315624"
+              ]
+            },
+            {
+              "name": "Rénel Cinéus",
+              "birth_date": "1998-05-04",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 168,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907035",
+                "https://haititempo.com/foot-lhf-les-4-qualifies-dans-le-groupe-nord-desormais-connus/"
+              ]
+            },
+            {
+              "name": "Folson Philemond",
+              "birth_date": "1995-04-21",
+              "nationality": "Haiti",
+              "position": "RMF",
+              "height": 165,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/451062"
+              ]
+            },
+            {
+              "name": "Woodensky Cherenfant",
+              "birth_date": "1995-01-16",
+              "nationality": "Haiti",
+              "position": "LWF",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354757"
+              ]
+            },
+            {
+              "name": "Sandinho Saint-Jean",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+                "https://haititempo.com/d1-cloture-sandinho-saint-jean-termine-en-tete-des-buteurs/",
+                "https://www.icihaiti.com/en/news-47595-2025-2026-season-1st-edition-of-the-paryaj-lakay-gala.html",
+                "https://www.icihaiti.com/en/news-47528-fica-vs-baltimore-match-incidentlhf-disciplinary-decision.html",
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Taylor Fils-Aimé",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://haititempo.com/foot-d1-taylor-fils-aime-marque-le-premier-but-de-la-saison/"
+              ]
+            },
+            {
+              "name": "Patrickson Augustin",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Djouvens Rinvil",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-les-4-qualifies-dans-le-groupe-nord-desormais-connus/"
+              ]
+            },
+            {
+              "name": "Jephté Bertrand",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "LB",
+              "sources": [
+                "https://haititempo.com/foot-lhf-fica-renoue-avec-la-victoire/"
+              ]
+            },
+            {
+              "name": "Jacob Jevely",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-une-derniere-journee-interdite-aux-cardiaques/",
+                "https://haititempo.com/foot-lhf-juventus-demonte-lamerica-fc-ca-se-complique-pour-le-racing-fc/"
+              ]
+            },
+            {
+              "name": "Rubens Faméux",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-une-derniere-journee-interdite-aux-cardiaques/",
+                "https://www.icihaiti.com/en/news-47528-fica-vs-baltimore-match-incidentlhf-disciplinary-decision.html"
+              ]
+            },
+            {
+              "name": "Evenson Dalys",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-score-de-parite-partout-dans-le-groupe-nord/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tempête FC",
+          "short_name": "Tempête",
+          "home_kit": "plain #0000ff #0000ff #0000ff",
+          "sources": [
+            "https://www.transfermarkt.com/tempete-fc/kader/verein/14181/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/tempete-fc/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+            "https://haititempo.com/foot-transfert-tempete-fc-profite-de-labsence-du-baltimore-pour-se-renforcer/",
+            "https://en.wikipedia.org/wiki/Tempête_FC"
+          ],
+          "players": [
+            {
+              "name": "Jaafson Origène",
+              "birth_date": "1991-09-08",
+              "nationality": "Haiti",
+              "position": "GK",
+              "height": 195,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/377503",
+                "https://www.liguehaitienne.com/en/teams/tempete-fc/squad"
+              ]
+            },
+            {
+              "name": "Willemeson Augustin",
+              "birth_date": "2003-07-21",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1020581"
+              ]
+            },
+            {
+              "name": "Fernander Demas",
+              "birth_date": "1996-12-31",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354749"
+              ]
+            },
+            {
+              "name": "Marckendel Paul",
+              "birth_date": "1995-12-21",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354753"
+              ]
+            },
+            {
+              "name": "Germisson Chéry",
+              "birth_date": "2009-08-31",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 169,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1628612",
+                "https://www.haitilibre.com/en/news-48911-haiti-2026-fifa-u-17-world-cup-d-2-list-of-players-in-qatar-and-match-schedule.html"
+              ]
+            },
+            {
+              "name": "Venel Saint-Fort",
+              "birth_date": "1996-12-20",
+              "nationality": "Haiti",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354756"
+              ]
+            },
+            {
+              "name": "Mervens Stamar",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-transfert-tempete-fc-profite-de-labsence-du-baltimore-pour-se-renforcer/",
+                "https://haititempo.com/lhf-mervens-stamar-signe-le-but-le-plus-rapide-de-la-saison/"
+              ]
+            },
+            {
+              "name": "Sauvens Paul",
+              "birth_date": "1997",
+              "nationality": "Haiti",
+              "position": "LB",
+              "sources": [
+                "https://haititempo.com/foot-transfert-tempete-fc-profite-de-labsence-du-baltimore-pour-se-renforcer/"
+              ]
+            },
+            {
+              "name": "Boutros Orelus",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html"
+              ]
+            },
+            {
+              "name": "Wisnadin Augustin",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+                "https://haititempo.com/foot-amical-pas-de-vainqueur-entre-le-tempete-fc-et-laigle-noir-ac/"
+              ]
+            },
+            {
+              "name": "Guerlens Pierre",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Marc Antonio Fleurismé",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-cavaly-as-demarre-pied-au-plancher/"
+              ]
+            },
+            {
+              "name": "Marc Ferson Orval",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-les-4-qualifies-dans-le-groupe-nord-desormais-connus/"
+              ]
+            },
+            {
+              "name": "Yvenson Aristide",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-tempete-fc-domine-las-capoise/"
+              ]
+            },
+            {
+              "name": "Alex Ostin",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/lhf-le-tempete-fc-remporte-le-102e-derby-saint-marcois/"
+              ]
+            },
+            {
+              "name": "Rosemond Olive",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/lhf-mervens-stamar-signe-le-but-le-plus-rapide-de-la-saison/"
+              ]
+            },
+            {
+              "name": "Ben Igor Fils-Aimé",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-les-clubs-peaufinent-leur-preparation/"
+              ]
+            },
+            {
+              "name": "Gerson Michel",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-les-clubs-peaufinent-leur-preparation/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Racing FC Gonaïves",
+          "short_name": "Racing FC",
+          "home_kit": "plain #ffff00 #0000ff #0000ff",
+          "sources": [
+            "https://www.transfermarkt.com/racing-fc-des-gonaives/kader/verein/53878/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/racing-gonaives-fc/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://en.wikipedia.org/wiki/Racing_FC_(Haiti)"
+          ],
+          "players": [
+            {
+              "name": "Jeanel Jeune",
+              "birth_date": "1996-09-18",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907511",
+                "https://www.liguehaitienne.com/en/teams/racing-gonaives-fc/squad"
+              ]
+            },
+            {
+              "name": "Maurisseau Bergeot",
+              "birth_date": "2000-01-27",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907584",
+                "https://www.liguehaitienne.com/en/teams/racing-gonaives-fc/squad"
+              ]
+            },
+            {
+              "name": "Guivenson Jean-Philippe",
+              "birth_date": "2007-03-24",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520089",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Mitchelson Joseph",
+              "birth_date": "1998-03-28",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907506",
+                "https://www.liguehaitienne.com/en/teams/racing-gonaives-fc/squad"
+              ]
+            },
+            {
+              "name": "Ernso Cenatus",
+              "birth_date": "1997-08-14",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907518"
+              ]
+            },
+            {
+              "name": "Bendy Charles",
+              "birth_date": "1995-03-12",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907510",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+                "https://haititempo.com/foot-lhf-les-4-qualifies-dans-le-groupe-nord-desormais-connus/"
+              ]
+            },
+            {
+              "name": "Guerson Jean-Pierre",
+              "birth_date": "1999-05-17",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907521"
+              ]
+            },
+            {
+              "name": "Junior Philippe",
+              "birth_date": "1996-03-23",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907522"
+              ]
+            },
+            {
+              "name": "Kenley Marx Rénélus",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Rijkaardy Dorival",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Wendersam Télémaque",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Mackson Oscar Jean",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Frantz François",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-violette-ac-fouette-le-cheval-rouge-premier-faux-pas-du-baltimore-sc-pas-de-vainqueur-dans-le-derby-cayen/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ouanaminthe FC",
+          "short_name": "Ouanaminthe",
+          "home_kit": "plain #000000 #000000 #000000",
+          "sources": [
+            "https://www.transfermarkt.com/ouanaminthe-fc/kader/verein/50394/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/ouanaminthe-fc/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://en.wikipedia.org/wiki/Ouanaminthe_FC"
+          ],
+          "players": [
+            {
+              "name": "Marc Saint-Fleur",
+              "birth_date": "1998-11-13",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690231",
+                "https://www.liguehaitienne.com/en/teams/ouanaminthe-fc/squad"
+              ]
+            },
+            {
+              "name": "Dedelson François",
+              "birth_date": "2003-02-05",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310122"
+              ]
+            },
+            {
+              "name": "Immacus Lubin",
+              "birth_date": "1998-08-18",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310123"
+              ]
+            },
+            {
+              "name": "James Cené",
+              "birth_date": "2005-12-27",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1020585"
+              ]
+            },
+            {
+              "name": "Dieuseul Pierre",
+              "birth_date": "1996-09-20",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309762"
+              ]
+            },
+            {
+              "name": "Roody Etienne",
+              "birth_date": "1995-10-07",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309765"
+              ]
+            },
+            {
+              "name": "Jean Delgado",
+              "birth_date": "1999-12-22",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309760"
+              ]
+            },
+            {
+              "name": "Ovil Phady",
+              "birth_date": "2005-04-09",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309758"
+              ]
+            },
+            {
+              "name": "John Kelly",
+              "birth_date": "2006-01-12",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310124"
+              ]
+            },
+            {
+              "name": "Jameson Joseph",
+              "birth_date": "2005-06-10",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310130"
+              ]
+            },
+            {
+              "name": "Louibenn Sinor",
+              "birth_date": "1998-12-17",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309757",
+                "https://www.liguehaitienne.com/en/teams/ouanaminthe-fc/squad"
+              ]
+            },
+            {
+              "name": "Thimothée Fosnel",
+              "birth_date": "2005-06-24",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310131",
+                "https://www.liguehaitienne.com/en/teams/ouanaminthe-fc/squad"
+              ]
+            },
+            {
+              "name": "Guensly Mompoint",
+              "birth_date": "2002-05-21",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310134",
+                "https://www.liguehaitienne.com/en/teams/ouanaminthe-fc/squad"
+              ]
+            },
+            {
+              "name": "Widjoly Minoche",
+              "birth_date": "2005-02-05",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1309752",
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Frantz Moise",
+              "birth_date": "1993-08-05",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/674870"
+              ]
+            },
+            {
+              "name": "Junior Sené",
+              "birth_date": "1998-04-04",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 174,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310145"
+              ]
+            },
+            {
+              "name": "Fredely Baptiste",
+              "birth_date": "2007-08-29",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1320222",
+                "https://haititempo.com/foot-lhf-ca-passe-pour-las-capoise-cavaly-simpose-sur-le-fil-violette-ac-renverse-le-don-bosco-fc/"
+              ]
+            },
+            {
+              "name": "Fredelin Philistin",
+              "birth_date": "2004-09-29",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310163"
+              ]
+            },
+            {
+              "name": "Stanley Jovenel",
+              "birth_date": "2006-07-26",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310164"
+              ]
+            },
+            {
+              "name": "Rommel Nelson",
+              "birth_date": "1998-04-23",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1320221"
+              ]
+            },
+            {
+              "name": "Alex Mompremier",
+              "birth_date": "2005-11-20",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310139"
+              ]
+            },
+            {
+              "name": "Dave Altidor Jr",
+              "birth_date": "2003-10-05",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310152"
+              ]
+            },
+            {
+              "name": "Kensley Woo",
+              "birth_date": "2003-11-21",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1323200"
+              ]
+            },
+            {
+              "name": "Thierry Joseph",
+              "birth_date": "1989-10-11",
+              "nationality": "Haiti",
+              "position": "FW",
+              "height": 180,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1310149"
+              ]
+            },
+            {
+              "name": "Albert Widson",
+              "birth_date": "2009-09-06",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1323198"
+              ]
+            },
+            {
+              "name": "Kedjhon Colas",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Carlo Jean",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-baltimore-sc-remporte-le-derby-saint-marcois-ouanaminthe-fc-renoue-avec-la-victoire-pas-de-gagnant-dans-le-derby-national/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Don Bosco FC",
+          "short_name": "Don Bosco",
+          "home_kit": "plain #ffbf00 #ffbf00 #ffbf00",
+          "sources": [
+            "https://www.transfermarkt.com/don-bosco-fc/kader/verein/6498/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://en.wikipedia.org/wiki/Don_Bosco_FC"
+          ],
+          "players": [
+            {
+              "name": "Ronald Elusma",
+              "birth_date": "1993-09-08",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/278152",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Davensley Benoit",
+              "birth_date": "1999-11-09",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/460951",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Félix Calixte",
+              "birth_date": "1994-11-28",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/451066",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Junior Augustin",
+              "birth_date": "2001-02-04",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906549"
+              ]
+            },
+            {
+              "name": "Ronaldo Destiné",
+              "birth_date": "1996-03-25",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906568",
+                "https://haititempo.com/foot-lhf-carton-plein-pour-les-equipes-de-saint-marc/"
+              ]
+            },
+            {
+              "name": "Luckson Blaise",
+              "birth_date": "2006-07-08",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1106483"
+              ]
+            },
+            {
+              "name": "Fresnel Simil",
+              "birth_date": "1995-11-18",
+              "nationality": "Haiti",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906522",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Odilon Jérôme",
+              "birth_date": "1999-12-07",
+              "nationality": "Haiti",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/488971",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Hervé Joseph",
+              "birth_date": "2000-12-30",
+              "nationality": "Haiti",
+              "position": "LB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/628831"
+              ]
+            },
+            {
+              "name": "Jonathan Momplaisir",
+              "birth_date": "1995-11-15",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/451068",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Anderson Berlus",
+              "birth_date": "2001-09-11",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/972265",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Jean Saint-Hubert",
+              "birth_date": "1997-09-15",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/451069"
+              ]
+            },
+            {
+              "name": "Zavarov Andréville",
+              "birth_date": "1997-02-22",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906521",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Yilber Riascos",
+              "birth_date": "1999-02-15",
+              "nationality": "Colombia",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906550",
+                "https://www.liguehaitienne.com/en/teams/don-bosco-fc/squad"
+              ]
+            },
+            {
+              "name": "Frantz Pierre",
+              "birth_date": "2004-01-04",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906558"
+              ]
+            },
+            {
+              "name": "Wood Francisque",
+              "birth_date": "2002-03-04",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906560"
+              ]
+            },
+            {
+              "name": "Jhon Civil",
+              "birth_date": "2004-11-13",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906561"
+              ]
+            },
+            {
+              "name": "Miralex Pierre",
+              "birth_date": "1997-08-15",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906992",
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html"
+              ]
+            },
+            {
+              "name": "Bensnider Eliscar",
+              "birth_date": "2008-12-09",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1374943",
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Bachmy Joseph",
+              "birth_date": "2001-09-07",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/690269",
+                "https://haititempo.com/lhf-le-don-bosco-surclasse-le-cavaly-3-0-et-file-en-playoffs/"
+              ]
+            },
+            {
+              "name": "Dickerson Deronettes",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Jocking Auguste",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+                "https://haititempo.com/lhf-le-don-bosco-surclasse-le-cavaly-3-0-et-file-en-playoffs/"
+              ]
+            },
+            {
+              "name": "Élysée Morilus",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Douby Chéry",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-baltimore-sc-senvole-vers-la-finale-victoire-insuffisante-du-tempete-fc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cavaly AS",
+          "short_name": "Cavaly",
+          "home_kit": "plain #ff0000 #ff0000 #ff0000",
+          "sources": [
+            "https://www.transfermarkt.com/as-cavaly/kader/verein/18948/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/as-cavaly/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/",
+            "https://en.wikipedia.org/wiki/Cavaly_AS"
+          ],
+          "players": [
+            {
+              "name": "Andy Délice",
+              "birth_date": "1992-12-15",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/460271",
+                "https://www.liguehaitienne.com/en/teams/as-cavaly/squad"
+              ]
+            },
+            {
+              "name": "Wilkenson Bazile",
+              "birth_date": "2001-12-21",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906861",
+                "https://www.liguehaitienne.com/en/teams/as-cavaly/squad"
+              ]
+            },
+            {
+              "name": "Jimitry Oriol",
+              "birth_date": "1996-04-18",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906758"
+              ]
+            },
+            {
+              "name": "Samuel Jeanty",
+              "birth_date": "2002-02-06",
+              "nationality": "Haiti",
+              "position": "CB",
+              "height": 169,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/718226"
+              ]
+            },
+            {
+              "name": "Stanley Guirand",
+              "birth_date": "2002-12-15",
+              "nationality": "Haiti",
+              "position": "LB",
+              "height": 173,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/718227",
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "Djeftey Joseph",
+              "birth_date": "2000-02-24",
+              "nationality": "Haiti",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906762"
+              ]
+            },
+            {
+              "name": "Roosse Similien",
+              "birth_date": "1996-05-17",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906845"
+              ]
+            },
+            {
+              "name": "Fénélson Joseph",
+              "birth_date": "2000-11-08",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906846",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Dutherson Clerveaux",
+              "birth_date": "1999-01-20",
+              "nationality": "Haiti",
+              "position": "CMF",
+              "height": 170,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/489989"
+              ]
+            },
+            {
+              "name": "Dorley Jean",
+              "birth_date": "1999-11-06",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/747542"
+              ]
+            },
+            {
+              "name": "John Perpilus",
+              "birth_date": "2003-12-25",
+              "nationality": "Haiti",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/892383"
+              ]
+            },
+            {
+              "name": "Josué Anglade",
+              "birth_date": "2008-10-22",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1520088",
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html"
+              ]
+            },
+            {
+              "name": "Gregory Saint-Fleur",
+              "birth_date": "2006-12-03",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 166,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1525345",
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/",
+                "https://haititempo.com/foot-lhf-widler-bazile-quitte-le-banc-de-las-cavaly/"
+              ]
+            },
+            {
+              "name": "John Olivier",
+              "birth_date": "2000-06-15",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446731",
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "Dunel Blaise",
+              "birth_date": "1994-05-14",
+              "nationality": "Haiti",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907026",
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "Redondio Roodlin Alliance",
+              "birth_date": "2001",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/as-cavaly/squad"
+              ]
+            },
+            {
+              "name": "Marc Saul Saint-Fleur",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "James Jean",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/",
+                "https://haititempo.com/foot-lhf-trois-matchs-disputes-aucun-vainqueur/"
+              ]
+            },
+            {
+              "name": "Kevin Charlemagne",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "Woodeley Sainta",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/foot-lhf-des-recrues-prometteuses-pour-las-cavaly/"
+              ]
+            },
+            {
+              "name": "Valdo Chéry",
+              "birth_date": "1995",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://haititempo.com/lhf-cavaly-as-sapprete-a-refouler-les-pelouses/"
+              ]
+            },
+            {
+              "name": "Joberto Montrose",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://haititempo.com/lhf-le-don-bosco-surclasse-le-cavaly-3-0-et-file-en-playoffs/"
+              ]
+            },
+            {
+              "name": "Wutsen Joseph",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-cavaly-as-retrouve-le-sourire/"
+              ]
+            },
+            {
+              "name": "Eddy Kings Louis",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-46966-icihaiti-closing-series-results-of-the-1st-day-of-the-d1-national-championship.html"
+              ]
+            },
+            {
+              "name": "Anderson Joseph",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Wiltchens Lamour",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html"
+              ]
+            },
+            {
+              "name": "Jean Denickson Dajolly",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "America des Cayes",
+          "short_name": "America",
+          "home_kit": "plain #ff0000 #ff0000 #ff0000",
+          "sources": [
+            "https://www.transfermarkt.com/america-des-cayes/kader/verein/38337/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/america-des-cayes/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://en.wikipedia.org/wiki/América_des_Cayes"
+          ],
+          "players": [
+            {
+              "name": "Geordany Valerius",
+              "birth_date": "1995-08-21",
+              "nationality": "Haiti",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/354755",
+                "https://www.liguehaitienne.com/en/teams/america-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Ernst Clergé",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Mike Mednard",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+                "https://haititempo.com/foot-lhf-mission-accomplie-pour-les-equipes-cayennes-real-hope-fa-remporte-le-derby/"
+              ]
+            },
+            {
+              "name": "Hypolite Charles",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+                "https://haititempo.com/foot-lhf-asc-et-america-gagnent-leur-derby-racing-ch-sauve-le-nul/"
+              ]
+            },
+            {
+              "name": "Jean Max Guerrier",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+                "https://haititempo.com/foot-lhf-violette-ac-tremble-mais-ne-cede-pas-face-a-lamerica-fc/"
+              ]
+            },
+            {
+              "name": "Alix Michel",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FC Juventus des Cayes",
+          "short_name": "Juventus",
+          "home_kit": "plain #000000 #ffffff #000000",
+          "sources": [
+            "https://www.transfermarkt.com/fc-juventus-des-cayes/kader/verein/131335/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+            "https://rsssf.org/tablesh/haiti2025.html",
+            "https://en.wikipedia.org/wiki/FC_Juventus_des_Cayes"
+          ],
+          "players": [
+            {
+              "name": "Emmanuel Victor",
+              "birth_date": "1999-04-18",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451207",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Freedom Decossa",
+              "birth_date": "1995-11-08",
+              "nationality": "Haiti",
+              "position": "GK",
+              "height": 175,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451208",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Didley Désir",
+              "birth_date": "2006-09-20",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1461780",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Jephté François",
+              "birth_date": "1988-06-16",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/469124",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Dary Toussaint",
+              "birth_date": "2001-12-19",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1461778",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Jeanson Saint-Cyr",
+              "birth_date": "1991-07-04",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1461779",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Olson Belizaire",
+              "birth_date": "1992-12-31",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1461781"
+              ]
+            },
+            {
+              "name": "Paul Delforce",
+              "birth_date": "1999-05-30",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446736",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Bedgely Charles",
+              "birth_date": "2001-02-12",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446758",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad",
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Makentoche Fédé",
+              "birth_date": "1999-04-22",
+              "nationality": "Haiti",
+              "position": "RB",
+              "height": 168,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/628828",
+                "https://haititempo.com/foot-lhf-juventus-demonte-lamerica-fc-ca-se-complique-pour-le-racing-fc/",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Gerson Gabriel",
+              "birth_date": "2002-10-21",
+              "nationality": "Haiti",
+              "position": "MF",
+              "height": 172,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/881348",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Ronald Sylvain",
+              "birth_date": "2000-03-03",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451203",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Maczy Bonbon",
+              "birth_date": "1997-04-22",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451205",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Peterson Seïde",
+              "birth_date": "2001-09-05",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451204",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Makendy Claude",
+              "birth_date": "1994-12-21",
+              "nationality": "Haiti",
+              "position": "MF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446732",
+                "https://haititempo.com/foot-lhf-clavens-exantus-claque-un-triple-violette-ac-corrige-la-juventus/",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Rood-Jerry Labossière",
+              "birth_date": "2003-10-12",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446728",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Eddyson Elistin",
+              "birth_date": "2003-12-23",
+              "nationality": "Haiti",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906860",
+                "https://haititempo.com/foot-lhf-juventus-fc-surclasse-le-racing-ch-et-se-qualifie-pour-les-playoffs/",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Dumy Fédé",
+              "birth_date": "1994-03-26",
+              "nationality": "Haiti",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/451063"
+              ]
+            },
+            {
+              "name": "Onelson Dorante",
+              "birth_date": "1995-06-03",
+              "nationality": "Haiti",
+              "position": "FW",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446729",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad",
+                "https://rsssf.org/tablesh/haiti2025.html"
+              ]
+            },
+            {
+              "name": "Guetz Synvilcat",
+              "birth_date": "2001-02-24",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1451209",
+                "https://haititempo.com/foot-lhf-juventus-fc-surclasse-le-racing-ch-et-se-qualifie-pour-les-playoffs/",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Mickerson Gilot",
+              "birth_date": "2007-09-17",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446735",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad",
+                "https://www.icihaiti.com/en/news-47016-icihaiti-closing-series-results-of-day-2-of-the-national-d1-championship.html",
+                "https://www.icihaiti.com/en/news-47225-end-of-the-d1-closing-series-top-scorers-before-the-playoffs.html",
+                "https://rsssf.org/tablesh/haiti2025.html"
+              ]
+            },
+            {
+              "name": "Ronaldo Philippeaux",
+              "birth_date": "1997-12-06",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446734",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad",
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html"
+              ]
+            },
+            {
+              "name": "Fedemson L'Oiseau",
+              "birth_date": "2005-03-20",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1446730",
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Georgy Joseph",
+              "birth_date": "1993-10-10",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/906844",
+                "https://haititempo.com/foot-lhf-clavens-exantus-claque-un-triple-violette-ac-corrige-la-juventus/"
+              ]
+            },
+            {
+              "name": "Mately Picard",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Joseph Stanley Jean-Baptiste",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "John Sterlin Célestin",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/fc-juventus-des-cayes/squad"
+              ]
+            },
+            {
+              "name": "Wesley Ismaël",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+                "https://haititempo.com/foot-lhf-mission-accomplie-pour-les-equipes-cayennes-real-hope-fa-remporte-le-derby/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Racing Club Haïtien",
+          "short_name": "Racing CH",
+          "home_kit": "plain #0000ff #ffffff #0000ff",
+          "sources": [
+            "https://www.transfermarkt.com/racing-club-haitien/kader/verein/9757/saison_id/2026/plus/1",
+            "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad",
+            "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+            "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+            "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+            "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+            "https://en.wikipedia.org/wiki/Racing_CH"
+          ],
+          "players": [
+            {
+              "name": "Richard Pierre",
+              "birth_date": "1995-03-24",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/907585"
+              ]
+            },
+            {
+              "name": "Kervens Junior Romulus",
+              "birth_date": "2007-01-01",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/1521334",
+                "https://www.haitilibre.com/en/news-46932-haiti-concacaf-u-20-world-cup-qualifiers-d-1-player-list.html",
+                "https://haititempo.com/foot-lhf-un-4e-acte-ponctue-par-des-nuls/"
+              ]
+            },
+            {
+              "name": "Mackenson Rosier",
+              "birth_date": "1998-09-07",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.transfermarkt.com/x/profil/spieler/876786",
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://www.haitilibre.com/en/news-48875-haiti-d1-opening-series-2026-2027-results-from-matchday-2-of-the-championship.html",
+                "https://www.haitilibre.com/en/news-48904-haiti-d1-opening-series-2026-2027-results-from-matchday-3-of-the-championship.html",
+                "https://www.icihaiti.com/en/news-48956-icihaiti-d1-opening-series-2026-2027-results-from-matchday-4-of-the-championship-and-standings.html",
+                "https://haititempo.com/foot-lhf-markenson-rosier-caracole-en-tete-du-classement-des-buteurs/"
+              ]
+            },
+            {
+              "name": "Wilbens Destinoble",
+              "birth_date": "1998",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Gerly Elien",
+              "birth_date": "1993",
+              "nationality": "Haiti",
+              "position": "GK",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Roubens Jean Fleuriot",
+              "birth_date": "1996",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Marckenson Edouard",
+              "birth_date": "1998",
+              "nationality": "Haiti",
+              "position": "DF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Fils-Aimé Thermidor",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "RB",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Martelly Charles",
+              "birth_date": "1993",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Marlos Casséus",
+              "birth_date": "1997",
+              "nationality": "Haiti",
+              "position": "DMF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Patrick Dort",
+              "birth_date": "1999",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Peterson Desrivière",
+              "birth_date": "1993",
+              "nationality": "Haiti",
+              "position": "MF",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Junior Alexandre",
+              "birth_date": "1991",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.liguehaitienne.com/en/teams/racing-club-haitien/squad"
+              ]
+            },
+            {
+              "name": "Joseph Delgado",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://www.haitilibre.com/en/news-48852-haiti-2026-2027-d1-opening-series-all-results-from-the-1st-matchday.html",
+                "https://haititempo.com/foot-lhf-entree-triomphale-du-fica-et-du-racing-fc/"
+              ]
+            },
+            {
+              "name": "Anderley André",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-cavaly-as-retrouve-le-sourire/"
+              ]
+            },
+            {
+              "name": "Dasmy Erlin",
+              "birth_date": "2000",
+              "nationality": "Haiti",
+              "position": "FW",
+              "sources": [
+                "https://haititempo.com/foot-lhf-baltimore-sc-remporte-le-derby-saint-marcois-ouanaminthe-fc-renoue-avec-la-victoire-pas-de-gagnant-dans-le-derby-national/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [],
+      "new": true,
+      "moved_clubs": []
+    }
+  ]
+}

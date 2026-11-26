@@ -6,7 +6,7 @@
     "Ligue 1 2026/27 (started 25 Sep 2026): 16 clubs, the usual size (16 since 2022/23; 2026/27 is the 5th season at 16 per French Wikipedia). French Wikipedia and soccer365.ru list the same 16 clubs.",
     "Same clubs under other names: AFAD Djékanou = 'AFAD Plateau', Inova SCA = 'ISCA', SC Adjamé = \"Stella Club d'Adjamé\", SOA = 'SO Armée'. Wikipedia's 'SOFC Abobo' is soccer365's 'SOL FC' (the same slot, 8th in 2025/26), taken to be the database's 'Sol FC'.",
     "Promoted from Ligue 2 2025/26: Yamoussoukro FC (champion) and OFC Adiaké, both new to the database. Relegated after 2025/26: FCOS Abobo (database 'FC OSA') and Racing Club d'Abidjan; Ligue 2 is not in the database, so both leave to no league.",
-    "Squads from Global Sports Archive 2026/27 Ligue 1 pages. GSA gives only current ages, so every birth date is an approximate year (2026 minus age); players with no age get the squad's median year (Yamoussoukro FC 2007, OFC Adiaké 2004, US Tchologo 2003). Positions are GSA lines (DF→CB, MF→CMF, FW→CF); players GSA lists without a line are CMF placeholders.",
+    "Squads from Global Sports Archive 2026/27 Ligue 1 pages. GSA gives only current ages, so every birth date is an approximate year (2026 minus age); players with no age get the squad's median year (Yamoussoukro FC 2007, OFC Adiaké 2004, US Tchologo 2003). Positions are GSA lines only, so group-only players are written DF/MF/FW and spread across the squad by the game on import; players GSA lists without a line are MF.",
     "Same-named database players not treated as the same person (no source confirms it), so they get approximate years: US Tchologo's Abroulaye Soumahoro (21) and Elvis Zouhoulé (19) may be the database's FC OSA players born 2005-01-02 and 2007-02-23, Aboubacar Konaté is one of several; Yamoussoukro FC's Hassan Sanogo (23) may be ASEC's 2003-03-08 player and Aziz Koné (19) FC Mouna's 2007-08-17 player. Worth checking on review. Because the approximate years equal those database players' birth years, the review screen will offer to move Hassan Sanogo, Aziz Koné and Abroulaye Soumahoro to the new clubs; accept only after checking.",
     "US Tchologo top-up: GSA names matched to the database's players under other spellings and left out: Bi Jolls Nene = Jolls Néné Bi, Kouadio Elisée Yao = Elysée Kouadio, Kosse Lancine Diarrassouba = Lanciné Diarrassouba, Jean Marco Koffi = Jean Marc Koffi."
   ],
@@ -142,7 +142,7 @@
               "name": "Daouda Traoré",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/daouda-traore/8123049/"
               ]
@@ -151,7 +151,7 @@
               "name": "Prince Elie Seoulou",
               "birth_date": "2010",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/prince-elie-seoulou/8215324/"
               ]
@@ -160,7 +160,7 @@
               "name": "Doh Kouassi N'Goran",
               "birth_date": "1999",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/doh-kouassi-ngoran/8215317/"
               ]
@@ -169,7 +169,7 @@
               "name": "Ange Messi Boubli",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ange-messi-boubli/8215315/"
               ]
@@ -178,7 +178,7 @@
               "name": "Jaures Kevin Diomandé",
               "birth_date": "2004",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jaures-kevin-diomande/7961868/"
               ]
@@ -187,7 +187,7 @@
               "name": "Wah Michael Dia",
               "birth_date": "2000",
               "nationality": "Chad",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/wah-michael-dia/7949378/"
               ]
@@ -196,7 +196,7 @@
               "name": "Mory Doumbia",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mory-doumbia/8156125/"
               ]
@@ -205,7 +205,7 @@
               "name": "Moustapha Sougué",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moustapha-sougue/8199879/"
               ]
@@ -214,7 +214,7 @@
               "name": "Papa Dione",
               "birth_date": "2005",
               "nationality": "Senegal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/papa-dione/8018947/"
               ]
@@ -223,7 +223,7 @@
               "name": "Youssouf Ousman",
               "birth_date": "2007",
               "nationality": "Niger",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/youssouf-ousman/538502/"
               ]
@@ -232,7 +232,7 @@
               "name": "Idrissa Diallo",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/idrissa-diallo/8215318/"
               ]
@@ -241,7 +241,7 @@
               "name": "Mamadou Camara",
               "birth_date": "2003",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mamadou-camara/7958999/"
               ]
@@ -250,7 +250,7 @@
               "name": "Cheick Oumar Diarrassouba",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/cheick-oumar-diarrassouba/8215325/"
               ]
@@ -259,7 +259,7 @@
               "name": "Bastou Djibril",
               "birth_date": "2007",
               "nationality": "Togo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bastou-djibril/8161705/"
               ]
@@ -268,7 +268,7 @@
               "name": "Seedorf Afful Asante",
               "birth_date": "2003",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/seedorf-afful-asante/434079/"
               ]
@@ -277,7 +277,7 @@
               "name": "Jonathan Gbakagnan",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jonathan-gbakagnan/8218834/"
               ]
@@ -286,7 +286,7 @@
               "name": "Elvis N'Guessan",
               "birth_date": "2008",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/elvis-nguessan/8005396/"
               ]
@@ -295,7 +295,7 @@
               "name": "Hassan Sanogo",
               "birth_date": "2003",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/hassan-sanogo/7954043/"
               ]
@@ -304,7 +304,7 @@
               "name": "Daouda Sangaré",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/daouda-sangare/8184477/"
               ]
@@ -313,7 +313,7 @@
               "name": "Jean David De La Celle",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/jean-david-de-la-celle/8215349/"
               ]
@@ -322,7 +322,7 @@
               "name": "Christian Akala Adahoun",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/christian-akala-adahoun/8215344/"
               ]
@@ -331,7 +331,7 @@
               "name": "Aziz Koné",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/aziz-kone/7959187/"
               ]
@@ -340,7 +340,7 @@
               "name": "Aurélien Gama",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/aurelien-gama/8215319/"
               ]
@@ -378,7 +378,7 @@
               "name": "Adama Zerbo",
               "birth_date": "2006",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/adama-zerbo/8227469/"
               ]
@@ -387,7 +387,7 @@
               "name": "Fabrice Junior Paha",
               "birth_date": "1998",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fabrice-junior-paha/8227464/"
               ]
@@ -396,7 +396,7 @@
               "name": "Anselme Gompou",
               "birth_date": "2006",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/anselme-gompou/8227457/"
               ]
@@ -405,7 +405,7 @@
               "name": "Kouamé Alain Kossonou",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kouame-alain-kossonou/8217492/"
               ]
@@ -414,7 +414,7 @@
               "name": "Ben Siriki Diabaté",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ben-siriki-diabate/8217480/"
               ]
@@ -423,7 +423,7 @@
               "name": "Inza Ramzi Ouattara",
               "birth_date": "2004",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/inza-ramzi-ouattara/8217479/"
               ]
@@ -432,7 +432,7 @@
               "name": "Saman Ekua",
               "birth_date": "2003",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/saman-ekua/8217477/"
               ]
@@ -441,7 +441,7 @@
               "name": "Cheick Lamzi Touré",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/cheick-lamzi-toure/8217476/"
               ]
@@ -450,7 +450,7 @@
               "name": "Sory Traoré",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sory-traore/8217484/"
               ]
@@ -459,7 +459,7 @@
               "name": "Désiré Sonzaï",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/desire-sonzai/8217483/"
               ]
@@ -468,7 +468,7 @@
               "name": "Narcisse Christ Solou",
               "birth_date": "2004",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/narcisse-christ-solou/8217481/"
               ]
@@ -477,7 +477,7 @@
               "name": "Bourahima Ouattara",
               "birth_date": "2004",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bourahima-ouattara/8227007/"
               ]
@@ -486,7 +486,7 @@
               "name": "Arouna Bolagbenti",
               "birth_date": "1993",
               "nationality": "Togo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/arouna-bolagbenti/8217493/"
               ]
@@ -495,7 +495,7 @@
               "name": "Tanon André Amontchi",
               "birth_date": "2006",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/tanon-andre-amontchi/8217485/"
               ]
@@ -504,7 +504,7 @@
               "name": "Eric Dorgeles Hobayou",
               "birth_date": "2000",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/eric-dorgeles-hobayou/8217487/"
               ]
@@ -513,7 +513,7 @@
               "name": "Kodjo Doussé",
               "birth_date": "1996",
               "nationality": "Mali",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kodjo-dousse/186131/"
               ]
@@ -522,7 +522,7 @@
               "name": "Kouassi Koffi",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kouassi-koffi/8218845/"
               ]
@@ -531,7 +531,7 @@
               "name": "Abdel Aziz Msalhi",
               "birth_date": "2002",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdel-aziz-msalhi/8217491/"
               ]
@@ -540,7 +540,7 @@
               "name": "Tangy Konan",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/tangy-konan/8217488/"
               ]
@@ -549,7 +549,7 @@
               "name": "Yann Dasse",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/yann-dasse/8217490/"
               ]
@@ -577,7 +577,7 @@
               "name": "Kouakou Jean Fabrice N'Guessan",
               "birth_date": "2002",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kouakou-jean-fabrice-nguessan/8035670/"
               ]
@@ -586,7 +586,7 @@
               "name": "Abroulaye Soumahoro",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abroulaye-soumahoro/7958716/"
               ]
@@ -595,7 +595,7 @@
               "name": "Wilfried Kouadio",
               "birth_date": "1996",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/wilfried-kouadio/8047355/"
               ]
@@ -604,7 +604,7 @@
               "name": "Issouf Fofana",
               "birth_date": "1999",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/issouf-fofana/8047351/"
               ]
@@ -613,7 +613,7 @@
               "name": "Kouadio Alain Koffi",
               "birth_date": "1994",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kouadio-alain-koffi/8047368/"
               ]
@@ -622,7 +622,7 @@
               "name": "Baladji Diabaté",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/baladji-diabate/8063723/"
               ]
@@ -631,7 +631,7 @@
               "name": "Bassiriki Cissé",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bassiriki-cisse/8134842/"
               ]
@@ -640,7 +640,7 @@
               "name": "Abdoul Aziz Sylla",
               "birth_date": "2003",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-aziz-sylla/8047348/"
               ]
@@ -649,7 +649,7 @@
               "name": "Abdoul Doumbia",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-doumbia/8156127/"
               ]
@@ -658,7 +658,7 @@
               "name": "Zie Moussa Tuo",
               "birth_date": "2006",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/zie-moussa-tuo/8047367/"
               ]
@@ -667,7 +667,7 @@
               "name": "Koffi Davy Boua",
               "birth_date": "1986",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/koffi-davy-boua/91773/"
               ]
@@ -676,7 +676,7 @@
               "name": "Elvis Zouhoule",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/elvis-zouhoule/7958739/"
               ]
@@ -685,7 +685,7 @@
               "name": "Sedesse Manasse Topka",
               "birth_date": "1994",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sedesse-manasse-topka/8039642/"
               ]
@@ -694,7 +694,7 @@
               "name": "Benjamin Koné",
               "birth_date": "2002",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/benjamin-kone/8063724/"
               ]
@@ -703,7 +703,7 @@
               "name": "Ahouo Michel Djako",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ahouo-michel-djako/8218843/"
               ]
@@ -712,7 +712,7 @@
               "name": "Souahilo Koné",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/souahilo-kone/8134841/"
               ]
@@ -721,7 +721,7 @@
               "name": "Adjafi Kouassi",
               "birth_date": "1997",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/adjafi-kouassi/8142911/"
               ]
@@ -730,7 +730,7 @@
               "name": "Mohamed Junior Yaméogo",
               "birth_date": "2008",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-junior-yameogo/8047350/"
               ]
@@ -739,7 +739,7 @@
               "name": "Konan Jean Baptiste Tchrekpan",
               "birth_date": "2009",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/konan-jean-baptiste-tchrekpan/8149133/"
               ]

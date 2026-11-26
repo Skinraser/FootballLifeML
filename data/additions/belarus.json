@@ -7,7 +7,7 @@
     "Belarusian Highest League: usual size 16 (2023, 2024, 2025 and 2026 all had 16). 2026: Molodechno-2018, Slutsk-2024 (relegated directly) and Smorgon (lost the play-off) go down to the First League; Baranovichi (champions), Dnepr-Mogilev (runners-up) and Belshina Bobruisk (play-off winners) come up. All 16 clubs are in the database; 'ML Vitebsk' is Maxline Vitebsk.",
     "Belarusian First League: usual size 18 (2024, 2025 and 2026 all 18). 2026: Lokomotiv Gomel and ABFF U-19 were dissolved after 2025; SKA-1938 Minsk (2025 Second League champions) and FC Soligorsk (2025 Second League 8th, admitted by the ABFF) joined, so the league started with its usual 18 and no fill-in was needed. Dinamo-2 Minsk is the database's 'Dinamo-BGUFK Minsk'. SKA-1938 Minsk and FC Soligorsk are new clubs.",
     "Reserve sides BATE-2, Dinamo-2, Gomel-2 and Minsk-2 play one level below their first teams, as allowed.",
-    "Squads (SKA-1938 33, Soligorsk 32 players; top-ups BATE-2 +37, Gomel-2 +31, Ostrovets +14) are the 2026 First League registrations from stat.football.by (earlier research, re-used): everyone registered for 2026, some may have left since. Roles there are broad (goalkeeper/defender/midfielder/forward), mapped to GK/CB/CMF/CF; names transliterated from Russian. Positions beyond GK are therefore approximate.",
+    "Squads (SKA-1938 33, Soligorsk 32 players; top-ups BATE-2 +37, Gomel-2 +31, Ostrovets +14) are the 2026 First League registrations from stat.football.by (earlier research, re-used): everyone registered for 2026, some may have left since. Roles there are broad (goalkeeper/defender/midfielder/forward), so outfield players are written DF, MF or FW (group only) and the game spreads them across the squad on import; names transliterated from Russian.",
     "Second League (level 3) is not in the database; skipped."
   ],
   "leagues": [
@@ -260,7 +260,7 @@
               "name": "Ilya Kazakov",
               "birth_date": "2005-06-23",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -269,7 +269,7 @@
               "name": "Timofey Kontsevoy",
               "birth_date": "2009-05-16",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -278,7 +278,7 @@
               "name": "Alexey Konyakhin",
               "birth_date": "2006-09-27",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -287,7 +287,7 @@
               "name": "Artem Kulaga",
               "birth_date": "2008-08-13",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -296,7 +296,7 @@
               "name": "Egor Lukashenko",
               "birth_date": "2005-07-28",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -305,7 +305,7 @@
               "name": "Alexandr Mazko",
               "birth_date": "2004-05-11",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -314,7 +314,7 @@
               "name": "Denis Royko",
               "birth_date": "2008-08-14",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -323,7 +323,7 @@
               "name": "Artem Sakovich",
               "birth_date": "2006-06-19",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -332,7 +332,7 @@
               "name": "Fedor Fedorovich",
               "birth_date": "2006-02-05",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -341,7 +341,7 @@
               "name": "Abdullokh Yunusov",
               "birth_date": "2006-10-15",
               "nationality": "Uzbekistan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -350,7 +350,7 @@
               "name": "Maxim Yaskevich",
               "birth_date": "2008-02-18",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -359,7 +359,7 @@
               "name": "Timofey Bobovik",
               "birth_date": "2009-02-09",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -368,7 +368,7 @@
               "name": "Alexandr Guz",
               "birth_date": "2004-05-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -377,7 +377,7 @@
               "name": "Fedor Egiptsev",
               "birth_date": "2009-08-26",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -386,7 +386,7 @@
               "name": "Timur Isaev",
               "birth_date": "2009-07-28",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -395,7 +395,7 @@
               "name": "Nikita Knyshev",
               "birth_date": "2003-10-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -404,7 +404,7 @@
               "name": "Miron Korytko",
               "birth_date": "2007-08-30",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -413,7 +413,7 @@
               "name": "Viktor Lisovskiy",
               "birth_date": "2005-11-14",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -422,7 +422,7 @@
               "name": "Arseniy Medvedev",
               "birth_date": "2005-03-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -431,7 +431,7 @@
               "name": "Matvey Nikiforenko",
               "birth_date": "2008-11-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -440,7 +440,7 @@
               "name": "Kirill Parmonov",
               "birth_date": "2004-03-16",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -449,7 +449,7 @@
               "name": "Vyacheslav Prigodich",
               "birth_date": "2004-10-18",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -458,7 +458,7 @@
               "name": "Roman Silkin",
               "birth_date": "2008-10-21",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -467,7 +467,7 @@
               "name": "Alexey Slivin",
               "birth_date": "2003-05-10",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -476,7 +476,7 @@
               "name": "Yaroslav Shaban",
               "birth_date": "2009-07-09",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -485,7 +485,7 @@
               "name": "Alexandr Zhlobich",
               "birth_date": "2007-08-08",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -494,7 +494,7 @@
               "name": "Ali Kartoev",
               "birth_date": "2005-11-20",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -503,7 +503,7 @@
               "name": "Timofey Sazankov",
               "birth_date": "2010-02-04",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -512,7 +512,7 @@
               "name": "Artem Kholyusev",
               "birth_date": "2005-03-01",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -521,7 +521,7 @@
               "name": "Danila Chul",
               "birth_date": "2005-02-14",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/43/"
               ]
@@ -576,7 +576,7 @@
               "name": "Artur Bystrov",
               "birth_date": "2007-02-11",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -585,7 +585,7 @@
               "name": "Nikita Korshun",
               "birth_date": "2007-06-13",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -594,7 +594,7 @@
               "name": "Ilya Udodov",
               "birth_date": "2000-12-06",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -603,7 +603,7 @@
               "name": "Alexandr Chizh",
               "birth_date": "2002-03-08",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -612,7 +612,7 @@
               "name": "Dmitriy Shulyak",
               "birth_date": "2002-01-08",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -621,7 +621,7 @@
               "name": "Kirill Yankovskiy",
               "birth_date": "1999-08-09",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -630,7 +630,7 @@
               "name": "Yassin Bara",
               "birth_date": "1999-04-01",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -639,7 +639,7 @@
               "name": "Artem Bystrov",
               "birth_date": "2007-02-11",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -648,7 +648,7 @@
               "name": "Artem Drozdovich",
               "birth_date": "1998-10-14",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -657,7 +657,7 @@
               "name": "Vladimir Dubrovskiy",
               "birth_date": "2003-09-05",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -666,7 +666,7 @@
               "name": "Mark Kobenko",
               "birth_date": "2008-10-20",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -675,7 +675,7 @@
               "name": "Vladislav Korolik",
               "birth_date": "2009-02-07",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -684,7 +684,7 @@
               "name": "Artem Kurbachev",
               "birth_date": "2007-10-18",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -693,7 +693,7 @@
               "name": "Dmitriy Lozhechnik",
               "birth_date": "2009-02-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -702,7 +702,7 @@
               "name": "Yuriy Muzychenko",
               "birth_date": "2000-01-31",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -711,7 +711,7 @@
               "name": "Artem Perepechko",
               "birth_date": "2005-01-10",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -720,7 +720,7 @@
               "name": "Vladislav Syrisko",
               "birth_date": "1997-03-13",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -729,7 +729,7 @@
               "name": "Matvey Chichin",
               "birth_date": "2009-02-24",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -738,7 +738,7 @@
               "name": "Nikita Berkov",
               "birth_date": "2009-01-05",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -747,7 +747,7 @@
               "name": "Alexandr Boldyrev",
               "birth_date": "2003-04-24",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -756,7 +756,7 @@
               "name": "Vitaliy Ganich",
               "birth_date": "1993-08-29",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -765,7 +765,7 @@
               "name": "Igor Kozlov",
               "birth_date": "2004-06-21",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -774,7 +774,7 @@
               "name": "Daniil Kutsepalov",
               "birth_date": "1998-07-24",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -783,7 +783,7 @@
               "name": "Kirill Novik",
               "birth_date": "2008-04-02",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -792,7 +792,7 @@
               "name": "Ilya Sen",
               "birth_date": "1999-01-14",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -801,7 +801,7 @@
               "name": "Arseniy Chakur",
               "birth_date": "2005-08-18",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -810,7 +810,7 @@
               "name": "Arseniy Chernous",
               "birth_date": "2009-10-14",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -819,7 +819,7 @@
               "name": "Nikita Shaula",
               "birth_date": "2006-07-20",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1460/"
               ]
@@ -874,7 +874,7 @@
               "name": "Pavel Dubovskiy",
               "birth_date": "2005-11-16",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -883,7 +883,7 @@
               "name": "Andrey Zhurin",
               "birth_date": "2006-08-29",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -892,7 +892,7 @@
               "name": "Dmitriy Karshakevich",
               "birth_date": "2009-08-09",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -901,7 +901,7 @@
               "name": "Marat Litvinov",
               "birth_date": "2009-04-09",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -910,7 +910,7 @@
               "name": "Ivan Chernykh",
               "birth_date": "2004-01-19",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -919,7 +919,7 @@
               "name": "Nazar Shcherbakov",
               "birth_date": "2009-10-02",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -928,7 +928,7 @@
               "name": "Alexey Apanasevich",
               "birth_date": "2009-09-05",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -937,7 +937,7 @@
               "name": "Kirill Apanasevich",
               "birth_date": "2007-02-06",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -946,7 +946,7 @@
               "name": "Taras Gagloev",
               "birth_date": "2004-09-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -955,7 +955,7 @@
               "name": "Gleb Glushko",
               "birth_date": "2007-11-16",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -964,7 +964,7 @@
               "name": "Maxim Karpovich",
               "birth_date": "2009-04-02",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -973,7 +973,7 @@
               "name": "Maxim Mardas",
               "birth_date": "2006-01-31",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -982,7 +982,7 @@
               "name": "Ivan Mikhnyuk",
               "birth_date": "2003-06-01",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -991,7 +991,7 @@
               "name": "Gleb Potapenok",
               "birth_date": "2008-07-15",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1000,7 +1000,7 @@
               "name": "Egor Rusakov",
               "birth_date": "2006-05-26",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1009,7 +1009,7 @@
               "name": "Ales Sakhonchik",
               "birth_date": "2006-04-16",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1018,7 +1018,7 @@
               "name": "Elisey Starikov",
               "birth_date": "2008-06-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1027,7 +1027,7 @@
               "name": "Maxim Telesh",
               "birth_date": "2005-06-25",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1036,7 +1036,7 @@
               "name": "Matvey Tolkach",
               "birth_date": "2007-01-29",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1045,7 +1045,7 @@
               "name": "Egor Feskov",
               "birth_date": "2008-02-09",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1054,7 +1054,7 @@
               "name": "Evgeniy Shakhnovich",
               "birth_date": "2007-03-10",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1063,7 +1063,7 @@
               "name": "Artem Shreyn",
               "birth_date": "2008-02-19",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1072,7 +1072,7 @@
               "name": "Yan Shumskiy",
               "birth_date": "2005-01-18",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1081,7 +1081,7 @@
               "name": "Vladislav V. Yatskevich",
               "birth_date": "2002-09-17",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1090,7 +1090,7 @@
               "name": "Egor Grivenev",
               "birth_date": "2006-05-04",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1099,7 +1099,7 @@
               "name": "Maxim Kunskiy",
               "birth_date": "2003-01-09",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1108,7 +1108,7 @@
               "name": "Nikolay Mirskiy",
               "birth_date": "2005-12-19",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1117,7 +1117,7 @@
               "name": "Egor Nikolaev",
               "birth_date": "2007-09-08",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1126,7 +1126,7 @@
               "name": "Gleb Protasenya",
               "birth_date": "2005-05-01",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1135,7 +1135,7 @@
               "name": "Tigran Sarkisyan",
               "birth_date": "2007-04-12",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1144,7 +1144,7 @@
               "name": "Alexandr Sudnik",
               "birth_date": "2009-02-20",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1153,7 +1153,7 @@
               "name": "Marat Titov",
               "birth_date": "2009-11-20",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1162,7 +1162,7 @@
               "name": "Anatoliy Yarmolich",
               "birth_date": "2005-02-22",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/462/"
               ]
@@ -1215,7 +1215,7 @@
               "name": "Arseniy Bondarchuk",
               "birth_date": "2007-03-11",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1224,7 +1224,7 @@
               "name": "David Gegechkori",
               "birth_date": "2007-02-27",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1233,7 +1233,7 @@
               "name": "Valentin Nanaev",
               "birth_date": "2007-06-23",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1242,7 +1242,7 @@
               "name": "Alexandr Rakhmatov",
               "birth_date": "2005-08-19",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1251,7 +1251,7 @@
               "name": "Evgeniy Tishkov",
               "birth_date": "2007-03-11",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1260,7 +1260,7 @@
               "name": "Egor Troyakov",
               "birth_date": "1995-02-24",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1269,7 +1269,7 @@
               "name": "Egor Yudenko",
               "birth_date": "2006-04-15",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1278,7 +1278,7 @@
               "name": "Evgeniy Barsukov",
               "birth_date": "1990-07-05",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1287,7 +1287,7 @@
               "name": "Arseniy S. Bondarenko",
               "birth_date": "2009-03-31",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1296,7 +1296,7 @@
               "name": "Artem Vinokurov",
               "birth_date": "2009-01-02",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1305,7 +1305,7 @@
               "name": "Maxim Glushko",
               "birth_date": "2007-09-27",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1314,7 +1314,7 @@
               "name": "Daniil Grishkov",
               "birth_date": "2007-01-05",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1323,7 +1323,7 @@
               "name": "Tigran Dovlatyan",
               "birth_date": "2008-09-01",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1332,7 +1332,7 @@
               "name": "Maxim Drozdov",
               "birth_date": "2005-12-05",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1341,7 +1341,7 @@
               "name": "Vadim Ivanenko",
               "birth_date": "2007-12-28",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1350,7 +1350,7 @@
               "name": "Maxim Kabysh",
               "birth_date": "2009-01-20",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1359,7 +1359,7 @@
               "name": "Georgiy Kukushkin",
               "birth_date": "2005-12-16",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1368,7 +1368,7 @@
               "name": "Konstantin Lipnitskiy",
               "birth_date": "2005-10-17",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1377,7 +1377,7 @@
               "name": "Nikita Mayorov",
               "birth_date": "2006-11-01",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1386,7 +1386,7 @@
               "name": "Vadim Martinkevich",
               "birth_date": "2004-04-10",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1395,7 +1395,7 @@
               "name": "Alexandr D. Savitskiy",
               "birth_date": "2004-06-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1404,7 +1404,7 @@
               "name": "Anton Semenov",
               "birth_date": "2005-06-24",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1413,7 +1413,7 @@
               "name": "Pavel Sergutko",
               "birth_date": "2006-02-22",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1422,7 +1422,7 @@
               "name": "Arseniy Achapovskiy",
               "birth_date": "2002-12-17",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1431,7 +1431,7 @@
               "name": "Dmitriy Emelyanov",
               "birth_date": "2004-06-02",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1440,7 +1440,7 @@
               "name": "Igor Kovalev",
               "birth_date": "2009-09-27",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1449,7 +1449,7 @@
               "name": "Mikhail Savasteev",
               "birth_date": "2006-07-26",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/768/"
               ]
@@ -1466,7 +1466,7 @@
               "name": "Ivan Mokshin",
               "birth_date": "2003-04-03",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1475,7 +1475,7 @@
               "name": "Daniil Prudnik",
               "birth_date": "2004-04-04",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1484,7 +1484,7 @@
               "name": "Maxim Boychenko",
               "birth_date": "2005-02-19",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1493,7 +1493,7 @@
               "name": "Artem Gonzhurov",
               "birth_date": "2003-04-29",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1502,7 +1502,7 @@
               "name": "Roman Davyskiba",
               "birth_date": "2001-03-31",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1511,7 +1511,7 @@
               "name": "Ilya Zaytsev",
               "birth_date": "2005-04-07",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1520,7 +1520,7 @@
               "name": "Alexandr Kotlyarov",
               "birth_date": "1993-01-30",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1529,7 +1529,7 @@
               "name": "Egor Kudinov",
               "birth_date": "2000-07-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1538,7 +1538,7 @@
               "name": "Dmitriy Merkulov",
               "birth_date": "2007-11-08",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1547,7 +1547,7 @@
               "name": "Gleb Skripnik",
               "birth_date": "2005-11-01",
               "nationality": "Belarus",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1556,7 +1556,7 @@
               "name": "Arseniy Snetkov",
               "birth_date": "2006-02-16",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1565,7 +1565,7 @@
               "name": "Timofey Statkevich",
               "birth_date": "2007-05-01",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1574,7 +1574,7 @@
               "name": "Matvey Kalinovskiy",
               "birth_date": "2005-04-29",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]
@@ -1583,7 +1583,7 @@
               "name": "Rodion Medvedev",
               "birth_date": "2006-04-17",
               "nationality": "Belarus",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://stat.football.by/stat/belarus/2026_1/teams/1244/"
               ]

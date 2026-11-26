@@ -5,7 +5,7 @@
   "notes": [
     "Armenian Premier League 2026-27 size 12: the league had 10 clubs in 2025-26 (11 in 2024-25), and the Football Federation of Armenia voted on 8 June 2026 to expand it to 12 (Wikipedia 2026-27 season page), so 12 is an officially agreed format change. The 12 clubs (soccer365 2026/2027 table, Wikipedia): the database's 10 plus Sardarapat (Armavir) and Syunik (Kapan), both new to the database. Nobody leaves. soccer365 lists BKMA as 'CSKA Yerevan'; it is the database's BKMA Yerevan [5488].",
     "Squads: Sardarapat 26 players (Wikipedia squad of 9 Sep 2026, birth dates from soccer365's squad page or the same-named player the database already has), Syunik 30 players (Wikipedia squad of 26 Aug 2026, same method). soccer365 lists further Syunik players (Haik Galstyan, Styopa Tumanyan, Asier Izquierdo, Yura Arakelyan, Isaie Louis, Artem Harutyunyan, Yuri Maghakyan, Samvel Hakobyan, Sevak Aslanyan, Hamlet Asoyan, Ruben Yesayan, Artur Melikyan, Arman Simonyan) that Wikipedia doesn't have; they look like last season's First League squad and were left out.",
-    "Approximate birth years (no date found; year from the squad's typical age): Sardarapat - Ousmane Konaté 2001, Robert Potinyan 2004 (the database also has him with an approximate 2004), Esayi Baghramyan 2003, Christ Yann Lago 2002; Syunik - Kaique Santos 2002, Artyom Avagyan 2003, Rabbi Annor 2002, Kobbie Jones Enning 2002, João Brito (Angola) 2001, Godswill Odinakachi 2002, Diogo Sá 2000, Miguel Silva 2000. Positions of these come from Wikipedia's GK/DF/MF/FW (DF as CB, MF as CMF, FW as CF).",
+    "Approximate birth years (no date found; year from the squad's typical age): Sardarapat - Ousmane Konaté 2001, Robert Potinyan 2004 (the database also has him with an approximate 2004), Esayi Baghramyan 2003, Christ Yann Lago 2002; Syunik - Kaique Santos 2002, Artyom Avagyan 2003, Rabbi Annor 2002, Kobbie Jones Enning 2002, João Brito (Angola) 2001, Godswill Odinakachi 2002, Diogo Sá 2000, Miguel Silva 2000. Positions of these are only Wikipedia's GK/DF/MF/FW group, so they are written DF, MF or FW and the game spreads these group-only players across the squad on import.",
     "Birth dates taken from a same-named player the database already has (recognised and moved on import), not independently confirmed: Vayanga Doumbia, Armen Sargsyan, Hovhannes Kirakosyan, Suleiman Alabi, Florian Seri (database has him at Sol FC), Janik Davtyan, Vache Gabrielyan (at BKMA), Amanallah Souassi (at CS Hammam-Lif), Gagik Gevorgyan, Armen Tsatryan, Suren Arakelyan, Alen Karapetyan (database: CF), Samvel Sargsyan, Davit Barseghyan (at Ararat-Armenia, possibly on loan), Godwin Kalu (at AS Marsa), Arman Ghukasyan, Petros Afajanyan. Gor Matinyan: database 2004-01-23 (at Urartu), soccer365 2004-06-23; the database's date is used. Suren Harutyunyan: the database has two (2000 CB and 2009 LMF); Wikipedia lists Syunik's as a midfielder, so the 2009 one is used - unconfirmed. Artiom Litveacov is written 'Artem Litviakov' 1996-10-23 as in the database and soccer365 (Wikipedia: 26 Oct).",
     "Levels 2 and 3 (Armenian First League, Amateur A-League) are not in the database."
   ],
@@ -128,7 +128,7 @@
               "name": "Ousmane Konaté",
               "birth_date": "2001",
               "nationality": "Senegal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Sardarapat"
               ]
@@ -147,7 +147,7 @@
               "name": "Levon Petrosyan",
               "birth_date": "2004-03-24",
               "nationality": "Armenia",
-              "position": "CF",
+              "position": "FW",
               "height": 164,
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Sardarapat",
@@ -158,7 +158,7 @@
               "name": "Levon Vardanyan",
               "birth_date": "2003-11-02",
               "nationality": "Armenia",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "foot": "Right",
               "sources": [
@@ -170,7 +170,7 @@
               "name": "Yuri Budagyan",
               "birth_date": "2002-05-20",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 171,
               "foot": "Right",
               "sources": [
@@ -212,7 +212,7 @@
               "name": "Esayi Baghramyan",
               "birth_date": "2003",
               "nationality": "Armenia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Sardarapat"
               ]
@@ -277,7 +277,7 @@
               "name": "Christ Yann Lago",
               "birth_date": "2002",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Sardarapat"
               ]
@@ -296,7 +296,7 @@
               "name": "Hamlet Minasyan",
               "birth_date": "2003-01-15",
               "nationality": "Armenia",
-              "position": "CF",
+              "position": "FW",
               "height": 184,
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Sardarapat",
@@ -425,7 +425,7 @@
               "name": "Erik Vardanyan",
               "birth_date": "1999-03-08",
               "nationality": "Armenia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "foot": "Right",
               "sources": [
@@ -437,7 +437,7 @@
               "name": "Kaique Santos",
               "birth_date": "2002",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -521,7 +521,7 @@
               "name": "Artyom Avagyan",
               "birth_date": "2003",
               "nationality": "Armenia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -540,7 +540,7 @@
               "name": "Perch Poghikyan",
               "birth_date": "2000-02-03",
               "nationality": "Armenia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik",
@@ -551,7 +551,7 @@
               "name": "Rabbi Annor",
               "birth_date": "2002",
               "nationality": "Ghana",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -560,7 +560,7 @@
               "name": "Kobbie Jones Enning",
               "birth_date": "2002",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -589,7 +589,7 @@
               "name": "João Brito",
               "birth_date": "2001",
               "nationality": "Angola",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -608,7 +608,7 @@
               "name": "Godswill Odinakachi",
               "birth_date": "2002",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]
@@ -651,7 +651,7 @@
               "name": "Miguel Silva",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Syunik"
               ]

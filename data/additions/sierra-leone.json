@@ -1,21 +1,30 @@
 {
   "country": 85,
   "name": "Sierra Leone",
-  "researched": "2026-10-26",
+  "researched": "2026-11-26",
   "notes": [
-    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
-    "No 2026/27 club list was found. Based on 2025/26 (18 clubs), with Freetown City, Luawa, Freetonians SLIFA and Abacha City relegated, 14 clubs remain; the promoted clubs aren't known. Of the 14, only Diamond Stars FC (Koidu) is missing. 'FC Kallon' = Kallon FC, 'Star Sport Academy' = Star Sports.",
-    "Freetonians SLIFA was relegated after 2025/26 but is still in the database's Premier League.",
-    "Second division isn't in the database: skipped.",
-    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: all database clubs except East End Lions."
+    "2026/27 (Leone Rock Premier League) has 16 clubs, down from 18: the 14 survivors of 2025/26 plus promoted Western United FC (Division One champions / promotion play-off winner) and Waterloo FC (promotion play-off finalist, awarded a semi-final after Marampa Stars forfeited). Relegated after 2025/26: Abacha City, Freetonians SLIFA, Luawa, Freetown City. The 16 clubs match Global Sports Archive's 2026/27 table.",
+    "Freetonians SLIFA was relegated after 2025/26 but is still in the database's Premier League: drop it. Missing from the database: Diamond Stars FC (Koidu), Western United FC, Waterloo FC. 'FC Kallon' = Kallon FC, 'Star Sport Academy' = Star SA / Star Sports.",
+    "Final 2025/26 table (34 rounds, 8 Nov 2025 - 18 Jul 2026): 1 Bo Rangers 64, 2 Star Sport Academy 61, 3 Bai Bureh Warriors 57, 4 East End Lions 53, 5 Old Edwardians 53, 6 Ports Authority 49, 7 Kamboi Eagles 45, 8 Bhantal 43, 9 Wilberforce Strikers 43, 10 FC Kallon 43, 11 Diamond Stars 42, 12 Bullom Stars 42, 13 Mighty Blackpool 41, 14 Wusum Stars 41, 15 Abacha City 39, 16 Freetonians SLIFA 38, 17 Luawa 33, 18 Freetown City 29 (RSSSF).",
+    "FA Cup 2026 final: East End Lions 1-0 Mighty Blackpool, 20 June 2026, Southern Arena, Bo (RSSSF).",
+    "2026/27 kicked off on 10 October 2026 (SLFA fixture draw). No end date has been published; 2025/26 ended on 18 July.",
+    "Squads come from Global Sports Archive's 2026/27 rosters. GSA gives only age and a group (GK/DF/MF/FW), so every added birth date is an approximate year (2026 minus age) and outfield positions are DF/MF/FW.",
+    "Players GSA moved from another database club are written with the database's name and exact birth date so they move: Mohamed Kamanor (Ports Authority -> FC Kallon), Kwame Quee (East End Lions -> Old Edwardians), Mohamadu Lamin (Bo Rangers -> Star Sport Academy), Santigie Fornah (Freetonians SLIFA -> Star Sport Academy), Nate Tongovula (Freetonians SLIFA -> Ports Authority, GSA 'Nathaniel Tongovula').",
+    "Left out: Star Sport Academy's Momoh Conteh and Bhantal's Mohamed Bangura (same name and age as Bo Rangers' / Wilberforce's players in GSA, they would merge on import); Bhantal's Adebayor Black and Old Edwardians' Edmond Michael (no age at all). East End Lions (24 in the database) wasn't topped up.",
+    "No squad found for Western United FC, Waterloo FC or Bullom Stars FC (GSA has no roster; no line-ups found in Sierra Leonean press); Mighty Blackpool's only GSA player is already in the database. Diamond Stars has just one listed player.",
+    "Second division isn't in the database: skipped."
   ],
   "leagues": [
     {
       "league": "Sierra Leonean Premier League",
       "level": 1,
-      "real_clubs": 18,
+      "real_clubs": 16,
       "sources": [
-        "https://fr.wikipedia.org/wiki/Championnat_de_Sierra_Leone_de_football_2025-2026",
+        "https://rsssf.org/tabless/sier2026.html",
+        "https://en.africatopsports.com/sierra-leone-fa-premier-league-boards-set-stage-for-2026-27-leagues-with-fixture-draws/",
+        "https://www.sierraeyemagazine.com/bo-rangers-win-the-2025-26-leone-rock-premier-league-title-east-end-lions-claim-the-golden-boot-and-four-teams-are-relegated/",
+        "https://www.sierraeyemagazine.com/?p=3250",
+        "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/",
         "https://en.wikipedia.org/wiki/Sierra_Leone_National_Premier_League"
       ],
       "missing_clubs": [
@@ -23,12 +32,952 @@
           "name": "Diamond Stars FC",
           "short_name": "Diamond Stars",
           "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_de_Sierra_Leone_de_football_2025-2026"
+            "https://rsssf.org/tabless/sier2026.html",
+            "https://globalsportsarchive.com/en/soccer/team/diamond-stars-fc/16662/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Fofanah",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/diamond-stars-fc/16662/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Western United FC",
+          "short_name": "Western United",
+          "sources": [
+            "https://rsssf.org/tabless/sier2026.html",
+            "https://en.africatopsports.com/sierra-leone-fa-premier-league-boards-set-stage-for-2026-27-leagues-with-fixture-draws/",
+            "https://globalsportsarchive.com/en/soccer/team/western-united-fc/78167/"
+          ],
+          "players": []
+        },
+        {
+          "name": "Waterloo FC",
+          "short_name": "Waterloo",
+          "sources": [
+            "https://rsssf.org/tabless/sier2026.html",
+            "https://www.sierraeyemagazine.com/?p=3250",
+            "https://globalsportsarchive.com/en/soccer/team/waterloo-fc/65791/"
           ],
           "players": []
         }
       ],
-      "squad_additions": []
+      "squad_additions": [
+        {
+          "club": "Bo Rangers FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+          ],
+          "players": [
+            {
+              "name": "Abdul Bundu",
+              "birth_date": "2004",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Abu Bakarr Kamara",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Abu Bakarr Toma",
+              "birth_date": "1989",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Yusuf Sesay",
+              "birth_date": "2002",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Sahid",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Idrissa Sesay",
+              "birth_date": "2005",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Morie Alie",
+              "birth_date": "1993",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Kabba",
+              "birth_date": "2004",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Osman Allen Sesay",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Alhaji Abubakarr Jalloh",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Momoh Conteh",
+              "birth_date": "2000",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            },
+            {
+              "name": "Gibrilla Kamara",
+              "birth_date": "1996",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bo-rangers-fc/13693/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Wilberforce Strikers",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/wilberforce-strikers-fc/63177/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Bangura",
+              "birth_date": "2004",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wilberforce-strikers-fc/63177/squad"
+              ]
+            },
+            {
+              "name": "Kassim Turay",
+              "birth_date": "2000",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wilberforce-strikers-fc/63177/squad"
+              ]
+            },
+            {
+              "name": "Sheku Kallon",
+              "birth_date": "2005",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wilberforce-strikers-fc/63177/squad"
+              ]
+            },
+            {
+              "name": "Randy George",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wilberforce-strikers-fc/63177/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FC Kallon",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+          ],
+          "players": [
+            {
+              "name": "Abubakarr Kamara",
+              "birth_date": "2004",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Kamanor",
+              "birth_date": "1992-10-15",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Bomp Sesay",
+              "birth_date": "2005",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Osman Sesay",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Masalakie Bangura",
+              "birth_date": "2001",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Philip Conteh",
+              "birth_date": "2002",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            },
+            {
+              "name": "Momoh Lapo Dumbuya",
+              "birth_date": "2004",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/fc-kallon/17010/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Bhantal FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/bhantal-fc/63845/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Kamara",
+              "birth_date": "1996",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bhantal-fc/63845/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Saidu Bah",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bhantal-fc/63845/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Bai Bureh Warriors FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/bai-bureh-warriors-fc/17006/squad"
+          ],
+          "players": [
+            {
+              "name": "Amara Kamara",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bai-bureh-warriors-fc/17006/squad"
+              ]
+            },
+            {
+              "name": "Sampha Kamara",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bai-bureh-warriors-fc/17006/squad"
+              ]
+            },
+            {
+              "name": "Ben Loua",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/bai-bureh-warriors-fc/17006/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Kamboi Eagles",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Bayoh",
+              "birth_date": "1995",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Victor Sesay",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "John Jabatie",
+              "birth_date": "1990",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Yankuba Kabba",
+              "birth_date": "1990",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Sidikie Kamara",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Harris Weah",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Aruna Kanneh",
+              "birth_date": "1997",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Alhaji Tamu",
+              "birth_date": "1999",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Yayah Janneh",
+              "birth_date": "1993",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Sulaiman Kamara",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Christian Vandi",
+              "birth_date": "1993",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Alpha Gbanja",
+              "birth_date": "1996",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Salia Kabba",
+              "birth_date": "1995",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Conteh",
+              "birth_date": "1999",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Besaray Busairu",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Assad Karim",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Badara Kella Jr",
+              "birth_date": "1993",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Eric Mohai",
+              "birth_date": "1997",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Bockarie",
+              "birth_date": "1997",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Thullah",
+              "birth_date": "1986",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Jaward Bindi",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Theophillus Conteh",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            },
+            {
+              "name": "Abubakarr Sidibay",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/kamboi-eagles-fc/17007/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Star Sport Academy",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+          ],
+          "players": [
+            {
+              "name": "Abubakarr Kamara",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Omar Keita",
+              "birth_date": "2006",
+              "nationality": "Gambia",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Franklyn Kamara",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Ernest Koroma",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Osman Kamara",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Mamady Koroma",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Abdul Budu Kamara",
+              "birth_date": "2002",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Alie Bangura",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Alsény Conté",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Abdulai Aruna Sankoh",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Sillah",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Alpha Bedor Conteh",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Citta Bah",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Musa Fofanah",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Shaka Sesay",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Senesie Janneh",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "James Kai-Yamba",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Foday Suma",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Santigie Fornah",
+              "birth_date": "2007-02-01",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Jalloh",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Dicko",
+              "birth_date": "2003",
+              "nationality": "Burkina Faso",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Mohamadu Lamin",
+              "birth_date": "2003-01-25",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Koné",
+              "birth_date": "2005",
+              "nationality": "Côte d'Ivoire",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Samba Juma Bah",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Hindovei Tucker",
+              "birth_date": "2002",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Michael Kargbo",
+              "birth_date": "1999",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Larry Siemon",
+              "birth_date": "2006",
+              "nationality": "Liberia",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            },
+            {
+              "name": "Alie Ramadan Kabia",
+              "birth_date": "2008",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/star-sa/67409/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Old Edwardians",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Baimba Kargbo",
+              "birth_date": "2005",
+              "nationality": "Sierra Leone",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+              ]
+            },
+            {
+              "name": "Dauda Kamara",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+              ]
+            },
+            {
+              "name": "Abu Bakarr Mansaray",
+              "birth_date": "1994",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+              ]
+            },
+            {
+              "name": "Kwame Quee",
+              "birth_date": "1996-07-09",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+              ]
+            },
+            {
+              "name": "James Kanja",
+              "birth_date": "2010",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/old-edwardians-fc/17009/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Ports Authority FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Lamin Bangura",
+              "birth_date": "1993",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+              ]
+            },
+            {
+              "name": "Julius Goba",
+              "birth_date": "1999",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+              ]
+            },
+            {
+              "name": "Alieu Adjust Kamara",
+              "birth_date": "2007",
+              "nationality": "Sierra Leone",
+              "position": "MF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+              ]
+            },
+            {
+              "name": "Nate Tongovula",
+              "birth_date": "1996-09-07",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+              ]
+            },
+            {
+              "name": "Papay Mansaray",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/ports-authority-fc/17003/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Wusum Stars",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/wusum-stars-fc/13691/squad"
+          ],
+          "players": [
+            {
+              "name": "Mohamed Alie Koroma",
+              "birth_date": "2006",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wusum-stars-fc/13691/squad"
+              ]
+            },
+            {
+              "name": "Alpha Bedor Conteh",
+              "birth_date": "2009",
+              "nationality": "Sierra Leone",
+              "position": "DF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wusum-stars-fc/13691/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Kargbo",
+              "birth_date": "2005",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/team/wusum-stars-fc/13691/squad"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

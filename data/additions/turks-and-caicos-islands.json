@@ -1,0 +1,175 @@
+{
+  "country": 134,
+  "name": "Turks and Caicos Islands",
+  "researched": "2026-11-25",
+  "notes": [
+    "One club only: SWA Sharks, the Turks and Caicos 2026 CFU Club Shield entrant, in a one-club league so it can be imported. The rest of the league is not modelled.",
+    "League finish: 2025/26 runners-up. SWA won the Apertura (19 points) and were 2nd in the Clausura, then lost the final 0-2 to Academy Eagles on 2 May 2026. They won the PPL Cup 2026 (4-1 v Cheshire Hall, 30 May). Source: https://rsssf.org/tablest/turkscaicos2026.html",
+    "Current champion: Academy Eagles FC (2025/26). Source: https://magneticmediatv.com/2026/05/academy-eagles-fc-crowned-beaches-turks-caicos-sponsored-provo-mens-premier-league-champions-2026/amp/",
+    "Shield qualification: as 2024/25 Provo Premier League champions (they also won the 2024/25 FA Cup). Sources: https://en.wikipedia.org/wiki/SWA_Sharks_FC and https://magneticmediatv.com/2025/07/beaches-turks-caicos-sponsorship-powers-swa-sharks-to-tcifa-ppl-championship-win/",
+    "2026 Shield: lost 0-4 to Slingerz FC (Guyana) on 23 Jul 2026 in the first round. Source: https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+    "League: 8 clubs in 2025/26 (SWA Sharks, Academy Eagles, Teachers FC, Cheshire Hall, Flamingo, Teachers Young Strikers, Beaches FC, Provo United); Apertura and Clausura single round robins, then a final.",
+    "Squad: nine players the Wikipedia national-team page lists at SWA Sharks in the squad for the Sep/Oct 2026 Nations League C matches (exact birth dates; positions are group-only, written MF / FW as listed and spread across the squad by the game on import, Billy Forbes LWF from his article), plus scorers of the 10-0 win over Beaches FC on Sat 24 Jan 2026 (Newsline TCI; the article shows no year, 24 Jan was a Saturday in 2026) and the 2025 captain Kevern De Bellot (Magnetic Media, July 2025).",
+    "Approximate data: Brian Gregg, Joseph Friendlerr, Mark Edy Longchamp, Junior Belizaire and Kevern De Bellot have a placeholder birth year (2000) and a position of FW for scorers, otherwise \"?\" (unknown, spread over what the squad lacks on import). Their nationality is set to Turks and Caicos Islands; several may be Haitian nationals.",
+    "Uncertain: Magnetic Media (May 2026) calls 'Myherwens Varis' the captain of Academy Eagles in the 2025/26 final; Wikipedia's Oct 2026 national squad lists Mykerwens Varis (b. 2008) at SWA Sharks. Filed at SWA per the newer source; it may be a namesake or a summer move. Billy Forbes' own article has him at SWA 2023-2025; the Oct 2026 national squad still lists SWA.",
+    "No reliable kit colours found (Wikipedia's results table uses navy/cyan/red, not a kit), so no home_kit."
+  ],
+  "leagues": [
+    {
+      "league": "Provo Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 8,
+      "sources": [
+        "https://rsssf.org/tablest/turkscaicos2026.html",
+        "https://en.wikipedia.org/wiki/SWA_Sharks_FC"
+      ],
+      "missing_clubs": [
+        {
+          "name": "SWA Sharks FC",
+          "short_name": "SWA Sharks",
+          "sources": [
+            "https://en.wikipedia.org/wiki/SWA_Sharks_FC",
+            "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team",
+            "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+          ],
+          "players": [
+            {
+              "name": "Edwin Garland",
+              "birth_date": "2010-09-28",
+              "nationality": "Turks and Caicos Islands",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Mackenson Cadet",
+              "birth_date": "2000-01-20",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Ledson Jerome",
+              "birth_date": "1998-12-28",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Mykerwens Varis",
+              "birth_date": "2008-09-15",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Idelin Gardiner",
+              "birth_date": "2010-12-07",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Callum Park",
+              "birth_date": "2004-12-06",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Jeff Beljour",
+              "birth_date": "1998-04-04",
+              "nationality": "Turks and Caicos Islands",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team"
+              ]
+            },
+            {
+              "name": "Billy Forbes",
+              "birth_date": "1990-12-13",
+              "nationality": "Turks and Caicos Islands",
+              "position": "LWF",
+              "other_positions": [
+                "CF"
+              ],
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team",
+                "https://en.wikipedia.org/wiki/Billy_Forbes_(footballer,_born_1990)"
+              ]
+            },
+            {
+              "name": "Junior Paul",
+              "birth_date": "2001-06-14",
+              "nationality": "Turks and Caicos Islands",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands_national_football_team",
+                "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+              ]
+            },
+            {
+              "name": "Brian Gregg",
+              "birth_date": "2000",
+              "nationality": "Turks and Caicos Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+              ]
+            },
+            {
+              "name": "Joseph Friendlerr",
+              "birth_date": "2000",
+              "nationality": "Turks and Caicos Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+              ]
+            },
+            {
+              "name": "Mark Edy Longchamp",
+              "birth_date": "2000",
+              "nationality": "Turks and Caicos Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+              ]
+            },
+            {
+              "name": "Junior Belizaire",
+              "birth_date": "2000",
+              "nationality": "Turks and Caicos Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.newslinetci.com/post/sharks-devour-beaches-in-ppl-football"
+              ]
+            },
+            {
+              "name": "Kevern De Bellot",
+              "birth_date": "2000",
+              "nationality": "Turks and Caicos Islands",
+              "position": "?",
+              "sources": [
+                "https://magneticmediatv.com/2025/07/beaches-turks-caicos-sponsorship-powers-swa-sharks-to-tcifa-ppl-championship-win/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

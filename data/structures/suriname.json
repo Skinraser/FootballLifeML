@@ -1,0 +1,246 @@
+{
+  "country": 139,
+  "name": "Suriname",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows are assumed: no SVB dates were found"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "sur-1",
+      "name": "Suriname Major League",
+      "source": [
+        "Suriname Major League"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              7,
+              11
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-10-10",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "2026-27: a double round robin of 11, then the top six and the other five each play twice more, points carried; the most points wins, with no title play-off this season (2025-26 had one)",
+        "kick-off was 10 Oct 2026 (postponed from 11 Sep); the end is not published, May 2027 assumed",
+        "no relegation rule was published and the SVB Eerste Divisie is not in the data, so nobody goes down",
+        "Inter Wanica, Leo Victor and Robinhood start 2026-27 with 3 points deducted for licensing; not modelled",
+        "the league is not in the database yet: data/additions/suriname.json creates it (new league, 11 clubs) once its clubs are accepted",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "sur-cup",
+      "name": "Beker van Suriname",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "First round",
+          "date": "2027-02-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "sur-1",
+          "selection": "lowest",
+          "count": 6
+        },
+        {
+          "round": "qf",
+          "league": "sur-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the SVB cup also takes Eerste Divisie clubs, which are not in the data; here the Major League's bottom six play a first round",
+        "2025-26 final 14 Jun 2026: Voorwaarts 0-0 Transvaal, 4-3 on penalties; dates are approximate"
+      ]
+    },
+    {
+      "id": "sur-super",
+      "name": "President's Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-10-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "sur-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "sur-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "sur-1",
+        "place": 2
+      },
+      "verify": [
+        "the champion against the cup winner; the 2026 edition was on 9 Oct 2026 (Voorwaarts 1-0 Broki)"
+      ]
+    }
+  ],
+  "excluded": [],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": "the Major League champion, to the Caribbean Cup"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "CFU Club Shield: the best club not already in the Caribbean Cup"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "the Shield rule is not published: Robinhood, 2025-26 regular-stage winner and title play-off runner-up, entered in 2026, as Transvaal (2024 runner-up) did in 2025"
+      ]
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sur-1",
+        "clubs": [
+          "SV Broki",
+          "SV Robinhood",
+          "SV Leo Victor",
+          "Inter Moengotapoe",
+          "SV Voorwaarts",
+          "SV Transvaal",
+          "SV Notch",
+          "Flora FC",
+          "Inter Wanica"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sur-cup",
+        "winner": "SV Voorwaarts",
+        "runner_up": "SV Transvaal"
+      }
+    ],
+    "verify": [
+      "Table is the 2025-26 regular stage (9 clubs, 24 games, RSSSF): Robinhood topped it unbeaten",
+      "SV Broki moved to first: it won the title play-off final (2-2 against Robinhood, 5-4 on penalties, 24 May 2026), so it is the champion the places read",
+      "Inter Moengotapoe and Voorwaarts were level on 43 points"
+    ]
+  }
+}

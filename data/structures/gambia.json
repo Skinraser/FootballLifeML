@@ -1,0 +1,207 @@
+{
+  "country": 63,
+  "name": "Gambia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-08-01",
+        "closes": "2026-11-30"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "season and transfer-window dates approximate; the GFF announces its calendar late (2025/26 ran from 16 December 2025 to 1 June 2026)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "gam-1",
+      "name": "GFA League First Division",
+      "source": [
+        "Gambian Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-12-15",
+        "last": "2027-06-01"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the GFA League Second Division (level 2) is not in the data, so the First Division is the whole pyramid and nobody goes down (really two go down and 14th plays a relegation play-off)",
+        "match dates approximate; the season usually runs from December to early June",
+        "no 2026/27 club list found (checked 2026-11-25); the 16 are the 2025/26 league, so Samger and Steve Biko (relegated) stay up and the promoted clubs are missing"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "gam-cup",
+      "name": "GFF FF Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-04-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-06-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "gam-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup opens with a round of 32 (late March) including Second Division and regional clubs, which are not in the data, so it starts at the round of 16 with the 16 First Division clubs",
+        "level matches go straight to penalties (no extra time), as in the 2026 final",
+        "round dates approximate, from the 2026 edition; the real 2026 final was on 5 July, moved to late June to stay inside the season"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "gam-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gam-1",
+        "clubs": [
+          "Medina United",
+          "Fortune Football Club",
+          "Gambia Ports Authority FC",
+          "Bombada Football Club",
+          "Brikama United",
+          "Real de Banjul",
+          "BST Galaxy Football Club",
+          "Hart Football Club",
+          "Team Rhino Football Club",
+          "Falcons FC",
+          "Gambian Dutch Lions FC",
+          "Greater Tomorrow",
+          "Hawks Football Club",
+          "TMT FC",
+          "Samger Football Club",
+          "Steve Biko Football Club"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "gam-cup",
+        "winner": "Baalor Sarr FC",
+        "runner_up": "AJ Soccer FC"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF (Gambia 2025/26) and French Wikipedia: Medina United 54, Fortune 53, Ports Authority 47 ... Samger 32, Steve Biko 30; all 16 clubs are in the database, none left out. Hart Football Club = Hart Academy, TMT FC = Today Makes Tomorrow (14th, relegation play-off, result not found).",
+      "Cup: 2026 GFF FF Cup final 5 July 2026 at Box Bar Mini Stadium, Brikama: AJ Soccer 1-1 Baalor Sarr, Baalor Sarr won 4-2 on penalties (RSSSF, The Standard). Both finalists are Second Division clubs not in the database, so these names match no club and the cup falls back on strength."
+    ]
+  }
+}

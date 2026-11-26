@@ -1,0 +1,214 @@
+{
+  "country": 111,
+  "name": "Cayman Islands",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the Cayman Islands Premier League (CIFA) is not modelled; only Elite SC, Cayman's 2026 CFU Club Shield entrant, is added, alone in a new one-club league so it can be imported. 2026-27 has 10 clubs (Academy SC, Elite SC, Scholars International, 345 FC, Cayman Athletic, Sunset FC, Bodden Town, Tigers FC, Roma United, East End United), started 4 Oct 2026 (https://rsssf.org/tablesc/cayman2027.html).",
+    "Elite SC 2025-26 league finish: 1st, champions (55 pts, ahead of Academy SC 54), title sealed with a 4-1 win over Bodden Town on 31 May 2026 (https://rsssf.org/tablesc/cayman2026.html, https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/). Elite also won the 2025-26 President's Cup ('three out of four trophies').",
+    "Current champion: Elite SC (2025-26; also 2024-25) (https://rsssf.org/tablesc/cayman2026.html).",
+    "2026 Shield qualification: as 2025-26 CIFA Premier League champions (https://www.caymancompass.com/2026/07/27/elite-sc-wins-its-caribbean-football-union-club-shield-opener/). At the Shield they beat Virgin Gorda United 2-0 (24 Jul 2026) and lost 0-2 to Delfines del Este in the round of 16.",
+    "Squad: 15 players from national-football-teams.com's Elite SC West Bay pages for 2025/26 and 2026/27 (same list; exact birth dates; Reeves credited with 20 league goals in 2025/26). NFT gives only the group, so players are written DF / MF / FW and the game spreads group-only players across the squad on import. The list is old-heavy (several born 1987-1989); NFT may carry veterans forward, but no departures were found.",
+    "Approximate data: Owen Ebanks (2 goals in the 31 May 2026 title match; birth year 2000 placeholder, FW) and Anfernee Wright (quoted as Elite's left-back, Jun 2026; birth year 2000 placeholder, LB) - names from the Cayman Compass only.",
+    "Kit: not found (Wikipedia shows kit images only), so no home_kit."
+  ],
+  "leagues": [
+    {
+      "league": "Cayman Islands Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesc/cayman2027.html",
+        "https://rsssf.org/tablesc/cayman2026.html",
+        "https://en.wikipedia.org/wiki/Cayman_Islands_Premier_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Elite Sports Club",
+          "short_name": "Elite SC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Elite_SC",
+            "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html",
+            "https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/",
+            "https://www.caymancompass.com/2026/07/27/elite-sc-wins-its-caribbean-football-union-club-shield-opener/"
+          ],
+          "players": [
+            {
+              "name": "Danner Nelson",
+              "birth_date": "1995-07-13",
+              "nationality": "Cayman Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Wesley Robinson",
+              "birth_date": "1993-09-07",
+              "nationality": "Cayman Islands",
+              "position": "LB",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html",
+                "https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/"
+              ]
+            },
+            {
+              "name": "Jah Dain Alexander",
+              "birth_date": "1999-12-08",
+              "nationality": "Cayman Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Benjamin Cupid",
+              "birth_date": "1988-03-18",
+              "nationality": "Cayman Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Jedd Ebanks",
+              "birth_date": "1988-02-02",
+              "nationality": "Cayman Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Abijah Rivers",
+              "birth_date": "1988-03-25",
+              "nationality": "Cayman Islands",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Barry-Dre Tibbetts",
+              "birth_date": "2002-06-15",
+              "nationality": "Cayman Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html",
+                "https://www.caymancompass.com/2026/07/27/elite-sc-wins-its-caribbean-football-union-club-shield-opener/",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Rene Carter",
+              "birth_date": "1987-07-23",
+              "nationality": "Cayman Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Jason Ebanks",
+              "birth_date": "1988-12-19",
+              "nationality": "Cayman Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Alejandro Ruiz",
+              "birth_date": "1991-05-22",
+              "nationality": "Cayman Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Shakurn Silburn",
+              "birth_date": "1999-08-12",
+              "nationality": "Cayman Islands",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Christopher Reeves",
+              "birth_date": "1997-02-27",
+              "nationality": "Cayman Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html",
+                "https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/"
+              ]
+            },
+            {
+              "name": "James Ebanks",
+              "birth_date": "1991-11-18",
+              "nationality": "Cayman Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Raheem Robinson",
+              "birth_date": "1992-07-30",
+              "nationality": "Cayman Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Dwayne Wright",
+              "birth_date": "1989-01-25",
+              "nationality": "Cayman Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/9014/2025/Elite_Sc_West_Bay.html",
+                "https://www.national-football-teams.com/club/9014/2026/Elite_Sc_West_Bay.html"
+              ]
+            },
+            {
+              "name": "Owen Ebanks",
+              "birth_date": "2000",
+              "nationality": "Cayman Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/"
+              ]
+            },
+            {
+              "name": "Anfernee Wright",
+              "birth_date": "2000",
+              "nationality": "Cayman Islands",
+              "position": "LB",
+              "sources": [
+                "https://www.caymancompass.com/2026/06/02/back-to-back-elite-sc-men-defend-premier-league-title/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -39,6 +39,813 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "EGY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ahly"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "EGY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "ZED"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MAR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Raja Casablanca",
+     "AS FAR"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ALG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "USM Alger",
+     "CR Bélouizdad"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "RSA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kaizer Chiefs"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "RSA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Durban City"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Azam FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Singida Black Stars"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TUN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "CS Sfaxien",
+     "Espérance Zarzis"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ANG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Primeiro de Agosto",
+     "Kabuscorp"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COD"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AS Maniema Union"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COD"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "DC Virunga"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CIV"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AFAD Plateau",
+     "CO Korhogo"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NGA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Shooting Stars",
+     "El-Kanemi Warriors"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "LBY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ahli Tripoli"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ZAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Red Arrows"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GHA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Nations FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GUI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Hafia FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOT"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Jwaneng Galaxy"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Diambars"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Tusker FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CMR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Panthère du Ndé"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MOZ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Black Bulls"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TOG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "ASKO Kara"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UGA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kitara FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BFA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Vitesse FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ETH"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Welwalo Adigrat University"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "RWA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Rayon Sports"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SOM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Mogadishu City Club"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SDN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Hilal Alsahil",
+     "Al Ahli Madani"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MLI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Real Bamako",
+     "AS Diarra"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MTN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AS Douanes (Nouakchott)"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SWZ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Green Mamba"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NIG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AS ZAM"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BDI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Rukinzo FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "ASPAC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AS PSI"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Atomic Ngomé"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DJI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "ASAS Djibouti Télécom"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "EQG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "The Panthers"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GNB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "UD Internacional"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MAD"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Rouge"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MRI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AS Port-Louis 2000"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "UNAM FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SEY"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "PTL Bazar Brothers"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SLE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "East End Lions"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SSD"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ghazal"
+    ]
    }
   ],
   "holders": [

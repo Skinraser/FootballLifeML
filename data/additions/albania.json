@@ -5,10 +5,10 @@
  "notes": [
   "Kategoria Superiore 2026-27: 10 clubs, its size for many seasons (Wikipedia 2026-27, soccer365). Laçi and Skënderbeu promoted; Bylis and Flamurtari relegated (both in the database's First Category). The database's 10 clubs are exactly this season's 10.",
   "Kategoria e Parë 2026-27: one group of 12 (Wikipedia 2026-27 and 2025-26, soccer365); 2025-26 was also a single 12-club group, so 12 is the usual size. In: Bylis and Flamurtari (down from the Superiore), Besëlidhja Lezhë, Oriku and Sopoti Librazhd (up from Kategoria e Dytë; not in the database, added). Out: Laçi and Skënderbeu (promoted; Pogradeci won the First Category play-off but did not go up: every 2026-27 list has it in the First Category, so it lost the final play-off against the Superiore's 8th), Luftëtari, Apolonia and Lushnja (relegated to Kategoria e Dytë, not in the database). No fill-ins.",
-  "Squads of Besëlidhja and Oriku: positions and names from the clubs' Wikipedia squad tables; birth dates and nationality from the Albanian federation's player register (fshf.org). Position detail is generic (DF -> CB, MF -> CMF, FW -> CF).",
+  "Squads of Besëlidhja and Oriku: positions and names from the clubs' Wikipedia squad tables; birth dates and nationality from the Albanian federation's player register (fshf.org). These give only the position group, so outfield players are written DF, MF or FW (group only) and the game spreads them across the squad on import.",
   "Besëlidhja (Wikipedia squad as of 1 Sep 2026): all 28 players. APPROXIMATE (no birth date found anywhere; year = squad's typical year): Fabjon Myrta (2001, GK), Ardit Topallaj (2000, Kosovo), Musa Kambi (2000, Gambia), Jesús Zabala (2000, Colombia), Abdul Misbawu (2000, Ghana), Bayraməli Qurbanov (2000, Azerbaijan), Emmanuel Akansase (2000, Ghana). Antonio Delaj: FSHF has two players of that name (born 2003 and 2007); the 2003 one, who has senior Superiore appearances, was used.",
-  "Oriku: the only squad list is Wikipedia's as of 1 January 2026 (Kategoria e Dytë season), so it may be partly outdated for 2026-27; FSHF match records end in December 2025. 23 players: Lucas Oliveira (1999-05-10) and Selindjon Zholi (1999-08-09) now have birth dates from soccer365; APPROXIMATE: Anderson Rocha (2000, GK, Brazil) and Klejdon Arbëri (2001, CF). Bruno Telushi stays out (FSHF shows him at Partizani since December 2025).",
-  "Sopoti Librazhd: 25 players, every player on the official FSHF match sheets of Sopoti's 2025-26 Kategoria e Dytë matches (Sep-Dec 2025, the latest the federation publishes), with full names, birth dates and nationality from FSHF's player pages. No 2026-27 squad list was found (Wikipedia's is from 2022, soccer365's from 2024-25), so summer 2026 transfers are not reflected. Positions: GK from the federation's (P) mark (Herdis Alliu, Renato Toromani); others from soccer365 where it lists the player, otherwise CMF as a placeholder (Isiyaku Yusuf Nayara, Horgito Troksi, Sodiq Ololade Atanda, Shaqir Jugu, Daniel Momoh, Eriol Alla, Marius Zena, Effiong Ekemini Eyoh, Erlind Qehaja, Xhoel Xhindoli, Alban Bica, Erti Roca). FSHF gives Sodiq Ololade Atanda's nationality as Albania.",
+  "Oriku: the only squad list is Wikipedia's as of 1 January 2026 (Kategoria e Dytë season), so it may be partly outdated for 2026-27; FSHF match records end in December 2025. 23 players: Lucas Oliveira (1999-05-10) and Selindjon Zholi (1999-08-09) now have birth dates from soccer365; APPROXIMATE: Anderson Rocha (2000, GK, Brazil) and Klejdon Arbëri (2001, FW). Bruno Telushi stays out (FSHF shows him at Partizani since December 2025).",
+  "Sopoti Librazhd: 25 players, every player on the official FSHF match sheets of Sopoti's 2025-26 Kategoria e Dytë matches (Sep-Dec 2025, the latest the federation publishes), with full names, birth dates and nationality from FSHF's player pages. No 2026-27 squad list was found (Wikipedia's is from 2022, soccer365's from 2024-25), so summer 2026 transfers are not reflected. Positions: GK from the federation's (P) mark (Herdis Alliu, Renato Toromani); others from soccer365's position group where it lists the player (written DF, MF or FW, spread across the squad by the game on import), otherwise position \"?\", unknown and spread over what the squad lacks on import (Isiyaku Yusuf Nayara, Horgito Troksi, Sodiq Ololade Atanda, Shaqir Jugu, Daniel Momoh, Eriol Alla, Marius Zena, Effiong Ekemini Eyoh, Erlind Qehaja, Xhoel Xhindoli, Alban Bica, Erti Roca). FSHF gives Sodiq Ololade Atanda's nationality as Albania.",
   "Kategoria e Dytë is not in the database; skipped. No First Category club has fewer than 16 players, so no squad additions."
  ],
  "leagues": [
@@ -112,7 +112,7 @@
        "name": "Kujtim Alcani",
        "birth_date": "1997-07-24",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=244521"
@@ -122,7 +122,7 @@
        "name": "Arsid Temja",
        "birth_date": "2002-05-05",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=234115"
@@ -132,7 +132,7 @@
        "name": "Stivian Janku",
        "birth_date": "1997-06-23",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=243313"
@@ -142,7 +142,7 @@
        "name": "Antonio Marku",
        "birth_date": "1992-03-24",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=215337"
@@ -152,7 +152,7 @@
        "name": "Lorenc Trashi",
        "birth_date": "1992-05-19",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=214579"
@@ -162,7 +162,7 @@
        "name": "Patrik Fetaj",
        "birth_date": "1998-05-06",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=238429"
@@ -172,7 +172,7 @@
        "name": "Anteo Osmanllari",
        "birth_date": "1998-10-11",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=244211"
@@ -182,7 +182,7 @@
        "name": "Fabio Pjetraj",
        "birth_date": "2004-07-05",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=245167"
@@ -192,7 +192,7 @@
        "name": "Leon Misja",
        "birth_date": "2007-11-28",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=309347"
@@ -202,7 +202,7 @@
        "name": "Antonio Delaj",
        "birth_date": "2003-09-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=245198"
@@ -212,7 +212,7 @@
        "name": "Sabit Bilali",
        "birth_date": "1997-08-15",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=801593"
@@ -222,7 +222,7 @@
        "name": "Erisildo Smaçi",
        "birth_date": "1998-07-15",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=238425"
@@ -232,7 +232,7 @@
        "name": "Kledis Marku",
        "birth_date": "2007-07-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=319322"
@@ -242,7 +242,7 @@
        "name": "Ardit Hila",
        "birth_date": "1993-01-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=214506"
@@ -252,7 +252,7 @@
        "name": "Joel Osikel",
        "birth_date": "1998-06-17",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=793557"
@@ -262,7 +262,7 @@
        "name": "Flavio Fusha",
        "birth_date": "2008-03-01",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=313433"
@@ -272,7 +272,7 @@
        "name": "Festim Alidema",
        "birth_date": "1997-10-05",
        "nationality": "Kosovo",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=811004"
@@ -282,7 +282,7 @@
        "name": "Gjergji Shyti",
        "birth_date": "2009-08-20",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=313452"
@@ -292,7 +292,7 @@
        "name": "Olamide Ogungbire",
        "birth_date": "2003-03-03",
        "nationality": "Nigeria",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
         "https://fshf.org/garat?query=info&player_id=814470"
@@ -311,7 +311,7 @@
        "name": "Ardit Topallaj",
        "birth_date": "2000",
        "nationality": "Kosovo",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -320,7 +320,7 @@
        "name": "Musa Kambi",
        "birth_date": "2000",
        "nationality": "Gambia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -329,7 +329,7 @@
        "name": "Jesús Zabala",
        "birth_date": "2000",
        "nationality": "Colombia",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -338,7 +338,7 @@
        "name": "Abdul Misbawu",
        "birth_date": "2000",
        "nationality": "Ghana",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -347,7 +347,7 @@
        "name": "Bayraməli Qurbanov",
        "birth_date": "2000",
        "nationality": "Azerbaijan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -356,7 +356,7 @@
        "name": "Emmanuel Akansase",
        "birth_date": "2000",
        "nationality": "Ghana",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë"
        ]
@@ -385,7 +385,7 @@
        "name": "Lejdi Gjoka",
        "birth_date": "2001-06-26",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=241351"
@@ -395,7 +395,7 @@
        "name": "Daniel Bregova",
        "birth_date": "2005-05-27",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=309100"
@@ -405,7 +405,7 @@
        "name": "Ronald Disha",
        "birth_date": "1999-03-11",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=302816"
@@ -415,7 +415,7 @@
        "name": "Klark Kalus",
        "birth_date": "2003-12-22",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=303425"
@@ -425,7 +425,7 @@
        "name": "Julian Gjinaj",
        "birth_date": "1996-10-24",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=238804"
@@ -435,7 +435,7 @@
        "name": "Xhuljano Buxhelaj",
        "birth_date": "2000-06-06",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=322235"
@@ -445,7 +445,7 @@
        "name": "Ervis Kasaj",
        "birth_date": "1999-03-22",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=301916"
@@ -455,7 +455,7 @@
        "name": "Ermanel Llojaj",
        "birth_date": "1998-03-15",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=309042"
@@ -465,7 +465,7 @@
        "name": "Klaus Alinani",
        "birth_date": "2002-03-03",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=312552"
@@ -475,7 +475,7 @@
        "name": "Erald Kapo",
        "birth_date": "2000-05-07",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=300679"
@@ -485,7 +485,7 @@
        "name": "Alvi Mezani",
        "birth_date": "2003-01-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=303993"
@@ -495,7 +495,7 @@
        "name": "Aleksandër Dalanaj",
        "birth_date": "1998-10-13",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=246300"
@@ -505,7 +505,7 @@
        "name": "Roland Shkreli",
        "birth_date": "2003-06-11",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=307712"
@@ -515,7 +515,7 @@
        "name": "Albi Metani",
        "birth_date": "2003-08-23",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=239197"
@@ -525,7 +525,7 @@
        "name": "Fabiano Veraj",
        "birth_date": "2006-10-18",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=317833"
@@ -535,7 +535,7 @@
        "name": "Enkelajdo Kamberaj",
        "birth_date": "2002-03-09",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=239222"
@@ -545,7 +545,7 @@
        "name": "Xhuliano Mirani",
        "birth_date": "1992-09-05",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=223344"
@@ -555,7 +555,7 @@
        "name": "Calice Nwatsock",
        "birth_date": "2003-03-06",
        "nationality": "Cameroon",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://fshf.org/garat?query=info&player_id=802602"
@@ -565,7 +565,7 @@
        "name": "Lucas Oliveira",
        "birth_date": "1999-05-10",
        "nationality": "Brazil",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://soccer365.ru/clubs/14455/&tab=squads"
@@ -575,7 +575,7 @@
        "name": "Selindjon Zholi",
        "birth_date": "1999-08-09",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku",
         "https://soccer365.ru/clubs/14455/&tab=squads"
@@ -594,7 +594,7 @@
        "name": "Klejdon Arbëri",
        "birth_date": "2001",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://en.wikipedia.org/wiki/KF_Oriku"
        ]
@@ -623,7 +623,7 @@
        "name": "Endri Goçi",
        "birth_date": "1998-10-10",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=240742",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -633,7 +633,7 @@
        "name": "Isiyaku Yusuf Nayara",
        "birth_date": "2002-08-29",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=802666"
        ]
@@ -642,7 +642,7 @@
        "name": "Abdoul Rachid Amoumane Inkad",
        "birth_date": "2002-05-13",
        "nationality": "Niger",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=808682",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -652,7 +652,7 @@
        "name": "Horgito Troksi",
        "birth_date": "2004-11-16",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=330955"
        ]
@@ -661,7 +661,7 @@
        "name": "Faycal Abdoulaye Seyni",
        "birth_date": "2003-01-01",
        "nationality": "Niger",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=814086",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -671,7 +671,7 @@
        "name": "Kevin Myslimi",
        "birth_date": "1996-07-09",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=237956",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -681,7 +681,7 @@
        "name": "Sodiq Ololade Atanda",
        "birth_date": "1993-08-26",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=242889"
        ]
@@ -690,7 +690,7 @@
        "name": "Ledjo Ukaj",
        "birth_date": "1994-09-08",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=222316",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -700,7 +700,7 @@
        "name": "Orgest Tanushi",
        "birth_date": "1997-12-28",
        "nationality": "Albania",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=302922",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -710,7 +710,7 @@
        "name": "Shaqir Jugu",
        "birth_date": "1999-09-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=240741"
        ]
@@ -719,7 +719,7 @@
        "name": "Daniel Momoh",
        "birth_date": "2002-03-15",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=793538"
        ]
@@ -728,7 +728,7 @@
        "name": "Ahmed Aminu",
        "birth_date": "2005-08-12",
        "nationality": "Nigeria",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=814096",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -738,7 +738,7 @@
        "name": "Eriol Alla",
        "birth_date": "2006-03-06",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=302986"
        ]
@@ -747,7 +747,7 @@
        "name": "Mikel Ferhati",
        "birth_date": "1994-12-28",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=238470",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -766,7 +766,7 @@
        "name": "Denis Mici",
        "birth_date": "1994-09-01",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=243428",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -776,7 +776,7 @@
        "name": "Marius Zena",
        "birth_date": "2004-08-21",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=305377"
        ]
@@ -785,7 +785,7 @@
        "name": "Arnold Rreshka",
        "birth_date": "1996-08-22",
        "nationality": "Albania",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=235505",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -795,7 +795,7 @@
        "name": "Effiong Ekemini Eyoh",
        "birth_date": "1996-07-12",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=310798"
        ]
@@ -804,7 +804,7 @@
        "name": "Erlind Qehaja",
        "birth_date": "2004-06-16",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=246585"
        ]
@@ -813,7 +813,7 @@
        "name": "Xhoel Xhindoli",
        "birth_date": "2006-02-10",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=307681"
        ]
@@ -822,7 +822,7 @@
        "name": "Fabjan Tartari",
        "birth_date": "2004-03-10",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=306916",
         "https://soccer365.ru/clubs/22346/&tab=squads"
@@ -832,7 +832,7 @@
        "name": "Alban Bica",
        "birth_date": "2005-11-10",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=307728"
        ]
@@ -841,7 +841,7 @@
        "name": "Erti Roca",
        "birth_date": "2006-09-13",
        "nationality": "Albania",
-       "position": "CMF",
+       "position": "?",
        "sources": [
         "https://fshf.org/garat?query=info&player_id=312100"
        ]

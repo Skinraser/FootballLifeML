@@ -8,7 +8,7 @@
     "Championship: 20 clubs in a West Group (database 'Indonesian Championship Group I') and an East Group ('Group II'), 10 each, the format since 2025/26 (PSSI/I-League decision; 2024/25 Liga 2 had 26 clubs in 3 groups). Group membership follows the 2026/27 draw.",
     "Group I (West): Persiku Kudus and PSIS Semarang move in from Group II (moved West in the draw); PSGC Ciamis is added (promoted from Liga Nusantara). FC Bekasi City is the same club as Adhyaksa FC Bekasi (renamed after a takeover). Sriwijaya FC and Persekat Tegal leave (relegated to Liga Nusantara, not in the database).",
     "Group II (East): de Red FC (formerly Dejan FC, moved to Surabaya) and RANS Nusantara FC are added (promoted from Liga Nusantara). Persipal Palu leaves (relegated to Liga Nusantara); Persiku Kudus and PSIS Semarang move to Group I. No club withdrew, so no fill-ins.",
-    "Squads of the three new clubs are their full Wikipedia squad lists (Sept./Oct. 2026). Players with a Wikipedia article have exact birth dates and positions from it. APPROXIMATE values: players without an article have birth year '2002' (a typical year for the squads' young local players; no published ages found) or '2005' for the three Persib Bandung loanees at PSGC (Faris Abdul Hafizh, Kevin Pasha, Athaya Zahran; Persib youth loans), and their position is the squad list's broad group mapped to GK / CB (defender) / CMF (midfielder) / CF (forward). This applies to: Darrell Ang, Aldi Imron Rosadi, Ghani Fatir, Zikri Ferdiansyah, Odilo Pinutusta, Dennish Diaz, Izmir Emirullah, Faris Abdul Hafizh, Darel Valentino, Adinda Suryatama, Muhammad Rokhmat, Kevin Pasha, Akmal Juanda, Athaya Zahran, Kaka Depriadi, Yofandani Pranata, Alsidqi Raffa, Surya Wardana, Muhammad Fikram, Gianda Fateh, Alvin Kurniawan, Bagus Cahaya, Rizky Dwi Nugraha, Ahmad Fahd, Fava Sheva, Riski Ramadhan, Giofani, Ruben Rafli, Ryanata Yoga, Keven Alleson, Muhammad Sadewa, Wisal El Burji, Atha Jabrani, Hattam Pratama, Rayhan Putra Bayu, Achmad Riyadi, Dimitri Lima, Umar Thoriq, Irwanto Bajo, Fajar Ali Syahbana, Danial El Zeno, Rical Vieri, Daniel Alfrido, Aqsa Aqyuba, Sultan Akbar, Davin Prasetiyo, Refan Nadief, Dandy Aryanto, Aswin, Ditea Dwi Cahya, Dirk Lukas Auri, Rendi Irawan, Alfharidz Shobirin, Bayu Setiawan, Iqbal Nugraha, Raya Sheva Pradana, Almaghfiru Inzaghi, Adrian Casvari, Racksa Surya.",
+    "Squads of the three new clubs are their full Wikipedia squad lists (Sept./Oct. 2026). Players with a Wikipedia article have exact birth dates and positions from it. APPROXIMATE values: players without an article have birth year '2002' (a typical year for the squads' young local players; no published ages found) or '2005' for the three Persib Bandung loanees at PSGC (Faris Abdul Hafizh, Kevin Pasha, Athaya Zahran; Persib youth loans), and their position is the squad list's broad group: group-only players are written DF/MF/FW and spread across the squad by the game on import. This applies to: Darrell Ang, Aldi Imron Rosadi, Ghani Fatir, Zikri Ferdiansyah, Odilo Pinutusta, Dennish Diaz, Izmir Emirullah, Faris Abdul Hafizh, Darel Valentino, Adinda Suryatama, Muhammad Rokhmat, Kevin Pasha, Akmal Juanda, Athaya Zahran, Kaka Depriadi, Yofandani Pranata, Alsidqi Raffa, Surya Wardana, Muhammad Fikram, Gianda Fateh, Alvin Kurniawan, Bagus Cahaya, Rizky Dwi Nugraha, Ahmad Fahd, Fava Sheva, Riski Ramadhan, Giofani, Ruben Rafli, Ryanata Yoga, Keven Alleson, Muhammad Sadewa, Wisal El Burji, Atha Jabrani, Hattam Pratama, Rayhan Putra Bayu, Achmad Riyadi, Dimitri Lima, Umar Thoriq, Irwanto Bajo, Fajar Ali Syahbana, Danial El Zeno, Rical Vieri, Daniel Alfrido, Aqsa Aqyuba, Sultan Akbar, Davin Prasetiyo, Refan Nadief, Dandy Aryanto, Aswin, Ditea Dwi Cahya, Dirk Lukas Auri, Rendi Irawan, Alfharidz Shobirin, Bayu Setiawan, Iqbal Nugraha, Raya Sheva Pradana, Almaghfiru Inzaghi, Adrian Casvari, Racksa Surya.",
     "RANS Nusantara: players from the earlier research no longer in the 2026/27 squad list were dropped (Dwi Kuswanto, Abdul Rahman Abanda, Tony Sucipto, Slamet Nurcahyono, Ruy Arianto, Sílvio Escobar, Rivaldi Bawuo). Amanhom Khamis is listed with South Sudan as on the squad list. Raufa Aghastya (PSGC) is a goalkeeper, corrected.",
     "Kits are taken from the Wikipedia infobox kit colours. No line-up club has fewer than 16 players, so no squad_additions."
   ],
@@ -231,7 +231,7 @@
               "name": "Darrell Ang",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -259,7 +259,7 @@
               "name": "Aldi Imron Rosadi",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -268,7 +268,7 @@
               "name": "Ghani Fatir",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -290,7 +290,7 @@
               "name": "Zikri Ferdiansyah",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -299,7 +299,7 @@
               "name": "Odilo Pinutusta",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -308,7 +308,7 @@
               "name": "Dennish Diaz",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -317,7 +317,7 @@
               "name": "Izmir Emirullah",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -326,7 +326,7 @@
               "name": "Faris Abdul Hafizh",
               "birth_date": "2005",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -335,7 +335,7 @@
               "name": "Darel Valentino",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -363,7 +363,7 @@
               "name": "Muhammad Rokhmat",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -372,7 +372,7 @@
               "name": "Kevin Pasha",
               "birth_date": "2005",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -381,7 +381,7 @@
               "name": "Akmal Juanda",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -390,7 +390,7 @@
               "name": "Athaya Zahran",
               "birth_date": "2005",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -399,7 +399,7 @@
               "name": "Kaka Depriadi",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -430,7 +430,7 @@
               "name": "Alsidqi Raffa",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -439,7 +439,7 @@
               "name": "Surya Wardana",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -448,7 +448,7 @@
               "name": "Muhammad Fikram",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -466,7 +466,7 @@
               "name": "Gianda Fateh",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -475,7 +475,7 @@
               "name": "Alvin Kurniawan",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -484,7 +484,7 @@
               "name": "Bagus Cahaya",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/PSGC_Ciamis"
               ]
@@ -589,7 +589,7 @@
               "name": "Rizky Dwi Nugraha",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -598,7 +598,7 @@
               "name": "Ahmad Fahd",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -607,7 +607,7 @@
               "name": "Fava Sheva",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -616,7 +616,7 @@
               "name": "Riski Ramadhan",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -635,7 +635,7 @@
               "name": "Giofani",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -677,7 +677,7 @@
               "name": "Ryanata Yoga",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -686,7 +686,7 @@
               "name": "Keven Alleson",
               "birth_date": "2002",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -695,7 +695,7 @@
               "name": "Muhammad Sadewa",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -724,7 +724,7 @@
               "name": "Wisal El Burji",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -733,7 +733,7 @@
               "name": "Atha Jabrani",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -752,7 +752,7 @@
               "name": "Hattam Pratama",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -761,7 +761,7 @@
               "name": "Rayhan Putra Bayu",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -783,7 +783,7 @@
               "name": "Achmad Riyadi",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -792,7 +792,7 @@
               "name": "Dimitri Lima",
               "birth_date": "2002",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -811,7 +811,7 @@
               "name": "Umar Thoriq",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -820,7 +820,7 @@
               "name": "Irwanto Bajo",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -848,7 +848,7 @@
               "name": "Danial El Zeno",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -887,7 +887,7 @@
               "name": "Rical Vieri",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/De_Red_F.C."
               ]
@@ -954,7 +954,7 @@
               "name": "Daniel Alfrido",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -963,7 +963,7 @@
               "name": "Aqsa Aqyuba",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -972,7 +972,7 @@
               "name": "Sultan Akbar",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -990,7 +990,7 @@
               "name": "Refan Nadief",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -999,7 +999,7 @@
               "name": "Dandy Aryanto",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1008,7 +1008,7 @@
               "name": "Aswin",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1026,7 +1026,7 @@
               "name": "Dirk Lukas Auri",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1049,7 +1049,7 @@
               "name": "Rendi Irawan",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1088,7 +1088,7 @@
               "name": "Alfharidz Shobirin",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1130,7 +1130,7 @@
               "name": "Bayu Setiawan",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1139,7 +1139,7 @@
               "name": "Iqbal Nugraha",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1148,7 +1148,7 @@
               "name": "Raya Sheva Pradana",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1157,7 +1157,7 @@
               "name": "Almaghfiru Inzaghi",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]
@@ -1198,7 +1198,7 @@
               "name": "Racksa Surya",
               "birth_date": "2002",
               "nationality": "Indonesia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/RANS_Nusantara_F.C."
               ]

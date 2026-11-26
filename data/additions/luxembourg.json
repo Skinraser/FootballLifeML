@@ -6,8 +6,8 @@
     "Level 3 (1. Division, two series) is not in the database, so it was skipped.",
     "National Division: 16 clubs (16 in every season 2022/23-2026/27). 2026/27 as started: promoted Etzella Ettelbruck, US Rumelange (top two of the 2025/26 Division of Honour), Wiltz 71 and Résidence Walferdange (play-off winners) move in from the database's Division of Honour; relegated Union Titus Pétange, Rodange 91, Jeunesse Canach, Mamer 32 move to the Division of Honour. No fill-ins.",
     "Division of Honour: 16 clubs (16 every recent season). Alisontia Steinsel (16th) and Schifflange 95 (15th) were relegated to the 1. Division (not in the database). New clubs: FC Avenir Beggen and Union Remich/Bous (URB), the two 1. Division series champions.",
-    "Avenir Beggen: 14 players with real birth dates from Sofascore summaries; 20 more from the club site's 'Saison 2025/2026' first-team page (not yet updated for 2026/27, so a few may have left) added with approximate birth year 2002 and placeholder nationality Luxembourg; positions from the site's line groups (defenders entered as CB).",
-    "Union Remich/Bous: only 12 players found (Sofascore summaries); only Sanel Ibrahimović has a real birth date. The other 11 (Faladé, Beaucal, Kops, Battaglia, Meris and Din Dervisevic, Gonzalez, Ferro, Kartheiser, Aalala, Komes) have approximate birth year 2000, placeholder nationality Luxembourg and placeholder position CMF; the club has no confirmed goalkeeper. No fuller squad could be found (club/FLF pages not reachable) - thin squad warning accepted.",
+    "Avenir Beggen: 14 players with real birth dates from Sofascore summaries; 20 more from the club site's 'Saison 2025/2026' first-team page (not yet updated for 2026/27, so a few may have left) added with approximate birth year 2002 and placeholder nationality Luxembourg; positions from the site's line groups, and for the Sofascore players Sofascore's D/M/F, written DF, MF or FW (group only; the game spreads them across the squad on import).",
+    "Union Remich/Bous: only 12 players found (Sofascore summaries); only Sanel Ibrahimović has a real birth date. The other 11 (Faladé, Beaucal, Kops, Battaglia, Meris and Din Dervisevic, Gonzalez, Ferro, Kartheiser, Aalala, Komes) have approximate birth year 2000, placeholder nationality Luxembourg and position \"?\" (unknown, spread over what the squad lacks); the club has no confirmed goalkeeper. No fuller squad could be found (club/FLF pages not reachable) - thin squad warning accepted.",
     "All database line-up clubs have 25+ players, so no squad top-ups were needed.",
     "Sources for line-ups: Wikipedia 2026-27 National Division and Division of Honour pages, 2025-26 Division of Honour final table, LiveFoot Promotion d'Honneur matchday 1 (Avenir Beggen v FC Luxembourg City, 16 Aug 2026). soccer365.ru not reachable via search; Sofascore/Playmakerstats not fetchable directly (403).",
     "2026-10-27: at the user's request, 10 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -254,7 +254,7 @@
               "name": "Junior Sessegnon Lavri",
               "birth_date": "2004-02-19",
               "nationality": "France",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -263,7 +263,7 @@
               "name": "Paulo Rafael Ribeiro",
               "birth_date": "2005-10-02",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -272,7 +272,7 @@
               "name": "Marc Kérian Etoundi",
               "birth_date": "1999-07-14",
               "nationality": "France",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -281,7 +281,7 @@
               "name": "Bryan Fernandes",
               "birth_date": "2004-09-26",
               "nationality": "Luxembourg",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -290,7 +290,7 @@
               "name": "Decio Crufé",
               "birth_date": "2008-07-11",
               "nationality": "Luxembourg",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -299,7 +299,7 @@
               "name": "Ousmane Balde",
               "birth_date": "1989-12-30",
               "nationality": "Guinea",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -308,7 +308,7 @@
               "name": "Robin Moreira",
               "birth_date": "2000-04-04",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -317,7 +317,7 @@
               "name": "Yannick Medjo Mvondo",
               "birth_date": "2007-07-13",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -326,7 +326,7 @@
               "name": "Dylan Olivieri",
               "birth_date": "1996-06-01",
               "nationality": "France",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -335,7 +335,7 @@
               "name": "Alan Laugier",
               "birth_date": "2005-02-01",
               "nationality": "France",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -344,7 +344,7 @@
               "name": "Rabbi Figueira",
               "birth_date": "1997-04-08",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -353,7 +353,7 @@
               "name": "Giovanni Baretto",
               "birth_date": "2004-07-07",
               "nationality": "Cape Verde",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -362,7 +362,7 @@
               "name": "Matteo Steiger",
               "birth_date": "2003-03-01",
               "nationality": "France",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -371,7 +371,7 @@
               "name": "Toma Vujovic",
               "birth_date": "2004-08-31",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/avenir-beggen/5380"
               ]
@@ -407,7 +407,7 @@
               "name": "Marlon Rock",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -416,7 +416,7 @@
               "name": "Maksym Khudoliy",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -425,7 +425,7 @@
               "name": "Yassine Ammar",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -434,7 +434,7 @@
               "name": "Mohammed Guenoun",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -443,7 +443,7 @@
               "name": "Baptiste Pierre Fousse",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -452,7 +452,7 @@
               "name": "Luca Corbeau",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -461,7 +461,7 @@
               "name": "Maxime Poussard",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -470,7 +470,7 @@
               "name": "Florell Ndebeka",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -479,7 +479,7 @@
               "name": "Yoan Daleba",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -488,7 +488,7 @@
               "name": "Borhan Benhara",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -497,7 +497,7 @@
               "name": "Luca Centrone",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -506,7 +506,7 @@
               "name": "Enzo Episcopo",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -515,7 +515,7 @@
               "name": "Dane Ribeiro Faria",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -524,7 +524,7 @@
               "name": "Théo Scholer",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -533,7 +533,7 @@
               "name": "Matteo Akers",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -542,7 +542,7 @@
               "name": "Jean-Zacharia Weber",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -551,7 +551,7 @@
               "name": "Yannick Troncao",
               "birth_date": "2002",
               "nationality": "Luxembourg",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.wichtelweb.net/eischt-ekipp/"
               ]
@@ -580,7 +580,7 @@
               "name": "Marianel Faladé",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -589,7 +589,7 @@
               "name": "Daryl Beaucal",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -598,7 +598,7 @@
               "name": "Scott Kops",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -607,7 +607,7 @@
               "name": "Thomas Battaglia",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -616,7 +616,7 @@
               "name": "Meris Dervisevic",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -625,7 +625,7 @@
               "name": "Din Dervisevic",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -634,7 +634,7 @@
               "name": "Fabien Gonzalez",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -643,7 +643,7 @@
               "name": "Pedro Ferro",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -652,7 +652,7 @@
               "name": "Ken Kartheiser",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -661,7 +661,7 @@
               "name": "Rayane Aalala",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]
@@ -670,7 +670,7 @@
               "name": "Max Komes",
               "birth_date": "2000",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.sofascore.com/football/team/union-remichbous/180410"
               ]

@@ -7,7 +7,7 @@
     "Clubs out: Bikita Minerals, GreenFuel, Kwekwe United and Yadah were relegated to Division One after 2025 (Division One is regional and not in the database, so to_league is null). Clubs in: Hardrock FC (Central Region), Agama FC (Northern Region), Bulawayo Chiefs FC (Southern Region) and FC Hunters (Eastern Region), all champions of their 2025 Division One regions. None of them is in the database, so they are new clubs.",
     "Mid-season events ignored per the rules: Triangle United and TelOne were relegated with games to spare in October 2026; FC Hunters had an ownership dispute (franchise sale to N’ombeyawora, partnership with Cuthbert Chitima) before the season but played the season as FC Hunters.",
     "Squads of the four new clubs are thin: no published squad list was reachable (the Herald, Chronicle, H-Metro and similar sites block automated access; soccer365, FotMob/Sofascore have no 2026 squads for them). Players were collected from Soccer24 and NewZimbabwe signing news, match reports, PSL suspension lists and scorer charts during the 2026 season. Hardrock 26, Bulawayo Chiefs 13, FC Hunters 11, Agama FC 5. Agama’s 2025 Division One award nominees (Alec Chiombe, Grey Kufandada, Wilson Brown, Alex Zimunhu) were left out because nothing confirms them in the 2026 squad.",
-    "Approximate values: every birth date given as a bare year is approximate. 1999 is a placeholder for the squad’s typical year where no age was published; Yekisizwe Khumalo 2004 is from his stated age (22 in June 2026). Exact dates come from Wikipedia (Prince Dube, Gerald Takwara, Thubelihle Mavuso, Martin Mapisa, Praise Tonha, Denver Mukamba) or, for Kelapile Ndlovu, from the database player at Tafic FC, which the source names as his previous club. Positions marked CMF are placeholders unless the source names the role (goalkeepers Mateyaunga and Mapisa, strikers Navaya, Dube, Khumalo, Gwara, Ncube, Chirima, Chissele; defenders Takwara, Masaza, Ndlovu; midfielders Madzungu, Mukamba, Tonha, Hamuyela, Domingos). Nationality is Zimbabwe unless the source says otherwise (Ellie Ilunga and Allan Tostao may be foreign; not confirmed).",
+    "Approximate values: every birth date given as a bare year is approximate. 1999 is a placeholder for the squad’s typical year where no age was published; Yekisizwe Khumalo 2004 is from his stated age (22 in June 2026). Exact dates come from Wikipedia (Prince Dube, Gerald Takwara, Thubelihle Mavuso, Martin Mapisa, Praise Tonha, Denver Mukamba) or, for Kelapile Ndlovu, from the database player at Tafic FC, which the source names as his previous club. Positions are group-only, so group-only players are written DF/MF/FW and spread across the squad by the game on import: MF where nothing is known, otherwise the group the source names (goalkeepers Mateyaunga and Mapisa, strikers Navaya, Dube, Khumalo, Gwara, Ncube, Chirima, Chissele; defenders Takwara, Masaza, Ndlovu; midfielders Madzungu, Mukamba, Tonha, Hamuyela, Domingos). Nationality is Zimbabwe unless the source says otherwise (Ellie Ilunga and Allan Tostao may be foreign; not confirmed).",
     "Same-name players already in the database, NOT given the database birth date because no source confirms they are the same person (all likely are; the reviewer can link them instead): Washington Navaya (1998-04-29, free agent), Wilfred Madzungu (2001-09-28), Tinashe Mashaireni (2002-07-09), Nigel Matinha (2000-11-04), Misheck Ngwenya (1998-12-15), Edward Musena (2004-03-30), Marshall Gavaza (1998-07-07), Shelton Sibanda (1993-12-16), Tonderai Mateyaunga (1993-12-27), Donald Mudadi (1996-06-02), Xolani Ndlovu (two in the database), Neliswa Dlamini (2002-12-28), Sambulo Simelane (2001-06-07), Munashe Bamara (1999-05-24, Triangle United), Tinashe Balakasi (1991-05-13), Siphephelo Philiso (2003-11-11), Tatenda Tavengwa (1997-03-29, Kruger Utd), Davison Marowa (1997-07-27, CAPS United), Emmanuel Zinyama (1999-02-02), Zibusiso Dambo (1992-06-02), Panashe Shoko (2000-09-16), Kelly Shiyandindi (1999-03-29), Melikhaya Ncube (1997-09-23), Clive Rupiya (1997-07-17), Brian Muza (1997-03-12). Prince Dube (database: Young Africans), Gerald Takwara (Al-Ittihad Misurata), Thubelihle Mavuso, Martin Mapisa (database spells him Martín), Praise Tonha, Denver Mukamba and Kelapile Ndlovu carry their confirmed dates, so the import recognises them.",
     "Left out on purpose: Junior Makunike (signed by Hardrock in January but at Chicken Inn by September), Mongameli Tshuma (joins Hardrock only from 1 January 2027), Nickson Nyasulu (went to Scottland), Knox Mtizwa (only in talks with Hunters).",
     "2026-10-27: at the user's request, 37 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -141,7 +141,7 @@
               "name": "Washington Navaya",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/08/01/washington-navaya-hits-14-goal-mark-as-hardrock-close-gap-on-scottland",
                 "https://www.soccer24.co.zw/2026/07/23/prince-dube-on-target-in-hardrock-win-over-agama-as-hunters-stun-caps-united"
@@ -151,7 +151,7 @@
               "name": "Prince Dube",
               "birth_date": "1997-02-17",
               "nationality": "Zimbabwe",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/05/hardrock-and-caps-united-share-spoils-in-six-goal-thriller-as-dynamos-thrash-agama",
                 "https://www.soccer24.co.zw/2026/07/23/prince-dube-on-target-in-hardrock-win-over-agama-as-hunters-stun-caps-united",
@@ -162,7 +162,7 @@
               "name": "Wilfred Madzungu",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings",
                 "https://www.soccer24.co.zw/2026/07/05/hardrock-and-caps-united-share-spoils-in-six-goal-thriller-as-dynamos-thrash-agama",
@@ -174,7 +174,7 @@
               "name": "Tinashe Mashaireni",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings",
                 "https://www.soccer24.co.zw/2026/07/09/castle-lager-psl-top-scorers-chart-after-matchday-21"
@@ -184,7 +184,7 @@
               "name": "Nigel Matinha",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings",
                 "https://www.soccer24.co.zw/2026/07/02/eleven-players-suspended-for-castle-lager-premier-soccer-league-matchday-21"
@@ -194,7 +194,7 @@
               "name": "Misheck Ngwenya",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings",
                 "https://www.soccer24.co.zw/2026/07/09/seven-players-suspended-for-castle-lager-psl-matchday-22"
@@ -204,7 +204,7 @@
               "name": "Edward Musena",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -213,7 +213,7 @@
               "name": "Marshall Gavaza",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -222,7 +222,7 @@
               "name": "Samuel Makava",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings",
                 "https://www.soccer24.co.zw/2026/06/07/hardrock-back-on-top-after-beating-simba-as-caps-united-climb-to-third"
@@ -232,7 +232,7 @@
               "name": "Elton Sibanda",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -241,7 +241,7 @@
               "name": "Oncemore Uriri",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -250,7 +250,7 @@
               "name": "Prince Gwetu",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -259,7 +259,7 @@
               "name": "Shelton Sibanda",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/08/hardrock-fc-announce-eleven-new-signings"
               ]
@@ -277,7 +277,7 @@
               "name": "Boid Mutukure",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/10/hardrock-fc-continue-shopping-spree-with-five-more-signings1"
               ]
@@ -286,7 +286,7 @@
               "name": "Donald Mudadi",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/10/hardrock-fc-continue-shopping-spree-with-five-more-signings1",
                 "https://www.soccer24.co.zw/2026/09/05/harare-derby-between-caps-united-and-dynamos-ends-in-stalemate-as-hardrock-close-gap-on-scottland"
@@ -296,7 +296,7 @@
               "name": "Xolani Ndlovu",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/01/10/hardrock-fc-continue-shopping-spree-with-five-more-signings1"
               ]
@@ -319,7 +319,7 @@
               "name": "Yekisizwe Khumalo",
               "birth_date": "2004",
               "nationality": "Eswatini",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/05/hardrock-fc-strengthen-squad-with-another-eswatini-duo"
               ]
@@ -328,7 +328,7 @@
               "name": "Neliswa Dlamini",
               "birth_date": "1999",
               "nationality": "Eswatini",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/05/hardrock-fc-strengthen-squad-with-another-eswatini-duo",
                 "https://www.soccer24.co.zw/2026/08/30/caps-united-hardrock-through-to-munhumutapa-challenge-cup-quarter-finals-as-all-eight-teams-are-confirmed",
@@ -339,7 +339,7 @@
               "name": "Sambulo Simelane",
               "birth_date": "1999",
               "nationality": "Eswatini",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/05/hardrock-fc-strengthen-squad-with-another-eswatini-duo",
                 "https://www.soccer24.co.zw/2026/09/05/harare-derby-between-caps-united-and-dynamos-ends-in-stalemate-as-hardrock-close-gap-on-scottland"
@@ -349,7 +349,7 @@
               "name": "Gerald Takwara",
               "birth_date": "1994-10-29",
               "nationality": "Zimbabwe",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/05/hardrock-and-caps-united-share-spoils-in-six-goal-thriller-as-dynamos-thrash-agama",
                 "https://www.soccer24.co.zw/2026/10/25/triangle-united-telone-relegated-from-castle-lager-psl-as-hardrock-inches-closer-to-title",
@@ -361,7 +361,7 @@
               "name": "Munashe Bamara",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/10/25/triangle-united-telone-relegated-from-castle-lager-psl-as-hardrock-inches-closer-to-title",
                 "https://www.newzimbabwe.com/hardrock-close-to-clinching-psl-title-following-mwos-win/",
@@ -383,7 +383,7 @@
               "name": "Last Nyilenda",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/09/05/harare-derby-between-caps-united-and-dynamos-ends-in-stalemate-as-hardrock-close-gap-on-scottland"
               ]
@@ -392,7 +392,7 @@
               "name": "Allan Tostao",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/21/1castle-lager-psl-matchday-24-nine-players-suspended-as-highlanders-scottland-miss-key-stars"
               ]
@@ -413,7 +413,7 @@
               "name": "Tinashe Balakasi",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/05/16/hardrock-move-to-the-top-of-the-table-as-caps-united-drop-points-at-simba"
               ]
@@ -422,7 +422,7 @@
               "name": "Siphephelo Philiso",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/26/ten-players-suspended-for-castle-lager-psl-matchday-20"
               ]
@@ -431,7 +431,7 @@
               "name": "Bernard Leeroy Chipanera",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/09/seven-players-suspended-for-castle-lager-psl-matchday-22"
               ]
@@ -440,7 +440,7 @@
               "name": "Tatenda Tavengwa",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/21/1castle-lager-psl-matchday-24-nine-players-suspended-as-highlanders-scottland-miss-key-stars"
               ]
@@ -449,7 +449,7 @@
               "name": "Christopher Petros",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/30/seven-players-suspended-for-castle-lager-psl-matchday-26"
               ]
@@ -606,7 +606,7 @@
               "name": "Zibusiso Dambo",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/03/08/hardrock-scottland-share-spoils-as-benjani-mwaruwari-secures-a-draw-in-first-league-match-for-highlanders"
               ]
@@ -615,7 +615,7 @@
               "name": "Anesu Saiti",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/03/22/khama-billiat-fires-brace-for-scottland-again-as-agama-picks-first-point-in-top-flight-league",
                 "https://www.soccer24.co.zw/2026/06/14/knowledge-musona-brace-fires-scottland-to-victory-over-hardrock-as-highlanders-complete-comeback-win"
@@ -625,7 +625,7 @@
               "name": "Panashe Ryan Shoko",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/05/02/hardrock-thrash-hunters-to-register-biggest-win-of-the-season-so-far-as-bulawayo-chiefs-edge-caps-united",
                 "https://www.soccer24.co.zw/2026/07/02/eleven-players-suspended-for-castle-lager-premier-soccer-league-matchday-21"
@@ -635,7 +635,7 @@
               "name": "Kelly Shiyandindi",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/26/ten-players-suspended-for-castle-lager-psl-matchday-20"
               ]
@@ -644,7 +644,7 @@
               "name": "Godswill Jim Gwara",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/09/castle-lager-psl-top-scorers-chart-after-matchday-21",
                 "https://www.soccer24.co.zw/2026/07/29/castle-lager-premier-soccer-league-top-goalscorers-chart-after-matchday-25"
@@ -654,7 +654,7 @@
               "name": "Melikhaya Ncube",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/29/castle-lager-premier-soccer-league-top-goalscorers-chart-after-matchday-25"
               ]
@@ -663,7 +663,7 @@
               "name": "Jameson Masaza",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/18/list-of-players-suspended-for-castle-lager-psl-m19"
               ]
@@ -672,7 +672,7 @@
               "name": "Clive Junior Rupiya",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/02/eleven-players-suspended-for-castle-lager-premier-soccer-league-matchday-21"
               ]
@@ -681,7 +681,7 @@
               "name": "Brian Muza",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/16/nine-players-suspended-for-castle-lager-psl-matchday-23"
               ]
@@ -690,7 +690,7 @@
               "name": "Kelapile Ndlovu",
               "birth_date": "1996-07-20",
               "nationality": "Botswana",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/19/bulawayo-chiefs-sign-four-foreigners-including-three-players-from-angola"
               ]
@@ -699,7 +699,7 @@
               "name": "Goncalves Domingos Chissele",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/19/bulawayo-chiefs-sign-four-foreigners-including-three-players-from-angola"
               ]
@@ -717,7 +717,7 @@
               "name": "Andre Jose Domingos",
               "birth_date": "1999",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/19/bulawayo-chiefs-sign-four-foreigners-including-three-players-from-angola"
               ]
@@ -810,7 +810,7 @@
               "name": "Ellie Ilunga",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/05/02/hardrock-thrash-hunters-to-register-biggest-win-of-the-season-so-far-as-bulawayo-chiefs-edge-caps-united",
                 "https://www.soccer24.co.zw/2026/06/01/benjani-makes-brutal-assessment-despite-highlanders-win-over-hunters"
@@ -820,7 +820,7 @@
               "name": "Praise Tonha",
               "birth_date": "1995-03-29",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/06/26/ten-players-suspended-for-castle-lager-psl-matchday-20",
                 "https://en.wikipedia.org/wiki/Praise_Tonha"
@@ -830,7 +830,7 @@
               "name": "Davison Marowa",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/21/1castle-lager-psl-matchday-24-nine-players-suspended-as-highlanders-scottland-miss-key-stars"
               ]
@@ -839,7 +839,7 @@
               "name": "Godfrey Dabgwa",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/23/prince-dube-on-target-in-hardrock-win-over-agama-as-hunters-stun-caps-united"
               ]
@@ -848,7 +848,7 @@
               "name": "Tadiwanashe Huni",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.newzimbabwe.com/caps-united-and-fc-hunters-share-spoils-as-scottland-stalemate-with-bulawayo-chiefs/",
                 "https://www.soccer24.co.zw/2026/09/02/ten-players-suspended-for-castle-lager-psl-matchday-28-as-dynamos-are-affected-ahead-of-harare-derby-against-caps-united",
@@ -859,7 +859,7 @@
               "name": "Vusumuzi Ngwenya",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/09/02/ten-players-suspended-for-castle-lager-psl-matchday-28-as-dynamos-are-affected-ahead-of-harare-derby-against-caps-united"
               ]
@@ -868,7 +868,7 @@
               "name": "Junior Meya",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/08/20/ten-players-suspended-for-castle-lager-psl-matchday-27"
               ]
@@ -877,7 +877,7 @@
               "name": "Oden Sira",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/09/13/defending-champions-dynamos-crash-out-of-chibuku-super-cup-as-highlanders-book-semifinal-spot"
               ]
@@ -886,7 +886,7 @@
               "name": "Denver Mukamba",
               "birth_date": "1992-12-21",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://www.soccer24.co.zw/2026/02/25/denver-mukamba-finds-new-home-after-leaving-dynamos",
@@ -898,7 +898,7 @@
               "name": "Munyaradzi Chirima",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/09/castle-lager-psl-top-scorers-chart-after-matchday-21"
               ]
@@ -907,7 +907,7 @@
               "name": "Emmanuel Zinyama",
               "birth_date": "1999",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccer24.co.zw/2026/07/16/nine-players-suspended-for-castle-lager-psl-matchday-23"
               ]

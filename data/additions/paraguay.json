@@ -9,7 +9,7 @@
     "Level 3 'Paraguay Primera B Metropolitana' (Primera División B): size decision 17. Seasons looked at: 2022 17, 2023 17, 2024 18, 2025 18, 2026 17. The count varies with how many metropolitan clubs drop from the Intermedia; no club withdrew or was excluded in 2026 and no place stayed vacant, and the 2026 Copa Paraguay also lists 17 Primera B clubs, so 17 was taken as this season's normal size and no fill-in was made. If 18 is preferred, the fill-in would be General Caballero ZC (3rd in the 2025 Primera División C, the best club not promoted).",
     "Primera B 2026 in: River Plate (from the Intermedia), 1° de Marzo (Fernando de la Mora; 2025 Primera C champion) and 12 de Octubre SD (Santo Domingo, Asunción; Primera C runner-up) - both new clubs. Out: 3 de Noviembre and Benjamín Aceval (promoted to the Intermedia), Fulgencio Yegros and General Díaz (relegated to the Primera C, not in the database).",
     "Squads come from BeSoccer (team squad page plus each player's profile, with full name and birth date), 2026 season (Copa Paraguay / league). Player names are first given name + first surname; where the database already has the player (same birth date) its spelling was used (Guido Ibañez, José Ayala Pacheco, Dario Bordón).",
-    "Approximate values: Federico González (1° de Marzo, Argentina) has no birth date or position on BeSoccer: birth_date '2002' is the squad's typical year and CMF a placeholder. Positions given as only 'DEF' / 'CEN' / 'DEL' on BeSoccer were mapped to CB / CMF / CF.",
+    "Approximate values: Federico González (1° de Marzo, Argentina) has no birth date or position on BeSoccer: birth_date '2002' is the squad's typical year and his position is '?' (unknown, spread over what the squad lacks on import). Positions given as only 'DEF' / 'CEN' / 'DEL' on BeSoccer (no field position on the profile) are group-only: they are written DF/MF/FW and spread across the squad by the game on import.",
     "12 de Octubre SD: only 13 players. BeSoccer's 2026 squad lists 18, but five are shown elsewhere now on their own profiles (Cristian Mina - Guatemala, Patricio Medina and Máximo Campaña - Resistencia, Juan Diego Nieva - Tacuary, Mario Giménez - Humaitá) and were left out; no other 2026 squad list or match sheets were found.",
     "Left out of 1° de Marzo: Matías Medina (on the 1° de Marzo squad page, but his profile shows Benjamín Aceval). Pablo Benítez (1998-06-11) appears on both the Olimpia de Itá and Sportivo Iteño pages; his latest 2026 match (August) is for Sportivo Iteño, so he is listed there. Ángel Palacios (on the Presidente Hayes page, profile shows Humaitá) left out.",
     "Roberto Cantero (Olimpia de Itá) is listed by BeSoccer with birth date 2000-01-28; the database has a Roberto Cantero born 2002-10-16 at Presidente Hayes. They may be the same person with a wrong date on one side; check on review.",
@@ -613,7 +613,7 @@
               "name": "Federico González",
               "birth_date": "2002",
               "nationality": "Argentina",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://es.besoccer.com/jugador/f-gonzalez-3845441",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -644,7 +644,7 @@
               "name": "Andrés Pérez",
               "birth_date": "2001-02-16",
               "nationality": "Colombia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://es.besoccer.com/jugador/andres-perez-3463381",
@@ -668,7 +668,7 @@
               "name": "Rodrigo Arce",
               "birth_date": "2003-03-19",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/r-arce-3845438",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -678,7 +678,7 @@
               "name": "Francisco Lezcano",
               "birth_date": "2004-04-15",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-lezcano-3845442",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -688,7 +688,7 @@
               "name": "Lucas Caballero",
               "birth_date": "2009-08-17",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/l-caballero-3858724",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -698,7 +698,7 @@
               "name": "Francisco Sosa",
               "birth_date": "2003-06-08",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-sosa-3858726",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -708,7 +708,7 @@
               "name": "Sebastián Rojas",
               "birth_date": "2008-06-27",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/s-rojas-3858728",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -730,7 +730,7 @@
               "name": "Lucas Maciel",
               "birth_date": "2001-09-27",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/lucas-candia-3227279",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -766,7 +766,7 @@
               "name": "Alejandro Benítez",
               "birth_date": "2004-04-27",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/a-benitez-3845439",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -776,7 +776,7 @@
               "name": "Andrés Castillo",
               "birth_date": "2002-05-22",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/a-castillo-3845440",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -786,7 +786,7 @@
               "name": "Guimel Areco",
               "birth_date": "2003-07-23",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/g-areco-3845444",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -796,7 +796,7 @@
               "name": "Franco Ortega",
               "birth_date": "2010-04-21",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-ortega-3845445",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -806,7 +806,7 @@
               "name": "Willian Villalba",
               "birth_date": "2003-04-04",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/w-villalba-3845447",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -816,7 +816,7 @@
               "name": "Leonardo Rodríguez",
               "birth_date": "2006-01-07",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/l-rodriguez-3858727",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -852,7 +852,7 @@
               "name": "Fernando Ramos",
               "birth_date": "2004-04-20",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "height": 174,
               "sources": [
                 "https://es.besoccer.com/jugador/f-ramos-3845443",
@@ -863,7 +863,7 @@
               "name": "Josías Ortigoza",
               "birth_date": "2005-10-09",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/j-ortigoza-3845446",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -873,7 +873,7 @@
               "name": "Mario Quintana",
               "birth_date": "2004-12-15",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/a-quintana-3845448",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -883,7 +883,7 @@
               "name": "Isabelino Fernández",
               "birth_date": "2007-05-24",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/i-fernandez-3858725",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -893,7 +893,7 @@
               "name": "Jonatan Villarta",
               "birth_date": "2007-03-31",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/j-villarta-3828180",
                 "https://es.besoccer.com/equipo/plantilla/1-de-marzo"
@@ -946,7 +946,7 @@
               "name": "Nelson Riquelme",
               "birth_date": "2000-02-07",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/n-riquelme-3831242",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -956,7 +956,7 @@
               "name": "Rodrigo Morel",
               "birth_date": "1990-04-20",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/r-morel-3831248",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -966,7 +966,7 @@
               "name": "Christian Ramos",
               "birth_date": "1997-04-14",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/c-ramos-3831249",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -989,7 +989,7 @@
               "name": "Rodrigo Ibarra",
               "birth_date": "2002-06-14",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/r-ibarra-3831247",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -1029,7 +1029,7 @@
               "name": "Youris Palacios",
               "birth_date": "2004-02-07",
               "nationality": "Colombia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/y-palacios-3831241",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -1039,7 +1039,7 @@
               "name": "Elías Bogado",
               "birth_date": "1998-04-16",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/e-bogado-3831245",
                 "https://es.besoccer.com/equipo/plantilla/12-octubre-santo-domingo"
@@ -1172,7 +1172,7 @@
               "name": "Diego Cuellar",
               "birth_date": "2004-03-24",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/d-cuellar-3488786",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1182,7 +1182,7 @@
               "name": "Tobías Rodríguez",
               "birth_date": "2007-06-10",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/t-rodriguez-3843810",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1192,7 +1192,7 @@
               "name": "César Zárate",
               "birth_date": "2001-03-06",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/c-zarate-3843811",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1202,7 +1202,7 @@
               "name": "Fabián Bogado",
               "birth_date": "2004-06-02",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-bogado-3843813",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1212,7 +1212,7 @@
               "name": "Marcelo Ríos",
               "birth_date": "2004-02-17",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://es.besoccer.com/jugador/m-rios-3687265",
@@ -1223,7 +1223,7 @@
               "name": "Roney Cabrera",
               "birth_date": "2004-08-09",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/r-cabrera-3843808",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1233,7 +1233,7 @@
               "name": "Marcos Mendoza",
               "birth_date": "2002-12-16",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/m-mendoza-3843809",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1243,7 +1243,7 @@
               "name": "Jesús Gaona",
               "birth_date": "2006-02-28",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/j-gaona-3843814",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1263,7 +1263,7 @@
               "name": "Alan Haiffuch",
               "birth_date": "2011-02-28",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/a-haiffuch-3843815",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1273,7 +1273,7 @@
               "name": "Enzo Legüizamón",
               "birth_date": "2009-04-27",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/e-leguizamon-3843816",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1283,7 +1283,7 @@
               "name": "Accel Martínez",
               "birth_date": "1995-10-22",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/a-martinez-3843817",
                 "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
@@ -1324,7 +1324,7 @@
               "name": "Jorge Ariza",
               "birth_date": "2002-02-23",
               "nationality": "Colombia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/j-ariza-3828225",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1334,7 +1334,7 @@
               "name": "Brandon Rodríguez",
               "birth_date": "2005-06-26",
               "nationality": "Argentina",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/b-rodriguez-3828230",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1344,7 +1344,7 @@
               "name": "Orlando González",
               "birth_date": "2008-01-28",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/o-gonzalez-3828235",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1387,7 +1387,7 @@
               "name": "Fabricio Calonga",
               "birth_date": "2007-08-31",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-calonga-3828234",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1397,7 +1397,7 @@
               "name": "Franco Merigo",
               "birth_date": "1994-10-14",
               "nationality": "Argentina",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-merigo-3828236",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1407,7 +1407,7 @@
               "name": "Julián Vargas",
               "birth_date": "2004-11-17",
               "nationality": "Chile",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/j-vargas-3828237",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1417,7 +1417,7 @@
               "name": "Antonio Silva",
               "birth_date": "2004-12-23",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/a-silva-3828231",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1427,7 +1427,7 @@
               "name": "Edmilson Vega",
               "birth_date": "2005-11-28",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/e-vega-3828232",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1437,7 +1437,7 @@
               "name": "Aron Caballero",
               "birth_date": "2008-10-03",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/a-caballero-3828233",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1447,7 +1447,7 @@
               "name": "Kenshi Watanabe",
               "birth_date": "2007-03-23",
               "nationality": "Argentina",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/k-watanabe-3828238",
                 "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
@@ -1496,7 +1496,7 @@
               "name": "Pablo Benítez",
               "birth_date": "1998-06-11",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/p-benitez-3843812",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1506,7 +1506,7 @@
               "name": "Valentín Sánchez",
               "birth_date": "2005-03-03",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/v-sanchez-3828128",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1516,7 +1516,7 @@
               "name": "Christian Sánchez",
               "birth_date": "2003-05-07",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/c-sanchez-3828129",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1526,7 +1526,7 @@
               "name": "Matías López",
               "birth_date": "1999-08-08",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/m-lopez-3857962",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1536,7 +1536,7 @@
               "name": "Guillermo Mereles",
               "birth_date": "1999-06-04",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/g-mereles-3828125",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1546,7 +1546,7 @@
               "name": "Leandro Pereira",
               "birth_date": "2008-08-26",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/l-pereira-3828126",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1556,7 +1556,7 @@
               "name": "Marcelo Jara",
               "birth_date": "2007-08-07",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/m-jara-3828130",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1566,7 +1566,7 @@
               "name": "Alan Miranda",
               "birth_date": "2009-09-21",
               "nationality": "Paraguay",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/a-miranda-3828131",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1576,7 +1576,7 @@
               "name": "Willian Almada",
               "birth_date": "2004-08-28",
               "nationality": "Argentina",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/w-almada-3858537",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1586,7 +1586,7 @@
               "name": "Franco Barrios",
               "birth_date": "2005-07-06",
               "nationality": "Argentina",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.besoccer.com/jugador/f-barrios-3883428",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1652,7 +1652,7 @@
               "name": "Elías Gaona",
               "birth_date": "2001-03-26",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/e-gaona-3828124",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1662,7 +1662,7 @@
               "name": "Enzo Rufinelli",
               "birth_date": "2003-10-11",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/e-rufinelli-3828127",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1672,7 +1672,7 @@
               "name": "Isaías Quintana",
               "birth_date": "2003-03-02",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/i-quintana-3828132",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1682,7 +1682,7 @@
               "name": "Giovanni Espínola",
               "birth_date": "2008-09-12",
               "nationality": "Paraguay",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://es.besoccer.com/jugador/g-espinola-3858538",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1717,7 +1717,7 @@
               "name": "Wilson Acosta",
               "birth_date": "2004-12-01",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/w-acosta-3828122",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1727,7 +1727,7 @@
               "name": "Jorge Díaz",
               "birth_date": "2002-04-14",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/j-diaz-3857961",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1737,7 +1737,7 @@
               "name": "Matías Ríos",
               "birth_date": "2008-11-10",
               "nationality": "Argentina",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/m-rios-3828133",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1747,7 +1747,7 @@
               "name": "Walter Verón",
               "birth_date": "2004-05-14",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/w-veron-3828134",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
@@ -1757,7 +1757,7 @@
               "name": "Dani Cáceres",
               "birth_date": "1997-03-15",
               "nationality": "Paraguay",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.besoccer.com/jugador/d-caceres-3883427",
                 "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"

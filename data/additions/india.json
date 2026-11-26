@@ -7,8 +7,8 @@
     "Indian National Division: usual size 14. The league had 12 (2023-24), 13 (2024-25) and 14 (2025-26) clubs, and 2026-27 was set up for 14 with promotion and relegation (Mohammedan relegated, IFL champions Diamond Harbour promoted; all 14 clubs were due to pay the participation fee). It started with 13 because Diamond Harbour missed the fee deadline and was left out; the AIFF simply went ahead with 13, which is a vacancy, not an agreed format change. So 14 is used.",
     "Changes: Jamshedpur FC withdrew (31 July 2026) and Tata Steel sold the club company with its ISL licence to Churchill Brothers, who play in the ISL as Churchill Brothers; Jamshedpur leaves to no league and Churchill Brothers is added as a new club (it had been relegated from the second tier in 2025 after withdrawing). MHDN FC (Mohammedan) relegated to the IFL (not in the database).",
     "Fill-in: Diamond Harbour's vacant place goes to Shillong Lajong, 2nd in the 2025-26 Indian Football League final table (Diamond Harbour 29 pts, Shillong Lajong 28, Sreenidi Deccan 26; Wikipedia). In reality Lajong play the 2026-27 IFL.",
-    "Churchill Brothers squad (30): Wikipedia's current squad, which matches Khel Now's 11 Oct 2026 squad list. Birth dates and spellings from the database where it already has the player (several are free agents there; Gaurav Bora is at MHDN FC, Vincy Barreto at Jamshedpur, Dramane Salou at Dinamo Samarqand, Anuj Kumar at Odisha, so they would move). 'Abdul Kadir' (2000-07-15) is the database's name for Sayad Bin Abdul Kadir. Lalremruata: the database has two Indian players of that name; 2002-04-21 was chosen because soccer365's Churchill list has 'L. Ralte' born that day (unconfirmed). Positions mostly from the database; the Wikipedia/Khel Now roles are broad.",
-    "Shillong Lajong squad (21): the 2026/27 first team and youth group on starting11.com (surnames only), with full names from ESPN's 2025-26 squad and birth dates from the database. Approximate birth years (from stated ages): Lakpa Lama 2007, Overkindness Lyngdoh Mawnai 2001, Everbrightson Mylliempdah 2002 (ESPN: born December 2002), Abelson Jachi 2002 (no age found, squad's typical year), Gladdy Kharbuli 2004, Lamlallian Vaiphei 2006. Left out because they couldn't be identified: 'Arthur' (defender, 26), 'Tche' (forward, 23), 'L.' (midfielder, 20); 'Lawphniaw' (forward) is taken as a duplicate of Manbhakupar Iawphniaw.",
+    "Churchill Brothers squad (30): Wikipedia's current squad, which matches Khel Now's 11 Oct 2026 squad list. Birth dates and spellings from the database where it already has the player (several are free agents there; Gaurav Bora is at MHDN FC, Vincy Barreto at Jamshedpur, Dramane Salou at Dinamo Samarqand, Anuj Kumar at Odisha, so they would move). 'Abdul Kadir' (2000-07-15) is the database's name for Sayad Bin Abdul Kadir. Lalremruata: the database has two Indian players of that name; 2002-04-21 was chosen because soccer365's Churchill list has 'L. Ralte' born that day (unconfirmed). Positions mostly from the database; the Wikipedia/Khel Now roles are broad, so the three players new to the database (Yeoule, Phijam Sanathoi Meetei, Pasang Dorjee Tamang) are group-only: group-only players are written DF/MF/FW and spread across the squad by the game on import.",
+    "Shillong Lajong squad (21): the 2026/27 first team and youth group on starting11.com (surnames only), with full names from ESPN's 2025-26 squad and birth dates from the database. Positions of players new to the database are starting11/ESPN groups (written DF/MF/FW, spread by the game on import), except Dequinha, a centre-back (zagueiro) per the Brazilian report. Approximate birth years (from stated ages): Lakpa Lama 2007, Overkindness Lyngdoh Mawnai 2001, Everbrightson Mylliempdah 2002 (ESPN: born December 2002), Abelson Jachi 2002 (no age found, squad's typical year), Gladdy Kharbuli 2004, Lamlallian Vaiphei 2006. Left out because they couldn't be identified: 'Arthur' (defender, 26), 'Tche' (forward, 23), 'L.' (midfielder, 20); 'Lawphniaw' (forward) is taken as a duplicate of Manbhakupar Iawphniaw.",
     "All 12 continuing clubs have 25+ players in the database; no squad top-ups needed.",
     "2026-10-27: at the user's request, 1 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -209,7 +209,7 @@
               "name": "Alexandre Yeoule",
               "birth_date": "1995-12-23",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
                 "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
@@ -304,7 +304,7 @@
               "name": "Phijam Sanathoi Meetei",
               "birth_date": "2003-03-01",
               "nationality": "India",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
                 "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
@@ -378,7 +378,7 @@
               "name": "Pasang Dorjee Tamang",
               "birth_date": "2004-06-14",
               "nationality": "India",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
                 "https://us.soccerway.com/player/pasang-dorjee/dQ6hrgCl/"
@@ -506,7 +506,7 @@
               "name": "Overkindness Lyngdoh Mawnai",
               "birth_date": "2001",
               "nationality": "India",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://starting11.com/shillong-lajong/squad",
                 "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
@@ -526,7 +526,7 @@
               "name": "Everbrightson Mylliempdah",
               "birth_date": "2002",
               "nationality": "India",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://starting11.com/shillong-lajong/squad",
                 "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025",
@@ -567,7 +567,7 @@
               "name": "Abelson Jachi",
               "birth_date": "2002",
               "nationality": "India",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://starting11.com/shillong-lajong/squad",
                 "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
@@ -617,7 +617,7 @@
               "name": "Gladdy Kharbuli",
               "birth_date": "2004",
               "nationality": "India",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://starting11.com/shillong-lajong/squad",
                 "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
@@ -627,7 +627,7 @@
               "name": "Lamlallian Vaiphei",
               "birth_date": "2006",
               "nationality": "India",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://starting11.com/shillong-lajong/squad",
                 "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"

@@ -80,6 +80,335 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TKM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Ahal"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KUW"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Qadsia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "LBN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ansar",
+     "Nejmeh"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TJK"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Istiqlol Dushanbe"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TJK"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Regar-TadAZ Tursunzoda"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KGZ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Dordoy Bishkek",
+     "Muras United"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SYR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ittihad Aleppo",
+     "Homs Al-Fidaa"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Fortis",
+     "Bangladesh Police"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BHU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Paro"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AFG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Abu Muslim"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MDV"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Maziya"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IDN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Borneo FC Samarinda"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MYA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-gs-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Shan United FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MNG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC Ulaanbaatar",
+     "Central Stallions"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TPE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Tainan City",
+     "Hang Yuan"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MYA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Yangon United FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "LAO"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Ezra"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kasuka"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TLS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Karketu Dili"
+    ]
    }
   ],
   "holders": [],

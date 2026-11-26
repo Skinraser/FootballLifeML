@@ -325,6 +325,362 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KSA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Nassr",
+     "Al-Hilal",
+     "Al-Ahli",
+     "Al-Qadsiah"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UAE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ain",
+     "Shabab Al-Ahli",
+     "Al-Wasl"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "QAT"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Sadd",
+     "Al-Gharafa",
+     "Al-Shamal"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IRN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Esteghlal",
+     "Tractor"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UZB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Neftchi Farg'ona"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IRQ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Quwa Al-Jawiya"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KSA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Ittihad"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UAE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Jazira"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UZB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Paxtakor"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-west",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Al-Hussein"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JPN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Kashima Antlers",
+     "Vissel Kobe",
+     "Kashiwa Reysol",
+     "Kyoto Sanga"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Jeonbuk Hyundai Motors",
+     "Daejeon Hana Citizen",
+     "Pohang Steelers"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "THA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Buriram United",
+     "Port FC",
+     "Ratchaburi FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Shanghai Port",
+     "Beijing Guoan"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AUS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Newcastle Jets"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MAS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ls-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Johor Darul Ta'zim"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JPN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Gamba Osaka"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "KOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Gangwon FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AUS"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Adelaide United"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VIE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "acle-ps-east",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Cong An Ha Noi"
+    ]
    }
   ],
   "holders": [

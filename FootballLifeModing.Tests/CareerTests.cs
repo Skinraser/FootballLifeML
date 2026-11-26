@@ -40,6 +40,33 @@ public class CareerTests
         return (tmp, db, clubs);
     }
 
+    /// <summary>
+    /// Fills one club out to <paramref name="squad"/> players, before the career starts, with men
+    /// a club can spare: outfielders of 25 to 30, well below its side (none of them a forward), so
+    /// the club is over the floor it neither sells nor lends below (<see cref="CareerGame.MinSquad"/>)
+    /// without its first team, its youngsters or its strikers changing.
+    /// </summary>
+    internal static void Pad(WorldDb db, long club, int squad)
+    {
+        var have = db.Connection.ExecuteScalar<int>("SELECT count(*) FROM player WHERE club_id = @club", new { club });
+        var nation = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @club", new { club });
+        var first = Schemas.ColumnOf(Schemas.Abilities[0]);
+        var low = db.Connection.ExecuteScalar<long>($"SELECT min({first}) FROM player WHERE club_id = @club", new { club });
+        int[] positions = [Positions.CB, Positions.CMF, Positions.LB, Positions.RB, Positions.DMF];
+        using var tx = db.Connection.BeginTransaction();
+        for (var i = have; i < squad; i++)
+        {
+            var values = new Dictionary<string, object?>
+            {
+                ["name"] = $"Spare {club}-{i}", ["birth_date"] = $"{DateTime.Today.Year - 26 - i % 4}-03-01", ["nation_id"] = nation,
+                ["club_id"] = club, ["registered_position"] = (long)positions[i % positions.Length], ["height"] = 180L, ["weight"] = 75L,
+            };
+            foreach (var a in Schemas.Abilities) values[Schemas.ColumnOf(a)] = Math.Max(30L, low - 15);
+            db.Insert(Schemas.Player, values, tx);
+        }
+        tx.Commit();
+    }
+
     [Fact]
     public void Fixtures_have_every_club_meet_every_other_twice_once_per_round()
     {

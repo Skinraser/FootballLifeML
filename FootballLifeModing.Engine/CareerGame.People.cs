@@ -228,7 +228,7 @@ public sealed partial class CareerGame
             SELECT p.id, p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
             WHERE k.club_id = @club AND p.club_id = @club AND k.ends IN @ends
             ORDER BY p.level DESC, p.name
-            """, new { club = c.ClubId, ends = beats.Keys.ToList() })
+            """, new { club = MyClub(c) ?? 0, ends = beats.Keys.ToList() })
             .Select(x => (x.Id, x.Name, x.Ends, beats[x.Ends]))
             .ToList();
     }
@@ -479,14 +479,16 @@ public sealed partial class CareerGame
             WHERE p.club_id = k.club_id AND k.ends <= @end AND k.club_id IN (SELECT club_id FROM career_club)
             """, new { end = Iso(d) }).Where(e => Turning(e.Club)).ToList();
         var left = new List<string>();
-        var known = ending.Where(e => e.Club != c.ClubId && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
+        // between jobs your old club is one of the world's: its players leaving are news, not yours to hear about
+        var mine = MyClub(c);
+        var known = ending.Where(e => e.Club != mine && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
             .Select(e => $"{e.Name} ({ClubName(e.Club)}, {WhyNotRenewed(e.Player, e.Club, e.Ends)})").ToList();
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var e in ending)
             {
                 LeaveClub(e.Player, e.Club, d, tx);
-                if (e.Club == c.ClubId) left.Add(e.Name);
+                if (e.Club == mine) left.Add(e.Name);
             }
             tx.Commit();
         }

@@ -6,7 +6,7 @@
     "Nothing missing: all 56 real 2026/27 clubs of the top three levels (Bundesliga 18, 2. Bundesliga 18, 3. Liga 20) are in the database under the matching leagues, and every one of them already has 16 or more players, so no squad additions are needed.",
     "Wikipedia's team lists for 2026/27 match the database club for club (promoted to the Bundesliga: Schalke 04, SV Elversberg, SC Paderborn; relegated to the 2. Bundesliga: Wolfsburg, Heidenheim, St. Pauli; promoted to the 2. Bundesliga: VfL Osnabrück, Energie Cottbus; relegated to the 3. Liga: Fortuna Düsseldorf, Preußen Münster; promoted to the 3. Liga: Fortuna Köln, SV Meppen, Sonnenhof Großaspach, Würzburger Kickers).",
     "Regionalliga reserve sides (level 4): Hannover 96 II, FC St. Pauli II, Hamburger Sport-Verein II (Nord), 1. FC Magdeburg II (Nordost), Borussia Dortmund II, Borussia Mönchengladbach II (West) and 1. FC Kaiserslautern II (Südwest) added with the players who actually appeared for them in 2026/27: starters and used substitutes from the DFB Datencenter match sheets of every played league match (matchdays 1-14/15, to 23-25 Oct 2026), plus unused bench regulars (3+ times) and players on the official club squad pages (bvb.de U23, fck.de U21, hannover96.de U23 team photo). Senior first-team players who only made one or two rehab appearances (St. Pauli: Mathisen, Hara, Ahlstrand; HSV: Pherai; Magdeburg: Šimić, Holmström, Heber; Gladbach: Uno) are left out. Birth dates and nationalities come from DFB Datencenter player profiles; players the database already has (same name and birth date) use the database's name and birth date, so the review screen offers to move them (most sit in the parent club's first-team squad; a few at other clubs, e.g. Oleg Skakun at FC St. Pauli, Daniel Sumbu at Sturm Graz II, Asuma Ikari at Mito Hollyhock, Chernoh Bah at Fortuna Düsseldorf, Cornelius Bräunling at Hessen Kassel, Nicklas Shipnoski at SGV Freiberg; Niko Gießelmann, Nassim El Ouarti, Anton Lange and Sulo Ketola as free agents).",
-    "Positions of new reserve players: from the club squad pages where published (BVB U23 and FCK U21 list Tor/Abwehr/Mittelfeld/Sturm, mapped to GK/CB/CMF/CF), soccer365 or news reports otherwise; goalkeepers are marked on the DFB match sheets. Where no source gives a position, CMF is a placeholder. Birth years without a published date: approximate (regulars 2005, academy players 2008, or from a stated age). Nationality Germany is assumed where the DFB profile shows none. Approximate values: Hannover 96 II: Ole Wegner (position), Jasper Fynn Reinhold (position), Fin-Luca Rüdiger (position), Oskar Schwarz (position), Pepe Lorenz (position), Robin Stolpe (position), Tom Lange (position); FC St. Pauli II: Lucas Schulze (position, birth year, nationality), Jack Luis Wardius (position), Noah Joshua Gumpert (position), Wissou Kaba (position), Mamadou Djalo (position), Abdul-Bassitou Alassani (position, birth year, nationality), Hendrik Wurr (birth year, nationality), Hugo Weber (position), Evans Nana Quasi (position), Theo Cosimo Moerchen (position); Hamburger Sport-Verein II: Mehmet Yildirim (position), Finn Jan-Erik Barkowsky (position), Kilian Filipe Hölscher Machado (position), Jason-Dean Bissi Mouelle (position), Radin Amadou (position, birth year, nationality), Noah Adekunle (position), Louis Lemke (position, birth year), Mikael Baza (position, birth year), Nico Meckien (position, birth year, nationality); 1. FC Magdeburg II: Adrian Drews (position), Rick Lemke (position, birth year), Chung-hyun Lee (birth year), Mathis Frohberg (position), Leander Beimborn (position, birth year), Osayuki Ogieriakhi (position, birth year, nationality), Lenny Hiller (position); Borussia Dortmund II: Fadi Zarqelain (birth year), Jan Luca Riedl (position, birth year); Borussia Mönchengladbach II: Taavi Koukkumäki (position), Kerim Karyagdi (position, birth year, nationality), Justin Adozi (position), Joseph Bellahsen (position, birth year), Artem Muradian (position, nationality), Tristan Rasmussen (position), Armin Spahic (position), Tuncay Durna (position), Mika Hermann Van Lipzig (position, birth year); 1. FC Kaiserslautern II: Ivan Smiljanic (birth year, nationality), Kian Scheer (position), Sean Wallace (birth year, nationality), Dzenan Resic (position), Samet Acar (position), Titus Henseler (position).",
+    "Positions of new reserve players: from the club squad pages where published (BVB U23 and FCK U21 list Tor/Abwehr/Mittelfeld/Sturm), soccer365 or news reports otherwise; these give only the group, so such players are written DF, MF or FW and the game spreads them across the squad on import; goalkeepers are marked on the DFB match sheets. Where no source gives a position, the position is \"?\" (unknown, spread over what the squad lacks). Birth years without a published date: approximate (regulars 2005, academy players 2008, or from a stated age). Nationality Germany is assumed where the DFB profile shows none. Approximate values: Hannover 96 II: Ole Wegner (position), Jasper Fynn Reinhold (position), Fin-Luca Rüdiger (position), Oskar Schwarz (position), Pepe Lorenz (position), Robin Stolpe (position), Tom Lange (position); FC St. Pauli II: Lucas Schulze (position, birth year, nationality), Jack Luis Wardius (position), Noah Joshua Gumpert (position), Wissou Kaba (position), Mamadou Djalo (position), Abdul-Bassitou Alassani (position, birth year, nationality), Hendrik Wurr (birth year, nationality), Hugo Weber (position), Evans Nana Quasi (position), Theo Cosimo Moerchen (position); Hamburger Sport-Verein II: Mehmet Yildirim (position), Finn Jan-Erik Barkowsky (position), Kilian Filipe Hölscher Machado (position), Jason-Dean Bissi Mouelle (position), Radin Amadou (position, birth year, nationality), Noah Adekunle (position), Louis Lemke (position, birth year), Mikael Baza (position, birth year), Nico Meckien (position, birth year, nationality); 1. FC Magdeburg II: Adrian Drews (position), Rick Lemke (position, birth year), Chung-hyun Lee (birth year), Mathis Frohberg (position), Leander Beimborn (position, birth year), Osayuki Ogieriakhi (position, birth year, nationality), Lenny Hiller (position); Borussia Dortmund II: Fadi Zarqelain (birth year), Jan Luca Riedl (position, birth year); Borussia Mönchengladbach II: Taavi Koukkumäki (position), Kerim Karyagdi (position, birth year, nationality), Justin Adozi (position), Joseph Bellahsen (position, birth year), Artem Muradian (position, nationality), Tristan Rasmussen (position), Armin Spahic (position), Tuncay Durna (position), Mika Hermann Van Lipzig (position, birth year); 1. FC Kaiserslautern II: Ivan Smiljanic (birth year, nationality), Kian Scheer (position), Sean Wallace (birth year, nationality), Dzenan Resic (position), Samet Acar (position), Titus Henseler (position).",
     "Sean Wallace (1. FC Kaiserslautern II) may be the free agent Sean Wallace (born 2000-04-21) the database already has; no source confirms it, so he is added as a new player with an approximate birth year. Juri Schüchter (Gladbach II, bench only, no birth date published) is left out because he can't be told apart from the database's free-agent goalkeeper of that name."
   ],
   "leagues": [
@@ -142,7 +142,7 @@
               "name": "Ole Wegner",
               "birth_date": "2007-05-06",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/418721",
                 "https://www.hannover96.de/akademie/u23"
@@ -192,7 +192,7 @@
               "name": "Joschua Siewert",
               "birth_date": "2009-05-23",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://datencenter.dfb.de/profil/415912",
                 "https://ca.soccerway.com/player/siewert-joshua/06TEEdQn",
@@ -213,7 +213,7 @@
               "name": "Jasper Fynn Reinhold",
               "birth_date": "2008-06-16",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/416665",
                 "https://www.hannover96.de/akademie/u23"
@@ -243,7 +243,7 @@
               "name": "Fin-Luca Rüdiger",
               "birth_date": "2008-04-27",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/418419",
                 "https://www.hannover96.de/akademie/u23"
@@ -283,7 +283,7 @@
               "name": "Oskar Schwarz",
               "birth_date": "2007-02-23",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/413507",
                 "https://www.hannover96.de/akademie/u23"
@@ -293,7 +293,7 @@
               "name": "Pepe Lorenz",
               "birth_date": "2007-02-24",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408722",
                 "https://www.hannover96.de/akademie/u23"
@@ -303,7 +303,7 @@
               "name": "Robin Stolpe",
               "birth_date": "2008-04-19",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/407915"
               ]
@@ -352,7 +352,7 @@
               "name": "Tom Lange",
               "birth_date": "2007-08-12",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/410102",
                 "https://www.hannover96.de/akademie/u23"
@@ -382,7 +382,7 @@
               "name": "Lucas Schulze",
               "birth_date": "2005",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
               ]
@@ -391,7 +391,7 @@
               "name": "Jack Luis Wardius",
               "birth_date": "2007-12-09",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/430040"
               ]
@@ -420,7 +420,7 @@
               "name": "Noah Joshua Gumpert",
               "birth_date": "2002-08-09",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/392025"
               ]
@@ -459,7 +459,7 @@
               "name": "Wissou Kaba",
               "birth_date": "2008-05-31",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/416610"
               ]
@@ -508,7 +508,7 @@
               "name": "Mamadou Djalo",
               "birth_date": "2006-05-11",
               "nationality": "Guinea-Bissau",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/440049"
               ]
@@ -517,7 +517,7 @@
               "name": "Abdul-Bassitou Alassani",
               "birth_date": "2005",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
               ]
@@ -526,7 +526,7 @@
               "name": "Joel Aseidu Addo",
               "birth_date": "2008-06-05",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://datencenter.dfb.de/profil/418060",
                 "https://soccer365.ru/clubs/10249/&tab=players&ss=415"
@@ -536,7 +536,7 @@
               "name": "Hendrik Wurr",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://soccer365.ru/clubs/10249/&tab=players&ss=415"
               ]
@@ -555,7 +555,7 @@
               "name": "Hugo Weber",
               "birth_date": "2005-12-06",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/441852"
               ]
@@ -624,7 +624,7 @@
               "name": "Evans Nana Quasi",
               "birth_date": "2008-01-10",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/416609"
               ]
@@ -633,7 +633,7 @@
               "name": "Theo Cosimo Moerchen",
               "birth_date": "2007-05-18",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/430043"
               ]
@@ -662,7 +662,7 @@
               "name": "Henri Schümann",
               "birth_date": "2008-12-15",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://datencenter.dfb.de/profil/407892",
                 "https://www.sportschau.de/live-und-ergebnisse/verein/te944/hamburger-sv-ii/kader-team"
@@ -712,7 +712,7 @@
               "name": "Mehmet Yildirim",
               "birth_date": "2008-01-16",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408441"
               ]
@@ -721,7 +721,7 @@
               "name": "Finn Jan-Erik Barkowsky",
               "birth_date": "2008-02-12",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408330"
               ]
@@ -770,7 +770,7 @@
               "name": "Kilian Filipe Hölscher Machado",
               "birth_date": "2007-03-13",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/414808"
               ]
@@ -779,7 +779,7 @@
               "name": "Jason-Dean Bissi Mouelle",
               "birth_date": "2008-02-21",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/407880"
               ]
@@ -798,7 +798,7 @@
               "name": "Radin Amadou",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hamburger-sv-ii-944"
               ]
@@ -827,7 +827,7 @@
               "name": "Noah Adekunle",
               "birth_date": "2007-02-13",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/418090"
               ]
@@ -856,7 +856,7 @@
               "name": "Louis Lemke",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/415866"
               ]
@@ -865,7 +865,7 @@
               "name": "Mikael Baza",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/435525"
               ]
@@ -874,7 +874,7 @@
               "name": "Nico Meckien",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hamburger-sv-ii-944"
               ]
@@ -955,7 +955,7 @@
               "name": "Adrian Drews",
               "birth_date": "2008-01-21",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408282"
               ]
@@ -984,7 +984,7 @@
               "name": "Rick Lemke",
               "birth_date": "2009",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/416231",
                 "https://www.volksstimme.de/sport/1-fc-magdeburg/die-nachste-generation-drangt-nach-u-19-talente-sammeln-regionalliga-erfahrung-4293971"
@@ -1014,7 +1014,7 @@
               "name": "Chung-hyun Lee",
               "birth_date": "2008",
               "nationality": "Korea Republic",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.volksstimme.de/sport/1-fc-magdeburg/lee-transfer-jaekel-einordnung-4285249",
                 "https://www.flashscore.de/spieler/lee-chung-hyun/Us1rOXfA/"
@@ -1044,7 +1044,7 @@
               "name": "Mathis Frohberg",
               "birth_date": "2005-01-11",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/409685"
               ]
@@ -1123,7 +1123,7 @@
               "name": "Leander Beimborn",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/416325"
               ]
@@ -1172,7 +1172,7 @@
               "name": "Osayuki Ogieriakhi",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams/1-fc-magdeburg-II"
               ]
@@ -1211,7 +1211,7 @@
               "name": "Lenny Hiller",
               "birth_date": "2008-06-09",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408323"
               ]
@@ -1253,7 +1253,7 @@
               "name": "Kevin Mutove",
               "birth_date": "2004-10-14",
               "nationality": "Germany",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://datencenter.dfb.de/profil/434858",
                 "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
@@ -1283,7 +1283,7 @@
               "name": "Tim Degener",
               "birth_date": "2007-01-11",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://datencenter.dfb.de/profil/412929",
                 "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
@@ -1354,7 +1354,7 @@
               "name": "Takato Yamamoto",
               "birth_date": "2007-08-24",
               "nationality": "Japan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://datencenter.dfb.de/profil/442515",
                 "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
@@ -1384,7 +1384,7 @@
               "name": "Diego Ngambia Dzonga",
               "birth_date": "2007-11-19",
               "nationality": "Germany",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://datencenter.dfb.de/profil/412930",
                 "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
@@ -1494,7 +1494,7 @@
               "name": "Jan Luca Riedl",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/415894"
               ]
@@ -1503,7 +1503,7 @@
               "name": "Elias Benkara",
               "birth_date": "2007-04-29",
               "nationality": "Algeria",
-              "position": "CB",
+              "position": "DF",
               "height": 193,
               "sources": [
                 "https://datencenter.dfb.de/profil/405077",
@@ -1564,7 +1564,7 @@
               "name": "Taavi Koukkumäki",
               "birth_date": "2007-04-16",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/417884"
               ]
@@ -1573,7 +1573,7 @@
               "name": "Kerim Karyagdi",
               "birth_date": "2004",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.statscrew.com/worldfootball/stats/p-karyaker001"
               ]
@@ -1662,7 +1662,7 @@
               "name": "Justin Adozi",
               "birth_date": "2006-04-12",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/431661"
               ]
@@ -1691,7 +1691,7 @@
               "name": "Joseph Bellahsen",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408094"
               ]
@@ -1720,7 +1720,7 @@
               "name": "Artem Muradian",
               "birth_date": "2008-02-20",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/424476"
               ]
@@ -1739,7 +1739,7 @@
               "name": "Tristan Rasmussen",
               "birth_date": "2007-06-03",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408687"
               ]
@@ -1748,7 +1748,7 @@
               "name": "Armin Spahic",
               "birth_date": "2008-01-08",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/417894"
               ]
@@ -1767,7 +1767,7 @@
               "name": "Tuncay Durna",
               "birth_date": "2007-04-16",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408811"
               ]
@@ -1816,7 +1816,7 @@
               "name": "Mika Hermann Van Lipzig",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/417897"
               ]
@@ -1868,7 +1868,7 @@
               "name": "Ivan Smiljanic",
               "birth_date": "2005",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fck.de/fussball/u21/"
               ]
@@ -1947,7 +1947,7 @@
               "name": "Linus Tautenhahn",
               "birth_date": "2007-12-07",
               "nationality": "Germany",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://datencenter.dfb.de/profil/408943",
                 "https://fck.de/fussball/u21/"
@@ -1977,7 +1977,7 @@
               "name": "Kian Scheer",
               "birth_date": "2007-06-30",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408944"
               ]
@@ -2016,7 +2016,7 @@
               "name": "Marvin Yüsün",
               "birth_date": "2007-04-05",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://datencenter.dfb.de/profil/408782",
                 "https://fck.de/fussball/u21/"
@@ -2076,7 +2076,7 @@
               "name": "Sean Wallace",
               "birth_date": "2008",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fck.de/fussball/u21/"
               ]
@@ -2085,7 +2085,7 @@
               "name": "Dzenan Resic",
               "birth_date": "2008-05-31",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/414109"
               ]
@@ -2094,7 +2094,7 @@
               "name": "Luke Dunne",
               "birth_date": "2005-02-24",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://datencenter.dfb.de/profil/442023",
                 "https://fck.de/fussball/u21/"
@@ -2124,7 +2124,7 @@
               "name": "Mohamed Benslaiman",
               "birth_date": "2007-03-10",
               "nationality": "Luxembourg",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://datencenter.dfb.de/profil/419101",
                 "https://fck.de/fussball/u21/"
@@ -2134,7 +2134,7 @@
               "name": "Samet Acar",
               "birth_date": "2008-04-03",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/431169"
               ]
@@ -2143,7 +2143,7 @@
               "name": "Titus Henseler",
               "birth_date": "2008-07-22",
               "nationality": "Germany",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://datencenter.dfb.de/profil/408302"
               ]

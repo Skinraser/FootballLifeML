@@ -7,7 +7,7 @@
     "TFF 1. Lig 2026-27: 20 clubs (usual size); the database line-up is exactly right (promoted Bursaspor, Batman Petrolspor, Mardin 1969, Muğlaspor; relegated to the 2. Lig Adana Demirspor, Hatayspor, Sakaryaspor, Serikspor, already in the 2. Lig groups).",
     "TFF 2. Lig size: 2023-24 19+19, 2024-25 18+18, 2025-26 19+18, 2026-27 drawn as 18+18 (draw 7 June 2026, haberturk). Usual size taken as 18 per group. The White Group started with its 18 drawn clubs, all in the database in the right group.",
     "Red Group: Altınordu was drawn but withdrew before the season (it did not file its participation documents; TFF moved it to the 3. Lig) and the group started with 17 clubs (35 clubs in the league at the fixture draw). Fill-in by the brief's rule: the best club of the 3. Lig 2025-26 final tables not promoted is Eskişehirspor (Group 4, 2nd, 71 pts, +56; tff.org). The four group winners (İnegöl Kafkas, 12 Bingöl, Sebat Gençlik, Kütahyaspor) and play-off winners Çorluspor 1947 and 52 Orduspor were promoted. Eskişehirspor really plays the 2026-27 3. Lig; it is added to the Red Group only as the fill-in.",
-    "Eskişehirspor squad (21) is from the club's 2026 summer transfer report (haberkenti, 24 July 2026: 14 signings, 6 renewals), starting11's 2026-27 squad page and the 27 Sep 2026 match line-up vs Balıkesirspor (politikam). Exact birth dates (from the database or Wikipedia/Soccerway) for Sarper Çağlar, Mustafa Eren Damar, Abdulkadir Öksüz, Ertuğrul Kurtuluş, Kerem Baykuş, Beykan Şimşek, Atalay Yıldırım, Hasan Kaya, Ahmet Dereli; these players are in the database at their 2025-26 clubs and should be moved. Approximate birth years from ages stated in July 2026: Bora Göymen, Kaan Çinkaya, Murat Şenel, Arda Okumuş, Ahmet Lütfi Kara, Ozan İsmail Koç, Tayfun Tatlı, Emre Tangeldi, Fırat Sarı, Mehmet Bağlı, Mert Başer, İsmail Kulet. Positions of Ozan İsmail Koç, Emre Tangeldi, Fırat Sarı, Mehmet Bağlı, Mert Başer are the sources' broad 'midfielder' (CMF); Arda Okumuş and Ahmet Lütfi Kara 'defender' (CB). Nationality Türkiye assumed for all. Left out for lack of first names: 'Pekgöz' (defender, 25) and 'Arslantaş' (forward, 20, from Yozgat Bozokspor), both on starting11 only. Kit colours (red/black) are the club's traditional ones.",
+    "Eskişehirspor squad (21) is from the club's 2026 summer transfer report (haberkenti, 24 July 2026: 14 signings, 6 renewals), starting11's 2026-27 squad page and the 27 Sep 2026 match line-up vs Balıkesirspor (politikam). Exact birth dates (from the database or Wikipedia/Soccerway) for Sarper Çağlar, Mustafa Eren Damar, Abdulkadir Öksüz, Ertuğrul Kurtuluş, Kerem Baykuş, Beykan Şimşek, Atalay Yıldırım, Hasan Kaya, Ahmet Dereli; these players are in the database at their 2025-26 clubs and should be moved. Approximate birth years from ages stated in July 2026: Bora Göymen, Kaan Çinkaya, Murat Şenel, Arda Okumuş, Ahmet Lütfi Kara, Ozan İsmail Koç, Tayfun Tatlı, Emre Tangeldi, Fırat Sarı, Mehmet Bağlı, Mert Başer, İsmail Kulet. Positions of Ozan İsmail Koç, Emre Tangeldi, Fırat Sarı, Mehmet Bağlı, Mert Başer are the sources' broad 'midfielder' (MF); Arda Okumuş and Ahmet Lütfi Kara 'defender' (DF); Tayfun Tatlı (MF) and İsmail Kulet (FW) are starting11's groups too. Group-only players are spread across the squad by the game on import; players the database already has keep its position. Nationality Türkiye assumed for all. Left out for lack of first names: 'Pekgöz' (defender, 25) and 'Arslantaş' (forward, 20, from Yozgat Bozokspor), both on starting11 only. Kit colours (red/black) are the club's traditional ones.",
     "No club in the three levels other than Altınordu (leaving) has fewer than 16 players in the export, so no squad top-ups. No reserve sides are involved.",
     "soccer365.ru could not be reached through search; line-ups were checked against Wikipedia season pages, the haberturk group-draw report and tff.org tables.",
     "Levels in scope: Super League, 1. League, 2. League Red/White Groups. The 3. League is level 4 and not in the database.",
@@ -330,7 +330,7 @@
               "name": "Arda Okumuş",
               "birth_date": "2002",
               "nationality": "Türkiye",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://www.politikam.com/eskisehirspor-balikesirspor-maci-ilk-11-kadrolari-27-eylul-2026"
@@ -340,7 +340,7 @@
               "name": "Ahmet Lütfi Kara",
               "birth_date": "2007",
               "nationality": "Türkiye",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://www.politikam.com/eskisehirspor-balikesirspor-maci-ilk-11-kadrolari-27-eylul-2026"
@@ -390,7 +390,7 @@
               "name": "Ozan İsmail Koç",
               "birth_date": "2002",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://starting11.com/eskisehirspor/squad",
                 "https://www.politikam.com/eskisehirspor-balikesirspor-maci-ilk-11-kadrolari-27-eylul-2026"
@@ -400,7 +400,7 @@
               "name": "Tayfun Tatlı",
               "birth_date": "2003",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://starting11.com/eskisehirspor/squad"
@@ -423,7 +423,7 @@
               "name": "Emre Tangeldi",
               "birth_date": "2006",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar"
               ]
@@ -432,7 +432,7 @@
               "name": "Fırat Sarı",
               "birth_date": "2005",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://starting11.com/eskisehirspor/squad"
@@ -442,7 +442,7 @@
               "name": "Mehmet Bağlı",
               "birth_date": "2002",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://www.politikam.com/eskisehirspor-balikesirspor-maci-ilk-11-kadrolari-27-eylul-2026"
@@ -452,7 +452,7 @@
               "name": "Mert Başer",
               "birth_date": "2007",
               "nationality": "Türkiye",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://starting11.com/eskisehirspor/squad"
@@ -507,7 +507,7 @@
               "name": "İsmail Kulet",
               "birth_date": "2005",
               "nationality": "Türkiye",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://haberkenti.com/eskisehirspor-transfer-haberleri-gelenler-gidenler-ve-takimda-kalanlar",
                 "https://starting11.com/eskisehirspor/squad"

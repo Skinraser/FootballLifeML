@@ -79,6 +79,210 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ARG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "River Plate",
+     "Racing Club",
+     "Deportivo Riestra",
+     "San Lorenzo",
+     "Tigre",
+     "Barracas Central"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "São Paulo",
+     "Grêmio",
+     "Red Bull Bragantino",
+     "Atlético Mineiro",
+     "Santos",
+     "Vasco"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "San Antonio Bulo Bulo",
+     "Blooming",
+     "Independiente Petrolero",
+     "Guabirá"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Universidad de Chile",
+     "Audax Italiano",
+     "Palestino",
+     "Cobresal"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Atlético Nacional",
+     "América de Cali",
+     "Atlético Bucaramanga",
+     "Millonarios"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ECU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Orense",
+     "Libertad FC",
+     "Macará",
+     "Deportivo Cuenca"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Sportivo Trinidense",
+     "Nacional Asunción",
+     "Recoleta",
+     "Olimpia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PER"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Alianza Atlético",
+     "Melgar",
+     "Deportivo Garcilaso",
+     "Cienciano"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "URU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Defensor Sporting",
+     "Boston River",
+     "Racing",
+     "Montevideo City Torque"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Academia Puerto Cabello",
+     "Monagas SC",
+     "Caracas FC",
+     "Metropolitanos"
+    ]
    }
   ],
   "holders": [],

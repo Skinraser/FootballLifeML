@@ -1,21 +1,1646 @@
 {
   "country": 159,
   "name": "Guyana",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "GFF Elite League: the 2026 club list could not be found (Wikipedia lists only 2023 clubs; Slingerz won 2025). Database clubs match known Elite League sides; Buxton United, Milerock and Victoria Kings (2023 members) are not in the database but their current participation is unconfirmed, so nothing was added.",
-    "The second tier is not in the database. Small squads (Ann's Grove, Den Amstel, Fruta Conquerors, Police, Santos, Western Tigers) were not filled: no sourced squads found.",
-    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+    "GFF Elite League 2026/27 (Season Eight) has 10 clubs: the 2025 (Season Seven) field minus Mainstay Goldstar FC (10th, 0 points, relegated) plus Camptown FC (Georgetown), winner of the June 2026 Elite League Qualification Playoff. Fruta Conquerors (9th in 2025) kept their place by beating playoff runner-up Timehri United 2-0 in a relegation/qualification playoff on 24 Jun 2026. Season Eight kicked off 29 Aug 2026 and runs to about May 2027 (double round robin, 18 rounds, break Dec-Jan); from 2026/27 the league runs August-May instead of March-October.",
+    "All 8 game-file clubs still play the Elite League; none was left out. Two clubs are not in the game file and are created here: Monedderlust FC (Berbice) and Camptown FC. 'Ann's Grove' (game name) is Ann's Grove United.",
+    "Kits: the game-file kits are kept for its 8 clubs. Camptown: orange shirt (black sleeves), black shorts, orange socks per the undated RSSSF colours page, written as plain orange/black/orange. Monedderlust: no colours found, so no home_kit.",
+    "Game-file changes: William Europe (game: Fruta Conquerors) scored for Western Tigers in the 2025 Elite League and in the Feb 2026 Elite League Cup, so he is listed at Western Tigers with his game data. The game file has the same man twice: 'Raushawn Ritch' (Slingerz, 2000-04-05, DMF) and 'Raushan Ritch' (Western Tigers, 2000-11-05, RB); Rashaun/Raushan Ritch scored for Slingerz in Feb-Mar 2026, so only the Slingerz entry is kept (which birth date is right is unknown). 'Quaency Francis' (GDF, 2008-11-01) is Quaency Fraser, GDF, on the Guyana U-20 list with the same birth date; renamed. 'Deon Lanferman' (Den Amstel) is reported as 'Delon Lanferman'; game name kept. 'Job Caesar' (Fruta, 1999-07-05) and 'Jobe Caesar' (Slingerz, 2000-06-04) may be the same man; both kept, nothing recent found on either.",
+    "Game-file players with no recent confirmation were kept (none was found to have clearly left). Akel Clarke (Slingerz GK, Guyana no. 1) is shown by FotMob at Central FC (Trinidad and Tobago); Slingerz used Sese Norville and Denzil Smith in goal in 2026 cup finals; kept at Slingerz pending a check. Omari Glasgow played the Super 16 for Slingerz only as a guest (he is with Chicago Fire) and is not listed. Kalifa Jallow (Gambia) was only a Slingerz target in Feb 2026; not listed.",
+    "Web players were taken from 2025-2026 match reports (Kaieteur News, Guyana Times, Stabroek News), the Guyana U-20 squad of Feb-Jul 2026 (Wikipedia: exact birth dates) and club news. Exact birth dates only for the U-20 players, Cardel Benbow (Wikipedia; the club article spelled him 'Carden') and Jevick MacFarlane (sources differ: 7 Aug or 8 Jul 1996). Every other web player's birth date is an approximate year (1997-2004 by role, 2009 for U-17 defender Michael Johnson, 2006 for young winger Samuel Garnett), and positions are group-only guesses from the reports (scorers FW or MF, 'defender' DF, keepers GK), which the game spreads across the squad on import; game-file players keep their game-file positions. Nationality is Guyana unless the report says otherwise (Kargbo Sierra Leone, Motutu Cameroon, Benbow Jamaica, MacFarlane St Lucia).",
+    "Players placed by their most recent report: Neron Barrow scored for Police in 2025 but for Slingerz in the 2026 CFU Club Shield and 2026/27 league; Samuel Garnett was reported signed by Slingerz in Feb 2026 but played for Western Tigers in Sep 2026 (listed at Western Tigers); Shakeel King scored for Den Amstel in Dec 2025 and for Santos in Feb 2026 (listed at Santos); Jaden Thom scored for Monedderlust in Apr 2025 but is on the U-20 list as a Police player (listed at Police). Jermine Mitchell (U-20 GK, Santos per Wikipedia) kept goal for Timehri United in June 2026; not listed. Players reported only in 2025 (e.g. Tyric McAllister, Deon Alfred, Atlyn Brown) are listed at their 2025 club.",
+    "Squads remain thin: Camptown has only 5 reported players, Monedderlust 7; no club roster was published for any club. Squad sizes: the GFF allows 35 registered players from Season Eight."
   ],
   "leagues": [
     {
       "league": "Guyanese Elite League",
       "level": 1,
-      "real_clubs": 8,
+      "real_clubs": 10,
+      "new": true,
       "sources": [
+        "https://rsssf.org/tablesg/guyana2027.html",
+        "https://rsssf.org/tablesg/guyana2025.html",
+        "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/",
+        "https://guyanatimesgy.com/fruta-conquerors-retain-spot-in-2026-27-elite-league/",
         "https://en.wikipedia.org/wiki/GFF_Elite_League"
       ],
-      "missing_clubs": [],
+      "missing_clubs": [
+        {
+          "name": "Slingerz Football Club",
+          "short_name": "Slingerz",
+          "home_kit": "plain #080808 #ff9c41 #ff9c41",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Terique Mohammed",
+              "birth_date": "2000-01-27",
+              "nationality": "Guyana",
+              "position": "LB",
+              "height": 176,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Quincy Adams",
+              "birth_date": "1989-01-07",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/03/09/police-fc-arrest-slingerz-to-capture-gff-elite-league-cup-title"
+              ]
+            },
+            {
+              "name": "Akel Clarke",
+              "birth_date": "1988-10-25",
+              "nationality": "Guyana",
+              "position": "GK",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Kemar Beckford",
+              "birth_date": "1991-04-22",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/07/24/slingerz-fc-cruise-into-cfu-club-shield-round-of-16-with-commanding-win-over-swa-sharks/",
+                "https://guyanatimesgy.com/contrasting-wins-for-santos-slingerz-in-elite-league-cup",
+                "https://www.stabroeknews.com/2026/03/01/sports/slingerz-hammer-monedderlust-7-1-to-finish-unbeaten-and-secure-semi-final-spot/"
+              ]
+            },
+            {
+              "name": "Romaine Brackenridge",
+              "birth_date": "1994-09-13",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/03/09/police-fc-arrest-slingerz-to-capture-gff-elite-league-cup-title"
+              ]
+            },
+            {
+              "name": "Jeremy Garrett",
+              "birth_date": "2000-01-01",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Kelsey Benjamin",
+              "birth_date": "1999-05-08",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Curtez Kellman",
+              "birth_date": "1998-03-06",
+              "nationality": "Guyana",
+              "position": "CMF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/",
+                "https://guyanatimesgy.com/contrasting-wins-for-santos-slingerz-in-elite-league-cup"
+              ]
+            },
+            {
+              "name": "Ricardo Halley",
+              "birth_date": "1992-06-18",
+              "nationality": "Venezuela",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Héctor Azacón",
+              "birth_date": "1992-11-04",
+              "nationality": "Venezuela",
+              "position": "RWF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Shawn Adonis",
+              "birth_date": "2002-05-14",
+              "nationality": "Guyana",
+              "position": "GK",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jobe Caesar",
+              "birth_date": "2000-06-04",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Kevin Dundas",
+              "birth_date": "1996-03-16",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Leo Lovell",
+              "birth_date": "1996-12-06",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 160,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/07/24/slingerz-fc-cruise-into-cfu-club-shield-round-of-16-with-commanding-win-over-swa-sharks/"
+              ]
+            },
+            {
+              "name": "Darron Niles",
+              "birth_date": "2003-05-03",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2025/08/26/slingerz-fc-firmly-in-control-of-gff-elite-league-title-race/",
+                "https://guyanatimesgy.com/contrasting-wins-for-santos-slingerz-in-elite-league-cup",
+                "https://www.stabroeknews.com/2026/03/01/sports/slingerz-hammer-monedderlust-7-1-to-finish-unbeaten-and-secure-semi-final-spot/"
+              ]
+            },
+            {
+              "name": "Solomon Austin",
+              "birth_date": "2005-08-10",
+              "nationality": "Guyana",
+              "position": "CMF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Marcus Tutor",
+              "birth_date": "2004-05-30",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 183,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Raushawn Ritch",
+              "birth_date": "2000-04-05",
+              "nationality": "Guyana",
+              "position": "DMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/contrasting-wins-for-santos-slingerz-in-elite-league-cup",
+                "https://www.stabroeknews.com/2026/03/01/sports/slingerz-hammer-monedderlust-7-1-to-finish-unbeaten-and-secure-semi-final-spot/"
+              ]
+            },
+            {
+              "name": "Derrel Garcia",
+              "birth_date": "2007-03-03",
+              "nationality": "Trinidad and Tobago",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/07/24/slingerz-fc-cruise-into-cfu-club-shield-round-of-16-with-commanding-win-over-swa-sharks/"
+              ]
+            },
+            {
+              "name": "Neron Barrow",
+              "birth_date": "1999",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/07/24/slingerz-fc-cruise-into-cfu-club-shield-round-of-16-with-commanding-win-over-swa-sharks/",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://newsroom.gy/2025/11/14/dooley-retains-core-for-concacaf-friendly-series"
+              ]
+            },
+            {
+              "name": "Yusifu Kargbo",
+              "birth_date": "1998",
+              "nationality": "Sierra Leone",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/02/28/slingerz-fc-talent-hunting-in-africa-to-strengthen-domestic-and-cfu-campaign/",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Njoh Motutu",
+              "birth_date": "1998",
+              "nationality": "Cameroon",
+              "position": "DF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/02/28/slingerz-fc-talent-hunting-in-africa-to-strengthen-domestic-and-cfu-campaign/"
+              ]
+            },
+            {
+              "name": "Sese Norville",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "GK",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/02/28/slingerz-fc-talent-hunting-in-africa-to-strengthen-domestic-and-cfu-campaign/",
+                "https://kaieteurnewsonline.com/2026/03/09/police-fc-arrest-slingerz-to-capture-gff-elite-league-cup-title"
+              ]
+            },
+            {
+              "name": "Denzil Smith",
+              "birth_date": "1997",
+              "nationality": "Guyana",
+              "position": "GK",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/01/02/western-tigers-shock-slingerz-fc-to-lift-gff-super-16-cup/"
+              ]
+            },
+            {
+              "name": "Cardel Benbow",
+              "birth_date": "1995-06-03",
+              "nationality": "Jamaica",
+              "position": "LWF",
+              "other_positions": [
+                "CF"
+              ],
+              "sources": [
+                "https://newsroom.gy/2025/12/02/omari-glasgow-to-headline-slingerz-fc-squad-for-gff-super-16-tournament",
+                "https://en.wikipedia.org/wiki/Cardel_Benbow"
+              ]
+            },
+            {
+              "name": "Jevick MacFarlane",
+              "birth_date": "1996-08-07",
+              "nationality": "St Lucia",
+              "position": "FW",
+              "sources": [
+                "https://newsroom.gy/2025/12/02/omari-glasgow-to-headline-slingerz-fc-squad-for-gff-super-16-tournament",
+                "https://national-football-teams.com/player/71815/Jevick_Macfarlane.html"
+              ]
+            },
+            {
+              "name": "Bryan Wharton",
+              "birth_date": "2007-08-28",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/"
+              ]
+            },
+            {
+              "name": "Emmanuel Lewis",
+              "birth_date": "2007-04-12",
+              "nationality": "Guyana",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Shaquan David",
+              "birth_date": "2008-03-14",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Michael Joseph",
+              "birth_date": "2008-05-23",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Michael Johnson",
+              "birth_date": "2009",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/08/26/slingerz-fc-firmly-in-control-of-gff-elite-league-title-race/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Guyana Police Force FC",
+          "short_name": "Police",
+          "home_kit": "plain #0052d5 #ffffff #ffffff",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Dwain Jacobs",
+              "birth_date": "1987-01-28",
+              "nationality": "Guyana",
+              "position": "LMF",
+              "height": 176,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Nicholas McArthur",
+              "birth_date": "2001-12-21",
+              "nationality": "Guyana",
+              "position": "RMF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/",
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/",
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Ryan Hackett",
+              "birth_date": "1999-09-11",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 177,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/",
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Kevin Layne",
+              "birth_date": "1998-01-01",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Shemar Fraser",
+              "birth_date": "1998-06-03",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jemar Harrigan",
+              "birth_date": "2002-04-06",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 173,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://www.stabroeknews.com/2025/09/22/sports/police-monedderlust-win-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Beveney McGarrell",
+              "birth_date": "1997",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/03/09/police-fc-arrest-slingerz-to-capture-gff-elite-league-cup-title",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc",
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Makayah Jervis",
+              "birth_date": "2004",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Dorwin George",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Marcus Wilson",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/",
+                "https://newsroom.gy/2025/11/14/dooley-retains-core-for-concacaf-friendly-series"
+              ]
+            },
+            {
+              "name": "Carl Griffith",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://www.stabroeknews.com/2025/09/22/sports/police-monedderlust-win-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Jaden Thom",
+              "birth_date": "2007-05-25",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Guyana Defence Force",
+          "short_name": "GDF",
+          "home_kit": "sleeves #008331 #fff600 #fff600",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Pernell Schultz",
+              "birth_date": "1994-04-07",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Colin Nelson",
+              "birth_date": "1991-08-09",
+              "nationality": "Guyana",
+              "position": "DMF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/"
+              ]
+            },
+            {
+              "name": "Trayon Bobb",
+              "birth_date": "1993-11-05",
+              "nationality": "Guyana",
+              "position": "LMF",
+              "height": 167,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Chris Macey",
+              "birth_date": "1999-12-16",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/",
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            },
+            {
+              "name": "Amos Ramsay",
+              "birth_date": "1991-12-20",
+              "nationality": "Guyana",
+              "position": "LB",
+              "height": 167,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Ian Dooker",
+              "birth_date": "1994-10-15",
+              "nationality": "Guyana",
+              "position": "RB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Abumchi Opara",
+              "birth_date": "1994-04-19",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/",
+                "https://kaieteurnewsonline.com/2026/01/02/western-tigers-shock-slingerz-fc-to-lift-gff-super-16-cup/"
+              ]
+            },
+            {
+              "name": "Cedric Osborne",
+              "birth_date": "1996-01-11",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 177,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jamain Cumberbatch",
+              "birth_date": "1999-03-21",
+              "nationality": "Guyana",
+              "position": "GK",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Stephen McDonald",
+              "birth_date": "2002-06-11",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/"
+              ]
+            },
+            {
+              "name": "Malcolm Miggins",
+              "birth_date": "1998-07-18",
+              "nationality": "Guyana",
+              "position": "DMF",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/"
+              ]
+            },
+            {
+              "name": "Shemar Scott",
+              "birth_date": "2000-09-27",
+              "nationality": "Guyana",
+              "position": "DMF",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Threvon Pluck",
+              "birth_date": "2001-01-11",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Quaency Fraser",
+              "birth_date": "2008-11-01",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 174,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Jaden Harris",
+              "birth_date": "2008-04-27",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Shakeem Welcome",
+              "birth_date": "2006-08-20",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 191,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Jerome Harrigan",
+              "birth_date": "2003-06-26",
+              "nationality": "Guyana",
+              "position": "RB",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jeffrey Pereira",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/",
+                "https://kaieteurnewsonline.com/2026/01/02/western-tigers-shock-slingerz-fc-to-lift-gff-super-16-cup/"
+              ]
+            },
+            {
+              "name": "Seon Tyshawn Cato",
+              "birth_date": "2003",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Steffon Ramsay",
+              "birth_date": "2002",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/"
+              ]
+            },
+            {
+              "name": "Colwyn Adams",
+              "birth_date": "2003",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/"
+              ]
+            },
+            {
+              "name": "Luke Langevine",
+              "birth_date": "2008-02-21",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Isaiah Ifill",
+              "birth_date": "2008-05-10",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Western Tigers",
+          "short_name": "Western Tigers",
+          "home_kit": "sleeves #fff600 #080808 #080808",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "William Europe",
+              "birth_date": "1993-09-17",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 176,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/",
+                "https://www.stabroeknews.com/2026/02/22/sports/monedderlust-needle-anns-grove-united-western-tigers-beat-fruta/"
+              ]
+            },
+            {
+              "name": "Andrew Murray",
+              "birth_date": "1990-03-20",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 165,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Daniel Wilson",
+              "birth_date": "1993-11-01",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Devon Millington",
+              "birth_date": "1983-12-11",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Simeon Moore",
+              "birth_date": "1998-05-28",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Kevon Woodley",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/01/02/western-tigers-shock-slingerz-fc-to-lift-gff-super-16-cup/"
+              ]
+            },
+            {
+              "name": "Joel Yhap",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "GK",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/01/02/western-tigers-shock-slingerz-fc-to-lift-gff-super-16-cup/"
+              ]
+            },
+            {
+              "name": "Jamal Fraser",
+              "birth_date": "2008-11-23",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team",
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Mark Phillips",
+              "birth_date": "2007-11-05",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Hakeem Legall",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Michael Oie",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Rondel Peters",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Tyler Lyle",
+              "birth_date": "2002",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://www.stabroeknews.com/2026/02/22/sports/monedderlust-needle-anns-grove-united-western-tigers-beat-fruta/"
+              ]
+            },
+            {
+              "name": "Samuel Garnett",
+              "birth_date": "2006",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/08/slingerz-rain-on-camptowns-homecoming-parade/",
+                "https://kaieteurnewsonline.com/2026/02/28/slingerz-fc-talent-hunting-in-africa-to-strengthen-domestic-and-cfu-campaign/"
+              ]
+            },
+            {
+              "name": "Tyric McAllister",
+              "birth_date": "2001",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc",
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Santos Football Club (GUY)",
+          "short_name": "Santos",
+          "home_kit": "plain #e60000 #080808 #fff600",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Nicholai Andrews",
+              "birth_date": "2002-11-03",
+              "nationality": "Guyana",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Ravi Coates",
+              "birth_date": "2003-09-24",
+              "nationality": "Guyana",
+              "position": "LWF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Shakeel King",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/contrasting-wins-for-santos-slingerz-in-elite-league-cup"
+              ]
+            },
+            {
+              "name": "Troy Andrews",
+              "birth_date": "2007-09-01",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team"
+              ]
+            },
+            {
+              "name": "Candle Hazel",
+              "birth_date": "2008-03-03",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Guyana_national_under-20_football_team",
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Tywell Henry",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/"
+              ]
+            },
+            {
+              "name": "Sigmund Cobena",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/",
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Andrew Simmons",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/09/12/santos-gdf-grab-three-points/"
+              ]
+            },
+            {
+              "name": "Gerry Burnett",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Monedderlust FC",
+          "short_name": "Monedderlust",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Delwin Fraser",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://www.stabroeknews.com/2026/02/22/sports/monedderlust-needle-anns-grove-united-western-tigers-beat-fruta/",
+                "https://www.stabroeknews.com/2026/03/01/sports/slingerz-hammer-monedderlust-7-1-to-finish-unbeaten-and-secure-semi-final-spot/"
+              ]
+            },
+            {
+              "name": "Niron Thom",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Stephon Moore",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/",
+                "https://www.stabroeknews.com/2025/08/17/sports/monedderlust-sink-anns-grove-3-1-in-elite-league-clash/"
+              ]
+            },
+            {
+              "name": "Azainned Benjamin",
+              "birth_date": "2002",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Atlyn Brown",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://www.stabroeknews.com/2025/09/22/sports/police-monedderlust-win-in-gff-elite-league/",
+                "https://www.stabroeknews.com/2025/08/17/sports/monedderlust-sink-anns-grove-3-1-in-elite-league-clash/",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Okeno Collins",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Kevin Cottoy",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://www.stabroeknews.com/2025/08/17/sports/monedderlust-sink-anns-grove-3-1-in-elite-league-clash/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ann's Grove",
+          "short_name": "Ann's Grove",
+          "home_kit": "sleeves #e60000 #ffffff #ffffff",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Dwight Peters",
+              "birth_date": "1986-08-28",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Yohance Francis",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/",
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Jermain Samuels",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Alden Lawrence",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Julian Chacon",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/gdf-slingerz-to-meet-with-elite-league-lead-at-stake/"
+              ]
+            },
+            {
+              "name": "Courtney Benn",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Shuaib Berkshire",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Ryan Seales",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Travis Williams",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://www.stabroeknews.com/2025/08/17/sports/monedderlust-sink-anns-grove-3-1-in-elite-league-clash/"
+              ]
+            },
+            {
+              "name": "Jadon Vangronigen",
+              "birth_date": "2002",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Den Amstel",
+          "short_name": "Den Amstel",
+          "home_kit": "plain #ffffff #ffffff #ffffff",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/"
+          ],
+          "players": [
+            {
+              "name": "Kester Jacobs",
+              "birth_date": "1988-07-28",
+              "nationality": "Guyana",
+              "position": "LB",
+              "height": 190,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Deon Lanferman",
+              "birth_date": "1995-12-24",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file",
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/",
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Jamal Pereira",
+              "birth_date": "1988-03-09",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Dwayne Peters",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Amaniki Buntin",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Kevis Fraser",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2025/12/09/gff-super-16-cup-blasts-off-in-style/"
+              ]
+            },
+            {
+              "name": "Manuel Solomon",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Jomal Robinson",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/",
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            },
+            {
+              "name": "Jamal Petty",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Stephen Jupiter",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Deon Alfred",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruta Conquerors",
+          "short_name": "Fruta Conquerors",
+          "home_kit": "plain #e68300 #ffffff #ffffff",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2025.html",
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/06/26/fruta-conquerors-fc-avoids-relegation/",
+            "https://guyanatimesgy.com/fruta-conquerors-retain-spot-in-2026-27-elite-league/"
+          ],
+          "players": [
+            {
+              "name": "Eon Alleyne",
+              "birth_date": "1992-04-10",
+              "nationality": "Guyana",
+              "position": "LMF",
+              "height": 176,
+              "foot": "Left",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Anthony Benfield",
+              "birth_date": "1990-12-10",
+              "nationality": "Guyana",
+              "position": "CMF",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Trevon Lythcott",
+              "birth_date": "1989-11-06",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Konata Mannings",
+              "birth_date": "1986-03-20",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Gregory Richardson",
+              "birth_date": "1982-06-16",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 171,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Domini Garnett",
+              "birth_date": "1994-08-23",
+              "nationality": "Guyana",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Solomon Austin",
+              "birth_date": "1986-01-07",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Joshua Brown",
+              "birth_date": "1993-11-04",
+              "nationality": "Guyana",
+              "position": "RB",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Dwayne Lindie",
+              "birth_date": "1995-02-16",
+              "nationality": "Guyana",
+              "position": "RMF",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Job Caesar",
+              "birth_date": "1999-07-05",
+              "nationality": "Guyana",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jahall Greaves",
+              "birth_date": "1992-08-29",
+              "nationality": "Guyana",
+              "position": "AMF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Cecil Jackman",
+              "birth_date": "2000-05-14",
+              "nationality": "Guyana",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "NewLife 1.5b7 game file"
+              ]
+            },
+            {
+              "name": "Jermain Harry",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/09/15/gdf-slingerz-stay-perfect-in-gff-elite-league/",
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Jamal Codrington",
+              "birth_date": "1998",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/06/26/fruta-conquerors-fc-avoids-relegation/",
+                "https://guyanatimesgy.com/elite-league-slingerz-western-share-points-police-den-amstel-anns-grove-win/"
+              ]
+            },
+            {
+              "name": "Stefon Walton",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/06/26/fruta-conquerors-fc-avoids-relegation/"
+              ]
+            },
+            {
+              "name": "Simeon Lovell",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://www.stabroeknews.com/2025/09/22/sports/police-monedderlust-win-in-gff-elite-league/"
+              ]
+            },
+            {
+              "name": "Dwayne Jones",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            },
+            {
+              "name": "Dennis Edwards",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-gdf-suffer-another-setback-slingerz-and-tigers-win/"
+              ]
+            },
+            {
+              "name": "Kevin Baptiste",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            },
+            {
+              "name": "Jermaine Padmore",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "DF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-a-look-at-the-action-between-monedderlust-and-fruta-conquerors-fc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Camptown FC",
+          "short_name": "Camptown",
+          "home_kit": "plain #ff8000 #080808 #ff8000",
+          "sources": [
+            "https://rsssf.org/tablesg/guyana2027.html",
+            "https://kaieteurnewsonline.com/2026/06/23/camptown-fc-clinch-historic-elite-league-berth-with-victory-over-timehri-united/",
+            "https://kaieteurnewsonline.com/2026/08/12/elite-league-raises-stakes-with-12m-prize-package/",
+            "https://rsssf.org/colours/guyana.html"
+          ],
+          "players": [
+            {
+              "name": "Shane Jones",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/06/23/camptown-fc-clinch-historic-elite-league-berth-with-victory-over-timehri-united/",
+                "https://guyanatimesgy.com/gdf-police-secure-victories-as-gff-elite-league-resumes/"
+              ]
+            },
+            {
+              "name": "Ozeal Small",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "FW",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/06/23/camptown-fc-clinch-historic-elite-league-berth-with-victory-over-timehri-united/",
+                "https://kaieteurnewsonline.com/2026/06/19/elite-league-qualifier-small-nets-double-to-send-camptown-fc-into-final-against-timehri-united/"
+              ]
+            },
+            {
+              "name": "Jamal Sedock",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://kaieteurnewsonline.com/2026/06/19/elite-league-qualifier-small-nets-double-to-send-camptown-fc-into-final-against-timehri-united/"
+              ]
+            },
+            {
+              "name": "Marlon Bethel",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            },
+            {
+              "name": "Eusi Phillips",
+              "birth_date": "2000",
+              "nationality": "Guyana",
+              "position": "MF",
+              "sources": [
+                "https://guyanatimesgy.com/elite-league-western-tigers-roar-back-to-rout-camptown-fruta-edge-anns-grove/"
+              ]
+            }
+          ]
+        }
+      ],
       "squad_additions": []
     }
   ]

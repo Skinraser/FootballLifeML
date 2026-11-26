@@ -100,6 +100,12 @@ export class CompetitionEditor {
     this.set(r, 'members', codes(text));
   }
 
+  /** The clubs an edition row names, one per line, as the database names them. */
+  protected setClubs(r: AccessRow, text: string) {
+    const clubs = text.split('\n').map(x => x.trim()).filter(x => x.length > 0);
+    this.set(r, 'clubs', clubs.length ? clubs : null);
+  }
+
   protected addPlace(r: AccessRow) {
     const previous = r.places[r.places.length - 1];
     r.places.push({ slot: '', stage: previous?.stage ?? '', count: 1 });

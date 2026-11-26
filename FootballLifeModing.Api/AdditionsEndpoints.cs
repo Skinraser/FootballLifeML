@@ -24,6 +24,8 @@ static class AdditionsEndpoints
                     rows.Add(new { file = Path.GetFileName(path), error });
                     continue;
                 }
+                // players accepted before a group-only position was spread across the squad get one now
+                await w.Run(db => AdditionsImporter.Respread(db, file));
                 var plan = await w.Run(db => AdditionsImporter.Plan(db, file, Names(w)));
                 rows.Add(new
                 {

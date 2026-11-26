@@ -7,10 +7,19 @@ namespace FootballLifeModing.Tests;
 /// <summary>Loans (docs/loans.md).</summary>
 public class LoanTests
 {
+    /// <summary>
+    /// A squad a few over the floor (<see cref="CareerGame.MinSquad"/>) it neither sells nor lends
+    /// below, for the club these tests need to have a man to spare (CareerTests.Pad).
+    /// </summary>
+    static int Spared => CareerGame.MinSquad + 4;
+
     /// <summary>A career in the test league, on the first day of a window.</summary>
     static (TempDir Tmp, WorldDb Db, List<long> Clubs, CareerGame Game) Career()
     {
         var (tmp, db, clubs) = CareerTests.League();
+        // your club has men to spare to lend; the others stay under the number that is full for
+        // borrowing, so there is somebody to take them
+        CareerTests.Pad(db, clubs[3], Spared);
         var game = new CareerGame(db);
         game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
         return (tmp, db, clubs, game);

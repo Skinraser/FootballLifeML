@@ -5,7 +5,7 @@
   "notes": [
     "TT Premier Football League Tier 1: usual size 12 (2025-26: 12 clubs; 2024-25: 13 with W Connection, who have since left the league). The 2026-27 season had not started by 2026-10-27 (soccer365 still shows 2025/26, which ran 25.10.2025-07.04.2026), so the line-up is the 2025-26 clubs after the first promotion/relegation: Morvant Caledonia AIA (12th, not in the database) relegated, Queen's Park Cricket Club (QPCC) promoted as Tier 2 Division One runner-up because champion TT Police FC is barred by Police FC already being in Tier 1 (Trinidad Express). Cunupia Eagles = 'Eagles FC', Point Fortin = Point Fortin Civic, Jabloteh = San Juan Jabloteh, 1976 FC Phoenix = Tobago's FC Phoenix.",
     "If the 2026-27 kick-off changes the line-up, this needs a re-check. QPCC's promotion is reported by Trinidad Express; no official TTPFL announcement was found.",
-    "QPCC squad: no squad list could be found (no BeSoccer/soccer365/league roster for the club; Trinidad Express pages block fetching). Only two players confirmed from match reports are listed: Saleem Henry (scored for QPCC in the 2026 Tier 2 season) and Jaden McKree (scored twice for QPCC in the 2025 Tier 2 semi-final run). Both birth years are approximate (2000) and positions are placeholders (CF for both, as scorers). The squad needs filling when a roster is published.",
+    "QPCC squad: no squad list could be found (no BeSoccer/soccer365/league roster for the club; Trinidad Express pages block fetching). Only two players confirmed from match reports are listed: Saleem Henry (scored for QPCC in the 2026 Tier 2 season) and Jaden McKree (scored twice for QPCC in the 2025 Tier 2 semi-final run). Both birth years are approximate (2000) and positions are known only by group (FW for both, as scorers), spread across the squad by the game on import. The squad needs filling when a roster is published.",
     "2026-10-27: at the user's request, 20 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
   "leagues": [
@@ -84,7 +84,7 @@
               "name": "Saleem Henry",
               "birth_date": "2000",
               "nationality": "Trinidad and Tobago",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://trinidadexpress.com/sports/local/qpcc-put-pressure-on-police-in-tier-2/article_0902d9d0-0afa-42f8-a4e2-22dac40a861c.html"
               ]
@@ -93,7 +93,7 @@
               "name": "Jaden McKree",
               "birth_date": "2000",
               "nationality": "Trinidad and Tobago",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://newsday.co.tt/2025/07/16/jaden-mckree-shines-as-qpcc-malabar-surge-into-ttpfl-tier-two-semis/"
               ]

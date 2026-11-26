@@ -1,0 +1,73 @@
+{
+  "Congo": {
+    "2022/23": {
+      "table": ["AS Otôho d'Oyo", "CSMD Diables Noirs", "Étoile du Congo", "Inter Club", "AC Léopards de Dolisie", "Football Club de Kondzo", "JS Talangaï", "Bana Nouvelle Génération", "Vita Club Mokanda", "CARA Brazzaville", "FC Nathaly's", "AS Jeunesse Unie de Kintélé", "AS Cheminots", "Patronage Sainte-Anne"],
+      "source": "https://en.wikipedia.org/wiki/2022–23_Ligue_1_(Congo)",
+      "note": "14 clubs. Points 61,52,45,42,42,40,38,31,29,26,25,24,24,20. Cheminots won relegation play-off; Patronage Sainte-Anne relegated."
+    },
+    "2023/24": {
+      "table": ["AC Léopards de Dolisie", "AS Otôho d'Oyo", "Inter Club", "JS Talangaï", "Étoile du Congo", "CSMD Diables Noirs", "CARA Brazzaville", "AS Cheminots", "Vita Club Mokanda", "Football Club de Kondzo", "AS Jeunesse Unie de Kintélé", "Bana Nouvelle Génération", "AS Vegas", "FC Nathaly's"],
+      "source": "https://rsssf.org/tablesk/kong2024.html",
+      "note": "14 clubs, 26 rounds. Points 52,49,49,41,39,37,36,33,33,31,28,27,22,17. Inter Club = Interclub de Brazzaville. Nathaly's relegated; AS Vegas' relegation play-off never played. No Coupe du Congo 2024 final (stopped by ministry)."
+    },
+    "2024/25": {
+      "table": ["Vita Club Mokanda", "Étoile du Congo", "JS Talangaï", "Inter Club", "FC Racine", "AC Léopards de Dolisie", "AS Otôho d'Oyo", "JS Poto-Poto", "CSMD Diables Noirs", "Inter Club de Pointe-Noire", "FC Nathaly's", "ACJM de Pointe-Noire", "Nico-Nicoyé", "Saint-Michel de Madingou", "CARA Brazzaville", "RCST de Dolisie", "Club des Jeunes", "AS Penarol", "Patronage Sainte-Anne", "AS Jeunesse Unie de Kintélé", "Avenir FC"],
+      "source": "https://rsssf.org/tablesk/kong2025.html",
+      "note": "NO OFFICIAL FINAL RANKING. FECOFOOT suspended by FIFA; a ministry ad-hoc commission ran a 2025 championship (not recognised by FA/CAF/FIFA) in two zones; Zone A abandoned after ~10 rounds, Zone B completed (8 games), final stage never played, no champion. Order here is a merge of both zones by points per game (Zone A leaders: Étoile 24pts/10, Interclub 23/11, Talangaï 21/10, Racine 20, Otôho 16, Poto-Poto 16, Diables Noirs 15; Zone B: V.Club Mokanda 20/8, Léopards 13/8). Bana Nouvelle Génération and FC Kondzo withdrew; AS Vegas did not enter. Inter Club de Pointe-Noire is a different club from Interclub Brazzaville."
+    }
+  },
+  "Mauritania": {
+    "2022/23": {
+      "table": ["FC Nouadhibou", "Chemal FC", "FC Tevragh Zeïna", "AS Douanes Nouakchott", "Kaédi FC", "Nouakchott Kings", "ASAC Concorde", "AS Garde Nationale", "ASC Gendrim", "FC Inter de Nouakchott", "FC Ksar", "ASC SNIM", "ASC Médine Trarza", "ASC Police Nouakchott"],
+      "source": "https://en.wikipedia.org/wiki/2022–23_Ligue_1_Mauritania",
+      "note": "Points 69,50,48,41,41,37,33,32,29,28,28,27,21,17. Médine Trarza and Police relegated. FC Ksar = ACS Ksar."
+    },
+    "2023/24": {
+      "table": ["FC Nouadhibou", "AS Douanes Nouakchott", "FC Tevragh Zeïna", "ASC Gendrim", "Nouakchott Kings", "FC Inter de Nouakchott", "AS Pompier", "Kaédi FC", "Chemal FC", "AS Garde Nationale", "ASC SNIM", "FC Ksar", "ASAC Concorde", "AS Entou de Kiffa"],
+      "source": "https://en.wikipedia.org/wiki/2023–24_Ligue_1_Mauritania",
+      "note": "Points 66,59,52,40,36,31,30,29,28,28,26,26,24,17. Concorde and Entou de Kiffa relegated."
+    },
+    "2024/25": {
+      "table": ["FC Nouadhibou", "Chemal FC", "Nouakchott Kings", "AS Douanes Nouakchott", "FC Tevragh Zeïna", "AS Pompier", "FC Inter de Nouakchott", "Kaédi FC", "ASC Gendrim", "ASC SNIM", "FC N'Zidane", "FC Ksar", "AS Garde Nationale", "ASC Toulde"],
+      "source": "https://en.wikipedia.org/wiki/2024–25_Ligue_1_Mauritania",
+      "note": "16-club league incl. Sudanese guest clubs Al Hilal Omdurman (finished 1st, 67 pts) and Al Merrikh (6th, 44 pts), removed here. Nouadhibou (61 pts, 2nd on the table) were the Mauritanian champions and CAF CL entrant. Points of listed clubs 61,51,50,49,43,38,37,36,34,32,30,29,27,18. Garde Nationale and Toulde relegated."
+    }
+  },
+  "Gambia": {
+    "2022/23": {
+      "table": ["Real de Banjul", "Falcons FC", "Fortune Football Club", "Brikama United", "Samger Football Club", "Marimoo FC", "Wallidan FC", "Team Rhino Football Club", "Gambia Armed Forces", "Banjul United", "Steve Biko Football Club", "Waa Banjul", "Greater Tomorrow", "GAMTEL FC", "Hawks Football Club", "PSV Wellingara"],
+      "source": "https://rsssf.org/tablesg/gamb2023.html",
+      "note": "Points 52,52,48,46,44,44,43,40,39,38,37,35,35,34,31,21 (Real Banjul champions on tiebreak). GAMTEL lost relegation play-off; Hawks and PSV Wellingara relegated; Bombada promoted via play-off."
+    },
+    "2023/24": {
+      "table": ["Real de Banjul", "Falcons FC", "Steve Biko Football Club", "Fortune Football Club", "Team Rhino Football Club", "Gambia Armed Forces", "Greater Tomorrow", "TMT FC", "Brikama United", "BST Galaxy Football Club", "Marimoo FC", "Bombada Football Club", "Banjul United", "Wallidan FC", "Waa Banjul", "Samger Football Club"],
+      "source": "https://rsssf.org/tablesg/gamb2024.html",
+      "note": "Points 68,52,51,46,42,39,39,38,38,37,36,35,35,35,31,22. Wallidan lost relegation play-off (to Gambia Ports Authority, who were not promoted); Waa Banjul and Samger relegated. TMT FC = Today Makes Tomorrow FC."
+    },
+    "2024/25": {
+      "table": ["Real de Banjul", "Fortune Football Club", "Falcons FC", "BST Galaxy Football Club", "Bombada Football Club", "Brikama United", "Hart Football Club", "Steve Biko Football Club", "Hawks Football Club", "TMT FC", "Gambian Dutch Lions FC", "Team Rhino Football Club", "Greater Tomorrow", "Gambia Armed Forces", "Banjul United", "Marimoo FC"],
+      "source": "https://rsssf.org/tablesg/gamb2025.html",
+      "note": "Points 60,52,48,45,43,40,40,40,39,37,35,34,32,31,28,25. Hart = Hart Academy FC (Soma). Armed Forces lost relegation play-off; Banjul United and Marimoo relegated; Samger promoted via play-off. Wikipedia lists Medina United as 2025/26 champions (outside requested range); Medina United and Gambia Ports Authority were not top-flight 2022-25."
+    }
+  },
+  "continental": [
+    "2022/23 CAF CL: AS Otôho d'Oyo lost 1st round to Cape Town City 0-2 agg",
+    "2022/23 CAF CL: FC Nouadhibou lost 1st round to ASKO Kara 1-2 agg",
+    "2022/23 CAF CL: Hawks Football Club withdrew in 1st round (walkover to Horoya)",
+    "2022/23 CAF CC: CSMD Diables Noirs beat Ferroviário da Beira (2nd round) and La Passe (play-off 6-2 agg), group stage Group B 3rd (6 pts), out",
+    "2022/23 CAF CC: Nouakchott Kings lost 1st round to Ashanti Golden Boys 1-2 agg",
+    "2023/24 CAF CL: AS Otôho d'Oyo lost 1st round to Al Merrikh 1-1 agg (away goals)",
+    "2023/24 CAF CL: FC Nouadhibou beat Al Ahli Tripoli 2-1 and Real Bamako 4-1, group stage Group A 3rd (5 pts), out",
+    "2023/24 CAF CC: CSMD Diables Noirs beat Maestro United 4-1 agg (2nd round), group stage Group D 4th (2 pts), out",
+    "2023/24 CAF CC: AS Douanes Nouakchott lost 1st round to Académie SOAR 2-2 agg (away goals)",
+    "2024/25 CAF CL: AC Léopards de Dolisie lost 1st round to CR Belouizdad 0-3 agg",
+    "2024/25 CAF CL: FC Nouadhibou lost 1st round to Milo 1-1 agg (away goals)",
+    "2024/25 CAF CC: AS Otôho d'Oyo beat 15 de Agosto 4-1, lost 2nd round to Black Bulls 2-2 agg (away goals)",
+    "2025/26 CAF CL: AC Léopards de Dolisie lost 1st round to Black Bulls 0-0 agg (4-5 pens)",
+    "2025/26 CAF CL: FC Nouadhibou beat Fundación Bata 2-0, lost 2nd round to Stade Malien 1-3 agg",
+    "2025/26 CAF CL: Real de Banjul lost 1st round to AS FAR 1-4 agg",
+    "2025/26 CAF CC: AS Otôho d'Oyo beat Primeiro de Agosto 2-1 and Ferroviário de Maputo, group stage Group C 2nd (9 pts), lost quarter-final to Zamalek 2-3 agg",
+    "2025/26 CAF CC: ASC SNIM lost 1st round to Stade Tunisien 0-2 agg",
+    "Gambia entered no CAF club competition in 2022/23 CC, 2023/24, 2024/25; Mauritania no CC entry 2024/25. Léopards denied a 2026/27 CL entry by CAF (Congo FA suspension)."
+  ]
+}

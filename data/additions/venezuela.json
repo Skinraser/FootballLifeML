@@ -9,7 +9,7 @@
     "Second Division changes: in Atlético Ávila / Ávila FC (new club, Caracas, Estadio Brígido Iriarte) and Zamora FC B (Zamora FC's reserve side, took Titanes' place), both new to the database; Deportivo Lara, Atlético Barinas and Yaracuyanos are already in the database league. Out: Anzoátegui and Trujillanos (to the Premier Division), Fundación AIFI (not in Liga FUTVE 2 in 2025 or 2026) and Héroes de Falcón (stopped operating after 2025), both to no league. Titanes (2025 runner-up, gave its place to Zamora B) isn't in the database.",
     "Reserve rule: Zamora FC B (level 2) is below Zamora FC (level 1); Academia Puerto Cabello B and Monagas SC B likewise. Zamora FC B should be linked to Zamora Fútbol Club [11985] as its team above when it is added (the additions format has no field for it).",
     "Ávila FC squad: from the full match sheet of Ávila 0-2 Deportivo Miranda (March 2026, balonazos.com: 11 starters, 4 substitutes used, 7 unused) plus scorers from soccer365.ru and balonazos (Víctor Saya, José Bello, Diego Márquez). Ávila uses many players on loan from top-flight clubs; most were matched to database players by name and position, using the database's birth dates (Jean Carlos Polo and Brayan Matamoros confirmed by soccer365 birth dates, Pedro Fulco and Maike Villero by La Nación profiles). Importing them moves them from their database clubs (Caracas, Carabobo, La Guaira, Metropolitanos, UCV, Academia Puerto Cabello, Real Frontera, Deportivo Miranda).",
-    "Ávila approximate values: birth year 2005 (the squad's typical year) and CMF placeholder position for Yaniel Mejías, Diego Reina, Javier Roldán, Gabriele Di Nardo, Samuel Blanco, Diego Pichardo, Luis Ruiz, Alejandro Delgado, Yonaiker Linarez and Diego Márquez; 2004 for José Bello. José Bello and Diego Márquez have namesakes in the database (Barquisimeto 2004-03-03 and Real Frontera 2005-05-13) that may be the same players; identity unconfirmed, so approximate years were used. Edmundo Larez (Deportivo Miranda in the database, 2008) and Romer Revilla (Real Frontera, 2007) were matched to the database by their uncommon names; Gabriele Di Nardo's nationality is assumed Venezuelan.",
+    "Ávila approximate values: birth year 2005 (the squad's typical year; 2004 for José Bello) and position \"?\" (unknown, spread over what the squad lacks on import) for Yaniel Mejías, Diego Reina, Javier Roldán, Gabriele Di Nardo, Samuel Blanco, Diego Pichardo, Luis Ruiz, Alejandro Delgado, Yonaiker Linarez, Diego Márquez and José Bello (group-only players are written DF/MF/FW and spread across the squad by the game on import). José Bello and Diego Márquez have namesakes in the database (Barquisimeto 2004-03-03 and Real Frontera 2005-05-13) that may be the same players; identity unconfirmed, so approximate years were used. Edmundo Larez (Deportivo Miranda in the database, 2008) and Romer Revilla (Real Frontera, 2007) were matched to the database by their uncommon names; Gabriele Di Nardo's nationality is assumed Venezuelan.",
     "Zamora FC B squad: only 12 players found (365Scores squad page, two also among soccer365 scorers); the squad warning is accepted because no fuller list exists online. Birth dates for Jean Exime, Gabriel Estasio and Julio Patiño come from database namesakes with the same positions; the other nine are approximate (2006, the reserve side's typical year), positions from 365Scores. Héctor Manrique has a database namesake at Caracas (2006-07-29) that wasn't confirmed as the same player, so an approximate year was used. Scorers listed only by initial on soccer365 (E. Rincón, J. Arenas, J. Barragán, J. Flores, R. Patiño) were not added; J. Flores and R. Patiño may be José Flores and Roberth Patiño of Zamora's first team in the database.",
     "Level 3 (Liga FUTVE 3) is not in the database.",
     "2026-10-27 review: the user chose the usual 16 for the Second Division, so the newest addition, Zamora FC B, is left out."
@@ -320,7 +320,7 @@
               "name": "Yaniel Mejías",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
                 "https://soccer365.ru/clubs/34555/"
@@ -340,7 +340,7 @@
               "name": "Diego Reina",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -349,7 +349,7 @@
               "name": "Javier Roldán",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -358,7 +358,7 @@
               "name": "Gabriele Di Nardo",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -378,7 +378,7 @@
               "name": "Samuel Blanco",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -397,7 +397,7 @@
               "name": "Diego Pichardo",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -406,7 +406,7 @@
               "name": "Luis Ruiz",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -415,7 +415,7 @@
               "name": "Alejandro Delgado",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -424,7 +424,7 @@
               "name": "Yonaiker Linarez",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
               ]
@@ -455,7 +455,7 @@
               "name": "José Bello",
               "birth_date": "2004",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/bolivar-sc-vencio-por-3-2-al-avila-fc-en-el-estadio-brigido-iriarte-en-la-liga-futve-2/",
                 "https://soccer365.ru/clubs/34555/"
@@ -465,7 +465,7 @@
               "name": "Diego Márquez",
               "birth_date": "2005",
               "nationality": "Venezuela",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.balonazos.com/bolivar-sc-vencio-por-3-2-al-avila-fc-en-el-estadio-brigido-iriarte-en-la-liga-futve-2/"
               ]

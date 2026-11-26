@@ -5,7 +5,7 @@
   "notes": [
     "Liga 1 2026: the database's 18 clubs are exactly the 2026 line-up ('Comerciantes' = Comerciantes Unidos, 'Cristal' = Sporting Cristal, 'Club Atlético Grau' = Atlético Grau, 'ADT' = AD Tarma). Size: Liga 1 had 18 (2019, 2021, 2024, 2026), 20 (2020) and 19 (2022, 2023, 2025) clubs; the odd sizes came from court rulings and extra promotions, and the 2026 season was set at 18 (the 16 staying clubs plus the two promoted, with Binacional disqualified in August 2025), so 18 is used. No fill-in.",
     "Liga 2 2026 (18 clubs): sizes were 12, 10, 12, 13, 14, 16, 15 in 2019-2025 (the 2024 season was set at 18 but lost clubs to suspensions); the federation set the 2026 tournament at 18 clubs, which is how it started, so 18 is used.",
-    "Liga 2: the database lacks only Sport Huancayo II (Sport Huancayo's reserve side, promoted as 2025 Liga 3 champion), added as a new club with the 22 players of its Wikipedia 2026 squad (4 April 2026). It is a reserve side one level below its first team (Liga 1), so rule 4 holds; the additions format has no field to link it to Sport Huancayo, so that link has to be set on review. Positions are Wikipedia's broad groups mapped to GK / CB / CMF / CF placeholders. The squad has only that one source.",
+    "Liga 2: the database lacks only Sport Huancayo II (Sport Huancayo's reserve side, promoted as 2025 Liga 3 champion), added as a new club with the 22 players of its Wikipedia 2026 squad (4 April 2026). It is a reserve side one level below its first team (Liga 1), so rule 4 holds; the additions format has no field to link it to Sport Huancayo, so that link has to be set on review. Positions are Wikipedia's broad groups: group-only players are written DF/MF/FW and spread across the squad by the game on import; the seventeen the database already has (same name and birth date) keep the database's position. The squad has only that one source.",
     "FC San Marcos started the 2026 Liga 2 (first match 27 March) and withdrew on 16 April 2026; as the season is taken as it started, it stays in the line-up.",
     "'AD Comerciantes' = Comerciantes FC (Iquitos), 'EGB Tacna' = Bentín Tacna Heroica, 'Club Deportivo Santos FC' = Santos (Nazca), 'Asociación Deportiva Agropecuaria' = ADA (Jaén), 'Pirata Fútbol Club' = Pirata FC (Chongoyape). All Liga 2 clubs in the database have 28+ players, so no squads were topped up.",
     "Line-ups checked against Wikipedia's 2026 season pages and soccer365.ru (competitions 674 and 675); both agree.",
@@ -259,7 +259,7 @@
               "name": "Eduardo Legario",
               "birth_date": "2005-04-06",
               "nationality": "Peru",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
               ]
@@ -385,7 +385,7 @@
               "name": "Jorman Mosquera",
               "birth_date": "2002-11-21",
               "nationality": "Colombia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
               ]
@@ -394,7 +394,7 @@
               "name": "Giussepe Valdeavellano",
               "birth_date": "2007-03-18",
               "nationality": "Peru",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
               ]

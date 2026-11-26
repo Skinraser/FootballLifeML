@@ -74,7 +74,7 @@ public sealed partial class CareerGame
         foreach (var competition in clubCups)
         {
             var only = competition.Entry.Members.FirstOrDefault(m => string.Equals(m.Code, code, StringComparison.OrdinalIgnoreCase))?.Only;
-            foreach (var row in competition.Entry.Rows)
+            foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
             {
                 if (!Covers(body, competition, row, code)) continue;
                 foreach (var place in row.Places)
@@ -373,7 +373,7 @@ public sealed partial class CareerGame
     {
         var codes = new List<string>();
         foreach (var competition in body.Competitions.Where(c => c.Kind == "club"))
-        foreach (var row in competition.Entry.Rows)
+        foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
         foreach (var code in AssociationsOf(body, competition, row))
             if (!codes.Contains(code, StringComparer.OrdinalIgnoreCase)) codes.Add(code);
         foreach (var league in WorldLeagues().Where(l => l.League.Level == 1))
@@ -392,7 +392,12 @@ public sealed partial class CareerGame
     {
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_cont_place WHERE edition = @edition AND body = @body",
                 new { edition, body = body.Id }) > 0) return;
-        var clubCups = body.Competitions.Where(c => c.Kind == "club").Select(c => c.Id).ToList();
+        // the clubs already in a competition played while the ones still to begin are: one of
+        // another part of the year (the spring's Champions Cup, for the autumn's Caribbean Cup) is
+        // another season's, and its clubs are free to take places in these
+        var cups = body.Competitions.Where(c => c.Kind == "club").ToList();
+        var open = cups.Where(c => !EditionStarted(edition, c.Id)).Select(c => EditionSpan(c, edition)).ToList();
+        var clubCups = cups.Where(c => open.Any(s => Overlap(EditionSpan(c, edition), s))).Select(c => c.Id).ToList();
         var already = _conn.Rows<long>(
             "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @clubCups",
             new { edition, clubCups }).ToHashSet();

@@ -56,13 +56,102 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "JAM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Portmore United",
+     "Cavalier"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TRI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Defence Force",
+     "Club Sando"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DOM"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Cibao FC",
+     "Salcedo FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HAI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Violette AC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SUR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "SV Broki"
+    ]
    }
   ],
   "holders": [],
   "extra": [],
   "members": [],
   "notes": [
-   "The other two places go to the CFU Club Shield's finalists; DOM's LC is the Copa Dominicana winner, HAI's CH its league champion"
+   "The other two places go to the CFU Club Shield's finalists; DOM's LC is the Copa Dominicana winner, HAI's CH its league champion",
+   "2026's named field leaves out the two CFU Club Shield finalists (Mount Pleasant, Delfines del Este): the career plays the 2026 Shield, and its finalists take those two places"
   ]
  },
  "stages": [
@@ -103,7 +192,10 @@
    ],
    "dates": [
     "2026-08-04",
-    "2026-09-17"
+    "2026-08-18",
+    "2026-09-01",
+    "2026-09-08",
+    "2026-09-15"
    ],
    "notes": [],
    "verify": []
@@ -138,7 +230,7 @@
    ],
    "dates": [
     "2026-10-13",
-    "2026-10-20"
+    "2026-10-27"
    ],
    "notes": [
     "1A–2B and 1B–2A; group winners at home second"
@@ -170,8 +262,8 @@
     }
    ],
    "dates": [
-    "2026-11-24",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-05"
    ],
    "notes": [
     "Two legs, the semi-final losers"
@@ -207,7 +299,7 @@
     }
    ],
    "dates": [
-    "2026-11-28",
+    "2026-12-01",
     "2026-12-05"
    ],
    "notes": [

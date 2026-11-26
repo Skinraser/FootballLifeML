@@ -183,6 +183,11 @@ static class CareerEndpoints
         g.MapPost("/talks/{kind}/{playerId:long}/end", (World w, string kind, long playerId) =>
             Run(w, c => new { message = c.EndTalk(kind, playerId) }));
         g.MapGet("/transfers", (World w) => Run(w, c => c.Transfers()));
+        // every move in the world in one window, narrowed to a part of it (docs/transfer-centre.md)
+        g.MapGet("/transfer-centre", (World w, string? period, string? confederation, long? country, long? league, string? type,
+                string? line, string? q, bool? mine, string? sort, bool? asc, int? page) =>
+            Run(w, c => c.TransferCentre(new TransferCentreQuery(period, confederation, country, league, type, line, q,
+                mine ?? false, sort, asc ?? false, page ?? 1))));
         // the players you have put up for sale, and what you want for them (docs/selling.md)
         g.MapGet("/selling", (World w) => Run(w, c => c.Selling()));
         g.MapPost("/selling/{playerId:long}", (World w, long playerId, ListRequest r) =>

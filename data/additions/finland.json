@@ -5,10 +5,10 @@
   "notes": [
     "Veikkausliiga 2026 (12) matches the database club for club: Lahti (2025 Ykkösliiga champions) and TPS (play-off winners) in place of Haka and KTP, which the database already has in the Finnish First Division Championship. Sizes: Veikkausliiga has had 12 clubs every season since 2012.",
     "Finnish First Division Championship = Ykkösliiga, 10 clubs every season since its creation in 2024 (2024, 2025, 2026). 2026: EIF, Haka, JIPPO, JäPS, Klubi 04, KTP, KäPa, MP, PK-35, SJK Akatemia (fi/en Wikipedia 2026 season pages). No vacancy, no fill-in.",
-    "SalPa (Salon Palloilijat) was last in the 2025 Ykkösliiga and plays the 2026 Ykkönen (level 3, not in the database): leaves with to_league null. MP (2025 Ykkönen champions) is new, squad reused from the earlier research (club squad page).",
+    "SalPa (Salon Palloilijat) was last in the 2025 Ykkösliiga and plays the 2026 Ykkönen (level 3, not in the database): leaves with to_league null. MP (2025 Ykkönen champions) is new, squad reused from the earlier research (club squad page; it gives only groups, so its players are written DF/MF/FW and spread across the squad by the game on import).",
     "Klubi 04 (HJK reserves) and SJK Akatemia (SJK reserves) are new clubs here. They play at level 2, below their first teams at level 1, which the reserve rule allows. On import they should be linked to HJK [181] and SJK [3679] as their team above (the additions format has no field for it).",
-    "Klubi 04 squad: FotMob's current squad (28) cross-checked with Wikipedia's squad list (27 July 2026). Birth dates are APPROXIMATE YEARS for all Klubi 04 players: 2026 minus FotMob's stated age. Positions from FotMob groups (defender = CB unless FotMob gives LM/RB; midfielder = CMF; forward = CF).",
-    "SJK Akatemia squad: FotMob's current squad (19) plus Wikipedia/Sofascore/starting11 players who play in the Ykkösliiga (Werner, Salmivuori, Hautamäki, Aaltonen, Muchipay, keeper Hasselman). Birth dates are APPROXIMATE YEARS (2026 minus stated age) except Cauet Werner (2002-10-01, Soccerway). No age found for Hasselman, Asare, Aaltonen or Muchipay: years 2007/2006/2006/2005 are guesses from the squad's typical age. Positions are FotMob groups (CB/CMF/CF placeholders). Nationalities of Hasselman, Aaltonen, Muchipay and Asare given as Finland per Wikipedia/FotMob.",
+    "Klubi 04 squad: FotMob's current squad (28) cross-checked with Wikipedia's squad list (27 July 2026). Birth dates are APPROXIMATE YEARS for all Klubi 04 players: 2026 minus FotMob's stated age. Positions: FotMob gives only groups (except LM/RB where it is more precise), so group-only players are written DF/MF/FW and spread across the squad by the game on import.",
+    "SJK Akatemia squad: FotMob's current squad (19) plus Wikipedia/Sofascore/starting11 players who play in the Ykkösliiga (Werner, Salmivuori, Hautamäki, Aaltonen, Muchipay, keeper Hasselman). Birth dates are APPROXIMATE YEARS (2026 minus stated age) except Cauet Werner (2002-10-01, Soccerway). No age found for Hasselman, Asare, Aaltonen or Muchipay: years 2007/2006/2006/2005 are guesses from the squad's typical age. Positions are FotMob groups: group-only players are written DF/MF/FW and spread across the squad by the game on import. Nationalities of Hasselman, Aaltonen, Muchipay and Asare given as Finland per Wikipedia/FotMob.",
     "All other line-up clubs have 16+ players in the database, so no squad additions.",
     "2026-10-27: 10 more generated players for clubs still under 16 after applying."
   ],
@@ -184,7 +184,7 @@
               "name": "Salomon Särkkä",
               "birth_date": "2007-07-30",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -195,7 +195,7 @@
               "name": "Ville Laiho",
               "birth_date": "2004-08-29",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -206,7 +206,7 @@
               "name": "Tyson Afshari",
               "birth_date": "2005-04-25",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -217,7 +217,7 @@
               "name": "Aoi Chishima",
               "birth_date": "2000-07-28",
               "nationality": "Japan",
-              "position": "CB",
+              "position": "DF",
               "height": 170,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -228,7 +228,7 @@
               "name": "Santtu Seppänen",
               "birth_date": "2003-06-02",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -239,7 +239,7 @@
               "name": "Nuutti Krivetz",
               "birth_date": "2009-01-05",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -250,7 +250,7 @@
               "name": "Arop Ring",
               "birth_date": "2006-01-18",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -261,7 +261,7 @@
               "name": "Aaron Traore",
               "birth_date": "2007-07-02",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -272,7 +272,7 @@
               "name": "Aapo Karttunen",
               "birth_date": "2005-10-02",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 173,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -283,7 +283,7 @@
               "name": "Miko Koivuniemi",
               "birth_date": "2007-12-07",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -294,7 +294,7 @@
               "name": "Oliver Häyhänen",
               "birth_date": "2006-10-24",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -305,7 +305,7 @@
               "name": "Mico Snellman",
               "birth_date": "2009-03-03",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -316,7 +316,7 @@
               "name": "Veikko Janhunen",
               "birth_date": "2004-09-15",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 182,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -327,7 +327,7 @@
               "name": "Kasper Sundberg",
               "birth_date": "2007-02-11",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -338,7 +338,7 @@
               "name": "Rohun Kawale",
               "birth_date": "2000-06-02",
               "nationality": "Canada",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -349,7 +349,7 @@
               "name": "Niila Forsell",
               "birth_date": "2001-10-30",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -360,7 +360,7 @@
               "name": "Milot Kastrati",
               "birth_date": "2000-08-07",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "height": 187,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -371,7 +371,7 @@
               "name": "Mohamad Ahmad Al-Sheikh",
               "birth_date": "2006-01-01",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "height": 189,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -382,7 +382,7 @@
               "name": "Eero Ylönen",
               "birth_date": "2003-03-11",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -393,7 +393,7 @@
               "name": "Onni Kimari",
               "birth_date": "2006-01-14",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 183,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -404,7 +404,7 @@
               "name": "Veikko Karttunen",
               "birth_date": "2006-01-23",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -415,7 +415,7 @@
               "name": "Santeri Stenius",
               "birth_date": "1999-08-24",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 183,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -426,7 +426,7 @@
               "name": "Samson Ebuka Obioha",
               "birth_date": "1999-11-29",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -437,7 +437,7 @@
               "name": "Akseli Tervaniemi",
               "birth_date": "2005-01-18",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 182,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -448,7 +448,7 @@
               "name": "Paavo Haapalainen",
               "birth_date": "2009-03-11",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -459,7 +459,7 @@
               "name": "Serge Atakayi",
               "birth_date": "1999-01-30",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "height": 171,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -470,7 +470,7 @@
               "name": "Peetu Kerminen",
               "birth_date": "2004-07-31",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "sources": [
                 "https://mikkelinpalloilijat.fi/edustusjoukkue/joukkue/",
@@ -520,7 +520,7 @@
               "name": "Iivo Nybäck",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -530,7 +530,7 @@
               "name": "Emil Leveälahti",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -540,7 +540,7 @@
               "name": "Jere Kari",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -550,7 +550,7 @@
               "name": "Eemil Toivonen",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04"
               ]
@@ -579,7 +579,7 @@
               "name": "Dion Zaberxha",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -589,7 +589,7 @@
               "name": "Daniel Kesonen",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04"
               ]
@@ -598,7 +598,7 @@
               "name": "Janne Hietalahti",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -608,7 +608,7 @@
               "name": "Mustafa Ameen",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -618,7 +618,7 @@
               "name": "Ruben Barrett",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -628,7 +628,7 @@
               "name": "Ahti Haikala",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -638,7 +638,7 @@
               "name": "Adam Zaitra",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -648,7 +648,7 @@
               "name": "Leevi Palmula",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -658,7 +658,7 @@
               "name": "Peetu Hardén",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -668,7 +668,7 @@
               "name": "Antton Nylund",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -678,7 +678,7 @@
               "name": "Ilmo Toivonen",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -688,7 +688,7 @@
               "name": "Pape Ibrahima Ndir",
               "birth_date": "2007",
               "nationality": "Senegal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04"
               ]
@@ -697,7 +697,7 @@
               "name": "Niilo Siren",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -707,7 +707,7 @@
               "name": "Valo Konttas",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -717,7 +717,7 @@
               "name": "Jay De Nascimento",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -727,7 +727,7 @@
               "name": "Art Berisha",
               "birth_date": "2006",
               "nationality": "Kosovo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -737,7 +737,7 @@
               "name": "Liam Rippon",
               "birth_date": "2005",
               "nationality": "Australia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -747,7 +747,7 @@
               "name": "Nicklas Kroupkin",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04",
                 "https://en.wikipedia.org/wiki/Klubi_04"
@@ -757,7 +757,7 @@
               "name": "Roni Hudd",
               "birth_date": "2005",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/2160/squad/klubi-04"
               ]
@@ -798,7 +798,7 @@
               "name": "Oskari Raiski",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -809,7 +809,7 @@
               "name": "Eero Lehto",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -820,7 +820,7 @@
               "name": "Souleimane Bagayogo",
               "birth_date": "2006",
               "nationality": "Mali",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -831,7 +831,7 @@
               "name": "Topias Töllinen",
               "birth_date": "2009",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908"
@@ -841,7 +841,7 @@
               "name": "Akim Saeed Sairinen",
               "birth_date": "1994",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908",
@@ -852,7 +852,7 @@
               "name": "Aleksi Lyyra",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia"
               ]
@@ -861,7 +861,7 @@
               "name": "Cauet Werner",
               "birth_date": "2002-10-01",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908",
@@ -873,7 +873,7 @@
               "name": "Eerik Salmivuori",
               "birth_date": "2010",
               "nationality": "Finland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908",
@@ -884,7 +884,7 @@
               "name": "Philip Kodzo Asare",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908"
@@ -894,7 +894,7 @@
               "name": "Nikola Vuksanović",
               "birth_date": "2002",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -905,7 +905,7 @@
               "name": "Aniis Machaal",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -916,7 +916,7 @@
               "name": "Momo Cissé",
               "birth_date": "2002",
               "nationality": "Guinea",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908"
@@ -926,7 +926,7 @@
               "name": "Jore Nikkilä",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -937,7 +937,7 @@
               "name": "Elari Hautamäki",
               "birth_date": "2005",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908",
@@ -948,7 +948,7 @@
               "name": "Oskar Pihlaja",
               "birth_date": "2001",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -959,7 +959,7 @@
               "name": "Lawrence Ouma",
               "birth_date": "2005",
               "nationality": "Kenya",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -970,7 +970,7 @@
               "name": "Ilyes Berjali",
               "birth_date": "2007",
               "nationality": "France",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -981,7 +981,7 @@
               "name": "Ange Christ Achi",
               "birth_date": "2007",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -992,7 +992,7 @@
               "name": "Taavi Kangaskokko",
               "birth_date": "2007",
               "nationality": "Finland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -1003,7 +1003,7 @@
               "name": "Haralds Silagailis",
               "birth_date": "2005",
               "nationality": "Latvia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -1014,7 +1014,7 @@
               "name": "Leon Vesterbacka",
               "birth_date": "2008",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.fotmob.com/teams/741816/squad/sjk-akatemia",
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
@@ -1025,7 +1025,7 @@
               "name": "Akseli Aaltonen",
               "birth_date": "2006",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908",
@@ -1037,7 +1037,7 @@
               "name": "Abdu Muchipay",
               "birth_date": "2005",
               "nationality": "Finland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/SJK_Akatemia",
                 "https://www.sofascore.com/team/football/sjk-akatemia/89908"

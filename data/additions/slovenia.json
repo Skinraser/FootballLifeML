@@ -5,7 +5,7 @@
   "notes": [
     "Sizes: PrvaLiga 10 (every season since 2005/06), 2. SNL 16 (16 in each recent season, 2026/27 included). Both started 2026/27 full; no fill-ins. Domžale withdrew from the 2025/26 PrvaLiga in January 2026; that changes nothing at the start of 2026/27 (Brinje Grosuplje promoted as champions, Nafta 1903 via the play-off against Primorje).",
     "Both line-ups already match the database: PrvaLiga per Wikipedia 2026-27 and prvaliga.si; 2. SNL per the NZS club list and Soccerway 2026/27 fixtures (NK Vrhnika = the database's NK Dren Vrhnika).",
-    "NK Dren Vrhnika (15 in the database) gets the 20 NZS-roster players the database lacks (NZS 2026/27 squad has 27; 7 are already there). APPROXIMATE: the NZS gives only a birth year for Aljaž Božič, Mohamed Jallow and the nine players added in this recheck (Ćorić, Djurić, Mihevec, Medič, Kobal, Muhammed, Sever, Sarifo Djaló, Kolar), and no position for those nine (CMF placeholder). Their nationality is approximate: Slovenia, except Nasir Muhammed (Nigeria) and Ronaldo Sarifo Djaló (Guinea-Bissau), guessed from their names.",
+    "NK Dren Vrhnika (15 in the database) gets the 20 NZS-roster players the database lacks (NZS 2026/27 squad has 27; 7 are already there). APPROXIMATE: the NZS gives only a birth year for Aljaž Božič, Mohamed Jallow and the nine players added in this recheck (Ćorić, Djurić, Mihevec, Medič, Kobal, Muhammed, Sever, Sarifo Djaló, Kolar), and no position for those nine (position \"?\" (unknown, spread over what the squad lacks on import)). Group-only players are written DF / MF / FW and spread across the squad by the game on import. Their nationality is approximate: Slovenia, except Nasir Muhammed (Nigeria) and Ronaldo Sarifo Djaló (Guinea-Bissau), guessed from their names.",
     "The earlier file's third-level entries (Slovenian Third League West/East) are dropped: those leagues are not in the database any more."
   ],
   "leagues": [
@@ -187,7 +187,7 @@
               "name": "Ilija Čutović",
               "birth_date": "2005-10-02",
               "nationality": "Serbia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "foot": "Right",
               "sources": [
@@ -235,7 +235,7 @@
               "name": "Mohamed Jallow",
               "birth_date": "2009",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/mohamed-jallow-53553",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -281,7 +281,7 @@
               "name": "Aleks Ćorić",
               "birth_date": "2005",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/aleks-coric-26694",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -291,7 +291,7 @@
               "name": "Andrea Djurić",
               "birth_date": "2001",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/andrea-djuric-414399",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -301,7 +301,7 @@
               "name": "Luka Mihevec",
               "birth_date": "2009",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/luka-mihevec-121255",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -311,7 +311,7 @@
               "name": "Maksimilian Albert Medič",
               "birth_date": "2005",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/maksimilian-albert-medic-118991",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -321,7 +321,7 @@
               "name": "Matevž Kobal",
               "birth_date": "2005",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/matevz-kobal-64190",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -331,7 +331,7 @@
               "name": "Nasir Muhammed",
               "birth_date": "2005",
               "nationality": "Nigeria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/nasir-muhammed-124990",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -341,7 +341,7 @@
               "name": "Peter Sever",
               "birth_date": "2007",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/peter-sever-156133",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -351,7 +351,7 @@
               "name": "Ronaldo Sarifo Djaló",
               "birth_date": "2004",
               "nationality": "Guinea-Bissau",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ronaldo-sarifo-djalo-108222",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
@@ -361,7 +361,7 @@
               "name": "Žiga Kolar",
               "birth_date": "2002",
               "nationality": "Slovenia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ziga-kolar-65952",
                 "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"

@@ -6,8 +6,8 @@
     "Togolese First Division = D1 Lonato, 14 clubs (its 7th straight season at 14, per fr.wikipedia). The 2026/27 season starts on 22 November 2026; fr.wikipedia lists the 12 clubs kept from 2025/26 and the FTF's D2 play-off final report (11 October 2026) names the two promoted clubs: D2 champion SARA FC de Bafilo and runner-up JCA (Jeunesse Club d'Agoè-Nyivé), both 'celebrating promotion to D1'. Neither is in the database.",
     "Same clubs under other names: ASC Kozah = 'ASC Kara', AS Kozah = 'ASKO de Kara', EF Lomé = 'Étoile Filante de Lomé', Tambo FC = 'AS Tambo', AS Togo-Port = 'Athlétic Club Barracuda' (the club renamed itself AC Barracuda in 2023; Wikipedia still uses AS Togo-Port, Global Sports Archive and soccer365 use Barracuda), Espoir FC (Tsévié) = 'Espoir Football Club de Zio'.",
     "Relegated after 2025/26 (13th and 14th): AS OTR and Espoir FC. Division 2 isn't in the database, so they leave with to_league null.",
-    "Squads are thin: Togolese squads aren't published. SARA FC and JCA have only the 4 players each named in the FTF report of the D2 final; their birth dates are the approximate year 2000 (no ages published) and positions come from the match report (goalkeepers named as such, scorers as CF, the rest CMF placeholders). Sylvain Karango (SARA FC, a new signing per his coach) shares his name with the database's Barracuda player Sylvain Karango (2002-12-14); no source confirms it is the same man, so he has the approximate year 2000 and the reviewer may want to move the database player instead.",
-    "Squad top-ups: Dynamic Togolais gets the 5 players of its 2025/26 Global Sports Archive list (2026/27 hasn't started; approximate years from GSA ages, line-only positions as GK/CB/CMF placeholders). GSA's 'Dodzi Amékoudji' (age 32) is listed as Kokouvi Amékoudji 1993-12-19, the database's ASC Kara player: the FTF's A' squad list names him in full as 'AMEKOUDI Kokouvi Dodzi (ASCK)', the same club the database has him at, so the import moves him to Dynamic. Unisport de Sokodé gets Abdou Moutalabou Ouattara, named as a forward in the FTF report of its April 2026 Independence Cup semi-final (approximate year 2000); the other Unisport players in that report are already in the database. AS Tambo (12) couldn't be topped up: no current list or match report naming new Tambo players was found. Dynamic Togolais (12 after the top-up), Unisport (14) and Tambo (12) stay below 16.",
+    "Squads are thin: Togolese squads aren't published. SARA FC and JCA have only the 4 players each named in the FTF report of the D2 final; their birth dates are the approximate year 2000 (no ages published) and positions come from the match report (goalkeepers named as such, scorers as FW, the rest MF; group-only players are written DF/MF/FW and spread across the squad by the game on import). Sylvain Karango (SARA FC, a new signing per his coach) shares his name with the database's Barracuda player Sylvain Karango (2002-12-14); no source confirms it is the same man, so he has the approximate year 2000 and the reviewer may want to move the database player instead.",
+    "Squad top-ups: Dynamic Togolais gets the 5 players of its 2025/26 Global Sports Archive list (2026/27 hasn't started; approximate years from GSA ages, line-only positions as GK/DF/MF, spread across the squad by the game on import; Kokouvi Amékoudji, the database's player, keeps his position). GSA's 'Dodzi Amékoudji' (age 32) is listed as Kokouvi Amékoudji 1993-12-19, the database's ASC Kara player: the FTF's A' squad list names him in full as 'AMEKOUDI Kokouvi Dodzi (ASCK)', the same club the database has him at, so the import moves him to Dynamic. Unisport de Sokodé gets Abdou Moutalabou Ouattara, named as a forward in the FTF report of its April 2026 Independence Cup semi-final (approximate year 2000); the other Unisport players in that report are already in the database. AS Tambo (12) couldn't be topped up: no current list or match report naming new Tambo players was found. Dynamic Togolais (12 after the top-up), Unisport (14) and Tambo (12) stay below 16.",
     "2026-10-27: at the user's request, 46 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players.",
     "2026-10-27: 1 more generated players for clubs still under 16 after applying."
   ],
@@ -107,7 +107,7 @@
               "name": "Sylvain Karango",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -116,7 +116,7 @@
               "name": "Adnane Tchassama",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -125,7 +125,7 @@
               "name": "Kokouvi Boko",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -306,7 +306,7 @@
               "name": "Komlan Koya",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -315,7 +315,7 @@
               "name": "Yao Donné Sivanyo",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -324,7 +324,7 @@
               "name": "Oniwana Agbao",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
               ]
@@ -497,7 +497,7 @@
               "name": "Kossi Adegnon",
               "birth_date": "1994",
               "nationality": "Togo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kossi-adegnon/184017/",
                 "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
@@ -507,7 +507,7 @@
               "name": "Maklibè Kouloun",
               "birth_date": "1987",
               "nationality": "Togo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/maklibe-kouloun/124896/",
                 "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
@@ -517,7 +517,7 @@
               "name": "Sapol Mani",
               "birth_date": "1991",
               "nationality": "Togo",
-              "position": "CMF",
+              "position": "MF",
               "height": 169,
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sapol-mani/68060/",
@@ -579,7 +579,7 @@
               "name": "Abdou Moutalabou Ouattara",
               "birth_date": "2000",
               "nationality": "Togo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.ftftogo.com/coupe-de-lindependance-2026-lasck-simpose-a-lusure-face-a-unisport-et-file-en-finale/"
               ]

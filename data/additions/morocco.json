@@ -6,7 +6,7 @@
     "Sizes: Botola Pro has had 16 clubs every season of the last several (2021-22 to 2026-27); Botola Pro 2 likewise 16 (Wikipedia Botola Pro 2 article: 16 clubs, 2-3 relegations a season with no size change). Both 2026-27 line-ups are full, so no fill-ins.",
     "Botola Pro 2026-27: the 16 clubs (soccer365 2026/2027 table, Wikipedia 2026-27 Botola Pro, LNFP club list) are exactly the database's 16 'Moroccan Premier Division' clubs (UTS Rabat = US Touarga [8953], KACM = KAC Marrakech, RCA Zemamra = Renaissance Zemamra). Nothing in, nothing out.",
     "Botola Pro 2 2026-27 (soccer365, Wikipedia 2026-27 Botola Pro 2, LNFP club list): 14 database clubs stay, Ittihad Khemisset and Olympique Club Khouribga come up from the National Amateur and are new to the database (the earlier note that the database had them as 'IZ Khemisset'/'OC Khouribga' was wrong: no such clubs exist in the database). Raja Club de Béni Mellal and RAC Casablanca were relegated to the National Amateur (not in the database). US Bejaad = 'Union Sportive de Bejaad' [8565] (soccer365 'Беджаад', Wikipedia 'US Boujaad').",
-    "OC Khouribga squad (24): soccer365's current squad page; 16 of them are also in GlobalSportsArchive's 2026/27 Botola 2 squad. GlobalSportsArchive lists 22 more names (Hamza Smouni, Zakaria Al Ayoud, Najib Koumya, Omar Tahaloucht, Oussama Laghrib, Abdellah Benali, Oussama Mezkouri, Abdelilah Amimi, Mehdi Ijjay, Hakim Tahouri, Oualid Bahi, Salah Damine, Yassine Tayeb, Said Grada, Youssef Sektioui, Radwan Touami, Mohamed Lahlali, Ayoub Kaadaoui, Ayoub Tallib Rabbih, Mustapha El Youssfi, Nabil Bouizi, Reda Mountahi); many are 35-39 and look like players carried over from earlier seasons, so they were left out as unconfirmed. Positions are soccer365's broad groups (defender as CB, midfielder as CMF, forward as CF).",
+    "OC Khouribga squad (24): soccer365's current squad page; 16 of them are also in GlobalSportsArchive's 2026/27 Botola 2 squad. GlobalSportsArchive lists 22 more names (Hamza Smouni, Zakaria Al Ayoud, Najib Koumya, Omar Tahaloucht, Oussama Laghrib, Abdellah Benali, Oussama Mezkouri, Abdelilah Amimi, Mehdi Ijjay, Hakim Tahouri, Oualid Bahi, Salah Damine, Yassine Tayeb, Said Grada, Youssef Sektioui, Radwan Touami, Mohamed Lahlali, Ayoub Kaadaoui, Ayoub Tallib Rabbih, Mustapha El Youssfi, Nabil Bouizi, Reda Mountahi); many are 35-39 and look like players carried over from earlier seasons, so they were left out as unconfirmed. Positions are soccer365's broad groups, so group-only players are written DF/MF/FW and spread across the squad by the game on import (likewise the GlobalSportsArchive and BeSoccer group-only players elsewhere in this file); players moving in from other database clubs keep their positions.",
     "OC Khouribga approximate birth years: Chams Eddine Tadili 1995 and Youssef Oubouzid 1995 (no date or age published; squad's typical year), Anwar Satila 2003, Zakaria Essafi 2000, Mohamed Hamza Hajjar 1998, Saad Al Mir 2001 (soccer365 shows 1 January dates or none, which look like placeholders; years from the stated ages). The database has a Zakaria Essafi 2000-08-05, a Mohamed Hamza Hajjar 1998-07-06 and a Saad El Mir 2001-07-24 (at RAC Casablanca); no source confirms they are the same people, so their dates were not used and duplicates may appear on import.",
     "Players moving in from other clubs of the database (same name and birth date): Anas Ouerdani (from Stade Marocain), Mohamed Akid (from JS Soualem), Adnan Mourchidi (from JS Massira; soccer365 spells him Adnane), Hamza Asrir, Richmond Antwi and Kwame Opoku (database has them at clubs abroad).",
     "Ittihad Khemisset squad is thin (5): no current squad is published anywhere reachable (soccer365 and GlobalSportsArchive have only 0-2 names, Transfermarkt not scraped, Sofascore/FotMob/zerozero blocked). Players: BeSoccer's 2026-27 squad (Oussama Al Aiz, Hamza Kalai, Ahmed Chentouf, with dates) and GlobalSportsArchive's 2026/27 squad (Fru Anye ~1995 and Anouar Azizi ~1993, years from stated ages). The database has an Anouar Azizi 1993-05-28 at Kénitra AC and a free-agent Hamza Kalai 1994-01-01 (approximate); neither is confirmed to be the same person. Ahmed Chentouf's BeSoccer date matches the database's player at IR Tanger, so he is moved. Re-run with web search to complete this squad.",
@@ -208,7 +208,7 @@
               "name": "Oussama Al Aiz",
               "birth_date": "2001-01-26",
               "nationality": "Morocco",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "foot": "Right",
               "sources": [
@@ -240,7 +240,7 @@
               "name": "Anouar Azizi",
               "birth_date": "1993",
               "nationality": "Morocco",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/anouar-azizi/79949/"
@@ -417,7 +417,7 @@
               "name": "Najib El Mouatani",
               "birth_date": "1994-08-13",
               "nationality": "Morocco",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://soccer365.ru/players/2218984/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -427,7 +427,7 @@
               "name": "Youssef Oggadi",
               "birth_date": "1988-12-28",
               "nationality": "Morocco",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://soccer365.ru/players/2218988/",
@@ -438,7 +438,7 @@
               "name": "Anwar Satila",
               "birth_date": "2003",
               "nationality": "Morocco",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://soccer365.ru/players/2441856/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -448,7 +448,7 @@
               "name": "Cheick Amal Gnoumou",
               "birth_date": "2002-07-23",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://soccer365.ru/players/2470957/"
               ]
@@ -468,7 +468,7 @@
               "name": "Aimen El Aouani",
               "birth_date": "2000-02-02",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2438164/"
               ]
@@ -477,7 +477,7 @@
               "name": "Zakaria Essafi",
               "birth_date": "2000",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2455703/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -487,7 +487,7 @@
               "name": "Mohamed Hamza Hajjar",
               "birth_date": "1998",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2356034/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -506,7 +506,7 @@
               "name": "Amine Louani",
               "birth_date": "1995-01-10",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2227667/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -516,7 +516,7 @@
               "name": "Abderrahim Errais",
               "birth_date": "1998-01-26",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "height": 182,
               "foot": "Right",
               "sources": [
@@ -528,7 +528,7 @@
               "name": "Oussama Chouaibi",
               "birth_date": "1993-12-29",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "height": 171,
               "sources": [
                 "https://soccer365.ru/players/2399878/",
@@ -539,7 +539,7 @@
               "name": "Anwar Kebbass",
               "birth_date": "1999-05-02",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2469801/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -549,7 +549,7 @@
               "name": "Yassine Abdelali",
               "birth_date": "1998-07-13",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Right",
               "sources": [
                 "https://soccer365.ru/players/2250574/",
@@ -560,7 +560,7 @@
               "name": "Nilmar Treika Mondesir Blé",
               "birth_date": "1992-02-26",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2214930/"
               ]
@@ -569,7 +569,7 @@
               "name": "Youssef Oubouzid",
               "birth_date": "1995",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2459742/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -588,7 +588,7 @@
               "name": "Saad Al Mir",
               "birth_date": "2001",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/players/2431152/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -608,7 +608,7 @@
               "name": "Hamza El Fatouaki",
               "birth_date": "1995-06-27",
               "nationality": "Morocco",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://soccer365.ru/players/2431155/",
                 "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
@@ -627,7 +627,7 @@
               "name": "Abdul Razak Feston",
               "birth_date": "1991-09-05",
               "nationality": "Burundi",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://soccer365.ru/players/2288485/"
               ]
@@ -647,7 +647,7 @@
               "name": "Hamid Boukhriss",
               "birth_date": "1992-03-23",
               "nationality": "Morocco",
-              "position": "CMF",
+              "position": "MF",
               "height": 186,
               "sources": [
                 "https://soccer365.ru/players/2361309/",

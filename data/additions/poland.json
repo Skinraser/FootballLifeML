@@ -8,7 +8,7 @@
     "The Polish Third Division (III liga) groups were removed from the database, so they are not covered here.",
     "Śląsk Wrocław II (II liga, 9 players in the database): topped up from 90minut.pl's autumn 2026 squad and the match line-ups of its 13 league games. Players the database already has at Śląsk Wrocław (first team: Hubert Muszyński, Szymon Rygiel, Patryk Sokołowski, Damian Warchoł, Karol Borys, Gracjan Korytkowski, Oskar Mielcarz) were left there; Wiktor Kamiński (moved to Puszcza Niepołomice during the autumn) was left out.",
     "Lamine Coulibaly (database: ŁKS Łódź), Krzysztof Danielewicz (database: Pogoń Siedlce) and Maksymilian Stangret (database: Sokół Kleczew) play for Śląsk Wrocław II this season and are listed so the import moves them.",
-    "Approximate values: Aleksander Wołosowski has no published birth date or position; birth year 2008 is approximate (Śląsk Wrocław junior through 2025/26) and CMF is a placeholder. Positions from 90minut.pl are coarse (obrońca→CB, pomocnik→CMF, napastnik→CF).",
+    "Approximate values: Aleksander Wołosowski has no published birth date or position; birth year 2008 is approximate (Śląsk Wrocław junior through 2025/26) and his position is '?' (unknown, spread over what the squad lacks on import). 90minut.pl gives only groups (obrońca, pomocnik, napastnik), so players are written DF / MF / FW and spread across the squad by the game on import (players the database already has keep its position).",
     "The web-search budget ran out during the recheck; Wołosowski's birth date could not be searched further."
   ],
   "leagues": [
@@ -283,7 +283,7 @@
               "name": "Mateusz Krygowski",
               "birth_date": "2007-03-10",
               "nationality": "Poland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=50683",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -304,7 +304,7 @@
               "name": "Dawid Moskaluk",
               "birth_date": "2007-09-11",
               "nationality": "Poland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=51100",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -346,7 +346,7 @@
               "name": "Łukasz Zajączkowski",
               "birth_date": "2010-05-26",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=53025",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -366,7 +366,7 @@
               "name": "Adrian Żulewski",
               "birth_date": "2007-04-26",
               "nationality": "Poland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=48894",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -376,7 +376,7 @@
               "name": "Igor Kobelczuk",
               "birth_date": "2007-02-09",
               "nationality": "Poland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=48863",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -386,7 +386,7 @@
               "name": "Jan Janiszewski",
               "birth_date": "2006-09-20",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=53673",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -407,7 +407,7 @@
               "name": "Aleksander Wołosowski",
               "birth_date": "2008",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=53024",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -417,7 +417,7 @@
               "name": "Bartosz Sadłocha",
               "birth_date": "2009-01-19",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=50894",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -427,7 +427,7 @@
               "name": "Przemysław Mazan",
               "birth_date": "2010-04-10",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=52869",
@@ -468,7 +468,7 @@
               "name": "Oliwier Czyzio",
               "birth_date": "2009-11-10",
               "nationality": "Poland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=50888",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -478,7 +478,7 @@
               "name": "Kacper Górka",
               "birth_date": "2007-04-21",
               "nationality": "Poland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=48787",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -488,7 +488,7 @@
               "name": "Jakub Kaszub",
               "birth_date": "2008-02-08",
               "nationality": "Poland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=48862",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -498,7 +498,7 @@
               "name": "Mateusz Moskaluk",
               "birth_date": "2009-05-25",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=50892",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
@@ -508,7 +508,7 @@
               "name": "Konrad Sokołowski",
               "birth_date": "2009-08-03",
               "nationality": "Poland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "http://www.90minut.pl/kariera.php?id=53022",
                 "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"

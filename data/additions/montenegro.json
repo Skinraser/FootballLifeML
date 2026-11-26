@@ -5,10 +5,10 @@
   "notes": [
     "Montenegrin First League: 10 clubs (10 every season since 2017-18). 2026-27 line-up per FSCG and soccer365 (started 1 Aug 2026): identical to the database's 10 clubs. No change; every club has 26+ players.",
     "Montenegrin Second League: 10 clubs (12 until 2017-18, 10 every season since 2018-19). 2026-27 line-up per FSCG (club pages and table, 13 rounds played) and soccer365: Berane, Budva, Grbalj, Iskra, Jedinstvo Bijelo Polje, Kom, Lovćen, Podgorica, Rudar Pljevlja, Zeta. FK Zeta and FK Budva are not in the database and are added (soccer365 calls Budva 'Mogren'). FK Igalo 1929 and FK Internacional Podgorica leave (relegated to the Third League, which the database lacks). Otrant (Otrant-Olympic) went up to the First League; it is already there in the database.",
-    "Squads: every 2. CFL club gets its whole FSCG-registered 2026-27 squad (fscg.me club pages, which list the players with this season's appearances), minus players the database already has at that club. Birth dates, heights and feet come from soccer365 player pages (club squad page or a name search restricted to Montenegrin clubs) or from the database's player of the same name (unique match, preferring Montenegrin clubs); players the database has at another club are listed with its birth date so accepting moves them. Positions: FSCG groups (Golmani GK, Odbrana CB, Vezni red CMF, Napad CF), refined by the database's position on the same line; for FSCG's unsorted 'Igrači' group, the soccer365 or database position.",
+    "Squads: every 2. CFL club gets its whole FSCG-registered 2026-27 squad (fscg.me club pages, which list the players with this season's appearances), minus players the database already has at that club. Birth dates, heights and feet come from soccer365 player pages (club squad page or a name search restricted to Montenegrin clubs) or from the database's player of the same name (unique match, preferring Montenegrin clubs); players the database has at another club are listed with its birth date so accepting moves them. Positions: FSCG gives only groups (Golmani GK, Odbrana DF, Vezni red MF, Napad FW), so group-only players are written DF / MF / FW and spread across the squad by the game on import; players the database already has keep its position; for FSCG's unsorted 'Igrači' group, soccer365's group or the database position.",
     "Marko Tadić (Grbalj) is given soccer365's 1995-04-15 (a Serbian forward), not the database's 2006 Partizan youngster of that name; this match is uncertain. Nikola Đurković's soccer365 search was ambiguous; he got an approximate year.",
     "APPROXIMATE birth dates (year only; no source with a birth date found; the year is the club's typical year from its soccer365 squad): FK Zeta: Bojan Matanović, Ognjen Batrović, Rade Drakić, Minja Knežević, Luka Kruščić, Ilija Puletić, Ivan Šoć, Vasilije Božović, Lazar Kojičić, Lazar Kumburović, David Maraš, David Popović, Slavko Popović, Kristijan Rašović, Miro Tomić, Lazar Vukčević | FK Budva: Strahinja Božović, Danilo Dragićević, Luka Baštrica, Matija Delić, Nikola Perović, Uroš Đukanović, Nikola Liješević, Petar Dragišić, Kosei Hasumi, Lazar Jakovljević, Hayato Matsumoto, Matija Zejak | OFK Grbalj Radanovići: Đorđe Ercegović, Quadri Olanshile Allionida, Ognjen Babić, Vasilije Ercegović, Luka Giljača, Marko Glendža, Aleksandar Hel, Nemanja Kljajević, Uroš Magud, Nikola Mikijelj, Vasilije Vučinić, Nikola Vukoje | FK Jedinstvo Bijelo Polje: Petar Petrović, Arijan Brzać, Aleksa Bulatović, Amil Ćatović, Tarik Džogović, Adnan Hajdarpašić, Emrah Ličina, Zijad Mahmutović, Marko Pantić, Amar Suljević, Shunya Ueda | FK Kom Podgorica: Mario Camaj, Ivan Đurović, Filip Mujović, Jovan Mićković, Vukota Knežević, Andrej Krunić, Marko Pejović, Hinata Sakamaki | FK Podgorica: Zoran Bošković, Lazar Bošković, Matija Ceković, Uroš Daković, Yusuke Doi, Branko Džudović, Ivan Janković, Kenta Kawai, Matija Knežević, Aleksa Pantović, Stefan Pavićević, Pavle Pejović, Luka Radomirović, Amirumaisara Terajima, Strahinja Terzić | FK Berane 1920: Zoran Aković, Milovan Vujisić, Matija Anđić, Maksim Đukić, Matija Ivanović, Novak Kovačević, Luka Rmuš, Marko Jukić, Vladimir Popović, Petar Barjaktarović, Diego Fagnoli Da Rocha Costa, Bogdan Fatić, Hugo Gil Lins Oliveira, Matias Marcos Daniel Gomez, Bogdan Guberinić, Luka Gudović, Radoslav Jukić, Viktor Kuč, Ognjen Popović, Đorđe Tomović, Petar Vlaović, Miljan Vučeljić | FK Rudar Pljevlja: Uroš Ilinčić, Damir Adrović, Nemanja Popović, Vuk Dubljević, Paulo Ricardo Ferreira De Sousa, Gabriel Guimaresa Dos Santos, Veljko Kalović, Armin Kečević, Haris Kečević, Vasilije Nenezić, Dušan Sarić, Guilherme Silva Souza, Matija Šljukić, Tsubasa Tomonari, Novica Vujanović | FK Lovćen Cetinje: Luka Đurović, Petar Kustudija, Petar Laličić, Pavle Mugoša, Predrag Radičković, Strahinja Đuričić, Stanko Vušurović, Vuk Ajković, Balša Đurašić, Elmin Hajdarpašić, Nikola Kaluđerović, Pablo Angel Ariel Lucero, Jagoš Martinović, Ognjen Pavićević, Đorđe Vukčević | FK Iskra Danilovgrad: Matija Đurović, Luka Drmač, Stefan Čađenović, Lazar Mitrić, Sava Perović, Đorđe Bugarin, Ognjen Bulatović, Pavle Gardašević, Petar Jašović, Stefan Mrđenović, Petar Pavićević, Pavle Tijanić, Ando Tomotaka",
-    "PLACEHOLDER positions (CMF; FSCG lists them without a position and no other source has one): FK Zeta: Vasilije Božović, Lazar Kojičić, Lazar Kumburović, David Maraš, David Popović, Slavko Popović, Kristijan Rašović, Miro Tomić, Lazar Vukčević | FK Budva: Petar Dragišić, Kosei Hasumi, Lazar Jakovljević, Hayato Matsumoto, Matija Zejak | OFK Grbalj Radanovići: Quadri Olanshile Allionida, Ognjen Babić, Vasilije Ercegović, Luka Giljača, Marko Glendža, Aleksandar Hel, Nemanja Kljajević, Uroš Magud, Nikola Mikijelj, Vasilije Vučinić, Nikola Vukoje | FK Jedinstvo Bijelo Polje: Arijan Brzać, Aleksa Bulatović, Amil Ćatović, Tarik Džogović, Adnan Hajdarpašić, Emrah Ličina, Zijad Mahmutović, Marko Pantić, Amar Suljević, Shunya Ueda | FK Kom Podgorica: Vukota Knežević, Andrej Krunić, Hinata Sakamaki | FK Podgorica: Lazar Bošković, Matija Ceković, Uroš Daković, Yusuke Doi, Branko Džudović, Ivan Janković, Kenta Kawai, Matija Knežević, Aleksa Pantović, Stefan Pavićević, Pavle Pejović, Luka Radomirović, Amirumaisara Terajima, Strahinja Terzić | FK Berane 1920: Petar Barjaktarović, Diego Fagnoli Da Rocha Costa, Bogdan Fatić, Hugo Gil Lins Oliveira, Matias Marcos Daniel Gomez, Bogdan Guberinić, Luka Gudović, Radoslav Jukić, Viktor Kuč, Ognjen Popović, Đorđe Tomović, Petar Vlaović, Miljan Vučeljić | FK Rudar Pljevlja: Vuk Dubljević, Paulo Ricardo Ferreira De Sousa, Gabriel Guimaresa Dos Santos, Armin Kečević, Haris Kečević, Vasilije Nenezić, Dušan Sarić, Guilherme Silva Souza, Tsubasa Tomonari, Novica Vujanović | FK Lovćen Cetinje: Vuk Ajković, Balša Đurašić, Elmin Hajdarpašić, Nikola Kaluđerović, Pablo Angel Ariel Lucero, Jagoš Martinović, Ognjen Pavićević, Đorđe Vukčević | FK Iskra Danilovgrad: Đorđe Bugarin, Ognjen Bulatović, Pavle Gardašević, Petar Jašović, Stefan Mrđenović, Petar Pavićević, Pavle Tijanić, Ando Tomotaka",
+    "UNKNOWN positions ('?': FSCG lists them without a position and no other source has one; the game spreads them over what the squad lacks on import): FK Zeta: Vasilije Božović, Lazar Kojičić, Lazar Kumburović, David Maraš, David Popović, Slavko Popović, Kristijan Rašović, Miro Tomić, Lazar Vukčević | FK Budva: Petar Dragišić, Kosei Hasumi, Lazar Jakovljević, Hayato Matsumoto, Matija Zejak | OFK Grbalj Radanovići: Quadri Olanshile Allionida, Ognjen Babić, Vasilije Ercegović, Luka Giljača, Marko Glendža, Aleksandar Hel, Nemanja Kljajević, Uroš Magud, Nikola Mikijelj, Vasilije Vučinić, Nikola Vukoje | FK Jedinstvo Bijelo Polje: Arijan Brzać, Aleksa Bulatović, Amil Ćatović, Tarik Džogović, Adnan Hajdarpašić, Emrah Ličina, Zijad Mahmutović, Marko Pantić, Amar Suljević, Shunya Ueda | FK Kom Podgorica: Vukota Knežević, Andrej Krunić, Hinata Sakamaki | FK Podgorica: Lazar Bošković, Matija Ceković, Uroš Daković, Yusuke Doi, Branko Džudović, Ivan Janković, Kenta Kawai, Matija Knežević, Aleksa Pantović, Stefan Pavićević, Pavle Pejović, Luka Radomirović, Amirumaisara Terajima, Strahinja Terzić | FK Berane 1920: Petar Barjaktarović, Diego Fagnoli Da Rocha Costa, Bogdan Fatić, Hugo Gil Lins Oliveira, Matias Marcos Daniel Gomez, Bogdan Guberinić, Luka Gudović, Radoslav Jukić, Viktor Kuč, Ognjen Popović, Đorđe Tomović, Petar Vlaović, Miljan Vučeljić | FK Rudar Pljevlja: Vuk Dubljević, Paulo Ricardo Ferreira De Sousa, Gabriel Guimaresa Dos Santos, Armin Kečević, Haris Kečević, Vasilije Nenezić, Dušan Sarić, Guilherme Silva Souza, Tsubasa Tomonari, Novica Vujanović | FK Lovćen Cetinje: Vuk Ajković, Balša Đurašić, Elmin Hajdarpašić, Nikola Kaluđerović, Pablo Angel Ariel Lucero, Jagoš Martinović, Ognjen Pavićević, Đorđe Vukčević | FK Iskra Danilovgrad: Đorđe Bugarin, Ognjen Bulatović, Pavle Gardašević, Petar Jašović, Stefan Mrđenović, Petar Pavićević, Pavle Tijanić, Ando Tomotaka",
     "Third level (regional 3. CFL) is not in the database; skipped."
   ],
   "leagues": [
@@ -180,7 +180,7 @@
               "name": "Bojan Matanović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -200,7 +200,7 @@
               "name": "Ognjen Batrović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -209,7 +209,7 @@
               "name": "Danijel Bečić",
               "birth_date": "2002-07-25",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
                 "https://soccer365.ru/players/2383446/"
@@ -219,7 +219,7 @@
               "name": "Vladimir Boljević",
               "birth_date": "1988-01-17",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Right",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
@@ -230,7 +230,7 @@
               "name": "Rade Drakić",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -261,7 +261,7 @@
               "name": "Simo Popović",
               "birth_date": "2002-10-09",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
                 "https://soccer365.ru/players/2383367/"
@@ -271,7 +271,7 @@
               "name": "Petar Radičković",
               "birth_date": "2003-07-29",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
@@ -293,7 +293,7 @@
               "name": "Ognjen Tripković",
               "birth_date": "2005-07-14",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
                 "https://soccer365.ru/players/2553542/"
@@ -325,7 +325,7 @@
               "name": "Minja Knežević",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -334,7 +334,7 @@
               "name": "Luka Kruščić",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -343,7 +343,7 @@
               "name": "Ilija Puletić",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -352,7 +352,7 @@
               "name": "Ivan Šoć",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -372,7 +372,7 @@
               "name": "Vasilije Božović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -392,7 +392,7 @@
               "name": "Lazar Kojičić",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -401,7 +401,7 @@
               "name": "Lazar Kumburović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -410,7 +410,7 @@
               "name": "David Maraš",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -419,7 +419,7 @@
               "name": "David Popović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -428,7 +428,7 @@
               "name": "Slavko Popović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -437,7 +437,7 @@
               "name": "Kristijan Rašović",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -446,7 +446,7 @@
               "name": "Miro Tomić",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -466,7 +466,7 @@
               "name": "Lazar Vukčević",
               "birth_date": "1997",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/zeta-40067/?cid=9279699"
               ]
@@ -505,7 +505,7 @@
               "name": "Danilo Dragićević",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "foot": "Right",
               "sources": [
@@ -582,7 +582,7 @@
               "name": "Luka Baštrica",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -602,7 +602,7 @@
               "name": "Matija Delić",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -622,7 +622,7 @@
               "name": "Nikola Perović",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -665,7 +665,7 @@
               "name": "Uroš Đukanović",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -685,7 +685,7 @@
               "name": "Nikola Liješević",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -728,7 +728,7 @@
               "name": "Petar Dragišić",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -737,7 +737,7 @@
               "name": "Kosei Hasumi",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -746,7 +746,7 @@
               "name": "Lazar Jakovljević",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -755,7 +755,7 @@
               "name": "Hayato Matsumoto",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -764,7 +764,7 @@
               "name": "Matija Zejak",
               "birth_date": "1994",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/budva-49399/?cid=9279699"
               ]
@@ -805,7 +805,7 @@
               "name": "Đorđe Ercegović",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -825,7 +825,7 @@
               "name": "Nebojša Obradović",
               "birth_date": "1993-06-12",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699",
                 "https://soccer365.ru/players/2339787/"
@@ -835,7 +835,7 @@
               "name": "Aleksandar Radulović",
               "birth_date": "1987-02-09",
               "nationality": "Bosnia and Herzegovina",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699",
                 "https://soccer365.ru/players/14450/"
@@ -878,7 +878,7 @@
               "name": "Vasilije Novaković",
               "birth_date": "2007-04-20",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699",
                 "https://soccer365.ru/players/2549970/"
@@ -944,7 +944,7 @@
               "name": "Quadri Olanshile Allionida",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -953,7 +953,7 @@
               "name": "Ognjen Babić",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -962,7 +962,7 @@
               "name": "Vasilije Ercegović",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -971,7 +971,7 @@
               "name": "Luka Giljača",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -980,7 +980,7 @@
               "name": "Marko Glendža",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -989,7 +989,7 @@
               "name": "Aleksandar Hel",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -998,7 +998,7 @@
               "name": "Nemanja Kljajević",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -1007,7 +1007,7 @@
               "name": "Uroš Magud",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -1016,7 +1016,7 @@
               "name": "Nikola Mikijelj",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -1025,7 +1025,7 @@
               "name": "Luka Perović",
               "birth_date": "2007-10-22",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699",
                 "https://soccer365.ru/players/2553689/"
@@ -1035,7 +1035,7 @@
               "name": "Vasilije Vučinić",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -1044,7 +1044,7 @@
               "name": "Nikola Vukoje",
               "birth_date": "1992",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
               ]
@@ -1127,7 +1127,7 @@
               "name": "Arijan Brzać",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1136,7 +1136,7 @@
               "name": "Aleksa Bulatović",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1145,7 +1145,7 @@
               "name": "Amil Ćatović",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1154,7 +1154,7 @@
               "name": "Tarik Džogović",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1163,7 +1163,7 @@
               "name": "Adnan Hajdarpašić",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1172,7 +1172,7 @@
               "name": "Emrah Ličina",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1181,7 +1181,7 @@
               "name": "Zijad Mahmutović",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1190,7 +1190,7 @@
               "name": "Marko Pantić",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1199,7 +1199,7 @@
               "name": "Amar Suljević",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1208,7 +1208,7 @@
               "name": "Shunya Ueda",
               "birth_date": "1999",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
               ]
@@ -1256,7 +1256,7 @@
               "name": "Romario Camaj",
               "birth_date": "2005-06-06",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699",
                 "https://soccer365.ru/players/2506028/"
@@ -1299,7 +1299,7 @@
               "name": "Ivan Đurović",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699"
               ]
@@ -1308,7 +1308,7 @@
               "name": "Filip Mujović",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699"
               ]
@@ -1317,7 +1317,7 @@
               "name": "Petar Prelević",
               "birth_date": "2001-10-10",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699",
                 "https://soccer365.ru/players/2382800/"
@@ -1338,7 +1338,7 @@
               "name": "Jovan Mićković",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699",
                 "https://soccer365.ru/players/2521866/"
@@ -1370,7 +1370,7 @@
               "name": "Vukota Knežević",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699"
               ]
@@ -1379,7 +1379,7 @@
               "name": "Andrej Krunić",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699"
               ]
@@ -1388,7 +1388,7 @@
               "name": "Afriyie Simon Offei Gyimaha",
               "birth_date": "1999-09-13",
               "nationality": "Italy",
-              "position": "CF",
+              "position": "FW",
               "height": 170,
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699",
@@ -1399,7 +1399,7 @@
               "name": "Marko Pejović",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699",
                 "https://soccer365.ru/players/2553823/"
@@ -1409,7 +1409,7 @@
               "name": "Hinata Sakamaki",
               "birth_date": "2003",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/kom-40212/?cid=9279699"
               ]
@@ -1426,7 +1426,7 @@
               "name": "Zoran Bošković",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1447,7 +1447,7 @@
               "name": "Stefan Dajević",
               "birth_date": "2002-03-29",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699",
                 "https://soccer365.ru/players/2318746/"
@@ -1480,7 +1480,7 @@
               "name": "Luka Smolović",
               "birth_date": "2003-06-26",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699",
                 "https://soccer365.ru/players/2438171/"
@@ -1512,7 +1512,7 @@
               "name": "Matija Mijović",
               "birth_date": "2006-04-17",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699",
                 "https://soccer365.ru/players/2573709/"
@@ -1555,7 +1555,7 @@
               "name": "Lazar Bošković",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1564,7 +1564,7 @@
               "name": "Luka Bošković",
               "birth_date": "2004-04-10",
               "nationality": "Serbia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699",
                 "https://soccer365.ru/players/2510209/"
@@ -1574,7 +1574,7 @@
               "name": "Matija Ceković",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1583,7 +1583,7 @@
               "name": "Uroš Daković",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1592,7 +1592,7 @@
               "name": "Yusuke Doi",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1601,7 +1601,7 @@
               "name": "Branko Džudović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1610,7 +1610,7 @@
               "name": "Ivan Janković",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1619,7 +1619,7 @@
               "name": "Kenta Kawai",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1628,7 +1628,7 @@
               "name": "Matija Knežević",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1637,7 +1637,7 @@
               "name": "Aleksa Pantović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1646,7 +1646,7 @@
               "name": "Stefan Pavićević",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1655,7 +1655,7 @@
               "name": "Pavle Pejović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1675,7 +1675,7 @@
               "name": "Luka Radomirović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1684,7 +1684,7 @@
               "name": "Amirumaisara Terajima",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1693,7 +1693,7 @@
               "name": "Strahinja Terzić",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
               ]
@@ -1728,7 +1728,7 @@
               "name": "Matija Anđić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1737,7 +1737,7 @@
               "name": "Maksim Đukić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1746,7 +1746,7 @@
               "name": "Matija Ivanović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1755,7 +1755,7 @@
               "name": "Amel Đešević",
               "birth_date": "2003-03-17",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "foot": "Right",
               "sources": [
@@ -1766,7 +1766,7 @@
               "name": "Nikola Kosać",
               "birth_date": "1997-09-13",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699",
                 "https://soccer365.ru/players/2417758/"
@@ -1776,7 +1776,7 @@
               "name": "Novak Kovačević",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1785,7 +1785,7 @@
               "name": "Luka Rmuš",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1794,7 +1794,7 @@
               "name": "Dželal Šabović",
               "birth_date": "2005-02-13",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "height": 194,
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699",
@@ -1805,7 +1805,7 @@
               "name": "Marko Jukić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1825,7 +1825,7 @@
               "name": "Marko Medenica",
               "birth_date": "2003-08-04",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699",
                 "https://soccer365.ru/players/2456986/"
@@ -1835,7 +1835,7 @@
               "name": "Vladimir Popović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1844,7 +1844,7 @@
               "name": "Petar Barjaktarović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1853,7 +1853,7 @@
               "name": "Diego Fagnoli Da Rocha Costa",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1862,7 +1862,7 @@
               "name": "Bogdan Fatić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1871,7 +1871,7 @@
               "name": "Hugo Gil Lins Oliveira",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1880,7 +1880,7 @@
               "name": "Matias Marcos Daniel Gomez",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1889,7 +1889,7 @@
               "name": "Bogdan Guberinić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1898,7 +1898,7 @@
               "name": "Luka Gudović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1907,7 +1907,7 @@
               "name": "Radoslav Jukić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1916,7 +1916,7 @@
               "name": "Viktor Kuč",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1925,7 +1925,7 @@
               "name": "Ognjen Popović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1934,7 +1934,7 @@
               "name": "Đorđe Tomović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1943,7 +1943,7 @@
               "name": "Petar Vlaović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -1952,7 +1952,7 @@
               "name": "Miljan Vučeljić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/berane-40069/?cid=9279699"
               ]
@@ -2001,7 +2001,7 @@
               "name": "Damir Adrović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2021,7 +2021,7 @@
               "name": "Nemanja Popović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2075,7 +2075,7 @@
               "name": "Vuk Dubljević",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2084,7 +2084,7 @@
               "name": "Paulo Ricardo Ferreira De Sousa",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2093,7 +2093,7 @@
               "name": "Gabriel Guimaresa Dos Santos",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2102,7 +2102,7 @@
               "name": "Veljko Kalović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699",
                 "https://soccer365.ru/players/2591482/"
@@ -2112,7 +2112,7 @@
               "name": "Armin Kečević",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2121,7 +2121,7 @@
               "name": "Haris Kečević",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2141,7 +2141,7 @@
               "name": "Vasilije Nenezić",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2150,7 +2150,7 @@
               "name": "Dušan Sarić",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2159,7 +2159,7 @@
               "name": "Guilherme Silva Souza",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2168,7 +2168,7 @@
               "name": "Matija Šljukić",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699",
                 "https://soccer365.ru/players/2582712/"
@@ -2178,7 +2178,7 @@
               "name": "Tsubasa Tomonari",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2187,7 +2187,7 @@
               "name": "Novica Vujanović",
               "birth_date": "2002",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
               ]
@@ -2244,7 +2244,7 @@
               "name": "Petar Laličić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2253,7 +2253,7 @@
               "name": "Pavle Mugoša",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2285,7 +2285,7 @@
               "name": "Predrag Radičković",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2316,7 +2316,7 @@
               "name": "Strahinja Đuričić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2347,7 +2347,7 @@
               "name": "Stanko Vušurović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2356,7 +2356,7 @@
               "name": "Vuk Ajković",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2376,7 +2376,7 @@
               "name": "Balša Đurašić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2385,7 +2385,7 @@
               "name": "Elmin Hajdarpašić",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2394,7 +2394,7 @@
               "name": "Nikola Kaluđerović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2403,7 +2403,7 @@
               "name": "Pablo Angel Ariel Lucero",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2412,7 +2412,7 @@
               "name": "Jagoš Martinović",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2421,7 +2421,7 @@
               "name": "Ognjen Pavićević",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2441,7 +2441,7 @@
               "name": "Đorđe Vukčević",
               "birth_date": "2000",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
               ]
@@ -2478,7 +2478,7 @@
               "name": "Anđelko Bokan",
               "birth_date": "2004-08-18",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699",
                 "https://soccer365.ru/players/2438170/"
@@ -2499,7 +2499,7 @@
               "name": "Aleksa Makočević",
               "birth_date": "2005-12-08",
               "nationality": "Montenegro",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699",
                 "https://soccer365.ru/players/2582813/"
@@ -2520,7 +2520,7 @@
               "name": "Luka Drmač",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2540,7 +2540,7 @@
               "name": "Danijel Jovanović",
               "birth_date": "2006-09-07",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699",
                 "https://soccer365.ru/players/2582815/"
@@ -2572,7 +2572,7 @@
               "name": "Lazar Mitrić",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2581,7 +2581,7 @@
               "name": "Danilo Mugoša",
               "birth_date": "2002-01-31",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699",
                 "https://soccer365.ru/players/2454514/"
@@ -2591,7 +2591,7 @@
               "name": "Sava Perović",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2600,7 +2600,7 @@
               "name": "Đorđe Bugarin",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2609,7 +2609,7 @@
               "name": "Ognjen Bulatović",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2618,7 +2618,7 @@
               "name": "Pavle Gardašević",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2627,7 +2627,7 @@
               "name": "Petar Jašović",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2647,7 +2647,7 @@
               "name": "Stefan Mrđenović",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2656,7 +2656,7 @@
               "name": "Petar Pavićević",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2665,7 +2665,7 @@
               "name": "Pavle Tijanić",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2674,7 +2674,7 @@
               "name": "Ando Tomotaka",
               "birth_date": "2004",
               "nationality": "Montenegro",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
               ]
@@ -2683,7 +2683,7 @@
               "name": "Uroš Tomović",
               "birth_date": "1994-04-03",
               "nationality": "Serbia",
-              "position": "CF",
+              "position": "FW",
               "height": 190,
               "sources": [
                 "https://fscg.me/klubovi/iskra-40062/?cid=9279699",

@@ -6,7 +6,7 @@
     "Sports Direct Premiership 2026-27 (Wikipedia season page and soccer365 agree): Limavady United promoted from the NIFL Championship (missing from the database, added with its squad); Glenavon relegated to the NIFL Championship, which the database doesn't have (to_league null). The other eleven clubs stay.",
     "Size: 12 clubs, as in every season since 2008-09 (checked 2021-22 to 2026-27). No fill-ins.",
     "All eleven other Premiership clubs have 16+ players; no squad additions.",
-    "Limavady squad: Wikipedia squad list (as of March 2026) cross-checked with Soccerway and soccer365; birth dates from Soccerway, Connor McCloskey's and Jake Martin's from soccer365. Michael Harris (FW, Republic of Ireland on Wikipedia) has no birth date found: approximate year 2000. Lewis Tosh's birth date differs between Soccerway (2004-05-13, used) and soccer365 (2003-01-13). Positions are coarse (GK/CB/CMF/CF) from DF/MF/FW groups."
+    "Limavady squad: Wikipedia squad list (as of March 2026) cross-checked with Soccerway and soccer365; birth dates from Soccerway, Connor McCloskey's and Jake Martin's from soccer365. Michael Harris (FW, Republic of Ireland on Wikipedia) has no birth date found: approximate year 2000. Lewis Tosh's birth date differs between Soccerway (2004-05-13, used) and soccer365 (2003-01-13). Positions are only the sources' GK/DF/MF/FW groups and are written so; the game spreads group-only players across the squad on import (players the database already has keep its position)."
   ],
   "leagues": [
     {
@@ -140,7 +140,7 @@
               "name": "Danny Lafferty",
               "birth_date": "1989-05-18",
               "nationality": "Northern Ireland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/lafferty-danny/rgxRQ8X7/"
               ]
@@ -169,7 +169,7 @@
               "name": "Jay Riley",
               "birth_date": "2004-12-22",
               "nationality": "Northern Ireland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/riley-jay/OhlM9cyI/"
               ]
@@ -178,7 +178,7 @@
               "name": "Matthew Walker",
               "birth_date": "2003-02-19",
               "nationality": "Northern Ireland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/walker-matthew/KAkIOBOc/",
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C."
@@ -188,7 +188,7 @@
               "name": "Ronan Wilson",
               "birth_date": "1998-09-01",
               "nationality": "Northern Ireland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/wilson-ronan/06rLjtCO/"
               ]
@@ -207,7 +207,7 @@
               "name": "John Butcher",
               "birth_date": "2002-07-01",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/butcher-john/EFdgveLD/",
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C."
@@ -217,7 +217,7 @@
               "name": "Sean Carlin",
               "birth_date": "2004-11-06",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/carlin-sean/6mr2VQ3S/",
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C."
@@ -237,7 +237,7 @@
               "name": "Alfie Gaston",
               "birth_date": "2007-10-11",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/gaston-alfie/jRW1rTPQ/"
               ]
@@ -276,7 +276,7 @@
               "name": "Harry Rankin",
               "birth_date": "2009-05-17",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.soccerway.com/player/rankin-harry/nL6XM0M9/"
               ]
@@ -285,7 +285,7 @@
               "name": "Lewis Tosh",
               "birth_date": "2004-05-13",
               "nationality": "Northern Ireland",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.soccerway.com/player/tosh-lewis/r76rsdCR/",
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C."
@@ -305,7 +305,7 @@
               "name": "Luke Fleming",
               "birth_date": "2009-06-24",
               "nationality": "Northern Ireland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.soccerway.com/player/fleming-luke/SQEZsNj5/"
               ]
@@ -323,7 +323,7 @@
               "name": "Connor McCloskey",
               "birth_date": "1995-06-29",
               "nationality": "Northern Ireland",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C.",
                 "https://soccer365.ru/clubs/9701/"
@@ -343,7 +343,7 @@
               "name": "Michael Harris",
               "birth_date": "2000",
               "nationality": "Republic of Ireland",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Limavady_United_F.C."
               ]

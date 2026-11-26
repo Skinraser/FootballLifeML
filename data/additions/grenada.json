@@ -1,0 +1,146 @@
+{
+  "country": 117,
+  "name": "Grenada",
+  "researched": "2026-11-25",
+  "notes": [
+    "One-club league: only St. John's Sports (Gouyave, nickname Marlins, ground Cuthbert Peters Park), Grenada's 2026 CFU Club Shield entrant and default Shield entrant. The GFA Premier League has 10 clubs in 2026 (Paradise FC International, Queens Park Rangers 1969, St. David's United, St. John's Sports, Hurricanes SC, Hard Rock FC, FC Camerhogne, Honved, St. Andrew's Football League, SAB Spartans): https://www.rsssf.org/tablesg/grenada2026.html",
+    "Club's league finish: 2025 champions with 44 points (Paradise 2nd 37, Hurricanes 3rd 36); the 2026 season (calendar year, about May-Dec) is still running - after round 15 of 18 (RSSSF, 20 Oct 2026) Paradise lead on 35 and St. John's are 4th with games in hand. https://rsssf.org/tablesg/grenada2025.html , https://www.rsssf.org/tablesg/grenada2026.html",
+    "League's current champion: St. John's Sports (2025); the 2026 title is not yet decided. https://rsssf.org/tablesg/grenada2025.html",
+    "Shield qualification: entered the 2026 CFU Club Shield (Couva, Trinidad, Jul-Aug 2026) as 2025 Grenada champions; beat Dublanc (Dominica) 3-1 in round 1 on 23 Jul and lost 2-5 to Inter Willemstad (Curacao) in the round of 16 on 26 Jul. https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup , https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals",
+    "Squad: six players from national-football-teams.com's 2026/27 St. John's Sports page (exact birth dates; NFT gives only the group, so they are written DF / MF and the game spreads group-only players across the squad on import). Vijay Valcin is on NFT's 2025/26 page (not the 2026/27 one) and in the Grenada FA's March 2026 FIFA Series squad (club not stated there) - kept, but his 2026/27 club is unconfirmed.",
+    "Approximate data: Alex Williams, Shermine Williams, Kimo Stevie Sampson (Shield scorers vs Dublanc) and Sharevin Joseph (Shield scorer vs Inter Willemstad) have a placeholder birth year 2000 and position FW. Kimo Stevie Sampson may be the same person as NFT's Shevon Sampson (b. 1990) - check; kept separate.",
+    "Correction to the survey: Derrel Garcia scored for Slingerz (Guyana) against SWA Sharks, not for St. John's; St. John's third goal vs Dublanc was Kimo Stevie Sampson's.",
+    "No kit colours found (Wikipedia gives none); home_kit left out. No Shield roster was published; Soccerway/FotMob/Transfermarkt have no squad."
+  ],
+  "leagues": [
+    {
+      "league": "GFA Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://www.rsssf.org/tablesg/grenada2026.html",
+        "https://rsssf.org/tablesg/grenada2025.html",
+        "https://en.wikipedia.org/wiki/St._John%27s_SC"
+      ],
+      "missing_clubs": [
+        {
+          "name": "St. John's Sports",
+          "short_name": "St. John's",
+          "sources": [
+            "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html",
+            "https://www.national-football-teams.com/club/17770/2025_1/St_John_S_Sports.html",
+            "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals",
+            "https://en.wikipedia.org/wiki/St._John%27s_SC"
+          ],
+          "players": [
+            {
+              "name": "Shaquille Charles",
+              "birth_date": "2004-04-16",
+              "nationality": "Grenada",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html",
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+              ]
+            },
+            {
+              "name": "Tahj Joseph",
+              "birth_date": "1994-09-22",
+              "nationality": "Grenada",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html"
+              ]
+            },
+            {
+              "name": "Tervin Samuel",
+              "birth_date": "1998-04-27",
+              "nationality": "Grenada",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html"
+              ]
+            },
+            {
+              "name": "Dwight Joseph",
+              "birth_date": "1999-12-16",
+              "nationality": "Grenada",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals"
+              ]
+            },
+            {
+              "name": "Aswad Phillip",
+              "birth_date": "1992-07-25",
+              "nationality": "Grenada",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html"
+              ]
+            },
+            {
+              "name": "Shevon Sampson",
+              "birth_date": "1990-09-06",
+              "nationality": "Grenada",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2026/St_John_S_Sports.html"
+              ]
+            },
+            {
+              "name": "Vijay Valcin",
+              "birth_date": "2005-07-20",
+              "nationality": "Grenada",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/17770/2025_1/St_John_S_Sports.html",
+                "https://grenadafa.com/?p=718"
+              ]
+            },
+            {
+              "name": "Alex Williams",
+              "birth_date": "2000",
+              "nationality": "Grenada",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+              ]
+            },
+            {
+              "name": "Shermine Williams",
+              "birth_date": "2000",
+              "nationality": "Grenada",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+              ]
+            },
+            {
+              "name": "Kimo Stevie Sampson",
+              "birth_date": "2000",
+              "nationality": "Grenada",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+              ]
+            },
+            {
+              "name": "Sharevin Joseph",
+              "birth_date": "2000",
+              "nationality": "Grenada",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

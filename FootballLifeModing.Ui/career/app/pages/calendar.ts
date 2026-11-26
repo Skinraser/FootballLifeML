@@ -6,7 +6,13 @@ import { day, outcome, score } from '../core/format';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 
-interface KeyDate { label: string; kind: 'window' | 'season' | 'growth' | 'contract' | 'cup' }
+interface KeyDate {
+  label: string;
+  kind: 'window' | 'season' | 'growth' | 'contract' | 'cup';
+  /** A cup round you are still to be drawn in carries its cup's logo. */
+  badgeKind?: 'competitions' | 'cups';
+  badgeId?: number;
+}
 
 interface Cell {
   iso: string;
@@ -26,7 +32,6 @@ interface Cell {
 }
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
 function iso(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -38,17 +43,31 @@ function inWindow(d: Date) {
   return m === 6 || m === 7 || m === 8 || (m === 9 && d.getDate() === 1) || m === 1;
 }
 
-/** The days the career does something on its own, whatever the league. */
-function keyDates(d: Date): KeyDate[] {
+/**
+ * The days the career does something on its own. Your season opens and ends with your league's
+ * year: 1 July to 30 June, or 1 January to 31 December in a calendar-year country, whose contracts
+ * run to the end of December. The windows and the growth go by the career's year for everybody.
+ */
+function keyDates(d: Date, calendarYear: boolean): KeyDate[] {
   const m = d.getMonth() + 1, n = d.getDate();
   const keys: KeyDate[] = [];
-  if (m === 7 && n === 1) keys.push({ label: 'Season starts', kind: 'season' });
+  const [opens, ends] = calendarYear ? [[1, 1], [12, 31]] : [[7, 1], [6, 30]];
+  if (m === opens[0] && n === opens[1]) keys.push({ label: 'Season starts', kind: 'season' });
   if (m === 6 && n === 1) keys.push({ label: 'Summer window opens', kind: 'window' });
   if (m === 9 && n === 2) keys.push({ label: 'Summer window closed', kind: 'window' });
   if (m === 1 && n === 1) keys.push({ label: 'January window opens', kind: 'window' }, { label: 'Mid-season growth', kind: 'growth' });
   if (m === 2 && n === 1) keys.push({ label: 'January window closed', kind: 'window' });
-  if (m === 6 && n === 30) keys.push({ label: 'Season ends · contracts run out', kind: 'contract' }, { label: 'Growth and retirements', kind: 'growth' });
+  if (m === ends[0] && n === ends[1]) keys.push({ label: 'Season ends · contracts run out', kind: 'contract' });
+  if (m === 6 && n === 30) keys.push({ label: 'Growth and retirements', kind: 'growth' });
   return keys;
+}
+
+/** The transfer windows the engine keeps (SeasonCalendar.Window), around a year. */
+function windowsAround(year: number) {
+  return [year - 1, year, year + 1].flatMap(y => [
+    { name: 'Winter', from: new Date(y, 0, 1), to: new Date(y, 1, 1) },
+    { name: 'Summer', from: new Date(y, 5, 1), to: new Date(y, 8, 1) },
+  ]);
 }
 
 /**
@@ -85,13 +104,24 @@ function keyDates(d: Date): KeyDate[] {
                 @else if (c.messages) { <span class="dot">{{ c.messages }}</span> }
               </span>
               @for (m of c.matches; track m.id) {
-                <span class="ev" [class]="'ev ' + (outcome(m) || 'next')" [title]="title(m)">
-                  <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
-                  <span class="t">{{ opponent(m) }}</span>
-                  <span class="s">{{ m.homeGoals === null ? (m.homeId === clubId() ? 'H' : 'A') : yourScore(m) }}</span>
+                <span class="ev" [class]="'ev ' + (outcome(m) || 'next')" [style.--comp]="compColour(m)" [title]="title(m)">
+                  <span class="comp">
+                    <fl-crest class="cbadge" [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" />
+                    <span class="cn">{{ m.competition ?? 'League' }}</span>
+                  </span>
+                  <span class="vs">
+                    <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
+                    <span class="t">{{ opponent(m) }}</span>
+                    <span class="s">{{ m.homeGoals === null ? (m.homeId === clubId() ? 'H' : 'A') : yourScore(m) }}</span>
+                  </span>
                 </span>
               }
-              @for (k of c.keys; track k.label) { <span class="ev key" [class]="'ev key ' + k.kind">{{ k.label }}</span> }
+              @for (k of c.keys; track k.label) {
+                <span class="ev key" [class]="'ev key ' + k.kind" [title]="k.label">
+                  @if (k.badgeId) { <fl-crest class="cbadge" [kind]="k.badgeKind ?? 'cups'" [id]="k.badgeId" [name]="k.label" /> }
+                  <span class="kl">{{ k.label }}</span>
+                </span>
+              }
               @if (!c.matches.length && !c.keys.length && c.league) { <span class="league">{{ c.league }} matches</span> }
             </button>
           }
@@ -116,7 +146,10 @@ function keyDates(d: Date): KeyDate[] {
               <div class="box event" [style.--rule]="compColour(m)">
                 <span class="rule"></span>
                 <div class="body">
-                  <div class="kind">{{ m.competition ?? 'League' }} · {{ m.homeId === clubId() ? 'home' : 'away' }}</div>
+                  <div class="kind comp-line">
+                    <fl-crest [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" style="--crest-size: 18px" />
+                    <b>{{ m.competition ?? 'League' }}</b><span>· {{ kindName(m) }} · {{ m.homeId === clubId() ? 'home' : 'away' }}</span>
+                  </div>
                   <div class="title">{{ m.home }} {{ m.homeGoals === null ? 'v' : score(m) }} {{ m.away }}</div>
                   <div class="sub">{{ where(m) }}@if (m.playedBy) { <span> · {{ m.playedBy === 'sim' ? 'simulated' : 'played in FL26' }}</span> }</div>
                   @if (m.id > 0) {
@@ -175,7 +208,8 @@ function keyDates(d: Date): KeyDate[] {
               <div class="up">
                 <span class="when"><b>{{ u.d }}</b><small>{{ u.m }}</small></span>
                 <fl-crest kind="clubs" [id]="u.crestId" [name]="u.t" style="--crest-size: 20px" />
-                <span class="what"><b>{{ u.t }}</b><small>{{ u.s }}</small></span>
+                <span class="what"><b>{{ u.t }}</b>
+                  <small class="comp-line"><fl-crest [kind]="u.badgeKind" [id]="u.badgeId" [name]="u.comp" style="--crest-size: 12px" />{{ u.s }}</small></span>
                 <span class="tag" [style.--tag]="u.c">{{ u.tag }}</span>
               </div>
             } @empty {
@@ -220,15 +254,22 @@ function keyDates(d: Date): KeyDate[] {
     .today-chip { font: 700 9px var(--body-font); letter-spacing: .1em; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
     .dot { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center;
       font: 700 10px var(--body-font); background: var(--panel-2); color: var(--muted); }
-    .ev { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
-      font: 600 11px var(--body-font); background: rgba(90, 169, 255, .14); color: #8CC4FF; }
+    .ev { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 3px 6px 4px; border-radius: 7px; box-sizing: border-box;
+      font: 600 11px var(--body-font); background: rgba(90, 169, 255, .14); color: #8CC4FF;
+      border-left: 3px solid var(--comp, transparent); }
+    .ev .comp { display: flex; align-items: center; gap: 4px; min-width: 0; font: 600 9.5px var(--body-font);
+      letter-spacing: .02em; color: var(--comp, var(--muted)); }
+    .ev .cn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev .cbadge { --crest-size: 11px; flex: none; }
+    .ev .vs { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .ev .badge { --crest-size: 12px; flex: none; }
     .ev .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ev .s { margin-left: auto; font: 700 12px var(--heading); font-variant-numeric: tabular-nums; }
     .ev.W { background: rgba(61, 217, 193, .13); color: #6FE6D3; }
     .ev.D { background: rgba(255, 255, 255, .07); color: var(--text); }
     .ev.L { background: rgba(255, 107, 122, .13); color: #FF8C97; }
-    .ev.key { background: rgba(139, 124, 255, .14); color: #B3A8FF; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev.key { background: rgba(139, 124, 255, .14); color: #B3A8FF; flex-direction: row; align-items: center; gap: 4px; border-left: 0; }
+    .ev.key .kl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ev.key.window { background: var(--accent-soft); color: var(--accent); }
     .ev.key.contract { background: var(--danger-soft); color: var(--danger); }
     .ev.key.cup { background: rgba(245, 184, 61, .14); color: #F5B83D; }
@@ -242,6 +283,10 @@ function keyDates(d: Date): KeyDate[] {
     .box.event { display: grid; grid-template-columns: 4px 1fr; gap: 12px; padding: 14px; }
     .box.event .rule { border-radius: 2px; background: var(--rule, var(--accent)); }
     .box .kind { font-size: 11px; color: var(--muted); }
+    .comp-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .comp-line b { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .comp-line span { white-space: nowrap; }
+    .up .what small.comp-line { gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .box .title { font: 600 16px var(--body-font); margin-top: 4px; }
     .box .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .box.event button { margin-top: 8px; }
@@ -283,7 +328,7 @@ export class CalendarPage extends CareerPage {
   protected readonly day = day;
   protected readonly score = score;
   protected readonly legend = [
-    { k: 'League', c: '#5AA9FF' }, { k: 'Cup / Europe', c: '#F5B83D' },
+    { k: 'League', c: '#5AA9FF' }, { k: 'Cup', c: '#F5B83D' }, { k: 'Continental', c: '#B07CFF' },
     { k: 'The season turns', c: '#8B7CFF' }, { k: 'Won / lost', c: '#3DD9C1' },
   ];
 
@@ -300,31 +345,42 @@ export class CalendarPage extends CareerPage {
 
   private readonly toPlay = computed(() => this.mine().filter(f => f.homeGoals === null));
 
-  /** The season's months: July to June. */
+  /**
+   * Whether your league plays its country's calendar year: its season is then named by one year
+   * ("2026") rather than two ("2026/27"), and runs January to December.
+   */
+  protected readonly calendarYear = computed(() => /^\d{4}$/.test(this.state.info()?.season ?? ''));
+
+  /** Your season's months: July to June, or January to December for a calendar-year league. */
   private readonly season = computed(() => {
+    const label = this.state.info()?.season ?? '';
+    if (this.calendarYear()) {
+      const y = Number(label);
+      return { first: new Date(y, 0, 1), last: new Date(y, 11, 1), end: new Date(y, 11, 31) };
+    }
     const t = this.today();
     const y = t ? Number(t.slice(0, 4)) - (Number(t.slice(5, 7)) < 7 ? 1 : 0) : 2026;
-    return { first: new Date(y, 6, 1), last: new Date(y + 1, 5, 1) };
+    return { first: new Date(y, 6, 1), last: new Date(y + 1, 5, 1), end: new Date(y + 1, 5, 30) };
   });
 
   protected readonly monthName = computed(() => this.month().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
 
-  /** Where a day falls along the season's bar, 0 at 1 July and 100 at 30 June. */
+  /** Where a day falls along the season's bar, 0 on its first day and 100 on its last. */
   private pct(ms: number) {
-    const { first } = this.season();
-    const start = first.getTime(), end = new Date(first.getFullYear() + 1, 5, 30).getTime();
-    return Math.max(0, Math.min(100, ((ms - start) / (end - start)) * 100));
+    const { first, end } = this.season();
+    const start = first.getTime(), stop = end.getTime();
+    return Math.max(0, Math.min(100, ((ms - start) / (stop - start)) * 100));
   }
 
-  /** The windows the engine keeps, drawn across the season: summer to 1 September, January, summer again. */
+  /** The windows that fall in the season, each drawn across the part of it they cover. */
+  private readonly windows = computed(() => {
+    const { first, end } = this.season();
+    return windowsAround(first.getFullYear()).filter(w => w.to > first && w.from <= end);
+  });
+
   protected readonly bands = computed(() => {
-    const y = this.season().first.getFullYear();
     const t = this.today() ? Date.parse(this.today() + 'T12:00:00') : 0;
-    return [
-      { name: 'Summer', from: new Date(y, 6, 1), to: new Date(y, 8, 1) },
-      { name: 'Winter', from: new Date(y + 1, 0, 1), to: new Date(y + 1, 1, 1) },
-      { name: 'Summer', from: new Date(y + 1, 5, 1), to: new Date(y + 1, 5, 30) },
-    ].map(b => ({
+    return this.windows().map(b => ({
       name: b.name, left: this.pct(b.from.getTime()), width: this.pct(b.to.getTime()) - this.pct(b.from.getTime()),
       open: t >= b.from.getTime() && t <= b.to.getTime(),
     }));
@@ -337,20 +393,24 @@ export class CalendarPage extends CareerPage {
     const t = this.today();
     if (!t) return '';
     const now = Date.parse(t + 'T12:00:00');
-    const open = this.bands().find(b => b.open);
     const days = (ms: number) => Math.max(0, Math.round((ms - now) / 86_400_000));
-    const y = this.season().first.getFullYear();
-    if (open) {
-      const ends = open.name === 'Winter' ? new Date(y + 1, 1, 1) : now < new Date(y, 8, 1).getTime() ? new Date(y, 8, 1) : new Date(y + 1, 8, 1);
-      return `closes in ${days(ends.getTime())} days`;
-    }
-    const next = [new Date(y + 1, 0, 1), new Date(y + 1, 5, 1)].find(d => d.getTime() > now);
-    return next ? `opens in ${days(next.getTime())} days` : 'closed';
+    const all = windowsAround(Number(t.slice(0, 4)));
+    const open = all.find(w => now >= w.from.getTime() && now <= w.to.getTime());
+    if (open) return `closes in ${days(open.to.getTime())} days`;
+    const next = all.find(w => w.from.getTime() > now);
+    return next ? `opens in ${days(next.from.getTime())} days` : 'closed';
   });
 
   protected readonly seasonMonths = computed(() => {
-    const shown = this.month().toLocaleDateString('en-GB', { month: 'short' });
-    return MONTHS.map(k => ({ k, on: k === shown }));
+    const { first } = this.season();
+    const shown = this.month();
+    return Array.from({ length: 12 }, (_, i) => {
+      const m = new Date(first.getFullYear(), first.getMonth() + i, 1);
+      return {
+        k: m.toLocaleDateString('en-GB', { month: 'short' }),
+        on: m.getMonth() === shown.getMonth() && m.getFullYear() === shown.getFullYear(),
+      };
+    });
   });
 
   /** What is still to come: the next matches, and the next date the career turns on its own. */
@@ -359,13 +419,13 @@ export class CalendarPage extends CareerPage {
     const next = [...this.toPlay()].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
     return next.map(f => {
       const d = new Date(f.date + 'T12:00:00');
-      const cup = f.kind !== 'league';
       return {
         id: f.id, d: d.getDate(), m: d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase(),
         crestId: this.opponentId(f),
+        badgeKind: f.badgeKind ?? 'competitions', badgeId: f.badgeId, comp: f.competition ?? 'League',
         t: `${this.opponent(f)} (${f.homeId === this.clubId() ? 'H' : 'A'})`,
         s: this.where(f), tag: t ? this.daysTo(f.date) : '',
-        c: cup ? '#F5B83D' : '#5AA9FF',
+        c: this.compColour(f),
       };
     });
   });
@@ -383,9 +443,10 @@ export class CalendarPage extends CareerPage {
     // a cup round you are in but haven't been drawn for is still a day to keep free
     const pencilled = new Map<string, KeyDate[]>();
     for (const c of this.cups())
-      pencilled.set(c.date, [...(pencilled.get(c.date) ?? []), { label: `${c.competition} · ${c.round}`, kind: 'cup' }]);
+      pencilled.set(c.date, [...(pencilled.get(c.date) ?? []), { label: `${c.competition} · ${c.round}`, kind: 'cup', badgeKind: c.badgeKind as 'competitions' | 'cups', badgeId: c.badgeId }]);
     const today = this.today();
     const heading = this.state.simulatingTo();
+    const calendarYear = this.calendarYear();
     const weeks = Math.ceil(((first.getDay() + 6) % 7 + new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()) / 7);
     return Array.from({ length: weeks * 7 }, (_, i) => {
       const d = new Date(start);
@@ -397,7 +458,7 @@ export class CalendarPage extends CareerPage {
         pending: !!heading && key > today && key <= heading, target: key === heading,
         window: inWindow(d), matches, league: league.get(key) ?? 0,
         messages: inbox.get(key) ?? 0,
-        keys: [...keyDates(d), ...(pencilled.get(key) ?? [])],
+        keys: [...keyDates(d, calendarYear), ...(pencilled.get(key) ?? [])],
       };
     });
   });
@@ -509,9 +570,13 @@ export class CalendarPage extends CareerPage {
     return outcome(f, this.clubId());
   }
 
-  /** The colour the competition is drawn in: the league blue, a cup or a European night in gold. */
+  /** The colour the competition is drawn in: the league blue, a cup gold, a continental night violet. */
   protected compColour(f: Fixture) {
-    return f.kind === 'league' ? '#5AA9FF' : '#F5B83D';
+    return f.kind === 'league' ? '#5AA9FF' : f.kind === 'continental' ? '#B07CFF' : '#F5B83D';
+  }
+
+  protected kindName(f: Fixture) {
+    return f.kind === 'league' ? `round ${f.round}` : f.stage ?? (f.kind === 'continental' ? 'continental' : 'cup');
   }
 
   protected keyColour(kind: string) {

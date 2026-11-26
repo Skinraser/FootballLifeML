@@ -1,18 +1,113 @@
 {
   "country": 140,
   "name": "Curaçao",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "Curaçao's top level (Promé Divishon / VDK) is not in the database. The Segundo Division (level 2) has 5 clubs in the database (CD Santa Rosa, RKV FC Sithoc, SV Atomic, SV Hubentut Fortuna, UD Tera Kòrà), with 1-3 players each; its 2026-27 membership and squads could not be researched. Note that several of these clubs have historically played in the top level.",
-    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+    "Inter Willemstad (CVV Inter Willemstad) is Curaçao's 2026 CFU Club Shield entrant and default Shield entrant. The Promé Divishon itself is not modelled: the club sits alone in a new one-club league 'Promé Divishon' (real league: 10 clubs).",
+    "2025/26 finish: 5th in the regular stage (29 pts), 2nd in Kaya 4, then won the final 1-0 v Scherpenheuvel on 31 May 2026 (Michelangelo Beers 12') - champions. Source: https://rsssf.org/tablesc/curacao2026.html",
+    "Current champion: Inter Willemstad (2025/26). Source: https://rsssf.org/tablesc/curacao2026.html",
+    "2026 Shield qualification: as 2025/26 Curaçao champions; bye to the Round of 16, beat St. John's 5-2 (26 Jul 2026), lost the quarter-final to Delfines del Este 1-1 (5-6 pens). Sources: https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals , https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals",
+    "Squad (7): only players confirmed at the club in 2026 - Shield scorers (Concacaf, Curaçao Chronicle), the 2026 final scorer (RSSSF) and two Inter Willemstad players on Curaçao's Concacaf U-20 qualifiers roster (Feb 2026). Exact birth dates from ESPN/11v11/Wikipedia/Concacaf. Approximate: Johan Petronilia López (Curaçao Chronicle spells 'Petronilla Lopez') and Michelangelo Beers have a placeholder birth year 2000, position FW (scorers) and nationality assumed Curaçao. Ruensley Leuteria (spelled 'Ruensly' by the Chronicle) is a midfielder per ESPN, listed AMF. Group-only players are written DF / MF / FW and the game spreads group-only players across the squad on import.",
+    "No full roster was found: Transfermarkt has nothing, national-football-teams.com (2024/25 list) and Sofascore squad pages are behind bot protection / JavaScript. Kit colours not found. The career tops the squad up with youth players.",
+    "Old note (2026-10-26): the Segundo Division (level 2) has 5 clubs in the database (CD Santa Rosa, RKV FC Sithoc, SV Atomic, SV Hubentut Fortuna, UD Tera Kòrà) with 1-3 players each; not researched."
   ],
   "leagues": [
     {
-      "league": "Curaçao Segundo Division",
-      "level": 2,
-      "real_clubs": 5,
-      "sources": [],
-      "missing_clubs": [],
+      "league": "Promé Divishon",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesc/curacao2026.html",
+        "https://en.wikipedia.org/wiki/Cura%C3%A7ao_Prom%C3%A9_Divishon"
+      ],
+      "missing_clubs": [
+        {
+          "name": "CVV Inter Willemstad",
+          "short_name": "Inter Willemstad",
+          "sources": [
+            "https://rsssf.org/tablesc/curacao2026.html",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals",
+            "https://www.curacaochronicle.com/post/local/inter-willemstad-advances-to-cfu-club-shield-quarterfinals-after-5-2-victory"
+          ],
+          "players": [
+            {
+              "name": "Ruensley Leuteria",
+              "birth_date": "1992-06-17",
+              "nationality": "Curaçao",
+              "position": "AMF",
+              "other_positions": [
+                "CF"
+              ],
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals",
+                "https://www.curacaochronicle.com/post/local/inter-willemstad-advances-to-cfu-club-shield-quarterfinals-after-5-2-victory",
+                "https://www.11v11.com/players/ruensly-leuteria-247560/",
+                "https://africa.espn.com/football/player/bio/_/id/218048/ruensley-leuteria"
+              ]
+            },
+            {
+              "name": "Jurensley Martina",
+              "birth_date": "1993-08-10",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://www.curacaochronicle.com/post/local/inter-willemstad-advances-to-cfu-club-shield-quarterfinals-after-5-2-victory",
+                "https://en.wikipedia.org/wiki/Jurensley_Martina"
+              ]
+            },
+            {
+              "name": "Davidson Rosa",
+              "birth_date": "1998-05-18",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://www.curacaochronicle.com/post/local/inter-willemstad-advances-to-cfu-club-shield-quarterfinals-after-5-2-victory",
+                "https://africa.espn.com/football/player/stats/_/id/329792/davidson-rosa"
+              ]
+            },
+            {
+              "name": "Johan Petronilia López",
+              "birth_date": "2000",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals",
+                "https://www.curacaochronicle.com/post/local/inter-willemstad-advances-to-cfu-club-shield-quarterfinals-after-5-2-victory"
+              ]
+            },
+            {
+              "name": "Michelangelo Beers",
+              "birth_date": "2000",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://rsssf.org/tablesc/curacao2026.html"
+              ]
+            },
+            {
+              "name": "Shermayn Rombley",
+              "birth_date": "2007-07-27",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            },
+            {
+              "name": "Sebastian van Woerkom",
+              "birth_date": "2008-02-17",
+              "nationality": "Curaçao",
+              "position": "FW",
+              "sources": [
+                "https://images.concacaf.com/image/private/fl_attachment/prd/w90skeozjpktohleamke.pdf"
+              ]
+            }
+          ]
+        }
+      ],
       "squad_additions": []
     }
   ]

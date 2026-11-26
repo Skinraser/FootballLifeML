@@ -6,7 +6,7 @@
     "2026 New Zealand National League qualifying leagues (calendar season, as started in March 2026): Northern League 12 clubs and Central League 10 clubs, the same sizes as 2024 and 2025. No fill-ins. The Southern League and level 2 (NRFL Championship, Central League 2) are not in the database.",
     "Northern League: Manukau United and Melville United promoted, Manurewa and West Coast Rangers relegated. Central League: FC Western promoted, North Wellington relegated (Wikipedia 2025/2026 National League pages, NZ Football promotion list).",
     "Auckland FC Reserves and Wellington Phoenix Reserves play below their A-League parents (Australian A-League), as the reserve rule requires.",
-    "FC Western's squad is Wikipedia's 2026 squad table (positions and nationalities from it). Manukau United, Melville United and the Upper Hutt City top-up only have the players named in 2026 match roundups (theniche-cache.com 'Aotearoa Domestic Football Roundup'); no 2026 squad list exists anywhere searched (club sites, Wikipedia (Melville's is from 2021), Sofascore and soccer365 don't cover these leagues). Positions without a clue are CMF placeholders. Upper Hutt City therefore stays below 16 (9 + 7).",
+    "FC Western's squad is Wikipedia's 2026 squad table (positions and nationalities from it). Manukau United, Melville United and the Upper Hutt City top-up only have the players named in 2026 match roundups (theniche-cache.com 'Aotearoa Domestic Football Roundup'); no 2026 squad list exists anywhere searched (club sites, Wikipedia (Melville's is from 2021), Sofascore and soccer365 don't cover these leagues). Positions are groups only (Wikipedia's squad table, roundup clues) or, without a clue, '?' (unknown; the game spreads it over what the squad lacks on import): group-only players are written DF/MF/FW and spread across the squad by the game on import; players the database already has keep its position. Upper Hutt City therefore stays below 16 (9 + 7).",
     "Jama Boss moved from Manukau to Melville in May 2026; listed at Melville. Luis Hamblin (Melville) left mid-season and is left out.",
     "Approximate birth years (none published; year = squad's typical year, Lucas Hansen and Lucca Lim from stated age): Ibrahim Nadir (Manukau United), Ryan Revill (Manukau United), Freddie Gibbins (Manukau United), Joey Ugwa (Manukau United), Reuben-Louis Visser (Manukau United), Nathan Sumner (Manukau United), Max Tommy (Melville United AFC), Jama Boss (Melville United AFC), Jake Bell (Melville United AFC), Robbie McNicholas (Melville United AFC), Soma Scott (Melville United AFC), Stafford Dowling (Melville United AFC), Makaha Vieira Gall (Melville United AFC), Luke Searle (Melville United AFC), Thomas Blackhall (Melville United AFC), Milad Alamshah (Melville United AFC), Maximilian Franke (Melville United AFC), Connor Austin (Melville United AFC), Nicholas Reive (FC Western), Michael Reive (FC Western), Charlie Lamplough (FC Western), Nicholas Walker (FC Western), Evan Walters (FC Western), Remo Merlo (FC Western), Jackson Bigwood (FC Western), Cameron Bell (FC Western), Bryn Kearton (FC Western), Leo Elder (FC Western), Javarn Walsh (FC Western), Scott Manning (FC Western), Gabriel Marsden (FC Western), Junior Agyekum (FC Western), Cody Woodhead (FC Western), Toby Gower-Johnson (FC Western), Dante Thomas (FC Western), Benjamin Furze (FC Western), Lewis Cumberledge (FC Western), Leo Taylor (FC Western), David Garner (FC Western), Babu Khan (FC Western), Connor Oliver-Rose (FC Western), Donal Gahan (Upper Hutt City), Joe Cornille (Upper Hutt City), Riley Allison (Upper Hutt City), Connor McIndoe (Upper Hutt City), Donte Pfeifer (Upper Hutt City).",
     "2026-10-27: at the user's request, 20 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -110,7 +110,7 @@
               "name": "Ibrahim Nadir",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/25/aotearoa-domestic-football-roundup-25-may"
               ]
@@ -128,7 +128,7 @@
               "name": "Ryan Revill",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/25/aotearoa-domestic-football-roundup-25-may"
               ]
@@ -137,7 +137,7 @@
               "name": "Freddie Gibbins",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/25/aotearoa-domestic-football-roundup-25-may"
               ]
@@ -146,7 +146,7 @@
               "name": "Joey Ugwa",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/4/13/aotearoa-domestic-football-roundup-april-13"
               ]
@@ -155,7 +155,7 @@
               "name": "Reuben-Louis Visser",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/6/2/aotearoa-domestic-football-roundup-june-2"
               ]
@@ -182,7 +182,7 @@
               "name": "Nathan Sumner",
               "birth_date": "2000",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/17/aotearoa-domestic-football-roundup-august-17"
               ]
@@ -315,7 +315,7 @@
               "name": "Jama Boss",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/19/aotearoa-domestic-football-roundup-may-19"
               ]
@@ -333,7 +333,7 @@
               "name": "Jake Bell",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/4/6/aotearoa-domestic-football-roundup-april-6"
               ]
@@ -342,7 +342,7 @@
               "name": "Robbie McNicholas",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/3/30/aotearoa-domestic-football-roundup-march-30"
               ]
@@ -351,7 +351,7 @@
               "name": "Soma Scott",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/11/aotearoa-domestic-football-roundup-may-11"
               ]
@@ -360,7 +360,7 @@
               "name": "Stafford Dowling",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/5/11/aotearoa-domestic-football-roundup-may-11"
               ]
@@ -369,7 +369,7 @@
               "name": "Makaha Vieira Gall",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/24/aotearoa-domestic-football-roundup-august-24"
               ]
@@ -378,7 +378,7 @@
               "name": "Luke Searle",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/10/aotearoa-domestic-football-roundup-august-10"
               ]
@@ -387,7 +387,7 @@
               "name": "Thomas Blackhall",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/10/aotearoa-domestic-football-roundup-august-10"
               ]
@@ -396,7 +396,7 @@
               "name": "Milad Alamshah",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/6/15/aotearoa-domestic-football-roundup-june-15"
               ]
@@ -405,7 +405,7 @@
               "name": "Maximilian Franke",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/7/14/aotearoa-domestic-football-roundup-july-14"
               ]
@@ -414,7 +414,7 @@
               "name": "Connor Austin",
               "birth_date": "2002",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/6/22/aotearoa-domestic-football-roundup-june-22"
               ]
@@ -606,7 +606,7 @@
               "name": "Evan Walters",
               "birth_date": "2001",
               "nationality": "United States",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -615,7 +615,7 @@
               "name": "Remo Merlo",
               "birth_date": "2001",
               "nationality": "United States",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -624,7 +624,7 @@
               "name": "Jackson Bigwood",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -633,7 +633,7 @@
               "name": "Cameron Bell",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -642,7 +642,7 @@
               "name": "Bryn Kearton",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -651,7 +651,7 @@
               "name": "Leo Elder",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -660,7 +660,7 @@
               "name": "Javarn Walsh",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -669,7 +669,7 @@
               "name": "Scott Manning",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -678,7 +678,7 @@
               "name": "Gabriel Marsden",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -687,7 +687,7 @@
               "name": "Junior Agyekum",
               "birth_date": "2001",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -696,7 +696,7 @@
               "name": "Cody Woodhead",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -705,7 +705,7 @@
               "name": "Toby Gower-Johnson",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -723,7 +723,7 @@
               "name": "Dante Thomas",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -741,7 +741,7 @@
               "name": "Benjamin Furze",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -768,7 +768,7 @@
               "name": "Lewis Cumberledge",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -777,7 +777,7 @@
               "name": "Leo Taylor",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -786,7 +786,7 @@
               "name": "David Garner",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -795,7 +795,7 @@
               "name": "Babu Khan",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_Western"
               ]
@@ -804,7 +804,7 @@
               "name": "Connor Oliver-Rose",
               "birth_date": "2001",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://theniche-cache.com/football/2026/7/21/aotearoa-domestic-football-roundup-july-21"
               ]
@@ -832,7 +832,7 @@
               "name": "Donal Gahan",
               "birth_date": "2003",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/6/29/aotearoa-domestic-football-roundup-june-29"
               ]
@@ -841,7 +841,7 @@
               "name": "Joe Cornille",
               "birth_date": "2003",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/3/30/aotearoa-domestic-football-roundup-march-30"
               ]
@@ -850,7 +850,7 @@
               "name": "Riley Allison",
               "birth_date": "2003",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/24/aotearoa-domestic-football-roundup-august-24"
               ]
@@ -859,7 +859,7 @@
               "name": "Connor McIndoe",
               "birth_date": "2003",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/6/29/aotearoa-domestic-football-roundup-june-29"
               ]
@@ -877,7 +877,7 @@
               "name": "Donte Pfeifer",
               "birth_date": "2003",
               "nationality": "New Zealand",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://theniche-cache.com/football/2026/8/10/aotearoa-domestic-football-roundup-august-10"
               ]

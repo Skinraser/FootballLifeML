@@ -1,0 +1,57 @@
+{
+  "South Sudan": {
+    "2022/23": {
+      "table": ["Salaam FC (Bor)", "El-Merriekh SC Bentiu", "Salaam FC (Wau)", "Volcano FC (Torit)", "Zalan FC (Rumbek)", "El-Merriekh FC (Renk)", "Lion Hunters FC (Yei)", "Hai Toch FC (Aweil)", "Imatong FC (Melut)", "Nile City FC (Yambio)"],
+      "points": [7, 6, 4, 6, 4, 3, 6, 0, 0, 0],
+      "source": "https://rsssf.org/tablesz/zsoed2023.html",
+      "note": "South Sudan National League 2023 (calendar year; no league 2020-2022). 13 regional champions in 3 groups (A Wau, B Juba, C Juba; some withdrew), group winners to a double round-robin final round in Juba. Places 1-3 = final round (points from final round, 4 games); places 4+ ranked by group position then group points (points are group-stage points, 2-3 games). Champion Salaam FC Bor (not the same as Salam FC Aweil; Wikipedia calls it Bor Salaam). Cup 2023: El-Merreikh FC (Juba) beat Nujum Al-Souma 2-0."
+    },
+    "2023/24": {
+      "table": ["El-Merriekh SC Bentiu", "Malakia SC Juba", "Salam FC Aweil", "Young Stars FC (Torit)", "Koryom FC", "Al-Hilal FC Wau", "Holy Family FC", "Lion Hunters FC (Yei)", "Olympic FC Renk", "Salam FC (Kuajok)", "Nile City FC (Yambio)", "Tahrir FC (Melut)"],
+      "points": [9, 5, 2, 6, 6, 5, 3, 1, 1, 1, 1, 1],
+      "source": "https://rsssf.org/tablesz/zsoed2024.html",
+      "note": "South Sudan National League 2024: 12 regional champions in 3 groups of 4 (single round-robin), group winners to a double round-robin final round in Wau. Places 1-3 = final round (points from final round, 4 games); places 4+ by group position then group points (3 games). Top 3 of each group plus Nile City (best 4th) entered the new Premier League 2025. Cup 2024: Jamus SSCC beat El-Merriekh Bentiu 1-1 (4-2 pen)."
+    },
+    "2024/25": {
+      "table": ["Jamus SSCC", "Kator FC", "El-Merriekh SC Bentiu", "Holy Family FC", "Koryom FC", "Malakia SC Juba", "Wajuma FC Aweil", "Salam FC Aweil", "Al-Hilal FC Wau", "Olympic FC Renk", "Bentiu City SC", "Lion Hunters FC (Yei)", "Young Stars FC (Torit)", "Nile City FC (Yambio)"],
+      "points": [68, 62, 58, 58, 46, 40, 35, 34, 33, 23, 22, 18, 14, 5],
+      "source": "https://rsssf.org/tablesz/zsoed2025.html",
+      "note": "First South Sudan Premier League (inaugurated 21 Dec 2024, ran into 2025), 14 clubs double round-robin (26 games), all in Juba. Young Stars and Nile City relegated. Cup 2025: Jamus SSCC beat El-Merriekh Bentiu 0-0 (4-2 pen). For reference, 2025/26 champion El-Merriekh Bentiu, runner-up Jamus (RSSSF honours; Wikipedia's championship page conflicts and names 'Super Star FC Bor')."
+    }
+  },
+  "Namibia": {
+    "2022/23": {
+      "table": ["African Stars SC", "Blue Waters SC", "Life Fighters FC", "Mighty Gunners FC", "University of Namibia FC (UNAM)", "Okahandja United", "Tigers SC Windhoek (United Africa Tigers)", "Tura Magic FC", "Young African FC", "Civics FC", "Orlando Pirates (Namibia)", "Young Brazilians FC", "Julinho Athletic FC (Millennium Julinho)", "Black Africa SC", "Eleven Arrows FC", "Citizens FC"],
+      "points": [73, 61, 51, 50, 47, 43, 42, 42, 40, 37, 36, 34, 33, 30, 26, 11],
+      "source": "https://en.wikipedia.org/wiki/2022–23_Namibia_Premier_Football_League",
+      "note": "First season after the suspension (NPL expelled after 2018/19, no top flight 2019/20-2021/22); NPFL, 16 clubs, 30 games, Nov 2022-May 2023. Black Africa, Eleven Arrows, Citizens relegated. 'Julinho Sporting' mapped to the DB's Julinho Athletic FC (Millennium Julinho) as the same Rundu club - verify."
+    },
+    "2023/24": {
+      "table": ["African Stars SC", "FC Ongos", "Khomas Nampol FC", "University of Namibia FC (UNAM)", "Eeshoke Chula Chula FC", "Mighty Gunners FC", "Tigers SC Windhoek (United Africa Tigers)", "Okahandja United", "Blue Waters SC", "Young African FC", "Young Brazilians FC", "Civics FC", "Julinho Athletic FC (Millennium Julinho)", "Okakarara Young Warriors", "Orlando Pirates (Namibia)", "Life Fighters FC"],
+      "points": [64, 61, 59, 46, 46, 43, 43, 43, 40, 38, 35, 30, 29, 27, 26, 20],
+      "source": "https://en.wikipedia.org/wiki/2023–24_Namibia_Premiership",
+      "note": "Namibia Premiership (Debmarine), 16 clubs, 30 games. Okakarara Young Warriors, Orlando Pirates, Life Fighters relegated."
+    },
+    "2024/25": {
+      "table": ["African Stars SC", "Young African FC", "Khomas Nampol FC", "FC Ongos", "Mighty Gunners FC", "University of Namibia FC (UNAM)", "Eeshoke Chula Chula FC", "KK Palace FC", "Blue Waters SC", "Bucks Buccaneers FC", "Tigers SC Windhoek (United Africa Tigers)", "Okahandja United", "Julinho Athletic FC (Millennium Julinho)", "Young Brazilians FC", "Blue Boys FC", "Cuca Tops FC"],
+      "points": [58, 54, 51, 50, 49, 45, 45, 43, 43, 36, 34, 34, 32, 23, 22, 10],
+      "source": "https://en.wikipedia.org/wiki/2024–25_Namibia_Premiership",
+      "note": "16 clubs, 30 games. Young Brazilians, Blue Boys, Cuca Tops relegated. For reference, 2025/26: African Stars champions, Eeshoke Chula Chula runners-up (Wikipedia)."
+    }
+  },
+  "continental": [
+    "2022/23 CAF Confederation Cup, first preliminary round: Al-Hilal FC Wau (SSD) v Kipanga (ZAN) 1-1, 1-1, agg 2-2, Kipanga won 4-3 pen.",
+    "2022/23 CAF Champions League, first preliminary round: Zalan FC (SSD) v Young Africans (TAN) 0-4, 0-5, agg 0-9.",
+    "2023/24 CAF Champions League, first preliminary round: Salaam FC (Bor) (SSD) v Al Hilal Omdurman (SUD) - walkover to Al Hilal, Salaam did not travel.",
+    "2023/24 CAF Champions League, first preliminary round: African Stars SC (NAM) v Power Dynamos (ZAM) 2-1, 0-1, agg 2-2, Power Dynamos through on away goals.",
+    "2023/24 CAF Confederation Cup: El-Merreikh FC (Juba) (SSD) beat Haidoub (SUD) 1-0, 0-0 (agg 1-0) in first preliminary round; lost to Academica do Lobito (ANG) 0-0, 0-3 (agg 0-3) in second preliminary round.",
+    "2024/25 CAF Champions League, first preliminary round: El-Merriekh SC Bentiu (SSD) v Gor Mahia (KEN) 1-0, 1-5, agg 2-5.",
+    "2024/25 CAF Champions League, first preliminary round: African Stars SC (NAM) v Jwaneng Galaxy (BOT) 1-0, 0-1, agg 1-1, Jwaneng Galaxy won 6-5 pen.",
+    "2024/25 CAF Confederation Cup, first preliminary round: Jamus SSCC (SSD) v Stade Tunisien (TUN) 0-1, 0-4, agg 0-5.",
+    "2025/26 CAF Champions League, first preliminary round: Jamus SSCC (SSD) v Al Hilal Omdurman (SUD) 0-0, 0-1, agg 0-1.",
+    "2025/26 CAF Champions League, first preliminary round: African Stars SC (NAM) v Vipers (UGA) 0-1, 0-1, agg 0-2.",
+    "2025/26 CAF Confederation Cup, first preliminary round: El-Merriekh SC Bentiu (SSD) v Azam (TAN) 0-2, 0-2, agg 0-4 (Wikipedia draw section names Al Merreikh Juba instead - unconfirmed which club).",
+    "2025/26 CAF Confederation Cup, first preliminary round: Young African FC (NAM) v Royal Leopards (SWZ) 0-2, 0-5, agg 0-7.",
+    "No Namibian club entered CAF competitions in 2022/23 (league suspended). Sources: Wikipedia CAF CL/CC qualifying-rounds pages 2022-23 to 2025-26."
+  ]
+}

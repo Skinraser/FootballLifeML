@@ -139,11 +139,15 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                             ?? throw new ArgumentException("that club plays in no league; choose a club in a league");
         var today = DateTime.Today;
         var year = season ?? (today.Month >= 7 ? today.Year : today.Year - 1);
-        // a career at a club whose league plays the calendar year (Brazil, Norway) begins with that
-        // league's season, on 1 January, with the real season before it behind it
-        // (CareerGame.RealPast); everywhere else it begins on 1 July. The world's year is the same
-        // either way: the months from January are the start of it, played before its July turn.
-        var start = CalendarYearLeague(competitionId) ? new DateOnly(year, 1, 1) : SeasonCalendar.Start(year);
+        // The world begins on 1 January (docs/real-past.md). The calendar-year countries (Brazil,
+        // Norway) start their season then, with the real one before it behind them; the July-to-June
+        // world has finished its season — how it really ended is taken as it is — and plays nothing
+        // until its next one in the summer. A career at a calendar-year club begins that day; one at
+        // any other club on 1 July, with the world's January to June played on the way in, every
+        // competition of it left where it stands that day (BeginSeason). The world's year is
+        // 2026/27 either way: January to June are the start of it.
+        var worldBegins = new DateOnly(year, 1, 1);
+        var start = CalendarYearLeague(competitionId) ? worldBegins : SeasonCalendar.Start(year);
         var s = seed ?? Random.Shared.Next();
 
         using var tx = _conn.BeginTransaction();
@@ -152,6 +156,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             VALUES (1, @name, @clubId, @competitionId, @year, @date, @s, @confidence, 40, @formation, @date)
             """, new { name = managerName.Trim(), clubId, competitionId, year, date = Iso(start), s, confidence = Board.StartConfidence, formation = Formations.Default }, tx);
         tx.Commit();
+        SetWorldBegan(worldBegins);
         // how the season before really ended, and who really won what: the first season's places
         // are handed out from it (CareerGame.RealPast)
         RecordRealPast(year);
@@ -283,6 +288,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // a cup can open before the first league match of its country, and is caught up from there
         var from = opened is { Length: > 0 } ? DateOnly.Parse(opened) : date;
         if (EarliestCupDay(season) is { } cupDay && cupDay < from) from = cupDay;
+        // a career's first season is played from the world's first day, 1 January: the
+        // calendar-year countries' competitions that start before their leagues do (a Libertadores
+        // qualifying round in February) are the world's too
+        if (first && WorldBegan() is { } began && began < from) from = began;
         // On a career's first day that includes your own league: a calendar-year league is half
         // played by 1 July, your club's matches with the rest, and you take it over where it stands
         // (CareerGame.MidSeason re-bases what the board asks of you from that table).
@@ -294,6 +303,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 PlayWorldMatches(d, season);
         }
         finally { _beforeYouArrived = arriving; }
+        // a round drawn on the way in (August's cup ties, drawn in the spring) has your club's tie
+        // in it as the world's: it is yours to play, as it is for a manager who arrives later
+        if (first && !arriving) ClaimDrawnTies(c.ClubId, date);
         PlayWorldMatches(date, season);
 
         var clubName = ClubName(c.ClubId);

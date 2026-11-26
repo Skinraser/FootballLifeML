@@ -6,13 +6,76 @@
  "edition": "2030",
  "every": 4,
  "entry": {
-  "rows": [],
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "CAN",
+     "MEX",
+     "USA",
+     "AUS",
+     "IRN",
+     "JPN",
+     "JOR",
+     "KOR",
+     "QAT",
+     "KSA",
+     "UZB",
+     "ALG",
+     "CPV",
+     "CIV",
+     "EGY",
+     "GHA",
+     "MAR",
+     "SEN",
+     "RSA",
+     "TUN",
+     "CUW",
+     "HAI",
+     "PAN",
+     "ARG",
+     "BRA",
+     "COL",
+     "ECU",
+     "PAR",
+     "URU",
+     "NZL",
+     "AUT",
+     "BEL",
+     "CRO",
+     "ENG",
+     "FRA",
+     "GER",
+     "NED",
+     "NOR",
+     "POR",
+     "SCO",
+     "ESP",
+     "SUI",
+     "BIH",
+     "CZE",
+     "SWE",
+     "TUR",
+     "COD",
+     "IRQ"
+    ],
+    "places": [
+     {
+      "slot": "qualified",
+      "stage": "wc-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026
+   }
+  ],
   "holders": [],
   "extra": [],
   "members": [],
   "notes": [
    "The whole field comes through the confederations' qualifying and the play-off tournament",
-   "Hosts: Spain, Portugal and Morocco, with one match each in Uruguay, Argentina and Paraguay"
+   "Hosts: Spain, Portugal and Morocco, with one match each in Uruguay, Argentina and Paraguay",
+   "2026: the 48 who really qualified, hosts and play-off winners included. Their qualifying was over before the world begins (1 January 2026), so it isn't played, and this edition's play-off tournament has nobody"
   ]
  },
  "stages": [

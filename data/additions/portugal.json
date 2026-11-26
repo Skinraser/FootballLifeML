@@ -8,14 +8,14 @@
     "Liga 3 size decision: Liga 3 has had 20 clubs since 2023/24 (24 in 2021/22 and 2022/23), played as two geographic series of 10 (Série A north, Série B south) with common promotion/relegation stages. The database has only one level-3 league, 'Portuguese Third Division - South', which already held 19 of the 20 clubs from both series, so it is treated as the whole Liga 3 (20 clubs) and the one missing club, Vitória SC B, is added. If the league should hold only Série B (south), its line-up would be Atlético CP, Belenenses, Caldas, Louletano, Lusitano Évora, Mafra, Oliveirense, Sp. Covilhã, União de Santarém, Vitória de Sernache, and the Série A clubs (Fafe, Leça, Marco 09, Paços de Ferreira, Paredes, São João de Ver, Trofense, Varzim, Vianense, Vitória SC B) would have no league in the database.",
     "Campeonato de Portugal size: 56 clubs in four series of 14 in both 2025/26 and 2026/27 (FPF format: 4 relegated from Liga 3, 32 kept, 20 from the district championships), so each group's usual size is 14. No vacancies at the start of 2026/27, so no fill-ins. Clubs are placed in the series they were drawn into for 2026/27; five clubs move between the database's groups (Rebordosa and Vila Meã to A, Camacha and Machico to B, O Elvas and Malveira to C, Lajense and 1º Dezembro to D). The 20 clubs that finished 10th-14th of their 2025/26 series were relegated to the district championships and leave the database's leagues ('Portimonense Clube' [2521] is Portimonense B).",
     "Reserve sides: Braga B, Chaves B, Alverca B and Santa Clara B play in the Campeonato de Portugal and Vitória SC B in Liga 3, all below their first teams, as are Benfica B, Porto B and Sporting B in Liga Portugal 2. The reserve-side link (team above) for the new B teams isn't set by this file.",
-    "New-club squads (Groups B, C, D and Vitória SC B): the list is each club's sofascore team page (fetched 2026-10-27); exact birth dates, nationalities, positions and heights come from players the database already has with the same name (free agents or players of Portuguese lower-league clubs, plausible position), and for Vitória SC B from soccer365 player pages. Otherwise the birth date is an approximate year (the squad's median year, or an age from soccer365/GSA) and the position is sofascore's group (GK, defender=CB, midfielder=CMF, forward=CF; 'unknown'=CMF placeholder). Nationalities without a source are guessed from the name (Portugal for Portuguese names) and are approximate.",
+    "New-club squads (Groups B, C, D and Vitória SC B): the list is each club's sofascore team page (fetched 2026-10-27); exact birth dates, nationalities, positions and heights come from players the database already has with the same name (free agents or players of Portuguese lower-league clubs, plausible position), and for Vitória SC B from soccer365 player pages. Otherwise the birth date is an approximate year (the squad's median year, or an age from soccer365/GSA) and the position is sofascore's group, written GK / DF / MF / FW and spread across the squad by the game on import ('unknown' = MF placeholder). Nationalities without a source are guessed from the name (Portugal for Portuguese names) and are approximate.",
     "Approximate values per new club: AD Ovarense: 26 players, 14 approximate birth years, 14 guessed nationalities; AD Castro Daire: 35 players, 11 approximate birth years, 11 guessed nationalities; Estrela da Calheta FC: 40 players, 20 approximate birth years, 20 guessed nationalities; UD Sousense: 29 players, 19 approximate birth years, 19 guessed nationalities; Guarda FC: 29 players, 16 approximate birth years, 14 guessed nationalities; AD Nogueirense: 30 players, 17 approximate birth years, 17 guessed nationalities; FC Alverca B: 18 players, 9 approximate birth years, 12 guessed nationalities; Sertanense FC: 43 players, 21 approximate birth years, 21 guessed nationalities; AD Fazendense: 31 players, 14 approximate birth years, 14 guessed nationalities; GD Os Nazarenos: 1 players, 1 approximate birth years, 1 guessed nationalities; Imortal DC: 35 players, 21 approximate birth years, 21 guessed nationalities; Real SC: 17 players, 8 approximate birth years, 8 guessed nationalities; Santa Clara B: 1 players, 0 approximate birth years, 0 guessed nationalities; GD Portel: 0 players, 0 approximate birth years, 0 guessed nationalities; Vitória FC: 31 players, 16 approximate birth years, 16 guessed nationalities; SC Mineiro Aljustrelense: 18 players, 6 approximate birth years, 6 guessed nationalities; Vitória SC B: 32 players, 16 approximate birth years, 17 guessed nationalities.",
     "Players the database has at other line-up clubs (e.g. Jailton Mundo at Naval, Diogo Moura at Fátima, Mamadu Queta and Ussumane Djaló at Mafra, Isaac Cissé at Beira-Mar, António Carreiro at Lusitano, Gonçalo Serrão at Serpa, Bruma Ioncana at Marco 09) are listed where sofascore has them for 2026/27, so importing them moves them; check these on review. Vitória SC B leaves out Rodrigo Macedo, Ricardo Rocha and Ejike Opara, whom the database has in Vitória SC's first team.",
     "Thin squads that couldn't be filled: GD Portel (no squad published on sofascore, GSA or soccer365; added with no players), GD Os Nazarenos and Santa Clara B (sofascore lists one player each for 2026/27; Santa Clara B's older sofascore entry is a 2024 Azores-league list mixing first-team players, so it wasn't used), Real SC 17, SC Mineiro Aljustrelense 18, FC Alverca B 18, GD Chaves B 15. The web-search budget ran out during the research, and zerozero.pt (Cloudflare check) and the FPF results site (403) couldn't be read, so these need a later top-up. Sofascore lists for Estrela da Calheta (40), Sertanense (43) and Castro Daire (35) may include a few players who have since left.",
     "Only the sofascore list backs most new squads; a second squad source exists for Montalegre (local news), Braga B and Maria da Fonte (GSA ages), Vitória SC B (soccer365 scorers and player pages) and a few players elsewhere (soccer365/GSA).",
     "Group A: Group A squads: sofascore team pages are the primary list (fetched 2026-10-27); exact birth dates and nationalities come from players the database already has (same name, plausible club/age), cross-checked with GSA ages and soccer365 where those list the player. Soccer365's club squad blocks for Ponte da Barca, Maria da Fonte and Brito are mostly from earlier seasons, so they were used only to confirm ages.",
     "Group A: Approximate values (birth year only / nationality guessed from name or squad): Braga B: 20 players, 1 approximate birth years, 1 approximate nationalities; Chaves B: 15 players, 3 approximate birth years, 3 approximate nationalities; Montalegre: 31 players, 14 approximate birth years, 8 approximate nationalities; Ponte da Barca: 23 players, 11 approximate birth years, 4 approximate nationalities; Maia Lidador: 32 players, 19 approximate birth years, 9 approximate nationalities; Maria da Fonte: 26 players, 13 approximate birth years, 6 approximate nationalities; Vinhais: 25 players, 16 approximate birth years, 13 approximate nationalities; Brito top-up: 5 players, 3 approximate birth years (Diogo Reis, Rodrigo Ferreira Oliveira, Pedrinho).",
-    "Group A: All positions are sofascore's group (GK / defender=CB / midfielder=CMF / forward=CF) except Tomás Castelo (Montalegre), listed as a defender by the club's signing news; full-back/winger detail wasn't available.",
+    "Group A: positions are sofascore's group, written GK / DF / MF / FW and spread across the squad by the game on import, except players the database already has (its position) and Tomás Castelo (Montalegre), listed as a defender (DF) by the club's signing news; full-back/winger detail wasn't available.",
     "Group A: Montalegre: 'Monlade Sadidi' and 'Messi' have no published nationality or age (Portugal and 2001/2000 are placeholders). Lamine Bá taken as the Guinea-Bissau defender (1994) the database has as a free agent; Mário Borges (from Alpendorada) and Rodrigo Silva (from Mirandela) confirmed by Record / Desportivo Transmontano.",
     "Group A: Chaves B: sofascore lists only 15 players (thin); GSA's and soccer365's Chaves B lists mix in earlier-season players, so no others were added. None of the 15 is in the Chaves first-team sofascore squad.",
     "Group A: Braga B: all but Guilherme Azevedo Moraes are in the database under Sporting Clube de Braga (B-team players); listing them moves them to Braga B.",
@@ -314,7 +314,7 @@
             {
               "name": "Welle Babacar Tendeng",
               "nationality": "Senegal",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -323,7 +323,7 @@
             {
               "name": "Ricardo Carrera",
               "nationality": "Spain",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -331,7 +331,7 @@
             },
             {
               "name": "João Martins",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -341,7 +341,7 @@
             {
               "name": "Enrique Lameiras",
               "nationality": "Spain",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -360,7 +360,7 @@
               "name": "Martim Guedes",
               "birth_date": "2008-11-05",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -369,7 +369,7 @@
             {
               "name": "Santi Verdi",
               "nationality": "Argentina",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -389,14 +389,14 @@
               "name": "Afonso Meireles",
               "birth_date": "2007-04-19",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
               ]
             },
             {
               "name": "Jota",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -416,7 +416,7 @@
             {
               "name": "Sander Guggedal Dahle",
               "nationality": "Norway",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -434,7 +434,7 @@
             },
             {
               "name": "Joao Ribeira",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -444,7 +444,7 @@
             {
               "name": "Mohammed Kebdani",
               "nationality": "Morocco",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -462,7 +462,7 @@
             },
             {
               "name": "Ricardo Ribeiro",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -471,7 +471,7 @@
             },
             {
               "name": "Francisco Dias",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -492,7 +492,7 @@
               "name": "Rodrigo Silva",
               "birth_date": "2007-03-14",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "height": 173,
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -500,7 +500,7 @@
             },
             {
               "name": "André Oliveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -519,7 +519,7 @@
             },
             {
               "name": "Tomás Rodrigues",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -529,7 +529,7 @@
             {
               "name": "Josemar Vunge",
               "nationality": "Angola",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
@@ -537,7 +537,7 @@
             },
             {
               "name": "Karl Rudolf Right",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -587,7 +587,7 @@
               "name": "Rodrigo Cunha",
               "birth_date": "2007-05-21",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-sc-b/74475"
               ]
@@ -904,7 +904,7 @@
               "name": "Guilherme Azevedo Moraes",
               "birth_date": "2006",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-braga-b/74473"
               ]
@@ -1012,7 +1012,7 @@
               "name": "Ricardo Fernandes",
               "birth_date": "2005",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/chaves-b/291625"
               ]
@@ -1030,7 +1030,7 @@
               "name": "Diogo Cardoso",
               "birth_date": "2005",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/chaves-b/291625"
               ]
@@ -1039,7 +1039,7 @@
               "name": "Cobert Chimedza",
               "birth_date": "2005",
               "nationality": "Zimbabwe",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/chaves-b/291625"
               ]
@@ -1187,7 +1187,7 @@
               "name": "Alisson Santos",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1214,7 +1214,7 @@
               "name": "Neto",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1232,7 +1232,7 @@
               "name": "Cédric",
               "birth_date": "2001",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1250,7 +1250,7 @@
               "name": "Francisco Neto",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1277,7 +1277,7 @@
               "name": "Diogo Carvalho",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1286,7 +1286,7 @@
               "name": "Paulo Rodrigues",
               "birth_date": "2001",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1295,7 +1295,7 @@
               "name": "Roberto Garcia",
               "birth_date": "1998",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1313,7 +1313,7 @@
               "name": "Qudus Olarenwaju",
               "birth_date": "2001",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1322,7 +1322,7 @@
               "name": "Baba Zakaria",
               "birth_date": "2001",
               "nationality": "Ghana",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1331,7 +1331,7 @@
               "name": "Monlade Sadidi",
               "birth_date": "2001",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1376,7 +1376,7 @@
               "name": "Tomás Castelo",
               "birth_date": "2005-07-29",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1385,7 +1385,7 @@
               "name": "Tiago Correia",
               "birth_date": "2001",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1394,7 +1394,7 @@
               "name": "Francisco Torrão",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1421,7 +1421,7 @@
               "name": "Messi",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cdc-montalegre/174992"
               ]
@@ -1439,7 +1439,7 @@
               "name": "Mateus Henrique",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1457,7 +1457,7 @@
               "name": "David Carvalho",
               "birth_date": "1997",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1466,7 +1466,7 @@
               "name": "José Santos",
               "birth_date": "1997",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1502,7 +1502,7 @@
               "name": "Tiago Rebelo Almeida",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1529,7 +1529,7 @@
               "name": "Francisco Conceição",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1538,7 +1538,7 @@
               "name": "Fellipe Fernandes",
               "birth_date": "2003",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1565,7 +1565,7 @@
               "name": "Rodrigo Airosa",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1574,7 +1574,7 @@
               "name": "Hugo Velloso",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1583,7 +1583,7 @@
               "name": "Tiago Cruz",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1610,7 +1610,7 @@
               "name": "Ricardo Inácio Silva Coutinho",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
               ]
@@ -1637,7 +1637,7 @@
               "name": "Bruno Miguel",
               "birth_date": "1998",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821",
                 "https://soccer365.ru/clubs/27022/"
@@ -1692,7 +1692,7 @@
               "name": "Joel",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1701,7 +1701,7 @@
               "name": "Carlos Freitas",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1710,7 +1710,7 @@
               "name": "Rafael Braga",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1728,7 +1728,7 @@
               "name": "Rui Santos",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1746,7 +1746,7 @@
               "name": "Rafinha Lobão",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1755,7 +1755,7 @@
               "name": "Rafa Santos",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1782,7 +1782,7 @@
               "name": "Tomás Costa",
               "birth_date": "2002",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1800,7 +1800,7 @@
               "name": "Kelvin Medina",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1809,7 +1809,7 @@
               "name": "Leonardo Messias Cunali",
               "birth_date": "2003",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1827,7 +1827,7 @@
               "name": "Lourenço Teixeira",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1845,7 +1845,7 @@
               "name": "Nuno Alexandre dos Santos Pereira",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1854,7 +1854,7 @@
               "name": "Rafael Vieira",
               "birth_date": "1996",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1863,7 +1863,7 @@
               "name": "Dido Gouveia",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1872,7 +1872,7 @@
               "name": "Pedro Silva",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1890,7 +1890,7 @@
               "name": "Guilherme Quintino",
               "birth_date": "2001",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1899,7 +1899,7 @@
               "name": "Jorge Teixeira",
               "birth_date": "1998",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1908,7 +1908,7 @@
               "name": "João Barbosa",
               "birth_date": "1995",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1926,7 +1926,7 @@
               "name": "Daniel Santos",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
               ]
@@ -1981,7 +1981,7 @@
               "name": "Caio Silva",
               "birth_date": "1997",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -1999,7 +1999,7 @@
               "name": "Rúben Peixoto",
               "birth_date": "2006",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2008,7 +2008,7 @@
               "name": "Pedro Tomás",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2017,7 +2017,7 @@
               "name": "Diogo Barbosa",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2053,7 +2053,7 @@
               "name": "Pedro Fernandes",
               "birth_date": "2003",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2071,7 +2071,7 @@
               "name": "Sérgio Gonçalves",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2080,7 +2080,7 @@
               "name": "Alison Jesus",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2098,7 +2098,7 @@
               "name": "Bernardino Fernandes",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2107,7 +2107,7 @@
               "name": "Alec Rabelo",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2125,7 +2125,7 @@
               "name": "Miguel",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2170,7 +2170,7 @@
               "name": "Rodri",
               "birth_date": "2002",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2179,7 +2179,7 @@
               "name": "Rui Jorge Neves",
               "birth_date": "1999",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146"
               ]
@@ -2224,7 +2224,7 @@
               "name": "Lauro Victor Guimarães",
               "birth_date": "2001",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2251,7 +2251,7 @@
               "name": "Jorge Barros",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2260,7 +2260,7 @@
               "name": "Marcos Santos",
               "birth_date": "1999",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2269,7 +2269,7 @@
               "name": "João Gonçalves",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2278,7 +2278,7 @@
               "name": "Carlos Garcia",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2287,7 +2287,7 @@
               "name": "Pedro Santos",
               "birth_date": "2005",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2296,7 +2296,7 @@
               "name": "Tomás Frederico",
               "birth_date": "2004",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2305,7 +2305,7 @@
               "name": "Léo Pereira",
               "birth_date": "2002",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2323,7 +2323,7 @@
               "name": "Leonardo Matos",
               "birth_date": "2001",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2332,7 +2332,7 @@
               "name": "Fernando Martins Campos",
               "birth_date": "2000",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2341,7 +2341,7 @@
               "name": "Rúben Gonçalves",
               "birth_date": "1998",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2350,7 +2350,7 @@
               "name": "Joel Sarmento",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2359,7 +2359,7 @@
               "name": "David Carrasco",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2377,7 +2377,7 @@
               "name": "Mauro Joel",
               "birth_date": "2000",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-vinhais/370971"
               ]
@@ -2443,7 +2443,7 @@
               "name": "Diogo Reis",
               "birth_date": "2005",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/brito-sc/362214",
                 "https://globalsportsarchive.com/en/soccer/team/brito-sc/48036/squad"
@@ -2453,7 +2453,7 @@
               "name": "Rodrigo Ferreira Oliveira",
               "birth_date": "2002",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/brito-sc/362214"
               ]
@@ -2472,7 +2472,7 @@
               "name": "Pedrinho",
               "birth_date": "2005",
               "nationality": "Portugal",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/brito-sc/362214",
                 "https://globalsportsarchive.com/en/soccer/team/brito-sc/48036/squad"
@@ -2610,7 +2610,7 @@
           "players": [
             {
               "name": "Vitinha",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2619,7 +2619,7 @@
             },
             {
               "name": "Rafael Tavares",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2628,7 +2628,7 @@
             },
             {
               "name": "João António",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2647,7 +2647,7 @@
             },
             {
               "name": "Nandinho",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2695,7 +2695,7 @@
             },
             {
               "name": "Gonçalo Costa",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2714,7 +2714,7 @@
             },
             {
               "name": "Diogo Barbosa",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2734,7 +2734,7 @@
             {
               "name": "Adrián Guzman",
               "nationality": "Spain",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-ovarense/190324"
@@ -2742,7 +2742,7 @@
             },
             {
               "name": "Bernardo Gonzaga",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2751,7 +2751,7 @@
             },
             {
               "name": "Guilherme Vasconcelos",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2760,7 +2760,7 @@
             },
             {
               "name": "David Amaro",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2809,7 +2809,7 @@
             },
             {
               "name": "Leandro Tigre",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -2895,7 +2895,7 @@
             {
               "name": "Richecarde Richard",
               "nationality": "Haiti",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-castro-daire/324374"
@@ -2913,7 +2913,7 @@
             },
             {
               "name": "Tatiano Pereira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -2924,7 +2924,7 @@
               "name": "Márcio Rocha",
               "birth_date": "1996",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-castro-daire/324374"
               ]
@@ -2941,7 +2941,7 @@
             },
             {
               "name": "Daniel Oliveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -2950,7 +2950,7 @@
             },
             {
               "name": "Tiago Rodrigues",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3028,7 +3028,7 @@
             },
             {
               "name": "Diogo Lemos",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3037,7 +3037,7 @@
             },
             {
               "name": "José Daniel",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3058,7 +3058,7 @@
               "name": "Marcel",
               "birth_date": "1990",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-castro-daire/324374"
               ]
@@ -3156,7 +3156,7 @@
             {
               "name": "Stephane Moizan",
               "nationality": "France",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-castro-daire/324374"
@@ -3184,7 +3184,7 @@
             },
             {
               "name": "Tiago Marques",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3223,7 +3223,7 @@
             {
               "name": "Yuri da Silva de Oliveira",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997",
               "sources": [
                 "https://www.sofascore.com/football/team/estrela-calheta-fc/1116506"
@@ -3232,7 +3232,7 @@
             {
               "name": "Peterson",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997",
               "sources": [
                 "https://www.sofascore.com/football/team/estrela-calheta-fc/1116506"
@@ -3240,7 +3240,7 @@
             },
             {
               "name": "Paulo Renato Andrade",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3259,7 +3259,7 @@
             },
             {
               "name": "Bruce Candal",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3278,7 +3278,7 @@
             },
             {
               "name": "Luís Lira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3347,7 +3347,7 @@
             },
             {
               "name": "Pedro Carvalho",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3356,7 +3356,7 @@
             },
             {
               "name": "Luís Pestana",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3365,7 +3365,7 @@
             },
             {
               "name": "Ricardo Fernandes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3374,7 +3374,7 @@
             },
             {
               "name": "José Menezes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3393,7 +3393,7 @@
             },
             {
               "name": "Pedro Agrela",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3412,7 +3412,7 @@
             },
             {
               "name": "Dino",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3421,7 +3421,7 @@
             },
             {
               "name": "Nuno Zacarias",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3430,7 +3430,7 @@
             },
             {
               "name": "João Abreu",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3439,7 +3439,7 @@
             },
             {
               "name": "Marco Gouveia",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3448,7 +3448,7 @@
             },
             {
               "name": "Renato Justo Leite Gomes Silva",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3457,7 +3457,7 @@
             },
             {
               "name": "Ruben Ferreira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3496,7 +3496,7 @@
             },
             {
               "name": "João Canha",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3525,7 +3525,7 @@
             },
             {
               "name": "Flávio Silva",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3583,7 +3583,7 @@
             },
             {
               "name": "António Andrade",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "1997",
               "nationality": "Portugal",
               "sources": [
@@ -3611,7 +3611,7 @@
             },
             {
               "name": "Rafael Silva",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3620,7 +3620,7 @@
             },
             {
               "name": "Jardel Portela",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3629,7 +3629,7 @@
             },
             {
               "name": "Rui Costa",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3638,7 +3638,7 @@
             },
             {
               "name": "Dani",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3647,7 +3647,7 @@
             },
             {
               "name": "Diogo Legoinha",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3676,7 +3676,7 @@
             },
             {
               "name": "Daniel Rodrigues",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3685,7 +3685,7 @@
             },
             {
               "name": "Leonardo Silva",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3694,7 +3694,7 @@
             },
             {
               "name": "Tiago Gomes Ferreira",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3703,7 +3703,7 @@
             },
             {
               "name": "Ricardinho",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3712,7 +3712,7 @@
             },
             {
               "name": "Tiago Gomes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3721,7 +3721,7 @@
             },
             {
               "name": "Jota Gonçalves",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3740,7 +3740,7 @@
             },
             {
               "name": "João Rosário",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3749,7 +3749,7 @@
             },
             {
               "name": "Gonçalo Borges",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3768,7 +3768,7 @@
             },
             {
               "name": "Pedrito Silva",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3787,7 +3787,7 @@
             },
             {
               "name": "Dani Gabriel",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3796,7 +3796,7 @@
             },
             {
               "name": "Paradela",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3805,7 +3805,7 @@
             },
             {
               "name": "Pedro Ribeiro",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3814,7 +3814,7 @@
             },
             {
               "name": "Marco Santos",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3843,7 +3843,7 @@
             },
             {
               "name": "Diogo Costa",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -3922,7 +3922,7 @@
               "name": "Luís Ferreira",
               "birth_date": "2001",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
               ]
@@ -3931,14 +3931,14 @@
               "name": "Tiago Carvalho",
               "birth_date": "2003",
               "nationality": "Portugal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
               ]
             },
             {
               "name": "Gumersindo Teixeira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -3958,7 +3958,7 @@
             {
               "name": "Patrick Nunes",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
@@ -3966,7 +3966,7 @@
             },
             {
               "name": "Bruno França",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -3975,7 +3975,7 @@
             },
             {
               "name": "Leandro Oliveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -3995,7 +3995,7 @@
             {
               "name": "Jerónimo Ortiz",
               "nationality": "Argentina",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
@@ -4033,7 +4033,7 @@
             },
             {
               "name": "Rodrigo Silva Mendes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4042,7 +4042,7 @@
             },
             {
               "name": "Dimiri Gomes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4051,7 +4051,7 @@
             },
             {
               "name": "Gustavo Sousa",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4060,7 +4060,7 @@
             },
             {
               "name": "Bernardo Santos",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4079,7 +4079,7 @@
             },
             {
               "name": "José Silva",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4118,7 +4118,7 @@
             },
             {
               "name": "Mbolou Júnior",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4128,7 +4128,7 @@
             {
               "name": "Samuel Mate",
               "nationality": "Mozambique",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
@@ -4137,7 +4137,7 @@
             {
               "name": "Yafran Palácio",
               "nationality": "Colombia",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590"
@@ -4305,7 +4305,7 @@
             {
               "name": "Djeison Ferreira",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4313,7 +4313,7 @@
             },
             {
               "name": "Bruno Kaje",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4332,7 +4332,7 @@
             },
             {
               "name": "Tiago Dias",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4351,7 +4351,7 @@
             },
             {
               "name": "Diogo Daniel Rodrigues",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4400,7 +4400,7 @@
             },
             {
               "name": "Eduardo Luís Tomé",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4410,7 +4410,7 @@
             {
               "name": "Vítor Luís Simizu",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4428,7 +4428,7 @@
             },
             {
               "name": "Ivan Fontes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4438,7 +4438,7 @@
             {
               "name": "Manoel Atanásio Neto",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4476,7 +4476,7 @@
             },
             {
               "name": "Martim Paixão",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4486,7 +4486,7 @@
             {
               "name": "Peterson",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4495,7 +4495,7 @@
             {
               "name": "Paulo Vitor Oliveira",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4504,7 +4504,7 @@
             {
               "name": "Davi Soeiro",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4522,7 +4522,7 @@
             },
             {
               "name": "André Sarim",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4541,7 +4541,7 @@
             },
             {
               "name": "Rodrigo Lima Cruz",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4560,7 +4560,7 @@
             },
             {
               "name": "Gonçalo Garcias Bernardo",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -4578,7 +4578,7 @@
           "players": [
             {
               "name": "Rodrigo Abreu Pereira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4607,7 +4607,7 @@
             },
             {
               "name": "Rodrigo Francisco Pimentel Cordeiro",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4626,7 +4626,7 @@
             },
             {
               "name": "Afonso Pereira Ventura Ferreira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4635,7 +4635,7 @@
             },
             {
               "name": "Afonso Figueira Castanheira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4644,7 +4644,7 @@
             },
             {
               "name": "Afonso Silva Neves Alves Carvalho",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4673,7 +4673,7 @@
             },
             {
               "name": "Miguel Azevedo Pereira Gonçalves Grilo",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4693,7 +4693,7 @@
             {
               "name": "Ikker dos Santos",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-alverca-b/370445"
@@ -4711,7 +4711,7 @@
             },
             {
               "name": "João Costa",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "nationality": "Portugal",
               "sources": [
@@ -4731,7 +4731,7 @@
             {
               "name": "Vladislav Hnato",
               "nationality": "Ukraine",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2005",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-alverca-b/370445"
@@ -4870,7 +4870,7 @@
             },
             {
               "name": "João Tomás",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4880,7 +4880,7 @@
             {
               "name": "Saliu Camará",
               "nationality": "Guinea-Bissau",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "sources": [
                 "https://www.sofascore.com/football/team/sertanense/21832"
@@ -4888,7 +4888,7 @@
             },
             {
               "name": "João Costa",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4907,7 +4907,7 @@
             },
             {
               "name": "Diogo Serra",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4916,7 +4916,7 @@
             },
             {
               "name": "Iago Figueiredo",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4925,7 +4925,7 @@
             },
             {
               "name": "Tiago Santos",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4944,7 +4944,7 @@
             },
             {
               "name": "Daniel Xavier",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4953,7 +4953,7 @@
             },
             {
               "name": "Rodrigo António",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4962,7 +4962,7 @@
             },
             {
               "name": "Tiago Trindade",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4971,7 +4971,7 @@
             },
             {
               "name": "Rúben Rebola",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -4990,7 +4990,7 @@
             },
             {
               "name": "Paulo Ribeiro",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5049,7 +5049,7 @@
             },
             {
               "name": "João Ferreira",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5069,7 +5069,7 @@
             {
               "name": "Aécio Vital Sanhá Fati",
               "nationality": "Guinea-Bissau",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "sources": [
                 "https://www.sofascore.com/football/team/sertanense/21832"
@@ -5097,7 +5097,7 @@
             },
             {
               "name": "Tomás Cabaço",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5106,7 +5106,7 @@
             },
             {
               "name": "Vilas Boas",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5116,7 +5116,7 @@
             {
               "name": "Baio",
               "nationality": "Guinea-Bissau",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "sources": [
                 "https://www.sofascore.com/football/team/sertanense/21832"
@@ -5124,7 +5124,7 @@
             },
             {
               "name": "Rodrigo Mota",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5143,7 +5143,7 @@
             },
             {
               "name": "Ivo Cruz",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5152,7 +5152,7 @@
             },
             {
               "name": "Carlos Silva",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5172,7 +5172,7 @@
             {
               "name": "Baio Da Silva",
               "nationality": "Guinea-Bissau",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2003",
               "sources": [
                 "https://www.sofascore.com/football/team/sertanense/21832"
@@ -5190,7 +5190,7 @@
             },
             {
               "name": "António Carlos Vaz Martins",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2003",
               "nationality": "Portugal",
               "sources": [
@@ -5246,7 +5246,7 @@
             },
             {
               "name": "Rodrigo Neves",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5255,7 +5255,7 @@
             },
             {
               "name": "Diogo Oliveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5294,7 +5294,7 @@
             },
             {
               "name": "Ricardo Oliveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5333,7 +5333,7 @@
             },
             {
               "name": "Bruno EP",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5342,7 +5342,7 @@
             },
             {
               "name": "Daniel Arraiolos",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5361,7 +5361,7 @@
             },
             {
               "name": "Alexandre Fernandes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5400,7 +5400,7 @@
             },
             {
               "name": "João Dias",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5419,7 +5419,7 @@
             },
             {
               "name": "Rodrigo Fernandes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5428,7 +5428,7 @@
             },
             {
               "name": "Diogo Pereira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5437,7 +5437,7 @@
             },
             {
               "name": "Rodrigo R. Oliveira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5456,7 +5456,7 @@
             },
             {
               "name": "Pedro Costa",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5485,7 +5485,7 @@
             },
             {
               "name": "Rodrigo Oliveira",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5513,7 +5513,7 @@
           "players": [
             {
               "name": "Guilherme Martins",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5871,7 +5871,7 @@
             },
             {
               "name": "Afonso Guerra",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5880,7 +5880,7 @@
             },
             {
               "name": "Pedro Rodrigues",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5890,7 +5890,7 @@
             {
               "name": "Igor Oliveira Machado",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/imortal-dc/370756"
@@ -5908,7 +5908,7 @@
             },
             {
               "name": "Luis Silveira",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5927,7 +5927,7 @@
             },
             {
               "name": "Diogo Luz",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5946,7 +5946,7 @@
             },
             {
               "name": "Mica",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5965,7 +5965,7 @@
             },
             {
               "name": "Augusto Neves Pereira",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5974,7 +5974,7 @@
             },
             {
               "name": "Nuno Jeronimo",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -5983,7 +5983,7 @@
             },
             {
               "name": "Bernardo Freitas",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6012,7 +6012,7 @@
             },
             {
               "name": "Gonçalo Santos",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6021,7 +6021,7 @@
             },
             {
               "name": "José Coelho",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6040,7 +6040,7 @@
             },
             {
               "name": "José Conceição Vaz António",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6049,7 +6049,7 @@
             },
             {
               "name": "Hugo Justo",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6059,7 +6059,7 @@
             {
               "name": "Thomas Nascimento",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/imortal-dc/370756"
@@ -6068,7 +6068,7 @@
             {
               "name": "Miguel Constantinescu",
               "nationality": "Romania",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/imortal-dc/370756"
@@ -6076,7 +6076,7 @@
             },
             {
               "name": "Ricardo Tomé",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6095,7 +6095,7 @@
             },
             {
               "name": "Mário Jaime Raimundo Duarte",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6104,7 +6104,7 @@
             },
             {
               "name": "Ricardo Ramos",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6123,7 +6123,7 @@
             },
             {
               "name": "João Marques",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6172,7 +6172,7 @@
             },
             {
               "name": "Samu",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -6182,7 +6182,7 @@
             {
               "name": "Camilo Andres Acosta Pinerez",
               "nationality": "Colombia",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/real-sc/35179"
@@ -6191,7 +6191,7 @@
             {
               "name": "N'Anso Fati",
               "nationality": "Guinea-Bissau",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/real-sc/35179"
@@ -6199,7 +6199,7 @@
             },
             {
               "name": "Gonçalo Monteiro",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -6218,7 +6218,7 @@
             },
             {
               "name": "António Legatheaux",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "nationality": "Portugal",
               "sources": [
@@ -6238,7 +6238,7 @@
             {
               "name": "Isaac Alves de Carvalho",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/real-sc/35179"
@@ -6277,7 +6277,7 @@
             {
               "name": "Ebube Lucas Nzomiwu",
               "nationality": "Nigeria",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2002",
               "sources": [
                 "https://www.sofascore.com/football/team/real-sc/35179"
@@ -6752,7 +6752,7 @@
             },
             {
               "name": "Bruno Martinho",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6761,7 +6761,7 @@
             },
             {
               "name": "Walter Sá",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6801,7 +6801,7 @@
             {
               "name": "Okwara James",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-de-setubal/3008"
@@ -6819,7 +6819,7 @@
             },
             {
               "name": "Cuca",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6828,7 +6828,7 @@
             },
             {
               "name": "André Gomes",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6837,7 +6837,7 @@
             },
             {
               "name": "China",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6846,7 +6846,7 @@
             },
             {
               "name": "Pedro Pinto",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6855,7 +6855,7 @@
             },
             {
               "name": "Diogo Carvalheira",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6874,7 +6874,7 @@
             },
             {
               "name": "Miguel Gatinho",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6883,7 +6883,7 @@
             },
             {
               "name": "David Naborre",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6902,7 +6902,7 @@
             },
             {
               "name": "Guilherme Santos",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6911,7 +6911,7 @@
             },
             {
               "name": "Hélder Tavares Heta",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -6970,7 +6970,7 @@
             },
             {
               "name": "Henrique Pires",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "nationality": "Portugal",
               "sources": [
@@ -7000,7 +7000,7 @@
             {
               "name": "Óscar Garcia",
               "nationality": "Spain",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2001",
               "sources": [
                 "https://www.sofascore.com/football/team/vitoria-de-setubal/3008"
@@ -7096,7 +7096,7 @@
             {
               "name": "Betel Muhungo",
               "nationality": "Angola",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-mineiro-aljustrelense/38393"
@@ -7105,7 +7105,7 @@
             {
               "name": "Bruno Lagrange",
               "nationality": "France",
-              "position": "CMF",
+              "position": "MF",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-mineiro-aljustrelense/38393"
@@ -7114,7 +7114,7 @@
             {
               "name": "Fellipe Ferreira",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-mineiro-aljustrelense/38393"
@@ -7172,7 +7172,7 @@
             },
             {
               "name": "Tiago Brito",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "nationality": "Portugal",
               "sources": [
@@ -7182,7 +7182,7 @@
             {
               "name": "Mauie Sane Ba",
               "nationality": "Guinea-Bissau",
-              "position": "CB",
+              "position": "DF",
               "birth_date": "2000",
               "sources": [
                 "https://www.sofascore.com/football/team/sc-mineiro-aljustrelense/38393"

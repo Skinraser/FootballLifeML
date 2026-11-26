@@ -4,7 +4,7 @@
   "researched": "2026-11-25",
   "notes": [
     "Martinique has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
-    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Players known only by their group (GK/DF/MF/FW in the Wikipedia squad lists) are written DF, MF or FW and spread across the squad by the game on import; players the database already has keep its position.",
     "Birth year only (approximate): Dylan Agathine, Brian Ledoux, Matthew Mauzole.",
     "Patrick Burner: research has him at Nîmes; the database has him at Colorado Springs Switchbacks, where he stays (only his nationality changes).",
     "Players the database has with French nationality (Kenny Lala, Ludovic Blas, Jonathan Varane, …) take Martinique's: all were called up by Martinique in 2025–26 (Wikipedia squad lists, Ligue 1 call-up notices)."
@@ -129,7 +129,7 @@
       "name": "Yanis Lelin",
       "birth_date": "2002-02-22",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -138,7 +138,7 @@
       "name": "Reudd Manin",
       "birth_date": "2001-09-08",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -167,7 +167,7 @@
       "name": "Carlo Rabathaly",
       "birth_date": "2000-04-16",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -185,7 +185,7 @@
       "name": "Adam Augustine",
       "birth_date": "2008-01-23",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -194,7 +194,7 @@
       "name": "Redjani Marguerite",
       "birth_date": "2002-01-30",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -203,7 +203,7 @@
       "name": "Dylan Agathine",
       "birth_date": "2002",
       "nationality": "Martinique",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -212,7 +212,7 @@
       "name": "Cristoph Jougon",
       "birth_date": "1995-07-10",
       "nationality": "Martinique",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -288,7 +288,7 @@
       "name": "Lucas Ardennes",
       "birth_date": "2001-01-25",
       "nationality": "Martinique",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -315,7 +315,7 @@
       "name": "Brian Ledoux",
       "birth_date": "2000",
       "nationality": "Martinique",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -324,7 +324,7 @@
       "name": "Matthew Mauzole",
       "birth_date": "2002",
       "nationality": "Martinique",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -391,7 +391,7 @@
       "name": "Jessy Breslau",
       "birth_date": "2003-08-06",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -400,7 +400,7 @@
       "name": "Florian Fleury",
       "birth_date": "2003-09-07",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -429,7 +429,7 @@
       "name": "Kilian Polomat",
       "birth_date": "2001-02-23",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -438,7 +438,7 @@
       "name": "Gabriel Bilon",
       "birth_date": "1997-12-19",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -447,7 +447,7 @@
       "name": "Brayan Henriol",
       "birth_date": "1999-05-05",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]
@@ -456,7 +456,7 @@
       "name": "Lenny Lamorandiere",
       "birth_date": "2003-05-27",
       "nationality": "Martinique",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Martinique_national_football_team"
       ]

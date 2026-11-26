@@ -1,0 +1,82 @@
+{
+  "country": 104,
+  "name": "Antigua and Barbuda",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "Antigua and Barbuda has no league here: only All Saints United, its 2026 CFU Club Shield entrant, is in the data, so the season and windows are a placeholder"
+    ]
+  },
+  "leagues": [],
+  "groups": [],
+  "cups": [
+    {
+      "id": "atg-shield",
+      "name": "Antigua and Barbuda Shield place",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "f",
+          "league": "",
+          "selection": "all",
+          "clubs": [
+            "All Saints United FC",
+            "Grenades FC"
+          ]
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "not a real cup: it names All Saints United FC, the 2026 CFU Club Shield entrant and the country's one club in the data, and Grenades FC (2025/26 champions), which is not in the data yet. Until more clubs are added, All Saints United FC wins it by default and so is the country's Shield entrant",
+        "the league is not modelled yet (docs/leagues-to-add.md)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Antigua Premier Division",
+      "reason": "only All Saints United FC is in the data, added so the country has a CFU Club Shield entrant; the rest of the league is to be added later"
+    }
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "All Saints United FC, the country's default CFU Club Shield entrant"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
+}

@@ -118,7 +118,8 @@ public class ThinSquadTests
             JOIN club c ON c.id = p.club_id JOIN competition co ON co.id = c.competition_id
             WHERE p.generated = 1 AND coalesce(p.youth, 0) = 0 AND co.source_name = 'Second Flight'
             """).ToList();
-        Assert.Equal(44, made.Count);
+        // each of the four thin clubs is filled from five up to the floor
+        Assert.Equal(4 * (CareerGame.MinSquad - 5), made.Count);
         // young, and playing at about the level of the league he was brought through into
         Assert.All(made, p => Assert.InRange(PlayerAge(p.Birth), 16, 19));
         Assert.All(made, p => Assert.InRange(p.Level, 40, 64));

@@ -121,7 +121,10 @@ public sealed partial class CareerGame
                 var second = RoundDate(round.SecondDate, shift)?.AddDays(7 * weeks);
                 // a play-off is seeded by where the clubs finished, so it waits for the league's
                 // last match — which may be yours, still unplayed on the day it would be drawn
-                if (first <= day && !Drawn(season, po.Cup.Id, round.Id) && Settled(po.League.CompetitionId, season))
+                // and a season the career never played (the 2025/26 a career begun in January takes
+                // as it really ended) has no play-off to draw: its result is the real one
+                if (first <= day && !Drawn(season, po.Cup.Id, round.Id) && Settled(po.League.CompetitionId, season)
+                    && Playing(po.League.CompetitionId, season))
                     played += DrawPlayoffRound(po, k, day, season, second);
                 if (round.Legs == 2 && second <= day) played += PlaySecondLegs(po.Cup, round, season);
             }

@@ -423,15 +423,27 @@ clubs and on 31 December for the clubs of the calendar-year countries (`ClubsSea
 runs to 31 December (`ClubSeasonEnd`), and a loan to a club there ends with its season. Growth
 (1 January and 30 June), the free agents nobody signs and the staff market stay the world's.
 
-**A career begun at such a club starts on 1 January**, not 1 July. On 1 July the league is half
-played; you are not handed that. The career is begun in July like any other, because the world's
-year has to be, but it waits for its job (`Arrives`, kept in the save and shown as
-`CareerInfo.Arrives`). Continue plays July to December a day at a time so the calendar shows it
-going by — your club with the rest of the world, its matches, its market — stopping for nothing,
-and on 1 January you are appointed to the league's next season, with the January window open and
-a board asking for the whole of it (`StartInTheNewYear`, `ToArrival`, `Arrive`). The inbox begins
-that day. On the full world those six months take a few minutes, which is why they are not played
-inside Start.
+**The world begins on 1 January** (since 2026-11-25; docs/real-past.md). A career begun today
+is in the world's 2026/27, which starts on 1 January 2026:
+
+- **The calendar-year countries** (Brazil, Norway: the 34 files that describe 2026) start their 2026
+  season then, with the real 2025 one behind them, and so does everything of theirs: cups, play-offs,
+  and every competition that starts after 1 January (the 2026 Libertadores, Concacaf Champions Cup).
+- **The July-to-June world** has finished its 2025/26: its real tables, cup winners and
+  confederation winners are taken as they are, and nothing of that season is simulated, its
+  play-offs included (`Playing` guards them). It plays nothing until its 2026/27 starts in the
+  summer, and its 30 June does not run a season end that once (its squads are already 2026/27's).
+- **A competition already under way on 1 January** (the 2025/26 Champions League, AFCON 2025) is
+  not joined half way (`BeganBeforeTheCareer`): its real winner stands.
+- **A tournament whose qualifying was over before 1 July 2026** is played by the teams that really
+  qualified: an entry row can name the edition it is for (`edition`), and that edition is filled by
+  such rows alone (the 2026 World Cup's 48, the 2027 Asian Cup's 24).
+
+**A career at a calendar-year club** begins on 1 January 2026 with its league's season. **A career
+at any other club** begins on 1 July 2026: the world's January to June is played on the way in
+(`BeginSeason`, from `WorldBegan`), every competition left at the stage it reaches that day. The
+world's year turns on 1 July 2027 either way. The old wait for the next January (`Arrives`,
+`ToArrival`, `Arrive`) is only read by careers saved before this change.
 
 ### Your matches, wherever they are played
 

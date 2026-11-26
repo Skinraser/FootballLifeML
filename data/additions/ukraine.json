@@ -5,7 +5,7 @@
  "notes": [
   "Levels 1-3 of 2026/27: Premier League (16), First League (16), Second League (Group A 9, Group B 9).",
   "Premier League: all 16 clubs present; FC Kharkiv is the database's \"Metalist 1925 Kharkiv\" (renamed 15 June 2026). First League: all 16 present.",
-  "Second League: database has only Podillia Khmelnytskyi and Rukh Lviv in Group A and SC Metalurh Zaporizhzhia in Group B; the other 15 clubs are added with their current PFL registration lists (pfl.ua). PFL gives broad roles only (goalkeeper/defender/midfielder/forward), mapped to GK/CB/CMF/CF; names transliterated from Ukrainian (national system); foreign players' Latin spellings for a few Africans/Brazilians are best guesses from the Ukrainian spelling.",
+  "Second League: database has only Podillia Khmelnytskyi and Rukh Lviv in Group A and SC Metalurh Zaporizhzhia in Group B; the other 15 clubs are added with their current PFL registration lists (pfl.ua). PFL gives broad roles only, so players are written GK / DF / MF / FW and spread across the squad by the game on import (players the database already has keep its position); names transliterated from Ukrainian (national system); foreign players' Latin spellings for a few Africans/Brazilians are best guesses from the Ukrainian spelling.",
   "Vorskla Poltava (database: \"Ukrainian Amateur League - Group 2\", 14 players) lost its professional licence and is out of scope (level 4+); not extended.",
   "Squad lists include all players registered for the season (Sambir-Nyva-2, Oleksandriia-2 and Poltava-2 are reserve teams with 33-34 registered players)."
  ],
@@ -53,7 +53,7 @@
        "name": "Nikita Bahinskyi",
        "birth_date": "2006-02-22",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -62,7 +62,7 @@
        "name": "Oleksii Bandurin",
        "birth_date": "1998-03-25",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -71,7 +71,7 @@
        "name": "Andrii Bohoslavskyi",
        "birth_date": "1998-12-22",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -89,7 +89,7 @@
        "name": "Valentyn Koreshkov",
        "birth_date": "1999-02-17",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -98,7 +98,7 @@
        "name": "Maksym Kulish",
        "birth_date": "1999-01-31",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -107,7 +107,7 @@
        "name": "Yurii Maksymenko",
        "birth_date": "1981-12-19",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -134,7 +134,7 @@
        "name": "Vladyslav Nekhtii",
        "birth_date": "1991-12-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -143,7 +143,7 @@
        "name": "Michael Obamina",
        "birth_date": "2003-04-11",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -170,7 +170,7 @@
        "name": "Ruslan Palamar",
        "birth_date": "1993-08-09",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -197,7 +197,7 @@
        "name": "Andrii Petryk",
        "birth_date": "2002-07-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -206,7 +206,7 @@
        "name": "Vladyslav Solovei",
        "birth_date": "2002-03-10",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -215,7 +215,7 @@
        "name": "Maksym Strads",
        "birth_date": "2002-07-19",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -242,7 +242,7 @@
        "name": "Vladyslav Shkolnyi",
        "birth_date": "2002-03-14",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1592"
        ]
@@ -289,7 +289,7 @@
        "name": "Mykyta Boiev",
        "birth_date": "2007-08-22",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -316,7 +316,7 @@
        "name": "Nikita Dorosh",
        "birth_date": "2007-04-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -325,7 +325,7 @@
        "name": "Oleksandr Zaitsev",
        "birth_date": "2006-11-12",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -334,7 +334,7 @@
        "name": "Daniil Zbrytskyi",
        "birth_date": "2007-12-31",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -352,7 +352,7 @@
        "name": "Oleksandr Kantur",
        "birth_date": "2007-01-28",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -361,7 +361,7 @@
        "name": "Oleksandr Kozintsev",
        "birth_date": "2006-08-12",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -379,7 +379,7 @@
        "name": "Mykhail Latuta",
        "birth_date": "2007-09-20",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -397,7 +397,7 @@
        "name": "Denys Ostapchuk",
        "birth_date": "2007-11-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -415,7 +415,7 @@
        "name": "Vadym Penknyi",
        "birth_date": "2008-10-25",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -433,7 +433,7 @@
        "name": "Denys Politun",
        "birth_date": "2009-08-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -442,7 +442,7 @@
        "name": "Dmytro Ponomarenko",
        "birth_date": "2004-01-08",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -451,7 +451,7 @@
        "name": "Oleksandr Radchenko",
        "birth_date": "2007-04-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -460,7 +460,7 @@
        "name": "Daniil Savin",
        "birth_date": "2005-06-29",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -478,7 +478,7 @@
        "name": "Artem Sidelnikov",
        "birth_date": "2008-02-22",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -496,7 +496,7 @@
        "name": "Mykhailo Tovt",
        "birth_date": "2008-08-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -505,7 +505,7 @@
        "name": "Vladyslav Shuliak",
        "birth_date": "2007-10-07",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -514,7 +514,7 @@
        "name": "Mykhailo Shust",
        "birth_date": "2006-06-09",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/907"
        ]
@@ -543,7 +543,7 @@
        "name": "Dmytro Bobyk",
        "birth_date": "2000-09-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -561,7 +561,7 @@
        "name": "Ivan Diachynskyi",
        "birth_date": "2004-06-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -579,7 +579,7 @@
        "name": "Serhii Zaiets",
        "birth_date": "2001-10-03",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -588,7 +588,7 @@
        "name": "Yurii Zakharkiv",
        "birth_date": "1996-03-21",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -597,7 +597,7 @@
        "name": "Ivan Kiriienko",
        "birth_date": "2003-04-10",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -624,7 +624,7 @@
        "name": "Mykola Landiak",
        "birth_date": "2004-05-22",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -633,7 +633,7 @@
        "name": "Volodymyr Lukianchenko",
        "birth_date": "2002-06-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -642,7 +642,7 @@
        "name": "Andrii Malashchuk",
        "birth_date": "1999-02-15",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -651,7 +651,7 @@
        "name": "Mykyta Mykhailenko",
        "birth_date": "2002-03-14",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -678,7 +678,7 @@
        "name": "Bohdan Sahaidak",
        "birth_date": "2004-11-04",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -687,7 +687,7 @@
        "name": "Vladyslav Smerechuk",
        "birth_date": "2007-06-20",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -705,7 +705,7 @@
        "name": "Artem Umanets",
        "birth_date": "2002-05-03",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -714,7 +714,7 @@
        "name": "Taras Chervonetskyi",
        "birth_date": "1995-06-11",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -723,7 +723,7 @@
        "name": "Andrii Shyshyhin",
        "birth_date": "1994-12-13",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/917"
        ]
@@ -743,7 +743,7 @@
        "name": "Oleksandr Balokin",
        "birth_date": "2009-09-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -752,7 +752,7 @@
        "name": "Oleksandr Boriachuk",
        "birth_date": "1991-04-25",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -761,7 +761,7 @@
        "name": "Anton Vlasenko",
        "birth_date": "2003-05-31",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -770,7 +770,7 @@
        "name": "Dmytro Yevchev",
        "birth_date": "2006-10-18",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -779,7 +779,7 @@
        "name": "Artur Zahorulko",
        "birth_date": "1993-02-13",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -797,7 +797,7 @@
        "name": "Oleksandr Kalinin",
        "birth_date": "2002-03-22",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -833,7 +833,7 @@
        "name": "Yevhen Mezhenskyi",
        "birth_date": "1999-01-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -842,7 +842,7 @@
        "name": "Oleksandr Melnyk",
        "birth_date": "2006-05-05",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -851,7 +851,7 @@
        "name": "Ícaro Mendes Riela",
        "birth_date": "2005-11-13",
        "nationality": "Brazil",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -860,7 +860,7 @@
        "name": "Yevhenii Moroz",
        "birth_date": "1994-05-08",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -869,7 +869,7 @@
        "name": "Mykyta Nemetskov",
        "birth_date": "2006-09-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -878,7 +878,7 @@
        "name": "Artur Petlenko",
        "birth_date": "2004-07-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -923,7 +923,7 @@
        "name": "Ivan Riabyi",
        "birth_date": "2006-04-10",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -932,7 +932,7 @@
        "name": "Dmytro Chyhur",
        "birth_date": "2006-01-27",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -941,7 +941,7 @@
        "name": "Yaroslav Yakymchuk",
        "birth_date": "2006-09-15",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1175"
        ]
@@ -961,7 +961,7 @@
        "name": "Vladyslav Babanin",
        "birth_date": "2002-09-14",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -988,7 +988,7 @@
        "name": "Sviatoslav Vorobiak",
        "birth_date": "2008-01-23",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1006,7 +1006,7 @@
        "name": "Vadym Vuikiv",
        "birth_date": "2009-04-30",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1015,7 +1015,7 @@
        "name": "Dmytro Holosenko",
        "birth_date": "2008-12-16",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1024,7 +1024,7 @@
        "name": "Ivan Zhumiha",
        "birth_date": "2004-06-07",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1060,7 +1060,7 @@
        "name": "Maksym Matsiievskyi",
        "birth_date": "2004-09-28",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1069,7 +1069,7 @@
        "name": "Denys Obraziuk",
        "birth_date": "2008-01-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1114,7 +1114,7 @@
        "name": "Vitalii Slavetskyi",
        "birth_date": "2001-01-01",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1123,7 +1123,7 @@
        "name": "Oleksandr Fetko",
        "birth_date": "2005-02-10",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1132,7 +1132,7 @@
        "name": "Vladyslav Chernenko",
        "birth_date": "2006-01-25",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1141,7 +1141,7 @@
        "name": "Prince Chibueze",
        "birth_date": "2002-03-15",
        "nationality": "Nigeria",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1556"
        ]
@@ -1170,7 +1170,7 @@
        "name": "Yehor Bazarov",
        "birth_date": "2001-09-16",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1179,7 +1179,7 @@
        "name": "Nazarii Bohomaz",
        "birth_date": "2000-01-12",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1188,7 +1188,7 @@
        "name": "Sviatoslav Botskiv",
        "birth_date": "2004-10-25",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1197,7 +1197,7 @@
        "name": "Ihor Vahin",
        "birth_date": "1993-08-04",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1215,7 +1215,7 @@
        "name": "Oleksandr Hlahola",
        "birth_date": "1997-07-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1224,7 +1224,7 @@
        "name": "Volodymyr Hrachov",
        "birth_date": "1997-12-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1233,7 +1233,7 @@
        "name": "Dmytro Humeniak",
        "birth_date": "2001-05-15",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1242,7 +1242,7 @@
        "name": "Vasyl Debych",
        "birth_date": "2005-03-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1260,7 +1260,7 @@
        "name": "Arsenii Zhylenko",
        "birth_date": "2007-04-14",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1269,7 +1269,7 @@
        "name": "Edvard Kobak",
        "birth_date": "2002-04-22",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1296,7 +1296,7 @@
        "name": "Rostyslav Kulykov",
        "birth_date": "2008-07-01",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1305,7 +1305,7 @@
        "name": "Bohdan Maksymenko",
        "birth_date": "2005-09-01",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1332,7 +1332,7 @@
        "name": "Andrii Raliuchenko",
        "birth_date": "1995-06-08",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1350,7 +1350,7 @@
        "name": "Viacheslav Sobosloi",
        "birth_date": "2008-06-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1359,7 +1359,7 @@
        "name": "Ivan Stankovych",
        "birth_date": "2002-02-07",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1368,7 +1368,7 @@
        "name": "Maksym Tereshchenko",
        "birth_date": "2005-06-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1395,7 +1395,7 @@
        "name": "Illia Tsurkan",
        "birth_date": "2002-04-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1566"
        ]
@@ -1442,7 +1442,7 @@
        "name": "Yurii Boliuk",
        "birth_date": "2006-01-13",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1460,7 +1460,7 @@
        "name": "Bohdan-Yulian Vyshynskyi",
        "birth_date": "2005-02-27",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1478,7 +1478,7 @@
        "name": "Andrii Demianchuk",
        "birth_date": "2006-12-14",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1514,7 +1514,7 @@
        "name": "Maksym Ivanov",
        "birth_date": "2009-06-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1523,7 +1523,7 @@
        "name": "Nazar Kasarda",
        "birth_date": "2005-06-27",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1532,7 +1532,7 @@
        "name": "Kostiantyn Kvas",
        "birth_date": "2005-06-03",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1550,7 +1550,7 @@
        "name": "Ivan-Marko Kurylyshyn",
        "birth_date": "2007-06-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1559,7 +1559,7 @@
        "name": "Andrii Lukach",
        "birth_date": "2007-12-10",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1568,7 +1568,7 @@
        "name": "Maksym Luchak",
        "birth_date": "2009-02-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1577,7 +1577,7 @@
        "name": "Ishkhan Matevosian",
        "birth_date": "2006-04-24",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1595,7 +1595,7 @@
        "name": "Volodymyr Matusevych",
        "birth_date": "2002-07-20",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1604,7 +1604,7 @@
        "name": "Vladyslav Mendruk",
        "birth_date": "2006-01-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1613,7 +1613,7 @@
        "name": "Yurii Mykhailiv",
        "birth_date": "2005-01-31",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1622,7 +1622,7 @@
        "name": "Vitalii Mykhailiv",
        "birth_date": "2005-10-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1631,7 +1631,7 @@
        "name": "Roman Mykhailiv",
        "birth_date": "2003-01-30",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1640,7 +1640,7 @@
        "name": "Ivan Moryliak",
        "birth_date": "2007-10-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1658,7 +1658,7 @@
        "name": "Ivan Paslavskyi",
        "birth_date": "2009-07-27",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1667,7 +1667,7 @@
        "name": "Maksym Pezhynskyi",
        "birth_date": "2005-06-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1685,7 +1685,7 @@
        "name": "Denys Rezepov",
        "birth_date": "2002-02-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1703,7 +1703,7 @@
        "name": "Maksym Uhryniuk",
        "birth_date": "2006-02-27",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1567"
        ]
@@ -1753,7 +1753,7 @@
        "name": "Maksym Bilous",
        "birth_date": "2002-05-21",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1762,7 +1762,7 @@
        "name": "Roman Borovyk",
        "birth_date": "1996-08-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1771,7 +1771,7 @@
        "name": "Yevhen Veprytskyi",
        "birth_date": "2002-01-14",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1780,7 +1780,7 @@
        "name": "Oleh Volovyk",
        "birth_date": "2000-01-20",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1789,7 +1789,7 @@
        "name": "Vladislav Halushka",
        "birth_date": "1995-07-23",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1807,7 +1807,7 @@
        "name": "Oleksandr Hladkyi",
        "birth_date": "1987-08-24",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1816,7 +1816,7 @@
        "name": "Yurii Hlushchuk",
        "birth_date": "1995-01-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1825,7 +1825,7 @@
        "name": "Kyrylo Hrebeniuk",
        "birth_date": "2000-05-30",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1834,7 +1834,7 @@
        "name": "Maksym Zhychykov",
        "birth_date": "1992-11-07",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1843,7 +1843,7 @@
        "name": "Oleksandr Mihunov",
        "birth_date": "1994-04-13",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1852,7 +1852,7 @@
        "name": "Mykyta Poliuliakh",
        "birth_date": "1993-03-15",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1870,7 +1870,7 @@
        "name": "Daniil Smirnov",
        "birth_date": "2004-05-05",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1879,7 +1879,7 @@
        "name": "Yevhenii Sokolan",
        "birth_date": "1991-10-18",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1906,7 +1906,7 @@
        "name": "Oleksii Shvets",
        "birth_date": "2001-04-12",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1915,7 +1915,7 @@
        "name": "Serhii Shestakov",
        "birth_date": "1990-04-12",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1924,7 +1924,7 @@
        "name": "Bohdan Shmyhelskyi",
        "birth_date": "1993-12-21",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/765"
        ]
@@ -1989,7 +1989,7 @@
        "name": "Vladyslav Vasylchenko",
        "birth_date": "2004-09-18",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -1998,7 +1998,7 @@
        "name": "Nazar Velychko",
        "birth_date": "2007-11-14",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2007,7 +2007,7 @@
        "name": "Vadym Hordiichuk",
        "birth_date": "2004-04-16",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2016,7 +2016,7 @@
        "name": "Vitalii Koltsov",
        "birth_date": "1994-03-20",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2034,7 +2034,7 @@
        "name": "Valentyn Lastovka",
        "birth_date": "2005-02-14",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2070,7 +2070,7 @@
        "name": "Artem Novopashyn",
        "birth_date": "2009-12-08",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2106,7 +2106,7 @@
        "name": "Vadym Taranushych",
        "birth_date": "1998-02-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2115,7 +2115,7 @@
        "name": "Maksym Chehlov",
        "birth_date": "1999-08-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2124,7 +2124,7 @@
        "name": "Oleh Chervontsev",
        "birth_date": "1994-09-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2133,7 +2133,7 @@
        "name": "Nnabuige Chukwuemeka",
        "birth_date": "2002-01-13",
        "nationality": "Nigeria",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2151,7 +2151,7 @@
        "name": "Oleksandr Shmyharov",
        "birth_date": "2005-09-07",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1539"
        ]
@@ -2180,7 +2180,7 @@
        "name": "Anton Varshavskyi",
        "birth_date": "2008-03-21",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2198,7 +2198,7 @@
        "name": "Kuzma Vlasiuk",
        "birth_date": "2008-10-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2234,7 +2234,7 @@
        "name": "Maksym Holubovskyi",
        "birth_date": "2009-04-04",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2261,7 +2261,7 @@
        "name": "Oleksandr Hruzyn",
        "birth_date": "2008-04-25",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2270,7 +2270,7 @@
        "name": "Jonatan Da Silva",
        "birth_date": "2005-02-22",
        "nationality": "Brazil",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2279,7 +2279,7 @@
        "name": "Kelvin Daik",
        "birth_date": "2007-09-01",
        "nationality": "Nigeria",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2315,7 +2315,7 @@
        "name": "Dmytrii Kremchanin",
        "birth_date": "2005-03-22",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2324,7 +2324,7 @@
        "name": "Vladyslav Kulov",
        "birth_date": "2009-06-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2342,7 +2342,7 @@
        "name": "Illia Liashko",
        "birth_date": "2009-07-31",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2360,7 +2360,7 @@
        "name": "Petro Nesterenko",
        "birth_date": "2009-10-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2378,7 +2378,7 @@
        "name": "Arsenii Plaksa",
        "birth_date": "2008-04-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2387,7 +2387,7 @@
        "name": "Kiril Polishchuk",
        "birth_date": "2009-04-06",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2405,7 +2405,7 @@
        "name": "Artur Rudyk",
        "birth_date": "2007-11-09",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2423,7 +2423,7 @@
        "name": "Ali Khalilov",
        "birth_date": "2007-01-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2441,7 +2441,7 @@
        "name": "Denys Khmelovskyi",
        "birth_date": "2006-02-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2468,7 +2468,7 @@
        "name": "Oleksii Yavdoshyn (Bets)",
        "birth_date": "2007-07-27",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1565"
        ]
@@ -2497,7 +2497,7 @@
        "name": "Nazar Harkusha",
        "birth_date": "1996-05-18",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2515,7 +2515,7 @@
        "name": "Anton Hordeiev",
        "birth_date": "2005-06-09",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2551,7 +2551,7 @@
        "name": "Rostyslav Kovalov",
        "birth_date": "2005-08-21",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2569,7 +2569,7 @@
        "name": "Maksym Kramarenko",
        "birth_date": "2004-01-01",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2578,7 +2578,7 @@
        "name": "Oleksandr Krytskyi",
        "birth_date": "2002-04-15",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2587,7 +2587,7 @@
        "name": "Kyrylo Kruzhaiev",
        "birth_date": "2007-12-23",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2596,7 +2596,7 @@
        "name": "Vladyslav Kulakevych",
        "birth_date": "2001-08-30",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2605,7 +2605,7 @@
        "name": "Vitalii Myts",
        "birth_date": "2006-03-08",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2623,7 +2623,7 @@
        "name": "Ivan Murashenko",
        "birth_date": "2006-06-09",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2632,7 +2632,7 @@
        "name": "Nazar Ovramenko",
        "birth_date": "2009-01-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2650,7 +2650,7 @@
        "name": "Dmytro Panasiuk",
        "birth_date": "2009-07-01",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2659,7 +2659,7 @@
        "name": "Andrii Pysarevskyi",
        "birth_date": "2009-10-28",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2668,7 +2668,7 @@
        "name": "Nazar Presich",
        "birth_date": "2003-09-01",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2677,7 +2677,7 @@
        "name": "Anton Ryzhenko",
        "birth_date": "2008-01-25",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2686,7 +2686,7 @@
        "name": "Nazar Semerenko",
        "birth_date": "2008-09-25",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2704,7 +2704,7 @@
        "name": "Artem Strilets",
        "birth_date": "2002-01-27",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2713,7 +2713,7 @@
        "name": "Danyil Tyshchenko",
        "birth_date": "2002-03-16",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2722,7 +2722,7 @@
        "name": "Illia Khavro",
        "birth_date": "2008-08-01",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2731,7 +2731,7 @@
        "name": "Dmytro Khavro",
        "birth_date": "2009-11-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2740,7 +2740,7 @@
        "name": "Serhii Chenbai",
        "birth_date": "1992-11-06",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2749,7 +2749,7 @@
        "name": "Serhii Shyshkin",
        "birth_date": "1999-10-07",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2767,7 +2767,7 @@
        "name": "Daniil Yushko",
        "birth_date": "2005-01-08",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1577"
        ]
@@ -2832,7 +2832,7 @@
        "name": "Hlib Harbar",
        "birth_date": "2005-12-02",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2841,7 +2841,7 @@
        "name": "Yurii Hezelo",
        "birth_date": "2002-08-09",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2850,7 +2850,7 @@
        "name": "Oleksii Hryshko",
        "birth_date": "2009-03-24",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2868,7 +2868,7 @@
        "name": "Vadym Zhuravel",
        "birth_date": "2002-05-03",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2877,7 +2877,7 @@
        "name": "Denys Zelentsov",
        "birth_date": "2008-09-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2886,7 +2886,7 @@
        "name": "Yehor Kapustian",
        "birth_date": "2004-01-30",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2904,7 +2904,7 @@
        "name": "Maksym Kudelin",
        "birth_date": "2006-04-30",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2922,7 +2922,7 @@
        "name": "Volodymyr Lazarets",
        "birth_date": "2010-10-21",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2931,7 +2931,7 @@
        "name": "Ivan Lazarets",
        "birth_date": "2004-04-19",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2940,7 +2940,7 @@
        "name": "Mykola Neskei",
        "birth_date": "2001-12-18",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -2958,7 +2958,7 @@
        "name": "Illia Sosnytskyi",
        "birth_date": "2007-01-10",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1579"
        ]
@@ -3005,7 +3005,7 @@
        "name": "Akym Baranovskyi",
        "birth_date": "2007-09-15",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3014,7 +3014,7 @@
        "name": "Yaroslav Blahun",
        "birth_date": "2009-02-17",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3041,7 +3041,7 @@
        "name": "Dmytro Bondarenko",
        "birth_date": "2009-09-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3059,7 +3059,7 @@
        "name": "Nazar Horovyi",
        "birth_date": "2008-09-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3068,7 +3068,7 @@
        "name": "Illia Kaplunov",
        "birth_date": "2006-03-21",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3086,7 +3086,7 @@
        "name": "Mykhailo Klepko",
        "birth_date": "2006-02-06",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3095,7 +3095,7 @@
        "name": "Oleksii Liashchenko",
        "birth_date": "2006-03-30",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3104,7 +3104,7 @@
        "name": "Denys Makala",
        "birth_date": "1999-03-14",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3113,7 +3113,7 @@
        "name": "Oleksandr Markevych",
        "birth_date": "2003-08-06",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3122,7 +3122,7 @@
        "name": "Serhii Matko",
        "birth_date": "2002-01-28",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3131,7 +3131,7 @@
        "name": "Ivan Matsiiuk",
        "birth_date": "2004-12-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3140,7 +3140,7 @@
        "name": "Maksymilian Mostovyi",
        "birth_date": "2009-01-31",
        "nationality": "Ukraine",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3167,7 +3167,7 @@
        "name": "Oleksandr Oriekhovskyi",
        "birth_date": "2005-03-28",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3176,7 +3176,7 @@
        "name": "Daniil Petrunich",
        "birth_date": "2002-10-17",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3185,7 +3185,7 @@
        "name": "Nazarii Pylypenko",
        "birth_date": "2007-02-21",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3194,7 +3194,7 @@
        "name": "Vladyslav Pylypenko",
        "birth_date": "2003-03-27",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3203,7 +3203,7 @@
        "name": "Rostyslav Poliukhovych",
        "birth_date": "2006-02-07",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3230,7 +3230,7 @@
        "name": "Kyrylo Tymoshenko",
        "birth_date": "2003-01-04",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3248,7 +3248,7 @@
        "name": "Hlib Cherevatyi",
        "birth_date": "2002-05-18",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1580"
        ]
@@ -3277,7 +3277,7 @@
        "name": "Artem Bilous",
        "birth_date": "1995-12-18",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3286,7 +3286,7 @@
        "name": "Vadym Buhai",
        "birth_date": "2005-03-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3295,7 +3295,7 @@
        "name": "Vitalii Vlasenko",
        "birth_date": "2002-05-15",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3313,7 +3313,7 @@
        "name": "Matvii Hlushchenko",
        "birth_date": "2003-09-29",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3322,7 +3322,7 @@
        "name": "Serhii Diedov",
        "birth_date": "1994-06-19",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3394,7 +3394,7 @@
        "name": "Rostyslav Lymarenko",
        "birth_date": "2009-05-26",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3403,7 +3403,7 @@
        "name": "Nikita Martseniuk",
        "birth_date": "2004-01-24",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3412,7 +3412,7 @@
        "name": "Danylo Matsiuta",
        "birth_date": "1995-12-26",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3421,7 +3421,7 @@
        "name": "Bohdan Myshenko",
        "birth_date": "1994-12-29",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3439,7 +3439,7 @@
        "name": "Volodymyr Tanchyk",
        "birth_date": "1991-10-17",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3457,7 +3457,7 @@
        "name": "Kyrylo Tkach",
        "birth_date": "2004-08-15",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3466,7 +3466,7 @@
        "name": "Serhii Cheberiak",
        "birth_date": "2001-06-20",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3475,7 +3475,7 @@
        "name": "Vadym Chornyi",
        "birth_date": "1998-02-13",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3484,7 +3484,7 @@
        "name": "Kostiantyn Shkolnyi",
        "birth_date": "2002-03-06",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1593"
        ]
@@ -3513,7 +3513,7 @@
        "name": "Tymur Babych",
        "birth_date": "2008-09-16",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3531,7 +3531,7 @@
        "name": "Ivan Bilan",
        "birth_date": "2008-12-23",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3540,7 +3540,7 @@
        "name": "Davyd Blahodarnyi",
        "birth_date": "2006-07-27",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3594,7 +3594,7 @@
        "name": "Hlib Ziniar",
        "birth_date": "2006-12-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3621,7 +3621,7 @@
        "name": "Vitalii Kravchenko",
        "birth_date": "2009-10-13",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3639,7 +3639,7 @@
        "name": "Oleh Liubchenko",
        "birth_date": "2007-04-02",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3648,7 +3648,7 @@
        "name": "Daniil Medvediev",
        "birth_date": "2007-01-17",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3657,7 +3657,7 @@
        "name": "Oleh Novakovskyi",
        "birth_date": "2008-04-12",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3666,7 +3666,7 @@
        "name": "Zakhar Opryshko",
        "birth_date": "2008-07-21",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3675,7 +3675,7 @@
        "name": "Oleksandr Petrunyk",
        "birth_date": "2006-09-25",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3684,7 +3684,7 @@
        "name": "Vladyslav Piddubnyi",
        "birth_date": "2007-06-03",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3702,7 +3702,7 @@
        "name": "Rostyslav Prokopenko",
        "birth_date": "2006-06-02",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3711,7 +3711,7 @@
        "name": "Andrii Pustovit",
        "birth_date": "2008-03-11",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3720,7 +3720,7 @@
        "name": "Andrii Savenkov",
        "birth_date": "1996-12-12",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3729,7 +3729,7 @@
        "name": "Maksym Starushko",
        "birth_date": "2008-09-23",
        "nationality": "Ukraine",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3738,7 +3738,7 @@
        "name": "Serhii Stoliazh",
        "birth_date": "2008-06-11",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3756,7 +3756,7 @@
        "name": "Serhii Tkachuk",
        "birth_date": "2006-04-03",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]
@@ -3801,7 +3801,7 @@
        "name": "Kyrylo Shtereveria",
        "birth_date": "2008-09-18",
        "nationality": "Ukraine",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://pfl.ua/team/view/1594"
        ]

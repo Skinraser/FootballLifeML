@@ -101,7 +101,8 @@ public class ManagerMarketTests
         using var _t = tmp;
         using var _d = db;
         var game = new CareerGame(db);
-        game.Start("Manager", clubs[0], season: Season, seed: 5);
+        // a seed whose league has managers of both minds in it, the young-minded and the old
+        game.Start("Manager", clubs[0], season: Season, seed: 3);
         // money enough that nobody is priced out of a free transfer
         db.Connection.Execute("UPDATE career_club SET transfer_budget = 100000000, wage_budget = 100000000");
 

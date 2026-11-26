@@ -129,19 +129,19 @@ public class NationalCupTests
         // the whole field came off the ranking: eight countries into the groups, and four and
         // then two carried on into the rounds after
         Assert.Equal(8, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs'"));
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-gs'"));
         Assert.Equal(4, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-sf'"));
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-sf'"));
         // two groups of four meeting once is twelve matches, then two semi-finals and a final
         Assert.Equal(12, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-gs'"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-gs'"));
         Assert.Equal(2, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-sf'"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-sf'"));
         Assert.Equal(1, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-f'"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-f'"));
         // every one of them played, and a country won it
         Assert.Equal(0, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND home_goals IS NULL"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND home_goals IS NULL"));
         Assert.NotNull(cup.Winner);
         // and the view itself carries them: the screen reads a country's competition exactly as it
         // reads a club's, so the stages it gets back must hold the football, not only the dates
@@ -151,7 +151,7 @@ public class NationalCupTests
         // the countries played it, not the clubs
         Assert.Equal(15, db.Connection.ExecuteScalar<long>("""
             SELECT count(*) FROM career_cont_match m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
-            WHERE m.competition = 'little-cup' AND h.kind = 1 AND a.kind = 1
+            WHERE m.competition = 'little-cup' AND m.edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND h.kind = 1 AND a.kind = 1
             """));
     }
 
@@ -168,7 +168,7 @@ public class NationalCupTests
         // the group stage opens on the window's second day, so nobody is free for a friendly
         var friendlies = game.Internationals(limit: 500).Where(m => m.Kind == "friendly").ToList();
         var busy = db.Connection.Query<long>(
-            "SELECT DISTINCT home_club_id FROM career_cont_match WHERE competition = 'little-cup'").ToHashSet();
+            "SELECT DISTINCT home_club_id FROM career_cont_match WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup')").ToHashSet();
         Assert.All(friendlies, m => Assert.False(busy.Contains(m.HomeId) && m.Date.StartsWith($"{Season + 1}-01"),
             $"{m.Home} played a friendly on {m.Date} while the Little Cup was on"));
     }
@@ -202,7 +202,7 @@ public class NationalCupTests
 
         var field = db.Connection.Query<string>("""
             SELECT n.name FROM career_cont_entry e JOIN club c ON c.id = e.club_id JOIN nation n ON n.id = c.nation_id
-            WHERE e.competition = 'little-cup' AND e.stage = 'lc-gs'
+            WHERE e.competition = 'little-cup' AND e.edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND e.stage = 'lc-gs'
             """).ToList();
         Assert.Equal(8, field.Count);
         // the two guests are in it, and they are the ones from the other confederation
@@ -210,7 +210,7 @@ public class NationalCupTests
         Assert.Contains("Country 6", field);
         Assert.Equal(6, db.Connection.ExecuteScalar<long>("""
             SELECT count(*) FROM career_cont_entry e JOIN club c ON c.id = e.club_id JOIN nation n ON n.id = c.nation_id
-            WHERE e.competition = 'little-cup' AND n.confederation = 5
+            WHERE e.competition = 'little-cup' AND e.edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND n.confederation = 5
             """));
     }
 
@@ -255,7 +255,7 @@ public class NationalCupTests
 
         // qualifying was played in its own year
         Assert.Equal(12, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-q' AND home_goals IS NOT NULL"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-q' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-q') AND home_goals IS NOT NULL"));
         // and its countries are in the finals, under the year the finals are played
         Assert.Equal(8, db.Connection.ExecuteScalar<long>(
             "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs' AND edition = @e",
@@ -396,7 +396,7 @@ public class NationalCupTests
         var groups = db.Connection.Query<(long Group, string Code)>("""
             SELECT DISTINCT m.grp, n.code FROM career_cont_match m
             JOIN club c ON c.id IN (m.home_club_id, m.away_club_id) JOIN nation n ON n.id = c.nation_id
-            WHERE m.competition = 'little-cup' AND m.stage = 'lc-gs'
+            WHERE m.competition = 'little-cup' AND m.edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND m.stage = 'lc-gs'
             """).GroupBy(x => x.Group).OrderBy(g => g.Key).Select(g => g.Select(x => x.Code).Order().ToList()).ToList();
         Assert.Equal([["N0", "N2", "N4", "N6"], ["N1", "N3", "N5", "N7"]], groups);
     }
@@ -463,7 +463,7 @@ public class NationalCupTests
             """).ToDictionary(x => x.Team, x => x.Code);
         var bWinner = game.Continental("mini-nl")!.Stages.Single(s => s.Id == "nl-b").Table.Single(r => r.Position == 1).ClubId;
         var playOff = db.Connection.Query<long>(
-            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-po'").ToList();
+            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-po'").ToList();
         Assert.Equal(2, playOff.Count);
         Assert.Contains(bWinner, playOff);
         Assert.All(playOff, t => Assert.DoesNotContain(code[t], new[] { "N0", "N1", "N2", "N3" }));
@@ -527,7 +527,7 @@ public class NationalCupTests
 
         var table = game.Continental("mini-nl")!.Stages.Single(s => s.Id == "nl-a").Table;
         var field = db.Connection.Query<long>(
-            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs'").ToList();
+            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup') AND stage = 'lc-gs'").ToList();
         // the confederation's own four, and the top two of the other's table
         Assert.Equal(6, field.Count);
         Assert.All(table.Where(r => r.Position <= 2), r => Assert.Contains(r.ClubId, field));

@@ -5,7 +5,7 @@
   "notes": [
     "Liga Primera 2026-27 (Apertura 2026, started July 2026): 10 clubs; usual size 10 (2024-25, 2025-26 and 2026-27 all 10). San Marcos FC (Segunda División champion, Apertura 2025 and Clausura 2026) promoted; Real Madriz FC relegated (last in the 2025-26 aggregate table); UNAN Managua kept its place by beating Matiguás FC 3-1 in the playoff.",
     "The database has no second level for Nicaragua, so Real Madriz leaves to no league and San Marcos FC is a new club (the earlier research's 'Segunda división' and 'Liga de Ascenso' leagues are not in this database).",
-    "San Marcos FC squad: 22 players from the club's Wikipedia squad list (as of October 2026); no second squad source found. All birth dates are approximate years (none published); positions: the two GKs and the listed DFs (as CB) and MF Harry Rivas (CMF) are from the list, the others are the CMF placeholder. The GK Denis Espinoza may be the veteran Denis Espinoza (1983-08-25) the database has at Walter Ferretti; not confirmed, so he is given as a separate approximate entry (1995) - check on review."
+    "San Marcos FC squad: 22 players from the club's Wikipedia squad list (as of October 2026); no second squad source found. All birth dates are approximate years (none published); positions: the two GKs, the listed DFs and MF Harry Rivas are from the list (groups only), the others have no known position and are '?' (spread over what the squad lacks on import); group-only players are written DF/MF/FW and spread across the squad by the game on import. The GK Denis Espinoza may be the veteran Denis Espinoza (1983-08-25) the database has at Walter Ferretti; not confirmed, so he is given as a separate approximate entry (1995) - check on review."
   ],
   "leagues": [
     {
@@ -90,7 +90,7 @@
               "name": "Hernan Benitez",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -99,7 +99,7 @@
               "name": "Jhon Quiñónes",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -108,7 +108,7 @@
               "name": "Erick Velasquez",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -117,7 +117,7 @@
               "name": "Jeremias Aaron Hurtado",
               "birth_date": "2002",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -126,7 +126,7 @@
               "name": "Angel Osorno",
               "birth_date": "2001",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -135,7 +135,7 @@
               "name": "Erick Alcázar",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -144,7 +144,7 @@
               "name": "Alan Mercado",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -153,7 +153,7 @@
               "name": "David Rodriguez",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -162,7 +162,7 @@
               "name": "Wilder Wilson",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -171,7 +171,7 @@
               "name": "Julio Sánchez",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -180,7 +180,7 @@
               "name": "Harry Rivas",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -189,7 +189,7 @@
               "name": "Eduardo Hernandez",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -198,7 +198,7 @@
               "name": "Freddy Ortiz",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -207,7 +207,7 @@
               "name": "Jurgen Berge",
               "birth_date": "2001",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -216,7 +216,7 @@
               "name": "Ramon Morales",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -225,7 +225,7 @@
               "name": "Giovanni Romero",
               "birth_date": "2000",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -243,7 +243,7 @@
               "name": "Joarlyn Caldera",
               "birth_date": "2002",
               "nationality": "Nicaragua",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -252,7 +252,7 @@
               "name": "Esteban Molina",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -261,7 +261,7 @@
               "name": "Ángel Olier",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]
@@ -270,7 +270,7 @@
               "name": "Robinson Paterson",
               "birth_date": "1998",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/FC_San_Marcos"
               ]

@@ -110,6 +110,675 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ENG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Crystal Palace",
+     "AFC Bournemouth",
+     "Sunderland"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ITA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Milan",
+     "Juventus"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ESP"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Real Sociedad",
+     "Celta"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GER"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "TSG Hoffenheim",
+     "Bayer Leverkusen"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "FRA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Marseille",
+     "Rennes"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NED"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "AZ"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "POR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Torreense"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BEL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-po",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Sint-Truiden"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CZE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-po",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Viktoria Plzeň"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TUR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-po",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Trabzonspor"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-po",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Lillestrøm"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GRE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-po",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "OFI Crete"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AUT"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q3-mp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Red Bull Salzburg"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SCO"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q3-mp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Rangers"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "POL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q3-mp",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Jagiellonia Białystok"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NED"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC Twente"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "POR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Benfica"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BEL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Anderlecht"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CZE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Hradec Králové"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "TUR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Beşiktaş"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NOR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Tromsø"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GRE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "PAOK"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC Midtjylland"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SUI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "FC St. Gallen"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ISR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Maccabi Tel Aviv"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CYP"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Pafos FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SWE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Hammarby"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CRO"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Hajduk Split"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SRB"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Vojvodina"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "UKR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Dynamo Kyiv"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HUN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Ferencváros"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ROU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Universitatea Cluj"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SVK"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Žilina"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SVN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Aluminij"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BUL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "CSKA Sofia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AZE"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Qarabağ"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "IRL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Derry City"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MDA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Sheriff Tiraspol"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ISL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Vestri"
+    ]
    }
   ],
   "holders": [

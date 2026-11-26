@@ -1,0 +1,185 @@
+{
+  "country": 159,
+  "name": "Guyana",
+  "season": {
+    "starts": "2026-08-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows are assumed: no GFF dates were found"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "guy-1",
+      "name": "GFF Elite League",
+      "source": [
+        "Guyanese Elite League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-29",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "2026/27 (Season Eight) is the first season run across years, 29 Aug 2026 to about May 2027; until 2025 it was played within the calendar year",
+        "a double round robin of 10, no title play-off",
+        "really the 10th goes down and the 9th plays the regional qualification play-off's runner-up; there is no second tier in the data, so nobody goes down",
+        "the league is not in the database yet: data/additions/guyana.json creates it (new league, 10 clubs) once its clubs are accepted",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "guy-s16",
+      "name": "GFF Super 16 Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-12-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-12-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-01-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "guy-1",
+          "selection": "lowest",
+          "count": 4
+        },
+        {
+          "round": "qf",
+          "league": "guy-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "really 16 teams: the Elite League clubs with the regional associations' sides, the top four byed to the quarter-finals; only the Elite League is in the data, so its bottom four play a preliminary round",
+        "Western Tigers won 2025/26 (1-0 v Slingerz, 1 Jan 2026); dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "GFF Elite League Cup",
+      "reason": "a league cup for Elite League clubs only, moved to May-June from 2027; it gives no continental place"
+    },
+    {
+      "name": "Kashif & Shanghai",
+      "reason": "a privately organised tournament, not the federation's"
+    }
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": "the Elite League champion, to the CFU Club Shield"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "guy-1",
+        "clubs": [
+          "Slingerz Football Club",
+          "Guyana Police Force FC",
+          "Guyana Defence Force",
+          "Western Tigers",
+          "Santos Football Club (GUY)",
+          "Monedderlust FC",
+          "Ann's Grove",
+          "Den Amstel",
+          "Fruta Conquerors",
+          "Mainstay Goldstar FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "guy-s16",
+        "winner": "Western Tigers",
+        "runner_up": "Slingerz Football Club"
+      }
+    ],
+    "verify": [
+      "2025 Elite League final table (Season Seven, RSSSF): Slingerz champions unbeaten",
+      "Mainstay Goldstar FC went down and is not in the data; Camptown FC came up through the qualification play-off; Fruta stayed up by beating the play-off runner-up"
+    ]
+  }
+}

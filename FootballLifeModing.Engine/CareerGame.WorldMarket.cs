@@ -39,9 +39,10 @@ public sealed partial class CareerGame
     /// The senior players — the academy not counted — below which a club sells nobody. It used to
     /// be the sixteen a side needs to take the field, counted with the boys in the academy, and
     /// the big clubs were sold down until fewer than eleven men were left to play: Bayern spent a
-    /// season with five of their own in the side and stand-ins for the rest.
+    /// season with five of their own in the side and stand-ins for the rest. Now the squad every
+    /// club is filled to (<see cref="MinSquad"/>): nobody sells below it.
     /// </summary>
-    const int WorldSellFloor = 18;
+    const int WorldSellFloor = MinSquad;
 
     /// <summary>A club with fewer senior players than this is in the market every day it can be.</summary>
     const int WorldShortSquad = 20;

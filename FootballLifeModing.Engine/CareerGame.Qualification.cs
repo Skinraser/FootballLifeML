@@ -102,7 +102,7 @@ public sealed partial class CareerGame
             if (seat is { Only.Count: 0 }) continue;
             var own = TopLeagueOf(code) is { } top ? OwnRules(top.Country, body.Id) : null;
             var entries = new List<ContinentalEntry>();
-            foreach (var row in competition.Entry.Rows)
+            foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
             {
                 if (!Covers(body, competition, row, code)) continue;
                 foreach (var place in row.Places)
@@ -213,7 +213,7 @@ public sealed partial class CareerGame
         {
             if (competition.Entry.Members.FirstOrDefault(m => m.Code == code) is { Only.Count: 0 }) continue;
             var own = OwnRules(league.Country, body.Id);
-            foreach (var row in competition.Entry.Rows)
+            foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
             {
                 if (!Covers(body, competition, row, code)) continue;
                 var only = competition.Entry.Members.FirstOrDefault(m => m.Code == code)?.Only;

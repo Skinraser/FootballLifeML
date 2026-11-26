@@ -31,6 +31,74 @@
       "count": 18
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "MEX"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lc-p1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Toluca",
+     "Tigres UANL",
+     "América",
+     "Cruz Azul",
+     "Monterrey",
+     "Pachuca",
+     "Chivas",
+     "Necaxa",
+     "FC Juárez",
+     "Tijuana",
+     "León",
+     "Pumas UNAM",
+     "Querétaro",
+     "Atlas",
+     "Atlético San Luis",
+     "Atlante",
+     "Santos Laguna",
+     "Puebla"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lc-p1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Philadelphia Union",
+     "FC Cincinnati",
+     "Inter Miami",
+     "San Diego FC",
+     "Vancouver Whitecaps",
+     "LAFC",
+     "Charlotte FC",
+     "Minnesota United",
+     "New York City FC",
+     "Seattle Sounders",
+     "Nashville SC",
+     "Columbus Crew",
+     "Chicago Fire",
+     "Orlando City",
+     "Austin FC",
+     "FC Dallas",
+     "Portland Timbers",
+     "Real Salt Lake"
+    ]
    }
   ],
   "holders": [],

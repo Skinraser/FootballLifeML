@@ -21,6 +21,7 @@ export const routes: Routes = [
   { path: 'world', loadComponent: () => import('./pages/world').then(m => m.WorldPage) },
   { path: 'world/body', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   { path: 'world/country', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
+  { path: 'transfer-centre', loadComponent: () => import('./pages/transfer-centre').then(m => m.TransferCentrePage) },
   { path: 'transfers', loadComponent: () => import('./pages/transfers').then(m => m.TransfersPage) },
   { path: 'scouting', loadComponent: () => import('./pages/scouting').then(m => m.ScoutingPage) },
   { path: 'development', loadComponent: () => import('./pages/development').then(m => m.DevelopmentPage) },
@@ -91,6 +92,8 @@ export const CAREER_NAV: NavSection[] = [
   {
     id: 'transfers', title: 'Transfers', colour: '#8B7CFF',
     pages: [
+      // the world's deals first: it is there between jobs too, when the club's own pages are not
+      { path: '/transfer-centre', title: 'Transfer Centre', icon: 'transfers' },
       { path: '/transfers', title: 'Transfers', icon: 'transfers' },
       { path: '/scouting', title: 'Scouting', icon: 'transfers' },
     ],

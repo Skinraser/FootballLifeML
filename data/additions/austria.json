@@ -9,10 +9,10 @@
     "Regionalliga North started with 15 clubs: Salzburg had to supply 8, but SK Bischofshofen lost its licence (no ground) in May 2026 and the Salzburger Liga's 3rd-placed SV Bürmoos declined the free place. Per the fill rule (best club of the level below by last season's final table not already promoted: Grödig 1st and Hallein 2nd were promoted) the fill-in is SV Bürmoos (3rd, Salzburger Liga 2025/26). In reality Bürmoos plays the Salzburger Liga in 2026/27.",
     "Leaving: ASKÖ Oedt (Central/Mitte) withdrew voluntarily in May 2026 to the OÖ Landesliga, not in the database. No other club leaves; East unchanged.",
     "New clubs: SV Ried II (Junge Wikinger, North), Wolfsberger AC Amateure and TSV Hartberg Amateure (South; Wikipedia calls it 'Eggendorf/Hartberg Amateure', soccer365 'Hartberg (Am)'), SV Bürmoos (fill-in).",
-    "Ried II: squad from svried.at Junge Wikinger list plus besoccer 2026-27. Players who also hold Ried first-team numbers and sit at SV Ried in the database (Alessandro Goiginger, Conrad Scholl, Sefiwu Abubakar, Raphael Pesu, Nermin Mesić, Leonit Zeqiri, and besoccer's Felix Wimmer, Fabian Lechner, Joris Boguo, Tino Kusanović, Pape Niama Sissoko) were left at the first team. Benaja Frey uses the database's spelling. Simon Holzer (GK, 2008-06-17) is on the Junge Wikinger list but the database has him at Union Gurten; left out pending review. Approximate birth years: Leon Gruber 1996 (besoccer age 30); Edin Shabani, Tobias Kriechhammer, Valentin Holzer, Gregor Indrist, Eliah Murnig 2008 (squad typical, U19 players); positions of Valentin Holzer, Gregor Indrist, Eliah Murnig, Daniel Frauscher are CMF placeholders.",
+    "Ried II: squad from svried.at Junge Wikinger list plus besoccer 2026-27. Players who also hold Ried first-team numbers and sit at SV Ried in the database (Alessandro Goiginger, Conrad Scholl, Sefiwu Abubakar, Raphael Pesu, Nermin Mesić, Leonit Zeqiri, and besoccer's Felix Wimmer, Fabian Lechner, Joris Boguo, Tino Kusanović, Pape Niama Sissoko) were left at the first team. Benaja Frey uses the database's spelling. Simon Holzer (GK, 2008-06-17) is on the Junge Wikinger list but the database has him at Union Gurten; left out pending review. Approximate birth years: Leon Gruber 1996 (besoccer age 30); Edin Shabani, Tobias Kriechhammer, Valentin Holzer, Gregor Indrist, Eliah Murnig 2008 (squad typical, U19 players); positions of Valentin Holzer, Gregor Indrist, Eliah Murnig, Daniel Frauscher are unknown (\"?\", spread over what the squad lacks on import). The Junge Wikinger list gives only position groups, so Ried II's outfield players are written DF, MF or FW (group only) and the game spreads them across the squad on import.",
     "WAC Amateure: besoccer 2026-27 squad; most players sit at Wolfsberger AC in the database and will move. David Djuric, Adama Dramé, Sankara Karamoko (first-team players) and Tochukwu Raymond (moved on) left out. Stefan Maierhofer and Mickael Dosso use the database's birth dates (2007-10-31, 2005-02-26) where besoccer differs (2007-10-30, 2005-08-23).",
     "Hartberg Amateure: besoccer 2026-27 squad (18 listed). Seven players besoccer also lists there but the database has at TSV Hartberg's first team (Harald Postl, Florian Gerstl, Paul Bratschko, Jonas Karner, Emir Redžić, David Korherr, Chilohem Onuoha) were left at the first team. David Burger (database: Sturm Graz), Danny Krause (database: WAC) and Paul Mayr (database: Austria Vienna, same birth date) are listed and would move; single source (besoccer).",
-    "SV Bürmoos: 22 players from besoccer 2026-27 plus Jordi-Lewis Sanchez (summer signing per ligaportal; birth year 2002 and CMF are approximate placeholders, nationality assumed Austria).",
+    "SV Bürmoos: 22 players from besoccer 2026-27 plus Jordi-Lewis Sanchez (summer signing per ligaportal; birth year 2002 is an approximate placeholder and the position is unknown, \"?\", nationality assumed Austria).",
     "FC Liefering: squad additions from the earlier research kept (FotMob + Wikipedia).",
     "2026-10-27: at the user's request, 4 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -1182,7 +1182,7 @@
               "name": "Ante Antosovic",
               "birth_date": "2008-11-11",
               "nationality": "Croatia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
@@ -1193,7 +1193,7 @@
               "name": "Martin Kreuzriegler",
               "birth_date": "1994-01-10",
               "nationality": "Austria",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "foot": "Left",
               "sources": [
@@ -1205,7 +1205,7 @@
               "name": "Julian Peric",
               "birth_date": "2008-11-23",
               "nationality": "Austria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/j-peric-3309605"
@@ -1215,7 +1215,7 @@
               "name": "Simon Schwaiger",
               "birth_date": "2008-11-21",
               "nationality": "Austria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/s-schwaiger-3309599"
@@ -1225,7 +1225,7 @@
               "name": "Timon Spiegl",
               "birth_date": "2007-10-06",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/t-spiegl-3185141"
@@ -1235,7 +1235,7 @@
               "name": "Yannick Steingreß",
               "birth_date": "2008-10-28",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/y-steingreb-3309602"
@@ -1245,7 +1245,7 @@
               "name": "Michael Viehböck",
               "birth_date": "2008-12-01",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/m-viehbock-3309607"
@@ -1255,7 +1255,7 @@
               "name": "Elias Krain",
               "birth_date": "2008-07-24",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/player/e-krain-3309592"
@@ -1265,7 +1265,7 @@
               "name": "Bernd Gschweidl",
               "birth_date": "1995-09-08",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "height": 177,
               "foot": "Right",
               "sources": [
@@ -1277,7 +1277,7 @@
               "name": "Daniel Frauscher",
               "birth_date": "2008-06-14",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii"
@@ -1287,7 +1287,7 @@
               "name": "Leon Gruber",
               "birth_date": "1996",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
@@ -1298,7 +1298,7 @@
               "name": "Edin Shabani",
               "birth_date": "2008",
               "nationality": "North Macedonia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
@@ -1309,7 +1309,7 @@
               "name": "Tobias Kriechhammer",
               "birth_date": "2008",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/",
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
@@ -1320,7 +1320,7 @@
               "name": "Valentin Holzer",
               "birth_date": "2008",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/"
               ]
@@ -1329,7 +1329,7 @@
               "name": "Gregor Indrist",
               "birth_date": "2008",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/"
               ]
@@ -1338,7 +1338,7 @@
               "name": "Eliah Murnig",
               "birth_date": "2008",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.svried.at/teams/junge-wikinger/kader/"
               ]
@@ -1347,7 +1347,7 @@
               "name": "Niklas Dötzlhofer",
               "birth_date": "2009-01-02",
               "nationality": "Austria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
                 "https://www.besoccer.com/player/n-dotzlhofer-3309603"
@@ -1367,7 +1367,7 @@
               "name": "Vito Filip Lang",
               "birth_date": "2009-02-09",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
                 "https://www.besoccer.com/player/v-lang-3445956"
@@ -1377,7 +1377,7 @@
               "name": "Simon Brenner",
               "birth_date": "2009-01-29",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
                 "https://www.besoccer.com/player/s-brenner-3446030"
@@ -1387,7 +1387,7 @@
               "name": "Michael Awolola",
               "birth_date": "2010-04-05",
               "nationality": "Austria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
                 "https://www.besoccer.com/player/m-awolola-3593701"
@@ -1640,7 +1640,7 @@
               "name": "Jordi-Lewis Sanchez",
               "birth_date": "2002",
               "nationality": "Austria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
               ]

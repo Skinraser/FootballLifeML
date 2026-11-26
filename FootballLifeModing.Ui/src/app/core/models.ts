@@ -470,7 +470,8 @@ export interface RankingRow {
 
 export interface SlotPlace { slot: string; stage: string; count: number; }
 /** first: for the file's own edition only (the 2027 Asian Cup's real qualifiers). */
-export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; first?: boolean; }
+/** edition: only for that edition (the 2026 World Cup's real 48); an edition with rows of its own is filled by them alone. */
+export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; first?: boolean; edition?: number | null; clubs?: string[] | null; }
 /** years: for FIFA's competitions, the winners of this many editions, each club once (the Club World Cup's four). */
 export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; passesDown?: boolean; years?: number; note: string; }
 

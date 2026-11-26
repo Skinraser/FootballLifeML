@@ -1,0 +1,66 @@
+{
+  "Malawi": {
+    "2022": {
+      "table": ["FCB Nyasa Big Bullets FC", "Blue Eagles FC", "Kamuzu Barracks FC", "Mighty Wanderers FC", "Silver Strikers FC", "MAFCO FC", "Moyale Barracks FC", "Civil Service United FC", "Dedza Dynamos FC", "Ekwendeni Hammers", "Karonga United FC", "Mighty Tigers FC", "Red Lions FC", "Sable Farming", "Thomas Nyirenda Stars FC", "Rumphi United"],
+      "points": [73, 63, 57, 56, 51, 50, 46, 45, 41, 34, 32, 31, 29, 24, 17, 10],
+      "source": "https://rsssf.org/tablesm/malaw2022.html",
+      "note": "Single round-robin, 30 rounds. Relegated: Sable Farming, Thomas Nyirenda Stars, Rumphi United. Mighty Wanderers played as Mighty Mukuru Wanderers. Ekwendeni Hammers later renamed Mzuzu City Hammers."
+    },
+    "2023": {
+      "table": ["FCB Nyasa Big Bullets FC", "Silver Strikers FC", "Mighty Wanderers FC", "Chitipa United", "Kamuzu Barracks FC", "Bangwe All Stars", "Dedza Dynamos FC", "Civil Service United FC", "Karonga United FC", "MAFCO FC", "Mighty Tigers FC", "Ekwendeni Hammers", "Moyale Barracks FC", "Blue Eagles FC", "Red Lions FC", "Extreme FC"],
+      "points": [60, 57, 55, 48, 46, 42, 38, 37, 37, 37, 36, 36, 35, 35, 29, 18],
+      "source": "https://rsssf.org/tablesm/malaw2023.html",
+      "note": "Single round-robin, 30 rounds. Moyale above Blue Eagles on head-to-head. Relegated: Blue Eagles, Red Lions, Extreme FC. Promoted for 2024: Baka City, FOMO FC, Kawinga FC (became Creck Sporting)."
+    },
+    "2024": {
+      "table": ["Silver Strikers FC", "Mighty Wanderers FC", "FCB Nyasa Big Bullets FC", "Mzuzu City Hammers", "Civil Service United FC", "Creck Sporting Club", "Karonga United FC", "Moyale Barracks FC", "MAFCO FC", "Kamuzu Barracks FC", "Dedza Dynamos FC", "Mighty Tigers FC", "Chitipa United", "FOMO FC", "Bangwe All Stars", "Baka City"],
+      "points": [67, 58, 55, 48, 43, 42, 42, 39, 39, 37, 36, 35, 29, 29, 27, 13],
+      "source": "https://rsssf.org/tablesm/malaw2024.html",
+      "note": "Single round-robin, 30 rounds. Mzuzu City Hammers = former Ekwendeni Hammers; Creck Sporting = former Kawinga FC. Relegated: FOMO FC, Bangwe All Stars, Baka City. Bullets won the cup."
+    },
+    "2025": {
+      "table": ["Mighty Wanderers FC", "FCB Nyasa Big Bullets FC", "Silver Strikers FC", "Blue Eagles FC", "Civil Service United FC", "Karonga United FC", "Ekhaya FC", "Creck Sporting Club", "Moyale Barracks FC", "Kamuzu Barracks FC", "Chitipa United", "Dedza Dynamos FC", "MAFCO FC", "Mzuzu City Hammers", "Mighty Tigers FC", "Songwe Border United FC"],
+      "points": [69, 66, 64, 48, 47, 44, 42, 42, 40, 39, 37, 32, 31, 28, 27, 6],
+      "source": "https://rsssf.org/tablesm/malaw2025.html",
+      "note": "Single round-robin, 30 rounds. Relegated: Mzuzu City Hammers, Mighty Tigers, Songwe Border United. Promoted for 2026: Red Lions, Mitundu Baptist, Baka City. Silver Strikers won the cup."
+    }
+  },
+  "Sierra Leone": {
+    "2022/23": {
+      "table": ["Bo Rangers FC", "Mighty Blackpool", "East End Lions FC", "FC Kallon", "Diamond Stars FC", "Freetonians SLIFA", "Bai Bureh Warriors FC", "Ports Authority FC", "Wusum Stars", "Luawa FC", "Old Edwardians", "Freetown City FC", "Bullom Stars FC", "Real Republicans", "Wilberforce Strikers", "Kamboi Eagles", "FC Johansen", "East End Tigers"],
+      "points": [80, 61, 60, 57, 47, 46, 44, 43, 41, 41, 41, 41, 40, 39, 39, 38, 38, 33],
+      "source": "https://rsssf.org/tabless/sier2023.html",
+      "note": "Single league, 18 clubs, 34 rounds, no groups or play-offs; Bo Rangers unbeaten. Bullom Stars FC played as Lamboi FC (renamed 2025). Freetonians SLIFA = former Mount Aureol SLIFA; Wilberforce Strikers = former Central Parade. Relegated: Kamboi Eagles, FC Johansen, East End Tigers. No FA Cup winner (postponed)."
+    },
+    "2023/24": {
+      "table": ["Bo Rangers FC", "Bhantal FC", "FC Kallon", "Wusum Stars", "Ports Authority FC", "East End Lions FC", "Old Edwardians", "Wilberforce Strikers", "Luawa FC", "Freetonians SLIFA", "Mighty Blackpool", "Diamond Stars FC", "Bai Bureh Warriors FC", "Bullom Stars FC", "Freetown City FC", "Real Republicans", "Kholifa Stars", "Kahunla Rangers"],
+      "points": [76, 61, 60, 54, 52, 51, 48, 46, 46, 45, 45, 45, 43, 39, 32, 32, 24, 23],
+      "source": "https://rsssf.org/tabless/sier2024.html",
+      "note": "Single league, 18 clubs, 34 rounds (Kholifa v Kahunla match declared void). Bullom Stars FC played as Lamboi FC. Relegated: Real Republicans, Kholifa Stars, Kahunla Rangers. Bo Rangers also won the FA Cup (final v East End Lions)."
+    },
+    "2024/25": {
+      "table": ["East End Lions FC", "Bhantal FC", "Bo Rangers FC", "FC Kallon", "Bai Bureh Warriors FC", "Old Edwardians", "Wilberforce Strikers", "Star Sport Academy", "Ports Authority FC", "Mighty Blackpool", "Luawa FC", "Wusum Stars", "Freetonians SLIFA", "Abacha City", "Diamond Stars FC", "Kamboi Eagles", "Bullom Stars FC", "Freetown City FC"],
+      "points": [73, 63, 59, 57, 54, 48, 47, 47, 43, 43, 43, 42, 42, 41, 38, 33, 30, 26],
+      "source": "https://www.rsssf.org/tabless/sier2025.html",
+      "note": "Single league, 18 clubs, 34 rounds. Lamboi renamed Bullom Stars during the season. Diamond Stars v Mighty Blackpool awarded to Blackpool (FIFA upheld). No relegation or promotion: 2025/26 has the same 18 clubs. No FA Cup held; East End Lions won the Super Cup."
+    }
+  },
+  "continental": [
+    "CL 2022/23 R1: FCB Nyasa Big Bullets FC lost 0-4 agg to Simba SC (TAN).",
+    "CL 2022/23 R1: Bo Rangers FC lost 0-3 agg to CR Belouizdad (ALG) (0-0, 0-3).",
+    "CC 2022/23 R1: FC Kallon beat Buffles du Borgou (BEN) 4-0 agg; R2: lost 0-6 agg to Future FC (EGY).",
+    "CL 2023/24 R1: FCB Nyasa Big Bullets FC beat Dragon (EQG) 3-0 agg; R2: lost 0-5 agg to TP Mazembe (COD).",
+    "CL 2023/24 R1: Bo Rangers FC beat LISCR (LBR) 2-1 agg (1-1, 1-0); R2: lost 2-6 agg to CR Belouizdad (ALG).",
+    "CC 2023/24 R1: FC Kallon w/o v AS Douanes (NIG, withdrew); R2: lost 2-3 agg to Dreams FC (GHA) (1-2, 1-1).",
+    "CL 2024/25 R1: FCB Nyasa Big Bullets FC lost 2-3 agg to Red Arrows (ZAM) (2-1, 0-2).",
+    "CL 2024/25 R1: Bo Rangers FC lost 1-2 agg to San Pedro (CIV) (1-1, 0-1).",
+    "CC 2024/25 R1: East End Lions FC lost 0-4 agg to ASC Jaraaf (SEN) (0-1, 0-3).",
+    "CL 2025/26 R1: Silver Strikers FC beat Elgeco Plus (MAD) on away goals (1-1, 0-0); R2: lost 1-2 agg to Young Africans (TAN) (1-0, 0-2).",
+    "CL 2025/26 R1: East End Lions FC lost 1-7 agg to US Monastir (TUN) (0-4, 1-3).",
+    "CC 2025/26 R1: Mighty Wanderers FC lost to Jwaneng Galaxy (BOT) 1-1 agg, 5-6 on penalties.",
+    "CC 2025/26 R1: Bhantal FC lost 3-5 agg to Hafia FC (GUI) (0-3, 3-2 approx).",
+    "CL 2026/27 R1: Mighty Wanderers FC lost 1-7 agg to Simba SC (TAN) (0-1 at home, 1-6 away).",
+    "CL 2026/27: Bo Rangers FC (SLE 2025/26 champions) withdrew before playing.",
+    "No Malawi entrant found in CC 2022/23-2024/25; 2026/27 CC entrants not checked."
+  ]
+}

@@ -148,6 +148,469 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ARG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Lanús",
+     "Platense",
+     "Estudiantes de La Plata",
+     "Independiente Rivadavia",
+     "Rosario Central",
+     "Boca Juniors"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ARG"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Argentinos Juniors"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Always Ready",
+     "Bolívar"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Nacional Potosí"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "The Strongest"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Flamengo",
+     "Corinthians",
+     "Palmeiras",
+     "Cruzeiro",
+     "Mirassol",
+     "Fluminense"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Botafogo",
+     "Bahia"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Coquimbo Unido",
+     "Universidad Católica"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHI"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "O'Higgins",
+     "Huachipato"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Independiente Santa Fe",
+     "Junior"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "COL"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Deportes Tolima",
+     "Independiente Medellín"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ECU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Independiente del Valle",
+     "Liga de Quito"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ECU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Barcelona SC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ECU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Universidad Católica del Ecuador"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Cerro Porteño",
+     "Libertad"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Guaraní"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAR"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "2 de Mayo"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PER"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Universitario",
+     "Cusco FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PER"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Sporting Cristal"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PER"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Alianza Lima"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "URU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Nacional",
+     "Peñarol"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "URU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Liverpool Montevideo"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "URU"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Juventud de Las Piedras"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "UCV",
+     "Deportivo La Guaira"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Carabobo"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Deportivo Táchira"
+    ]
    }
   ],
   "holders": [

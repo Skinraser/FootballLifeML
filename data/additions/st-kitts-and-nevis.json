@@ -1,0 +1,169 @@
+{
+  "country": 130,
+  "name": "St Kitts and Nevis",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the SKNFA Premier League (sponsored 'SKNFA Digicel Super League'), 10 clubs in 2026-27: Village Superstars, St. Pauls United Strikers, United Old Road Jets, Newtown United, St. Peters, Cayon Rockets, Dieppe Bay Eagles, Garden Hotspurs (promoted), Conaree, Lodge Patriots (promoted). Only St. Paul's United is added: it is the country's 2026 CFU Club Shield entrant and default Shield entrant; the rest of the league is not modelled (https://rsssf.org/tabless/stkitts2027.html).",
+    "St. Paul's 2025-26 finish: 6th of 10 in the regular phase, 28 pts after a 6-point deduction for Super Cup incidents; missed the Super Four; lost 4-2 to Old Road Jets in the FA Cup quarter-final (https://www.rsssf.org/tabless/stkitts2026.html). 2026-27: 2nd after 8 rounds, 21 pts, one behind Village Superstars (https://rsssf.org/tabless/stkitts2027.html).",
+    "Current champion: United Old Road Jets, 2025-26 (top of the regular phase unbeaten, top of the Super Four, won the best-of-three final 1-0 and 4-2); they also won the 2026 FA Cup and President's Cup (https://www.rsssf.org/tabless/stkitts2026.html, https://zizonline.com/?p=107602).",
+    "Shield qualification: St. Paul's were the 2025 (2024-25) league champions (rank 1 for 2025 on national-football-teams.com, https://www.national-football-teams.com/club/2093/2025/St_Paul_S_United.html); taken to be why they, not 2025-26 champions Old Road, entered the 2026 Shield - no SKNFA statement found. In the Shield they lost 0-3 to Helenites SC (Grenada) in round 1 at the Ato Boldon Stadium, Couva, Trinidad, on Friday 24 July 2026 (https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield; the report names no St. Paul's players).",
+    "Squad: all 13 players from national-football-teams.com (exact birth dates): 12 listed for 2025-26 and 2026-27 (11 of them also in the 2025 title season), plus Jahlyan Burt listed for 2026. Positions from NFT ('Left Midfielder' = LMF, 'Defensive Midfielder' = DMF, 'Centre Forward' = CF); its group-only 'Midfielder' is written MF and the game spreads group-only players across the squad on import. Keithroy Freeman scored 25 league goals in 2025. No approximate values.",
+    "Kit not set: the Wikipedia infobox uses pattern images only (white socks), so the colours could not be read reliably."
+  ],
+  "leagues": [
+    {
+      "league": "SKNFA Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tabless/stkitts2027.html",
+        "https://www.rsssf.org/tabless/stkitts2026.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "St. Paul's United",
+          "short_name": "St. Paul's",
+          "sources": [
+            "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+            "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html",
+            "https://en.wikipedia.org/wiki/St._Paul%27s_United_FC",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+          ],
+          "players": [
+            {
+              "name": "Uzal Hodge",
+              "birth_date": "1997-02-01",
+              "nationality": "St Kitts and Nevis",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Jamal Francis",
+              "birth_date": "1993-03-23",
+              "nationality": "St Kitts and Nevis",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Ordell Flemming",
+              "birth_date": "1993-09-16",
+              "nationality": "St Kitts and Nevis",
+              "position": "RB",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Daron Thomas",
+              "birth_date": "2006-04-03",
+              "nationality": "St Kitts and Nevis",
+              "position": "LB",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Petrez Williams",
+              "birth_date": "2000-06-18",
+              "nationality": "St Kitts and Nevis",
+              "position": "LB",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Jakiel Leader",
+              "birth_date": "1995-01-21",
+              "nationality": "St Kitts and Nevis",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Kalonji Clarke",
+              "birth_date": "2001-02-15",
+              "nationality": "St Kitts and Nevis",
+              "position": "LMF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Vyhonrai Francis",
+              "birth_date": "2006-08-24",
+              "nationality": "St Kitts and Nevis",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Joash Leader",
+              "birth_date": "1990-08-20",
+              "nationality": "St Kitts and Nevis",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Keithroy Freeman",
+              "birth_date": "1993-10-16",
+              "nationality": "St Kitts and Nevis",
+              "position": "CF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Nicquan Phipps",
+              "birth_date": "1999-10-13",
+              "nationality": "St Kitts and Nevis",
+              "position": "CF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "De'quan Hamilton",
+              "birth_date": "2007-05-15",
+              "nationality": "St Kitts and Nevis",
+              "position": "CF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2025_1/St_Paul_S_United.html",
+                "https://www.national-football-teams.com/club/2093/2026_1/St_Paul_S_United.html"
+              ]
+            },
+            {
+              "name": "Jahlyan Burt",
+              "birth_date": "2003-10-23",
+              "nationality": "St Kitts and Nevis",
+              "position": "DMF",
+              "sources": [
+                "https://www.national-football-teams.com/club/2093/2026_2/St_Paul_S_United.html"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

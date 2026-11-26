@@ -6,7 +6,7 @@
     "Ligue 1 2026/27 (started 18 Sep 2026): 16 clubs, the usual size (16 since 2021/22; 6th season at 16 per French Wikipedia). French Wikipedia and soccer365.ru agree on 14 clubs and differ on two names, settled as below; Global Sports Archive fixtures confirm the line-up.",
     "Name matches: 'SFC Ténakourou' = Sporting Football des Cascades (Niangoloko) - GSA's 2026/27 SF Cascades squad holds the database's Bakary Traoré, Barthélémy Zidouemba, Bernabé Sawadogo and Nouhoun Koné; 'AS Fonctionnaires' = ASF Bobo-Dioulasso; 'Salimata et Tasséré FC' = Salitas FC; 'Réal du Faso' is soccer365's Real du Faso (Wikipedia: RFC Bobo-Dioulasso, the same 11th-placed slot); 'CFFEB' is soccer365's CFFEB (Wikipedia: Commune FC, the same 6th/7th-placed slot of 2025/26). The last two pairings rest on the table positions, not on a source naming both.",
     "Three clubs went down and three came up after 2025/26: RC Bobo, AJEB (AJE Bobo) and Étoile Filante (EF Ouagadougou) relegated to Division 2 (not in the database); AS Maya (GSA: AS Maaya, Bobo-Dioulasso), US Comoé (Banfora) and FocuSport FC promoted, all new to the database.",
-    "Squads from Global Sports Archive 2026/27 pages. GSA gives an age for few players, so birth dates are approximate years: 2026 minus age where known, otherwise the squad's median year or 2001 where fewer than 8 ages are known. Positions are GSA lines (DF→CB, MF→CMF, FW→CF); players listed without a line are CMF placeholders; players listed without a line and without an appearance were left out.",
+    "Squads from Global Sports Archive 2026/27 pages. GSA gives an age for few players, so birth dates are approximate years: 2026 minus age where known, otherwise the squad's median year or 2001 where fewer than 8 ages are known. Positions are GSA lines only, so group-only players are written DF/MF/FW and spread across the squad by the game on import; players listed without a line are MF; players listed without a line and without an appearance were left out.",
     "Same-named database players were not treated as the same person, so they get approximate years. Likely the same (transfers within the league, ages fit) but unconfirmed: FocuSport FC's Loukmane Ouédraogo and Habiboulaye Sana (database: US Forces Armées), Gaoussou Sanou and Roland Sanou (Vitesse FC), Souleymane Ouédraogo (RC Bobo), Issaka Ouédraogo (Zoman FC), Didier Goho (FC Mouna); AS Maya's Madane Traoré and Rachid Diarra (AS Fonctionnaires), Fousséni Béao (Salimata et Tasséré FC), Assane Ouattara and Abdramane Drabo (Étoile Filante). Worth checking on review.",
     "Because their approximate year equals a database player's birth year, the review screen will offer to move these database players to the new clubs: Gaoussou Sanou, Roland Sanou, Habiboulaye Sana, Daouda Bamba (CF Rahimo), Souleymane Ouédraogo, Issaka Ouédraogo, Didier Goho, Abib Tapsoba (ASEC Mimosas, approximate date), Madane Traoré, Fousséni Béao, Assane Ouattara, and the free agents Sahalou Diallo, Moussa Koné (2003-08-17), Zakaria Napon and Elvis Koné. Domestic moves with fitting ages are plausible, but no source names both; accept only after checking. AS Maya's Abdoul Kader Traoré (no age on GSA; the squad's median year would clash with a Latvian-based namesake) is given 2002 instead."
   ],
@@ -140,7 +140,7 @@
               "name": "Fousséni Béao",
               "birth_date": "1994",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fousseni-beao/64134/"
               ]
@@ -149,7 +149,7 @@
               "name": "Fatogoma Sanou",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fatogoma-sanou/7959544/"
               ]
@@ -158,7 +158,7 @@
               "name": "Assane Ouattara",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/assane-ouattara/7805949/"
               ]
@@ -167,7 +167,7 @@
               "name": "Sahalou Diallo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sahalou-diallo/292975/"
               ]
@@ -176,7 +176,7 @@
               "name": "Abou Sidiki Ouédraogo",
               "birth_date": "1996",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abou-sidiki-ouedraogo/245815/"
               ]
@@ -185,7 +185,7 @@
               "name": "Abdel Dissa",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdel-dissa/7957528/"
               ]
@@ -194,7 +194,7 @@
               "name": "Abdramane Drabo",
               "birth_date": "2006",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdramane-drabo/7878771/"
               ]
@@ -203,7 +203,7 @@
               "name": "Moussa Koné",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moussa-kone/7993255/"
               ]
@@ -212,7 +212,7 @@
               "name": "Mohamed Amine Traoré",
               "birth_date": "2005",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-amine-traore/7874821/"
               ]
@@ -221,7 +221,7 @@
               "name": "Abdoul Kader Traoré",
               "birth_date": "2002",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-kader-traore/8050939/"
               ]
@@ -230,7 +230,7 @@
               "name": "Rachid Diarra",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/rachid-diarra/376405/"
               ]
@@ -239,7 +239,7 @@
               "name": "Mohamed Dayo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-dayo/7884568/"
               ]
@@ -248,7 +248,7 @@
               "name": "Hamed Ouédraogo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/hamed-ouedraogo/8130909/"
               ]
@@ -257,7 +257,7 @@
               "name": "Fohé Cheick Konaté",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fohe-cheick-konate/8130916/"
               ]
@@ -266,7 +266,7 @@
               "name": "Moctar Soré",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moctar-sore/8057944/"
               ]
@@ -275,7 +275,7 @@
               "name": "Salia Sanou",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/salia-sanou/8210504/"
               ]
@@ -284,7 +284,7 @@
               "name": "Michel Ouattara",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/michel-ouattara/8210460/"
               ]
@@ -293,7 +293,7 @@
               "name": "Souleymane Sanon",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/souleymane-sanon/8210463/"
               ]
@@ -302,7 +302,7 @@
               "name": "Abdoulaye Sidibé",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoulaye-sidibe/8210464/"
               ]
@@ -311,7 +311,7 @@
               "name": "Abdel Razzaq Zongo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdel-razzaq-zongo/8210847/"
               ]
@@ -320,7 +320,7 @@
               "name": "Salia Sana",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/salia-sana/8210459/"
               ]
@@ -329,7 +329,7 @@
               "name": "Issah Coulibaly",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/issah-coulibaly/8130919/"
               ]
@@ -338,7 +338,7 @@
               "name": "Innocent Drabo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/innocent-drabo/8210465/"
               ]
@@ -347,7 +347,7 @@
               "name": "Kamile Drabo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/kamile-drabo/8210467/"
               ]
@@ -356,7 +356,7 @@
               "name": "Rahim Diaby",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/rahim-diaby/8210456/"
               ]
@@ -365,7 +365,7 @@
               "name": "Abdoul Rachid Yatara",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-rachid-yatara/8210458/"
               ]
@@ -374,7 +374,7 @@
               "name": "Sidiki Doumbia",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sidiki-doumbia/8210849/"
               ]
@@ -383,7 +383,7 @@
               "name": "Djigui Dramé",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/djigui-drame/8217978/"
               ]
@@ -392,7 +392,7 @@
               "name": "Hamid Ouattara",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/hamid-ouattara/8210469/"
               ]
@@ -401,7 +401,7 @@
               "name": "Djamale Cissé",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/djamale-cisse/8213539/"
               ]
@@ -410,7 +410,7 @@
               "name": "Ibrahim Ouédraogo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ibrahim-ouedraogo/8217665/"
               ]
@@ -457,7 +457,7 @@
               "name": "Sahid Sow",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sahid-sow/338010/"
               ]
@@ -466,7 +466,7 @@
               "name": "Gérard Bazie",
               "birth_date": "1997",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/gerard-bazie/339104/"
               ]
@@ -475,7 +475,7 @@
               "name": "Ben Mamadou Koné",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ben-mamadou-kone/7956658/"
               ]
@@ -484,7 +484,7 @@
               "name": "Abdoul Zoromi",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-zoromi/7956534/"
               ]
@@ -493,7 +493,7 @@
               "name": "Daniel Sanou",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/daniel-sanou/7745127/"
               ]
@@ -502,7 +502,7 @@
               "name": "Amara Onedibe",
               "birth_date": "1995",
               "nationality": "Nigeria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/amara-onedibe/229749/"
               ]
@@ -511,7 +511,7 @@
               "name": "Mohamed Coulibaly",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-coulibaly/7956530/"
               ]
@@ -520,7 +520,7 @@
               "name": "Elvis Koné",
               "birth_date": "1996",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/elvis-kone/288698/"
               ]
@@ -529,7 +529,7 @@
               "name": "Ghislain Bado",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ghislain-bado/7773628/"
               ]
@@ -538,7 +538,7 @@
               "name": "Rachid Sitionon",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/rachid-sitionon/443817/"
               ]
@@ -547,7 +547,7 @@
               "name": "Mahamadi Tapsoba",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mahamadi-tapsoba/7775655/"
               ]
@@ -556,7 +556,7 @@
               "name": "Adama Bamba",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/adama-bamba/8156954/"
               ]
@@ -565,7 +565,7 @@
               "name": "Noufou Tinto",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/noufou-tinto/8130906/"
               ]
@@ -574,7 +574,7 @@
               "name": "Moussa Diané",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moussa-diane/8210432/"
               ]
@@ -583,7 +583,7 @@
               "name": "Modeste Sourabié",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/modeste-sourabie/8156946/"
               ]
@@ -592,7 +592,7 @@
               "name": "Batien Biyen",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/batien-biyen/8156962/"
               ]
@@ -601,7 +601,7 @@
               "name": "Pousga Sawadogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/pousga-sawadogo/7997815/"
               ]
@@ -610,7 +610,7 @@
               "name": "Badéni Momo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/badeni-momo/8156949/"
               ]
@@ -619,7 +619,7 @@
               "name": "Mohamed Nana",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-nana/8156957/"
               ]
@@ -628,7 +628,7 @@
               "name": "Al-Fousseni Zoungrana",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/al-fousseni-zoungrana/8210433/"
               ]
@@ -637,7 +637,7 @@
               "name": "Hamed Koné",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/hamed-kone/8156958/"
               ]
@@ -646,7 +646,7 @@
               "name": "Tidiane Bansé",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/tidiane-banse/8156959/"
               ]
@@ -655,7 +655,7 @@
               "name": "Bema Barro",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bema-barro/8156961/"
               ]
@@ -664,7 +664,7 @@
               "name": "Melle Adama Dao",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/melle-adama-dao/8131312/"
               ]
@@ -673,7 +673,7 @@
               "name": "Mohamed Gueye",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-gueye/8210431/"
               ]
@@ -682,7 +682,7 @@
               "name": "Fadil Ouédraogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fadil-ouedraogo/8214269/"
               ]
@@ -691,7 +691,7 @@
               "name": "Sy Traoré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sy-traore/8130910/"
               ]
@@ -700,7 +700,7 @@
               "name": "Bengaly Traoré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/bengaly-traore/8224629/"
               ]
@@ -756,7 +756,7 @@
               "name": "Gaoussou Sanou",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/gaoussou-sanou/339127/"
               ]
@@ -765,7 +765,7 @@
               "name": "Sékou Samaké",
               "birth_date": "1989",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sekou-samake/455348/"
               ]
@@ -774,7 +774,7 @@
               "name": "Habiboulaye Sana",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/habiboulaye-sana/7805960/"
               ]
@@ -783,7 +783,7 @@
               "name": "Daouda Bamba",
               "birth_date": "1998",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/daouda-bamba/292934/"
               ]
@@ -792,7 +792,7 @@
               "name": "Souleymane Ouédraogo",
               "birth_date": "2003",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/souleymane-ouedraogo/419045/"
               ]
@@ -801,7 +801,7 @@
               "name": "Mahazou Kone",
               "birth_date": "1999",
               "nationality": "Côte d'Ivoire",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mahazou-kone/305980/"
               ]
@@ -810,7 +810,7 @@
               "name": "Issaka Ouédraogo",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/issaka-ouedraogo/7961689/"
               ]
@@ -819,7 +819,7 @@
               "name": "Adama Ouédraogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/adama-ouedraogo/7833578/"
               ]
@@ -828,7 +828,7 @@
               "name": "Moussa Koné",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moussa-kone/8189468/"
               ]
@@ -837,7 +837,7 @@
               "name": "Roland Sanou",
               "birth_date": "2002",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/roland-sanou/339130/"
               ]
@@ -846,7 +846,7 @@
               "name": "Youssef Diabaté",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/youssef-diabate/7873965/"
               ]
@@ -855,7 +855,7 @@
               "name": "Cheickna Bolly",
               "birth_date": "2012",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/cheickna-bolly/8210389/"
               ]
@@ -864,7 +864,7 @@
               "name": "Papis Kader Timité",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/papis-kader-timite/8198662/"
               ]
@@ -873,7 +873,7 @@
               "name": "Oscar Ilboudo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/oscar-ilboudo/7922619/"
               ]
@@ -882,7 +882,7 @@
               "name": "Salif Sangaré",
               "birth_date": "2001",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/salif-sangare/8206724/"
               ]
@@ -891,7 +891,7 @@
               "name": "Didier Goho",
               "birth_date": "2005",
               "nationality": "Côte d'Ivoire",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/didier-goho/7959460/"
               ]
@@ -900,7 +900,7 @@
               "name": "Ibrahim Barno",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ibrahim-barno/7957955/"
               ]
@@ -909,7 +909,7 @@
               "name": "Alex Junior Bamouni",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/alex-junior-bamouni/8130929/"
               ]
@@ -918,7 +918,7 @@
               "name": "Florent Lalsomde",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/florent-lalsomde/8210387/"
               ]
@@ -927,7 +927,7 @@
               "name": "Dovon Kodjo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/dovon-kodjo/8210383/"
               ]
@@ -936,7 +936,7 @@
               "name": "Ben Moussa Goita",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ben-moussa-goita/8210399/"
               ]
@@ -945,7 +945,7 @@
               "name": "Adama Kinda",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/adama-kinda/8210384/"
               ]
@@ -954,7 +954,7 @@
               "name": "Abdoul Rahim Sibalo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-rahim-sibalo/8130948/"
               ]
@@ -963,7 +963,7 @@
               "name": "Mohamed Alhade Sanou",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-alhade-sanou/8210385/"
               ]
@@ -972,7 +972,7 @@
               "name": "Maurice Sidibé",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/maurice-sidibe/8130949/"
               ]
@@ -1009,7 +1009,7 @@
               "name": "Dodo Ousmane Badoit",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/dodo-ousmane-badoit/7990775/"
               ]
@@ -1018,7 +1018,7 @@
               "name": "Akim Ouédraogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/akim-ouedraogo/8050855/"
               ]
@@ -1027,7 +1027,7 @@
               "name": "Fabrice Kouakou",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/fabrice-kouakou/7957777/"
               ]
@@ -1036,7 +1036,7 @@
               "name": "Marcelo Zongo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/marcelo-zongo/8050824/"
               ]
@@ -1045,7 +1045,7 @@
               "name": "Sy Emmanuel Traoré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sy-emmanuel-traore/7997809/"
               ]
@@ -1054,7 +1054,7 @@
               "name": "Abdoul Sakandé",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdoul-sakande/8056943/"
               ]
@@ -1063,7 +1063,7 @@
               "name": "Abdelatif Kabré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/abdelatif-kabre/8050813/"
               ]
@@ -1072,7 +1072,7 @@
               "name": "Mohamed Zongo",
               "birth_date": "2010",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-zongo/7997810/"
               ]
@@ -1081,7 +1081,7 @@
               "name": "Aboubacar Bangoura",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/aboubacar-bangoura/7813890/"
               ]
@@ -1090,7 +1090,7 @@
               "name": "Aly Ballo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/aly-ballo/7887508/"
               ]
@@ -1099,7 +1099,7 @@
               "name": "Moussa Camara",
               "birth_date": "2001",
               "nationality": "Guinea",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moussa-camara/8050850/"
               ]
@@ -1108,7 +1108,7 @@
               "name": "Soriba Bebel Foumpenet",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/soriba-bebel-foumpenet/8056965/"
               ]
@@ -1117,7 +1117,7 @@
               "name": "Assifou Koné",
               "birth_date": "2010",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/assifou-kone/8005038/"
               ]
@@ -1126,7 +1126,7 @@
               "name": "Amza Karim Coulibaly",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/amza-karim-coulibaly/8056963/"
               ]
@@ -1135,7 +1135,7 @@
               "name": "Saïd Sanou",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/said-sanou/8131344/"
               ]
@@ -1144,7 +1144,7 @@
               "name": "Emmanuel Idriss Ouattara",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-idriss-ouattara/8057484/"
               ]
@@ -1153,7 +1153,7 @@
               "name": "Ben Hassan Traoré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/ben-hassan-traore/8213534/"
               ]
@@ -1162,7 +1162,7 @@
               "name": "Sekouba Sidibé",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sekouba-sidibe/8211619/"
               ]
@@ -1171,7 +1171,7 @@
               "name": "Sie Karlost Palm",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sie-karlost-palm/8130913/"
               ]
@@ -1180,7 +1180,7 @@
               "name": "Moussa Fofana",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/moussa-fofana/8130914/"
               ]
@@ -1189,7 +1189,7 @@
               "name": "Sinaly Ouédraogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/sinaly-ouedraogo/8156947/"
               ]
@@ -1198,7 +1198,7 @@
               "name": "Wilfried Loukouande",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/wilfried-loukouande/8210435/"
               ]
@@ -1207,7 +1207,7 @@
               "name": "Mohamed Traoré",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mohamed-traore/8210436/"
               ]
@@ -1216,7 +1216,7 @@
               "name": "Mickaël Sawadogo",
               "birth_date": "2001",
               "nationality": "Burkina Faso",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://globalsportsarchive.com/en/soccer/athlete/mickael-sawadogo/8210444/"
               ]

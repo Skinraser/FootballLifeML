@@ -101,7 +101,7 @@ public static class ContinentalCheck
             var body = bodies.FirstOrDefault(b => b.Id == bodyId);
             if (body == null) { Add("there is no such confederation"); continue; }
             var names = body.Slots.Select(x => x.Id)
-                .Concat(body.Competitions.SelectMany(c => c.Entry.Rows.SelectMany(r => r.Places.Select(pl => pl.Slot))))
+                .Concat(body.Competitions.SelectMany(c => c.Entry.Rows.Where(r => r.Edition == null).SelectMany(r => r.Places.Select(pl => pl.Slot))))
                 .Concat(own.Override.Select(o => o.Slot))
                 .ToHashSet();
             foreach (var slot in own.Places.SelectMany(r => r.Slots).Where(x => !names.Contains(x)))

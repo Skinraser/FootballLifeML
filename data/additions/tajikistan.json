@@ -5,8 +5,8 @@
   "notes": [
     "Season: 2026 (calendar year, started 6 March 2026). Line-up from the Wikipedia 2026 Tajikistan Higher League page, RSSF (tablest/taji2026) and Soccerway's 2026 fixtures; they agree. soccer365.ru has no 2026 Tajik season yet (its page still shows 2025, whose 12 clubs match the database).",
     "Tajikistani High League: usual size 12 (2025: 12, 2026: 12). Changes for 2026: Panjsher (12th) and Hulbuk Vose (11th, lost the play-off 2-4 on aggregate to Sardor) went down to the First League (not in the database); Sardor Tursunzoda and Parvoz (Bobojon Ghafurov, the Khujand airport club) came up. FC KMVA Dushanbe is CSKA Pamir.",
-    "Parvoz: squad of 25 from its Wikipedia page (as of 9 March 2026, citing fft.tj), cross-checked with RSSF scorers. Birth dates from the database for players it already has with the same name (Barotov, Mukhin, Davlatbekov, Bidenko, Odinaev, Makhatov, Jurabekzoda, Izatshoev); all others have the approximate year 2000 (Kirilo Voloshin 2004) and positions are Wikipedia's broad GK/DF/MF/FW mapped to GK/CB/CMF/CF. Kirilo Voloshin was not identified with the database's Kyrylo Voloshyn (FK Humenné) because that couldn't be confirmed. Alexandr Mukhin is listed as Tajikistan per Wikipedia (the database has him as Russia).",
-    "Sardor: no squad list found (no Wikipedia article, fft.tj and Soccerway show none). Its 15 players are the club's captain (Wikipedia personnel table) and its goalscorers in RSSF's 2026 match reports; real players, but a thin squad. Players matched to database players of the same name keep their birth date and position (Norboyev, Loqayev, Abbasian, Ja'far Ismoilov, Bahruman Azimov, Abubakr Sulaymonov, Muhammad Nazriev; the last two are at Vakhsh and Istiqlol in the database and scored for Sardor in 2026, presumably on loan). The others have the approximate year 2000, CMF as placeholder position and Tajik nationality as an assumption.",
+    "Parvoz: squad of 25 from its Wikipedia page (as of 9 March 2026, citing fft.tj), cross-checked with RSSF scorers. Birth dates from the database for players it already has with the same name (Barotov, Mukhin, Davlatbekov, Bidenko, Odinaev, Makhatov, Jurabekzoda, Izatshoev); all others have the approximate year 2000 (Kirilo Voloshin 2004) and positions are Wikipedia's broad GK/DF/MF/FW groups; group-only players are written DF/MF/FW and spread across the squad by the game on import. Kirilo Voloshin was not identified with the database's Kyrylo Voloshyn (FK Humenné) because that couldn't be confirmed. Alexandr Mukhin is listed as Tajikistan per Wikipedia (the database has him as Russia).",
+    "Sardor: no squad list found (no Wikipedia article, fft.tj and Soccerway show none). Its 15 players are the club's captain (Wikipedia personnel table) and its goalscorers in RSSF's 2026 match reports; real players, but a thin squad. Players matched to database players of the same name keep their birth date and position (Norboyev, Loqayev, Abbasian, Ja'far Ismoilov, Bahruman Azimov, Abubakr Sulaymonov, Muhammad Nazriev; the last two are at Vakhsh and Istiqlol in the database and scored for Sardor in 2026, presumably on loan). The others have the approximate year 2000, position \"?\" (unknown, spread over what the squad lacks on import) and Tajik nationality as an assumption.",
     "All 10 continuing clubs have 20+ players in the database; no squad top-ups needed.",
     "2026-10-27: at the user's request, 7 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -100,7 +100,7 @@
               "name": "Rustam Khojayev",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/2026_Tajikistan_Higher_League"
               ]
@@ -109,7 +109,7 @@
               "name": "Nekrūz Zokirov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -127,7 +127,7 @@
               "name": "Ibrohim Zokirov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -181,7 +181,7 @@
               "name": "Rajabek Xushvaxtov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -190,7 +190,7 @@
               "name": "Rasul Fayzov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -199,7 +199,7 @@
               "name": "Xojiakbar Uzoqov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -208,7 +208,7 @@
               "name": "Sardorbek Isakov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -226,7 +226,7 @@
               "name": "Yoqubjon Ahmadov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://rsssf.org/tablest/taji2026.html"
               ]
@@ -319,7 +319,7 @@
               "name": "Dilovar Sharifzoda",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -329,7 +329,7 @@
               "name": "Ismoiljon Okhunjonov",
               "birth_date": "2000",
               "nationality": "Uzbekistan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -338,7 +338,7 @@
               "name": "Emomali Akhmadkhon",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -357,7 +357,7 @@
               "name": "Bakhodir Abduvaliev",
               "birth_date": "2000",
               "nationality": "Uzbekistan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -367,7 +367,7 @@
               "name": "Ramazon Bakhtaliev",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -395,7 +395,7 @@
               "name": "Tokhir Malodustov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -405,7 +405,7 @@
               "name": "Mukhsin Rustamzoda",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -414,7 +414,7 @@
               "name": "Shakhriyor Polvonov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -432,7 +432,7 @@
               "name": "Sharaf Azizov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -441,7 +441,7 @@
               "name": "Duah Daniel Kuiko",
               "birth_date": "2000",
               "nationality": "Ghana",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -451,7 +451,7 @@
               "name": "Makhmudjon Muminov",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -469,7 +469,7 @@
               "name": "Amirbek Jumaev",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -479,7 +479,7 @@
               "name": "Tabriz Mirzoaliev",
               "birth_date": "2000",
               "nationality": "Tajikistan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"
@@ -489,7 +489,7 @@
               "name": "Kirilo Voloshin",
               "birth_date": "2004",
               "nationality": "Ukraine",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov"
               ]
@@ -507,7 +507,7 @@
               "name": "Bekjon Juraboev",
               "birth_date": "2000",
               "nationality": "Uzbekistan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Parvoz_Bobojon_Ghafurov",
                 "https://rsssf.org/tablest/taji2026.html"

@@ -7,7 +7,7 @@
     "The first format announcement (1 August 2026) still listed FC Leopards in Stream A (21 clubs); by 24 September the ZPL listed 10 clubs per stream without FC Leopards, and the season started with 20. FC Leopards (17th) and Mines United (18th) were relegated from the 2025/26 Super League and play in the National Division One Northern stream, so they leave with to_league null.",
     "Clubs in: Makeni All Stars (champions), Chirundu United, Trident FC and Roan United, the top four of the 2025/26 National Division One. The user removed the Zambian First Division from the database, and these four clubs went with it, so all four are new clubs with squads. FC MUZA is the database’s Maestro United Zambia FC.",
     "Squads of the four new clubs are thin: no squad list was found (Diggers is paywalled, Lusaka Times blocks access, soccer365 has no squads for them). Players come from ZamFoot match reports and transfer news from 2026: Chirundu United 14, Roan United 10, Trident FC 8, Makeni All Stars 4. Some were named during the 2025/26 promotion run (January-May 2026) and are not yet confirmed in transition-league reports: Dryson Phiri (Trident), Penias Tonga and Mike Musukuma (Makeni), Darius Phiri, Ackson Mpalo and Philimon Chilimina (Chirundu), Clifford Hamunkoyo, Emmanuel Diamond Muchinga and Shadrick Kambwili Chiyumba (Roan). Stanely Nkausu is on loan at Chirundu from Makeni.",
-    "Approximate values: every birth date given as a bare year is approximate. 1999 is a placeholder for the squad’s typical year; Lineker Kajiya Mbesuma 2007 because he was called up for the Zambia U-20 squad in August 2026. Exact dates are used only where the source ties the player to the database player: John Chilangwa (on loan from Mufulira Wanderers, where the database has him), Christopher Zulu (on loan from Nkwazi, as in the database), Kelvin Phiri (from ZANACO, as in the database). Positions are CMF placeholders except the goalkeepers (Ching’ambu, Simukoko), the defender Chilangwa and the strikers named as such (Sikasote, Musukuma, Hamunkoyo, Mbesuma, the last two by their scoring role). Nationality is Zambia unless stated; Gradi Bakodila may be Congolese (not confirmed).",
+    "Approximate values: every birth date given as a bare year is approximate. 1999 is a placeholder for the squad’s typical year; Lineker Kajiya Mbesuma 2007 because he was called up for the Zambia U-20 squad in August 2026. Exact dates are used only where the source ties the player to the database player: John Chilangwa (on loan from Mufulira Wanderers, where the database has him), Christopher Zulu (on loan from Nkwazi, as in the database), Kelvin Phiri (from ZANACO, as in the database). Positions are group-only, so group-only players are written DF/MF/FW and spread across the squad by the game on import: MF where nothing is known, GK for the goalkeepers (Ching’ambu, Simukoko), DF for the defender Chilangwa and FW for the strikers named as such (Sikasote, Musukuma, Hamunkoyo, Mbesuma, the last two by their scoring role). Nationality is Zambia unless stated; Gradi Bakodila may be Congolese (not confirmed).",
     "Same-name players already in the database, NOT given the database birth date because no source confirms they are the same person: Haveson Ching’ambu (1996-12-18, at Mines United in the database), Dryson Phiri (1998-11-19, Zesco United), Philimon Chilimina (2004, Green Buffaloes), George Mandu (1997-01-20, Mufulira Wanderers; the source says he came from Red Arrows), Peter Banda (two in the database).",
     "No squad additions: every database club in the line-up has 16 or more players.",
     "2026-10-27: at the user's request, 52 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -140,7 +140,7 @@
               "name": "Simon Tembo",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/"
               ]
@@ -149,7 +149,7 @@
               "name": "Emmanuel Silomba",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/tana-delighted-as-nkana-fight-back-to-demolish-makeni-all-stars/",
                 "https://zambianfootball.co.zm/nkana-muza-and-kabwe-warriors-shine-as-green-eagles-maintain-perfect-start/"
@@ -159,7 +159,7 @@
               "name": "Penias Tonga",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/absacup2026-red-arrows-through-to-last-eight-as-play-it-forward-shock-makeni/"
               ]
@@ -168,7 +168,7 @@
               "name": "Mike Musukuma",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://zambianfootball.co.zm/roan-chirundu-headline-thrilling-national-league-week-26/"
               ]
@@ -333,7 +333,7 @@
               "name": "Darius Phiri",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/2026-absa-cup-red-arrows-and-chirundu-through-to-absa-cup-semis/"
               ]
@@ -342,7 +342,7 @@
               "name": "Andrew Simumba",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/makeni-all-stars-crowned-national-league-champions-as-atletico-lusaka-kafue-celtic-finish-with-wins/",
                 "https://zambianfootball.co.zm/nkanas-winning-run-ends-as-chirundu-green-buffaloes-claim-victories/"
@@ -352,7 +352,7 @@
               "name": "Ackson Mpalo",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/makeni-all-stars-crowned-national-league-champions-as-atletico-lusaka-kafue-celtic-finish-with-wins/"
               ]
@@ -361,7 +361,7 @@
               "name": "Philimon Chilimina",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/makeni-all-stars-crowned-national-league-champions-as-atletico-lusaka-kafue-celtic-finish-with-wins/"
               ]
@@ -370,7 +370,7 @@
               "name": "George Mandu",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -379,7 +379,7 @@
               "name": "Felix Phiri",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -388,7 +388,7 @@
               "name": "Maurice Masuku",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -397,7 +397,7 @@
               "name": "Christopher Zulu",
               "birth_date": "1995-10-14",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/",
                 "https://zambianfootball.co.zm/nkwazi-announce-departure-of-14-players-ahead-of-2026-transition-league/"
@@ -407,7 +407,7 @@
               "name": "Kelvin Phiri",
               "birth_date": "2006-12-20",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -416,7 +416,7 @@
               "name": "Sylvester Nkhoma",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -425,7 +425,7 @@
               "name": "Peter Banda",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -434,7 +434,7 @@
               "name": "Chiwala Lunkoto",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -443,7 +443,7 @@
               "name": "Stanely Nkausu",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/chirundu-united-bolster-squad-with-10-signings-ahead-of-super-league-debut/"
               ]
@@ -546,7 +546,7 @@
               "name": "Sam Sikasote",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/",
                 "https://zambianfootball.co.zm/mutapa-unhappy-with-power-display-despite-victory-over-trident/",
@@ -557,7 +557,7 @@
               "name": "Boyd Kauya",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/",
                 "https://zambianfootball.co.zm/roan-united-and-trident-seal-promotion-as-chitembo-hamunkoyo-and-mwiinga-star/",
@@ -568,7 +568,7 @@
               "name": "Kelvin Mwamba",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/"
               ]
@@ -577,7 +577,7 @@
               "name": "Gradi Bakodila",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/"
               ]
@@ -586,7 +586,7 @@
               "name": "Jericho Mwila",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/muza-stun-power-as-trident-zanaco-and-zesco-record-big-wins-in-week-five/"
               ]
@@ -595,7 +595,7 @@
               "name": "John Chilangwa",
               "birth_date": "2000-09-19",
               "nationality": "Zambia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://zambianfootball.co.zm/chilangwa-returns-to-trident-on-loan-from-mufulira-wanderers/"
               ]
@@ -604,7 +604,7 @@
               "name": "Dryson Phiri",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/national-league-makeni-tighten-grip-as-roan-trident-keep-pressure-chirundu-stunned-in-ndola/",
                 "https://zambianfootball.co.zm/trident-and-roan-united-climb-into-top-three-after-thrilling-week-25-action/"
@@ -738,7 +738,7 @@
               "name": "Hems Chanda",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/konkola-blades-stun-champions-power-as-green-eagles-make-flying-start/"
               ]
@@ -747,7 +747,7 @@
               "name": "Blessed Musamvu",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/konkola-blades-stun-champions-power-as-green-eagles-make-flying-start/"
               ]
@@ -756,7 +756,7 @@
               "name": "Optone Maansa",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/konkola-blades-stun-champions-power-as-green-eagles-make-flying-start/"
               ]
@@ -765,7 +765,7 @@
               "name": "Wilfred Chitembo",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/nkwazi-roan-united-set-for-top-flight-return-showdown/",
                 "https://zambianfootball.co.zm/roan-united-and-trident-seal-promotion-as-chitembo-hamunkoyo-and-mwiinga-star/"
@@ -775,7 +775,7 @@
               "name": "Clifford Hamunkoyo",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://zambianfootball.co.zm/roan-united-and-trident-seal-promotion-as-chitembo-hamunkoyo-and-mwiinga-star/"
               ]
@@ -784,7 +784,7 @@
               "name": "Emmanuel Diamond Muchinga",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/national-league-makeni-tighten-grip-as-roan-trident-keep-pressure-chirundu-stunned-in-ndola/"
               ]
@@ -793,7 +793,7 @@
               "name": "Lineker Kajiya Mbesuma",
               "birth_date": "2007",
               "nationality": "Zambia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://zambianfootball.co.zm/mutapa-casts-net-wide-as-zambia-begin-u20-afcon-quest/"
               ]
@@ -802,7 +802,7 @@
               "name": "Semiwe Mwila",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/tana-roan-draw-provides-important-lessons-for-nkana/",
                 "https://zambianfootball.co.zm/trident-and-roan-united-climb-into-top-three-after-thrilling-week-25-action/"
@@ -812,7 +812,7 @@
               "name": "Joshua Banda",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/tana-roan-draw-provides-important-lessons-for-nkana/"
               ]
@@ -821,7 +821,7 @@
               "name": "Shadrick Kambwili Chiyumba",
               "birth_date": "1999",
               "nationality": "Zambia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://zambianfootball.co.zm/trident-and-roan-united-climb-into-top-three-after-thrilling-week-25-action/"
               ]

@@ -8,7 +8,7 @@
     "Second tier: the Second Division had 8 clubs in 2022-23, 2023-24, 2024-25 and 2025-26 (soccer365 tables), but the QFA executive committee replaced it for 2026-27 with QSL 2 (Jetour League) of 12 teams: the second-tier clubs, three B sides of top-flight clubs (Al-Rayyan NextGen, Al-Gharafa Union, Al-Shamal Future) and the Qatar U23 national team. As an officially agreed format change, 12 is used. The database has 11 of them; Qatar U23 is added as a missing club.",
     "Reserve sides: Al-Rayyan NextGen, Al-Gharafa Union and Al-Shamal Future play one level below their first teams, as the QFA allows; the database doesn't link them to a parent club.",
     "Qatar U23: its 24 players are all registered with QSL clubs (QFA list: Al Sadd 8, Al Duhail 5, Al Ahli 4, Al Rayyan 2, Al Wakrah 2, Al Arabi, Al Shamal, Muaither 1 each). Seven are already in the database at their clubs, listed here under the database's exact name and birth date (Abubaker Osman, Yamaan Jarrar, Zaid Burhan Mahmoud, Bassam Adel Eid, Ali Mohammad Shahabi, Noureldan Tamer, Salem Reda) so the review offers a move rather than a duplicate; the reviewer may prefer to leave them at their clubs. Abubaker Osman is the QFA's 'Abubaker Mohammed' (same birth date as soccer365's Abubaker Mohamed Hassan Yahia); 'Nour Al Din Ibrahim' is Noureldan Tamer (Ibrahim); 'Mohammed Hani' is Mohamed Hani Faragalla; 'Moaz Ibrahim' is Moath Ibrahim Taha.",
-    "Approximate values: Qatar U23 players with only a year as birth date (Rashed Muneer, Faisal Mohammed, Atef Majdi, Jalal Amir, Younes Mohammed, Christian Daniel, Al Waleed Mohammed, Nasser Adel, Mohammed Ali, Yousef Mohammed, Jad Bassem, Othman Zuhair, Nawaf Al Yahri: 2005 = typical year of the U23 squad; Faisal Mohammed 2006 and Jassim Al Hamad 2007 from fotmob's ages) have CMF as a placeholder position unless a source gave one, and Qatar as nationality (the QFA national team). Al-Gharafa Union additions Rayyan Hani Faragalla (2007, 'U-20 player' per Qatar Tribune) and Mostafa Esam (2004, the squad's typical year) and Al-Shamal Future's Yusuf Mohamed (2004) have approximate birth years, CMF placeholder positions and Qatar as an assumed nationality.",
+    "Approximate values: Qatar U23 players with only a year as birth date (Rashed Muneer, Faisal Mohammed, Atef Majdi, Jalal Amir, Younes Mohammed, Christian Daniel, Al Waleed Mohammed, Nasser Adel, Mohammed Ali, Yousef Mohammed, Jad Bassem, Othman Zuhair, Nawaf Al Yahri: 2005 = typical year of the U23 squad; Faisal Mohammed 2006 and Jassim Al Hamad 2007 from fotmob's ages) have the MF group (spread across the squad by the game on import) as a placeholder position unless a source gave one, and Qatar as nationality (the QFA national team). Al-Gharafa Union additions Rayyan Hani Faragalla (2007, 'U-20 player' per Qatar Tribune) and Mostafa Esam (2004, the squad's typical year) and Al-Shamal Future's Yusuf Mohamed (2004) have approximate birth years, position '?' (unknown, spread over what the squad lacks on import) and Qatar as an assumed nationality.",
     "Thin squads: Al-Gharafa Union (13 in the database) and Al-Shamal Future (13) could only get the players named in Qatar Tribune match reports; no source publishes QSL 2 squads (soccer365 has no line-ups for this league, fotmob doesn't cover it). They stay below 16.",
     "2026-10-27 review: the Qatar U23 national team was left out of the Second Division; it isn't a club, and its players belong to their QSL clubs.",
     "2026-10-27: at the user's request, 3 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
@@ -146,7 +146,7 @@
               "name": "Rayyan Hani Faragalla",
               "birth_date": "2007",
               "nationality": "Qatar",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.qatar-tribune.com/article/250181/sports/jetour-league-winning-start-for-al-markhiya-al-bidda-hold-gharafa-1-1"
               ]
@@ -155,7 +155,7 @@
               "name": "Mostafa Esam",
               "birth_date": "2004",
               "nationality": "Qatar",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.qatar-tribune.com/article/250181/sports/jetour-league-winning-start-for-al-markhiya-al-bidda-hold-gharafa-1-1"
               ]
@@ -180,7 +180,7 @@
               "name": "Yusuf Mohamed",
               "birth_date": "2004",
               "nationality": "Qatar",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.qatar-tribune.com/article/259251/sports/jetour-league-week-4-umm-salal-score-crucial-win-over-al-waab"
               ]

@@ -1,9 +1,348 @@
 {
   "country": 129,
   "name": "Puerto Rico",
-  "researched": "2026-10-26",
+  "researched": "2026-11-25",
   "notes": [
-    "Puerto Rico's top level (Liga Puerto Rico Pro) and second level are not in the database; 'North League Division 2' (Guaynabo Gol) is a lower regional league and out of scope. Nothing to add."
+    "League: Liga Puerto Rico Pro is not modelled; only Metropolitan FA, Puerto Rico's 2026 CFU Club Shield entrant, is added, alone in a new one-club league so it can be imported. The Apertura 2026 has 9 clubs (Metropolitan FA, Academia Quintana, Ponce FC, DS Edusoccer, Caguas Sporting, Taurinos de Cayey, San Juan FC, Guaynabo FC, Puerto Rico Surf); two short tournaments a year (Apertura Aug-Dec, Clausura Jan-Jun), each with a top-4 play-off (https://www.rsssf.org/tablesp/p-rico2026b.html). The old note (top levels not in the database, 'North League Division 2' is a lower regional league) still holds.",
+    "Metropolitan 2025-26 finish: Clausura 2026 regular stage 2nd (49 pts, behind Academia Quintana 53), lost the semi-final to Ponce FC on penalties (https://rsssf.org/tablesp/p-rico2026a.html). Apertura 2026: 1st after 16 rounds (42 pts, Sofascore, 22 Nov 2026).",
+    "Current champion: Ponce FC (Clausura 2026, 3-1 v Academia Quintana in the final, 13 Jun 2026; https://rsssf.org/tablesp/p-rico2026a.html). Academia Quintana won the Apertura 2025.",
+    "2026 Shield qualification: not stated in any source found; most likely as the 2025 league (2024-25 Clausura) champions and Supercopa 2025 winners (https://en.wikipedia.org/wiki/Metropolitan_FA) - uncertain. At the Shield: bye, 4-0 v North Leeward Predators (R16), 2-1 v Helenites (QF), 0-0 v Delfines del Este and out 9-10 on penalties in the semi-final.",
+    "Squad: Sofascore's current Metropolitan FA squad (28, read 25 Nov 2026; birth dates, nationality, height, foot) plus Christian Vargas (national-football-teams.com, Metropolitan 2026) and Julián Terrón (Shield hat-trick, 26 Jul 2026). Positions: NFT's where it has the player (José Ferrer libero = CB, Marcos Martínez RB, Karlos Ferrer SS, Vargas LWF); otherwise Sofascore gives only the group, so players are written FW / MF / DF (GK for keepers) and the game spreads group-only players across the squad on import. Jorge Rivera's birth date is 1996-03-24 on NFT, 1996-03-23 on Sofascore (NFT used). Matías Maroni and the others marked USA are as Sofascore gives them.",
+    "Approximate data: Jheyron Ocasio, Diego Loinaz, Evan Vargas (Sofascore shows the 1 Jan 2000 placeholder: year 2000, approximate); Julián Terrón (no profile found: birth year 2000 placeholder, FW, nationality unknown - Puerto Rico as a placeholder).",
+    "Kit: colours not found (Wikipedia shows kit images only), so no home_kit."
   ],
-  "leagues": []
+  "leagues": [
+    {
+      "league": "Liga Puerto Rico",
+      "level": 1,
+      "new": true,
+      "real_clubs": 9,
+      "sources": [
+        "https://www.rsssf.org/tablesp/p-rico2026b.html",
+        "https://rsssf.org/tablesp/p-rico2026a.html",
+        "https://en.wikipedia.org/wiki/Liga_Puerto_Rico"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Metropolitan FA",
+          "short_name": "Metropolitan",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Metropolitan_FA",
+            "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+            "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+          ],
+          "players": [
+            {
+              "name": "Jorge Rivera",
+              "birth_date": "1996-03-24",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals"
+              ]
+            },
+            {
+              "name": "Joel Burgos",
+              "birth_date": "1999-10-29",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+              ]
+            },
+            {
+              "name": "Fabián Bordagaray",
+              "birth_date": "1987-02-15",
+              "nationality": "Argentina",
+              "position": "FW",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals"
+              ]
+            },
+            {
+              "name": "Héctor Ramos",
+              "birth_date": "1990-05-04",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "height": 191,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html",
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/metropolitan-mount-pleasant-delfines-del-este-and-sv-robinhood-advance-to-cfu-club-shield-semifinals"
+              ]
+            },
+            {
+              "name": "Michael Rivera",
+              "birth_date": "2003-05-17",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Karlos Ferrer",
+              "birth_date": "1998-01-28",
+              "nationality": "Puerto Rico",
+              "position": "SS",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+              ]
+            },
+            {
+              "name": "Jheyron Ocasio",
+              "birth_date": "2000",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Diego Loinaz",
+              "birth_date": "2000",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Gabriel Méndez",
+              "birth_date": "1988-05-06",
+              "nationality": "Argentina",
+              "position": "FW",
+              "height": 170,
+              "foot": "Left",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Fermín Millaci",
+              "birth_date": "2004-03-23",
+              "nationality": "Argentina",
+              "position": "FW",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Christian Vargas",
+              "birth_date": "1999-04-07",
+              "nationality": "Puerto Rico",
+              "position": "LWF",
+              "sources": [
+                "https://www.national-football-teams.com/club/19748/2026_2/Metropolitan_Fa_San_Juan.html"
+              ]
+            },
+            {
+              "name": "Julián Terrón",
+              "birth_date": "2000",
+              "nationality": "Puerto Rico",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/inter-willemstad-metropolitan-fa-delfines-del-este-book-places-in-cfu-club-shield-quarterfinals"
+              ]
+            },
+            {
+              "name": "Jean-Christophe Koffi",
+              "birth_date": "1998-01-04",
+              "nationality": "Côte d'Ivoire",
+              "position": "MF",
+              "height": 175,
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Jackie Marrero",
+              "birth_date": "1993-04-08",
+              "nationality": "Puerto Rico",
+              "position": "MF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Derek Rivera",
+              "birth_date": "2001-05-29",
+              "nationality": "Puerto Rico",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Byron Ortiz",
+              "birth_date": "1995-11-28",
+              "nationality": "Puerto Rico",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Luis Lozada",
+              "birth_date": "2005-11-22",
+              "nationality": "Puerto Rico",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Guillermo Ocampo",
+              "birth_date": "1994-05-19",
+              "nationality": "Argentina",
+              "position": "MF",
+              "height": 175,
+              "foot": "Both",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Evan Vargas",
+              "birth_date": "2000",
+              "nationality": "Puerto Rico",
+              "position": "MF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "James Valkenburg",
+              "birth_date": "2004-11-22",
+              "nationality": "United States",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Matías Maroni",
+              "birth_date": "1985-03-12",
+              "nationality": "United States",
+              "position": "DF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Fabián Martínez",
+              "birth_date": "2006-08-23",
+              "nationality": "Puerto Rico",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Marcos Martínez",
+              "birth_date": "1992-03-27",
+              "nationality": "Puerto Rico",
+              "position": "RB",
+              "height": 170,
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+              ]
+            },
+            {
+              "name": "José Ferrer",
+              "birth_date": "1996-06-16",
+              "nationality": "Puerto Rico",
+              "position": "CB",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+              ]
+            },
+            {
+              "name": "Lucas Martínez",
+              "birth_date": "2000-03-15",
+              "nationality": "Argentina",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Ivan Giménez",
+              "birth_date": "1994-04-08",
+              "nationality": "Argentina",
+              "position": "DF",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Damean Domínguez",
+              "birth_date": "2002-09-19",
+              "nationality": "United States",
+              "position": "DF",
+              "height": 195,
+              "foot": "Right",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Josué Ayala",
+              "birth_date": "1988-08-30",
+              "nationality": "Argentina",
+              "position": "GK",
+              "height": 183,
+              "foot": "Left",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Ernesto Márquez",
+              "birth_date": "2002-03-01",
+              "nationality": "United States",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964"
+              ]
+            },
+            {
+              "name": "Christopher Echevarría",
+              "birth_date": "1994-11-19",
+              "nationality": "Puerto Rico",
+              "position": "GK",
+              "height": 183,
+              "sources": [
+                "https://www.sofascore.com/team/football/metropolitan-fa-san-juan/386964",
+                "https://www.national-football-teams.com/club/19748/2025_1/Metropolitan_Fa_San_Juan.html"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
 }

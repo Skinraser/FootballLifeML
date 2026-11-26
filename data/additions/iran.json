@@ -9,7 +9,7 @@
     "soccer365 lists Shahin Bandar Ameri's place as 'Khalij Fars Mahshahr': the two clubs have swapped this license before (fa.wikipedia). Its 2026-27 scorers are taken as Shahin's players.",
     "Foolad Novin is Foolad's reserve side, two levels apart (Pro League vs Azadegan), which the rules allow; the Azadegan League allows reserve teams.",
     "Squads: Foolad Novin from fa.wikipedia's list as of 26 Mordad 1405 (17 Aug 2026), English spellings from en.wikipedia, plus soccer365 scorer Erfan Heydari. Naft Masjed Soleyman from varzesh3's player list plus soccer365 scorer Yazdan Khorshidpour. Shahin Bandar Ameri: only its six 2026-27 scorers on soccer365 could be confirmed (no squad list found on Wikipedia, fa.wikipedia or varzesh3), so it's thin (6 players).",
-    "Approximate values: birth dates as a bare year are approximate. Naft MIS years come from varzesh3's ages (age 33 = 1993); players with no age were given 1996. Foolad Novin players with no source birth date got 2003 (a reserve side); Shahin's 1997. Positions follow the sources' GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF); varzesh3's 'other' group (Reza Rezaei, Kianoush Mirzaei, Amin Kaabi) and Shahin's non-scorers' positions are CMF placeholders.",
+    "Approximate values: birth dates as a bare year are approximate. Naft MIS years come from varzesh3's ages (age 33 = 1993); players with no age were given 1996. Foolad Novin players with no source birth date got 2003 (a reserve side); Shahin's 1997. Positions: the sources give only GK/DF/MF/FW groups, so group-only players are written DF/MF/FW and spread across the squad by the game on import; varzesh3's 'other' group (Reza Rezaei, Kianoush Mirzaei, Amin Kaabi) and Shahin's non-scorers have no group, so their position is \"?\" (unknown, spread over what the squad lacks).",
     "Exact birth dates matched by name and country to players the database already has (e.g. Sajjad Abdoei, Salman Bahrani, Hamid Golzari, Rasoul Manochehri) are moved on import. Very common names (Reza Rezaei) weren't matched.",
     "2026-10-27: at the user's request, 16 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -221,7 +221,7 @@
               "name": "Amir Hossein Jalali",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -230,7 +230,7 @@
               "name": "Aghil Kaabi",
               "birth_date": "1990-07-29",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -239,7 +239,7 @@
               "name": "Ashkan Jalil Tahmasebi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -248,7 +248,7 @@
               "name": "Sajjad Tamimi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -257,7 +257,7 @@
               "name": "Mohammad Khademi",
               "birth_date": "2006-08-10",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -266,7 +266,7 @@
               "name": "Hossein Bahrami",
               "birth_date": "1995-05-16",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -275,7 +275,7 @@
               "name": "Sajjad Abdoei",
               "birth_date": "1995-11-09",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -284,7 +284,7 @@
               "name": "Abbas Alizadeh",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -293,7 +293,7 @@
               "name": "Omid Khaledi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -302,7 +302,7 @@
               "name": "Danial Saedi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -311,7 +311,7 @@
               "name": "Amir Moavi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -320,7 +320,7 @@
               "name": "Hossein Saki",
               "birth_date": "1997-05-10",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -329,7 +329,7 @@
               "name": "Heydar Heydari",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -338,7 +338,7 @@
               "name": "Mehdi Berihi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -347,7 +347,7 @@
               "name": "Ramin Davoudi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -356,7 +356,7 @@
               "name": "Saeed Alivand",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -365,7 +365,7 @@
               "name": "Alireza Bavieh",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -374,7 +374,7 @@
               "name": "Ayoub Rahbar",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -392,7 +392,7 @@
               "name": "Reza Ahmadianzadeh",
               "birth_date": "1995-02-08",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -401,7 +401,7 @@
               "name": "Soheil Tayebi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -410,7 +410,7 @@
               "name": "Mohammad Khorshahi",
               "birth_date": "2003",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -419,7 +419,7 @@
               "name": "Erfan Heydari",
               "birth_date": "2001-05-13",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
               ]
@@ -474,7 +474,7 @@
               "name": "Mohammad Shahmohammadi",
               "birth_date": "1994-07-31",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -483,7 +483,7 @@
               "name": "Milad Ahmadi",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -492,7 +492,7 @@
               "name": "Mohammad Amin Saeidavi",
               "birth_date": "1991",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -501,7 +501,7 @@
               "name": "Alireza Ebrahimi",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -510,7 +510,7 @@
               "name": "Ali Mohammadi",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -519,7 +519,7 @@
               "name": "Danial Nozari",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -528,7 +528,7 @@
               "name": "Morteza Negahdari",
               "birth_date": "1994",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -537,7 +537,7 @@
               "name": "Ali Rostami",
               "birth_date": "2000",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -546,7 +546,7 @@
               "name": "Mohammad Ahmadi",
               "birth_date": "1999-05-02",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -555,7 +555,7 @@
               "name": "Mehdi Khalaj",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -564,7 +564,7 @@
               "name": "Babak Moradi",
               "birth_date": "1993",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -573,7 +573,7 @@
               "name": "Hamed Pakdel",
               "birth_date": "1992",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -582,7 +582,7 @@
               "name": "Abbas Asgari",
               "birth_date": "1990",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -591,7 +591,7 @@
               "name": "Behrouz Barani",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -600,7 +600,7 @@
               "name": "Alireza Monazzemi",
               "birth_date": "2002-12-14",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -609,7 +609,7 @@
               "name": "Hossein Feyz",
               "birth_date": "2001-12-29",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -618,7 +618,7 @@
               "name": "Reza Rezaei",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -627,7 +627,7 @@
               "name": "Kianoush Mirzaei",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -636,7 +636,7 @@
               "name": "Amin Kaabi",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -645,7 +645,7 @@
               "name": "Yazdan Khorshidpour",
               "birth_date": "1996",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.varzesh3.com/football/team/300/"
               ]
@@ -664,7 +664,7 @@
               "name": "Salman Bahrani",
               "birth_date": "1989-09-29",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]
@@ -673,7 +673,7 @@
               "name": "Hamid Golzari",
               "birth_date": "1992-01-30",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]
@@ -682,7 +682,7 @@
               "name": "Mehdi Tahmasebi",
               "birth_date": "1997",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]
@@ -691,7 +691,7 @@
               "name": "Rasoul Manochehri",
               "birth_date": "2003-02-23",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]
@@ -700,7 +700,7 @@
               "name": "Reza Bigdeli",
               "birth_date": "1997",
               "nationality": "Iran",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]
@@ -709,7 +709,7 @@
               "name": "Seyed Peyman Miri",
               "birth_date": "1992-11-29",
               "nationality": "Iran",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://soccer365.ru/clubs/23106/"
               ]

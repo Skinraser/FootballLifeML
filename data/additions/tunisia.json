@@ -8,7 +8,7 @@
     "Ligue 2 2026-27 groups (soccer365 2026/2027 group tables, Wikipedia 2026-27 LP2 - both agree): the database's two groups used old compositions. Six clubs move from the database's Group B to Group A (US Tataouine, Sfax Railways, OC Kerkennah, CS Chebba, BS Bou Hajla, AS Agareb) and six from Group A to Group B (AS Kasserine, Jendouba Sport, CS Korba, AS Ariana, Kalaa Sport, SC Moknine). Relegated to Ligue 3 (not in the database): Menzel Bourguiba, US Boussalem, Aigle Sportif de Djelma, O. Sidi Bouzid. Promoted from Ligue 3 and new to the database: ES Béni Khalled and Stade Soussien (Group A), Olympique du Kef and CO Médenine (Group B).",
     "The four new Ligue 2 clubs have thin squads (2-3 players each): no current squad is published anywhere reachable. soccer365's squad pages for ES Béni Khalled and CO Médenine are years old (players now 37-46, last stats 2020-24) and were not used; Stade Soussien and Olympique du Kef have none; GlobalSportsArchive has none; FootMercato's Kef squad is from 2012-13; Transfermarkt not scraped; Sofascore/FotMob blocked. The players listed are those BeSoccer shows with the club as current club in the 2026-27 Ligue 2. Re-run with web search to complete these squads.",
     "Players moving from other database clubs (BeSoccer gives the same birth date as the database's player): Khalil Saidi (from Kalaa Sport), Aymen Ezzine (from Sfax Railways), Oussama Bejaoui (from AS Mégrine), Mohamed Amine Stiti (from Kasserine; BeSoccer names him 'Amine Stiti', same date 1992-09-16, so the database's full name is used).",
-    "Approximate values: Mohamed Chabaane (ES Béni Khalled) 2000 from BeSoccer's age 26, position CMF placeholder; the database has a free-agent Mohamed Chabaane 1998-07-22, not confirmed to be him. Naim Machlouche (CO Médenine) 2000 from BeSoccer's age 26, position CF from soccer365 (forward). Nidhal Seghaier (CO Médenine) 1998 (no age published; squad's typical year), position CMF placeholder.",
+    "Approximate values: Mohamed Chabaane (ES Béni Khalled) 2000 from BeSoccer's age 26, position \"?\" (unknown, spread over what the squad lacks on import); the database has a free-agent Mohamed Chabaane 1998-07-22, not confirmed to be him. Naim Machlouche (CO Médenine) 2000 from BeSoccer's age 26, position FW from soccer365 (forward). Nidhal Seghaier (CO Médenine) 1998 (no age published; squad's typical year), position \"?\" (unknown, spread over what the squad lacks on import). BeSoccer gives only groups, so group-only players are written DF/MF/FW and spread across the squad by the game on import; the players moving from other database clubs keep their positions.",
     "No Ligue 1 or Ligue 2 club the database has drops below 16 players (Kalaa Sport 16, Kasserine 20 after the moves), so no squad top-ups were needed.",
     "2026-10-27: at the user's request, 78 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
@@ -238,7 +238,7 @@
               "name": "Mohamed Chabaane",
               "birth_date": "2000",
               "nationality": "Tunisia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.besoccer.com/player/m-chabaane-3371253"
               ]
@@ -426,7 +426,7 @@
               "name": "Faik Sik Salem",
               "birth_date": "2000-10-21",
               "nationality": "Tunisia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.besoccer.com/player/f-sik-salem-1006595"
               ]
@@ -735,7 +735,7 @@
               "name": "Ahmed Rahali",
               "birth_date": "1992-04-12",
               "nationality": "Tunisia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.besoccer.com/player/ahmed-rahali-606996"
               ]
@@ -753,7 +753,7 @@
               "name": "Mohamed Sadok Lingazou",
               "birth_date": "1998-06-09",
               "nationality": "Tunisia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "foot": "Right",
               "sources": [
@@ -926,7 +926,7 @@
               "name": "Naim Machlouche",
               "birth_date": "2000",
               "nationality": "Tunisia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.besoccer.com/player/n-machlouche-3497515",
                 "https://soccer365.ru/players/2435242/"
@@ -936,7 +936,7 @@
               "name": "Nidhal Seghaier",
               "birth_date": "1998",
               "nationality": "Tunisia",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://www.besoccer.com/player/nidhal-seghaier-3884201"
               ]

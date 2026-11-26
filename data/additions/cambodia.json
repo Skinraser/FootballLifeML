@@ -5,7 +5,7 @@
   "notes": [
     "Cambodian Premier League 2026/27 (started 5 September 2026): 11 clubs, the usual size (11 in 2023/24, 2024/25, 2025/26 and 2026/27); no promotion, relegation, withdrawal or vacancy. The database already holds exactly this line-up (Royal Cambodian Armed Forces / National Defense Ministry = 'Tiffy Army FC', Preah Khan Reach Svay Rieng = 'Svay Rieng'); nothing leaves, nothing is missing. Checked against Wikipedia, soccer365.ru and the league site cpl-cambodia.com.",
     "Squad top-ups for the five clubs under 16 players (Angkor Tiger, Kirivong Sok Sen Chey, Life FC Sihanoukville, MOI Kompong Dewa, Tiffy Army): the full 2026/27 registrations on cpl-cambodia.com (each player's profile gives birth date, nationality and broad position), cross-checked against the clubs' Wikipedia squad lists. Players the database already has at the same club are not listed (including Louis Willy Ndongo, Vi Chandara, Keo Oudom, Mao Narith, Oem Vinun, Thorng Da and Dida, whose database birth dates differ from the CPL's).",
-    "Positions are the CPL's broad role mapped to GK / CB (defender) / CMF (midfielder) / CF (forward) as a placeholder, except where Wikipedia gives more (Tum Makara LB, Stephan Mensah LWF). Heights only where the CPL gives them.",
+    "Positions are the CPL's broad role: group-only players are written DF/MF/FW and spread across the squad by the game on import, except where Wikipedia gives more (Tum Makara LB, Stephan Mensah LWF); players the database already has keep its position. Heights only where the CPL gives them.",
     "Players who moved within the database are listed under the database's own name and birth date so the review screen recognises and moves them: Arnau (GK, from Kochi United), Vansak Chea, Hikaru Mizuno, Jonathan Campbell, Louis Hall and Jacob Tarasenko (from Bala Town), Sinclair Baddy-Dega, João Manoel, Cleberson Varane (CPL: Cleberson Victor Souza de Oliveira), Makara Choung, Nemanja Kruševac, André Ferreira, Lucas Serra, Sopheaktra Sean, Bruno Ernandes, Samnang Saveng, Mauricio (CPL: Maurício Barbosa Teixeira), Socheavila Phach, Nacha Choeun, Tetsuaki Misawa, Moussa Bakayoko, Josemar Agostinho, Nim Dav. For five of them the CPL birth date differs from the database's (day and month swapped or one off): Takara Masutani (CPL 2000-09-01), Sokry Ny (CPL 2001-09-07), Sokhay Chhom (CPL 2001-10-08), Ashnarvy Mustapha (CPL 2004-05-08), Umaru Samura (CPL 1998-11-08); the database's date is kept so they match.",
     "Nationalities: CPL registration nationality, except Manny Aguek (South Sudan, his national team; CPL Australia) and Mikhael Akatsuka (Japan per Wikipedia; CPL Brazil). Earlier research's Arnau Riera (1981) entry linked the wrong person; the Angkor Tiger goalkeeper is born 1997-12-27. Earlier entries for Atuheire Kipson and Chan Sarapich (Life) are dropped: neither is registered with Life for 2026/27.",
     "Cambodian League 2 is not in the database."
@@ -110,7 +110,7 @@
               "name": "Han Ty",
               "birth_date": "2007-08-31",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/han-ty",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -120,7 +120,7 @@
               "name": "Yang Phumin",
               "birth_date": "2004-01-22",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/yang-phumin",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -140,7 +140,7 @@
               "name": "Sou Menghong",
               "birth_date": "2007-03-27",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "height": 163,
               "sources": [
                 "https://cpl-cambodia.com/player/sou-menghong",
@@ -151,7 +151,7 @@
               "name": "Beth Samnang",
               "birth_date": "2007-10-06",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/beth-samnang",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -161,7 +161,7 @@
               "name": "Koy Noraksakada",
               "birth_date": "2001-01-01",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/koy-noraksakada",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -171,7 +171,7 @@
               "name": "Moth Sattya",
               "birth_date": "1998-09-11",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/moth-sattya",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -181,7 +181,7 @@
               "name": "Nu Chenmakara",
               "birth_date": "2002-05-01",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/nu-chenmakara",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -191,7 +191,7 @@
               "name": "Ruben Hoogenhout",
               "birth_date": "1999-02-09",
               "nationality": "Netherlands",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/ruben-hoogenhout",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -201,7 +201,7 @@
               "name": "Irfan Zulfić",
               "birth_date": "2000-04-10",
               "nationality": "Serbia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/zulfic-irfan",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -211,7 +211,7 @@
               "name": "Chanvibol Davit",
               "birth_date": "2004-04-24",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/chanvibol-davit",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -221,7 +221,7 @@
               "name": "Ly Sosea",
               "birth_date": "2006-04-13",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/ly-sosea",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -241,7 +241,7 @@
               "name": "Oung Kimsou",
               "birth_date": "2008-09-18",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/oung-kimsou",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -261,7 +261,7 @@
               "name": "Manny Aguek",
               "birth_date": "2000-08-02",
               "nationality": "South Sudan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/aguek-manyluak",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -271,7 +271,7 @@
               "name": "Mikhael Akatsuka",
               "birth_date": "2000-01-10",
               "nationality": "Japan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/mikhael-da-motta-akatsuka",
                 "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -310,7 +310,7 @@
               "name": "Em Chhumsideth",
               "birth_date": "2005-05-14",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/em-chhumsideth",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -320,7 +320,7 @@
               "name": "Oeun Dy",
               "birth_date": "2005-01-23",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/oeun-dy",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -340,7 +340,7 @@
               "name": "Ath Ontoch",
               "birth_date": "2002-02-01",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/ath-ontoch",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -350,7 +350,7 @@
               "name": "Chou Hav",
               "birth_date": "1999-07-04",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/chou-hav",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -360,7 +360,7 @@
               "name": "Koeut Meas",
               "birth_date": "2005-02-15",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/koeut-meas",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -380,7 +380,7 @@
               "name": "Kong Lyhour",
               "birth_date": "2003-08-05",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/kong-lyhour",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -390,7 +390,7 @@
               "name": "Sros Rayuth",
               "birth_date": "2007-07-06",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/sros-rayuth",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -400,7 +400,7 @@
               "name": "Huy Sophearak",
               "birth_date": "2004-08-04",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/huy-sophearak",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -420,7 +420,7 @@
               "name": "Lim Visal",
               "birth_date": "2005-06-17",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/lim-visal",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -430,7 +430,7 @@
               "name": "Touch Manoch",
               "birth_date": "2004-11-07",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/touch-manoch",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -440,7 +440,7 @@
               "name": "Soeng Sombo Rithy",
               "birth_date": "2007-02-06",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/soeng-sombo-rithy",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -450,7 +450,7 @@
               "name": "Hang Dalik",
               "birth_date": "2004-10-02",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/hang-dalik",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -460,7 +460,7 @@
               "name": "Sot Monyrothanak",
               "birth_date": "2006-09-28",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/sot-monyrothanak",
                 "https://en.wikipedia.org/wiki/Kirivong_Sok_Sen_Chey_F.C."
@@ -529,7 +529,7 @@
               "name": "Ouk Som Eng",
               "birth_date": "2002-01-18",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/ouk-som-eng",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -549,7 +549,7 @@
               "name": "Mean Vicheka",
               "birth_date": "2006-09-10",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/mean-vicheka",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -569,7 +569,7 @@
               "name": "Kour Sopheak",
               "birth_date": "2002-12-06",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/kour-sopheak",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -579,7 +579,7 @@
               "name": "Vann Vit",
               "birth_date": "2003-10-14",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/vann-vit",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -589,7 +589,7 @@
               "name": "Pok Roza",
               "birth_date": "2000-07-01",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/pok-roza",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -609,7 +609,7 @@
               "name": "Teath Kimheng",
               "birth_date": "2000-05-01",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/teath-kimheng",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -619,7 +619,7 @@
               "name": "Chan Meta",
               "birth_date": "2001-07-23",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/chan-meta",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -629,7 +629,7 @@
               "name": "Mon Soktikun",
               "birth_date": "2005-12-30",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/mon-soktikun",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -639,7 +639,7 @@
               "name": "Phem Taosinh",
               "birth_date": "2002-04-10",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/phem-taosinh",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -649,7 +649,7 @@
               "name": "David Malis",
               "birth_date": "2004-01-19",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/malis-david-sayoeunn",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -659,7 +659,7 @@
               "name": "Le Songpov",
               "birth_date": "2003-12-06",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/le-songpov",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -679,7 +679,7 @@
               "name": "Khem Langkhe",
               "birth_date": "2000-08-08",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/khem-lang-khe",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -699,7 +699,7 @@
               "name": "Kea Piseth",
               "birth_date": "2005-11-15",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/kea-piseth",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -719,7 +719,7 @@
               "name": "Nat Neth",
               "birth_date": "2005-04-09",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/nat-neth",
                 "https://en.wikipedia.org/wiki/Life_FC"
@@ -758,7 +758,7 @@
               "name": "In Khindaro",
               "birth_date": "2001-12-17",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/in-khindaro",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -768,7 +768,7 @@
               "name": "Chan Sanith",
               "birth_date": "2002-02-10",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/chan-sanith",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -778,7 +778,7 @@
               "name": "Sonn Thavisiv",
               "birth_date": "2006-07-02",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/sonn-thavisiv",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -788,7 +788,7 @@
               "name": "San Sovathe",
               "birth_date": "2003-04-09",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/san-sovathe",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -798,7 +798,7 @@
               "name": "Soun Savdy",
               "birth_date": "2005-03-19",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/soun-savdy",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -808,7 +808,7 @@
               "name": "Sdaeng Phanhasopheaktra",
               "birth_date": "2005-05-19",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/sdaeng-phanhasopheaktra",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -818,7 +818,7 @@
               "name": "Pedro Henrique",
               "birth_date": "2000-02-22",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/nunes-silva-pedro-henrique",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -828,7 +828,7 @@
               "name": "Vong Visal",
               "birth_date": "1998-10-30",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/vong-visal",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -838,7 +838,7 @@
               "name": "Lo Rasi",
               "birth_date": "2005-08-08",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/lo-rasi",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -858,7 +858,7 @@
               "name": "Charleston Silva",
               "birth_date": "1996-09-23",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/sivla-dos-santos-chrleston",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -878,7 +878,7 @@
               "name": "Phoa Theara",
               "birth_date": "2002-04-25",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/phoa-theara",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -898,7 +898,7 @@
               "name": "Khorn Narong",
               "birth_date": "2003-07-22",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/khorn-narong",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -908,7 +908,7 @@
               "name": "Kim Hyeon-su",
               "birth_date": "2004-07-17",
               "nationality": "Korea Republic",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/kim-hyeon-su",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -918,7 +918,7 @@
               "name": "Mon Rado",
               "birth_date": "2004-01-27",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/mon-rado",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -938,7 +938,7 @@
               "name": "Soeun Solido",
               "birth_date": "2008-01-14",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "height": 165,
               "sources": [
                 "https://cpl-cambodia.com/player/soeun-solido",
@@ -949,7 +949,7 @@
               "name": "Dy Pharunn",
               "birth_date": "2003-05-05",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/dy-pharunn",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -959,7 +959,7 @@
               "name": "Sitha Mathew",
               "birth_date": "2007-05-22",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/sitha-mathew",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -969,7 +969,7 @@
               "name": "San Bora",
               "birth_date": "2000-03-19",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/san-bora",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -979,7 +979,7 @@
               "name": "Thol Rithy",
               "birth_date": "2006-06-05",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/thol-rithy",
                 "https://en.wikipedia.org/wiki/MOI_Kompong_Dewa_FC"
@@ -1018,7 +1018,7 @@
               "name": "Vorn Phalla",
               "birth_date": "2004-06-07",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/vorn-phalla",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1028,7 +1028,7 @@
               "name": "Buth Ratha",
               "birth_date": "2003-10-10",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/buth-ratha",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1038,7 +1038,7 @@
               "name": "Naoki Takasu",
               "birth_date": "2001-12-04",
               "nationality": "Japan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/takasu-naoki",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1048,7 +1048,7 @@
               "name": "Nat Sangha",
               "birth_date": "2001-04-13",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/nat-sangha",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1058,7 +1058,7 @@
               "name": "Touch Soktey",
               "birth_date": "2004-10-03",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/touch-soktey",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1068,7 +1068,7 @@
               "name": "Chhun Mengleav",
               "birth_date": "2006-10-06",
               "nationality": "Cambodia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/chhun-mengleav",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1078,7 +1078,7 @@
               "name": "Srey Schylar No",
               "birth_date": "2005-02-19",
               "nationality": "United States",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://cpl-cambodia.com/player/srey-schylar-no",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1118,7 +1118,7 @@
               "name": "Chun Sinoeun",
               "birth_date": "2003-06-04",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/chun-sinoeun",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1128,7 +1128,7 @@
               "name": "Yim Kakada",
               "birth_date": "2007-07-06",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/yim-kakada",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1138,7 +1138,7 @@
               "name": "Chhoem Panhvorn",
               "birth_date": "2007-08-20",
               "nationality": "Cambodia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://cpl-cambodia.com/player/chhoem-panhvorn",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1178,7 +1178,7 @@
               "name": "Zen Saly",
               "birth_date": "2008-12-03",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/zen-saly",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1198,7 +1198,7 @@
               "name": "Sreng Sokea",
               "birth_date": "2007-03-01",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/sreng-sokea",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"
@@ -1208,7 +1208,7 @@
               "name": "Chhai Horhong",
               "birth_date": "2009-09-27",
               "nationality": "Cambodia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://cpl-cambodia.com/player/chhai-horhong",
                 "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"

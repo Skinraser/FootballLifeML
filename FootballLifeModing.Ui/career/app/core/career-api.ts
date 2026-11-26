@@ -58,6 +58,8 @@ import {
   StandingRow,
   Tactics,
   TransferRecord,
+  TransferCentreQuery,
+  TransferCentreView,
   TransferTarget,
   WorldCalendarView,
   WorldCompetitionView,
@@ -206,6 +208,7 @@ export class CareerApi {
   /** Asks a bidding club for more than it offered: it pays, it improves its bid, or it walks away. */
   counterOffer = (id: number, fee: number) => this.post<CounterResult>(`/offers/${id}/counter`, { fee });
   transfers = () => this.get<TransferRecord[]>('/transfers');
+  transferCentre = (q: TransferCentreQuery) => this.get<TransferCentreView>('/transfer-centre', { ...q });
   /** The players you have put up for sale, and what you want for them. */
   selling = () => this.get<SellingView>('/selling');
   listForTransfer = (playerId: number, asking?: number) =>

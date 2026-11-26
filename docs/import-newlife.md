@@ -89,7 +89,7 @@ competition's format and dates.
 1. **Small squads stay as they are.** The importer doesn't add players to any club. A club that's
    too small to play is flagged, and so is any league holding it, once that league gets a structure.
    It can still be fixed by hand in the database. Since then the career answers this at its own end: `CareerGame.FillThinSquads`
-brings youth through at every club under `MinSquad` (16) when a career starts, so a thin squad in
+brings youth through at every club under `MinSquad` (20) when a career starts, so a thin squad in
 the source no longer means a club that cannot field a side.
 2. **Big squads:** not decided yet. Until then, every player stays at his club exactly as the source has him.
 3. **Free agents:** all 262,484 are imported into the database as free agents, and nothing more.

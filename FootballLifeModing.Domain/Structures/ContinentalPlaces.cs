@@ -40,7 +40,7 @@ public static class BodyPlaces
     /// </summary>
     public static bool ByRank(BodyStructure b)
     {
-        var rows = b.Competitions.Where(c => c.Kind == "club").SelectMany(c => c.Entry.Rows).ToList();
+        var rows = b.Competitions.Where(c => c.Kind == "club").SelectMany(c => c.Entry.Rows.Where(r => r.Edition == null)).ToList();
         return rows.Any(r => r.Ranks.Count > 0) && !rows.Any(r => r.Members.Count > 0);
     }
 
@@ -57,7 +57,7 @@ public static class BodyPlaces
         {
             // an association that only gets some of its row's places (Liechtenstein: its cup winner)
             var only = c.Entry.Members.FirstOrDefault(m => string.Equals(m.Code, code, StringComparison.OrdinalIgnoreCase))?.Only;
-            foreach (var row in c.Entry.Rows)
+            foreach (var row in c.Entry.Rows.Where(r => r.Edition == null))
             {
                 if (!row.Members.Contains(code, StringComparer.OrdinalIgnoreCase))
                 {

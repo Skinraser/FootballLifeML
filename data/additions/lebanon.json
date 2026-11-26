@@ -8,7 +8,7 @@
     "Lebanese Second Division 2026-27: usual size 12 (12 registered in 2025-26 and the years before). The known line-up is 11: the eight clubs that stayed (Ahli Nabatieh, Irshad Chehim, Ittihad Haret Naameh, Rissala Toura, Hilal Nasr, Salam Zgharta, Shabab Baalbek; Chabab Ghazieh moved up), Bourj and Racing Beirut (relegated), and Ghad Afdal and Ijtimaii (promoted from the 2025-26 Third Division; Ghad Afdal won it). Chabab Ghazieh's Second Division place became free when it took Mabarra's place. I couldn't find whether the LFA filled it, nor the 2025-26 Third Division final table (its play-off third place) to pick a fill-in, so the league is left at 11 clubs. This needs a decision or a source.",
     "Out of the Second Division: Akhaa Ahli Aley and Tripoli (promoted), BFA Sporting (relegated in 2025-26) and Okhwa Kharayeb (withdrew before 2025-26 and was relegated). The Third Division isn't in the database.",
     "Squads: Ghad Afdal and Ijtimaii are added without players. No squad list was found for either (no Wikipedia squad, no soccer365 page, the LFA site is out of date). Al-Ittihad SC Haret (8 players) and Hilal Al-Nasser (14) also couldn't be topped up for the same reason.",
-    "Bourj (3 players) gets its Wikipedia squad as of 6 October 2026 (20 more players). Birth dates: exact where the database already has a Lebanese player of the same name (Hassan Hazime, Tarek Turkmani, Joseph Aoun, Mohammad Iskandar, Hussein Hawi, Ouday Chmouri, Issa Bazzi, Ali Reslan; moved on import), otherwise the approximate year 2000. Common names (Mohamad Hamdan, Ali Sabra) weren't matched. Positions follow Wikipedia's GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF).",
+    "Bourj (3 players) gets its Wikipedia squad as of 6 October 2026 (20 more players). Birth dates: exact where the database already has a Lebanese player of the same name (Hassan Hazime, Tarek Turkmani, Joseph Aoun, Mohammad Iskandar, Hussein Hawi, Ouday Chmouri, Issa Bazzi, Ali Reslan; moved on import), otherwise the approximate year 2000. Common names (Mohamad Hamdan, Ali Sabra) weren't matched. Positions follow Wikipedia's GK/DF/MF/FW groups: group-only players are written DF/MF/FW and spread across the squad by the game on import.",
     "2026-10-27: at the user's request, 54 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
   ],
   "leagues": [
@@ -589,7 +589,7 @@
               "name": "Hassan Fardos",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -598,7 +598,7 @@
               "name": "Mohamad Hamdan",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -607,7 +607,7 @@
               "name": "Ali Hareb",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -616,7 +616,7 @@
               "name": "Mohammad Fneich",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -625,7 +625,7 @@
               "name": "Abdallah Hijazi",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -634,7 +634,7 @@
               "name": "Issa Khreis",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -643,7 +643,7 @@
               "name": "Sami Maanaki",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -652,7 +652,7 @@
               "name": "Ahmad Hamad",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -661,7 +661,7 @@
               "name": "Tarek Turkmani",
               "birth_date": "2003-11-11",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -670,7 +670,7 @@
               "name": "Ali Reslan",
               "birth_date": "2006-12-27",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -679,7 +679,7 @@
               "name": "Elijess Ghanem",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -688,7 +688,7 @@
               "name": "Joseph Aoun",
               "birth_date": "2003-07-21",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -697,7 +697,7 @@
               "name": "Mohammad Iskandar",
               "birth_date": "2007-08-14",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -706,7 +706,7 @@
               "name": "Ali Sabra",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -715,7 +715,7 @@
               "name": "Mohammad Nasserdine",
               "birth_date": "2000",
               "nationality": "Lebanon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -724,7 +724,7 @@
               "name": "Hussein Hawi",
               "birth_date": "2003-09-24",
               "nationality": "Lebanon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -733,7 +733,7 @@
               "name": "Ouday Chmouri",
               "birth_date": "2005-01-12",
               "nationality": "Lebanon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]
@@ -742,7 +742,7 @@
               "name": "Issa Bazzi",
               "birth_date": "2000-12-18",
               "nationality": "Lebanon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bourj_FC"
               ]

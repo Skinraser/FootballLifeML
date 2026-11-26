@@ -299,6 +299,37 @@
       ],
       "port": 5205,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-calendar",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/1344d23e-7ff0-40a0-857a-c1ad00e75a6d/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/1344d23e-7ff0-40a0-857a-c1ad00e75a6d/scratchpad/app/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5209",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5209,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-tc",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-PvZtCV/34552a7b-d216-486a-a75f-e0aea60059b3/scratchpad/app/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5211",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5211,
+      "autoPort": false
     }
   ]
 }

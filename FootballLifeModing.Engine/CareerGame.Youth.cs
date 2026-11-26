@@ -20,8 +20,11 @@ namespace FootballLifeModing.Engine;
 // out its duels.
 public sealed partial class CareerGame
 {
-    /// <summary>No club takes the field with fewer than this, so there is a side and a bench of sorts.</summary>
-    public const int MinSquad = 16;
+    /// <summary>
+    /// The squad every club is filled to, at career start and each summer, and below which it sells
+    /// or lends nobody: a side, a bench and cover for injuries (twenty, the user's choice, 2026-11-26).
+    /// </summary>
+    public const int MinSquad = 20;
 
     /// <summary>The keepers no club is ever left with fewer than: one to play and one in case.</summary>
     public const int MinKeepers = 2;

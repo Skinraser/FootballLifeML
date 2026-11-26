@@ -14,7 +14,7 @@
     "CAF 2026/27: Champions League - TP Mazembe, FC Les Aigles du Congo. Confederation Cup - AS Maniema Union and DC Virunga (cup winner, a Ligue 2 club; beat Bazar Brothers, then out v Primeiro de Agosto 1-3 agg. in the 2nd preliminary round) (fecofa.cd 20 Jul 2026, ACP).",
     "COUPE DU CONGO: provincial/zonal eliminatories through the provincial leagues (e.g. LIFKIN in Kinshasa) during the season, then an 8-club final phase in one venue (2026: Stade Tata Raphaël, Kinshasa - quarter-finals 10-11 Jul, semi-finals 16 Jul, final 19 Jul 2026). The original calendar (Nov 2025) had the final phase in Apr-May. 2026 (60th edition) winner DC Virunga (Goma), 1-1 then 4-2 pens v AS Butras; 2025 winner AS Simba (Kolwezi). Winner -> CAF Confederation Cup. No 2026/27 cup dates published yet.",
     "SQUAD SOURCE: Sofascore 'current players' lists for each club (2026/27 Illicocash Ligue 1). Sofascore's team pages give names and position lines only; birth dates are on individual player pages, which could not be read in bulk. So, except where stated, birth_date is a YEAR set from the club's Sofascore squad average age (2026 minus the rounded average) - an approximation for every player, not a per-player age. Exact dates: Djo Issama Mpeko 1986-03-30 (Butras), Nidja Likoso 2002-03-01 (Étoile du Congo). Per-player years from GSA ages for Don Bosco's Aime Bakula, Ike Utshudi, Godet Masengo, Banks Mbungu Olongo, Dibundi Mwini and Simba's Jibi Bindanda. Blessing and Novakin show no average age; 2002 used (league typical).",
-    "POSITIONS: Sofascore lines mapped Defender->CB, Midfielder->CMF, Forward->CF, Goalkeeper->GK; players with no listed line -> CMF (placeholder). Exceptions: Mpeko RB (known right-back), Henry Usongi DMF (ACP calls him a ball-winning midfielder). Nationality is set to DR Congo for all Sofascore-only players (not published); a few may be foreign (e.g. Simba's Fatao Alhassani Dida, Gerard Wehunde, Florent Adoroti; Don Bosco's Suleman Shaibu; Céleste's James Wisdom; Sanga Balende's Guy Owe).",
+    "POSITIONS: Sofascore gives only lines (Goalkeeper->GK), so group-only players are written DF/MF/FW and spread across the squad by the game on import; players with no listed line -> MF. Exceptions: Mpeko RB (known right-back), Henry Usongi DMF (ACP calls him a ball-winning midfielder). Nationality is set to DR Congo for all Sofascore-only players (not published); a few may be foreign (e.g. Simba's Fatao Alhassani Dida, Gerard Wehunde, Florent Adoroti; Don Bosco's Suleman Shaibu; Céleste's James Wisdom; Sanga Balende's Guy Owe).",
     "DUPLICATES resolved: Sofascore lists five players under both Saint-Luc and Lubumbashi Sport with variant spellings (Paul Mata Engay/Engayi, Given Agozo/Agozo Mangila, Hevlor Mbuku/Mbuku Ngula, Andre Tuabanya/Tuabanya Mushipayi, Jonathan Lisumbu/Lisimu); they are put at Saint-Luc only (unconfirmed which club is current). Aslam Manzewa Mbaya (listed at Tanganyika and Ufalya) put at Tanganyika; Musema Musesa (New Jak and Ufalya) put at New Jak; Mazina Muhunga/Mahunga (Ufalya) and Chal Chitambal/Danny Chal Chitambala (Tanganyika) and Kandolo Kassongo/Kasongo (Étoile de Kivu) kept once. Jibi Bindanda removed from the earlier Sanga Balende additions: Sofascore now lists him at AS Simba.",
     "EARLIER ADDITIONS KEPT: the Sanga Balende (25) and Don Bosco (13) players from the 26 Oct 2026 file are kept as asked, but they come from Global Sports Archive squad pages, which accumulate every player ever recorded (Don Bosco's GSA list includes Joseph Kamwendo 40, Dirang Moloi 41; Sanga Balende's includes 40-year-olds) - many are probably not at the club now. None of them appears in the current Sofascore lists except Meschack Tshimanga (Don Bosco). Consider dropping them.",
     "Players were not checked against the database's existing players for these clubs; a name already in the database should be skipped on import.",
@@ -67,7 +67,7 @@
               "name": "Makonga Kaluba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -76,7 +76,7 @@
               "name": "Mbustro Mbumba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -85,7 +85,7 @@
               "name": "Muta Batondo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -94,7 +94,7 @@
               "name": "Basisilua Mombula",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -103,7 +103,7 @@
               "name": "Lardis Simpi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -112,7 +112,7 @@
               "name": "Mwamba Mpoyi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -121,7 +121,7 @@
               "name": "Moise Mpusa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -130,7 +130,7 @@
               "name": "Katende Kaniki",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -139,7 +139,7 @@
               "name": "Elebo Momboli",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -148,7 +148,7 @@
               "name": "Jose Okendembo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -157,7 +157,7 @@
               "name": "Ossete Bokuri",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -166,7 +166,7 @@
               "name": "Masamba Ilunga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -175,7 +175,7 @@
               "name": "Ifaso Ifunga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -184,7 +184,7 @@
               "name": "Kasongo Munani",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -193,7 +193,7 @@
               "name": "Mputu Dimuka",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -202,7 +202,7 @@
               "name": "Ngoma Manianga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -211,7 +211,7 @@
               "name": "Merveille Totokanii",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -220,7 +220,7 @@
               "name": "Bokanga Ndjoli",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-manika/1132513"
               ]
@@ -279,7 +279,7 @@
               "name": "Makuba Mongala",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -288,7 +288,7 @@
               "name": "Munanga Baraka",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -297,7 +297,7 @@
               "name": "Elombe Mole",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -306,7 +306,7 @@
               "name": "Kaneka Tshimanga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -315,7 +315,7 @@
               "name": "Victor Mbengele",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -324,7 +324,7 @@
               "name": "Onyumbe Okondakoy",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -333,7 +333,7 @@
               "name": "Profil Assani",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -342,7 +342,7 @@
               "name": "Nlandu Mewa",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -351,7 +351,7 @@
               "name": "Mulongo Mwema",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -360,7 +360,7 @@
               "name": "Seke Makanzu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -369,7 +369,7 @@
               "name": "Mwalaba Mulumba Mulumba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -378,7 +378,7 @@
               "name": "Mandombe Mulopo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -387,7 +387,7 @@
               "name": "Matemba Madilu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -396,7 +396,7 @@
               "name": "Junior Cyrille Mutwale",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -405,7 +405,7 @@
               "name": "Djassa Bongola",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -414,7 +414,7 @@
               "name": "Nsiku Lutambi",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -423,7 +423,7 @@
               "name": "Kwikwi Ngawu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -432,7 +432,7 @@
               "name": "Fele Nsanga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-brutas/1236092"
               ]
@@ -451,7 +451,7 @@
               "name": "Sudi Gondry Bibonge",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/blessing-fc/378134"
               ]
@@ -460,7 +460,7 @@
               "name": "Edicha Yuma",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/blessing-fc/378134"
               ]
@@ -469,7 +469,7 @@
               "name": "Anthony Kanda Kanda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/blessing-fc/378134",
                 "https://acp.cd/sports/linafoot-malole-et-blessing-se-quittent-dos-a-dos-1-1-en-groupe-a/"
@@ -479,7 +479,7 @@
               "name": "Ignace Wa Kalenga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/blessing-fc/378134"
               ]
@@ -508,7 +508,7 @@
               "name": "Sakata Mupene",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -517,7 +517,7 @@
               "name": "Israel Maboloko",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -526,7 +526,7 @@
               "name": "Mbuyu Kisweba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -535,7 +535,7 @@
               "name": "Guy Owe",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -544,7 +544,7 @@
               "name": "Nawej Fumbenu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -553,7 +553,7 @@
               "name": "Theo Kibonge",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -562,7 +562,7 @@
               "name": "Mukalayi Kipenge",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -571,7 +571,7 @@
               "name": "Zakis Ngoyi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -580,7 +580,7 @@
               "name": "Fabien Mukedi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -589,7 +589,7 @@
               "name": "Ndofusu Masinu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/sm-sanga-balende/191186"
               ]
@@ -625,7 +625,7 @@
               "name": "Hermans Muanda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -634,7 +634,7 @@
               "name": "Yves Bulu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -643,7 +643,7 @@
               "name": "Lisimo Ilonga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -652,7 +652,7 @@
               "name": "Mukeka Kabala",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -661,7 +661,7 @@
               "name": "Kino Mwelwa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -670,7 +670,7 @@
               "name": "Godet Masengo",
               "birth_date": "1995",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619",
                 "https://globalsportsarchive.com/en/soccer/athlete/godet-masengo/106432/"
@@ -680,7 +680,7 @@
               "name": "Eben Kalume",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -689,7 +689,7 @@
               "name": "Shekina Mbuya",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -698,7 +698,7 @@
               "name": "Ngalula Kamenga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -707,7 +707,7 @@
               "name": "Israel Kaowa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -716,7 +716,7 @@
               "name": "Cédrick Salumu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -725,7 +725,7 @@
               "name": "Samuel Mpono",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -734,7 +734,7 @@
               "name": "Kyembe Losambo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -743,7 +743,7 @@
               "name": "Marco Ngandu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -752,7 +752,7 @@
               "name": "Dibundi Mwini",
               "birth_date": "1996",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619",
                 "https://globalsportsarchive.com/en/soccer/athlete/mwini-dibundu/106439/"
@@ -762,7 +762,7 @@
               "name": "Antonio Georges",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -771,7 +771,7 @@
               "name": "Guerchom Kinama",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -780,7 +780,7 @@
               "name": "Vincent Mutemba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -789,7 +789,7 @@
               "name": "Justus Opetha",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -798,7 +798,7 @@
               "name": "Hugor Kapend",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -807,7 +807,7 @@
               "name": "Lutambi Salha",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -816,7 +816,7 @@
               "name": "Dilan Lumbu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -825,7 +825,7 @@
               "name": "Christian Ibwa Ise",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -834,7 +834,7 @@
               "name": "Lofete Bahoso",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -843,7 +843,7 @@
               "name": "Bonheur Monga",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -852,7 +852,7 @@
               "name": "Elvis Shuwa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -861,7 +861,7 @@
               "name": "Héritier Nday",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -870,7 +870,7 @@
               "name": "Joe Kalala",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -879,7 +879,7 @@
               "name": "David Bella",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -888,7 +888,7 @@
               "name": "Kalala Walteralda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -897,7 +897,7 @@
               "name": "Christian Kitala",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/cs-don-bosco/371619"
               ]
@@ -932,7 +932,7 @@
               "name": "John Lembe",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -941,7 +941,7 @@
               "name": "Dezy Mbomba",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -950,7 +950,7 @@
               "name": "Aristote Kasongo",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -959,7 +959,7 @@
               "name": "Jonathan Longement",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -968,7 +968,7 @@
               "name": "Given Agozo",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -977,7 +977,7 @@
               "name": "Hevlor Mbuku",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -986,7 +986,7 @@
               "name": "Aguy Botamba",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -995,7 +995,7 @@
               "name": "Falloux Bakuteka",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1004,7 +1004,7 @@
               "name": "Mohamed Mutshimba",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1013,7 +1013,7 @@
               "name": "Jonathan Loso",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1022,7 +1022,7 @@
               "name": "Arsene Ngoie Pongo",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1031,7 +1031,7 @@
               "name": "Nathan Tangala",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1040,7 +1040,7 @@
               "name": "Jody Mutombo",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1049,7 +1049,7 @@
               "name": "Jonathan Lisumbu",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1058,7 +1058,7 @@
               "name": "Mubalu Ndama",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1067,7 +1067,7 @@
               "name": "David Munongo",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1076,7 +1076,7 @@
               "name": "Andre Tuabanya",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1085,7 +1085,7 @@
               "name": "Steyard Libelu",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1094,7 +1094,7 @@
               "name": "Prince Balou",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1103,7 +1103,7 @@
               "name": "Costa Ntumba",
               "birth_date": "2000",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-saint-luc/1094522"
               ]
@@ -1120,7 +1120,7 @@
               "name": "Kasongo Burasa",
               "birth_date": "2004",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/lubumbashi-sport/380668"
               ]
@@ -1129,7 +1129,7 @@
               "name": "Josue Mokia Muzamba",
               "birth_date": "2004",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/lubumbashi-sport/380668"
               ]
@@ -1138,7 +1138,7 @@
               "name": "Chadrack Kanda",
               "birth_date": "2004",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/lubumbashi-sport/380668"
               ]
@@ -1147,7 +1147,7 @@
               "name": "Josue Bwalya Tshikanzu",
               "birth_date": "2004",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/lubumbashi-sport/380668"
               ]
@@ -1164,7 +1164,7 @@
               "name": "Florent Mbala",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1173,7 +1173,7 @@
               "name": "Malolo Ndomanueno",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1182,7 +1182,7 @@
               "name": "Njau Enkokulu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1191,7 +1191,7 @@
               "name": "Elie Kitobo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1200,7 +1200,7 @@
               "name": "Gevic Diatasilua",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1209,7 +1209,7 @@
               "name": "Mata Kimfuta",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1218,7 +1218,7 @@
               "name": "Muzombo Kabulo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1227,7 +1227,7 @@
               "name": "Ntambwe Kyakata",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1236,7 +1236,7 @@
               "name": "Dokuta Ngbanda",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1245,7 +1245,7 @@
               "name": "Mwalambwe Ngoy",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1254,7 +1254,7 @@
               "name": "Ngalu Kalenga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1263,7 +1263,7 @@
               "name": "Tshiyoyi Kadima",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-new-soger/1131230"
               ]
@@ -1298,7 +1298,7 @@
               "name": "Kabasele Kalonji",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1307,7 +1307,7 @@
               "name": "Patrick Mambwe",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1316,7 +1316,7 @@
               "name": "Guellor Ilunga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1325,7 +1325,7 @@
               "name": "Augustin Lomalisa",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1334,7 +1334,7 @@
               "name": "Bienvenue Mbuyi",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1343,7 +1343,7 @@
               "name": "Gerard Wehunde",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1352,7 +1352,7 @@
               "name": "Florent Adoroti",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1361,7 +1361,7 @@
               "name": "Teji Lutonadio",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1370,7 +1370,7 @@
               "name": "Emomo Eddy Ngoy",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1379,7 +1379,7 @@
               "name": "Ngoie Makasila",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1388,7 +1388,7 @@
               "name": "Milongo Albert",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1397,7 +1397,7 @@
               "name": "K Mambenga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1406,7 +1406,7 @@
               "name": "Amis Ribariba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1415,7 +1415,7 @@
               "name": "Clement Musans",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1424,7 +1424,7 @@
               "name": "Dazi Mukanda",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1433,7 +1433,7 @@
               "name": "Jonathan Kinkela",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1442,7 +1442,7 @@
               "name": "Kinda Kalombo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1451,7 +1451,7 @@
               "name": "Idriss Kamwanga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1460,7 +1460,7 @@
               "name": "Chadrack Nsungu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1469,7 +1469,7 @@
               "name": "Manase Bofaya",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1478,7 +1478,7 @@
               "name": "Wiguens Kalombo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1487,7 +1487,7 @@
               "name": "Franck Mutombo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1496,7 +1496,7 @@
               "name": "Makiese Nzuzi",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1505,7 +1505,7 @@
               "name": "Henock Umba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1514,7 +1514,7 @@
               "name": "Ruben Tshiyuka",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-simba/371664"
               ]
@@ -1549,7 +1549,7 @@
               "name": "L. Zongo Robert",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1558,7 +1558,7 @@
               "name": "Banze Twite Franckis",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1567,7 +1567,7 @@
               "name": "Bukasa Ilunga",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1576,7 +1576,7 @@
               "name": "Ilunga Nkapo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1585,7 +1585,7 @@
               "name": "Kasongo Djimbidi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1594,7 +1594,7 @@
               "name": "Jeremy Ngoy Kyungu",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1603,7 +1603,7 @@
               "name": "Kazadi Kabongo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1612,7 +1612,7 @@
               "name": "Alain Muzungu",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1621,7 +1621,7 @@
               "name": "Kabamba Tchanga Danny",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1630,7 +1630,7 @@
               "name": "Tshisengo Charly",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1639,7 +1639,7 @@
               "name": "Eben Ushuda",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1648,7 +1648,7 @@
               "name": "Aslam Manzewa Mbaya",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1657,7 +1657,7 @@
               "name": "Mutomb Raymond",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1666,7 +1666,7 @@
               "name": "Kasongo Kanowe",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1675,7 +1675,7 @@
               "name": "Guy Tambwe",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1684,7 +1684,7 @@
               "name": "Danny Chal Chitambala",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1693,7 +1693,7 @@
               "name": "Chris Ngoy Abudya",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141",
                 "https://actualite.cd/2026/10/20/ligue-1-tanganyika-reussit-son-entree-en-battant-blessing-kalemie"
@@ -1703,7 +1703,7 @@
               "name": "Itala Kapumba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141",
                 "https://actualite.cd/2026/10/20/ligue-1-tanganyika-reussit-son-entree-en-battant-blessing-kalemie"
@@ -1713,7 +1713,7 @@
               "name": "Joel Monga Ilunga",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1722,7 +1722,7 @@
               "name": "Fidel Muyumba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1731,7 +1731,7 @@
               "name": "Lisele Lisombo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1740,7 +1740,7 @@
               "name": "Katebe Lumumba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1749,7 +1749,7 @@
               "name": "Geremie Boko Lofembe",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1758,7 +1758,7 @@
               "name": "Boukanga Diboua",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1767,7 +1767,7 @@
               "name": "Mwakasu Nawej",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1776,7 +1776,7 @@
               "name": "Mambueni Kulebana",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-tanganyika/483141"
               ]
@@ -1810,7 +1810,7 @@
               "name": "Bienvenu Kabongo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/novakin-fc/1237572"
               ]
@@ -1819,7 +1819,7 @@
               "name": "Archippe Yamukandu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/novakin-fc/1237572"
               ]
@@ -1828,7 +1828,7 @@
               "name": "Hassan Biselele",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/novakin-fc/1237572",
                 "https://acp.cd/sports/linafoot-ligue-1-les-aigles-du-congo-dominent-novakin-2-1-en-groupe-b/"
@@ -1838,7 +1838,7 @@
               "name": "Mutatu Mbambi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/novakin-fc/1237572"
               ]
@@ -1867,7 +1867,7 @@
               "name": "Jonathan Etutu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1876,7 +1876,7 @@
               "name": "Johnny Adipepe",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1885,7 +1885,7 @@
               "name": "Nidja Likoso",
               "birth_date": "2002-03-01",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462",
                 "https://www.sofascore.com/football/player/nidja-likoso/2851516"
@@ -1895,7 +1895,7 @@
               "name": "Esivo Bobona",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1904,7 +1904,7 @@
               "name": "Dieu Iloko",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1913,7 +1913,7 @@
               "name": "David Ntumba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1922,7 +1922,7 @@
               "name": "Totala Ototala",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1931,7 +1931,7 @@
               "name": "Dieu Merci Kifala",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462",
                 "https://acp.cd/sports/linafoot-ligue-2-zone-est-letoile-du-kivu-simpose-sur-letoile-du-congo-3-1/"
@@ -1941,7 +1941,7 @@
               "name": "Arnold Batumbu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1950,7 +1950,7 @@
               "name": "Satala Saidi",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1959,7 +1959,7 @@
               "name": "Grego Bisabita",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1968,7 +1968,7 @@
               "name": "Kroos Basitolo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1977,7 +1977,7 @@
               "name": "Djamba Penengongo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1986,7 +1986,7 @@
               "name": "Liloko Lifoli",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -1995,7 +1995,7 @@
               "name": "Saleh Kifala",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/as-etoile-jaune/1244462"
               ]
@@ -2023,7 +2023,7 @@
               "name": "Cedric Mukoko",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2032,7 +2032,7 @@
               "name": "Jonathan Ndombasi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2041,7 +2041,7 @@
               "name": "Mathieu Mamba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2050,7 +2050,7 @@
               "name": "Audrey Iyembe",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2059,7 +2059,7 @@
               "name": "Isaac Wawina",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2068,7 +2068,7 @@
               "name": "Tita Kayitaku",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2077,7 +2077,7 @@
               "name": "Défi Tetila",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2086,7 +2086,7 @@
               "name": "Chancel Wantete",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2095,7 +2095,7 @@
               "name": "Jonathan Teuma",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2104,7 +2104,7 @@
               "name": "Rome Mboko",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-renaissance-du-congo/1094518"
               ]
@@ -2132,7 +2132,7 @@
               "name": "David Tshiyoyo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2141,7 +2141,7 @@
               "name": "Wilangi Kiwa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2150,7 +2150,7 @@
               "name": "Moise Miranda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2159,7 +2159,7 @@
               "name": "Christopher Mambote",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2168,7 +2168,7 @@
               "name": "Mardoche Luc",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2177,7 +2177,7 @@
               "name": "Kabamba Tshinkuku",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2186,7 +2186,7 @@
               "name": "Silva Tshitenge",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2195,7 +2195,7 @@
               "name": "Bisalu Matumona",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2204,7 +2204,7 @@
               "name": "Lucien Donat",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2213,7 +2213,7 @@
               "name": "Fabien Bayoma",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/dauphin-noir/371618"
               ]
@@ -2248,7 +2248,7 @@
               "name": "Mbanda Nsiona",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2257,7 +2257,7 @@
               "name": "Mukendi Kabongo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2266,7 +2266,7 @@
               "name": "Moyindo Tundu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2275,7 +2275,7 @@
               "name": "Edo Boyamba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2284,7 +2284,7 @@
               "name": "Mbiya Luyeye",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2293,7 +2293,7 @@
               "name": "Yala Ndomatezo",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2302,7 +2302,7 @@
               "name": "Moïse Kapenga",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2311,7 +2311,7 @@
               "name": "Elendo Lilongwe",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2320,7 +2320,7 @@
               "name": "Mananga Umba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2329,7 +2329,7 @@
               "name": "Souma Soumahili",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2351,7 +2351,7 @@
               "name": "Tumina Lomata",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2360,7 +2360,7 @@
               "name": "Kanams Lubengu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2369,7 +2369,7 @@
               "name": "Kuku Mbemba",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2378,7 +2378,7 @@
               "name": "Malungidi Panzu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649"
               ]
@@ -2387,7 +2387,7 @@
               "name": "Francis Mambu",
               "birth_date": "2001",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/etoile-de-kivu/393649",
                 "https://acp.cd/sports/linafoot-ligue-2-zone-est-letoile-du-kivu-simpose-sur-letoile-du-congo-3-1/"
@@ -2414,7 +2414,7 @@
               "name": "Prince Ndangi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2423,7 +2423,7 @@
               "name": "Chis Mitewu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2432,7 +2432,7 @@
               "name": "Josue Mahungu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2441,7 +2441,7 @@
               "name": "Moise Kashamba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2450,7 +2450,7 @@
               "name": "Mukulu Inini",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2459,7 +2459,7 @@
               "name": "Alois Sikatenda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2468,7 +2468,7 @@
               "name": "Credot Kalavanda",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2477,7 +2477,7 @@
               "name": "Patrick Kumande",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2486,7 +2486,7 @@
               "name": "Jonathan Mpeti",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2495,7 +2495,7 @@
               "name": "Depot Nguanza",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2504,7 +2504,7 @@
               "name": "Dieu Mutombo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2513,7 +2513,7 @@
               "name": "Josue Koswa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2522,7 +2522,7 @@
               "name": "Mitewu Kangulungu",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2531,7 +2531,7 @@
               "name": "Ismael Sangua",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2540,7 +2540,7 @@
               "name": "Prince Songi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2549,7 +2549,7 @@
               "name": "Exauce Bagala",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2558,7 +2558,7 @@
               "name": "Sefu Ngongo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/fc-mk-de-kinshasa/1094524"
               ]
@@ -2584,7 +2584,7 @@
               "name": "Isosi Wanzambi",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2593,7 +2593,7 @@
               "name": "Kamango Lifula",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2602,7 +2602,7 @@
               "name": "Musema Musesa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2611,7 +2611,7 @@
               "name": "Nkee Modwa",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2620,7 +2620,7 @@
               "name": "Mayaula Mbala",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2629,7 +2629,7 @@
               "name": "Mambandu Malombo",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2638,7 +2638,7 @@
               "name": "Badibanga Mwamba",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2647,7 +2647,7 @@
               "name": "Mutshaku Ngoy",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2656,7 +2656,7 @@
               "name": "Ngundu Mudia",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2665,7 +2665,7 @@
               "name": "Bolikangu Bompema",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2674,7 +2674,7 @@
               "name": "Mayamba Mabika",
               "birth_date": "2002",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/new-jak-fc/555245"
               ]
@@ -2709,7 +2709,7 @@
               "name": "Gedeon Kasanza",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2718,7 +2718,7 @@
               "name": "Junior Lombangi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2727,7 +2727,7 @@
               "name": "David Makwaka",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2736,7 +2736,7 @@
               "name": "Parfait Matadi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2745,7 +2745,7 @@
               "name": "Amos Mabaku",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2754,7 +2754,7 @@
               "name": "Nzanga Malamu",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2763,7 +2763,7 @@
               "name": "Kapela Ndongwisi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2772,7 +2772,7 @@
               "name": "Kasongo Kimvula",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2781,7 +2781,7 @@
               "name": "Jack Kambuyi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2790,7 +2790,7 @@
               "name": "Chadrack Lubanzadio",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2799,7 +2799,7 @@
               "name": "Kirongozi Lubaki",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2808,7 +2808,7 @@
               "name": "Mweba Junior",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2817,7 +2817,7 @@
               "name": "Parfait Kitombo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2826,7 +2826,7 @@
               "name": "Loic Engosso",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2835,7 +2835,7 @@
               "name": "Nakatala Mawete",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2844,7 +2844,7 @@
               "name": "Clement Maloba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2853,7 +2853,7 @@
               "name": "Moise Kaniki Pumba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2862,7 +2862,7 @@
               "name": "Musinga Kwamambu Rachidi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2871,7 +2871,7 @@
               "name": "Chris Molo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2880,7 +2880,7 @@
               "name": "Nsona Kinkela",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2889,7 +2889,7 @@
               "name": "Kasoma Tosane",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2898,7 +2898,7 @@
               "name": "Kasongo Maole",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2907,7 +2907,7 @@
               "name": "Saka Tulenga",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2916,7 +2916,7 @@
               "name": "Isaac Diendelayi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2925,7 +2925,7 @@
               "name": "Glody Mudikongo",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2934,7 +2934,7 @@
               "name": "James Wisdom",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/celeste-fc/462196"
               ]
@@ -2960,7 +2960,7 @@
               "name": "Mbele Ndombele",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -2969,7 +2969,7 @@
               "name": "Mokema Epakinza",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -2978,7 +2978,7 @@
               "name": "Furaha Mbale",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -2987,7 +2987,7 @@
               "name": "Mulumba Tshimbi Dimbwa",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -2996,7 +2996,7 @@
               "name": "Pembele Mpata",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3005,7 +3005,7 @@
               "name": "Moembe Kadima",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3014,7 +3014,7 @@
               "name": "Christian Mbomu Disasi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3023,7 +3023,7 @@
               "name": "Dimandja Emambulu",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3032,7 +3032,7 @@
               "name": "Nande Lingwangasa",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3041,7 +3041,7 @@
               "name": "Pululu Mbudi Azaria",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3050,7 +3050,7 @@
               "name": "Amisi Ramazani",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3059,7 +3059,7 @@
               "name": "Mazina Muhunga",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3068,7 +3068,7 @@
               "name": "Kiyambu Gessa",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3077,7 +3077,7 @@
               "name": "Masiala Muanda",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3086,7 +3086,7 @@
               "name": "Mukoso Langue",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3095,7 +3095,7 @@
               "name": "Ngeleka Musumbu",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3104,7 +3104,7 @@
               "name": "Nkanga Job Elombe",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3113,7 +3113,7 @@
               "name": "Heritier Bosamba",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3122,7 +3122,7 @@
               "name": "Joel Basadila",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3131,7 +3131,7 @@
               "name": "Bokilini Kola Christivi",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3140,7 +3140,7 @@
               "name": "Bekiki Ekeli Mandela",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3149,7 +3149,7 @@
               "name": "Katembo Leta Pepele",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3158,7 +3158,7 @@
               "name": "Kadiwaku Michee Michee",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3167,7 +3167,7 @@
               "name": "Mpeti Biongo Fido",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]
@@ -3176,7 +3176,7 @@
               "name": "Mavungu Lubongo Trésor",
               "birth_date": "2003",
               "nationality": "DR Congo",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.sofascore.com/football/team/af-anges-verts/555247"
               ]

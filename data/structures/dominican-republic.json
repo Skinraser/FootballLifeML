@@ -169,6 +169,15 @@
             "result": "winner"
           },
           "note": "the Copa Dominicana winner"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "CFU Club Shield: the best club not already in the Caribbean Cup"
         }
       ],
       "override": [],

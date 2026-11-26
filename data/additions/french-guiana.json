@@ -4,7 +4,7 @@
   "researched": "2026-11-25",
   "notes": [
     "French Guiana has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
-    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Players known only by their group (GK/DF/MF/FW in the Wikipedia squad lists) are written DF, MF or FW and spread across the squad by the game on import; players the database already has keep its position.",
     "Kayne Bonnevie is Guyana in the database, most likely French Guiana misread: he takes French Guiana.",
     "The November 2026 squad comes from an anonymous Wikipedia edit; only Donovan Léon's club was checked independently.",
     "Conflicting birth dates: Léon, Marmot, Vancaeyezeele, Vardin (see research)."
@@ -101,7 +101,7 @@
       "name": "Yohan Marmot",
       "birth_date": "1994-08-18",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -129,7 +129,7 @@
       "name": "Donovan Sini",
       "birth_date": "2003-04-20",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -156,7 +156,7 @@
       "name": "Mehdy François",
       "birth_date": "2005-08-01",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -195,7 +195,7 @@
       "name": "Anthony Menard",
       "birth_date": "1996-09-04",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -204,7 +204,7 @@
       "name": "Yorick Gaillou",
       "birth_date": "1988-05-27",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -213,7 +213,7 @@
       "name": "Franz Gaubert",
       "birth_date": "2000-02-03",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -222,7 +222,7 @@
       "name": "Jean-David Legrand",
       "birth_date": "1991-02-23",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -231,7 +231,7 @@
       "name": "Albert Ajaïso",
       "birth_date": "1986-11-14",
       "nationality": "French Guiana",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -249,7 +249,7 @@
       "name": "Zedan Charlec",
       "birth_date": "1999-12-08",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -276,7 +276,7 @@
       "name": "Marcio Andelmon",
       "birth_date": "2002-05-17",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -285,7 +285,7 @@
       "name": "Robinho Besini",
       "birth_date": "2005-03-28",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -294,7 +294,7 @@
       "name": "Guy Anakaba",
       "birth_date": "2006-01-23",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -343,7 +343,7 @@
       "name": "Dany Florentine",
       "birth_date": "2002-02-12",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -370,7 +370,7 @@
       "name": "Richardson Atchaliso",
       "birth_date": "2003-02-21",
       "nationality": "French Guiana",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -406,7 +406,7 @@
       "name": "Max Gourpil",
       "birth_date": "1992-10-05",
       "nationality": "French Guiana",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -415,7 +415,7 @@
       "name": "Armando Pinas",
       "birth_date": "1998-10-14",
       "nationality": "French Guiana",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -424,7 +424,7 @@
       "name": "Jean-Yves Monimofou",
       "birth_date": "2001-07-12",
       "nationality": "French Guiana",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
       ]
@@ -433,7 +433,7 @@
       "name": "Shaquille Dutard",
       "birth_date": "1996-09-21",
       "nationality": "French Guiana",
-      "position": "CF",
+      "position": "FW",
       "club": "Jeunesse Esch",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
@@ -453,7 +453,7 @@
       "name": "Arnold Abelinti",
       "birth_date": "1991-09-09",
       "nationality": "French Guiana",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/French_Guiana_national_football_team",
         "https://en.wikipedia.org/wiki/2023_CONCACAF_Gold_Cup_qualification"

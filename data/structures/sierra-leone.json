@@ -1,0 +1,206 @@
+{
+ "country": 85,
+ "name": "Sierra Leone",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-08-01",
+    "closes": "2026-10-31"
+   },
+   {
+    "opens": "2027-01-15",
+    "closes": "2027-02-15"
+   }
+  ],
+  "verify": [
+   "the 2026/27 Premier League kicked off on 10 October 2026; no end date published (2025/26 ran 8 November 2025 - 18 July 2026); transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "sle-1",
+   "name": "Sierra Leone Premier League",
+   "source": [
+    "Sierra Leonean Premier League"
+   ],
+   "level": 1,
+   "clubs": 16,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-10-10",
+    "last": "2027-06-27"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "16 clubs in 2026/27; the database has 13 until data/additions/sierra-leone.json is accepted (Diamond Stars FC, Western United FC and Waterloo FC; no squad was found for the last two, so they start with youth players), so until then the structure check reports the difference and the league plays the clubs it has",
+    "relegated Freetonians SLIFA was not restored with the league (its players are free agents)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom two go down)",
+    "match dates approximate"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "sle-cup",
+   "name": "Sierra Leone FA Cup",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-03-13",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-04-17",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-05-22",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-06-19",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r16",
+     "league": "sle-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "played here from the league's clubs, with byes; round dates approximate after the 2026 final (20 June, Bo)"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "sle-cup"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "Sierra Leone has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025/26",
+  "tables": [
+   {
+    "league": "sle-1",
+    "clubs": [
+     "Bo Rangers FC",
+     "Star Sport Academy",
+     "Bai Bureh Warriors FC",
+     "East End Lions FC",
+     "Old Edwardians",
+     "Ports Authority FC",
+     "Kamboi Eagles",
+     "Bhantal FC",
+     "Wilberforce Strikers",
+     "FC Kallon",
+     "Diamond Stars FC",
+     "Bullom Stars FC",
+     "Mighty Blackpool",
+     "Wusum Stars"
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "cup": "sle-cup",
+    "winner": "East End Lions FC",
+    "runner_up": "Mighty Blackpool"
+   }
+  ],
+  "verify": [
+   "RSSSF: Bo Rangers 64, Star Sport Academy 61, Bai Bureh 57, East End Lions 53, Old Edwardians 53, Ports Authority 49, Kamboi 45, Bhantal 43, Wilberforce 43, Kallon 43, Diamond Stars 42, Bullom 42, Blackpool 41, Wusum 41, Abacha City 39, Freetonians 38, Luawa 33, Freetown City 29 (the last four relegated, left out); Diamond Stars is matched once its addition is accepted",
+   "cup: FA Cup final 20 June 2026, Bo: East End Lions 1-0 Mighty Blackpool"
+  ]
+ }
+}

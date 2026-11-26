@@ -1,0 +1,58 @@
+{
+  "Benin": {
+    "2024/25": {
+      "table": ["Dadjè FC", "Coton FC", "US Cavaliers", "AS Dragons", "Espoir FC de Savalou", "Ayéma Football Club", "Loto-Popo Football Club", "AS Sobemap", "Dynamo FC d'Abomey", "USS Kraké", "Damissa Football Club", "ASVO", "Hodio Football Club", "JS Pobè FC", "Bani Gansé FC", "AS Cotonou", "Buffles du Borgou FC", "ASPAC", "Panthères FC de Djougou", "AS Police Républicaine", "Bèkè FC", "Adjidja FC", "AS Takunnin de Kandi", "Avrankou Omnisport", "Abeilles FC", "Sitatunga FC", "BOA de Gnanro Kperou FC", "Requins de l'Atlantique", "Dynamique FC", "JA Kétou", "Dynamo FC (Parakou)", "Aziza FC", "Réal Sport", "Etoiles Filantes Omnisports FC", "AS Tonnerre FC", "JS Ouidah"],
+      "points": [63, 60, 59, 55, 59, 55, 57, 54, 56, 51, 55, 50, 55, 49, 51, 46, 51, 45, 51, 41, 38, 40, 35, 36, 34, 35, 34, 34, 31, 29, 31, 22, 30, 19, 29, 0],
+      "source": "https://www.rsssf.org/tablesb/benin2025.html",
+      "note": "Two zones: A (18 clubs, 34 games) and B (18 clubs, 32 games). Zone winners met in a title play-off: Dadjè FC 1-1 Coton FC, Dadjè won 5-3 on penalties (18 Jun 2025, Grand-Popo). The table interleaves the zones by position (A1, B1, A2, B2, ...), with zone points. Zone A order: Dadjè, Cavaliers, Espoir, Loto-Popo, Dynamo Abomey, Damissa, Hodio, Bani Gansé, Buffles; Zone B order: Coton, Dragons, Ayéma, Sobemap, Kraké, ASVO, JS Pobè, AS Cotonou, ASPAC. Positions 10-17 of each zone (8 per zone) were relegated in the league reduction; AS Tonnerre (last in A) went to the 3rd level. JS Ouidah were expelled mid-season for fielding ineligible players, results annulled (27 pts at expulsion) and relegated to the 3rd level. Dadjè FC (Aplahoué) is not in the database."
+    },
+    "2023/24": {
+      "table": ["Coton FC", "Dadjè FC", "Loto-Popo Football Club", "Bani Gansé FC", "AS Dragons", "Dynamo FC d'Abomey", "Damissa Football Club", "ASPAC", "US Cavaliers", "Espoir FC de Savalou", "AS Sobemap", "AS Takunnin de Kandi", "AS Cotonou", "Ayéma Football Club", "JS Pobè FC", "Requins de l'Atlantique", "Buffles du Borgou FC", "JA Kétou", "Bèkè FC", "ASVO", "Hodio Football Club", "JS Ouidah", "AS Tonnerre FC", "Adjidja FC", "Panthères FC de Djougou", "Aïnonvi FC", "Dynamo FC (Parakou)", "Etoiles Filantes Omnisports FC", "Abeilles FC", "AS Police Républicaine", "Réal Sport", "Aziza FC", "Dynamique FC", "Avrankou Omnisport", "Soleil FC", "Djeffa FC"],
+      "points": [51, 47, 42, 39, 36, 33, 32, 31, 30, 30, 28, 26, 25, 24, 24, 20, 22, 21, 18, 18, 15, 15, 15, 14, 14, 13, 14, 12, 12, 11, 11, 11, 8, 10, 8, 9],
+      "source": "https://www.rsssf.org/tablesb/benin2024.html",
+      "note": "Four zones of 9 (18 rounds); top 4 of each zone to the Super Ligue Pro (16 clubs, 24 rounds, points not carried over), which decides the title: positions 1-16 are that table. Bottom 5 of each zone played the Ligue Pro Suite in two groups of 10 (zones A/B and C/D, 10 rounds); positions 17-36 interleave those two groups by position (A/B first), with play-off points only. Last of each group relegated: Soleil FC (A/B) and Djeffa FC (C/D). Champion Coton FC."
+    },
+    "2022/23": {
+      "table": ["Coton FC", "Loto-Popo Football Club", "Ayéma Football Club", "Dadjè FC", "Dynamo FC d'Abomey", "US Cavaliers", "ASVO", "Damissa Football Club", "JA Kétou", "ASPAC", "AS Cotonou", "AS Takunnin de Kandi", "Bani Gansé FC", "Requins de l'Atlantique", "Buffles du Borgou FC", "AS Dragons"],
+      "points": [53, 51, 39, 37, 34, 32, 31, 31, 31, 30, 29, 29, 28, 21, 21, 16],
+      "source": "https://www.rsssf.org/tablesb/benin2023.html",
+      "note": "36 clubs in four zones of 9 (16 rounds); top 4 of each zone to the Super Ligue Pro (16 clubs, 24 rounds) which decides the title. Only that 16-club table is given; the other 20 clubs played the Ligue Pro Suite in two groups of 10 (tables not retrieved). Relegated: Energie FC (Cotonou) and Sitatunga FC (Calavi), 10th in each Ligue Pro Suite group. Champion Coton FC."
+    }
+  },
+  "Gabon": {
+    "2024/25": {
+      "table": ["AS MangaSport", "Football Canon 105", "AS Stade Mandji", "Vautour Club Mangoungou", "AO Cercle Mbéri Sportif", "Lambaréné AC", "US d'Oyem", "Bouenguidi Sport", "US Bitam", "AS Dikaki", "Lozo Sport FC", "CF Mounana", "Centre Sportif de Bendjé"],
+      "points": [62, 40, 39, 38, 38, 33, 32, 31, 29, 27, 25, 18, 17],
+      "source": "https://rsssf.org/tablesg/gab2025.html",
+      "note": "National Foot 1 (LINAF), 13 clubs, double round-robin of 24 games, Nov 2024 - May 2025. Missile FC withdrew or was excluded before/during the season. Relegated: CF Mounana and Centre Sportif de Bendjé. Promoted for 2025/26: Stade Migovéen, Oyem AC, Ogooué FC. Also on fr.wikipedia.org/wiki/Championnat_du_Gabon_de_football_2024-2025 (same table)."
+    },
+    "2023/24": {
+      "table": [],
+      "points": [],
+      "source": "https://rsssf.org/tablesg/gabchamp.html",
+      "note": "Not held. RSSSF lists 2023/24 as 'not held' and Soccerway as 'no winner'; the start was postponed repeatedly (Mangasport suspended its first team in April 2024 because the league had still not started). Some sites list group fixtures (Group A/B) dated 20 Apr 2024, but no results or table exist. Nearest previous completed season is 2022 (see '2022')."
+    },
+    "2022/23": {
+      "table": ["AO Cercle Mbéri Sportif", "Centre Sportif de Bendjé", "AS MangaSport", "AS Stade Mandji", "CF Mounana", "Vautour Club Mangoungou", "Lambaréné AC", "Football Canon 105", "US Bitam", "AS Dikaki", "Bouenguidi Sport", "Missile FC", "US d'Oyem", "Lozo Sport FC"],
+      "points": [33, 27, 27, 25, 25, 24, 19, 19, 18, 16, 14, 13, 10, 7],
+      "source": "https://rsssf.org/tablesg/gab2023.html",
+      "note": "Abandoned: 14-club double round-robin suspended on 13 May 2023 after about 16 rounds for lack of state funding; no champion. Table at suspension (clubs had played 13-16 games). Lambaréné AC was renamed from AS Pélican during the season. Centre Sportif de Bendjé was chosen for the 2023/24 CAF Champions League."
+    },
+    "2022": {
+      "table": ["AS Stade Mandji", "AS MangaSport", "Lambaréné AC", "US Bitam", "Football Canon 105", "AS Dikaki", "Bouenguidi Sport", "US d'Oyem", "CF Mounana", "AO Cercle Mbéri Sportif", "Missile FC", "Lozo Sport FC", "Akanda FC", "Stade Migovéen"],
+      "points": [13, 9, 6, 5, 4, 3, 16, 16, 14, 14, 13, 11, 4, 3],
+      "source": "https://rsssf.org/tablesg/gab2022.html",
+      "note": "Calendar-year season (extra, since 2023/24 was not held). Two groups of 7 (single round-robin); top 3 of each to a 6-club championship play-off in Libreville. Positions 1-6 are the play-off table (play-off points); 7-14 are the non-qualifiers ranked by group points (12 games). Lambaréné AC played as AS Pélican. Relegated: Stade Migovéen (group A) and Akanda FC (group B). Champion AS Stade Mandji."
+    }
+  },
+  "continental": [
+    "2022-23 CAF Champions League: Coton FC (Benin) lost in the first round to ASEC Mimosas (CIV) 1-4 agg (1-2, 0-2); AS Stade Mandji (Gabon) lost in the first round to Plateau United (NGA) 2-3 agg (2-2 in Franceville, 0-1).",
+    "2022-23 CAF Confederation Cup: Buffles du Borgou FC (Benin) lost in the first round to FC Kallon (SLE) 0-4 agg (0-1, 0-3). No Gabonese entrant found.",
+    "2023-24 CAF Champions League: Coton FC lost in the first round to ASEC Mimosas 0-2 agg (0-0, 0-2); Centre Sportif de Bendjé (Gabon) lost in the first round to Bumamuru (BDI) 2-6 agg (1-1 in Franceville, 1-5).",
+    "2023-24 CAF Confederation Cup: Loto-Popo Football Club lost in the first round to FUS Rabat (MAR) 0-5 agg (0-3, 0-2). No Gabonese entrant found.",
+    "2024-25 CAF Champions League: Coton FC lost in the first round to AS Douanes (BFA) 1-1 agg on away goals (0-0, 1-1). No Gabonese entrant (no 2023/24 league).",
+    "2024-25 CAF Confederation Cup: Dadjè FC (Benin) beat El Kanemi Warriors (NGA) 3-2 agg (1-1, 2-1) in the first round, then lost in the second round to RS Berkane (MAR) 0-7 agg. No Gabonese entrant found.",
+    "2025-26 CAF Champions League: Dadjè FC lost in the first round to Al Ahli Tripoli (LBY) 0-1 agg (0-0, 0-1); AS MangaSport (Gabon) lost in the first round to Rahimo FC (BFA) 0-0 agg, 2-4 on penalties.",
+    "2025-26 CAF Confederation Cup: Coton FC beat Black Man Warrior (LBR) 4-1 agg (0-0, 4-1) in the first round, then lost in the second round to SC San Pédro (CIV) 1-4 agg; Football Canon 105 (Gabon) lost in the first round to ZESCO United (ZAM) 2-5 agg (2-0, 0-5)."
+  ]
+}

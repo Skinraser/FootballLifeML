@@ -1,0 +1,204 @@
+{
+  "country": 74,
+  "name": "Mauritania",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer-window dates approximate; the FFRIM calendar is published late"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mtn-1",
+      "name": "Super D1",
+      "source": [
+        "Mauritanian Super D1"
+      ],
+      "level": 1,
+      "clubs": 13,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-10",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real 2026/27 Super D1 has 14 clubs (double round robin, 26 matchdays, starting 10 October 2026, ending around late May/June 2027): FC Nouadhibou, FC Nzidane, AS Douanes, AS Pompiers, AF Nouakchott, Chemal FC, FC Tevragh Zeïna, Nouakchott King's, ASC SNIM, ASC Gendrim, ASCC Police, Kaédi FC, ASC Armée and ASC Kédia (promoted); AF Nouakchott, ASC Armée and ASC Kédia are not in the database",
+        "the database's Super D1 still holds FC Ksar and FC Inter de Nouakchott, relegated at the end of 2025/26; the game league keeps the database's 13 clubs as a double round robin",
+        "the Deuxième Division (Super D2, level 2) is not in the data, so the Super D1 is the whole pyramid and nobody goes down (the real league relegates the bottom two)",
+        "match dates approximate; the start date comes from fr.wikipedia's 2026-2027 season page"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "mtn-coupe",
+      "name": "Coupe du Président de la République",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "mtn-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup's last 16 (17-22 April 2026) mixed Super D1 and Super D2 clubs (e.g. AS Armée, Nouakchott Académie, LAR 9), which are not in the data, so the opening round has byes",
+        "round dates approximate, modelled on the 2025/26 edition: last 16 on 17-22 April, final on 15 May 2026 in Nouakchott"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "mtn-coupe"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mtn-1",
+        "clubs": [
+          "FC Nouadhibou",
+          "FC N'Zidane",
+          "AS Douanes Nouakchott",
+          "AS Pompier",
+          "Chemal FC",
+          "FC Tevragh Zeïna",
+          "Nouakchott Kings",
+          "ASC SNIM",
+          "ASC Gendrim",
+          "ASC Police Nouakchott",
+          "Kaédi FC",
+          "FC Ksar",
+          "FC Inter de Nouakchott"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mtn-coupe",
+        "winner": "AS Douanes Nouakchott",
+        "runner_up": "ASC Gendrim"
+      }
+    ],
+    "verify": [
+      "Table: fr.wikipedia 'Championnat de Mauritanie de football 2025-2026' final standings (FC Nouadhibou champions, 58 pts, 14th title). Left out: AF Nouakchott (5th, 39 pts), not in the database. Mapped: FC Nzidane = FC N'Zidane, AS Pompiers = AS Pompier, Nouakchott King's = Nouakchott Kings, ASCC Police = ASC Police Nouakchott, ASC Ksar = FC Ksar, FCI Nouakchott = FC Inter de Nouakchott (Ksar and Inter relegated).",
+      "Cup: final on 15 May 2026, AS Douanes 1-1 ASC Gendrim, Douanes won 3-2 on penalties (cridem.org, RSSSF). Both cridem and RSSSF label it the '2025' edition, though the draw for the last 16 (mauriweb, 16 April 2026) calls it the 'Coupe du Président 2026' and puts Douanes and Gendrim in it; taken as the 2025/26 season's cup - please check."
+    ]
+  }
+}

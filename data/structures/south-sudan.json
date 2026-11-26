@@ -1,0 +1,204 @@
+{
+ "country": 312,
+ "name": "South Sudan",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-07-01",
+    "closes": "2026-09-15"
+   },
+   {
+    "opens": "2027-01-15",
+    "closes": "2027-02-15"
+   }
+  ],
+  "verify": [
+   "the 2026/27 Premier League started on 22 August 2026; no end date is published (2025/26 ran 14 September 2025 - 17 May 2026); transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "ssd-1",
+   "name": "South Sudan Premier League",
+   "source": [
+    "South Sudanese Premier Division"
+   ],
+   "level": 1,
+   "clubs": 14,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-08-22",
+    "last": "2027-05-15"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "14 clubs in 2026/27; the database has 11 until data/additions/south-sudan.json is accepted (Munuki SC, Super Star FC and Salam FC Aweil; no squad was found for the last two, so they start with youth players), so until then the structure check reports the difference and the league plays the clubs it has",
+    "relegated Bentiu City SC and Lion Hunters FC were not restored with the league (their players are free agents)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom two go down)",
+    "match dates approximate"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "ssd-cup",
+   "name": "South Sudan National Cup",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-02-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-03-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-04-17",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-05-08",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r16",
+     "league": "ssd-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "played here from the league's clubs, with byes; round dates approximate after the 2026 final (9 May, Juba)"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "ssd-cup"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "South Sudan has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025/26",
+  "tables": [
+   {
+    "league": "ssd-1",
+    "clubs": [
+     "El-Merriekh SC Bentiu",
+     "Jamus SSCC",
+     "Malakia SC Juba",
+     "Al-Ghazala SC Wau",
+     "Holy Family FC",
+     "Kator FC",
+     "Atlabara FC Juba",
+     "Wajuma FC Aweil",
+     "Koryom FC",
+     "Olympic FC Renk",
+     "Salam FC Aweil",
+     "Al-Hilal FC Wau"
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "cup": "ssd-cup",
+    "winner": "El-Merriekh SC Bentiu",
+    "runner_up": "Al-Ghazala SC Wau"
+   }
+  ],
+  "verify": [
+   "RSSSF, 26 games: El-Merriekh 64, Jamus 61, Malakia 51, Al-Ghazala 49, Holy Family 48, Kator 45, Atlabara 37, Wajuma 32, Koryom 26, Olympic 26, Salam 25, Al-Hilal 21, Bentiu City 21 and Lion Hunters 12 (both relegated, left out); Sofascore names Jamus as holder, RSSSF and Eye Radio El-Merriekh",
+   "cup: final 9 May 2026, Juba: El-Merriekh Bentiu 2-1 Al-Ghazala Wau"
+  ]
+ }
+}

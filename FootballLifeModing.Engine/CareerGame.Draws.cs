@@ -171,6 +171,8 @@ public sealed partial class CareerGame
             // only once its league has played its last: the field is where the clubs finished
             if (Span(po, shift, weeks) is not { } span || day >= span.To) continue;
             if (!Settled(po.League.CompetitionId, season)) continue;
+            // a season the career never played (taken as it really ended) has no play-off to draw
+            if (!Playing(po.League.CompetitionId, season)) continue;
             for (var k = 0; k < po.Cup.Rounds.Count; k++)
             {
                 var round = po.Cup.Rounds[k];
@@ -202,6 +204,7 @@ public sealed partial class CareerGame
             var dates = title.Cup.Rounds.Select(r => RoundDate(r.Date, own)).Where(d => d != null).Select(d => d!.Value).ToList();
             if (dates.Count == 0 || day >= dates.Max()) continue;
             if (!Settled(title.League.CompetitionId, season, title.Tournament)) continue;
+            if (!Playing(title.League.CompetitionId, season)) continue;
             for (var k = 0; k < title.Cup.Rounds.Count; k++)
             {
                 var round = title.Cup.Rounds[k];

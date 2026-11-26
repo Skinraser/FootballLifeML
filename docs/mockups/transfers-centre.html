@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070a12; --panel: #131a2a; --panel-2: #0e1422; --panel-3: #1a2233;
+  --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --row-line: rgba(255,255,255,.05);
+  --hover: rgba(255,255,255,.04); --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+  --accent: #f5b83d; --accent-2: #ffcd63; --accent-ink: #1a1205; --accent-soft: rgba(245,184,61,.15); --accent-line: rgba(245,184,61,.45);
+  --good: #3dd9c1; --good-soft: rgba(61,217,193,.14); --info: #5aa9ff; --info-soft: rgba(90,169,255,.15);
+  --purple: #8b7cff; --purple-soft: rgba(139,124,255,.16); --danger: #ff5c6c;
+  --radius: 12px; --card-radius: 16px;
+  --card-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.35);
+  --card-face: linear-gradient(180deg, #131a2a 0%, #0e1422 100%);
+  --heading: 'Barlow Semi Condensed', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--body); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+h1, h2, h3, .num { font-family: var(--heading); }
+.eyebrow { font: 600 11px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+/* ---------- head ---------- */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+.head h1 { margin: 4px 0 0; font-size: 40px; font-weight: 800; letter-spacing: .01em; line-height: 1; }
+.head p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+.window { display: flex; gap: 10px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 600 12px var(--body); background: var(--hover); border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
+.pill.good { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.pill.gold { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(61,217,193,.2); }
+
+/* ---------- KPI strip ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: var(--card-radius); overflow: hidden; margin-bottom: 26px; box-shadow: var(--card-shadow); }
+.kpi { background: var(--panel-2); padding: 14px 18px; }
+.kpi .num { font-size: 28px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
+.kpi .sub { color: var(--faint); font-size: 12px; }
+.kpi .num.gold { color: var(--accent); }
+
+/* ---------- headline deals ---------- */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; }
+.sec-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.sec-head .hint { color: var(--faint); font-size: 12px; }
+.headlines { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: auto auto; gap: 14px; margin-bottom: 30px; }
+.deal { position: relative; overflow: hidden; border-radius: var(--card-radius); background: var(--card-face); box-shadow: var(--card-shadow); border: 1px solid var(--line); padding: 18px; cursor: pointer; transition: transform .15s, border-color .15s; }
+.deal:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.deal::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, var(--tint, rgba(90,169,255,.18)) 0%, transparent 60%); pointer-events: none; }
+.deal > * { position: relative; }
+.deal.hero { grid-row: span 2; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; min-height: 330px;
+  background: linear-gradient(160deg, #1c2440 0%, #10162a 55%, #0b1020 100%); border-color: var(--accent-line); }
+.deal.hero::after { content: attr(data-fee); position: absolute; right: -10px; bottom: -34px; font: 800 150px/1 var(--heading); color: rgba(245,184,61,.06); letter-spacing: -.02em; pointer-events: none; }
+.deal .rank { font: 800 13px var(--heading); color: var(--faint); letter-spacing: .1em; }
+.deal.hero .rank { color: var(--accent); }
+.deal .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { padding: 3px 9px; border-radius: 999px; font: 700 10.5px var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--hover); color: var(--muted); }
+.tag.gold { background: var(--accent); color: var(--accent-ink); }
+.tag.purple { background: var(--purple-soft); color: var(--purple); }
+.tag.info { background: var(--info-soft); color: var(--info); }
+.deal .who { margin-top: 10px; }
+.deal .name { font: 700 22px/1.1 var(--heading); }
+.deal.hero .name { font-size: 44px; font-weight: 800; letter-spacing: .005em; }
+.deal .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pos { display: inline-block; min-width: 34px; text-align: center; padding: 2px 6px; border-radius: 6px; font: 700 11px var(--heading); letter-spacing: .04em; }
+.pos.GK { background: rgba(245,184,61,.16); color: var(--accent-2); }
+.pos.DF { background: var(--info-soft); color: var(--info); }
+.pos.MF { background: var(--good-soft); color: var(--good); }
+.pos.FW { background: rgba(255,92,108,.15); color: #ff8c97; }
+.route { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.route .club { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.route .club span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 13px; }
+.route .club small { display: block; color: var(--faint); font-size: 11px; font-weight: 500; }
+.route .arrow { color: var(--accent); flex: none; }
+.deal.hero .route { margin-top: 22px; gap: 16px; }
+.deal.hero .route .club span { font-size: 16px; }
+.crest { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 11px var(--heading); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.4); }
+.deal.hero .crest { width: 52px; height: 52px; font-size: 17px; }
+.fee { margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fee .num { font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1; }
+.deal.hero .fee .num { font-size: 64px; }
+.fee .small { color: var(--faint); font-size: 12px; text-align: right; }
+.deal.hero .fee .small { font-size: 13px; }
+
+/* ---------- body: filters + table + side ---------- */
+.body { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+.card { background: var(--card-face); border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
+.filters { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.conf { display: flex; gap: 6px; flex-wrap: wrap; }
+.conf button { font: 700 13px var(--heading); letter-spacing: .05em; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+.conf button .c { font: 600 11px var(--body); color: var(--faint); }
+.conf button:hover { background: var(--hover); color: var(--text); }
+.conf button.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.conf button.on .c { color: rgba(26,18,5,.7); }
+.row2 { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.field { position: relative; }
+select, input[type=search] { font: 500 13px var(--body); color: var(--text); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 8px 12px; height: 38px; outline: none; }
+select { padding-right: 30px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%), linear-gradient(135deg, var(--faint) 50%, transparent 50%); background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; background-size: 5px 5px; background-repeat: no-repeat; min-width: 150px; }
+select:focus, input:focus { border-color: var(--accent-line); }
+input[type=search] { width: 220px; padding-left: 34px; }
+.field svg { position: absolute; left: 11px; top: 11px; color: var(--faint); }
+.seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 3px; height: 38px; }
+.seg button { border: 0; background: transparent; color: var(--muted); font: 600 12.5px var(--body); padding: 0 12px; border-radius: 9px; cursor: pointer; }
+.seg button.on { background: var(--panel-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; margin-left: auto; }
+.toggle i { width: 34px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: background .15s; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--faint); transition: all .15s; }
+.toggle.on i { background: var(--accent); }
+.toggle.on i::after { left: 17px; background: var(--accent-ink); }
+.active { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 0; }
+.active:empty { display: none; }
+.chipx { display: inline-flex; gap: 6px; align-items: center; padding: 3px 6px 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-2); font: 600 12px var(--body); }
+.chipx button { border: 0; background: rgba(0,0,0,.25); color: inherit; width: 18px; height: 18px; border-radius: 50%; cursor: pointer; line-height: 1; }
+.clear { border: 0; background: none; color: var(--faint); font: 600 12px var(--body); cursor: pointer; text-decoration: underline; }
+
+table { width: 100%; border-collapse: collapse; }
+thead th { text-align: left; font: 600 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 11px 12px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; user-select: none; }
+thead th.r, td.r { text-align: right; }
+thead th .s { opacity: .35; margin-left: 4px; }
+thead th.sorted { color: var(--accent); }
+thead th.sorted .s { opacity: 1; }
+tbody td { padding: 10px 12px; border-bottom: 1px solid var(--row-line); vertical-align: middle; }
+tbody tr { transition: background .1s; }
+tbody tr:hover { background: var(--hover); }
+tbody tr.yours { background: rgba(245,184,61,.07); box-shadow: inset 3px 0 0 var(--accent); }
+tr.day td { background: rgba(255,255,255,.015); color: var(--faint); font: 700 11px var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; }
+.pl { display: flex; align-items: center; gap: 10px; }
+.pl b { font: 700 15px var(--heading); letter-spacing: .01em; }
+.pl small { display: block; color: var(--faint); font-size: 11.5px; }
+.cl { display: flex; align-items: center; gap: 8px; }
+.cl .crest { width: 24px; height: 24px; font-size: 9px; }
+.cl span { font-weight: 600; font-size: 13px; }
+.cl small { display: block; color: var(--faint); font-size: 11px; }
+.arr { color: var(--faint); }
+.type { font: 700 10.5px var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.type.Transfer { background: var(--hover); color: var(--muted); }
+.type.Loan { background: var(--purple-soft); color: var(--purple); }
+.type.Free { background: var(--good-soft); color: var(--good); }
+.feecell { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.feecell .num { font-size: 17px; font-weight: 700; }
+.feecell .num.big { color: var(--accent); }
+.feecell .bar { width: 90px; height: 3px; border-radius: 2px; background: var(--panel-3); overflow: hidden; }
+.feecell .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-lip, #efa42a), var(--accent-2)); }
+.lvl { font: 700 16px var(--heading); }
+.lvl small { display: block; font: 500 10.5px var(--body); color: var(--faint); }
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; color: var(--faint); font-size: 12.5px; }
+.pager { display: flex; gap: 4px; }
+.pager button { min-width: 32px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font: 600 12px var(--body); cursor: pointer; }
+.pager button.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.pager button:disabled { opacity: .35; cursor: default; }
+.empty { padding: 50px 20px; text-align: center; color: var(--faint); }
+
+/* ---------- side ---------- */
+.side { display: grid; gap: 14px; }
+.side .card { padding: 16px; }
+.side h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.side h3 small { font: 500 11.5px var(--body); color: var(--faint); }
+.bars { display: grid; gap: 9px; }
+.bars .b { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12.5px; }
+.bars .b span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bars .b .num { font-size: 14px; font-weight: 700; }
+.bars .b .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--panel-3); overflow: hidden; }
+.bars .b .track i { display: block; height: 100%; border-radius: 3px; background: var(--info); }
+.bars .b:first-child .track i { background: var(--accent); }
+.net { display: grid; gap: 8px; }
+.net .n { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+.net .n .crest { width: 22px; height: 22px; font-size: 8px; }
+.net .n span { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net .n .num { font-size: 15px; font-weight: 700; }
+.net .n .num.neg { color: #ff8c97; }
+.net .n .num.pos { color: var(--good); }
+.mix { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin-bottom: 10px; }
+.mix i { display: block; height: 100%; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+
+@media (max-width: 1080px) {
+  .body { grid-template-columns: 1fr; }
+  .side { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .headlines { grid-template-columns: 1fr 1fr; }
+  .deal.hero { grid-column: 1 / -1; grid-row: auto; min-height: 280px; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 18px 16px 40px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .headlines { grid-template-columns: 1fr; }
+  .deal.hero .name { font-size: 34px; }
+  .deal.hero .fee .num { font-size: 48px; }
+  .tablewrap { overflow-x: auto; }
+  table { min-width: 760px; }
+  input[type=search] { width: 100%; }
+  .field.search { flex: 1 1 100%; }
+  .toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">World · Summer window 2027</div>
+      <h1>Transfer Centre</h1>
+      <p>Every deal done around the world this window. Narrow it to a confederation, a country or a league.</p>
+    </div>
+    <div class="window">
+      <span class="pill good"><span class="dot"></span>Window open · 23 days left</span>
+      <span class="pill">Season 2027/28</span>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sec-head">
+    <h2>Headline deals</h2>
+    <span class="hint" id="hl-hint">The five biggest fees in your selection</span>
+  </div>
+  <div class="headlines" id="headlines"></div>
+
+  <div class="body">
+    <div class="card">
+      <div class="filters">
+        <div class="conf" id="conf"></div>
+        <div class="row2">
+          <div class="field"><select id="country"></select></div>
+          <div class="field"><select id="league"></select></div>
+          <div class="seg" id="type">
+            <button data-v="all" class="on">All</button><button data-v="Transfer">Transfers</button><button data-v="Loan">Loans</button><button data-v="Free">Free</button>
+          </div>
+          <div class="field"><select id="pos">
+            <option value="">All positions</option><option>GK</option><option>DF</option><option>MF</option><option>FW</option>
+          </select></div>
+          <div class="field search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" placeholder="Player or club">
+          </div>
+          <label class="toggle" id="mine"><i></i>Only my club</label>
+        </div>
+        <div class="active" id="active"></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="foot"><span id="count"></span><div class="pager" id="pager"></div></div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h3>Spending by league <small id="spend-scope">World</small></h3>
+        <div class="bars" id="leagues"></div>
+      </div>
+      <div class="card">
+        <h3>Net spend <small>top clubs</small></h3>
+        <div class="net" id="net"></div>
+      </div>
+      <div class="card">
+        <h3>Deal mix</h3>
+        <div class="mix" id="mix"></div>
+        <div class="legend" id="mixlegend"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------- sample world
+const MY_CLUB = 'VfB Stuttgart';
+const CONFS = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC'];
+const WORLD = [
+  { conf: 'UEFA', country: 'England', league: 'Premier League', clubs: [['Arsenal','#db0007'],['Chelsea','#034694'],['Liverpool','#c8102e'],['Manchester City','#6cabdd'],['Manchester United','#da291c'],['Tottenham Hotspur','#132257'],['Newcastle United','#241f20'],['Aston Villa','#670e36']] },
+  { conf: 'UEFA', country: 'England', league: 'Championship', clubs: [['Leeds United','#1d428a'],['Norwich City','#00a650'],['Middlesbrough','#e11b22']] },
+  { conf: 'UEFA', country: 'Spain', league: 'LaLiga', clubs: [['Real Madrid','#febe10'],['FC Barcelona','#a50044'],['Atlético Madrid','#cb3524'],['Sevilla','#d4021d'],['Villarreal','#ffe667'],['Real Sociedad','#0067b1']] },
+  { conf: 'UEFA', country: 'Germany', league: 'Bundesliga', clubs: [['Bayern München','#dc052d'],['Borussia Dortmund','#fde100'],['Bayer Leverkusen','#e32221'],['RB Leipzig','#dd0741'],['VfB Stuttgart','#e32219'],['Eintracht Frankfurt','#000000']] },
+  { conf: 'UEFA', country: 'Italy', league: 'Serie A', clubs: [['Inter','#0068a8'],['AC Milan','#fb090b'],['Juventus','#1a1a1a'],['Napoli','#12a0d7'],['AS Roma','#8e1f2f'],['Atalanta','#1e71b8']] },
+  { conf: 'UEFA', country: 'France', league: 'Ligue 1', clubs: [['Paris Saint-Germain','#004170'],['Olympique de Marseille','#2faee0'],['Olympique Lyonnais','#da0812'],['AS Monaco','#e51b22'],['LOSC Lille','#e01e13']] },
+  { conf: 'UEFA', country: 'Portugal', league: 'Liga Portugal', clubs: [['Benfica','#e83030'],['FC Porto','#00428c'],['Sporting CP','#008057'],['SC Braga','#dc0a14']] },
+  { conf: 'UEFA', country: 'Netherlands', league: 'Eredivisie', clubs: [['Ajax','#d2122e'],['PSV','#ed1c24'],['Feyenoord','#e30613'],['AZ','#d71920']] },
+  { conf: 'CONMEBOL', country: 'Brazil', league: 'Série A', clubs: [['Flamengo','#c52613'],['Palmeiras','#006437'],['São Paulo','#fe0000'],['Botafogo','#2a2a2a'],['Fluminense','#870a28']] },
+  { conf: 'CONMEBOL', country: 'Argentina', league: 'Liga Profesional', clubs: [['River Plate','#eb1c24'],['Boca Juniors','#103f79'],['Racing Club','#5fb3e5'],['Independiente','#e2001a']] },
+  { conf: 'CONMEBOL', country: 'Uruguay', league: 'Primera División', clubs: [['Peñarol','#f2c400'],['Nacional','#0b2d6b']] },
+  { conf: 'CONCACAF', country: 'USA', league: 'MLS', clubs: [['Inter Miami','#f7b5cd'],['LA Galaxy','#00245d'],['LAFC','#c39e6d'],['Seattle Sounders','#5d9741']] },
+  { conf: 'CONCACAF', country: 'Mexico', league: 'Liga MX', clubs: [['Club América','#ffd200'],['CF Monterrey','#00205b'],['Tigres UANL','#fdb913'],['Chivas','#cd1041']] },
+  { conf: 'CAF', country: 'Egypt', league: 'Premier League (EGY)', clubs: [['Al Ahly','#c8102e'],['Zamalek','#d1d3d4'],['Pyramids FC','#1b3a6b']] },
+  { conf: 'CAF', country: 'Morocco', league: 'Botola Pro', clubs: [['Wydad AC','#d71920'],['Raja CA','#00843d']] },
+  { conf: 'CAF', country: 'South Africa', league: 'Premiership (RSA)', clubs: [['Mamelodi Sundowns','#ffd100'],['Orlando Pirates','#111111'],['Kaizer Chiefs','#ffcb05']] },
+  { conf: 'AFC', country: 'Saudi Arabia', league: 'Saudi Pro League', clubs: [['Al-Hilal','#1d4ea0'],['Al-Nassr','#fcd116'],['Al-Ittihad','#f2c200'],['Al-Ahli','#00843d']] },
+  { conf: 'AFC', country: 'Japan', league: 'J1 League', clubs: [['Kawasaki Frontale','#1fa1d9'],['Yokohama F. Marinos','#00489d'],['Urawa Reds','#e60012']] },
+  { conf: 'AFC', country: 'Korea Republic', league: 'K League 1', clubs: [['Ulsan HD','#004a9c'],['Jeonbuk Motors','#00754a']] },
+];
+const CLUBS = WORLD.flatMap(l => l.clubs.map(([name, colour]) => ({ name, colour, league: l.league, country: l.country, conf: l.conf, rich: richness(l.league) })));
+function richness(lg) { return ({ 'Premier League': 1, 'LaLiga': .8, 'Bundesliga': .75, 'Serie A': .72, 'Ligue 1': .6, 'Saudi Pro League': .7, 'Liga Portugal': .4, 'Eredivisie': .35, 'Série A': .35, 'MLS': .3, 'Liga MX': .25, 'Championship': .3 })[lg] ?? .12; }
+
+const FIRST = ['Lucas','Mateo','Kenan','Rayan','Joël','Ibrahim','Tomás','Nico','Elias','Yuki','Kofi','Andrei','Luka','Désiré','Hamza','Enzo','Santiago','Jonas','Mikel','Oumar','Gonzalo','Kai','Jan','Ryo','Amadou','Florian','Bryan','Victor','Rafael','Malik'];
+const LAST = ['Okafor','Martínez','Varga','Haddad','Schäfer','Mendes','Kovačić','Dembélé','Silva','Tanaka','Mensah','Rossi','Lindqvist','Diallo','Fernández','Moreau','Kim','Wójcik','Ouattara','Hernández','Kruger','Bakker','Sánchez','Nakamura','Traoré','Zubimendi','Costa','Petrović','El Idrissi','Albers'];
+const POS = ['GK','DF','DF','DF','MF','MF','MF','FW','FW'];
+
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+function pickClub(bias) { // richer clubs buy more and pay more
+  for (;;) { const c = pick(CLUBS); if (rnd() < (bias ? c.rich + .1 : 1.1 - c.rich)) return c; }
+}
+const DEALS = [];
+for (let i = 0; i < 220; i++) {
+  const to = pickClub(true); let from = pickClub(false); if (from === to) from = pick(CLUBS);
+  const age = 17 + Math.floor(rnd() * 16);
+  const typeRoll = rnd(); const type = age > 30 && typeRoll < .55 ? 'Free' : typeRoll < .18 ? 'Loan' : typeRoll < .3 ? 'Free' : 'Transfer';
+  const level = Math.round(55 + rnd() * 25 + to.rich * 10);
+  const base = Math.pow(Math.max(0, level - 58) / 32, 3) * 70 * (.5 + to.rich) * (age < 24 ? 1.35 : age > 29 ? .55 : 1);
+  const fee = type === 'Transfer' ? Math.max(.2, Math.round(base * (.7 + rnd() * .6) * 10) / 10) : type === 'Loan' ? (rnd() < .4 ? Math.round(base * .08 * 10) / 10 : 0) : 0;
+  const d = new Date(2027, 6, 1 + Math.floor(rnd() * 39));
+  DEALS.push({ id: i, player: pick(FIRST) + ' ' + pick(LAST), pos: pick(POS), age, level, nat: pick(WORLD).country, from, to, type, fee, date: d, value: Math.round(base * 10) / 10 });
+}
+// one hand-placed record so the hero has something to say
+Object.assign(DEALS[0], { player: 'Rayan Haddad', pos: 'FW', age: 21, level: 86, fee: 138.5, value: 112, type: 'Transfer', from: CLUBS.find(c => c.name === 'Benfica'), to: CLUBS.find(c => c.name === 'Real Madrid'), date: new Date(2027, 7, 3), nat: 'Morocco' });
+Object.assign(DEALS[1], { player: 'Kenan Varga', pos: 'MF', age: 23, level: 81, fee: 42, value: 38, type: 'Transfer', from: CLUBS.find(c => c.name === 'Ajax'), to: CLUBS.find(c => c.name === MY_CLUB), date: new Date(2027, 6, 14) });
+// club records: the biggest fee a buyer has paid
+const RECORD = {}; DEALS.forEach(d => { if (d.type !== 'Loan' && (!RECORD[d.to.name] || d.fee > RECORD[d.to.name].fee)) RECORD[d.to.name] = d; });
+const LEAGUE_RECORD = {}; DEALS.forEach(d => { if (!LEAGUE_RECORD[d.to.league] || d.fee > LEAGUE_RECORD[d.to.league].fee) LEAGUE_RECORD[d.to.league] = d; });
+
+// ---------------------------------------------------------------- state
+const S = { conf: 'all', country: '', league: '', type: 'all', pos: '', q: '', mine: false, sort: 'fee', dir: -1, page: 1 };
+const PER = 14;
+const $ = id => document.getElementById(id);
+const money = m => m >= 1000 ? "€" + (m / 1000).toFixed(2) + "bn" : m >= 1 ? '€' + (m >= 100 ? m.toFixed(0) : m.toFixed(1).replace(/\.0$/, '')) + 'm' : m > 0 ? '€' + Math.round(m * 1000) + 'k' : '—';
+const initials = n => n.replace(/^(FC|AC|AS|SC|CF|RB|VfB|LOSC|Club|Al-|Real)\s?/i, '').split(/[\s-]/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const crest = c => `<span class="crest" style="background:linear-gradient(145deg, ${c.colour}, ${shade(c.colour)})">${initials(c.name)}</span>`;
+function shade(hex) { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.round(v * .45)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+const fmtDate = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const involves = (d, f) => f(d.from) || f(d.to);
+
+function inScope(d) {
+  if (S.conf !== 'all' && !involves(d, c => c.conf === S.conf)) return false;
+  if (S.country && !involves(d, c => c.country === S.country)) return false;
+  if (S.league && !involves(d, c => c.league === S.league)) return false;
+  return true;
+}
+function filtered() {
+  const q = S.q.trim().toLowerCase();
+  return DEALS.filter(d => inScope(d)
+    && (S.type === 'all' || d.type === S.type)
+    && (!S.pos || d.pos === S.pos)
+    && (!S.mine || d.from.name === MY_CLUB || d.to.name === MY_CLUB)
+    && (!q || d.player.toLowerCase().includes(q) || d.from.name.toLowerCase().includes(q) || d.to.name.toLowerCase().includes(q)));
+}
+
+// ---------------------------------------------------------------- filters
+function renderConf() {
+  const count = c => DEALS.filter(d => c === 'all' || involves(d, x => x.conf === c)).length;
+  $('conf').innerHTML = ['all', ...CONFS].map(c => `<button data-c="${c}" class="${S.conf === c ? 'on' : ''}">${c === 'all' ? 'WORLD' : c}<span class="c">${count(c)}</span></button>`).join('');
+}
+function renderSelects() {
+  const ws = WORLD.filter(l => S.conf === 'all' || l.conf === S.conf);
+  const countries = [...new Set(ws.map(l => l.country))].sort();
+  $('country').innerHTML = `<option value="">${S.conf === 'all' ? 'All countries' : 'All of ' + S.conf}</option>` + countries.map(c => `<option ${c === S.country ? 'selected' : ''}>${c}</option>`).join('');
+  const leagues = ws.filter(l => !S.country || l.country === S.country).map(l => l.league);
+  $('league').innerHTML = `<option value="">All leagues</option>` + leagues.map(l => `<option ${l === S.league ? 'selected' : ''}>${l}</option>`).join('');
+  $('league').disabled = leagues.length < 2 && !S.league;
+}
+function renderActive() {
+  const chips = [];
+  if (S.conf !== 'all') chips.push(['conf', S.conf]);
+  if (S.country) chips.push(['country', S.country]);
+  if (S.league) chips.push(['league', S.league]);
+  if (S.type !== 'all') chips.push(['type', S.type === 'Free' ? 'Free transfers' : S.type + 's']);
+  if (S.pos) chips.push(['pos', S.pos]);
+  if (S.q) chips.push(['q', '“' + S.q + '”']);
+  if (S.mine) chips.push(['mine', MY_CLUB]);
+  $('active').innerHTML = chips.length ? chips.map(([k, v]) => `<span class="chipx">${v}<button data-k="${k}" aria-label="Remove">×</button></span>`).join('') + `<button class="clear" id="clearall">Clear all</button>` : '';
+}
+
+// ---------------------------------------------------------------- KPIs + headline deals
+function renderTop() {
+  const ds = DEALS.filter(inScope);
+  const paid = ds.filter(d => d.type === 'Transfer');
+  const total = paid.reduce((a, d) => a + d.fee, 0);
+  const rec = ds.reduce((a, d) => d.fee > (a?.fee ?? -1) ? d : a, null);
+  const scope = S.league || S.country || (S.conf === 'all' ? 'the world' : S.conf);
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="eyebrow">Spent in ${scope}</div><div class="num gold">${money(total)}</div><div class="sub">${paid.length} paid transfers</div></div>
+    <div class="kpi"><div class="eyebrow">Deals done</div><div class="num">${ds.length}</div><div class="sub">${ds.filter(d => d.type === 'Loan').length} loans · ${ds.filter(d => d.type === 'Free').length} free</div></div>
+    <div class="kpi"><div class="eyebrow">Average fee</div><div class="num">${money(paid.length ? total / paid.length : 0)}</div><div class="sub">across paid transfers</div></div>
+    <div class="kpi"><div class="eyebrow">Record this window</div><div class="num">${rec ? money(rec.fee) : '—'}</div><div class="sub">${rec ? rec.player + ' → ' + rec.to.name : ''}</div></div>`;
+
+  const top = [...ds].sort((a, b) => b.fee - a.fee).slice(0, 5);
+  $('hl-hint').textContent = `The five biggest fees in ${scope}`;
+  const tints = ['rgba(245,184,61,.22)', 'rgba(90,169,255,.2)', 'rgba(139,124,255,.2)', 'rgba(61,217,193,.18)', 'rgba(255,92,108,.18)'];
+  $('headlines').innerHTML = top.map((d, i) => {
+    const tags = [];
+    if (LEAGUE_RECORD[d.to.league] === d) tags.push(`<span class="tag gold">${d.to.league} record</span>`);
+    else if (RECORD[d.to.name] === d) tags.push(`<span class="tag gold">Club record</span>`);
+    if (d.from.conf !== d.to.conf) tags.push(`<span class="tag info">${d.from.conf} → ${d.to.conf}</span>`);
+    if (d.age <= 21) tags.push(`<span class="tag purple">Wonderkid</span>`);
+    if (d.to.name === MY_CLUB || d.from.name === MY_CLUB) tags.push(`<span class="tag gold">Your club</span>`);
+    const vs = d.value ? Math.round((d.fee / Math.max(d.value, .1) - 1) * 100) : 0;
+    return `<div class="deal ${i === 0 ? 'hero' : ''}" style="--tint:${tints[i]}" data-fee="${money(d.fee)}">
+      <div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="rank">#${i + 1}${i === 0 ? ' · BIGGEST DEAL' : ''}</span><div class="tags">${tags.slice(0, i === 0 ? 4 : 2).join('')}</div></div>
+        <div class="who"><div class="name">${d.player}</div>
+          <div class="meta"><span class="pos ${d.pos}">${d.pos}</span>${d.age} yrs · ${d.nat} · level ${d.level}</div></div>
+      </div>
+      <div>
+        <div class="route">
+          <div class="club">${crest(d.from)}<span>${d.from.name}<small>${d.from.country}</small></span></div>
+          <svg class="arrow" width="${i === 0 ? 28 : 18}" height="${i === 0 ? 28 : 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="club">${crest(d.to)}<span>${d.to.name}<small>${d.to.country}</small></span></div>
+        </div>
+        <div class="fee"><span class="num">${d.type === 'Loan' && !d.fee ? 'Loan' : money(d.fee)}</span>
+          <span class="small">${fmtDate(d.date)}${i === 0 && d.value ? `<br>${vs >= 0 ? '+' : ''}${vs}% on his value` : ''}</span></div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">No deals in this selection yet.</div>';
+}
+
+// ---------------------------------------------------------------- table
+const COLS = [
+  { k: 'date', t: 'Date' }, { k: 'player', t: 'Player' }, { k: 'from', t: 'From' }, { k: null, t: '' },
+  { k: 'to', t: 'To' }, { k: 'type', t: 'Type' }, { k: 'level', t: 'Lvl', r: true }, { k: 'fee', t: 'Fee', r: true },
+];
+function sortKey(d, k) { return k === 'from' || k === 'to' ? d[k].name : k === 'date' ? +d.date : d[k]; }
+function renderTable() {
+  const rows = filtered().sort((a, b) => { const x = sortKey(a, S.sort), y = sortKey(b, S.sort); return (x > y ? 1 : x < y ? -1 : 0) * S.dir || b.fee - a.fee; });
+  const pages = Math.max(1, Math.ceil(rows.length / PER)); S.page = Math.min(S.page, pages);
+  const slice = rows.slice((S.page - 1) * PER, S.page * PER);
+  const maxFee = Math.max(1, ...DEALS.filter(inScope).map(d => d.fee));
+  $('thead').innerHTML = COLS.map(c => `<th class="${c.r ? 'r' : ''} ${S.sort === c.k ? 'sorted' : ''}" ${c.k ? `data-k="${c.k}"` : ''}>${c.t}${c.k ? `<span class="s">${S.sort === c.k ? (S.dir < 0 ? '↓' : '↑') : '↕'}</span>` : ''}</th>`).join('');
+  let lastDay = '';
+  const clubCell = c => `<div class="cl">${crest(c)}<span>${c.name}<small>${c.league}</small></span></div>`;
+  $('tbody').innerHTML = slice.map(d => {
+    let head = '';
+    if (S.sort === 'date') { const day = fmtDate(d.date); if (day !== lastDay) { head = `<tr class="day"><td colspan="8">${d.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</td></tr>`; lastDay = day; } }
+    const mine = d.from.name === MY_CLUB || d.to.name === MY_CLUB;
+    return head + `<tr class="${mine ? 'yours' : ''}">
+      <td style="color:var(--faint);white-space:nowrap">${fmtDate(d.date)}</td>
+      <td><div class="pl"><span class="pos ${d.pos}">${d.pos}</span><div><b>${d.player}</b><small>${d.age} · ${d.nat}</small></div></div></td>
+      <td>${clubCell(d.from)}</td>
+      <td class="arr">→</td>
+      <td>${clubCell(d.to)}</td>
+      <td><span class="type ${d.type}">${d.type}</span></td>
+      <td class="r"><span class="lvl">${d.level}</span></td>
+      <td class="r"><div class="feecell"><span class="num ${d.fee >= 50 ? 'big' : ''}">${d.type === 'Free' ? 'Free' : money(d.fee)}</span><span class="bar"><i style="width:${Math.max(2, d.fee / maxFee * 100)}%"></i></span></div></td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="8" class="empty">No transfers match these filters.</td></tr>`;
+  $('count').textContent = rows.length ? `Showing ${(S.page - 1) * PER + 1}–${Math.min(S.page * PER, rows.length)} of ${rows.length} deals` : '0 deals';
+  const nums = [...Array(pages).keys()].map(i => i + 1).filter(p => p === 1 || p === pages || Math.abs(p - S.page) <= 1);
+  let pg = `<button data-p="${S.page - 1}" ${S.page === 1 ? 'disabled' : ''}>‹</button>`, prev = 0;
+  nums.forEach(p => { if (p - prev > 1) pg += `<button disabled>…</button>`; pg += `<button data-p="${p}" class="${p === S.page ? 'on' : ''}">${p}</button>`; prev = p; });
+  $('pager').innerHTML = pg + `<button data-p="${S.page + 1}" ${S.page === pages ? 'disabled' : ''}>›</button>`;
+}
+
+// ---------------------------------------------------------------- side panels
+function renderSide() {
+  const ds = DEALS.filter(inScope);
+  $('spend-scope').textContent = S.league || S.country || (S.conf === 'all' ? 'World' : S.conf);
+  const byLeague = {};
+  ds.forEach(d => { if (d.type !== 'Free') byLeague[d.to.league] = (byLeague[d.to.league] || 0) + d.fee; });
+  const ls = Object.entries(byLeague).sort((a, b) => b[1] - a[1]).slice(0, 6); const mx = ls[0]?.[1] || 1;
+  $('leagues').innerHTML = ls.map(([l, v]) => `<div class="b"><span>${l}</span><span class="num">${money(v)}</span><div class="track"><i style="width:${v / mx * 100}%"></i></div></div>`).join('') || '<span style="color:var(--faint)">Nothing spent yet</span>';
+  const net = {};
+  ds.forEach(d => { net[d.to.name] = (net[d.to.name] || { c: d.to, v: 0 }); net[d.to.name].v -= d.fee; net[d.from.name] = (net[d.from.name] || { c: d.from, v: 0 }); net[d.from.name].v += d.fee; });
+  const ns = Object.values(net).filter(n => !S.conf || S.conf === 'all' || n.c.conf === S.conf).filter(n => !S.country || n.c.country === S.country).filter(n => !S.league || n.c.league === S.league).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 6);
+  $('net').innerHTML = ns.map(n => `<div class="n">${crest(n.c)}<span>${n.c.name}</span><span class="num ${n.v < 0 ? 'neg' : 'pos'}">${n.v < 0 ? '−' : '+'}${money(Math.abs(n.v))}</span></div>`).join('');
+  const mix = [['Transfer', '#f5b83d'], ['Loan', '#8b7cff'], ['Free', '#3dd9c1']].map(([t, c]) => [t, c, ds.filter(d => d.type === t).length]);
+  const tot = ds.length || 1;
+  $('mix').innerHTML = mix.map(([, c, n]) => `<i style="width:${n / tot * 100}%;background:${c}"></i>`).join('');
+  $('mixlegend').innerHTML = mix.map(([t, c, n]) => `<span style="--c:${c}">${t}s ${n}</span>`).join('');
+}
+
+function render() { renderConf(); renderSelects(); renderActive(); renderTop(); renderTable(); renderSide(); }
+
+// ---------------------------------------------------------------- events
+$('conf').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.conf = b.dataset.c; S.country = ''; S.league = ''; S.page = 1; render(); };
+$('country').onchange = e => { S.country = e.target.value; S.league = ''; S.page = 1; render(); };
+$('league').onchange = e => { S.league = e.target.value; S.page = 1; render(); };
+$('pos').onchange = e => { S.pos = e.target.value; S.page = 1; render(); };
+$('q').oninput = e => { S.q = e.target.value; S.page = 1; renderActive(); renderTable(); };
+$('type').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.type = b.dataset.v; [...$('type').children].forEach(x => x.classList.toggle('on', x === b)); S.page = 1; render(); };
+$('mine').onclick = () => { S.mine = !S.mine; $('mine').classList.toggle('on', S.mine); S.page = 1; render(); };
+$('thead').onclick = e => { const th = e.target.closest('th[data-k]'); if (!th) return; const k = th.dataset.k; S.dir = S.sort === k ? -S.dir : (k === 'player' || k === 'from' || k === 'to' || k === 'type' ? 1 : -1); S.sort = k; renderTable(); };
+$('pager').onclick = e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; S.page = +b.dataset.p; renderTable(); };
+$('active').onclick = e => {
+  if (e.target.id === 'clearall') { Object.assign(S, { conf: 'all', country: '', league: '', type: 'all', pos: '', q: '', mine: false, page: 1 }); }
+  else { const k = e.target.dataset.k; if (!k) return;
+    if (k === 'conf') { S.conf = 'all'; S.country = ''; S.league = ''; } else if (k === 'country') { S.country = ''; S.league = ''; }
+    else if (k === 'type') S.type = 'all'; else if (k === 'mine') S.mine = false; else S[k] = ''; }
+  $('q').value = S.q; $('pos').value = S.pos; $('mine').classList.toggle('on', S.mine);
+  [...$('type').children].forEach(x => x.classList.toggle('on', x.dataset.v === S.type));
+  render();
+};
+render();
+</script>
+</body>
+</html>

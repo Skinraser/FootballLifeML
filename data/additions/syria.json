@@ -7,7 +7,7 @@
     "In: Al-Nawair (Hama) and Qamishli Sport (formerly Al-Hilal, renamed in August 2026), promoted from the First Division; neither is in the database, so both are new clubs. Out: Jableh, Khan Shaykhun, Omayyah and Al-Shouleh, relegated to the First Division, which the database doesn't have.",
     "Al-Ittihad Ahli (Aleppo) is the database's 'Al-Ahli SC' [9352]; 'Al-Ahli' of Damascus is Damascus Al-Ahli SC [9349].",
     "Squads from the clubs' Wikipedia pages (Nawair as of 7 October 2026, from the club's final registration list; Qamishli as of 8 October 2026).",
-    "Approximate values: birth dates as a bare year (1998, a typical year for these squads) are approximate for players with no article and no match in the database. Exact dates come from player articles or from players the database already has with the same name at Syrian clubs or as free agents (e.g. Modar Al Khatib, Amin Haddad, Majd Khallouf, Abdullah Najjar, Rami Al Turk, Saeed Bero, Nabil Koro, Adnan Toman); those are moved on import. Very common names weren't matched. Positions follow Wikipedia's GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF); Yousef Al Sahin, Abbas Al Mahmoud (Nawair) and Salah Khalil (Qamishli) have no position and are CMF placeholders."
+    "Approximate values: birth dates as a bare year (1998, a typical year for these squads) are approximate for players with no article and no match in the database. Exact dates come from player articles or from players the database already has with the same name at Syrian clubs or as free agents (e.g. Modar Al Khatib, Amin Haddad, Majd Khallouf, Abdullah Najjar, Rami Al Turk, Saeed Bero, Nabil Koro, Adnan Toman); those are moved on import. Very common names weren't matched. Positions follow Wikipedia's GK/DF/MF/FW groups: group-only players are written DF/MF/FW and spread across the squad by the game on import; Yousef Al Sahin, Abbas Al Mahmoud (Nawair) and Salah Khalil (Qamishli) have no position and are written \"?\" (unknown, spread over what the squad lacks on import)."
   ],
   "leagues": [
     {
@@ -143,7 +143,7 @@
               "name": "Yousef Al Sahin",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -152,7 +152,7 @@
               "name": "Jehad Bsmaar",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -161,7 +161,7 @@
               "name": "Ahmad Hadid",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -170,7 +170,7 @@
               "name": "Asmar Al Mohammad",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -179,7 +179,7 @@
               "name": "Zahir Khalil",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -188,7 +188,7 @@
               "name": "Ammar Fakhri",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -197,7 +197,7 @@
               "name": "Amin Haddad",
               "birth_date": "1997-04-20",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -206,7 +206,7 @@
               "name": "Majd Khallouf",
               "birth_date": "2001-04-16",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -215,7 +215,7 @@
               "name": "Mohammad Khoja",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -224,7 +224,7 @@
               "name": "Youssef Kalfa",
               "birth_date": "1993-05-14",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC",
@@ -235,7 +235,7 @@
               "name": "Mazen Amara",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -244,7 +244,7 @@
               "name": "Abdullah Najjar",
               "birth_date": "1992-05-27",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -253,7 +253,7 @@
               "name": "Farouk Al Dakak",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -262,7 +262,7 @@
               "name": "Abdulkarim Zaidan",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -271,7 +271,7 @@
               "name": "Abdulrahman Dali",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -280,7 +280,7 @@
               "name": "Zakaria Salameh",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -289,7 +289,7 @@
               "name": "Mustafa Al Shahna",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -298,7 +298,7 @@
               "name": "Mohamed Abibou",
               "birth_date": "1998",
               "nationality": "Cameroon",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -307,7 +307,7 @@
               "name": "Samuel Agyemang Badu",
               "birth_date": "1998",
               "nationality": "Ghana",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -316,7 +316,7 @@
               "name": "Emad Al Hamwi",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -325,7 +325,7 @@
               "name": "Yousef Thalji",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -334,7 +334,7 @@
               "name": "Mohamed Al Nono",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -343,7 +343,7 @@
               "name": "Alaa Al Hindi",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -352,7 +352,7 @@
               "name": "Hatem Arheem",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -361,7 +361,7 @@
               "name": "Mohamed Qadi Riha",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -370,7 +370,7 @@
               "name": "Farouk Al Khatib",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -379,7 +379,7 @@
               "name": "Abbas Al Mahmoud",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -388,7 +388,7 @@
               "name": "Naser Al Abdullah",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC"
               ]
@@ -397,7 +397,7 @@
               "name": "Vicente Esono",
               "birth_date": "2001-06-14",
               "nationality": "Equatorial Guinea",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Nawair_SC",
                 "https://en.wikipedia.org/wiki/Vicente_Esono"
@@ -416,7 +416,7 @@
               "name": "Saad Al Ahmad",
               "birth_date": "1989-08-10",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport",
                 "https://en.wikipedia.org/wiki/Saad_Al_Ahmad"
@@ -426,7 +426,7 @@
               "name": "Yilmaz Issa",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -435,7 +435,7 @@
               "name": "Rami Al Turk",
               "birth_date": "2000-03-13",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -444,7 +444,7 @@
               "name": "Yousef Houran",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -453,7 +453,7 @@
               "name": "Nour Al Halabi",
               "birth_date": "1999-12-01",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -462,7 +462,7 @@
               "name": "Saeed Bero",
               "birth_date": "1992-12-15",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -471,7 +471,7 @@
               "name": "Bahuz Mohammed",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -480,7 +480,7 @@
               "name": "Walat Ami",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -489,7 +489,7 @@
               "name": "Saeed Qweiri",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -498,7 +498,7 @@
               "name": "Zein Wardah",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -507,7 +507,7 @@
               "name": "Ahmad Rajab",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -516,7 +516,7 @@
               "name": "Samir Abbas",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -525,7 +525,7 @@
               "name": "Adnan Toman",
               "birth_date": "2004-08-18",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -534,7 +534,7 @@
               "name": "Mohammed Isa Hamo",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -543,7 +543,7 @@
               "name": "Ahmad Khalil",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -561,7 +561,7 @@
               "name": "Omar Bakir",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -570,7 +570,7 @@
               "name": "Ibrahim Al Ali",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -579,7 +579,7 @@
               "name": "Riva Abdul Rahman",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -597,7 +597,7 @@
               "name": "Abdul Yusuph Haule",
               "birth_date": "1998",
               "nationality": "Tanzania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -606,7 +606,7 @@
               "name": "Ivan Sleman",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -615,7 +615,7 @@
               "name": "Idris Al Ahmad",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -624,7 +624,7 @@
               "name": "Ahmad Al Sheikh",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -633,7 +633,7 @@
               "name": "Mohamed Buya Turay",
               "birth_date": "1995-01-10",
               "nationality": "Sierra Leone",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport",
@@ -644,7 +644,7 @@
               "name": "Ghaith Mhrz",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -662,7 +662,7 @@
               "name": "Wessam Al Salloum",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -671,7 +671,7 @@
               "name": "Salah Khalil",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]
@@ -680,7 +680,7 @@
               "name": "Alend Khalil",
               "birth_date": "1998",
               "nationality": "Syria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Qamishli_Sport"
               ]

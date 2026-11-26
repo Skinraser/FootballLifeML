@@ -41,7 +41,8 @@ public class NationalCycleTests
     public void A_cup_with_no_cycle_is_played_every_year()
     {
         var first = Season + 1;
-        Assert.Equal([first, first + 1, first + 2, first + 3], EditionsPlayed(null));
+        // the edition of the career's own first year is played on the way in, from 1 January
+        Assert.Equal([Season, first, first + 1, first + 2, first + 3], EditionsPlayed(null));
     }
 
     [Fact]

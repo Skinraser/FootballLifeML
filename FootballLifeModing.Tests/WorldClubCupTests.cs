@@ -76,7 +76,7 @@ public class WorldClubCupTests
             new { e = Season - 1, club = clubs[1] });
         PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 28));
 
-        var entered = db.Connection.Query<long>("SELECT club_id FROM career_cont_entry WHERE competition = 'world-club-cup'").ToList();
+        var entered = db.Connection.Query<long>("SELECT club_id FROM career_cont_entry WHERE competition = 'world-club-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'world-club-cup')").ToList();
         Assert.Equal(2, entered.Count);
         Assert.Contains(clubs[1], entered);
         // one club a country: the other is not TSA's
@@ -85,9 +85,9 @@ public class WorldClubCupTests
         // the other place is the confederation's best club not in yet: with no results in its own
         // cups, its best association's champion
         Assert.Equal(1, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'world-club-cup' AND home_goals IS NOT NULL"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'world-club-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'world-club-cup') AND home_goals IS NOT NULL"));
         Assert.NotNull(db.Connection.ExecuteScalar<long?>(
-            "SELECT club_id FROM career_cont_won WHERE competition = 'world-club-cup'"));
+            "SELECT club_id FROM career_cont_won WHERE competition = 'world-club-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'world-club-cup')"));
     }
 
     [Fact]
@@ -102,9 +102,9 @@ public class WorldClubCupTests
         // nobody has won the confederation's cup in this career: its best club takes the place
         PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 28));
 
-        Assert.Equal(2, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE competition = 'world-club-cup'"));
+        Assert.Equal(2, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE competition = 'world-club-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'world-club-cup')"));
         Assert.Equal(1, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'world-club-cup' AND home_goals IS NOT NULL"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'world-club-cup' AND edition = (SELECT max(edition) FROM career_cont_entry WHERE competition = 'world-club-cup') AND home_goals IS NOT NULL"));
     }
 
     [Fact]
@@ -121,6 +121,9 @@ public class WorldClubCupTests
             new { e = Season - 1, club = clubs[1] });
         PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 28));
 
-        Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE competition = 'world-club-cup'"));
+        // its own edition, in January of the career's first year, is played on the way in; the
+        // next year has none
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'world-club-cup' AND edition = @e", new { e = Season + 1 }));
     }
 }

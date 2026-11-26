@@ -39,6 +39,86 @@
       "count": 9
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAN",
+     "CRC",
+     "CUW",
+     "DOM",
+     "SLV",
+     "GUA",
+     "HAI",
+     "HON",
+     "JAM",
+     "MTQ",
+     "MEX",
+     "NCA",
+     "PAN",
+     "SUR",
+     "TRI",
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "league A",
+      "stage": "cnl-a",
+      "count": 1
+     }
+    ],
+    "edition": 2026
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BRB",
+     "BLZ",
+     "BER",
+     "BOE",
+     "CAY",
+     "CUB",
+     "DMA",
+     "GUF",
+     "GLP",
+     "GRN",
+     "GUY",
+     "PUR",
+     "SKN",
+     "LCA",
+     "VIN",
+     "SXM"
+    ],
+    "places": [
+     {
+      "slot": "league B",
+      "stage": "cnl-b",
+      "count": 1
+     }
+    ],
+    "edition": 2026
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AIA",
+     "ATG",
+     "ARU",
+     "BAH",
+     "VGB",
+     "MSR",
+     "MAF",
+     "TCA",
+     "VIR"
+    ],
+    "places": [
+     {
+      "slot": "league C",
+      "stage": "cnl-c",
+      "count": 1
+     }
+    ],
+    "edition": 2026
    }
   ],
   "holders": [],
@@ -46,7 +126,8 @@
   "members": [],
   "notes": [
    "League A of sixteen, League B of sixteen and League C of nine: CONCACAF's forty-one members",
-   "A country keeps its league from one edition to the next and moves by how it did"
+   "A country keeps its league from one edition to the next and moves by how it did",
+   "2026/27: the real leagues, set by 2024/25 (League A's four best in the ranking, the USA, Mexico, Canada and Panama, go straight to the quarter-finals as every edition's do); later editions move countries by how they did"
   ]
  },
  "stages": [

@@ -1,66 +1,527 @@
 {
-  "country": 46,
-  "name": "Benin",
-  "researched": "2026-10-26",
-  "notes": [
-    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
-    "Ligue Pro 2026/27 (18): missing Buffles du Borgou FC, Dynamo FC (Abomey), Bani Gansé FC, Djeffa FC and Panthères FC (both promoted). Same clubs under other names: ASPA Cotonou = 'ASPAC', AS Vallée Omnisports = 'ASVO', US Seme Kraké = 'USS Kraké'. 'SBMP Sports' (champion) is taken to be 'AS Sobemap' (not confirmed).",
-    "The database's Ligue 1 has two clubs with placeholder names, 'YT' (16 players) and 'z<' (12): they may be some of the missing clubs. Check before accepting.",
-    "Relegated after 2025/26 but still in the database's Ligue 1: JS Pobè and Dadjê FC.",
-    "Ligue 2: no 2026/27 list was found, so the database's 'Beninese Lower Divisions' weren't checked.",
-    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: most Ligue 1 clubs."
-  ],
-  "leagues": [
+ "country": 46,
+ "name": "Benin",
+ "researched": "2026-11-26",
+ "notes": [
+  "2026-11-26: the database's placeholder clubs 'YT' and 'z<' were renamed to Buffles du Borgou FC and Dynamo FC d'Abomey when the league was restored (Dynamo is probable, from one player); relegated JS Pobè and Dadjê FC weren't restored, their players are free agents.",
+  "Researched 2026-11-26 with web search. Ligue Pro 2026/27 (18 clubs, from 26 September 2026 to June 2027; the last two go down): SBMP Sports / AS Sobemap (champion), Coton FC, ASPAC, Loto-Popo FC, Buffles du Borgou, Dynamo FC d'Abomey, AS Cotonou, Espoir FC Savalou, Damissa FC, Hodio FC, ASVO, Ayéma FC, Bani Gansé FC, USS Kraké, Dragons de l'Ouémé, US Cavaliers (Nikki), Djeffa FC and Panthères FC de Djougou (both promoted from Ligue 2).",
+  "'SBMP Sports' on Wikipedia is AS Sobemap (RSSSF and the press call the 2025/26 champion Sobemap FC): settled.",
+  "The database's placeholder clubs: 'YT' is Buffles du Borgou FC (Parakou): Sofascore's 2026/27 squad has eleven of its sixteen players (Yarou, Paroussie, Alitonou, Zakiou, Otegbeye, Babawo, Sanunu, Gambari, Sédjamè, Gouakinnou, Abalonorou). 'z<' is taken to be Dynamo FC d'Abomey: Abdel Bouraïma (1993-05-05, as in the database) is listed there by FM26's database; no other source names its players. Both should be renamed, not added: Buffles and Dynamo are no longer listed as missing clubs.",
+  "Relegated after 2025/26 but still in the database's Ligue 1: JS Pobè (17th) and Dadjê FC (18th). Several of their players are at Ligue 1 clubs now (Béakou at Buffles, Maye and Agbégninou at ASPAC); they're listed under those clubs with the database's names and birth dates so they move.",
+  "2025/26 final table (RSSSF, 34 games): 1 AS Sobemap 67 pts, 2 Coton FC 62, 3 ASPAC 60, 4 Loto-Popo 58, 5 Buffles du Borgou 52, 6 Dynamo Abomey 49, 7 AS Cotonou 47, 8 Espoir Savalou 47, 9 Damissa 45, 10 Hodio 43, 11 ASVO 42, 12 Ayéma 40, 13 Bani Gansé 39, 14 USS Kraké 39, 15 Dragons de l'Ouémé 37, 16 US Cavaliers 36, 17 JS Pobè 35 (relegated), 18 Dadjê 15 (relegated). Ligue 2: Djeffa FC 1st, Panthères de Djougou 2nd, promoted.",
+  "Coupe du Bénin: the 2025/26 edition (revived after six years, draw 17 March 2026) was cancelled by the FBF on 22 June 2026, so there is no 2026 winner. The last final was 2019: ESAE (Sakété) 2-1 ASPAC (date not found).",
+  "Squads come from Sofascore's 2026/27 club pages, which list only players with match data (1 to 17 a club), with groups only (written DF/MF/FW; GK as given). Players Sofascore gives no position for are written MF. No birth dates are published for most of them: those with a year only ('2000') have a placeholder approximate year, not a sourced one, and nationalities other than Benin are inferred from names (Nigeria, Ghana). Exact dates are the database's own for players moving from another club, and Onisodumeya's from ESPN.",
+  "Not added: Pierre Sylvain Donald Abogo is listed by Sofascore at both AS Cotonou (where the database has him) and US Cavaliers. Damissa FC's Sofascore page lists no players. Clubs still under 16 after this: most of them; no fuller source (Transfermarkt blocked, Global Sports Archive and Soccerway squad tabs empty, no CAF squad lists published for Sobemap or Coton FC) was found.",
+  "Ligue 2: no 2026/27 list was found, so the database's 'Beninese Lower Divisions' weren't checked."
+ ],
+ "leagues": [
+  {
+   "league": "Beninese Ligue 1",
+   "level": 1,
+   "real_clubs": 18,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027",
+    "https://rsssf.org/tablesb/benin2027.html",
+    "https://rsssf.org/tablesb/benin2026.html",
+    "https://sofascore.com/tournament/football/benin/ligue-pro-benin/22542"
+   ],
+   "missing_clubs": [
     {
-      "league": "Beninese Ligue 1",
-      "level": 1,
-      "real_clubs": 18,
-      "sources": [
-        "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-      ],
-      "missing_clubs": [
-        {
-          "name": "Buffles du Borgou FC",
-          "short_name": "Buffles",
-          "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-          ],
-          "players": []
-        },
-        {
-          "name": "Dynamo FC d'Abomey",
-          "short_name": "Dynamo",
-          "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-          ],
-          "players": []
-        },
-        {
-          "name": "Bani Gansé FC",
-          "short_name": "Bani Gansé",
-          "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-          ],
-          "players": []
-        },
-        {
-          "name": "Djeffa FC",
-          "short_name": "Djeffa",
-          "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-          ],
-          "players": []
-        },
-        {
-          "name": "Panthères FC",
-          "short_name": "Panthères",
-          "sources": [
-            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
-          ],
-          "players": []
-        }
-      ],
-      "squad_additions": []
+     "name": "Bani Gansé FC",
+     "short_name": "Bani Gansé",
+     "sources": [
+      "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027",
+      "https://rsssf.org/tablesb/benin2027.html",
+      "https://www.sofascore.com/football/team/bani-ganse-fc/520783"
+     ],
+     "players": [
+      {
+       "name": "Moussa Corso Traoré",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/bani-ganse-fc/520783"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Djeffa FC",
+     "short_name": "Djeffa",
+     "sources": [
+      "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027",
+      "https://rsssf.org/tablesb/benin2027.html",
+      "https://rsssf.org/tablesb/benin2026.html",
+      "https://www.sofascore.com/football/team/djeffa-fc/1168638"
+     ],
+     "players": [
+      {
+       "name": "Mandesco Moudjab",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/djeffa-fc/1168638"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Panthères FC de Djougou",
+     "short_name": "Panthères",
+     "sources": [
+      "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027",
+      "https://rsssf.org/tablesb/benin2027.html",
+      "https://rsssf.org/tablesb/benin2026.html",
+      "https://www.sofascore.com/football/team/panthere-de-djougou/520780"
+     ],
+     "players": [
+      {
+       "name": "Bismark Owusu",
+       "birth_date": "2000",
+       "nationality": "Ghana",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/panthere-de-djougou/520780"
+       ]
+      }
+     ]
     }
-  ]
+   ],
+   "squad_additions": [
+    {
+     "club": "Buffles du Borgou FC",
+     "sources": [
+      "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+     ],
+     "players": [
+      {
+       "name": "Roland Béakou",
+       "birth_date": "2001-08-20",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      },
+      {
+       "name": "Rabiou Sankamao",
+       "birth_date": "2003-10-12",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      },
+      {
+       "name": "Osagie Onisodumeya",
+       "birth_date": "2001-09-20",
+       "nationality": "Nigeria",
+       "position": "GK",
+       "height": 182,
+       "foot": "Right",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      },
+      {
+       "name": "Issa Razack",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      },
+      {
+       "name": "Joseph Abiodun",
+       "birth_date": "2000",
+       "nationality": "Nigeria",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      },
+      {
+       "name": "Sunday Samuel Aniebiet",
+       "birth_date": "2000",
+       "nationality": "Nigeria",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/buffles-de-borgou/260809"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Dynamo FC d'Abomey",
+     "sources": [
+      "https://www.sofascore.com/football/team/dynamo-abomey-fc/339438",
+      "https://sortitoutsi.net/football-manager-2026/person/93052736/abdel-bouraima"
+     ],
+     "players": [
+      {
+       "name": "Amir Nassar",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/dynamo-abomey-fc/339438"
+       ]
+      },
+      {
+       "name": "Salim Fadil Bawa",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/dynamo-abomey-fc/339438"
+       ]
+      },
+      {
+       "name": "Gabriel Moulero",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "DF",
+       "sources": [
+        "https://www.sofascore.com/football/team/dynamo-abomey-fc/339438"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "AS Sobemap",
+     "sources": [
+      "https://www.sofascore.com/football/team/sobemap/520525"
+     ],
+     "players": [
+      {
+       "name": "Seïbou Zoulkaneri",
+       "birth_date": "2004",
+       "nationality": "Benin",
+       "position": "DF",
+       "sources": [
+        "https://www.sofascore.com/football/team/sobemap/520525"
+       ]
+      },
+      {
+       "name": "Gratien Houndo",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/sobemap/520525"
+       ]
+      },
+      {
+       "name": "Sahid Ngobi",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/sobemap/520525"
+       ]
+      },
+      {
+       "name": "Aldo Cyrano Loko",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/sobemap/520525"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "ASPAC",
+     "sources": [
+      "https://www.sofascore.com/football/team/aspac-fc/262795"
+     ],
+     "players": [
+      {
+       "name": "Moussa Maye",
+       "birth_date": "1999",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/aspac-fc/262795"
+       ]
+      },
+      {
+       "name": "Chérif-Dine Mama",
+       "birth_date": "2002-10-06",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/aspac-fc/262795"
+       ]
+      },
+      {
+       "name": "Guillaume Agbégninou",
+       "birth_date": "1999-12-26",
+       "nationality": "Benin",
+       "position": "GK",
+       "sources": [
+        "https://www.sofascore.com/football/team/aspac-fc/262795"
+       ]
+      },
+      {
+       "name": "Judicaël Agbeci",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/aspac-fc/262795"
+       ]
+      },
+      {
+       "name": "John Alossodey",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "DF",
+       "sources": [
+        "https://www.sofascore.com/football/team/aspac-fc/262795"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "US Cavaliers",
+     "sources": [
+      "https://www.sofascore.com/football/team/cavalier-de-nikki/520782"
+     ],
+     "players": [
+      {
+       "name": "Didier Chabi",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/cavalier-de-nikki/520782"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "AS Cotonou",
+     "sources": [
+      "https://www.sofascore.com/football/team/as-cotonou/383826"
+     ],
+     "players": [
+      {
+       "name": "Lateef Animashaun",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/as-cotonou/383826"
+       ]
+      },
+      {
+       "name": "Wasiu Semiu",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/as-cotonou/383826"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "USS Kraké",
+     "sources": [
+      "https://www.sofascore.com/football/team/soleil-fc/376187"
+     ],
+     "players": [
+      {
+       "name": "Batori Douyémé",
+       "birth_date": "1997-11-16",
+       "nationality": "Benin",
+       "position": "GK",
+       "sources": [
+        "https://www.sofascore.com/football/team/soleil-fc/376187"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Loto-Popo Football Club",
+     "sources": [
+      "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+     ],
+     "players": [
+      {
+       "name": "Boladji Abdou",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+       ]
+      },
+      {
+       "name": "Bassiki Gado",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+       ]
+      },
+      {
+       "name": "Allen Assogba",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "DF",
+       "sources": [
+        "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+       ]
+      },
+      {
+       "name": "Soulemane Alassane",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "DF",
+       "sources": [
+        "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+       ]
+      },
+      {
+       "name": "Saliou Gbani Idrissou",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "GK",
+       "sources": [
+        "https://www.sofascore.com/football/team/loto-popo-fc/485617"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Ayéma Football Club",
+     "sources": [
+      "https://www.sofascore.com/football/team/ayema/337825"
+     ],
+     "players": [
+      {
+       "name": "Maxime Kokpon",
+       "birth_date": "1998-03-31",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/ayema/337825"
+       ]
+      },
+      {
+       "name": "Gaël Avocevou",
+       "birth_date": "2004-12-31",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/ayema/337825"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Espoir FC de Savalou",
+     "sources": [
+      "https://www.sofascore.com/football/team/espoir-fc-de-savalou/381037"
+     ],
+     "players": [
+      {
+       "name": "Odia Uyiosa",
+       "birth_date": "2000",
+       "nationality": "Nigeria",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/espoir-fc-de-savalou/381037"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "AS Dragons",
+     "sources": [
+      "https://www.sofascore.com/football/team/dragon-de-loueme/520848"
+     ],
+     "players": [
+      {
+       "name": "Zico Koumolou",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/dragon-de-loueme/520848"
+       ]
+      },
+      {
+       "name": "Kelly Toulassi",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "GK",
+       "sources": [
+        "https://www.sofascore.com/football/team/dragon-de-loueme/520848"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "ASVO",
+     "sources": [
+      "https://www.sofascore.com/football/team/asvo/520847"
+     ],
+     "players": [
+      {
+       "name": "Romeo Da-Costa",
+       "birth_date": "2000",
+       "nationality": "Benin",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/asvo/520847"
+       ]
+      },
+      {
+       "name": "Promise Omini Onen",
+       "birth_date": "2000",
+       "nationality": "Nigeria",
+       "position": "FW",
+       "sources": [
+        "https://www.sofascore.com/football/team/asvo/520847"
+       ]
+      },
+      {
+       "name": "Dayo Ojo",
+       "birth_date": "2000",
+       "nationality": "Nigeria",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/asvo/520847"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Hodio Football Club",
+     "sources": [
+      "https://www.sofascore.com/football/team/hodio-fc/380766"
+     ],
+     "players": [
+      {
+       "name": "Godfrey Utim",
+       "birth_date": "2000-12-25",
+       "nationality": "Nigeria",
+       "position": "MF",
+       "sources": [
+        "https://www.sofascore.com/football/team/hodio-fc/380766"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

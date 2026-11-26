@@ -81,11 +81,19 @@
             @if (c.kind === 'national_team') {
               <mat-checkbox [checked]="!!r.first" (change)="set(r, 'first', $event.checked)">First edition only</mat-checkbox>
             }
+            @if (c.kind === 'national_team' || c.kind === 'club') {
+              <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Only edition</mat-label>
+                <input matInput type="number" [ngModel]="r.edition ?? null" (ngModelChange)="set(r, 'edition', num($event, 1900, true))" placeholder="any" /></mat-form-field>
+            }
             <span class="grow"></span>
             <button matButton class="icon" (click)="moveRow(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
             <button matButton class="icon" (click)="moveRow(i, 1)" [disabled]="last" aria-label="Move down">↓</button>
             <button matButton class="icon" (click)="removeRow(i)" aria-label="Remove row">✕</button>
           </div>
+          @if (c.kind === 'club' && r.edition) {
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Clubs that really entered (one per line, into the first place's stage)</mat-label>
+              <textarea matInput rows="3" [value]="(r.clubs ?? []).join('\n')" (change)="setClubs(r, $any($event.target).value)"></textarea></mat-form-field>
+          }
           @for (p of r.places; track $index; let j = $index) {
             <div class="flow">
               <mat-form-field subscriptSizing="dynamic" class="small"><mat-label>Slot</mat-label>

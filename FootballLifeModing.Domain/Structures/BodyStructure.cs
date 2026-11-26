@@ -177,6 +177,19 @@ public sealed class AccessRow
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public bool First { get; set; }
+    /// <summary>
+    /// Only for this edition: the 2026 World Cup's real 48, whose qualifying was over before the
+    /// world begins. An edition with rows of its own is filled by them alone; no other row and no
+    /// qualifying is read for it. Competitions for countries only.
+    /// </summary>
+    public int? Edition { get; set; }
+    /// <summary>
+    /// With an edition, for a club competition: the association's clubs that really entered it, by
+    /// the database's names, each into the row's first place's stage (the 2026 Libertadores'
+    /// Brazilians, whose places were earned in 2025). The edition is filled by such rows alone.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public List<string>? Clubs { get; set; }
 }
 
 /// <summary>

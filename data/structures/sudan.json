@@ -1,0 +1,225 @@
+{
+  "country": 88,
+  "name": "Sudan",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "the real league has been played as a calendar-year season since the war (2025, 2026: regional groups from January, the Elite League final stage in May-June); here it is a July-June season so that the 2026 league (which decided the 2026/27 CAF places) is the season before",
+      "season and transfer-window dates approximate; the SFA had not published a 2026/27 (or 2027) calendar by November 2026"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "sdn-1",
+      "name": "Sudan Premier League",
+      "source": [
+        "Sudanese Premier League"
+      ],
+      "level": 1,
+      "clubs": 17,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-17",
+        "last": "2027-06-13"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "simplified to a double round-robin of the database's 17 clubs, one club idle each round",
+        "the real 2026 league (24 clubs) was four regional groups of six (one or two venues each, January-February), whose top two went on to an eight-club Elite League (one round, May-June) for the title and the CAF places; Al-Hilal and Al-Merreikh Omdurman entered their reserve sides in the groups and their first teams in the Elite League",
+        "in reality Al-Hilal and Al-Merreikh Omdurman play 2026/27 as guests in Rwanda's league; here they stay in Sudan's league and take Sudan's places, as decided",
+        "the lower division (level 2) is not in the data, so the Premier League is the whole pyramid and nobody goes down (in reality four clubs went down from the 2026 groups after play-offs)",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "sdn-cup",
+      "name": "Sudan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "First round",
+          "date": "2027-01-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "sdn-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the cup has been irregular since the war (none in 2023 and 2024; the 2025 final was awarded to Al-Hilal when Al-Merreikh did not play); no 2026 edition found",
+        "the real cup is open to lower-division clubs, which are not in the data, so with 17 clubs the first round is one tie and the rest are byes",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "sdn-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "Sudan is 9th in CAF's ranking: 2 Champions League + 2 Confederation Cup places",
+        "2026/27 entrants: Champions League Al-Merreikh and Al-Hilal Omdurman (Elite League 1st and 2nd); Confederation Cup Hilal Al-Sahil and Al-Ahli Wad Madani (3rd and 4th: the cup winner, Al-Hilal, was already in the Champions League)"
+      ]
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sdn-1",
+        "clubs": [
+          "Al-Merreikh Omdurman",
+          "Al-Hilal Omdurman",
+          "Hilal Al-Sahil SC",
+          "Al-Ahli Wad Madani",
+          "Al-Hilal El-Fasher",
+          "Hay Al-Wadi Nyala",
+          "Haidoub FC",
+          "Al-Hilal SC Al-Manaqil",
+          "Al-Shorta Al-Qadarif",
+          "Al-Ahli Merowe",
+          "Al-Ahli Khartoum",
+          "Al-Zamala SC Umm Ruwaba",
+          "Al-Taqadom FC Port Sudan",
+          "Al-Rabta SC Kosti",
+          "Al-Amal SC Atbara",
+          "Kober SC Khartoum",
+          "Al-Merreikh Kosti"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sdn-cup",
+        "winner": "Al-Hilal Omdurman",
+        "runner_up": "Al-Merreikh Omdurman"
+      }
+    ],
+    "verify": [
+      "The table is Sudan's 2026 league (January-June 2026), from RSSSF (rsssf.org/tabless/soed2026.html). Places 1-6 are the Elite League order without its two clubs missing from the database (Umm Mughad Al-Kamlin 5th, Al-Falah Atbara 8th): Al-Merreikh 21 pts champions (after the appeals committee gave them the derby, 14 July 2026), Al-Hilal 18, Hilal Al-Sahil 11, Al-Ahli Wad Madani 11, Al-Hilal El-Fasher 5, Hay Al-Wadi 5.",
+      "Places 7-17 are approximate: the clubs that did not reach the Elite League, ordered by their group place and then points (3rd: Haidoub 15, Al-Manaqil 14, Al-Shorta 12; 4th: Al-Ahli Merowe 12, Al-Ahli Khartoum 11, Al-Zamala 11, Al-Taqadom 11; 5th: Al-Rabta 7; 6th: Al-Amal 10, Kober 5, Al-Merreikh Kosti 2). Groups were of six, but not all played the same number of rounds.",
+      "Clubs in the real 2026 league but not in the database, left out: Al-Hilal II, Al-Merreikh II, Umm Mughad Al-Kamlin, Al-Falah Atbara, Al-Merghani Kassala, Al-Saham Ad-Damir, Al-Hilal Karima, Al-Merreikh El-Obeid, Al-Fajr El-Obeid.",
+      "Cup: the most recent edition is the 2025 Sudan Cup (RSSSF cup history, Panafrica Football): the final was awarded to Al-Hilal Omdurman (2-0 per RSSSF, 3-0 per other reports) when Al-Merreikh did not play it. No 2026 edition found."
+    ]
+  }
+}

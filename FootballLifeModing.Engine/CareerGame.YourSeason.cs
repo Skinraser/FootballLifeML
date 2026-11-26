@@ -147,6 +147,7 @@ public sealed partial class CareerGame
     {
         SetArrives(null);
         db.SetMeta(YearClosedKey, null);
+        db.SetMeta(WorldBeganKey, null);
         // a new career has reported nothing yet; an older save with no mark at all is caught up
         // without reporting its old seasons again (SeasonToReport)
         db.SetMeta(ReportedKey, "0");
@@ -249,6 +250,15 @@ public sealed partial class CareerGame
         Managing(c)
             ? YourSeasonOver(c) && c.Date >= YourSeasonOpens(c, YourSeason(c) + 1).AddDays(-1)
             : c.Date >= SeasonCalendar.End(c.SeasonYear) && YearClosed(c);
+
+    const string WorldBeganKey = "career.world_began";
+
+    /// <summary>The world's first day: what a competition already under way then is measured against. Not the day you took over.</summary>
+    internal DateOnly? WorldBegan() =>
+        db.GetMeta(WorldBeganKey) is { } s && DateOnly.TryParse(s, out var d) ? d
+        : Current is { } c && DateOnly.TryParse(c.StartedAt, out var started) ? started : null;
+
+    void SetWorldBegan(DateOnly day) => db.SetMeta(WorldBeganKey, Iso(day));
 
     /// <summary>Whether a league of the database is one a structure file has playing the calendar year.</summary>
     bool CalendarYearLeague(long competitionId) =>

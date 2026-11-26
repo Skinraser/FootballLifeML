@@ -208,16 +208,31 @@ A sixth substitute is allowed in extra time.
 | Suriname | 1: league champion |
 | CFU Club Shield | 2: winner and runner-up |
 
-**Club Shield:** a knockout for clubs from the smaller Caribbean leagues, ending 2 Aug.
-- **verify** its size (20 or 22 clubs) and who may enter. Mount Pleasant (Jamaica) won it in 2026 as the reigning Caribbean Cup champion.
+**Club Shield** (`cfu-shield.json`): one club from each Caribbean association, played as the real 22-club knockout.
+- **Entry:**
+  - Jamaica, Trinidad and Tobago, the Dominican Republic, Haiti and Suriname send their best club not already in the Caribbean Cup. The place is `S1` (source `best`) in each country's file. The Shield is settled after the Caribbean Cup, so it is the next club down.
+  - Guyana sends its Elite League champion.
+  - The 15 other associations have no league here. Each country file names one club, its 2026 entrant, in a placeholder cup, and its `CH` place (source `best`) goes to that club. That makes the club the country's default entrant.
+  - Bahamas, Bermuda, Cuba and Montserrat had no entrant in 2026 and have no club.
+- **Rounds:** all single matches at a neutral ground; a draw goes straight to penalties.
+  - First round, 16 Jul: 12 clubs.
+  - Round of 16, 21 Jul: the 6 first-round winners and 10 clubs with byes. The byes go to the five professional leagues' clubs and to Antigua and Barbuda, Aruba, Barbados, Curaçao and Puerto Rico, as in 2026. The real byes went by club ranking, which is not published.
+  - Quarter-finals 23 Jul, semi-finals 28 Jul, final 30 Jul.
+  - The real dates are 23 Jul to 2 Aug. Here they are a week earlier, so the finalists are in before the Caribbean Cup group stage is drawn on 4 Aug.
+- **2026:** Mount Pleasant (Jamaica, 3rd in its league) beat Delfines del Este 1-0 in the final, in Trinidad and Tobago.
+- **Into the Caribbean Cup:** the finalists are sent into the Caribbean Cup's group stage before its first night. That begins the Cup's edition there and then, so its own entrants come in too (`BeginBeforeSending` in `CareerGame.Continental`).
+  - In 2026 the Cup's named field leaves out the real finalists (Mount Pleasant, Delfines del Este), because the career plays that Shield itself.
+- **Playing more than one competition in a year:** a club is shut out only by a competition whose dates overlap (`AtTheSameTime` in `CareerGame.Continental`, used by `BeginEdition` and `SettleEdition`).
+  - So a club in the spring's Champions Cup can still play the summer's Shield and the autumn's Caribbean Cup, which lead to the next Champions Cup. Mount Pleasant did all three in 2026.
+- **The clubs only exist once their additions files are accepted** (`data/additions/`): three whole leagues (Guyana, Haiti, Suriname) and one club each for the other 16 associations (`docs/leagues-to-add.md`).
 
 **Group stage**
 - **The draw:** pots by club ranking, one club per pot in each group.
-- **Groups:** 2 groups of 5, single round robin, 4 Aug–17 Sep. The top 2 go through.
+- **Groups:** 2 groups of 5, single round robin. Match days 4–6 Aug, 18–20 Aug, 1–3 Sep, 8–10 Sep and 15–17 Sep. The top 2 go through.
 
 **Knockout**
-- **SF:** 1A–2B and 1B–2A, two legs, 13–15 / 20–22 Oct.
-- **3rd place and final:** two legs each, 24 Nov / 1 Dec and 28 Nov / 5 Dec (dates approximate).
+- **SF:** 1A–2B and 1B–2A, two legs, 13–14 / 22–28 Oct.
+- **3rd place and final:** two legs each, 1 and 5 Dec.
 
 **Deciding a tie** (Wikipedia only, **verify**)
 - **SF:** away goals, then penalties, with no extra time.

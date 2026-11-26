@@ -8,9 +8,9 @@
     "Division A Gold (real, 10): Alania Vladikavkaz, Dynamo Bryansk, Dynamo Kirov, Dynamo Vladivostok, Kaluga, Mashuk-KMV Pyatigorsk, Rodina-2 Moscow, Sibir Novosibirsk, Sokol Saratov, Volgar Astrakhan - all in the database's \"Russian Second Division A Gold\".",
     "Division A Silver (real, 7): Amkar Perm, Dynamo Stavropol, Irtysh Omsk, Zenit-2 St. Petersburg, Torpedo Miass, FC Tyumen are in the database but in \"Russian Second Division A Gold\" (database merges the 2025/26 first stage); not re-added. Only Dynamo-2 Moscow is missing and is added to the Silver league.",
     "Clubs in the database's Division A leagues that are not in 2026/27 Division A: Chernomorets Novorossiysk and Chayka Peschanokopskoye (relegated from the First League and refused a Second League licence), ST Moscow, Avangard Kursk, FC Murom (not in either 2026/27 Division A group), PFC Kuban Krasnodar (no licence). Their small squads (Chernomorets 9, Chayka 14 players) were not extended since they no longer play at levels 1-3.",
-    "Dynamo-2 Moscow squad is the Second League registration list (42 players, mostly U19 reserves); fnl.pro gives broad roles only (GK/defender/midfielder/forward), mapped to GK/CB/CMF/CF.",
+    "Dynamo-2 Moscow squad is the Second League registration list (42 players, mostly U19 reserves); fnl.pro gives broad roles only, so players are written GK / DF / MF / FW and spread across the squad by the game on import.",
     "Division B: Scope: Second League Division B (level 4) 2026 season (28.03-01.11.2026), groups 1 and 2 only; groups 3 and 4 are researched separately. Real composition from soccer365.ru/competitions/2205 and the league's registration lists (fnl.pro / 2fnl.com API, season 14034).",
-    "Division B: Squads are the league's current registration lists (fnl-app.fnl.pro API: team/players + player/info, which give birth date, citizenship, height and broad role). Roles mapped GK/defender/midfielder/forward -> GK/CB/CMF/CF; foot not given. Players already in the database (same birth date, loosely matching name) are listed under the database's name and birth date so the review screen can offer to move them.",
+    "Division B: Squads are the league's current registration lists (fnl-app.fnl.pro API: team/players + player/info, which give birth date, citizenship, height and broad role). Roles (goalkeeper/defender/midfielder/forward) are written GK/DF/MF/FW and spread across the squad by the game on import; players the database already has keep its position; foot not given. Players already in the database (same birth date, loosely matching name) are listed under the database's name and birth date so the review screen can offer to move them.",
     "Division B: Group 1 moves/removals: the database's Group 1 has Kuban Holding and Legion Makhachkala, which are not in the 2026 Division B Group 1 (not in any 2026 Division A or B group, nor the First League, per fnl.pro); left as they are.",
     "Division B: Group 1: Chayka-M Peschanokopskoye (the Chayka reserve/successor side) is added as a new club; the database's 'Chaika Peschanokopskoe' (Division A Silver, 14 players) no longer plays professionally in 2026 (first team refused a licence). 3 of Chayka-M's players are at that database club and can be moved on review. If you prefer to treat Chaika as the same club, move 'Chaika Peschanokopskoe' to Group 1 and reject the new club instead.",
     "Division B: Group 1: Shakhtyor Donetsk and Zarya Lugansk are the Russian-registered clubs (founded 2023), not the Ukrainian Premier League's Shakhtar Donetsk / Zoria Luhansk in the database; added as new clubs. Many of their players are already in the database as free agents.",
@@ -27,7 +27,7 @@
     "Division B: Move: 'Dinamo St Petersburg' (database Group 3) plays in Division B Group 2 in 2026.",
     "Division B: Remove/relegate: 'Znamya Truda' (database Group 3) and 'Uralets-TS Nizhniy Tagil' (database Group 4) are not in any professional league in 2026 (not on fnl.pro's 2026 lists for the First League, Second League A or B).",
     "Division B: Not added: Vyacheslav Korobov (Orenburg-2, b. 2005-11-09), no position given on fnl.pro.",
-    "Division B: Positions are only the league's broad roles (goalkeeper/defender/midfielder/forward -> GK/CB/CMF/CF); no foot data on the source. Reserve sides (Akron-2, SKA-Khabarovsk-2, Orenburg-2, Chelyabinsk-2, Ural-2, Arsenal-2, Rodina-3) list their full registered roster (up to 45); many of these players are in the database at the parent club and the review screen will offer to move them. Reserve players are dual-registered with the first team, so moving the parent club's regulars (e.g. from Rodina Moscow, Akron Togliatti, Rubin Kazan) would weaken the first team: move only those who really play for the reserve side.",
+    "Division B: Positions are only the league's broad roles (goalkeeper/defender/midfielder/forward), written GK/DF/MF/FW and spread across the squad by the game on import; no foot data on the source. Reserve sides (Akron-2, SKA-Khabarovsk-2, Orenburg-2, Chelyabinsk-2, Ural-2, Arsenal-2, Rodina-3) list their full registered roster (up to 45); many of these players are in the database at the parent club and the review screen will offer to move them. Reserve players are dual-registered with the first team, so moving the parent club's regulars (e.g. from Rodina Moscow, Akron Togliatti, Rubin Kazan) would weaken the first team: move only those who really play for the reserve side.",
     "2026-10-27: applied with standard sizes: Division A Gold 10 and Silver 10 (Silver = Amkar, Dinamo Stavropol, Tyumen, Torpedo Miass, Zenit-2, Dynamo-2 Moscow (the database's ST Moscow, renamed) + the Division B group winners Sevastopol, Khimik, Murom, Spartak Tambov). Irtysh to Division B Group 4, Avangard Kursk to Group 3. The database's Chaika Peschanokopskoe renamed Chayka-M and moved to Group 1; Dynamo-2 and Chayka-M squads are squad additions to those clubs."
   ],
   "leagues": [
@@ -161,7 +161,7 @@
               "name": "Leon Zaydenzal",
               "birth_date": "2004-07-08",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -205,7 +205,7 @@
               "name": "Danil Avramenko",
               "birth_date": "2007-04-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 192,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -238,7 +238,7 @@
               "name": "Aleksandr Lubnin",
               "birth_date": "2007-05-31",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -282,7 +282,7 @@
               "name": "Yegor Lemkin",
               "birth_date": "2009-06-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -293,7 +293,7 @@
               "name": "Artyom Shpinkov",
               "birth_date": "2009-11-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -304,7 +304,7 @@
               "name": "Ivan Lisovsky",
               "birth_date": "2009-01-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -315,7 +315,7 @@
               "name": "Aleksandr Kutitsky",
               "birth_date": "2002-01-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -337,7 +337,7 @@
               "name": "Artyom Zmeyev",
               "birth_date": "2007-03-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -359,7 +359,7 @@
               "name": "Arseny Abdulkhalikov",
               "birth_date": "2007-04-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 188,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -370,7 +370,7 @@
               "name": "Viktor Okishor",
               "birth_date": "2006-12-30",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -436,7 +436,7 @@
               "name": "Daniil Golovskoy",
               "birth_date": "2009-09-04",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -447,7 +447,7 @@
               "name": "Artyom Lisovsky",
               "birth_date": "2009-01-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -469,7 +469,7 @@
               "name": "Gadzhimagomed Khalilulayev",
               "birth_date": "2007-02-16",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -513,7 +513,7 @@
               "name": "Ivan Zhunayev",
               "birth_date": "2009-07-13",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -535,7 +535,7 @@
               "name": "Nikita Ranchenkov",
               "birth_date": "2008-07-01",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/dinamo-2-moskva?tab=roster",
@@ -749,7 +749,7 @@
               "name": "Danil Skrypnikov",
               "birth_date": "2005-02-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29816"
@@ -769,7 +769,7 @@
               "name": "Yegor Pogasay",
               "birth_date": "2007-10-12",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30213"
@@ -889,7 +889,7 @@
               "name": "Yevgeny Suinov",
               "birth_date": "2005-09-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 172,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=27983"
@@ -919,7 +919,7 @@
               "name": "Timur Gabuyev",
               "birth_date": "2001-06-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29955"
@@ -939,7 +939,7 @@
               "name": "Emir Lutfiyev",
               "birth_date": "2004-10-21",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29965"
@@ -969,7 +969,7 @@
               "name": "Viktor Zavyalov",
               "birth_date": "2006-07-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30224"
@@ -989,7 +989,7 @@
               "name": "Artyom Lavreka",
               "birth_date": "2003-03-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 176,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30297"
@@ -1009,7 +1009,7 @@
               "name": "Ruslan Volguzov",
               "birth_date": "2007-06-03",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30336"
@@ -1159,7 +1159,7 @@
               "name": "Magomedsultan Yarakhmedov",
               "birth_date": "2006-12-14",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 156,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29846"
@@ -1169,7 +1169,7 @@
               "name": "Akhmed Nuradinov",
               "birth_date": "2006-08-25",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29851"
@@ -1179,7 +1179,7 @@
               "name": "Artur Aliyev",
               "birth_date": "2006-07-29",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29862"
@@ -1189,7 +1189,7 @@
               "name": "Abdusalam Abdusalamov",
               "birth_date": "2006-09-15",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29863"
@@ -1199,7 +1199,7 @@
               "name": "Guseyn Karayev",
               "birth_date": "2004-05-23",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29868"
@@ -1209,7 +1209,7 @@
               "name": "Zagid Ragimov",
               "birth_date": "1990-06-01",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29869"
@@ -1219,7 +1219,7 @@
               "name": "Magomed Gamzatov",
               "birth_date": "2004-01-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29872"
@@ -1229,7 +1229,7 @@
               "name": "Ali Akayev",
               "birth_date": "2003-04-30",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 192,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29873"
@@ -1239,7 +1239,7 @@
               "name": "Said Mirzabekov",
               "birth_date": "2003-09-05",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29874"
@@ -1249,7 +1249,7 @@
               "name": "Kagir Salikhov",
               "birth_date": "2006-06-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29875"
@@ -1279,7 +1279,7 @@
               "name": "Kamil Abdullayev",
               "birth_date": "2006-01-22",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30227"
@@ -1289,7 +1289,7 @@
               "name": "Atay Gadzhimuratov",
               "birth_date": "2004-07-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30236"
@@ -1299,7 +1299,7 @@
               "name": "Kamil Abdullayev",
               "birth_date": "2008-05-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30268"
@@ -1309,7 +1309,7 @@
               "name": "Omar Magomedov",
               "birth_date": "2005-09-07",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 173,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30325"
@@ -1319,7 +1319,7 @@
               "name": "Shamil Abdullayev",
               "birth_date": "2005-04-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30341"
@@ -1469,7 +1469,7 @@
               "name": "Maksim Gorbunov",
               "birth_date": "2007-08-05",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=28655"
@@ -1479,7 +1479,7 @@
               "name": "Kristian Mikhaylov",
               "birth_date": "2007-08-21",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 174,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=28656"
@@ -1559,7 +1559,7 @@
               "name": "Alim Alimov",
               "birth_date": "2008-11-26",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30040"
@@ -1569,7 +1569,7 @@
               "name": "Ruslan Shermatov",
               "birth_date": "2006-09-09",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30084"
@@ -1589,7 +1589,7 @@
               "name": "Aleksandr Zarigin",
               "birth_date": "2006-09-09",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30143"
@@ -1599,7 +1599,7 @@
               "name": "Maksim Vanidovsky",
               "birth_date": "2008-07-04",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30183"
@@ -1609,7 +1609,7 @@
               "name": "Artyom Logvinenko",
               "birth_date": "2008-02-18",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30186"
@@ -1619,7 +1619,7 @@
               "name": "Savely Galyuta",
               "birth_date": "2009-03-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30211"
@@ -1629,7 +1629,7 @@
               "name": "Rinat Zhukov",
               "birth_date": "2009-06-25",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30212"
@@ -1649,7 +1649,7 @@
               "name": "Aleksandr Belukha",
               "birth_date": "2009-09-07",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30241"
@@ -1659,7 +1659,7 @@
               "name": "Nikita Levnikov",
               "birth_date": "2008-02-15",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 193,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30243"
@@ -1679,7 +1679,7 @@
               "name": "Eduard Akopyan",
               "birth_date": "2010-05-12",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30331"
@@ -1689,7 +1689,7 @@
               "name": "Leonid Gayday",
               "birth_date": "2008-02-05",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30332"
@@ -1699,7 +1699,7 @@
               "name": "Bogdan Borisenko",
               "birth_date": "2008-05-28",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30335"
@@ -1800,7 +1800,7 @@
               "name": "Danila Kalin",
               "birth_date": "2002-06-29",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=24383"
@@ -1930,7 +1930,7 @@
               "name": "Yaroslav Razvyazov",
               "birth_date": "2008-06-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29944"
@@ -1950,7 +1950,7 @@
               "name": "Ilya Martyuk",
               "birth_date": "2007-02-28",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30026"
@@ -1960,7 +1960,7 @@
               "name": "Ilya Gavrilchik",
               "birth_date": "2006-08-01",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30027"
@@ -1970,7 +1970,7 @@
               "name": "Arseny Vlasenko",
               "birth_date": "2007-11-20",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30311"
@@ -2161,7 +2161,7 @@
               "name": "Nikita Voronin",
               "birth_date": "2007-07-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 172,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29751"
@@ -2171,7 +2171,7 @@
               "name": "Andrey Lyashov",
               "birth_date": "2007-11-03",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29981"
@@ -2181,7 +2181,7 @@
               "name": "Akhmed Suleymanov",
               "birth_date": "2007-03-05",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 168,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29982"
@@ -2191,7 +2191,7 @@
               "name": "Amin Gokgozov",
               "birth_date": "2007-02-20",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29993"
@@ -2201,7 +2201,7 @@
               "name": "Ali Gulin",
               "birth_date": "2007-05-28",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29994"
@@ -2211,7 +2211,7 @@
               "name": "Elifkhan Agabekov",
               "birth_date": "2007-03-21",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 177,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29999"
@@ -2221,7 +2221,7 @@
               "name": "Said Sedredinov",
               "birth_date": "2007-05-10",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30001"
@@ -2231,7 +2231,7 @@
               "name": "Islam Sultanov",
               "birth_date": "2007-06-19",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30002"
@@ -2241,7 +2241,7 @@
               "name": "Islam Shamkhalov",
               "birth_date": "2007-10-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30003"
@@ -2261,7 +2261,7 @@
               "name": "Rizvan Ilyasov",
               "birth_date": "2007-03-15",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30005"
@@ -2271,7 +2271,7 @@
               "name": "Musa Manuchev",
               "birth_date": "2007-11-25",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30006"
@@ -2281,7 +2281,7 @@
               "name": "Magomed-Said Khidirov",
               "birth_date": "2007-03-16",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 184,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30008"
@@ -2291,7 +2291,7 @@
               "name": "Khanmurza Khanmurzayev",
               "birth_date": "2007-09-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30156"
@@ -2301,7 +2301,7 @@
               "name": "Umar Magomedov",
               "birth_date": "2008-04-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 174,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30171"
@@ -2311,7 +2311,7 @@
               "name": "Timur Datsiyev",
               "birth_date": "2008-02-07",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30279"
@@ -2321,7 +2321,7 @@
               "name": "Muslim Abakarov",
               "birth_date": "2009-04-17",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 174,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30280"
@@ -2341,7 +2341,7 @@
               "name": "Gamid Shamkhalov",
               "birth_date": "2008-02-12",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 190,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30313"
@@ -2460,7 +2460,7 @@
               "name": "Ilya Kuzmin",
               "birth_date": "2008-05-03",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29774"
@@ -2470,7 +2470,7 @@
               "name": "Dmitry Penzenko",
               "birth_date": "2008-01-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 179,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29778"
@@ -2480,7 +2480,7 @@
               "name": "Svyatoslav Briksa",
               "birth_date": "2009-08-20",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29781"
@@ -2510,7 +2510,7 @@
               "name": "Musa Mudarov",
               "birth_date": "2007-06-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30031"
@@ -2520,7 +2520,7 @@
               "name": "Aleksandr Syomka",
               "birth_date": "2007-09-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 184,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30037"
@@ -2530,7 +2530,7 @@
               "name": "Yevgeny Kuzmin",
               "birth_date": "2008-04-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30043"
@@ -2560,7 +2560,7 @@
               "name": "Daniil Tereshkin",
               "birth_date": "2008-09-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30242"
@@ -2682,7 +2682,7 @@
               "name": "Vladislav Pospelov",
               "birth_date": "2006-09-25",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=28207"
@@ -2862,7 +2862,7 @@
               "name": "German Iva",
               "birth_date": "2007-08-18",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29817"
@@ -2882,7 +2882,7 @@
               "name": "Daniil Kiselev",
               "birth_date": "2008-02-25",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29921"
@@ -2892,7 +2892,7 @@
               "name": "Ivan Bogdan",
               "birth_date": "2009-09-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29970"
@@ -2902,7 +2902,7 @@
               "name": "Matvey Daub",
               "birth_date": "2009-03-27",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29971"
@@ -2912,7 +2912,7 @@
               "name": "Nikita Gorokhov",
               "birth_date": "2008-07-05",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 166,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29972"
@@ -2922,7 +2922,7 @@
               "name": "Timur Kasyanenko",
               "birth_date": "2008-08-11",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 187,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29973"
@@ -2932,7 +2932,7 @@
               "name": "Maksim Dmitriyev",
               "birth_date": "2008-01-20",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29995"
@@ -2942,7 +2942,7 @@
               "name": "Robert Zikrach",
               "birth_date": "2009-08-31",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29998"
@@ -2972,7 +2972,7 @@
               "name": "Boris Turava",
               "birth_date": "2008-05-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30237"
@@ -3002,7 +3002,7 @@
               "name": "Artyom Medvedev",
               "birth_date": "2008-01-05",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30251"
@@ -3022,7 +3022,7 @@
               "name": "Yegor Donnikov",
               "birth_date": "2008-07-14",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30253"
@@ -3032,7 +3032,7 @@
               "name": "Timofey Timofeyev",
               "birth_date": "2010-05-13",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 186,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30294"
@@ -3042,7 +3042,7 @@
               "name": "Mikhail Sinyakov",
               "birth_date": "2008-06-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 174,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30300"
@@ -3052,7 +3052,7 @@
               "name": "Gordey Safargaleyev",
               "birth_date": "2009-06-23",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30301"
@@ -3062,7 +3062,7 @@
               "name": "Nikita Kolosov",
               "birth_date": "2009-03-03",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 173,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30302"
@@ -3372,7 +3372,7 @@
               "name": "Nazar Terpugov",
               "birth_date": "2006-06-25",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29824"
@@ -3382,7 +3382,7 @@
               "name": "Rodion Kazakov",
               "birth_date": "2006-05-11",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30012"
@@ -3392,7 +3392,7 @@
               "name": "Arseny Shchegolev",
               "birth_date": "2008-09-14",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 187,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30025"
@@ -3402,7 +3402,7 @@
               "name": "Artyom Kolesov",
               "birth_date": "2005-06-12",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30028"
@@ -3412,7 +3412,7 @@
               "name": "Matvey Dmitruk",
               "birth_date": "2008-05-08",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 193,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30029"
@@ -3422,7 +3422,7 @@
               "name": "Mikhail Tsitrikov",
               "birth_date": "2008-04-04",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30334"
@@ -3492,7 +3492,7 @@
               "name": "Kirill Korzhakov",
               "birth_date": "1998-12-23",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 193,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=26135"
@@ -3582,7 +3582,7 @@
               "name": "Yegor Kindyukhin",
               "birth_date": "1999-07-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29909"
@@ -3592,7 +3592,7 @@
               "name": "Nikita Dutyshev",
               "birth_date": "2006-01-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29910"
@@ -3612,7 +3612,7 @@
               "name": "Dmitry Kondrashov",
               "birth_date": "2001-01-19",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29912"
@@ -3622,7 +3622,7 @@
               "name": "Grigory Stepanov",
               "birth_date": "2007-02-09",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29914"
@@ -3632,7 +3632,7 @@
               "name": "Stanislav Shunelev",
               "birth_date": "2000-09-21",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 188,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29915"
@@ -3652,7 +3652,7 @@
               "name": "Ruslan Sabirov",
               "birth_date": "2007-03-19",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 162,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29918"
@@ -3662,7 +3662,7 @@
               "name": "Ivan Ignatyev",
               "birth_date": "2007-01-03",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29919"
@@ -3672,7 +3672,7 @@
               "name": "Stanislav Kozyrev",
               "birth_date": "2006-08-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29922"
@@ -3682,7 +3682,7 @@
               "name": "Ivan Korotkov",
               "birth_date": "2006-09-16",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30095"
@@ -3692,7 +3692,7 @@
               "name": "Kirill Gorlachev",
               "birth_date": "2008-03-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30277"
@@ -3952,7 +3952,7 @@
               "name": "Artem Rogov",
               "birth_date": "2009-11-30",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29694"
@@ -3962,7 +3962,7 @@
               "name": "Nikita Zakharov",
               "birth_date": "2009-11-11",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29695"
@@ -4002,7 +4002,7 @@
               "name": "Yegor Maksimov",
               "birth_date": "2009-07-29",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29755"
@@ -4012,7 +4012,7 @@
               "name": "Denis Bogomolov",
               "birth_date": "2007-08-06",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29756"
@@ -4022,7 +4022,7 @@
               "name": "Karim Bikbulatov",
               "birth_date": "2009-07-14",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 179,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29757"
@@ -4052,7 +4052,7 @@
               "name": "Aleksandr Konkin",
               "birth_date": "2008-02-07",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29765"
@@ -4062,7 +4062,7 @@
               "name": "Semen Chukhleb",
               "birth_date": "2009-07-18",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 173,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29856"
@@ -4082,7 +4082,7 @@
               "name": "Fedor Vinokurenkov",
               "birth_date": "2009-01-20",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30134"
@@ -4092,7 +4092,7 @@
               "name": "Vladimir Pavlov",
               "birth_date": "2009-12-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30144"
@@ -4102,7 +4102,7 @@
               "name": "Gadzhimurad Abdullayev",
               "birth_date": "2008-08-13",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30261"
@@ -4112,7 +4112,7 @@
               "name": "Daniil Danu",
               "birth_date": "2008-09-20",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30287"
@@ -4122,7 +4122,7 @@
               "name": "Ruslan Bystritsky",
               "birth_date": "2010-01-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30288"
@@ -4132,7 +4132,7 @@
               "name": "Stepan Klyukin",
               "birth_date": "2009-04-24",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 183,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30298"
@@ -4283,7 +4283,7 @@
               "name": "Mikhail Mansurov",
               "birth_date": "2006-12-07",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29920"
@@ -4293,7 +4293,7 @@
               "name": "Vladislav Prudnikov",
               "birth_date": "2008-06-16",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29925"
@@ -4303,7 +4303,7 @@
               "name": "Oleg Talygin",
               "birth_date": "2008-06-06",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30077"
@@ -4313,7 +4313,7 @@
               "name": "Mikhail Baryshnikov",
               "birth_date": "1954-04-28",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 176,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=30269"
@@ -4382,7 +4382,7 @@
               "name": "Elvin Danilov",
               "birth_date": "2006-01-23",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "sources": [
                 "https://fnl-app.fnl.pro/api/v1/player/info?leagueId=300&playerId=29797"
@@ -4623,7 +4623,7 @@
               "name": "Anton Kamyshenko",
               "birth_date": "2005-08-16",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/rodina-3?tab=roster"
@@ -4673,7 +4673,7 @@
               "name": "Daniyar Vakhitov",
               "birth_date": "2006-04-21",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/rodina-3?tab=roster"
@@ -4683,7 +4683,7 @@
               "name": "Dmitri Parusov",
               "birth_date": "2007-01-29",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/rodina-3?tab=roster"
@@ -4703,7 +4703,7 @@
               "name": "Ivan Makarevich",
               "birth_date": "2006-03-10",
               "nationality": "Belarus",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/rodina-3?tab=roster"
@@ -4743,7 +4743,7 @@
               "name": "Nikita Morozov",
               "birth_date": "2006-12-02",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/rodina-3?tab=roster"
@@ -4953,7 +4953,7 @@
               "name": "Kirill Belyayev",
               "birth_date": "2007-05-26",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -4963,7 +4963,7 @@
               "name": "Dmitri Abrosimov",
               "birth_date": "2007-12-13",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -4973,7 +4973,7 @@
               "name": "Daniil Fedotov",
               "birth_date": "2007-03-30",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -4983,7 +4983,7 @@
               "name": "Ildar Nugayev",
               "birth_date": "2008-03-01",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -4993,7 +4993,7 @@
               "name": "Timur Khamidullin",
               "birth_date": "2006-10-26",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5033,7 +5033,7 @@
               "name": "Vladislav Polyakov",
               "birth_date": "2003-01-26",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5043,7 +5043,7 @@
               "name": "Pavel Rostov",
               "birth_date": "2008-02-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5063,7 +5063,7 @@
               "name": "Konstantin Garanin",
               "birth_date": "2008-03-30",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5073,7 +5073,7 @@
               "name": "Artem Lomukhin",
               "birth_date": "2004-07-20",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5083,7 +5083,7 @@
               "name": "Aysa Abdullov",
               "birth_date": "2006-05-29",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/shumbrat?tab=roster"
@@ -5313,7 +5313,7 @@
               "name": "Roman Litenko",
               "birth_date": "2009-03-23",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5323,7 +5323,7 @@
               "name": "Matvey Aslanyan",
               "birth_date": "2007-07-17",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5333,7 +5333,7 @@
               "name": "Yegor Kychanov",
               "birth_date": "2009-12-11",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5343,7 +5343,7 @@
               "name": "Mikhail Semenenko",
               "birth_date": "2009-01-27",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5353,7 +5353,7 @@
               "name": "Mikhalis Kyurdzhiyev",
               "birth_date": "2009-02-08",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 171,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5373,7 +5373,7 @@
               "name": "Danila Ponomarev",
               "birth_date": "2005-06-07",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5383,7 +5383,7 @@
               "name": "Maksim Kondratyev",
               "birth_date": "2007-01-22",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/rotor-2?tab=roster"
@@ -5453,7 +5453,7 @@
               "name": "Nikita Karmayev",
               "birth_date": "2000-07-17",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5533,7 +5533,7 @@
               "name": "Dmitri Gusarov",
               "birth_date": "2005-08-29",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5573,7 +5573,7 @@
               "name": "Danila Shramko",
               "birth_date": "2006-02-24",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5643,7 +5643,7 @@
               "name": "Dmitri Sushilin",
               "birth_date": "2007-05-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 174,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5653,7 +5653,7 @@
               "name": "Nikita Pelipenko",
               "birth_date": "2008-07-21",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5673,7 +5673,7 @@
               "name": "Mikhail Gulyayev",
               "birth_date": "2007-04-11",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 169,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5683,7 +5683,7 @@
               "name": "Ivan Kochetkov",
               "birth_date": "2008-09-25",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5693,7 +5693,7 @@
               "name": "Ilya Annenkov",
               "birth_date": "2008-04-17",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 181,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5713,7 +5713,7 @@
               "name": "Yuri Shilov",
               "birth_date": "2009-12-03",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 168,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5723,7 +5723,7 @@
               "name": "Yegor Stepin",
               "birth_date": "2007-02-03",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 188,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5733,7 +5733,7 @@
               "name": "Yuri Sychev",
               "birth_date": "2008-08-07",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5743,7 +5743,7 @@
               "name": "Dmitri Zharikov",
               "birth_date": "2002-05-29",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -5753,7 +5753,7 @@
               "name": "Kirill Shpuntov",
               "birth_date": "2007-01-07",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 173,
               "sources": [
                 "https://fnl.pro/team/arsenal-2?tab=roster"
@@ -6074,7 +6074,7 @@
               "name": "Daniil Pletmintsev",
               "birth_date": "2008-07-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6084,7 +6084,7 @@
               "name": "Aleksey Kim",
               "birth_date": "2007-09-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6094,7 +6094,7 @@
               "name": "Aleksandr Kuznetsov",
               "birth_date": "2007-09-24",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 196,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6104,7 +6104,7 @@
               "name": "Vasili Pilyugin",
               "birth_date": "2006-01-08",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6114,7 +6114,7 @@
               "name": "Daniil Kim",
               "birth_date": "2007-01-16",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6124,7 +6124,7 @@
               "name": "Ignat Pustovoy",
               "birth_date": "2005-11-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6134,7 +6134,7 @@
               "name": "Tamerlan Shachev",
               "birth_date": "2006-09-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 188,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6154,7 +6154,7 @@
               "name": "Kirill Golovnin",
               "birth_date": "2008-06-06",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6164,7 +6164,7 @@
               "name": "Dmitri Bodnar",
               "birth_date": "2008-01-17",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 188,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6184,7 +6184,7 @@
               "name": "Artemi Dmitrichenko",
               "birth_date": "2010-11-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 191,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6194,7 +6194,7 @@
               "name": "Daniil Levadny",
               "birth_date": "2009-11-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6204,7 +6204,7 @@
               "name": "Maksim Bulychev",
               "birth_date": "2010-03-25",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/ska-habarovsk-2?tab=roster"
@@ -6273,7 +6273,7 @@
               "name": "Kirill Belov",
               "birth_date": "2007-05-04",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 192,
               "sources": [
                 "https://fnl.pro/team/volna?tab=roster"
@@ -6283,7 +6283,7 @@
               "name": "Ivan Semenov",
               "birth_date": "2008-09-10",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/volna?tab=roster"
@@ -6422,7 +6422,7 @@
               "name": "Daniil Dyomin",
               "birth_date": "2005-08-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/saturn?tab=roster"
@@ -6452,7 +6452,7 @@
               "name": "Nikita Zernov",
               "birth_date": "2009-10-03",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 168,
               "sources": [
                 "https://fnl.pro/team/saturn?tab=roster"
@@ -6472,7 +6472,7 @@
               "name": "Vladimir Litvinenko",
               "birth_date": "2005-12-21",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/saturn?tab=roster"
@@ -6502,7 +6502,7 @@
               "name": "Matvey Myagkov",
               "birth_date": "2008-08-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/saturn?tab=roster"
@@ -6571,7 +6571,7 @@
               "name": "Yegor Gershun",
               "birth_date": "2008-02-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/avangard?tab=roster"
@@ -6581,7 +6581,7 @@
               "name": "Ivan Kobelev",
               "birth_date": "2007-11-26",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/avangard?tab=roster"
@@ -6732,7 +6732,7 @@
               "name": "Vitali Dunay",
               "birth_date": "2004-11-20",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 167,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6752,7 +6752,7 @@
               "name": "Yegor Grushin",
               "birth_date": "2007-01-19",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6762,7 +6762,7 @@
               "name": "Aleksandr Arzhanov",
               "birth_date": "2006-08-29",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6772,7 +6772,7 @@
               "name": "Ivan Kabayev",
               "birth_date": "2007-11-09",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6782,7 +6782,7 @@
               "name": "Arseni Yefremov",
               "birth_date": "2007-10-18",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 195,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6792,7 +6792,7 @@
               "name": "Yegor Burdenev",
               "birth_date": "2007-10-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6802,7 +6802,7 @@
               "name": "Pavel Bochugov",
               "birth_date": "2009-04-03",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6812,7 +6812,7 @@
               "name": "Timofey Fadeyev",
               "birth_date": "2009-08-02",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6822,7 +6822,7 @@
               "name": "Nazar Vakulenko",
               "birth_date": "2009-05-14",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 184,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6832,7 +6832,7 @@
               "name": "Ramis Gaynutdinov",
               "birth_date": "2010-02-17",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6842,7 +6842,7 @@
               "name": "Arseni Zuykov",
               "birth_date": "2010-08-23",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6852,7 +6852,7 @@
               "name": "Roman Kozlov",
               "birth_date": "2009-01-05",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6862,7 +6862,7 @@
               "name": "Magomed Magomedov",
               "birth_date": "2010-02-22",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6872,7 +6872,7 @@
               "name": "Matvey Masterkov",
               "birth_date": "2009-04-17",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -6882,7 +6882,7 @@
               "name": "Dzhamal Bakyr",
               "birth_date": "2010-01-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/pobeda-nizhniy-novgorod?tab=roster"
@@ -7202,7 +7202,7 @@
               "name": "Pavel Gustinovich",
               "birth_date": "2008-03-06",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7212,7 +7212,7 @@
               "name": "Danila Lebedev",
               "birth_date": "2006-03-12",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 185,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7222,7 +7222,7 @@
               "name": "Marat Khametov",
               "birth_date": "2008-04-24",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7232,7 +7232,7 @@
               "name": "Dmitri Alekseyev",
               "birth_date": "2008-01-25",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7242,7 +7242,7 @@
               "name": "Sergey Novikov",
               "birth_date": "2006-08-09",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7252,7 +7252,7 @@
               "name": "Ruslan Metkalov",
               "birth_date": "2007-09-30",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7262,7 +7262,7 @@
               "name": "Ivan Sarayev",
               "birth_date": "2008-03-15",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7272,7 +7272,7 @@
               "name": "Yakov Yeshkin",
               "birth_date": "2008-10-06",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7292,7 +7292,7 @@
               "name": "Ralif Latypov",
               "birth_date": "2007-06-30",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7302,7 +7302,7 @@
               "name": "Kirill Omelchenko",
               "birth_date": "2008-04-05",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7312,7 +7312,7 @@
               "name": "Kirill Goryachev",
               "birth_date": "2007-07-07",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7322,7 +7322,7 @@
               "name": "Ramazan Sovmiz",
               "birth_date": "2008-02-04",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7332,7 +7332,7 @@
               "name": "Daniil Smetanchuk",
               "birth_date": "2008-04-01",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/akron-2?tab=roster"
@@ -7572,7 +7572,7 @@
               "name": "Kirill Marulin",
               "birth_date": "2007-04-30",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7582,7 +7582,7 @@
               "name": "Vyacheslav Uryupin",
               "birth_date": "2007-05-14",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7602,7 +7602,7 @@
               "name": "Ilya Kobylskov",
               "birth_date": "2008-08-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7612,7 +7612,7 @@
               "name": "Samid Samedov",
               "birth_date": "2006-04-18",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7622,7 +7622,7 @@
               "name": "Valeri Shepil",
               "birth_date": "2008-04-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 184,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7632,7 +7632,7 @@
               "name": "Vladislav Vorobyev",
               "birth_date": "2007-12-09",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 188,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7642,7 +7642,7 @@
               "name": "Ivan Kovalchuk",
               "birth_date": "2007-05-01",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 186,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7652,7 +7652,7 @@
               "name": "Ivan Pelipenko",
               "birth_date": "2007-08-20",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7672,7 +7672,7 @@
               "name": "Dmitri Yereskin",
               "birth_date": "2007-10-10",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7682,7 +7682,7 @@
               "name": "Aleksey Tsarev",
               "birth_date": "2007-08-14",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7692,7 +7692,7 @@
               "name": "Andrey Suzdal",
               "birth_date": "2007-04-24",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/krylya-sovetov-2?tab=roster"
@@ -7892,7 +7892,7 @@
               "name": "Aleksey Solovyev",
               "birth_date": "2007-09-25",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 173,
               "sources": [
                 "https://fnl.pro/team/izhevsk?tab=roster"
@@ -7912,7 +7912,7 @@
               "name": "Artem Kustov",
               "birth_date": "2009-01-13",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/izhevsk?tab=roster"
@@ -7922,7 +7922,7 @@
               "name": "Gleb Mishlanov",
               "birth_date": "2009-04-07",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl.pro/team/izhevsk?tab=roster"
@@ -7942,7 +7942,7 @@
               "name": "Artur Alekseyev",
               "birth_date": "2005-02-03",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/izhevsk?tab=roster"
@@ -7952,7 +7952,7 @@
               "name": "Yaroslav Ryazapov",
               "birth_date": "2008-11-04",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 189,
               "sources": [
                 "https://fnl.pro/team/izhevsk?tab=roster"
@@ -8202,7 +8202,7 @@
               "name": "Artyom Baranov",
               "birth_date": "2007-03-29",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8222,7 +8222,7 @@
               "name": "Oleg Karagodin",
               "birth_date": "2008-04-14",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 181,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8232,7 +8232,7 @@
               "name": "Artem Fotin",
               "birth_date": "2007-08-02",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8252,7 +8252,7 @@
               "name": "Artem Akhmedyanov",
               "birth_date": "2007-10-10",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8262,7 +8262,7 @@
               "name": "Denis Gazhalov",
               "birth_date": "2007-08-26",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8282,7 +8282,7 @@
               "name": "Danil Zheludkov",
               "birth_date": "2008-03-04",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 179,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8292,7 +8292,7 @@
               "name": "Arman Manukyan",
               "birth_date": "2007-05-27",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 184,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8322,7 +8322,7 @@
               "name": "Artur Chelnov",
               "birth_date": "2007-01-19",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8341,7 +8341,7 @@
               "name": "Timofey Kudymov",
               "birth_date": "2008-10-09",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/ural-2?tab=roster"
@@ -8612,7 +8612,7 @@
               "name": "Vladislav Galkin",
               "birth_date": "2008-10-16",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8642,7 +8642,7 @@
               "name": "Umakhan Chamsadinov",
               "birth_date": "2007-11-23",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8662,7 +8662,7 @@
               "name": "Arkhip Yefremov",
               "birth_date": "2008-04-18",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8672,7 +8672,7 @@
               "name": "Gleb Levadny",
               "birth_date": "2007-06-08",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 202,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8692,7 +8692,7 @@
               "name": "Timofey Yefimov",
               "birth_date": "2008-09-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 190,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8702,7 +8702,7 @@
               "name": "Yevgeni Novikov",
               "birth_date": "2007-01-09",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8712,7 +8712,7 @@
               "name": "Yegor Berketov",
               "birth_date": "2011-01-17",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 170,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8722,7 +8722,7 @@
               "name": "Samir Zakirzyanov",
               "birth_date": "2008-01-21",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 170,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -8742,7 +8742,7 @@
               "name": "Aleksandr Chernykh",
               "birth_date": "2009-03-31",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 173,
               "sources": [
                 "https://fnl.pro/team/orenburg-2?tab=roster"
@@ -9001,7 +9001,7 @@
               "name": "Vladimir Linyuchev",
               "birth_date": "2008-08-28",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9021,7 +9021,7 @@
               "name": "Bulat Komarov",
               "birth_date": "2010-12-22",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9031,7 +9031,7 @@
               "name": "Adel Gaynulin",
               "birth_date": "2007-01-27",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 170,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9041,7 +9041,7 @@
               "name": "Artem Kiselenko",
               "birth_date": "2006-01-13",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9051,7 +9051,7 @@
               "name": "Aydar Sayfutdinov",
               "birth_date": "2006-05-21",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 176,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9071,7 +9071,7 @@
               "name": "Ilya Yakovlev",
               "birth_date": "2008-02-05",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 181,
               "sources": [
                 "https://fnl.pro/team/rubin-2?tab=roster"
@@ -9090,7 +9090,7 @@
               "name": "Nikita Zyryanov",
               "birth_date": "1993-03-12",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 173,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9330,7 +9330,7 @@
               "name": "Tikhon Orlov",
               "birth_date": "2007-12-08",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9340,7 +9340,7 @@
               "name": "Artem Permyakov",
               "birth_date": "2007-11-12",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9350,7 +9350,7 @@
               "name": "Aleksandr Konyushenko",
               "birth_date": "2009-03-08",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9360,7 +9360,7 @@
               "name": "Daniil Bukreyev",
               "birth_date": "2007-08-27",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 178,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9370,7 +9370,7 @@
               "name": "Denis Bratchikov",
               "birth_date": "2008-05-08",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 180,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9380,7 +9380,7 @@
               "name": "Nikita Shepelev",
               "birth_date": "2008-06-10",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 187,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9400,7 +9400,7 @@
               "name": "Vladimir Orlikov",
               "birth_date": "2007-10-09",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 169,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9410,7 +9410,7 @@
               "name": "Andrey Bolshakov",
               "birth_date": "2005-04-26",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9420,7 +9420,7 @@
               "name": "Konstantin Arestov",
               "birth_date": "2008-08-14",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9430,7 +9430,7 @@
               "name": "Ilya Vershinin",
               "birth_date": "2008-04-15",
               "nationality": "Russia",
-              "position": "CMF",
+              "position": "MF",
               "height": 175,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9440,7 +9440,7 @@
               "name": "Nikita Plotnikov",
               "birth_date": "2007-11-18",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 177,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9450,7 +9450,7 @@
               "name": "Artem Kirichenko",
               "birth_date": "2008-02-26",
               "nationality": "Russia",
-              "position": "CF",
+              "position": "FW",
               "height": 171,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"
@@ -9460,7 +9460,7 @@
               "name": "Yegor Videneyev",
               "birth_date": "2008-07-01",
               "nationality": "Russia",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://fnl.pro/team/chelyabinsk-2?tab=roster"

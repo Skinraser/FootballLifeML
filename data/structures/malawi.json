@@ -1,0 +1,196 @@
+{
+ "country": 72,
+ "name": "Malawi",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-07-01",
+    "closes": "2026-08-31"
+   },
+   {
+    "opens": "2027-01-01",
+    "closes": "2027-01-31"
+   }
+  ],
+  "verify": [
+   "Malawi is moving from a calendar-year season to August-May: the transitional 2026/27 runs 25 April 2026 - 20 February 2027 (the FA closes it, cups included, on 21 March 2027); here it is played August-May, as the seasons after it will be; transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "mwi-1",
+   "name": "FDH Bank Premiership",
+   "source": [
+    "Malawian Super League"
+   ],
+   "level": 1,
+   "clubs": 16,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-08-15",
+    "last": "2027-05-23"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "16 clubs in 2026/27; the database has 13 until data/additions/malawi.json is accepted (Karonga United FC, Masters Security FC and Luanar Mitundu FC), so until then the structure check reports the difference and the league plays the clubs it has",
+    "promoted Red Lions FC was restored straight into the league; relegated Mighty Tigers and Mzuzu City Hammers were not restored (their players are free agents)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom three go down)",
+    "match dates approximate (the real transitional season started on 25 April 2026)"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "mwi-cup",
+   "name": "FDH Bank Cup",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-02-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-03-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-04-24",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-05-29",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r16",
+     "league": "mwi-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "played here from the league's clubs, with byes; round dates approximate (the 2025 final was on 9 November); the Airtel Top 8 is not modelled"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "mwi-cup"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "Malawi has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025",
+  "tables": [
+   {
+    "league": "mwi-1",
+    "clubs": [
+     "Mighty Wanderers FC",
+     "FCB Nyasa Big Bullets FC",
+     "Silver Strikers FC",
+     "Blue Eagles FC"
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "cup": "mwi-cup",
+    "winner": "Silver Strikers FC",
+    "runner_up": "Mighty Wanderers FC"
+   }
+  ],
+  "verify": [
+   "the season before is Malawi's 2025 calendar-year season: Wanderers 69, Bullets 66, Silver Strikers 64, Blue Eagles 48 ... Mzuzu City Hammers 28, Mighty Tigers 27, Songwe Border United 6 (all three relegated); places 5-13 were not found and go by strength",
+   "cup: FDH Bank Cup final 9 November 2025: Silver Strikers 1-1 Wanderers, 5-4 on penalties"
+  ]
+ }
+}

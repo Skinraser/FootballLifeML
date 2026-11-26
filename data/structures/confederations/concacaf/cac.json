@@ -90,6 +90,138 @@
       "count": 1
      }
     ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CRC"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Alajuelense",
+     "Herediano",
+     "Saprissa",
+     "Cartaginés"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "GUA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Antigua GFC",
+     "Municipal",
+     "Xelajú",
+     "Mixco"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HON"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Olimpia Tegucigalpa",
+     "Motagua",
+     "Marathón"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "SLV"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Luis Ángel Firpo",
+     "FAS",
+     "Alianza"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "PAN"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Plaza Amador",
+     "Alianza FC",
+     "UMECIT FC"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NCA"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Diriangén",
+     "Real Estelí"
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BLZ"
+    ],
+    "places": [
+     {
+      "slot": "named",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ],
+    "edition": 2026,
+    "clubs": [
+     "Verdes FC"
+    ]
    }
   ],
   "holders": [],

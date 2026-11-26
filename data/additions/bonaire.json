@@ -4,7 +4,7 @@
   "researched": "2026-11-25",
   "notes": [
     "Bonaire has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
-    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Players known only by their group (GK/DF/MF/FW in the Wikipedia squad lists) are written DF, MF or FW and spread across the squad by the game on import; players the database already has keep its position.",
     "Jonathan Libiana is Curaçao in the database; research has him in Bonaire squads (2023–24).",
     "Sammir Ramos plays for Sparta Rotterdam's amateur section, not the professional club, so he is a free agent here.",
     "Club names Vitesse, Uruguay and Young Boys in the research are Bonaire clubs, not the Dutch or Swiss ones.",
@@ -93,7 +93,7 @@
       "name": "Jaydelmar Jansen",
       "birth_date": "2005-08-16",
       "nationality": "Bonaire",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
       ]
@@ -120,7 +120,7 @@
       "name": "Rayvion Simon",
       "birth_date": "2010-04-20",
       "nationality": "Bonaire",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
       ]
@@ -168,7 +168,7 @@
       "name": "Devin Koorn",
       "birth_date": "2004-06-13",
       "nationality": "Bonaire",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
       ]
@@ -216,7 +216,7 @@
       "name": "Ninho Felicia",
       "birth_date": "2006-12-14",
       "nationality": "Bonaire",
-      "position": "CMF",
+      "position": "MF",
       "club": "FC Dordrecht",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
@@ -227,7 +227,7 @@
       "name": "Milan Blanken",
       "birth_date": "2007-05-30",
       "nationality": "Bonaire",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
       ]
@@ -236,7 +236,7 @@
       "name": "Rayginio Martina",
       "birth_date": "2005-07-15",
       "nationality": "Bonaire",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
       ]
@@ -411,7 +411,7 @@
       "name": "Jeffry Puriel",
       "birth_date": "2002-11-16",
       "nationality": "Bonaire",
-      "position": "CF",
+      "position": "FW",
       "club": "Spakenburg",
       "sources": [
         "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"

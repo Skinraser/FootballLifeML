@@ -5,7 +5,7 @@
   "notes": [
     "Jordanian Pro League 2026-27: 10 clubs. It had 12 up to 2024-25; the Jordan FA cut it to 10 from 2025-26, and 2026-27 also has 10, so 10 is the size. In: Al-Arabi (Irbid) and Doqara, promoted from the 2025 First Division (both new to the database). Out: Al-Ahli and Al-Sarhan (the database's Sama Al-Sarhan), relegated to the First Division, which the database doesn't have. Checked against soccer365 and Wikipedia (same 10).",
     "Squads: Doqara (35, as of 2 September 2026) and Al-Arabi (33, as of 17 September 2026) from their Wikipedia squad lists.",
-    "Approximate values: birth dates as a bare year are approximate (1999, the squads' typical year) for players with no Wikipedia article and no match in the database. Exact dates come from player articles or from players the database already has under the same name at Jordanian clubs or as free agents (they're moved on import). Positions follow Wikipedia's GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF); Zaid Abu Al-Haija (Al-Arabi, no position given) is a CMF placeholder.",
+    "Approximate values: birth dates as a bare year are approximate (1999, the squads' typical year) for players with no Wikipedia article and no match in the database. Exact dates come from player articles or from players the database already has under the same name at Jordanian clubs or as free agents (they're moved on import). Positions follow Wikipedia's GK/DF/MF/FW groups: group-only players are written DF/MF/FW and spread across the squad by the game on import; Zaid Abu Al-Haija (Al-Arabi, no position given) has position \"?\" (unknown, spread over what the squad lacks).",
     "Doqara's list has both 'Ahmad Weidan' (MF) and 'Ahmad Fahmy Weidan' (FW); both are kept as listed, but they may be one person."
   ],
   "leagues": [
@@ -96,7 +96,7 @@
               "name": "Omar Al-Khatib",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -105,7 +105,7 @@
               "name": "Adnan Nofal",
               "birth_date": "2005-05-09",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "height": 184,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -116,7 +116,7 @@
               "name": "Abdallah Al-Manasrah",
               "birth_date": "1996-03-03",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -125,7 +125,7 @@
               "name": "Ahmad Tannous",
               "birth_date": "1998-07-16",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -134,7 +134,7 @@
               "name": "Mohammad Al-Khaldi",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -143,7 +143,7 @@
               "name": "Saeed Murjan",
               "birth_date": "1990-02-10",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "height": 183,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -154,7 +154,7 @@
               "name": "Breno Teixeira",
               "birth_date": "2002-05-07",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "height": 188,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -165,7 +165,7 @@
               "name": "Hamza Al-Saifi",
               "birth_date": "1999-02-03",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -174,7 +174,7 @@
               "name": "Suhaib Abu Hashhash",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -192,7 +192,7 @@
               "name": "Mohammad Jamal Issa",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -201,7 +201,7 @@
               "name": "Bassam Daldoom",
               "birth_date": "1999-10-13",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -210,7 +210,7 @@
               "name": "Laith Abu Rahal",
               "birth_date": "2001-09-08",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "height": 182,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -221,7 +221,7 @@
               "name": "Faris Ghatasha",
               "birth_date": "1997-04-30",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "height": 174,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -232,7 +232,7 @@
               "name": "Mahmoud El Hacen",
               "birth_date": "1999",
               "nationality": "Mauritania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -241,7 +241,7 @@
               "name": "Ahed Shahadat",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -250,7 +250,7 @@
               "name": "Mateus Amaral",
               "birth_date": "1999",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -259,7 +259,7 @@
               "name": "Ward Al-Barri",
               "birth_date": "1997-07-29",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "height": 183,
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC",
@@ -279,7 +279,7 @@
               "name": "Mahmoud Al-Bashtawi",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -288,7 +288,7 @@
               "name": "Ahmed Qatmish",
               "birth_date": "1998-03-10",
               "nationality": "Palestine",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -297,7 +297,7 @@
               "name": "Omar Qandeel",
               "birth_date": "1993-04-01",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -306,7 +306,7 @@
               "name": "Muhammed Diame Pape",
               "birth_date": "1999",
               "nationality": "Senegal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -315,7 +315,7 @@
               "name": "Murad Al-Qadoumi",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -324,7 +324,7 @@
               "name": "Abdulrahman Marie",
               "birth_date": "1997-10-20",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -333,7 +333,7 @@
               "name": "Mohammad Bani Attieh",
               "birth_date": "1999-02-13",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -342,7 +342,7 @@
               "name": "Hamza Al-Draisa",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -351,7 +351,7 @@
               "name": "Ahmad Kharashgah",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -360,7 +360,7 @@
               "name": "Mohamad Hani",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -369,7 +369,7 @@
               "name": "Ahmad Weidan",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -378,7 +378,7 @@
               "name": "Mohamed Hussein Musalm",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -387,7 +387,7 @@
               "name": "Hashim Al-Khaldi",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -396,7 +396,7 @@
               "name": "Ahmad Fahmy Weidan",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -405,7 +405,7 @@
               "name": "Laith Thinat",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Doqara_SC"
               ]
@@ -432,7 +432,7 @@
               "name": "Nestor Ndamy",
               "birth_date": "1999",
               "nationality": "Senegal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -441,7 +441,7 @@
               "name": "Mohammad Bani Yaseen",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -450,7 +450,7 @@
               "name": "Ma'moun Altha'labi",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -459,7 +459,7 @@
               "name": "Rami Al-Mayouf",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -468,7 +468,7 @@
               "name": "Yousef Al-Rawashdeh",
               "birth_date": "1990-03-14",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "height": 171,
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)",
@@ -479,7 +479,7 @@
               "name": "Mohammad Al-Razem",
               "birth_date": "1995-06-12",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -488,7 +488,7 @@
               "name": "Baker Kalbouneh",
               "birth_date": "2003-08-14",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)",
                 "https://en.wikipedia.org/wiki/Baker_Kalbouneh"
@@ -498,7 +498,7 @@
               "name": "Oumar M'Bareck",
               "birth_date": "1999",
               "nationality": "Mauritania",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -507,7 +507,7 @@
               "name": "Hamza Bani Yaseen",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -516,7 +516,7 @@
               "name": "Ahmad Al-Shdefat",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -525,7 +525,7 @@
               "name": "Mohammad Al-Amaireh",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -534,7 +534,7 @@
               "name": "Zaid Abu Al-Rish",
               "birth_date": "1997-05-14",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -543,7 +543,7 @@
               "name": "Sameh Maraaba",
               "birth_date": "1992-03-19",
               "nationality": "Palestine",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)",
                 "https://en.wikipedia.org/wiki/Sameh_Maraaba"
@@ -553,7 +553,7 @@
               "name": "Ibrahim Al-Akhras",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -562,7 +562,7 @@
               "name": "Babacar Diatta",
               "birth_date": "1999",
               "nationality": "Senegal",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -571,7 +571,7 @@
               "name": "Sékou Matar Sagna",
               "birth_date": "2004-01-06",
               "nationality": "Senegal",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -580,7 +580,7 @@
               "name": "Malik Al-Sarhan",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -589,7 +589,7 @@
               "name": "Mo'taz Obeidat",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -607,7 +607,7 @@
               "name": "Yazan Al-Gharabala",
               "birth_date": "1997-04-02",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -616,7 +616,7 @@
               "name": "Ali Hasan Al-Dyraniah",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -625,7 +625,7 @@
               "name": "Zaid Abu Al-Haija",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "?",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -643,7 +643,7 @@
               "name": "Adnan Bakkar",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -652,7 +652,7 @@
               "name": "Yanal Al-Mahmoud",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -661,7 +661,7 @@
               "name": "Ali Mashahra",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -679,7 +679,7 @@
               "name": "Issam Smeeri",
               "birth_date": "1999-05-30",
               "nationality": "Jordan",
-              "position": "CB",
+              "position": "DF",
               "height": 168,
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)",
@@ -699,7 +699,7 @@
               "name": "Mo'men Abulibdeh",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -708,7 +708,7 @@
               "name": "Khader Al-Haj",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]
@@ -717,7 +717,7 @@
               "name": "Abdulrahman Hawarna",
               "birth_date": "1999",
               "nationality": "Jordan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"
               ]

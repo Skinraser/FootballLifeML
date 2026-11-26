@@ -70,6 +70,29 @@ public sealed partial class CareerGame
         return schedule.Count == 0 ? null : schedule.Values.SelectMany(d => d).Min().Year;
     }
 
+    /// <summary>The first and last day of a competition's edition, or null when it has no days.</summary>
+    static (DateOnly First, DateOnly Last)? EditionSpan(CompetitionDef competition, int edition)
+    {
+        if (FirstYear(competition) is not { } fileYear) return null;
+        var days = Schedule(competition, edition - fileYear).Values.SelectMany(d => d).ToList();
+        return days.Count == 0 ? null : (days.Min(), days.Max());
+    }
+
+    /// <summary>Whether two editions are played at the same time; one with no days is taken to be.</summary>
+    static bool Overlap((DateOnly First, DateOnly Last)? a, (DateOnly First, DateOnly Last)? b) =>
+        a is not { } x || b is not { } y || (x.First <= y.Last && y.First <= x.Last);
+
+    /// <summary>
+    /// The body's competitions whose edition is played while this one's is, this one included. A
+    /// club is in one of them at a time; one played in another part of the year is open to it.
+    /// </summary>
+    List<string> AtTheSameTime(BodyStructure body, CompetitionDef competition, int edition)
+    {
+        var span = EditionSpan(competition, edition);
+        return body.Competitions.Where(c => c.Id == competition.Id || Overlap(EditionSpan(c, edition), span))
+            .Select(c => c.Id).ToList();
+    }
+
     bool EditionStarted(int edition, string competition) =>
         _conn.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE edition = @edition AND competition = @competition",
             new { edition, competition }) > 0;
@@ -84,9 +107,11 @@ public sealed partial class CareerGame
         if (body.Kind == "world") return;
         var rows = new List<object>();
         // The clubs already in another of the body's competitions this edition count as taken: a
-        // club plays in one of them. The senior competition is seeded first, since its first round
-        // comes round first.
-        var alsoIn = body.Competitions.Select(c => c.Id).ToList();
+        // club plays in one of them at a time. The senior competition is seeded first, since its
+        // first round comes round first. One whose dates don't meet this one's is another season's
+        // (the Champions Cup of the spring, and the Caribbean Cup of the autumn that leads to the
+        // next one), so its clubs are free to play this.
+        var alsoIn = AtTheSameTime(body, competition, edition);
         var taken = new HashSet<long>(_conn.Rows<long>(
             "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @alsoIn",
             new { edition, alsoIn }));
@@ -116,6 +141,33 @@ public sealed partial class CareerGame
                 || holders.Select(h => h.Club).Distinct().Count() < holders.Count)
                 return;
             Enter(holders.Select(h => new { edition, competition = competition.Id, stage = h.Stage, club = h.Club!.Value }));
+            return;
+        }
+
+        // the edition a career begins in, whose field was really settled before the world began
+        // (the 2026 Libertadores, by Brazil's 2025): the file names its clubs, and they are the
+        // field — no league place, holder or extra place is worked out for it (docs/real-past.md)
+        var named = competition.Entry.Rows.Where(r => r.Edition == edition && r.Clubs is { Count: > 0 } && r.Places.Count > 0).ToList();
+        if (named.Count > 0)
+        {
+            // a real field is the field: a club named here plays it even if it also played another
+            // of the body's competitions this edition (the Champions Cup's Mexicans, then the
+            // Leagues Cup); only a club named twice is kept out
+            var found = named.SelectMany(row => row.Clubs!.Select(name => (Row: row, Code: row.Members.FirstOrDefault(), Club: NamedClub(name, row.Members.FirstOrDefault()))))
+                .ToList();
+            // the named clubs are nobody's replacement
+            taken.UnionWith(found.Where(x => x.Club != null).Select(x => x.Club!.Value));
+            var here = new HashSet<long>();
+            foreach (var (row, code, byName) in found)
+            {
+                // a club the database doesn't have leaves its place to its association's best club
+                // that isn't in; an association the database has no league of leaves it empty, as
+                // its places by the rules would be (the Caribbean's smallest)
+                var club = byName is { } c && !here.Contains(c) ? c : code != null ? BestOf(code) : null;
+                if (club is { } entered && here.Add(entered))
+                    rows.Add(new { edition, competition = competition.Id, stage = row.Places[0].Stage, club = entered });
+            }
+            Enter(rows);
             return;
         }
 
@@ -326,10 +378,9 @@ public sealed partial class CareerGame
         WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NULL
         """, new { edition, competition, stage }) == 0;
 
-    /// <summary>Whether an edition's first match day came before the career's first day: one the career never saw begin.</summary>
+    /// <summary>Whether an edition's first match day came before the world's first day (1 January): one the career never saw begin, whose real winner stands.</summary>
     bool BeganBeforeTheCareer(Dictionary<string, List<DateOnly>> schedule) =>
-        schedule.Count > 0 && Current is { } c && DateOnly.TryParse(c.StartedAt, out var began)
-        && schedule.Values.SelectMany(d => d).Min() < began;
+        schedule.Count > 0 && WorldBegan() is { } began && schedule.Values.SelectMany(d => d).Min() < began;
 
     /// <summary>Tuesday to Thursday: the nights Europe is played on, so nobody plays twice in three days.</summary>
     static readonly DayOfWeek[] EuropeanNights = [DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday];
@@ -436,6 +487,22 @@ public sealed partial class CareerGame
         using var tx = _conn.BeginTransaction();
         _conn.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@edition, @competition, @stage)",
             new { edition, competition = competition.Id, stage = stage.Id }, tx);
+        // A knockout round with an odd number of clubs gives one of them a bye: the best of the
+        // field, or the club the board left without a partner. Paired off as it was, the odd club
+        // simply dropped out — and a final left with one club crowned nobody. A field is odd when
+        // places in it could not be filled (a career's first editions, a confederation whose
+        // feeding competitions it does not play).
+        var knockout = stage.Kind is "knockout" or "final";
+        long? bye = null;
+        List<long>? bracket = null;
+        if (knockout && pool.Count % 2 == 1)
+        {
+            bracket = BracketOrder(body, competition, stage, edition, pool);
+            bye = bracket is { Count: > 1 } && bracket.Count % 2 == 1 ? bracket[^1]
+                : Strengths(pool).OrderByDescending(x => x.Value).Select(x => (long?)x.Key).FirstOrDefault() ?? pool[0];
+            pool = pool.Where(c => c != bye).ToList();
+            bracket = bracket?.Where(c => c != bye).ToList();
+        }
         if (pool.Count >= 2)
         {
             var rng = Seeded.Rng(Require().Seed, 51, HashOf(competition.Id + stage.Id));
@@ -447,7 +514,7 @@ public sealed partial class CareerGame
                     : GroupMatches(pool, stage, dates, rng, SmallGroupTeams(body, competition, stage, edition)),
                 "league_phase" => LeaguePhaseMatches(pool, stage, dates, rng),
                 "column_league" => ColumnLeagueMatches(body, competition, stage, edition, pool, dates, rng),
-                _ => KnockoutMatches(pool, stage, dates, rng, strengths, BracketOrder(body, competition, stage, edition, pool)),
+                _ => KnockoutMatches(pool, stage, dates, rng, strengths, bye != null ? bracket : BracketOrder(body, competition, stage, edition, pool)),
             };
             _conn.Execute("""
                 INSERT INTO career_cont_match (edition, competition, stage, grp, matchday, tie, leg, date, home_club_id, away_club_id)
@@ -459,8 +526,29 @@ public sealed partial class CareerGame
         }
         tx.Commit();
         ScheduleYourNights(edition, competition.Id, stage.Id);
+        if (bye is { } free) SendOn(body, competition, stage, edition, free, alone: pool.Count == 0);
         // a stage nobody reached, or one of a single club, sends its clubs straight on
         if (pool.Count < 2) Advance(body, competition, stage, edition);
+    }
+
+    /// <summary>
+    /// A club through a knockout round without playing it: on to wherever the round's winners go,
+    /// and — where it was the round's only club and the round is the competition's last — its winner.
+    /// </summary>
+    void SendOn(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, long club, bool alone)
+    {
+        var stages = StagesOf(body);
+        foreach (var flow in stage.Out.Where(f => f.Who == "winners" && !f.Next))
+        {
+            if (Target(body, stages, flow.To) is not { } to) continue;
+            var into = EditionOf(competition, edition, to.Competition, flow);
+            if (to.Competition.Id != competition.Id) BeginBeforeSending(to, into);
+            _conn.Execute("INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@into, @competition, @stage, @club)",
+                new { into, competition = to.Competition.Id, stage = to.Stage.Id, club });
+        }
+        if (alone && competition.Stages[^1].Id == stage.Id)
+            _conn.Execute("INSERT OR REPLACE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
+                new { edition, competition = competition.Id, club });
     }
 
     /// <summary>
@@ -1029,6 +1117,20 @@ public sealed partial class CareerGame
     static int EditionOf(CompetitionDef from, int edition, CompetitionDef to, Flow flow) =>
         flow.Years is { } years ? edition + years : edition + (YearOf(to) - YearOf(from) ?? 0);
 
+    /// <summary>
+    /// A club competition that clubs are sent into before its own first night has its edition begun
+    /// first, so the clubs it takes by its own access list are entered as well. Otherwise the clubs
+    /// sent in would be all it has: an edition counts as begun once it has any entry at all
+    /// (<see cref="EditionStarted"/>). The CFU Club Shield's finalists go into the Caribbean Cup's
+    /// group stage days before it is drawn.
+    /// </summary>
+    void BeginBeforeSending(BodyStage to, int edition)
+    {
+        if (to.Competition.Kind != "club" || to.Body.Kind == "world") return;
+        if (!Cycle.Plays(to.Competition, edition) || EditionStarted(edition, to.Competition.Id)) return;
+        BeginEdition(to.Body, to.Competition, edition);
+    }
+
     /// <summary>The clubs a finished stage sends on, to the stages its file names — of this competition or another.</summary>
     void Advance(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
     {
@@ -1041,6 +1143,7 @@ public sealed partial class CareerGame
             var clubs = ClubsLeaving(edition, competition.Id, stage, flow);
             if (Target(body, stages, flow.To) is not { } to) continue;
             var into = EditionOf(competition, edition, to.Competition, flow);
+            if (to.Competition.Id != competition.Id && clubs.Count > 0) BeginBeforeSending(to, into);
             rows.AddRange(clubs.Select(club => new { edition = into, competition = to.Competition.Id, stage = to.Stage.Id, club }));
         }
         // the competition's last stage decides it, even where its winner also earns a place elsewhere

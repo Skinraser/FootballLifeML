@@ -1,0 +1,196 @@
+{
+  "country": 103,
+  "name": "Anguilla",
+  "researched": "2026-11-25",
+  "notes": [
+    "League: the AFA Senior Male League is not modelled; only Roaring Lions FC, Anguilla's 2026 CFU Club Shield entrant, is added, alone in a new one-club league so it can be imported. The 2026 season (calendar year, 20 Feb-3 Jul 2026) had 10 clubs: Attackers FC, Roaring Lions, Doc's United, Lymers, Uprising, ALHCS Spartans, Diamond, East Enders, Eagle Claw, West End Predators; the 2027 season has not started (https://rsssf.org/tablesa/anguilla2026.html).",
+    "Roaring Lions 2026 league finish: 2nd (39 pts, behind Attackers 41); they then won the Super Four play-off cup, 3-1 v Lymers on 17 Jul 2026 (https://rsssf.org/tablesa/anguilla2026.html).",
+    "Current champion: Attackers FC (2026) (https://rsssf.org/tablesa/anguilla2026.html).",
+    "2026 Shield qualification: as 2025 league champions (Wikipedia champions list, per the survey). Lost 1-2 to La Clery (St Lucia) on matchday 1 (23/24 Jul 2026), Christon Williams scoring (https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup).",
+    "Squad: national-football-teams.com's Roaring Lions pages for the 2026 and 2025 seasons (exact birth dates; it tracks league games and goals, e.g. Germain Hughes 11 goals in 2026). Kareem Burris and Dalek Moore are on the 2025 list only. Trevor Peters is listed with British Virgin Islands nationality. NFT gives only the group (Defender / Midfielder / Striker), so players are written DF / MF / FW and the game spreads group-only players across the squad on import. Left out: Lester Connor (b. 1973-03-30, one 2025 appearance) - a veteran cameo.",
+    "Approximate data: Christon Williams (Shield scorer, Jul 2026) - birth year 2000 placeholder, FW (group only).",
+    "Kit: colours not found, so no home_kit."
+  ],
+  "leagues": [
+    {
+      "league": "AFA Senior Male League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesa/anguilla2026.html"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Roaring Lions FC",
+          "short_name": "Roaring Lions",
+          "sources": [
+            "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html",
+            "https://rsssf.org/tablesa/anguilla2026.html",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+          ],
+          "players": [
+            {
+              "name": "Kareem Burris",
+              "birth_date": "1991-09-13",
+              "nationality": "Anguilla",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Tjivari Leveret-Francisca",
+              "birth_date": "2009-09-15",
+              "nationality": "Anguilla",
+              "position": "LB",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Yariel Fleming",
+              "birth_date": "1997-10-10",
+              "nationality": "Anguilla",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Germain Hughes",
+              "birth_date": "1996-11-15",
+              "nationality": "Anguilla",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Shemari Bryan",
+              "birth_date": "2002-02-09",
+              "nationality": "Anguilla",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Keante Brooks",
+              "birth_date": "2007-02-26",
+              "nationality": "Anguilla",
+              "position": "DF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Malachi Gumbs",
+              "birth_date": "2006-06-03",
+              "nationality": "Anguilla",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Aedan Scipio",
+              "birth_date": "1990-09-03",
+              "nationality": "Anguilla",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Raynel Martin",
+              "birth_date": "2008-03-19",
+              "nationality": "Anguilla",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Jermal Richardson",
+              "birth_date": "1994-05-10",
+              "nationality": "Anguilla",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Dalek Moore",
+              "birth_date": "2006-08-31",
+              "nationality": "Anguilla",
+              "position": "MF",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Mekhi Connor",
+              "birth_date": "2008-01-14",
+              "nationality": "Anguilla",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Trevor Peters",
+              "birth_date": "1989-03-19",
+              "nationality": "British Virgin Islands",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Tarique Jackson",
+              "birth_date": "2009-07-03",
+              "nationality": "Anguilla",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Jaiden Abbot",
+              "birth_date": "1984-04-16",
+              "nationality": "Anguilla",
+              "position": "FW",
+              "sources": [
+                "https://www.national-football-teams.com/club/3487/2025_2/Roaring_Lions.html",
+                "https://www.national-football-teams.com/club/3487/2026_2/Roaring_Lions.html"
+              ]
+            },
+            {
+              "name": "Christon Williams",
+              "birth_date": "2000",
+              "nationality": "Anguilla",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

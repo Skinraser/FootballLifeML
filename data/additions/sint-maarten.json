@@ -4,12 +4,91 @@
   "researched": "2026-11-25",
   "notes": [
     "Sint Maarten has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
-    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Positions known only as a group (GK/DF/MF/FW, e.g. from Wikipedia squad lists or match reports) are written DF / MF / FW; the game spreads group-only players across the squad on import.",
     "Birth year only (approximate): Tyrel Gumbs, Nathaniël Krabbendam, Jhayden York.",
     "Tyrel Gumbs, Nathaniël Krabbendam and Jhayden York have no published birth date: years are estimates.",
-    "Clubs as of 2024 for several players; Ilounga Pata may be without a club since January 2026."
+    "Clubs as of 2024 for several players; Ilounga Pata may be without a club since January 2026.",
+    "2026-11-25: SCSA Eagles, Sint Maarten's 2026 CFU Club Shield entrant, is added as the country's one club, in a new one-club league 'Sint Maarten Premier League' so it can be imported; the rest of the league is not modelled. Chandro Wilkin and Neil Henderson (Wikipedia national squad: club SCSA Eagles) moved from the players list into its squad.",
+    "League finish: SCSA Eagles were 2025/26 champions (1st, 40 points as of 14 Apr, 46 in the top final table, ahead of 758 Boyz on 44), a back-to-back title. Source: https://www.rsssf.org/tabless/stmaarten2026.html",
+    "Current champion: SCSA Eagles (2025/26). Source: https://en.wikipedia.org/wiki/SCSA_Eagles",
+    "Shield qualification: as league champions (2024/25 and 2025/26). 2026 Shield: lost 1-3 to North Leeward Predators (St Vincent) in the first round, Khalid Tavernier scoring a penalty. Source: https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+    "League: 7 clubs in 2025/26 (SCSA Eagles, 758 Boyz, United Superstars, FC Soualiga, Oualichi SA, Belvedere FC, SXM Crew).",
+    "SCSA Eagles squad is thin (5): no roster was found. Khalid Tavernier (scorer in the 2025 and 2026 Shields, and for the national team v Anguilla), Romario Chilin (scored v All Saints United, 2025 Shield) and Loxley Parker (own goal in that match) have a placeholder birth year (2000) and a guessed position (FW for scorers; Parker \"?\", unknown, spread over what the squad lacks). The career tops the squad up with youth players. No kit colours found."
   ],
-  "leagues": [],
+  "leagues": [
+    {
+      "league": "Sint Maarten Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 7,
+      "sources": [
+        "https://www.rsssf.org/tabless/stmaarten2026.html",
+        "https://en.wikipedia.org/wiki/SCSA_Eagles"
+      ],
+      "missing_clubs": [
+        {
+          "name": "SCSA Eagles",
+          "short_name": "SCSA Eagles",
+          "sources": [
+            "https://en.wikipedia.org/wiki/SCSA_Eagles",
+            "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+            "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield"
+          ],
+          "players": [
+            {
+              "name": "Chandro Wilkin",
+              "birth_date": "2006-11-14",
+              "nationality": "Sint Maarten",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+                "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+              ]
+            },
+            {
+              "name": "Neil Henderson",
+              "birth_date": "2008-10-28",
+              "nationality": "Sint Maarten",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+              ]
+            },
+            {
+              "name": "Khalid Tavernier",
+              "birth_date": "2000",
+              "nationality": "Sint Maarten",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/competitions/caribbean-club-shield/news/north-leeward-predators-fc-helenites-sc-and-elite-sports-club-advance-in-cfu-club-shield",
+                "https://www.concacaf.com/news/weymouth-wales-club-franciscain-qualify-to-semifinals-in-cfu-club-shield",
+                "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+              ]
+            },
+            {
+              "name": "Romario Chilin",
+              "birth_date": "2000",
+              "nationality": "Sint Maarten",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/news/arnett-gardens-club-franciscain-get-big-wins-in-cfu-club-shield"
+              ]
+            },
+            {
+              "name": "Loxley Parker",
+              "birth_date": "2000",
+              "nationality": "Sint Maarten",
+              "position": "?",
+              "sources": [
+                "https://www.concacaf.com/news/arnett-gardens-club-franciscain-get-big-wins-in-cfu-club-shield"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ],
   "players": [
     {
       "name": "Tyrell Richardson",
@@ -32,20 +111,10 @@
       ]
     },
     {
-      "name": "Chandro Wilkin",
-      "birth_date": "2006-11-14",
-      "nationality": "Sint Maarten",
-      "position": "GK",
-      "sources": [
-        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
-        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
-      ]
-    },
-    {
       "name": "Sergio Hughes",
       "birth_date": "2002-02-24",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -65,7 +134,7 @@
       "name": "Duane Tjen-A-Kwoei",
       "birth_date": "1998-08-11",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -74,7 +143,7 @@
       "name": "Mitchell de Nooijer",
       "birth_date": "2000-02-29",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "club": "Goes",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
@@ -93,7 +162,7 @@
       "name": "Mike Richardson",
       "birth_date": "2008-09-05",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "club": "USV Hercules",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
@@ -103,7 +172,7 @@
       "name": "Tyrel Gumbs",
       "birth_date": "2004",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -112,7 +181,7 @@
       "name": "Nathaniël Krabbendam",
       "birth_date": "2004",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -121,7 +190,7 @@
       "name": "Diaro Forsythe",
       "birth_date": "2001-01-11",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -139,7 +208,7 @@
       "name": "Thijmen Lansing",
       "birth_date": "2005-06-02",
       "nationality": "Sint Maarten",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
       ]
@@ -158,7 +227,7 @@
       "name": "Kay Gerritsen",
       "birth_date": "1997-04-25",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -167,7 +236,7 @@
       "name": "Ties Kerssies",
       "birth_date": "2003-12-26",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -176,7 +245,7 @@
       "name": "Oliver Hobgood",
       "birth_date": "2004-07-01",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
         "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
@@ -203,19 +272,10 @@
       ]
     },
     {
-      "name": "Neil Henderson",
-      "birth_date": "2008-10-28",
-      "nationality": "Sint Maarten",
-      "position": "CMF",
-      "sources": [
-        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
-      ]
-    },
-    {
       "name": "Roy Gerritsen",
       "birth_date": "1999-01-20",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -224,7 +284,7 @@
       "name": "Amadeus Aventurin",
       "birth_date": "2005-06-01",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
       ]
@@ -233,7 +293,7 @@
       "name": "Jean-Jacques Craane",
       "birth_date": "2003-07-17",
       "nationality": "Sint Maarten",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
       ]
@@ -242,7 +302,7 @@
       "name": "Gerwin Lake",
       "birth_date": "1996-04-09",
       "nationality": "Sint Maarten",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -281,7 +341,7 @@
       "name": "Len Bleeker",
       "birth_date": "2005-08-28",
       "nationality": "Sint Maarten",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]
@@ -290,7 +350,7 @@
       "name": "Jhayden York",
       "birth_date": "2005",
       "nationality": "Sint Maarten",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
       ]

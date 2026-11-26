@@ -6,7 +6,7 @@
     "Premier League 2026-27: 12 clubs, the usual size (12 since 2023-24, current two-round format since 2024-25). Out: Naxxar Lions and Tarxien Rainbows (relegated to the Challenge League, which isn't in the database). In: Balzan and Birżebbuġa St. Peter's (promoted; added with full squads, 30 and 34 players).",
     "Only level 1 is in the database (Challenge League and Amateur League aren't).",
     "Birth dates from Soccerway player profiles (membership from squad pages and Wikipedia). APPROXIMATE: Jurgen Farrugia (Birżebbuġa, defender) has the placeholder year 2000 and nationality Malta, no birth date found. Nationality conflicts: Vladimir Ćelić set to Serbia (UEFA), Stipe Tokić set to Croatia (Wikipedia).",
-    "Positions are coarse (DF->CB, MF->CMF, FW->CF); heights and feet not found."
+    "The sources give only groups, so group-only players are written DF / MF / FW and spread across the squad by the game on import (players the database already has keep its position); heights and feet not found."
   ],
   "leagues": [
     {
@@ -49,7 +49,7 @@
               "name": "Nikola Đorić",
               "birth_date": "2000-03-03",
               "nationality": "Serbia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/doric-nikola/xCWg7P60/"
               ]
@@ -76,7 +76,7 @@
               "name": "Gabriel Santos",
               "birth_date": "2000-02-10",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/santos-gabriel/8htWXo7q/"
               ]
@@ -85,7 +85,7 @@
               "name": "Zak Grech",
               "birth_date": "2000-08-25",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/grech-zachary/tK4rScbT/"
               ]
@@ -103,7 +103,7 @@
               "name": "Léo Fernandes",
               "birth_date": "1996-03-16",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/leo-fernandes/ni5Um5Vl/"
               ]
@@ -112,7 +112,7 @@
               "name": "Jake Portelli",
               "birth_date": "2004-12-14",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/portelli-jake/0CACP1sT/"
               ]
@@ -121,7 +121,7 @@
               "name": "Jake Grech",
               "birth_date": "2004-03-06",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/grech-jake/jN2V2LPp/"
               ]
@@ -130,7 +130,7 @@
               "name": "Emmanuel Mbong",
               "birth_date": "1998-12-26",
               "nationality": "Nigeria",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/mbong-emmanuel/WIamzKJ6/"
               ]
@@ -148,7 +148,7 @@
               "name": "Eder",
               "birth_date": "1989-08-21",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/eder/rwUAMqwC/"
               ]
@@ -157,7 +157,7 @@
               "name": "Isaac Davey",
               "birth_date": "2002-09-19",
               "nationality": "Australia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/davey-isaac/tzOEydlQ/"
               ]
@@ -166,7 +166,7 @@
               "name": "Sean Cipriott",
               "birth_date": "1997-09-10",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/cipriott-sean/OWVndgPr/"
               ]
@@ -175,7 +175,7 @@
               "name": "Rosiel",
               "birth_date": "1997-09-04",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/rosiel/rHkuDNAA/"
               ]
@@ -184,7 +184,7 @@
               "name": "Vladimir Ćelić",
               "birth_date": "2006-06-02",
               "nationality": "Serbia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/celic-vladimir/C87b39gF/"
               ]
@@ -193,7 +193,7 @@
               "name": "Zion Cassar",
               "birth_date": "2008-11-07",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/cassar-zion/C24XiQXp/"
               ]
@@ -202,7 +202,7 @@
               "name": "Kyle Micallef",
               "birth_date": "2009-11-22",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/micallef-kyle/zkLNxtvA/"
               ]
@@ -211,7 +211,7 @@
               "name": "James Scicluna",
               "birth_date": "1998-03-04",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/scicluna-james/OUUjhdI6"
               ]
@@ -220,7 +220,7 @@
               "name": "Marzuq Yahaya",
               "birth_date": "2004-01-10",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/yahaya-mohammed/29r1o1ES/"
               ]
@@ -229,7 +229,7 @@
               "name": "Lucas Macula",
               "birth_date": "2000-06-10",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/macula/xh9V0qV8/"
               ]
@@ -238,7 +238,7 @@
               "name": "Oluwatobiloba Awosanya",
               "birth_date": "2003-01-15",
               "nationality": "Nigeria",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/oluwatobilola-awosanya/OzoeOSw6/"
               ]
@@ -256,7 +256,7 @@
               "name": "Gianluca Cacciatore",
               "birth_date": "2004-05-12",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/cacciatore-gianluca/YPASIwzf/"
               ]
@@ -265,7 +265,7 @@
               "name": "Valentino Yuel",
               "birth_date": "1994-10-12",
               "nationality": "South Sudan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/yuel-valentino/bkbY2li7/"
               ]
@@ -274,7 +274,7 @@
               "name": "Noah Farrugia",
               "birth_date": "2006-09-28",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/farrugia-noah/Sn02VcWq/"
               ]
@@ -283,7 +283,7 @@
               "name": "Leon Lapira",
               "birth_date": "2006-01-20",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/lapira-leon/04WjBjGa/"
               ]
@@ -292,7 +292,7 @@
               "name": "Ayom Majok",
               "birth_date": "2003-01-01",
               "nationality": "South Sudan",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/ayom-majok/zuv2Bi86/"
               ]
@@ -329,7 +329,7 @@
               "name": "Gustavo Felipe",
               "birth_date": "1997-01-28",
               "nationality": "Brazil",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/gustavo-felipe/vsZZWSjU/"
               ]
@@ -347,7 +347,7 @@
               "name": "Jacob Walker",
               "birth_date": "1997-07-31",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/walker-jacob/Qq0uhEGo/"
               ]
@@ -356,7 +356,7 @@
               "name": "Juan Bolaños",
               "birth_date": "1991-07-22",
               "nationality": "Colombia",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/bolanos-juan/txtcC3NA/"
               ]
@@ -374,7 +374,7 @@
               "name": "Aiden Barbara",
               "birth_date": "2007-12-21",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/barbara-aiden/2gd75LYa/"
               ]
@@ -392,7 +392,7 @@
               "name": "Sam Azimzadeh Tabrizi",
               "birth_date": "2002-10-29",
               "nationality": "Canada",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/azimzadeh-tabrizi-sam/fFFIyqxK/"
               ]
@@ -401,7 +401,7 @@
               "name": "Daniel Camenzuli",
               "birth_date": "2008-03-10",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/camenzuli-daniel/x8QemHPh/"
               ]
@@ -410,7 +410,7 @@
               "name": "Elyas Grioli",
               "birth_date": "2007-03-06",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/grioli-elyas/UDBVtIAl/"
               ]
@@ -419,7 +419,7 @@
               "name": "Luca Vella",
               "birth_date": "2007-08-18",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://us.soccerway.com/player/vella-luca/tSTuJc9U/"
               ]
@@ -428,7 +428,7 @@
               "name": "Zachary Cassar",
               "birth_date": "1998-11-02",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "other_positions": [
                 "CB"
               ],
@@ -440,7 +440,7 @@
               "name": "Hubert Vella",
               "birth_date": "1994-02-07",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/vella-hubert/EDpfQbYa"
               ]
@@ -458,7 +458,7 @@
               "name": "Pietro Tomaselli",
               "birth_date": "2004-11-17",
               "nationality": "Belgium",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/tomaselli-pietro/ImDB9pST/"
               ]
@@ -476,7 +476,7 @@
               "name": "Kurt Bondin",
               "birth_date": "2002-06-03",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/bondin-kurt/WfaMv6Uh/"
               ]
@@ -485,7 +485,7 @@
               "name": "Luis Riascos",
               "birth_date": "2001-09-17",
               "nationality": "Colombia",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/riascos-luis/KWzaVRZR/"
               ]
@@ -494,7 +494,7 @@
               "name": "Alex Bruno",
               "birth_date": "1993-10-07",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/alex-bruno/j7s8px9I/"
               ]
@@ -512,7 +512,7 @@
               "name": "Zack Scerri",
               "birth_date": "2007-07-14",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/scerri-zack/OEk6A4zQ/"
               ]
@@ -521,7 +521,7 @@
               "name": "Federico Galea",
               "birth_date": "2006-12-12",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/galea-federico/SnKPjWog/"
               ]
@@ -530,7 +530,7 @@
               "name": "Juan Felipe Belfiore",
               "birth_date": "2007-01-10",
               "nationality": "Spain",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/belfiore-juan-felipe/EFEAMvdC/"
               ]
@@ -539,7 +539,7 @@
               "name": "Andrew Camenzuli",
               "birth_date": "2009-07-20",
               "nationality": "Malta",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://us.soccerway.com/player/camenzuli-andrew/QgOKqzNO/"
               ]
@@ -548,7 +548,7 @@
               "name": "Matthew Xuereb",
               "birth_date": "2001-03-03",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/xuereb-matthew/fFNh8MYi/"
               ]
@@ -566,7 +566,7 @@
               "name": "Yuri",
               "birth_date": "1991-09-11",
               "nationality": "Brazil",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/yuri/noBWKy2I/"
               ]
@@ -575,7 +575,7 @@
               "name": "Stipe Tokić",
               "birth_date": "2002-01-14",
               "nationality": "Croatia",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/tokic-stipe/vFLxAmx0/"
               ]
@@ -602,7 +602,7 @@
               "name": "Gabriel Borg",
               "birth_date": "1999-09-28",
               "nationality": "Malta",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://us.soccerway.com/player/borg-gabriel/GpaR7GJp/"
               ]
@@ -611,7 +611,7 @@
               "name": "Jurgen Farrugia",
               "birth_date": "2000",
               "nationality": "Malta",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://en.wikipedia.org/wiki/Bir%C5%BCebbu%C4%A1a_St._Peter%27s_F.C."
               ]

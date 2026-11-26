@@ -13,6 +13,12 @@ namespace FootballLifeModing.Tests;
 /// </summary>
 public class NegotiationTests
 {
+    /// <summary>
+    /// A squad a few over the floor (<see cref="CareerGame.MinSquad"/>) it neither sells nor lends
+    /// below, for the club these tests need to have a man to spare (CareerTests.Pad).
+    /// </summary>
+    static int Spared => CareerGame.MinSquad + 4;
+
     // ---- the model itself, without a world around it ----
 
     [Fact]
@@ -80,6 +86,7 @@ public class NegotiationTests
     public void A_selling_club_names_a_price_and_then_comes_down_off_it()
     {
         var (tmp, db, clubs) = CareerTests.League();
+        CareerTests.Pad(db, clubs[0], Spared); // the club dealt with has a man to spare
         using (tmp)
         using (db)
         {
@@ -134,6 +141,7 @@ public class NegotiationTests
     public void A_club_that_must_sell_will_take_less_than_one_that_need_not()
     {
         var (tmp, db, clubs) = CareerTests.League();
+        CareerTests.Pad(db, clubs[0], Spared); // the club dealt with has a man to spare
         using (tmp)
         using (db)
         {
@@ -142,7 +150,9 @@ public class NegotiationTests
             var squad = game.SquadList(clubs[0]).OrderByDescending(p => p.Level).ToList();
             // one of their three best, against a man who is not in their side at all
             var prized = game.Player(squad[0].Id);
-            var spare = game.Player(squad[^1].Id);
+            // (one of their own, not one of the spare men CareerTests.Pad filled them out with, whose
+            // age and contract would weigh as much as where he stands in the side)
+            var spare = game.Player(squad.Last(p => !p.Name.StartsWith("Spare ", StringComparison.Ordinal)).Id);
 
             var (keenFor, _) = Keenness(game, clubs[0], prized);
             var (keenAgainst, _) = Keenness(game, clubs[0], spare);
@@ -155,6 +165,7 @@ public class NegotiationTests
     public void A_contract_running_out_is_what_makes_a_club_sell()
     {
         var (tmp, db, clubs) = CareerTests.League();
+        CareerTests.Pad(db, clubs[0], Spared); // the club dealt with has a man to spare
         using (tmp)
         using (db)
         {
@@ -291,6 +302,7 @@ public class NegotiationTests
     public void A_club_lending_you_a_youngster_names_a_share_instead_of_just_refusing()
     {
         var (tmp, db, clubs) = CareerTests.League();
+        CareerTests.Pad(db, clubs[0], Spared); // the club dealt with has a man to spare
         using (tmp)
         using (db)
         {

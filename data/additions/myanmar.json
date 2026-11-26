@@ -11,7 +11,7 @@
     "AFC 2026/27: Yangon United played the AFC Challenge League 2026/27 preliminary stage (beat Ezra FC of Laos 2-1). Shan United (champions) is listed for the AFC Challenge League (group stage per the Myanmar champion slot), unconfirmed by an AFC page, and played the ASEAN Club Championship (Shopee Cup) 2026/27 after beating the Lao champions in a play-off. For 2027/28 the league winner gets the AFC Challenge League place.",
     "Domestic cup: the General Aung San Shield (knockout, 2015-2019 winners: Ayeyawady United 2015, Magwe 2016, Shan United 2017, Yangon United 2018 and 2019) was not held 2020-2023; it has been replaced by the MNL League Cup (described as its renamed successor). 2025 MNL League Cup: 20 teams, 4 groups of 5, top two to quarter-finals, then semis and final; first match 29 Apr 2025, final 6 Jul 2025 at Thuwunna Stadium, Yangon United 1-0 Shan United (Yangon United's 4th title; winner gets an AFC Challenge League preliminary place). 2024 winner Shan United (1-0 v Yangon United). No 2026 edition found; latest winner Yangon United (2025). Cup is played April-July, in the gap between league seasons. Also an MFF Charity Shield (super cup): Shan United beat Yangon United 1-0 in Aug 2026.",
     "Squads: all from Transfermarkt detailed squad pages for 2026/27 (saison_id 2026), fetched 24 Nov 2026; every player links to his Transfermarkt profile. Transfermarkt squads for Myanmar clubs are lightly maintained, so some listed players may be stale (Myawady has 54 entries, Hantharwady 39). Several players share common Burmese names (e.g. two Aung Moe Htwe at Hantharwady, two Kaung Si Thu / Kaung Htet Kyaw / Thi Ha Zaw at Myawady); they have distinct Transfermarkt IDs, so they are kept as separate people. Transfermarkt disambiguation suffixes (' 1', ' 2', ' I') were removed from names.",
-    "Approximate values: birth_date '2000' is a PLACEHOLDER year for players whose Transfermarkt profile publishes no birth date or age at all (none found elsewhere). Positions 'CB' for Transfermarkt's generic 'Defender' and 'CMF' for generic 'Midfielder' are placeholders; 'Striker' was mapped to CF. Counts of placeholder birth years per club: Yangon City 5, Dagon Star 6, Shan United 1, Yadanarbon 8, ISPE 22, Hantharwady 21, Sagaing United 18, Thitsar Arman 24, Chinland 17, Ayeyawady United 22, Myawady 25. Counts of generic-position placeholders per club: Yangon City 4, Dagon Star 11, Shan United 2, Yadanarbon 8, Yangon United 4, ISPE 21, Hantharwady 16, Sagaing United 16, Thitsar Arman 26, Chinland 15, Ayeyawady United 15, Myawady 28.",
+    "Approximate values: birth_date '2000' is a PLACEHOLDER year for players whose Transfermarkt profile publishes no birth date or age at all (none found elsewhere). Players Transfermarkt lists only by group (generic 'Defender', 'Midfield', 'Attack') are written DF/MF/FW and spread across the squad by the game on import. Counts of placeholder birth years per club: Yangon City 5, Dagon Star 6, Shan United 1, Yadanarbon 8, ISPE 22, Hantharwady 21, Sagaing United 18, Thitsar Arman 24, Chinland 17, Ayeyawady United 22, Myawady 25. Counts of generic-position placeholders per club: Yangon City 4, Dagon Star 11, Shan United 2, Yadanarbon 8, Yangon United 4, ISPE 21, Hantharwady 16, Sagaing United 16, Thitsar Arman 26, Chinland 15, Ayeyawady United 15, Myawady 28.",
     "Placeholder birth year 2000 at Yangon City: Arkar Lin Myat, Kaung Kin Kyal, Zaw Win Maung, Kyaw Win Thein, Zaw Myo Tun",
     "Placeholder birth year 2000 at Dagon Star: Thein Tan, Soe Lin Aung, Saw Min Khant Naing, Saw Ywar Du Moo, Zin Min Shine, Win Htay",
     "Placeholder birth year 2000 at Shan United: Sai Thiha Naing",
@@ -91,7 +91,7 @@
               "name": "Zaw Win Maung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-win-maung/profil/spieler/561558"
               ]
@@ -229,7 +229,7 @@
               "name": "Zaw Myo Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-myo-tun/profil/spieler/1283474"
               ]
@@ -238,7 +238,7 @@
               "name": "Han Tun Zaw",
               "birth_date": "2006-01-02",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Right",
               "sources": [
                 "https://www.transfermarkt.com/han-tun-zaw/profil/spieler/1381860"
@@ -413,7 +413,7 @@
               "name": "Khant Zin Hein",
               "birth_date": "2005-04-18",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "height": 175,
               "sources": [
                 "https://www.transfermarkt.com/khant-zin-hein/profil/spieler/1029040"
@@ -432,7 +432,7 @@
               "name": "Wai Yan Lin Thu",
               "birth_date": "2004-04-21",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/wai-yan-lin-thu/profil/spieler/1207613"
               ]
@@ -529,7 +529,7 @@
               "name": "Aung Thiha",
               "birth_date": "2003-07-06",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aung-thiha/profil/spieler/1137157"
               ]
@@ -538,7 +538,7 @@
               "name": "Hein Zaw Naing",
               "birth_date": "2005-11-10",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "height": 163,
               "sources": [
                 "https://www.transfermarkt.com/hein-zaw-naing/profil/spieler/1029049"
@@ -567,7 +567,7 @@
               "name": "Saw Min Khant Naing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-min-khant-naing/profil/spieler/1494487"
               ]
@@ -576,7 +576,7 @@
               "name": "Saw Ywar Du Moo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-ywar-du-moo/profil/spieler/1501818"
               ]
@@ -585,7 +585,7 @@
               "name": "Zin Min Shine",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zin-min-shine/profil/spieler/1506167"
               ]
@@ -697,7 +697,7 @@
               "name": "Phoe Thaut Kyar",
               "birth_date": "2006-10-21",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/phoe-thaut-kyar/profil/spieler/1501788"
               ]
@@ -865,7 +865,7 @@
               "name": "Peter Aung Wai Htoo",
               "birth_date": "2001-04-05",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/peter-aung-wai-htoo/profil/spieler/1172516"
               ]
@@ -874,7 +874,7 @@
               "name": "Zwe Manh Thar",
               "birth_date": "2005-06-01",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zwe-manh-thar/profil/spieler/1152810"
               ]
@@ -1101,7 +1101,7 @@
               "name": "Nyi Nyi Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/nyi-nyi-phyo/profil/spieler/745315"
               ]
@@ -1110,7 +1110,7 @@
               "name": "Myo Khant Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/myo-khant-kyaw/profil/spieler/1553907"
               ]
@@ -1210,7 +1210,7 @@
               "name": "Aung Thu Rein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aung-thu-rein/profil/spieler/1152829"
               ]
@@ -1228,7 +1228,7 @@
               "name": "Thet Tun Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thet-tun-aung/profil/spieler/478080"
               ]
@@ -1248,7 +1248,7 @@
               "name": "Phyo Khant Nyein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/phyo-khant-nyein/profil/spieler/1507340"
               ]
@@ -1257,7 +1257,7 @@
               "name": "João Victor",
               "birth_date": "2003-03-17",
               "nationality": "Brazil",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/joao-victor/profil/spieler/1619790"
               ]
@@ -1266,7 +1266,7 @@
               "name": "Hein Thet Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/hein-thet-phyo/profil/spieler/1152372"
               ]
@@ -1364,7 +1364,7 @@
               "name": "Than Toe Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/than-toe-aung/profil/spieler/1209578"
               ]
@@ -1580,7 +1580,7 @@
               "name": "Thar Yar Win Htet",
               "birth_date": "2004-03-18",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "height": 165,
               "sources": [
                 "https://www.transfermarkt.com/thar-yar-win-htet/profil/spieler/1029048"
@@ -1754,7 +1754,7 @@
               "name": "Mar Tee No",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/mar-tee-no/profil/spieler/1428569"
               ]
@@ -1781,7 +1781,7 @@
               "name": "Aung Myint",
               "birth_date": "2005-04-05",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/aung-myint/profil/spieler/1296291"
               ]
@@ -1790,7 +1790,7 @@
               "name": "Ya Wai Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/ya-wai-kyaw/profil/spieler/1478842"
               ]
@@ -1799,7 +1799,7 @@
               "name": "Aung Myint Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/aung-myint-oo/profil/spieler/1508885"
               ]
@@ -1818,7 +1818,7 @@
               "name": "Kaung Myat Nyein",
               "birth_date": "2004-02-10",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-myat-nyein/profil/spieler/1199524"
               ]
@@ -1827,7 +1827,7 @@
               "name": "Saw Lin Htet Paing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-lin-htet-paing/profil/spieler/1206898"
               ]
@@ -1836,7 +1836,7 @@
               "name": "Kaung Khant Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-khant-zaw/profil/spieler/1300432"
               ]
@@ -1845,7 +1845,7 @@
               "name": "Sitt Nyein Chan Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/sitt-nyein-chan-oo/profil/spieler/1508884"
               ]
@@ -1854,7 +1854,7 @@
               "name": "Saw Aung Myo Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-aung-myo-oo/profil/spieler/1501852"
               ]
@@ -1863,7 +1863,7 @@
               "name": "Kaung Khant Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-khant-kyaw/profil/spieler/1518026"
               ]
@@ -1872,7 +1872,7 @@
               "name": "Khant Htal Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/khant-htal-oo/profil/spieler/1466816"
               ]
@@ -1881,7 +1881,7 @@
               "name": "Lwin Phyoe Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/lwin-phyoe-aung/profil/spieler/1447633"
               ]
@@ -1890,7 +1890,7 @@
               "name": "Saw Naing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-naing/profil/spieler/1214341"
               ]
@@ -1899,7 +1899,7 @@
               "name": "Ci Yan Poh",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ci-yan-poh/profil/spieler/1321813"
               ]
@@ -1908,7 +1908,7 @@
               "name": "Thet Htoo San",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thet-htoo-san/profil/spieler/1207603"
               ]
@@ -1917,7 +1917,7 @@
               "name": "Chit Yin Htoo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/chit-yin-htoo/profil/spieler/1327877"
               ]
@@ -1926,7 +1926,7 @@
               "name": "Saw Cha Ku Thaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-cha-ku-thaw/profil/spieler/1620225"
               ]
@@ -1935,7 +1935,7 @@
               "name": "Arkar Soe Paing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/arkar-soe-paing/profil/spieler/1520569"
               ]
@@ -1944,7 +1944,7 @@
               "name": "Mai Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/mai-kyaw/profil/spieler/1619852"
               ]
@@ -1989,7 +1989,7 @@
               "name": "Saw Sae Ka Pay Say",
               "birth_date": "2005-05-26",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/saw-sae-ka-pay-say/profil/spieler/1283480"
               ]
@@ -1998,7 +1998,7 @@
               "name": "Sanda Naing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/sanda-naing/profil/spieler/1296293"
               ]
@@ -2007,7 +2007,7 @@
               "name": "Naing Lin Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/naing-lin-phyo/profil/spieler/1207604"
               ]
@@ -2064,7 +2064,7 @@
               "name": "Hein Htet Nyein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/hein-htet-nyein/profil/spieler/1296290"
               ]
@@ -2073,7 +2073,7 @@
               "name": "Win Ko Ko Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/win-ko-ko-tun/profil/spieler/1296312"
               ]
@@ -2091,7 +2091,7 @@
               "name": "Zwe Htet Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/zwe-htet-aung/profil/spieler/1501506"
               ]
@@ -2100,7 +2100,7 @@
               "name": "Kaung Htet Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-htet-aung/profil/spieler/1208579"
               ]
@@ -2109,7 +2109,7 @@
               "name": "Hein Yar Zar Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/hein-yar-zar-oo/profil/spieler/1511275"
               ]
@@ -2118,7 +2118,7 @@
               "name": "Soe Lin",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/soe-lin/profil/spieler/1506219"
               ]
@@ -2204,7 +2204,7 @@
               "name": "Thu Ya Zaw",
               "birth_date": "2001-09-07",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thu-ya-zaw/profil/spieler/1152809"
               ]
@@ -2213,7 +2213,7 @@
               "name": "Zaw Zaw Htike",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-zaw-htike/profil/spieler/1443134"
               ]
@@ -2222,7 +2222,7 @@
               "name": "Zaw Lin Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-lin-oo/profil/spieler/1197826"
               ]
@@ -2231,7 +2231,7 @@
               "name": "Mine Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/mine-kyaw/profil/spieler/1443121"
               ]
@@ -2240,7 +2240,7 @@
               "name": "Thu Ya Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thu-ya-aung/profil/spieler/1506218"
               ]
@@ -2249,7 +2249,7 @@
               "name": "Eant Kaung Mon",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/eant-kaung-mon/profil/spieler/1327853"
               ]
@@ -2258,7 +2258,7 @@
               "name": "Zaw Win Htet",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-win-htet/profil/spieler/1343694"
               ]
@@ -2369,7 +2369,7 @@
               "name": "Htet Myat Lwin",
               "birth_date": "2004-06-20",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "height": 165,
               "sources": [
                 "https://www.transfermarkt.com/htet-myat-lwin/profil/spieler/1029054"
@@ -2379,7 +2379,7 @@
               "name": "Wai Phyo Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/wai-phyo-zaw/profil/spieler/1609100"
               ]
@@ -2454,7 +2454,7 @@
               "name": "Htet Zaw Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/htet-zaw-tun/profil/spieler/585672"
               ]
@@ -2463,7 +2463,7 @@
               "name": "Zayar Lin",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/zayar-lin/profil/spieler/1505987"
               ]
@@ -2472,7 +2472,7 @@
               "name": "Thant Zin Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/thant-zin-phyo/profil/spieler/1472784"
               ]
@@ -2511,7 +2511,7 @@
               "name": "Htoo Wai Yan",
               "birth_date": "2006-06-01",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/htoo-wai-yan/profil/spieler/1296285"
               ]
@@ -2520,7 +2520,7 @@
               "name": "Kaung Zayar Lin",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-zayar-lin/profil/spieler/1296284"
               ]
@@ -2529,7 +2529,7 @@
               "name": "Myo Htet Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/myo-htet-oo/profil/spieler/1296742"
               ]
@@ -2538,7 +2538,7 @@
               "name": "Ar Kar So",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ar-kar-so/profil/spieler/1447099"
               ]
@@ -2547,7 +2547,7 @@
               "name": "Nay Lin Soe",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/nay-lin-soe/profil/spieler/1208888"
               ]
@@ -2565,7 +2565,7 @@
               "name": "Thant Zin Win",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thant-zin-win/profil/spieler/1152431"
               ]
@@ -2574,7 +2574,7 @@
               "name": "Ye Theway Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ye-theway-aung/profil/spieler/1341657"
               ]
@@ -2583,7 +2583,7 @@
               "name": "Moe Htet Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/moe-htet-aung/profil/spieler/1447098"
               ]
@@ -2592,7 +2592,7 @@
               "name": "Bran Dun Li",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/bran-dun-li/profil/spieler/1501831"
               ]
@@ -2601,7 +2601,7 @@
               "name": "Si Thu Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/si-thu-phyo/profil/spieler/1501832"
               ]
@@ -2610,7 +2610,7 @@
               "name": "Phyo Thiha Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/phyo-thiha-zaw/profil/spieler/1628938"
               ]
@@ -2619,7 +2619,7 @@
               "name": "Arkar Myo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/arkar-myo/profil/spieler/1630690"
               ]
@@ -2706,7 +2706,7 @@
               "name": "Tvmu Phong Aum",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/tvmu-phong-aum/profil/spieler/1296287"
               ]
@@ -2715,7 +2715,7 @@
               "name": "Chit Myo Htike",
               "birth_date": "1982-02-15",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/chit-myo-htike/profil/spieler/1380095"
               ]
@@ -2770,7 +2770,7 @@
               "name": "Myat Phone Khant",
               "birth_date": "2006-10-12",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "foot": "Right",
               "sources": [
                 "https://www.transfermarkt.com/myat-phone-khant/profil/spieler/1327663"
@@ -2780,7 +2780,7 @@
               "name": "Saw Htoo Pwe Moo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/saw-htoo-pwe-moo/profil/spieler/1327664"
               ]
@@ -2799,7 +2799,7 @@
               "name": "Bhone Thet Khaing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/bhone-thet-khaing/profil/spieler/1344251"
               ]
@@ -2808,7 +2808,7 @@
               "name": "Hein Satt",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/hein-satt/profil/spieler/1501507"
               ]
@@ -2817,7 +2817,7 @@
               "name": "Lin Htet Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/lin-htet-oo/profil/spieler/1327862"
               ]
@@ -2826,7 +2826,7 @@
               "name": "Ye Myo Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/ye-myo-aung/profil/spieler/1505809"
               ]
@@ -2835,7 +2835,7 @@
               "name": "Nyi Htet Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/nyi-htet-aung/profil/spieler/1619848"
               ]
@@ -2844,7 +2844,7 @@
               "name": "Sone Pyae Aung",
               "birth_date": "1995-12-08",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/sone-pyae-aung/profil/spieler/588978"
               ]
@@ -2853,7 +2853,7 @@
               "name": "Aung Tun Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aung-tun-tun/profil/spieler/745310"
               ]
@@ -2862,7 +2862,7 @@
               "name": "Thant Zin Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thant-zin-oo/profil/spieler/477851"
               ]
@@ -2871,7 +2871,7 @@
               "name": "Aung Kyaw Hein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aung-kyaw-hein/profil/spieler/1327665"
               ]
@@ -2880,7 +2880,7 @@
               "name": "Hein Min Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/hein-min-oo/profil/spieler/1445253"
               ]
@@ -2889,7 +2889,7 @@
               "name": "Hla Myo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/hla-myo/profil/spieler/1327661"
               ]
@@ -2898,7 +2898,7 @@
               "name": "Ye Kaung Sat",
               "birth_date": "2005-01-20",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "height": 163,
               "sources": [
                 "https://www.transfermarkt.com/ye-kaung-sat/profil/spieler/1029047"
@@ -2908,7 +2908,7 @@
               "name": "Yell Min Kyaw",
               "birth_date": "2001-02-02",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/yell-min-kyaw/profil/spieler/1091786"
               ]
@@ -2917,7 +2917,7 @@
               "name": "Chan Myae Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/chan-myae-aung/profil/spieler/1463639"
               ]
@@ -2926,7 +2926,7 @@
               "name": "Ok Chit",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ok-chit/profil/spieler/1520118"
               ]
@@ -2935,7 +2935,7 @@
               "name": "Khant Bhone Naing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/khant-bhone-naing/profil/spieler/1501508"
               ]
@@ -2944,7 +2944,7 @@
               "name": "Wunna Hlaing Shein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/wunna-hlaing-shein/profil/spieler/1296286"
               ]
@@ -2953,7 +2953,7 @@
               "name": "Zin Phyo Paing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zin-phyo-paing/profil/spieler/1503281"
               ]
@@ -2962,7 +2962,7 @@
               "name": "Thuya Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thuya-zaw/profil/spieler/1327658"
               ]
@@ -2971,7 +2971,7 @@
               "name": "Aung Zaw Myo",
               "birth_date": "2003-06-07",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "height": 163,
               "sources": [
                 "https://www.transfermarkt.com/aung-zaw-myo/profil/spieler/1327874"
@@ -2981,7 +2981,7 @@
               "name": "Aung Pyae Sone",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aung-pyae-sone/profil/spieler/1327657"
               ]
@@ -2990,7 +2990,7 @@
               "name": "Ye Myo Myat",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ye-myo-myat/profil/spieler/585671"
               ]
@@ -2999,7 +2999,7 @@
               "name": "Khant Saw Thein",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/khant-saw-thein/profil/spieler/1604708"
               ]
@@ -3018,7 +3018,7 @@
               "name": "Saw Myo Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/saw-myo-zaw/profil/spieler/1327666"
               ]
@@ -3027,7 +3027,7 @@
               "name": "Shine Wanna Aung",
               "birth_date": "2006-03-15",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/shine-wanna-aung/profil/spieler/1283481"
               ]
@@ -3036,7 +3036,7 @@
               "name": "San Naing Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/san-naing-oo/profil/spieler/1463640"
               ]
@@ -3045,7 +3045,7 @@
               "name": "Naing Win Tun",
               "birth_date": "2005-11-15",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/naing-win-tun/profil/spieler/1283479"
               ]
@@ -3100,7 +3100,7 @@
               "name": "Phyo Pyae Sone",
               "birth_date": "1999-10-24",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/phyo-pyae-sone/profil/spieler/1299651"
               ]
@@ -3118,7 +3118,7 @@
               "name": "Josiah Peng Za Thang",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/josiah-peng-za-thang/profil/spieler/1619777"
               ]
@@ -3127,7 +3127,7 @@
               "name": "Thomas Gyireh",
               "birth_date": "2000",
               "nationality": "Ghana",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/thomas-gyireh/profil/spieler/1619772"
               ]
@@ -3146,7 +3146,7 @@
               "name": "Van Bawi Thawng",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/van-bawi-thawng/profil/spieler/1619776"
               ]
@@ -3186,7 +3186,7 @@
               "name": "Nay Oo Lwin",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/nay-oo-lwin/profil/spieler/736294"
               ]
@@ -3195,7 +3195,7 @@
               "name": "Naing Lin Htun",
               "birth_date": "2001-01-08",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/naing-lin-htun/profil/spieler/1028166"
               ]
@@ -3204,7 +3204,7 @@
               "name": "Kyaw Naing Tun",
               "birth_date": "1993-07-12",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kyaw-naing-tun/profil/spieler/477959"
               ]
@@ -3213,7 +3213,7 @@
               "name": "John Kui Hleih",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "foot": "Right",
               "sources": [
                 "https://www.transfermarkt.com/john-kui-hleih/profil/spieler/1028432"
@@ -3223,7 +3223,7 @@
               "name": "Peter Paul",
               "birth_date": "2001-07-31",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/peter-paul/profil/spieler/1028428"
               ]
@@ -3232,7 +3232,7 @@
               "name": "Hla Phone Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/hla-phone-oo/profil/spieler/1619775"
               ]
@@ -3241,7 +3241,7 @@
               "name": "Van Hming Chuanga",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/van-hming-chuanga/profil/spieler/1619778"
               ]
@@ -3261,7 +3261,7 @@
               "name": "Lal Cung Lian",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/lal-cung-lian/profil/spieler/1619781"
               ]
@@ -3270,7 +3270,7 @@
               "name": "Arkar Phyo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/arkar-phyo/profil/spieler/1619782"
               ]
@@ -3288,7 +3288,7 @@
               "name": "Kyaw Swar Htet",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/kyaw-swar-htet/profil/spieler/1072408"
               ]
@@ -3297,7 +3297,7 @@
               "name": "Biak Cin Thang",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/biak-cin-thang/profil/spieler/1028427"
               ]
@@ -3317,7 +3317,7 @@
               "name": "Djibril Sylla",
               "birth_date": "2002-11-10",
               "nationality": "Guinea",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/djibril-sylla/profil/spieler/543536"
               ]
@@ -3335,7 +3335,7 @@
               "name": "Dawt Bik Thang",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/dawt-bik-thang/profil/spieler/1619780"
               ]
@@ -3382,7 +3382,7 @@
               "name": "Lin Latt Htwe",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/lin-latt-htwe/profil/spieler/1386627"
               ]
@@ -3400,7 +3400,7 @@
               "name": "Naing Phone Htut",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/naing-phone-htut/profil/spieler/1296321"
               ]
@@ -3409,7 +3409,7 @@
               "name": "Aung Phyo Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/aung-phyo-oo/profil/spieler/1501821"
               ]
@@ -3418,7 +3418,7 @@
               "name": "Sai Khan Nyi",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/sai-khan-nyi/profil/spieler/1553904"
               ]
@@ -3427,7 +3427,7 @@
               "name": "Lin Pyae Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/lin-pyae-aung/profil/spieler/1628576"
               ]
@@ -3484,7 +3484,7 @@
               "name": "Zwe Pyae Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zwe-pyae-aung/profil/spieler/1459971"
               ]
@@ -3493,7 +3493,7 @@
               "name": "Lu Min Chit",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/lu-min-chit/profil/spieler/1443828"
               ]
@@ -3502,7 +3502,7 @@
               "name": "Kyaw Htoo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kyaw-htoo/profil/spieler/1068950"
               ]
@@ -3530,7 +3530,7 @@
               "name": "Htun Lyn Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/htun-lyn-aung/profil/spieler/679123"
               ]
@@ -3539,7 +3539,7 @@
               "name": "Zarni Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zarni-aung/profil/spieler/1627388"
               ]
@@ -3548,7 +3548,7 @@
               "name": "Kaung Khant",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-khant/profil/spieler/760474"
               ]
@@ -3557,7 +3557,7 @@
               "name": "Kaung Khant Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/kaung-khant-zaw/profil/spieler/1509421"
               ]
@@ -3566,7 +3566,7 @@
               "name": "Zaw Myo Linn",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/zaw-myo-linn/profil/spieler/1628577"
               ]
@@ -3631,7 +3631,7 @@
               "name": "Tun Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/tun-tun/profil/spieler/1501822"
               ]
@@ -3640,7 +3640,7 @@
               "name": "Khun Kyaw Kyaw",
               "birth_date": "2002-02-15",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/khun-kyaw-kyaw/profil/spieler/1209565"
               ]
@@ -3649,7 +3649,7 @@
               "name": "Hla Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/hla-tun/profil/spieler/1327667"
               ]
@@ -3658,7 +3658,7 @@
               "name": "Yazar Soe",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/yazar-soe/profil/spieler/1619854"
               ]
@@ -3667,7 +3667,7 @@
               "name": "Aung Kaung Myat",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/aung-kaung-myat/profil/spieler/1619853"
               ]
@@ -3676,7 +3676,7 @@
               "name": "Kaung Khant Lwin",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "sources": [
                 "https://www.transfermarkt.com/kaung-khant-lwin/profil/spieler/1627387"
               ]
@@ -3743,7 +3743,7 @@
               "name": "Aung Khine Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/aung-khine-tun/profil/spieler/644867"
               ]
@@ -3779,7 +3779,7 @@
               "name": "Sann Win Kyaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/sann-win-kyaw/profil/spieler/1604709"
               ]
@@ -3788,7 +3788,7 @@
               "name": "Thi Ha Ko Ko",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CB",
+              "position": "DF",
               "sources": [
                 "https://www.transfermarkt.com/thi-ha-ko-ko/profil/spieler/1627363"
               ]
@@ -3881,7 +3881,7 @@
               "name": "Yan Naing Phyo",
               "birth_date": "2005-03-12",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/yan-naing-phyo/profil/spieler/1443148"
               ]
@@ -3890,7 +3890,7 @@
               "name": "Thein Tun Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thein-tun-aung/profil/spieler/1327659"
               ]
@@ -3899,7 +3899,7 @@
               "name": "Saung Oo Hlaing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saung-oo-hlaing/profil/spieler/644838"
               ]
@@ -3917,7 +3917,7 @@
               "name": "Htun Thu Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/htun-thu-aung/profil/spieler/1160631"
               ]
@@ -3926,7 +3926,7 @@
               "name": "Saw Aung Myo Tun",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/saw-aung-myo-tun/profil/spieler/1296322"
               ]
@@ -3935,7 +3935,7 @@
               "name": "Aye Chan Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/aye-chan-aung/profil/spieler/1327678"
               ]
@@ -3944,7 +3944,7 @@
               "name": "Yan Naing Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/yan-naing-oo/profil/spieler/1341662"
               ]
@@ -3953,7 +3953,7 @@
               "name": "Si Thu Myo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/si-thu-myo/profil/spieler/1344252"
               ]
@@ -3962,7 +3962,7 @@
               "name": "Soe Thet Maung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/soe-thet-maung/profil/spieler/1327677"
               ]
@@ -3980,7 +3980,7 @@
               "name": "Win Ko Htay",
               "birth_date": "2005-08-02",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/win-ko-htay/profil/spieler/1283478"
               ]
@@ -3998,7 +3998,7 @@
               "name": "Ye Pyae Naung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ye-pyae-naung/profil/spieler/1211665"
               ]
@@ -4007,7 +4007,7 @@
               "name": "Thi Ha Zaw",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/thi-ha-zaw/profil/spieler/1296296"
               ]
@@ -4016,7 +4016,7 @@
               "name": "Shae Hlaing",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/shae-hlaing/profil/spieler/1209612"
               ]
@@ -4025,7 +4025,7 @@
               "name": "Ye Phone Aung",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/ye-phone-aung/profil/spieler/1628232"
               ]
@@ -4034,7 +4034,7 @@
               "name": "San Min Oo",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/san-min-oo/profil/spieler/1631043"
               ]
@@ -4043,7 +4043,7 @@
               "name": "Myat Tun",
               "birth_date": "2000-08-21",
               "nationality": "Myanmar",
-              "position": "CMF",
+              "position": "MF",
               "sources": [
                 "https://www.transfermarkt.com/myat-tun/profil/spieler/1473595"
               ]
@@ -4156,7 +4156,7 @@
               "name": "Kaung Si Thu",
               "birth_date": "2000",
               "nationality": "Myanmar",
-              "position": "CF",
+              "position": "FW",
               "foot": "Right",
               "sources": [
                 "https://www.transfermarkt.com/kaung-si-thu-2/profil/spieler/1327679"

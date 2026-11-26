@@ -109,7 +109,10 @@ public sealed partial class CareerGame
         // rows for the file's own edition only (the 2027 Asian Cup's real qualifiers) are left out
         // of every other one
         var own = TournamentYear(competition) == edition;
-        foreach (var row in competition.Entry.Rows.Where(r => own || !r.First))
+        // an edition the file names rows for (the 2026 World Cup's real 48) is filled by them alone
+        var named = competition.Entry.Rows.Where(r => r.Edition == edition).ToList();
+        var use = named.Count > 0 ? named : competition.Entry.Rows.Where(r => r.Edition == null && (own || !r.First)).ToList();
+        foreach (var row in use)
             foreach (var place in row.Places)
             {
                 if (row.Members.Count > 0)
@@ -190,7 +193,7 @@ public sealed partial class CareerGame
 
     /// <summary>The stages a tiered competition's entry rows name, best league first.</summary>
     static List<string> TiersOf(CompetitionDef competition) =>
-        competition.Entry.Rows.SelectMany(r => r.Places).Select(p => p.Stage).Distinct().ToList();
+        competition.Entry.Rows.Where(r => r.Edition == null).SelectMany(r => r.Places).Select(p => p.Stage).Distinct().ToList();
 
     /// <summary>
     /// Who plays in which league this time, from how last time went: each league's group winners

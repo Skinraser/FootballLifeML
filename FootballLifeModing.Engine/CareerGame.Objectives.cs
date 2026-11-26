@@ -121,8 +121,13 @@ public sealed partial class CareerGame
               AND kind <> '{ObjectiveKinds.League}' AND id NOT IN @had
             """, new { season, club = c.ClubId, on = Iso(on), had = have.Select(o => o.Id).DefaultIfEmpty(0).ToList() });
         foreach (var o in added)
-            Send(on, "board", $"Your {o.Name} objective: {o.Text}",
-                 $"You are in the {o.Name} this season, and the board has said what it expects of you there: "
+            // "The books" is a name with its article: "your objective for the books", not "your The books objective"
+            Send(on, "board", o.Name.StartsWith("The ", StringComparison.Ordinal)
+                    ? $"Your objective for {LowerFirst(o.Name)}: {o.Text}"
+                    : $"Your {o.Name} objective: {o.Text}",
+                 (o.Kind == ObjectiveKinds.Finance
+                     ? "The board has said what it expects of the books this season: "
+                     : $"You are in the {o.Name} this season, and the board has said what it expects of you there: ")
                  + $"{o.Text}. {o.Detail} It will be judged with the rest when the season is written up.",
                  importance: Importance.Stop);
     }

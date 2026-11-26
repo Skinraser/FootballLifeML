@@ -1,0 +1,205 @@
+{
+ "country": 78,
+ "name": "Namibia",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-08-01",
+    "closes": "2026-10-31"
+   },
+   {
+    "opens": "2027-01-15",
+    "closes": "2027-02-15"
+   }
+  ],
+  "verify": [
+   "the NFA's administrative season runs 1 August - 31 July; here it runs 1 July - 30 June like the career's year (all matches fall inside it). The 2026/27 Premiership kicked off on 7 November 2026 (postponed from 24 October), no end date published; transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "nam-1",
+   "name": "Namibia Premiership",
+   "source": [
+    "Namibian Premier Division"
+   ],
+   "level": 1,
+   "clubs": 16,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-11-07",
+    "last": "2027-06-27"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "16 clubs in 2026/27; the database has 12 until data/additions/namibia.json is accepted (KK Palace FC, KK United FC, Young Brazilians FC and Onambula United FC; no squad was found for the last two, so they start with youth players), so until then the structure check reports the difference and the league plays the clubs it has",
+    "relegated Life Fighters and Rundu Chiefs, and Young African (sold its place to United Africa Tigers = Tigers SC Windhoek), were not restored with the league (their players are free agents)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom two go down)",
+    "match dates approximate"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "nam-cup",
+   "name": "NFA Cup",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-03-13",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-04-17",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-05-22",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-07-03",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r16",
+     "league": "nam-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "played here from the Premiership's clubs, with byes (the real cup also has First Division clubs); round dates approximate after the 2026 final (27 June)"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "nam-cup"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "Namibia has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025/26",
+  "tables": [
+   {
+    "league": "nam-1",
+    "clubs": [
+     "African Stars SC",
+     "Eeshoke Chula Chula FC",
+     "Mighty Gunners FC",
+     "FC Ongos",
+     "KK Palace FC",
+     "Blue Waters SC",
+     "Eleven Arrows FC",
+     "University of Namibia FC",
+     "Julinho Athletic FC",
+     "Bucks Buccaneers FC",
+     "Okahandja United",
+     "Khomas Nampol FC",
+     "Tigers SC Windhoek"
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "cup": "nam-cup",
+    "winner": "University of Namibia FC",
+    "runner_up": "KK Palace FC"
+   }
+  ],
+  "verify": [
+   "RSSSF, 30 games: African Stars 58, Chula Chula 57, Mighty Gunners 49, Ongos 48, KK Palace 45, Blue Waters 44, UNAM 43, Eleven Arrows 41, Julinho 40, Bucks 39, Okahandja 36, Young African 33, Nampol 33, Tigers 27, Life Fighters 25, Rundu Chiefs 23 (Young African, Life Fighters and Rundu Chiefs left out); KK Palace is matched once its addition is accepted",
+   "cup: final 27 June 2026, Independence Stadium: UNAM 2-1 KK Palace"
+  ]
+ }
+}

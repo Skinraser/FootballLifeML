@@ -3,7 +3,7 @@
  "name": "Sudan",
  "researched": "2026-10-26",
  "notes": [
-  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines only, so group-only players are written DF/MF/FW and spread across the squad by the game on import.",
   "Sudan Premier League 2026 (Soccerway: 24 clubs, regional groups). Al Hilal Omdurman and Al Merreikh Omdurman first teams play in Rwanda's league; their reserve sides (Al Hilal Omdurman II, Al Merreikh II) play in Sudan.",
   "Missing from the database (no squads published, so none added): Al Fajr (El-Obeid), Al Hilal Karima, Al Hilal Omdurman II, Al Mirghani Kassala, Al Merreikh II, Al Merreikh El-Obeid, Al Saham Ad-Damer, Al Falah Atbara, Umm Mughad.",
   "Squad additions use GSA's 2025/26 Sudanese Premier League squads, which list only a few players per club. Most database clubs with few players have none published.",
@@ -58,7 +58,7 @@
        "name": "Marwan Taha",
        "birth_date": "2006",
        "nationality": "Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/marwan-taha/565975/"
        ]
@@ -67,7 +67,7 @@
        "name": "Shaikhaldeen Mohamed",
        "birth_date": "2002",
        "nationality": "Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/shaikhaldeen-mohamed/567044/"
        ]
@@ -76,7 +76,7 @@
        "name": "Mohamed Komi",
        "birth_date": "1989",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-komi/7840914/"
        ]
@@ -85,7 +85,7 @@
        "name": "Mohamed Hassoun",
        "birth_date": "2003",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-hassoun/567029/"
        ]
@@ -94,7 +94,7 @@
        "name": "Abdalla Osman",
        "birth_date": "2006",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdalla-osman/567042/"
        ]
@@ -103,7 +103,7 @@
        "name": "Ahmed Ibrahim",
        "birth_date": "2006",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ahmed-ibrahim/552804/"
        ]
@@ -112,7 +112,7 @@
        "name": "Alam Mohamed",
        "birth_date": "2007",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/alam-mohamed/7957913/"
        ]
@@ -121,7 +121,7 @@
        "name": "Walaa Eldin Musa",
        "birth_date": "2000-01-01",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/walaa-eldin-musa/81598/"
        ]
@@ -130,7 +130,7 @@
        "name": "Abdulmoez Abdalla",
        "birth_date": "2005",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdulmoez-abdalla/552803/"
        ]
@@ -139,7 +139,7 @@
        "name": "Adil El Fatih",
        "birth_date": "2006",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/adil-el-fatih/552811/"
        ]
@@ -148,7 +148,7 @@
        "name": "Khaled Yahya",
        "birth_date": "2005",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/khaled-yahya/7957909/"
        ]
@@ -174,7 +174,7 @@
        "name": "Mohammed Musa",
        "birth_date": "1993",
        "nationality": "Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohammed-musa/8057091/"
        ]
@@ -183,7 +183,7 @@
        "name": "Khater Awad",
        "birth_date": "2004",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/khater-awad/552807/"
        ]
@@ -192,7 +192,7 @@
        "name": "Mohamed Hashim Al Teket",
        "birth_date": "1998",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/mohamed-hashim-al-teket/181580/"
        ]
@@ -201,7 +201,7 @@
        "name": "Maaz Bakhakh",
        "birth_date": "1996",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/maaz-bakhakh/8035403/"
        ]
@@ -210,7 +210,7 @@
        "name": "Moses Odo",
        "birth_date": "1998",
        "nationality": "Nigeria",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/moses-odo/270514/"
        ]
@@ -219,7 +219,7 @@
        "name": "Bakri Al-Madina",
        "birth_date": "1987-11-30",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/bakri-al-madina/60353/"
        ]
@@ -236,7 +236,7 @@
        "name": "Kabtin Basheir",
        "birth_date": "1994",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/kabtin-basheir/529925/"
        ]
@@ -245,7 +245,7 @@
        "name": "Saleem Bershawi",
        "birth_date": "1996",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/saleem-bershawi/370752/"
        ]
@@ -254,7 +254,7 @@
        "name": "Bamba Youssouf",
        "birth_date": "1995",
        "nationality": "Côte d'Ivoire",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/bamba-youssouf/229597/"
        ]
@@ -280,7 +280,7 @@
        "name": "Deng Magek Deng",
        "birth_date": "1992",
        "nationality": "South Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/deng-magek-deng/54516/"
        ]
@@ -289,7 +289,7 @@
        "name": "Zeher Toto",
        "birth_date": "2007",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/zeher-toto/552802/"
        ]
@@ -306,7 +306,7 @@
        "name": "Zeryab Yousif Al Khana",
        "birth_date": "2004",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/zeryab-yousif-al-khana/567030/"
        ]
@@ -315,7 +315,7 @@
        "name": "Abdelsamat Mennon",
        "birth_date": "2005",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/abdelsamat-mennon/552801/"
        ]
@@ -332,7 +332,7 @@
        "name": "Alaeldeen Fathy",
        "birth_date": "2004",
        "nationality": "Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/alaeldeen-fathy/552794/"
        ]
@@ -341,7 +341,7 @@
        "name": "Muhanad Musa",
        "birth_date": "1987",
        "nationality": "Sudan",
-       "position": "CF",
+       "position": "FW",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/muhanad-musa/292999/"
        ]
@@ -358,7 +358,7 @@
        "name": "Ahmed Wad Abouk",
        "birth_date": "1989",
        "nationality": "Sudan",
-       "position": "CB",
+       "position": "DF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ahmed-wad-abouk/292933/"
        ]
@@ -375,7 +375,7 @@
        "name": "Ali Zizo",
        "birth_date": "1999",
        "nationality": "Sudan",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://globalsportsarchive.com/en/soccer/athlete/ali-zizo/489888/"
        ]

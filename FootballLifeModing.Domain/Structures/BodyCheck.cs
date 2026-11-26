@@ -164,9 +164,34 @@ public static class BodyCheck
             if (x.Places.Count != 2 || x.Places[0] < 1 || x.Places[0] > x.Places[1])
                 Add($"{x.Name}: places [{string.Join(", ", x.Places)}] should be [from, to]");
         }
+        // an edition the file names rows for is filled by them alone: they have to fill its stages
+        foreach (var named in e.Rows.Where(r => r.Edition != null).GroupBy(r => r.Edition!.Value))
+        {
+            if (!Cycle.Plays(c, named.Key)) Add($"names rows for {named.Key}, an edition it doesn't play");
+            foreach (var r in named.Where(r => r.Clubs is { Count: > 0 }))
+            {
+                if (c.Kind == "national_team") Add($"names clubs for {named.Key}, but it is a competition for countries");
+                if (r.Places.Count == 0) Add($"names clubs for {named.Key} without a stage for them to enter");
+                foreach (var dup in r.Clubs!.GroupBy(x => x.Trim(), StringComparer.OrdinalIgnoreCase).Where(x => x.Count() > 1))
+                    Add($"names {dup.Key} twice for {named.Key}");
+            }
+            foreach (var dup in named.Where(r => r.Clubs != null).SelectMany(r => r.Clubs!).GroupBy(x => x.Trim(), StringComparer.OrdinalIgnoreCase)
+                         .Where(x => x.Count() > 1 && named.Count(r => r.Clubs != null && r.Clubs.Contains(x.Key, StringComparer.OrdinalIgnoreCase)) > 1))
+                Add($"names {dup.Key} in more than one row for {named.Key}");
+            foreach (var g in named.SelectMany(r => r.Places.Select(pl => (r, pl))).GroupBy(x => x.pl.Stage))
+            {
+                var n = g.Sum(x => x.r.Clubs is { Count: > 0 } named ? (x.pl == x.r.Places[0] ? named.Count : 0)
+                    : x.r.Members.Count > 0 ? x.r.Members.Count : x.pl.Count);
+                // a stage others flow into as well may take fewer; one whose best go on with a bye
+                // (League A's four, straight to the quarter-finals) takes those on top of its size
+                var byes = c.Byes.Where(y => y.Stage == g.Key).Sum(y => y.Count);
+                if (Local(b, g.Key) is { Clubs: { } size } && n > size + byes)
+                    Add($"its {named.Key} edition puts {n} into '{g.Key}', which is set to {size}");
+            }
+        }
         // the file's own edition is filled by its rows alone, the first-edition ones included
         if (e.Rows.Any(r => r.First))
-            foreach (var g in e.Rows.SelectMany(r => r.Places.Select(pl => (r, pl))).Where(x => x.pl.Slot != "all").GroupBy(x => x.pl.Stage))
+            foreach (var g in e.Rows.Where(r => r.Edition == null).SelectMany(r => r.Places.Select(pl => (r, pl))).Where(x => x.pl.Slot != "all").GroupBy(x => x.pl.Stage))
             {
                 var n = g.Sum(x => x.r.Members.Count > 0 ? x.r.Members.Count : x.pl.Count);
                 if (Local(b, g.Key) is { Clubs: { } size } && n != size)
@@ -292,7 +317,7 @@ public static class BodyCheck
             var rules = e.Members.ToDictionary(m => m.Code);
             // rows for the first edition alone are checked with the entry (CheckEntry): the stage
             // sizes are checked on the editions after it, which the qualifying fills
-            foreach (var row in e.Rows.Where(r => !r.First))
+            foreach (var row in e.Rows.Where(r => !r.First && r.Edition == null))
             foreach (var member in RowMembers(b, e, row))
             foreach (var place in row.Places)
             {
@@ -300,7 +325,7 @@ public static class BodyCheck
                 Add(place.Stage, place.Count, row.Members.Count > 0 ? "fixed places" : "places by rank");
             }
             // the countries taken straight off the ranking, which name no member to be counted per
-            foreach (var row in e.Rows.Where(r => !r.First && r.Ranks.Count == 0 && r.Members.Count == 0 && ByRanking(c)))
+            foreach (var row in e.Rows.Where(r => !r.First && r.Edition == null && r.Ranks.Count == 0 && r.Members.Count == 0 && ByRanking(c)))
             foreach (var place in row.Places)
                 if (place.Slot == "all") Open(place.Stage);
                 else Add(place.Stage, place.Count, "places by ranking");

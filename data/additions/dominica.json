@@ -1,0 +1,162 @@
+{
+  "country": 114,
+  "name": "Dominica",
+  "researched": "2026-11-25",
+  "notes": [
+    "Only Dublanc FC is modelled: Dominica's 2026 CFU Club Shield entrant and the country's default Shield entrant. The Dominica Premier League (10 clubs in 2026: Dublanc, South East, Mahaut Soccer Strikers, Bombers, WE United, Pointe Michel, Harlem United, Middleham United, Mighty Avengers, Bath Estate) is otherwise not modelled.",
+    "2026 league finish: Dublanc FC 1st and champions, 48 pts (16W 0D 2L, 73-16) (https://rsssf.org/tablesd/domi2026.html).",
+    "Current league champion: Dublanc FC (2026; also 2023, 2024, 2025) (https://en.wikipedia.org/wiki/Dominica_Premier_League).",
+    "2026 Shield qualification: as 2025 Dominica Premier League champions (15W 3D 0L, https://rsssf.org/tablesd/domi2025.html); the 2026 league ended in September, after the Shield. Lost 1-3 to St. John's Sports (Grenada) in round 1, Ato Boldon Stadium, Couva, ~23 July 2026 (Laville scored, Chad Bertrand missed a penalty) (https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup). Other honours: Champions Cup 2026 (6-2 v WE United), President's Cup 2025 (4-1 v WE United).",
+    "Squad evidence: Dominica national-team squads on Wikipedia (June 2025 WC qualifiers, Nov 2025, Mar 2026, Nov 2026) listing Dublanc as club, the 2026 Shield report, the 2026 Champions Cup final scorers and the 2025 Shield scorers (RSSSF). Birth dates from Wikipedia; NFT gives different dates for Jerome Burkard (2002-11-14) and Jervanie Xavier (2000-10-18) - Wikipedia's used.",
+    "Approximate data: McCorney Royer (scored for Dublanc in the 2025 Shield, 29 Jul 2025) and Shikel Saint Marie (scored in the 2026 Champions Cup final; RSSSF does not label the team, but WE United's two goals are by other players) have placeholder birth year 2000 and position FW.",
+    "Positions: Wikipedia and NFT give only groups, so players are written DF / MF / FW and the game spreads group-only players across the squad on import. Briel Thomas is listed DF in Nov 2026 and MF earlier (MF used); Savio Anselm DF/MF on different revisions (MF used). Glenson Prince (b. 1987) was last called up as a Dublanc player in June 2025; one revision marks him retired from international football - kept as the club's veteran keeper.",
+    "Left out: NFT carries players' last known club forward each season, so its 2026 Dublanc page also lists Euclid Bertrand (b. 1974, last cap 2021), Erskim Williams, Christon Bernard, Arlington Fritz, Ajaya Royer and Felix Anselm with no 2025-26 evidence; Gylles Mitchel and Jaheim Maxime (Dublanc at their last call-up, Sep 2024) also left out.",
+    "Kit colours not found; no home_kit given."
+  ],
+  "leagues": [
+    {
+      "league": "Dominica Premier League",
+      "level": 1,
+      "new": true,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesd/domi2026.html",
+        "https://en.wikipedia.org/wiki/Dominica_Premier_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Dublanc FC",
+          "short_name": "Dublanc",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Dublanc_FC",
+            "https://rsssf.org/tablesd/domi2026.html",
+            "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+            "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+          ],
+          "players": [
+            {
+              "name": "Glenson Prince",
+              "birth_date": "1987-09-17",
+              "nationality": "Dominica",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Jerome Burkard",
+              "birth_date": "2002-06-14",
+              "nationality": "Dominica",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Jervanie Xavier",
+              "birth_date": "2000-08-18",
+              "nationality": "Dominica",
+              "position": "DF",
+              "sources": [
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Briel Thomas",
+              "birth_date": "1994-11-25",
+              "nationality": "Dominica",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dominica_national_football_team",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://rsssf.org/tablesc/carclub2025.html",
+                "https://rsssf.org/tablesd/domi2026.html"
+              ]
+            },
+            {
+              "name": "Savio Anselm",
+              "birth_date": "2002-09-21",
+              "nationality": "Dominica",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dominica_national_football_team",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Cobin Paul",
+              "birth_date": "2000-08-14",
+              "nationality": "Dominica",
+              "position": "MF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dominica_national_football_team",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Chad Bertrand",
+              "birth_date": "1986-12-19",
+              "nationality": "Dominica",
+              "position": "MF",
+              "sources": [
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+                "https://rsssf.org/tablesd/domi2026.html",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Travist Joseph",
+              "birth_date": "1994-05-23",
+              "nationality": "Dominica",
+              "position": "FW",
+              "sources": [
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1364643879",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "Audel Laville",
+              "birth_date": "2002-09-14",
+              "nationality": "Dominica",
+              "position": "FW",
+              "sources": [
+                "https://www.concacaf.com/news/goal-galore-from-slingerz-to-kick-off-the-cfu-shield-cup",
+                "https://rsssf.org/tablesd/domi2026.html",
+                "https://en.wikipedia.org/w/index.php?title=Dominica_national_football_team&oldid=1349107580",
+                "https://www.national-football-teams.com/club/17895/2026/Dublanc_Fc.html"
+              ]
+            },
+            {
+              "name": "McCorney Royer",
+              "birth_date": "2000",
+              "nationality": "Dominica",
+              "position": "FW",
+              "sources": [
+                "https://rsssf.org/tablesc/carclub2025.html"
+              ]
+            },
+            {
+              "name": "Shikel Saint Marie",
+              "birth_date": "2000",
+              "nationality": "Dominica",
+              "position": "FW",
+              "sources": [
+                "https://rsssf.org/tablesd/domi2026.html"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

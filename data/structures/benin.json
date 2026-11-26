@@ -1,0 +1,211 @@
+{
+ "country": 46,
+ "name": "Benin",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-08-01",
+    "closes": "2026-10-31"
+   },
+   {
+    "opens": "2027-01-15",
+    "closes": "2027-02-15"
+   }
+  ],
+  "verify": [
+   "the 2026/27 Ligue Pro kicked off on 26 September 2026 and ends in June 2027 (no exact date published); transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "ben-1",
+   "name": "Benin Ligue Pro",
+   "source": [
+    "Beninese Ligue 1"
+   ],
+   "level": 1,
+   "clubs": 18,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-09-26",
+    "last": "2027-06-06"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "18 clubs in 2026/27; the database has 15 until data/additions/benin.json is accepted (Bani Gansé FC, Djeffa FC and Panthères FC de Djougou), so until then the structure check reports the difference and the league plays the clubs it has",
+    "relegated JS Pobè and Dadjê FC were not restored with the league (their players are free agents); 'YT' and 'z<' were renamed Buffles du Borgou FC and Dynamo FC d'Abomey (Dynamo is probable, from one player)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom two go down)",
+    "match dates approximate"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "ben-coupe",
+   "name": "Coupe du Bénin",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r32",
+     "name": "Round of 32",
+     "date": "2027-02-20",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-03-20",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-04-17",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-05-15",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-06-12",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r32",
+     "league": "ben-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "the FBF cancelled the 2025/26 cup on 22 June 2026 and the last final was in 2019 (ESAE 2-1 ASPAC); played here every season from the league's clubs, with byes; round dates approximate"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "ben-coupe"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "Benin has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025/26",
+  "tables": [
+   {
+    "league": "ben-1",
+    "clubs": [
+     "AS Sobemap",
+     "Coton FC",
+     "ASPAC",
+     "Loto-Popo Football Club",
+     "Buffles du Borgou FC",
+     "Dynamo FC d'Abomey",
+     "AS Cotonou",
+     "Espoir FC de Savalou",
+     "Damissa Football Club",
+     "Hodio Football Club",
+     "ASVO",
+     "Ayéma Football Club",
+     "Bani Gansé FC",
+     "USS Kraké",
+     "AS Dragons",
+     "US Cavaliers"
+    ]
+   }
+  ],
+  "cups": [],
+  "verify": [
+   "RSSSF, 34 games: Sobemap 67, Coton 62, ASPAC 60, Loto-Popo 58, Buffles 52, Dynamo 49, AS Cotonou 47, Espoir 47, Damissa 45, Hodio 43, ASVO 42, Ayéma 40, Bani Gansé 39, Kraké 39, Dragons 37, Cavaliers 36, JS Pobè 35 and Dadjê 15 (both relegated, left out)",
+   "no cup: the 2025/26 Coupe du Bénin was cancelled, so its CAF place goes by club strength"
+  ]
+ }
+}

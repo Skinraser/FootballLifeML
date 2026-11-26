@@ -57,9 +57,11 @@ public sealed partial class CareerGame
                         new { season, cup = cup.Cup, winner }, tx);
         }
 
-        // the confederations' and FIFA's winners, for every edition before the career has played one
+        // the confederations' and FIFA's winners of the editions before the world begins: an edition
+        // of the career's own year (the 2026 Libertadores, the 2026/27 Champions League) is played
+        // by the world, whoever really won it
         foreach (var competition in Bodies().SelectMany(b => b.Competitions).Where(c => c.PastWinners is { Count: > 0 }))
-            foreach (var past in competition.PastWinners!)
+            foreach (var past in competition.PastWinners!.Where(p => p.Edition < firstSeason))
                 if (PastClub(past.Club, null, tx) is { } club)
                     _conn.Execute("INSERT OR IGNORE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
                         new { edition = past.Edition, competition = competition.Id, club }, tx);
@@ -67,7 +69,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>A club by the name the database gives it: one of the league's own first, then any club.</summary>
-    long? PastClub(string name, long? competitionId, System.Data.IDbTransaction tx)
+    long? PastClub(string name, long? competitionId, System.Data.IDbTransaction? tx = null)
     {
         if (string.IsNullOrWhiteSpace(name)) return null;
         if (competitionId is { } id && _conn.ExecuteScalar<long?>("""
@@ -80,5 +82,30 @@ public sealed partial class CareerGame
             ORDER BY (SELECT count(*) FROM player p WHERE p.club_id = c.id) DESC
             LIMIT 1
             """, new { name = name.Trim() }, tx);
+    }
+
+    /// <summary>
+    /// A club an edition names, of the association <paramref name="code"/>: its top league's first,
+    /// then the association's other clubs (a club since relegated), then the one club anywhere that has the name.
+    /// </summary>
+    long? NamedClub(string name, string? code)
+    {
+        if (code == null) return PastClub(name, null);
+        if (TopLeagueOf(code) is { } league && _conn.ExecuteScalar<long?>("""
+                SELECT id FROM club WHERE competition_id = @id AND trim(name) = @name COLLATE NOCASE AND kind = 0 LIMIT 1
+                """, new { id = league.CompetitionId, name = name.Trim() }) is { } own)
+            return own;
+        return _conn.ExecuteScalar<long?>("""
+            SELECT c.id FROM club c JOIN nation n ON n.id = c.nation_id
+            WHERE trim(c.name) = @name COLLATE NOCASE AND n.code = @code COLLATE NOCASE AND c.parent_club_id IS NULL AND c.kind = 0
+            ORDER BY (SELECT count(*) FROM player p WHERE p.club_id = c.id) DESC
+            LIMIT 1
+            """, new { name = name.Trim(), code })
+            // a club that plays in another association's league (Liechtenstein's Vaduz, in
+            // Switzerland's): by its name, when only one club has it
+            ?? _conn.ExecuteScalar<long?>("""
+                SELECT min(id) FROM club WHERE trim(name) = @name COLLATE NOCASE AND parent_club_id IS NULL AND kind = 0
+                HAVING count(*) = 1
+                """, new { name = name.Trim() });
     }
 }

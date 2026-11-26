@@ -4,7 +4,7 @@
   "researched": "2026-11-25",
   "notes": [
     "Guadeloupe has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
-    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Players known only by their group (GK/DF/MF/FW in the Wikipedia squad lists) are written DF, MF or FW and spread across the squad by the game on import; players the database already has keep its position.",
     "Christopher Jullien was named in the 2025 Gold Cup squad but is uncapped.",
     "Mathis Citronnelle plays for Guadeloupe although his club, AS Samaritaine, is in Martinique.",
     "Database clubs are kept where research has a newer club (Cognard, Adélaïde, Cavaré, Moco, Maçon, Jullien, Baron, Leborgne, Bevis): only the nationality changes."
@@ -71,7 +71,7 @@
       "name": "Nathanaël Saintini",
       "birth_date": "2000-05-30",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "club": "Noah",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
@@ -101,7 +101,7 @@
       "name": "Fabien Geran",
       "birth_date": "1998-09-16",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -119,7 +119,7 @@
       "name": "Brayan Tafna Danavin",
       "birth_date": "2001-07-11",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -146,7 +146,7 @@
       "name": "Sulyvan Darase",
       "birth_date": "1994-05-08",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -155,7 +155,7 @@
       "name": "Meddy Cysisque",
       "birth_date": "2001-10-13",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -164,7 +164,7 @@
       "name": "Méddy Lina",
       "birth_date": "1986-11-01",
       "nationality": "Guadeloupe",
-      "position": "CB",
+      "position": "DF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -241,7 +241,7 @@
       "name": "Willis Francillonne",
       "birth_date": "1992-01-15",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -250,7 +250,7 @@
       "name": "Kendy Giblaca",
       "birth_date": "1997-11-05",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -259,7 +259,7 @@
       "name": "Mathis Citronnelle",
       "birth_date": "1996-10-03",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -278,7 +278,7 @@
       "name": "Loïc Mayoute",
       "birth_date": "2003-12-02",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -287,7 +287,7 @@
       "name": "Thomas Davillars",
       "birth_date": "1997-07-20",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -326,7 +326,7 @@
       "name": "Junior Senneville",
       "birth_date": "1991-01-31",
       "nationality": "Guadeloupe",
-      "position": "CMF",
+      "position": "MF",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -372,7 +372,7 @@
       "name": "Dwen Capraja",
       "birth_date": "2000-09-23",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -390,7 +390,7 @@
       "name": "Djamalee Boisné",
       "birth_date": "2005-09-12",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -399,7 +399,7 @@
       "name": "Allan Vulgaire",
       "birth_date": "2004-11-30",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -408,7 +408,7 @@
       "name": "Jonathan Gamby",
       "birth_date": "1991-07-31",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -417,7 +417,7 @@
       "name": "Luidgi Mausse",
       "birth_date": "2001-10-31",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]
@@ -436,7 +436,7 @@
       "name": "Willan Jacques",
       "birth_date": "2006-01-26",
       "nationality": "Guadeloupe",
-      "position": "CF",
+      "position": "FW",
       "sources": [
         "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
       ]

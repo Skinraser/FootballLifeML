@@ -11,6 +11,12 @@ namespace FootballLifeModing.Tests;
 /// </summary>
 public class LoanRequestTests
 {
+    /// <summary>
+    /// A squad a few over the floor (<see cref="CareerGame.MinSquad"/>) it neither sells nor lends
+    /// below, for the club these tests need to have a man to spare (CareerTests.Pad).
+    /// </summary>
+    static int Spared => CareerGame.MinSquad + 4;
+
     /// <summary>A young player well below the first eleven: the kind a loan is actually for.</summary>
     static long Spare(CareerGame game, WorldDb db, long club)
     {
@@ -51,6 +57,7 @@ public class LoanRequestTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         var mine = top[^1];
+        CareerTests.Pad(db, mine, Spared); // a squad with a man to spare to lend
         game.Start("Manager", mine, seed: 5);
         var man = Spare(game, db, mine);
         game.OfferOnLoan(man);
@@ -79,6 +86,7 @@ public class LoanRequestTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         var mine = top[^1];
+        CareerTests.Pad(db, mine, Spared); // a squad with a man to spare to lend
         game.Start("Manager", mine, seed: 5);
         var man = Spare(game, db, mine);
         game.OfferOnLoan(man);
@@ -112,6 +120,7 @@ public class LoanRequestTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         var mine = top[^1];
+        CareerTests.Pad(db, mine, Spared); // a squad with a man to spare to lend
         game.Start("Manager", mine, seed: 5);
         var man = Spare(game, db, mine);
         game.OfferOnLoan(man);

@@ -7,7 +7,7 @@
   "Second League 2026-27: one group of 14 (FFM fixtures page, soccer365, Wikipedia). 2022-23 to 2025-26 it was one group of 16; for 2026-27 it was cut to 14 in step with the First League (6 clubs relegated after 2025-26 and a play-off between 2nd- and 3rd-tier clubs for 'the final four places'), so 14 is this season's agreed size. I found no FFM decision document; the size comes from the relegation numbers and the official fixture list.",
   "Second League leaving to the Third League (not in the database): Golemo Konjari, Kamenica Sasa (lost the play-off to Euromilk), Prespa Resen, Sloga 1934 Vinica, Vardar Negotino. Pobeda Valandovo (also relegated) is not in the database.",
   "New clubs: FK Euromilk Gorno Lisiče (FFM: 'ФК ЕУРОМИЛК ГЛ', 3rd-tier North champions) and KF Kamjani (Kamenjane, 3rd-tier West champions), both via the 2026 play-offs. Squads are every player on the official FFM match sheets of their first 9 matches of 2026-27 (30 and 24 players). FFM writes names surname first; they are turned round here ('Jakup Berkaj' kept as written, Jakup looks like the given name).",
-  "APPROXIMATE: every Euromilk and Kamjani player has birth_date '2000' (no birth dates are published by FFM, macedonianfootball.com or soccer365 for these clubs) and nationality North Macedonia (FFM shows none; several are ethnic Albanians who may hold Albanian/Kosovar citizenship). Positions: GK for players who started in goal (first listed starter on the FFM sheets: Matej Andov, Filip Lazarevski; Resul Ramadani, Bujar Abazi); everyone else is CMF as a placeholder.",
+  "APPROXIMATE: every Euromilk and Kamjani player has birth_date '2000' (no birth dates are published by FFM, macedonianfootball.com or soccer365 for these clubs) and nationality North Macedonia (FFM shows none; several are ethnic Albanians who may hold Albanian/Kosovar citizenship). Positions: GK for players who started in goal (first listed starter on the FFM sheets: Matej Andov, Filip Lazarevski; Resul Ramadani, Bujar Abazi); everyone else is MF (group unknown), which the game spreads across the squad on import.",
   "Sloga 1934 Vinica (15 players) leaves for the third level, so it gets no squad additions; every Second League line-up club has 19+ players."
  ],
  "leagues": [
@@ -201,7 +201,7 @@
        "name": "Nikola Anchevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -211,7 +211,7 @@
        "name": "Antonio Mitrev",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -220,7 +220,7 @@
        "name": "Damjan Zengovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -230,7 +230,7 @@
        "name": "Dimitar Stojanovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -239,7 +239,7 @@
        "name": "Husein Demiri",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -248,7 +248,7 @@
        "name": "Jovica Radevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -258,7 +258,7 @@
        "name": "Stojan Poposki",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -267,7 +267,7 @@
        "name": "Filip Radevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -276,7 +276,7 @@
        "name": "Mihailo Mitrov",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -286,7 +286,7 @@
        "name": "Filip Damevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -295,7 +295,7 @@
        "name": "Marko Stojcheski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -304,7 +304,7 @@
        "name": "Filip Smiljkov",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -313,7 +313,7 @@
        "name": "Orhan Miftar",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -323,7 +323,7 @@
        "name": "Matej Janevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -333,7 +333,7 @@
        "name": "Admin Abdula",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -342,7 +342,7 @@
        "name": "Matej Gjorchevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -351,7 +351,7 @@
        "name": "Oliver Peev",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -361,7 +361,7 @@
        "name": "Jakup Berkaj",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -370,7 +370,7 @@
        "name": "Jane Cvetkov",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -379,7 +379,7 @@
        "name": "Andrej Janevski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -389,7 +389,7 @@
        "name": "Tarik Rizvanovikj",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936970"
        ]
@@ -398,7 +398,7 @@
        "name": "Ahmed Bakijov",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936981",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -408,7 +408,7 @@
        "name": "Stefan Kolovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936981"
        ]
@@ -426,7 +426,7 @@
        "name": "Igor Trpkovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936981"
        ]
@@ -435,7 +435,7 @@
        "name": "Hristijan Markovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936994"
        ]
@@ -444,7 +444,7 @@
        "name": "Tomche Pavlovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936994",
         "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
@@ -454,7 +454,7 @@
        "name": "Aleksandar Spasovski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11937000"
        ]
@@ -463,7 +463,7 @@
        "name": "Fisnik Ismani",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11937015"
        ]
@@ -492,7 +492,7 @@
        "name": "Almir Redjepi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -501,7 +501,7 @@
        "name": "Arsim Ljamalari",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -510,7 +510,7 @@
        "name": "Gerti Arifi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -519,7 +519,7 @@
        "name": "Huzri Djemaili",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -528,7 +528,7 @@
        "name": "Besart Redjepi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -537,7 +537,7 @@
        "name": "Arbin Kurti",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -546,7 +546,7 @@
        "name": "Albion Muslii",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -555,7 +555,7 @@
        "name": "Ljupcho Trpeski",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -564,7 +564,7 @@
        "name": "Amin Shakjiri",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -573,7 +573,7 @@
        "name": "Enis Dervishi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -582,7 +582,7 @@
        "name": "Armend Ademi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -591,7 +591,7 @@
        "name": "Fisnik Ljamalari",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -600,7 +600,7 @@
        "name": "Daut Dauti",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -609,7 +609,7 @@
        "name": "Ardin Nuredini",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -618,7 +618,7 @@
        "name": "Blend Djemaili",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -636,7 +636,7 @@
        "name": "Indrit Sakjipi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -645,7 +645,7 @@
        "name": "Ardi Aljija",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -654,7 +654,7 @@
        "name": "Altin Nuredini",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936969"
        ]
@@ -663,7 +663,7 @@
        "name": "Vebi Islami",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936976"
        ]
@@ -672,7 +672,7 @@
        "name": "Fikret Ljivareka",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936990"
        ]
@@ -681,7 +681,7 @@
        "name": "Bujar Iljazi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11936990"
        ]
@@ -690,7 +690,7 @@
        "name": "Besjan Halimi",
        "birth_date": "2000",
        "nationality": "North Macedonia",
-       "position": "CMF",
+       "position": "MF",
        "sources": [
         "https://www.ffm.mk/izvestaj/11937011"
        ]

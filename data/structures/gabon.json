@@ -1,0 +1,203 @@
+{
+ "country": 62,
+ "name": "Gabon",
+ "season": {
+  "starts": "2026-07-01",
+  "ends": "2027-06-30",
+  "windows": [
+   {
+    "opens": "2026-08-01",
+    "closes": "2026-11-20"
+   },
+   {
+    "opens": "2027-01-15",
+    "closes": "2027-02-15"
+   }
+  ],
+  "verify": [
+   "the 2026/27 National Foot 1 starts on 28 November 2026 after two postponements and is planned to end on 22 May 2027; the 2025/26 season ran 7 March - 6 September 2026; transfer windows approximate"
+  ]
+ },
+ "leagues": [
+  {
+   "id": "gab-1",
+   "name": "National Foot 1",
+   "source": [
+    "Gabonese National Foot 1"
+   ],
+   "level": 1,
+   "clubs": 14,
+   "rounds": 2,
+   "dates": {
+    "first": "2026-11-28",
+    "last": "2027-05-22"
+   },
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "goal_difference",
+    "goals_for",
+    "wins",
+    "playoff"
+   ],
+   "promotion": [],
+   "playoffs": [],
+   "relegation": [],
+   "bottom": true,
+   "verify": [
+    "14 clubs in 2026/27; the database has 10 until data/additions/gabon.json is accepted (Oyem AC, Ogooué FC, CF Mounana and Missile FC), so until then the structure check reports the difference and the league plays the clubs it has",
+    "relegated AS Bouénguidi Sport and AS Dikaki were not restored with the league (their players are free agents)",
+    "the second level is not in the data, so the league is the whole pyramid and nobody goes down (really the bottom two go down)",
+    "match dates approximate"
+   ]
+  }
+ ],
+ "cups": [
+  {
+   "id": "gab-coupe",
+   "name": "Coupe du Gabon",
+   "kind": "knockout",
+   "rounds": [
+    {
+     "id": "r16",
+     "name": "Round of 16",
+     "date": "2027-02-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "qf",
+     "name": "Quarter-finals",
+     "date": "2027-03-27",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "sf",
+     "name": "Semi-finals",
+     "date": "2027-04-24",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "home",
+     "draw": "open"
+    },
+    {
+     "id": "f",
+     "name": "Final",
+     "date": "2027-05-29",
+     "legs": 1,
+     "if_level": "extra_time",
+     "venue": "neutral",
+     "draw": "open"
+    }
+   ],
+   "entries": [
+    {
+     "round": "r16",
+     "league": "gab-1",
+     "selection": "all"
+    }
+   ],
+   "participants": [],
+   "verify": [
+    "the cup is irregular (a March 2026 report said it wasn't held); played here every season from the league's clubs, with byes; round dates approximate"
+   ]
+  }
+ ],
+ "groups": [],
+ "excluded": [],
+ "continental": {
+  "caf": {
+   "places": [
+    {
+     "slots": [
+      "CH"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 1
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N2"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 2
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "N3"
+     ],
+     "source": {
+      "kind": "table",
+      "place": 3
+     },
+     "note": ""
+    },
+    {
+     "slots": [
+      "CW"
+     ],
+     "source": {
+      "kind": "cup",
+      "cup": "gab-coupe"
+     },
+     "note": ""
+    }
+   ],
+   "override": [],
+   "seasons_before": 1,
+   "feeds": [],
+   "verify": [
+    "Gabon has no CAF ranking points (outside the top 12): 1 Champions League + 1 Confederation Cup place; the champion to the CL and the cup winner to the CC (the N2/N3 rows are unused at this rank)"
+   ]
+  }
+ },
+ "before": {
+  "label": "2025/26",
+  "tables": [
+   {
+    "league": "gab-1",
+    "clubs": [
+     "AS MangaSport",
+     "AS Stade Mandji",
+     "Vautour Club Mangoungou",
+     "Oyem AC",
+     "AO Cercle Mbéri Sportif",
+     "Ogooué FC",
+     "US d'Oyem",
+     "Football Canon 105",
+     "Stade Migovéen",
+     "Lambaréné AC",
+     "Lozo Sport FC",
+     "US Bitam"
+    ]
+   }
+  ],
+  "cups": [
+   {
+    "cup": "gab-coupe",
+    "winner": "AS MangaSport"
+   }
+  ],
+  "verify": [
+   "RSSSF and fr.wikipedia: Mangasport 58, Stade Mandji 55, Vautour 45, Oyem AC 43, Cercle Mbéri 42, Ogooué 41, US Oyem 39, Canon 105 38, Migovéen 37, Lambaréné AC 33, Lozo 28, Bitam 25, Bouénguidi 20 and Dikaki 5 (both relegated, left out); Oyem AC and Ogooué are matched once their additions are accepted",
+   "cup: only fr.wikipedia names Mangasport as 2025/26 winner (no final or runner-up found); unconfirmed"
+  ]
+ }
+}
