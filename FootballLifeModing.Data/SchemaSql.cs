@@ -744,6 +744,11 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_pay_scale (competition_id INTEGER PRIMARY KEY, scale REAL NOT NULL)
             """;
+        // and the least each club pays a senior player (CareerGame.Pay): its base, and the value of
+        // its league's typical player, against which a man's own value sets where he sits under it
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_pay_floor (club_id INTEGER PRIMARY KEY, base INTEGER NOT NULL, typical INTEGER NOT NULL)
+            """;
         // the best a player has been while the career has watched him (docs/youth.md, part 6): a man
         // who has fallen well below it and no longer plays is one who thinks about stopping
         yield return """

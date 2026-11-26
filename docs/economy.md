@@ -512,3 +512,38 @@ Sources: [Deloitte Football Money League 2026, via GOAL](https://www.goal.com/en
 [Deloitte Annual Review of Football Finance](https://www.deloitte.com/uk/en/services/consulting-financial/research/annual-review-of-football-finance-premier-league-clubs.html)
 (Premier League revenue £6.8bn, wages 65% of it).
 
+
+## The 2026-11-26 wage floor: a professional is paid like one
+
+Once the old €120 floor went, a reserve's wage was his value's alone, and a man worth a few
+thousand euros came out at €15–50 a week — half the senior players of Ligue 1, Serie A and the
+Eredivisie, Premier League reserves included. Real professional football does not pay that:
+
+| League | Least a first professional contract pays | A week |
+|---|---|---|
+| Ligue 1 | €2,800 a month gross (LFP charter, 2024-25) | ~€650 |
+| Ligue 2 | €2,170 | ~€500 |
+| National | €1,680 | ~€390 |
+| Argentina, top flight to third tier | ARS 1.62m to 0.86m a month (2026 basic wages, secondary source) | ~€120–250 |
+| A-League | AU$55,000 a year (season not confirmed) | ~€600 |
+
+Those minimums are agreed, not paid by the market, so they hardly move from one division to the
+next. The floor (`Sim/Pay.cs`) is built the same way:
+
+- **A league's base** is €650 × (its first elevens' median wage ÷ €46,000)^0.16, fitted to the
+  French minimums, and never more than a fifth of that median — where football is part-time,
+  part-time money: Serie D, the Derde Divisie, Romania's third league stay well under €100.
+- **A club's base** is its league's × (its own first eleven's median ÷ the league's)^0.3, again
+  never more than a fifth of its own: a rich club's reserves are paid more than a poor one's.
+- **A man** is paid between 70% and all of it as his value comes up to his league's typical
+  player's: (value ÷ typical)^0.2.
+- Nobody senior is paid below it — contracts, renewals, bids, the wage bill of men without one.
+  Above it the going rate is unchanged.
+
+The floor is paid out of the same money as everything else. A league's pay scale is now solved
+with the floor in its bill, so what lifts a reserve comes off the going rate above him in a league
+that cannot pay that in full, rather than out of the bank; and a league whose floors alone would
+take more than half of what it may spend on wages has them cut to that half. With the floor in,
+the share of income a league pays at its going rate rose from 50% to 55% (`WageTarget`) and the
+wage budget from 55% to 62% (`ClubFinance.WageShare`): real clubs pay 50–75% of turnover in wages,
+and 55% leaves a typical club 10–15% of what it earns for fees and savings after its other costs.

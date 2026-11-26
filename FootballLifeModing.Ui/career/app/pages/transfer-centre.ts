@@ -1,12 +1,14 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { Crest } from '@ui/shared/crest';
 import { debounce } from '@ui/shared/debounce';
-import { money } from '../core/format';
-import { TransferCentreQuery, TransferCentreView, TransferDeal } from '../core/models';
+import { bigMoney, money, shortDay } from '../core/format';
+import { TransferCentreQuery, TransferCentreView, TransferClubsView, TransferDeal, TransferLeagueTotals, TransferSide } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
-import { PlayerCardView } from '../shared/player-card';
+import { openTransferDetail } from '../shared/transfer-detail';
 
 const TYPES = [{ key: '', name: 'All' }, { key: 'Transfer', name: 'Transfers' }, { key: 'Loan', name: 'Loans' }, { key: 'Free', name: 'Free' }];
 const LINES = ['GK', 'DEF', 'MID', 'ATT'];
@@ -14,11 +16,12 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
 /**
  * The Transfer Centre (CareerGame.TransferCentre.cs): every move in the world in one window. The
  * biggest five stand at the top as cards; the rest are a table that a confederation, a country
- * and a league narrow, and the side panels say where the money went.
+ * and a league narrow, and the side panels say where the money went. Leagues and Clubs are the
+ * same window summed by who spent it; a deal, a league or a club opens in a popup with the rest.
  */
 @Component({
   selector: 'fl-transfer-centre',
-  imports: [Crest, FormsModule, PageHead, PlayerCardView],
+  imports: [Crest, FormsModule, NgTemplateOutlet, PageHead],
   template: `
     <div class="screen tc">
       <fl-page-head eyebrow="Transfers · {{ v()?.periodLabel ?? '' }}" heading="Transfer Centre"
@@ -44,11 +47,19 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
             <small>{{ v.summary.record ? v.summary.record.player + ' → ' + v.summary.record.to.name : 'no fee paid yet' }}</small></div>
         </div>
 
+        <div class="tabs" role="tablist">
+          @for (t of tabs; track t; let i = $index) {
+            <button role="tab" [class.on]="tab() === i" [attr.aria-selected]="tab() === i" (click)="selectTab(i)">{{ t }}</button>
+          }
+          <span class="tabs-hint">LT / RT</span>
+        </div>
+
+        @if (tab() === 0) {
         @if (v.headlines.length) {
           <div class="sec-head"><h2>Headline deals</h2><span>The biggest fees in {{ scopeName() }}</span></div>
           <div class="headlines" [class.few]="v.headlines.length < 3">
             @for (d of v.headlines; track d.id; let i = $index) {
-              <button class="deal" [class.hero]="i === 0" [attr.data-fee]="big(d.fee)" [style.--tint]="tints[i]" (click)="selected.set(d.playerId)">
+              <button class="deal" [class.hero]="i === 0" [attr.data-fee]="big(d.fee)" [style.--tint]="tints[i]" (click)="openDeal(d)">
                 <div class="top">
                   <span class="rank">#{{ i + 1 }}{{ i === 0 ? ' · Biggest deal' : '' }}</span>
                   <span class="tags">
@@ -79,22 +90,9 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
         <div class="body">
           <section class="card list">
             <div class="filters">
-              <div class="conf">
-                <button [class.on]="!q().confederation" (click)="set({ confederation: undefined, country: undefined, league: undefined })">World</button>
-                @for (c of v.confederations; track c.key) {
-                  <button [class.on]="q().confederation === c.key" [disabled]="!c.deals"
-                          (click)="set({ confederation: c.key, country: undefined, league: undefined })">{{ c.name }}<small>{{ c.deals }}</small></button>
-                }
-              </div>
+              <ng-container [ngTemplateOutlet]="confTpl" />
               <div class="row">
-                <select [ngModel]="q().country ?? ''" (ngModelChange)="set({ country: $event ? +$event : undefined, league: undefined })" aria-label="Country">
-                  <option value="">{{ q().confederation ? 'All of ' + q().confederation : 'All countries' }}</option>
-                  @for (c of v.countries; track c.key) { <option [value]="c.key">{{ c.name }} ({{ c.deals }})</option> }
-                </select>
-                <select [ngModel]="q().league ?? ''" (ngModelChange)="set({ league: $event ? +$event : undefined })" [disabled]="!q().country" aria-label="League">
-                  <option value="">{{ q().country ? 'All leagues' : 'Pick a country first' }}</option>
-                  @for (l of v.leagues; track l.key) { <option [value]="l.key">{{ l.name }} ({{ l.deals }})</option> }
-                </select>
+                <ng-container [ngTemplateOutlet]="placeTpl" [ngTemplateOutletContext]="{ league: true }" />
                 <div class="seg">
                   @for (t of types; track t.key) { <button [class.on]="(q().type ?? '') === t.key" (click)="set({ type: t.key || undefined })">{{ t.name }}</button> }
                 </div>
@@ -122,7 +120,7 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
                 </tr></thead>
                 <tbody>
                   @for (d of v.rows; track d.id) {
-                    <tr [class.yours]="d.yours" [class.picked]="selected() === d.playerId" (click)="selected.set(d.playerId)">
+                    <tr [class.yours]="d.yours" (click)="openDeal(d)">
                       <td class="date">{{ short(d.date) }}</td>
                       <td><div class="pl"><span class="pos {{ d.line }}">{{ d.position }}</span><div><b>{{ d.player }}</b><small>{{ d.age }}{{ d.nation ? ' · ' + d.nation : '' }}</small></div></div></td>
                       <td>@if (d.from; as f) { <div class="cl"><fl-crest kind="clubs" [id]="f.id" [name]="f.name" /><span>{{ f.name }}<small>{{ f.league ?? f.country }}</small></span></div> } @else { <span class="faint">Free agent</span> }</td>
@@ -154,27 +152,21 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
           </section>
 
           <aside class="side">
-            @if (selected(); as id) {
-              <section class="card cardslot">
-                <button class="close" (click)="selected.set(null)" aria-label="Close">×</button>
-                <fl-player-card [playerId]="id" />
-              </section>
-            }
             <section class="card">
-              <h3>Spending by league <small>{{ scopeName() }}</small></h3>
+              <h3>Spending by league <button class="all" (click)="selectTab(1)">See all ›</button></h3>
               <div class="bars">
                 @for (b of v.byLeague; track b.id; let first = $first) {
-                  <div class="b"><span>{{ b.name }}</span><b>{{ big(b.spent) }}</b>
-                    <div class="track"><i [class.lead]="first" [style.width.%]="b.spent / v.byLeague[0].spent * 100"></i></div></div>
+                  <button class="b" (click)="openLeague(b.id, b.name)"><span>{{ b.name }}</span><b>{{ big(b.spent) }}</b>
+                    <div class="track"><i [class.lead]="first" [style.width.%]="b.spent / v.byLeague[0].spent * 100"></i></div></button>
                 } @empty { <span class="faint">Nothing spent yet</span> }
               </div>
             </section>
             <section class="card">
-              <h3>Net spend <small>top clubs</small></h3>
+              <h3>Net spend <button class="all" (click)="selectTab(2)">See all ›</button></h3>
               <div class="net">
                 @for (n of v.net; track n.club.id) {
-                  <div class="n"><fl-crest kind="clubs" [id]="n.club.id" [name]="n.club.name" /><span>{{ n.club.name }}</span>
-                    <b [class.neg]="n.net < 0" [class.pos]="n.net > 0">{{ n.net < 0 ? '−' : '+' }}{{ big(Math.abs(n.net)) }}</b></div>
+                  <button class="n" (click)="openClub(n.club)"><fl-crest kind="clubs" [id]="n.club.id" [name]="n.club.name" /><span>{{ n.club.name }}</span>
+                    <b [class.neg]="n.net < 0" [class.up]="n.net > 0">{{ signed(n.net) }}</b></button>
                 } @empty { <span class="faint">No fees paid yet</span> }
               </div>
             </section>
@@ -189,6 +181,107 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
             </section>
           </aside>
         </div>
+        }
+
+        @if (tab() === 1) {
+          <section class="card list">
+            <div class="filters">
+              <ng-container [ngTemplateOutlet]="confTpl" />
+              <div class="row"><ng-container [ngTemplateOutlet]="placeTpl" [ngTemplateOutletContext]="{ league: false }" />
+                <span class="count">{{ leagues().length }} leagues · spending by the clubs that play in them now</span></div>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr>
+                  @for (c of leagueCols; track c.key) {
+                    <th [class.r]="c.right" [class.sorted]="lsort().key === c.key" (click)="sortLeagues(c.key)">{{ c.name }}<span class="s">{{ lsort().key === c.key ? (lsort().asc ? '↑' : '↓') : '↕' }}</span></th>
+                  }
+                  <th>Biggest buy</th>
+                </tr></thead>
+                <tbody>
+                  @for (l of leagues(); track l.id; let i = $index) {
+                    <tr (click)="openLeague(l.id, l.name)">
+                      <td><div class="cl"><span class="rk">{{ i + 1 }}</span><fl-crest kind="competitions" [id]="l.id" [name]="l.name" /><span>{{ l.name }}<small>{{ l.country }} · {{ l.confederation }} · {{ l.clubs }} clubs</small></span></div></td>
+                      <td class="r money gold">{{ big(l.spent) }}</td>
+                      <td class="r money">{{ big(l.received) }}</td>
+                      <td class="r money" [class.neg]="l.net < 0" [class.up]="l.net > 0">{{ signed(l.net) }}</td>
+                      <td class="r">{{ l.in }}</td>
+                      <td class="r">{{ l.out }}</td>
+                      <td>@if (l.biggestBuy; as d) { <button class="buy" (click)="$event.stopPropagation(); openDeal(d)"><b>{{ d.player }}</b><small>{{ big(d.fee) }} · {{ d.to.name }}</small></button> } @else { <span class="faint">—</span> }</td>
+                    </tr>
+                  } @empty { <tr><td colspan="7" class="empty">No league did any business here.</td></tr> }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
+
+        @if (tab() === 2) {
+          <section class="card list">
+            <div class="filters">
+              <ng-container [ngTemplateOutlet]="confTpl" />
+              <div class="row"><ng-container [ngTemplateOutlet]="placeTpl" [ngTemplateOutletContext]="{ league: true }" />
+                <input type="search" placeholder="Club" [ngModel]="clubSearch()" (ngModelChange)="typedClub($event)" aria-label="Search clubs" /></div>
+            </div>
+            @if (clubs(); as cv) {
+              <div class="tablewrap">
+                <table>
+                  <thead><tr>
+                    @for (c of clubCols; track c.key) {
+                      <th [class.r]="c.right" [class.sorted]="(cq().sort ?? 'spent') === c.key" (click)="sortClubs(c.key)">{{ c.name }}<span class="s">{{ (cq().sort ?? 'spent') === c.key ? (cq().asc ? '↑' : '↓') : '↕' }}</span></th>
+                    }
+                    <th>Biggest buy</th>
+                  </tr></thead>
+                  <tbody>
+                    @for (c of cv.rows; track c.club.id; let i = $index) {
+                      <tr (click)="openClub(c.club)">
+                        <td><div class="cl"><span class="rk">{{ (cv.page - 1) * 25 + i + 1 }}</span><fl-crest kind="clubs" [id]="c.club.id" [name]="c.club.name" /><span>{{ c.club.name }}<small>{{ c.club.league ?? c.club.country }}</small></span></div></td>
+                        <td class="r money gold">{{ big(c.spent) }}</td>
+                        <td class="r money">{{ big(c.received) }}</td>
+                        <td class="r money" [class.neg]="c.net < 0" [class.up]="c.net > 0">{{ signed(c.net) }}</td>
+                        <td class="r">{{ c.in }}</td>
+                        <td class="r">{{ c.out }}</td>
+                        <td>@if (c.biggestBuy; as d) { <button class="buy" (click)="$event.stopPropagation(); openDeal(d)"><b>{{ d.player }}</b><small>{{ big(d.fee) }}{{ d.from ? ' · from ' + d.from.name : '' }}</small></button> } @else { <span class="faint">—</span> }</td>
+                      </tr>
+                    } @empty { <tr><td colspan="7" class="empty">No club matches.</td></tr> }
+                  </tbody>
+                </table>
+              </div>
+              <div class="foot">
+                <span>{{ cv.total ? 'Showing ' + ((cv.page - 1) * 25 + 1) + '–' + Math.min(cv.page * 25, cv.total) + ' of ' + cv.total.toLocaleString('en-GB') + ' clubs' : '0 clubs' }}</span>
+                <div class="pager">
+                  <button [disabled]="cv.page <= 1" (click)="clubPage(cv.page - 1)">‹</button>
+                  @for (p of pagesOf(cv.page, cv.pages); track $index) {
+                    @if (p === 0) { <button disabled>…</button> } @else { <button [class.on]="p === cv.page" (click)="clubPage(p)">{{ p }}</button> }
+                  }
+                  <button [disabled]="cv.page >= cv.pages" (click)="clubPage(cv.page + 1)">›</button>
+                </div>
+              </div>
+            }
+          </section>
+        }
+
+        <ng-template #confTpl>
+          <div class="conf">
+            <button [class.on]="!q().confederation" (click)="set({ confederation: undefined, country: undefined, league: undefined })">World</button>
+            @for (c of v.confederations; track c.key) {
+              <button [class.on]="q().confederation === c.key" [disabled]="!c.deals"
+                      (click)="set({ confederation: c.key, country: undefined, league: undefined })">{{ c.name }}<small>{{ c.deals }}</small></button>
+            }
+          </div>
+        </ng-template>
+        <ng-template #placeTpl let-league="league">
+          <select [ngModel]="q().country ?? ''" (ngModelChange)="set({ country: $event ? +$event : undefined, league: undefined })" aria-label="Country">
+            <option value="">{{ q().confederation ? 'All of ' + q().confederation : 'All countries' }}</option>
+            @for (c of v.countries; track c.key) { <option [value]="c.key">{{ c.name }} ({{ c.deals }})</option> }
+          </select>
+          @if (league) {
+            <select [ngModel]="q().league ?? ''" (ngModelChange)="set({ league: $event ? +$event : undefined })" [disabled]="!q().country" aria-label="League">
+              <option value="">{{ q().country ? 'All leagues' : 'Pick a country first' }}</option>
+              @for (l of v.leagues; track l.key) { <option [value]="l.key">{{ l.name }} ({{ l.deals }})</option> }
+            </select>
+          }
+        </ng-template>
       }
     </div>
   `,
@@ -322,8 +415,27 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
 
     .side { display: grid; gap: 14px; min-width: 0; }
     .side .card { padding: 16px; }
-    .cardslot { position: relative; padding: 8px !important; }
-    .close { position: absolute; right: 10px; top: 10px; z-index: 2; border: 0; background: var(--panel-3); color: var(--muted); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; }
+    .all { border: 0; background: none; color: var(--link); font: 600 12px var(--body-font); cursor: pointer; padding: 0; }
+    .all:hover { color: var(--link-hover); }
+    .b, .n { border: 0; background: transparent; color: inherit; text-align: left; width: 100%; cursor: pointer; padding: 4px 6px; margin: -4px -6px; border-radius: 8px; box-sizing: content-box; }
+    .b:hover, .n:hover { background: var(--hover); }
+
+    .tabs { display: flex; gap: 4px; align-items: center; border-bottom: 1px solid var(--line); }
+    .tabs button { border: 0; background: none; color: var(--muted); font: 700 16px var(--heading); letter-spacing: .02em; padding: 10px 16px; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tabs button:hover { color: var(--text); }
+    .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+    .tabs-hint { margin-left: auto; font: 600 11px var(--body-font); color: var(--faint); letter-spacing: .08em; }
+    .count { color: var(--faint); font-size: 12.5px; margin-left: auto; }
+    .rk { width: 26px; text-align: right; color: var(--faint); font: 700 13px var(--heading); flex: none; }
+    td.money { font: 700 16px var(--heading); white-space: nowrap; }
+    td.gold { color: var(--accent); }
+    .neg { color: var(--pink) !important; }
+    .up { color: var(--good) !important; }
+    .buy { border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; padding: 2px 4px; border-radius: 6px; font: inherit; }
+    .buy:hover { background: var(--hover); }
+    .buy b { display: block; font: 700 14px var(--heading); }
+    .buy small { color: var(--faint); font-size: 11.5px; }
     h3 { margin: 0 0 12px; font: 700 17px var(--heading); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     h3 small { font: 500 11.5px var(--body-font); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bars { display: grid; gap: 9px; }
@@ -337,8 +449,6 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
     .n { display: flex; align-items: center; gap: 9px; font-size: 13px; --crest-size: 22px; }
     .n span { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .n b { font: 700 15px var(--heading); }
-    .n b.neg { color: var(--pink); }
-    .n b.pos { color: var(--good); }
     .mix { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin-bottom: 10px; }
     .mix i { display: block; height: 100%; min-width: 2px; }
     .t { --c: var(--accent); } .l { --c: var(--purple); } .f { --c: var(--good); }
@@ -375,8 +485,37 @@ export class TransferCentrePage extends CareerPage {
   protected readonly v = signal<TransferCentreView | null>(null);
   protected readonly q = signal<TransferCentreQuery>({});
   protected readonly search = signal('');
-  protected readonly selected = signal<number | null>(null);
   protected readonly sort = computed(() => this.q().sort ?? 'fee');
+  protected override readonly tabs = ['Deals', 'Leagues', 'Clubs'];
+  private readonly dialog = inject(MatDialog);
+
+  protected readonly leagueCols = [
+    { key: 'name', name: 'League', right: false }, { key: 'spent', name: 'Spent', right: true }, { key: 'received', name: 'Received', right: true },
+    { key: 'net', name: 'Net', right: true }, { key: 'in', name: 'In', right: true }, { key: 'out', name: 'Out', right: true },
+  ] as const;
+  protected readonly clubCols = [
+    { key: 'name', name: 'Club', right: false }, { key: 'spent', name: 'Spent', right: true }, { key: 'received', name: 'Received', right: true },
+    { key: 'net', name: 'Net', right: true }, { key: 'in', name: 'In', right: true }, { key: 'out', name: 'Out', right: true },
+  ] as const;
+
+  /** Every league of the part of the world; sorted here, since there are only a few hundred. */
+  private readonly leagueRows = signal<TransferLeagueTotals[]>([]);
+  protected readonly lsort = signal<{ key: string; asc: boolean }>({ key: 'spent', asc: false });
+  protected readonly leagues = computed(() => {
+    const { key, asc } = this.lsort();
+    const value = (l: TransferLeagueTotals): number | string => key === 'name' ? l.name : (l as unknown as Record<string, number>)[key];
+    return [...this.leagueRows()].sort((a, b) => {
+      const x = value(a), y = value(b);
+      const c = typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number);
+      return asc ? c : -c;
+    });
+  });
+
+  /** The clubs: thousands of them, so the engine sorts and pages them. */
+  protected readonly clubs = signal<TransferClubsView | null>(null);
+  protected readonly cq = signal<{ sort?: string; asc?: boolean; page?: number; q?: string }>({});
+  protected readonly clubSearch = signal('');
+  private readonly clubSearchLater = debounce(() => { this.cq.update(c => ({ ...c, q: this.clubSearch().trim() || undefined, page: 1 })); void this.notify.guard(() => this.loadTab()); }, 250);
 
   /** The part of the world the numbers are about, as the screen says it. */
   protected readonly scopeName = computed(() => {
@@ -400,19 +539,19 @@ export class TransferCentrePage extends CareerPage {
   });
 
   /** 1 … 4 5 6 … 20, with 0 standing for the gaps. */
-  protected readonly pageList = computed(() => {
-    const v = this.v();
-    if (!v) return [];
+  protected readonly pageList = computed(() => { const v = this.v(); return v ? this.pagesOf(v.page, v.pages) : []; });
+
+  protected pagesOf(page: number, pages: number) {
     const out: number[] = [];
     let prev = 0;
-    for (let p = 1; p <= v.pages; p++) {
-      if (p !== 1 && p !== v.pages && Math.abs(p - v.page) > 1) continue;
+    for (let p = 1; p <= pages; p++) {
+      if (p !== 1 && p !== pages && Math.abs(p - page) > 1) continue;
       if (p - prev > 1) out.push(0);
       out.push(p);
       prev = p;
     }
     return out;
-  });
+  }
 
   private readonly searchLater = debounce(() => this.set({ q: this.search().trim() || undefined }), 250);
 
@@ -421,10 +560,67 @@ export class TransferCentrePage extends CareerPage {
     this.v.set(v);
     // the window it opened on is the one the next question is about
     if (!this.q().period) this.q.update(q => ({ ...q, period: v.period }));
+    await this.loadTab();
+  }
+
+  /** Leagues and Clubs are asked for only while they are open. */
+  private async loadTab() {
+    const { period, confederation, country, league } = this.q();
+    if (this.tab() === 1) {
+      this.leagueRows.set((await this.api.transferLeagues({ period, confederation, country })).leagues);
+    } else if (this.tab() === 2) {
+      const c = this.cq();
+      this.clubs.set(await this.api.transferClubs({ period, confederation, country, league, q: c.q, sort: c.sort, asc: c.asc, page: c.page }));
+    }
+  }
+
+  protected override selectTab(i: number) {
+    super.selectTab(i);
+    void this.notify.guard(() => this.loadTab());
+  }
+
+  protected sortLeagues(key: string) {
+    const s = this.lsort();
+    this.lsort.set({ key, asc: s.key === key ? !s.asc : key === 'name' || key === 'net' });
+  }
+
+  protected sortClubs(key: string) {
+    const c = this.cq();
+    // net starts at the biggest spenders: the most money gone the other way
+    const asc = (c.sort ?? 'spent') === key ? !c.asc : key === 'name' || key === 'net';
+    this.cq.set({ ...c, sort: key, asc, page: 1 });
+    void this.notify.guard(() => this.loadTab());
+  }
+
+  protected clubPage(page: number) {
+    this.cq.update(c => ({ ...c, page }));
+    void this.notify.guard(() => this.loadTab());
+  }
+
+  protected typedClub(text: string) {
+    this.clubSearch.set(text);
+    this.clubSearchLater();
+  }
+
+  protected openDeal(d: TransferDeal) {
+    openTransferDetail(this.dialog, { kind: 'deal', deal: d }, this.v()?.period ?? '');
+  }
+
+  protected openLeague(id: number, name: string) {
+    openTransferDetail(this.dialog, { kind: 'league', id, name }, this.v()?.period ?? '');
+  }
+
+  protected openClub(c: TransferSide) {
+    openTransferDetail(this.dialog, { kind: 'club', id: c.id, name: c.name }, this.v()?.period ?? '');
+  }
+
+  protected signed(v: number) {
+    return v === 0 ? '€0' : (v < 0 ? '−' : '+') + bigMoney(Math.abs(v));
   }
 
   protected set(patch: Partial<TransferCentreQuery>) {
     this.q.update(q => ({ ...q, ...patch, page: 'page' in patch ? patch.page : 1 }));
+    this.cq.update(c => ({ ...c, page: 1 }));
     if ('q' in patch && !patch.q) this.search.set('');
     void this.notify.guard(() => this.load());
   }
@@ -450,14 +646,6 @@ export class TransferCentrePage extends CareerPage {
     this.set({ page });
   }
 
-  /** €138m, €42.5m, €850k — the fee as a headline says it. */
-  protected big(v: number) {
-    if (v >= 1_000_000_000) return `€${(v / 1_000_000_000).toFixed(2)}bn`;
-    if (v >= 100_000_000) return `€${Math.round(v / 1_000_000)}m`;
-    return money(v) || '€0';
-  }
-
-  protected short(iso: string) {
-    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  }
+  protected readonly big = bigMoney;
+  protected readonly short = shortDay;
 }

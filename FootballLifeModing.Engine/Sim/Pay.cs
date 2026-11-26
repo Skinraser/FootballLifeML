@@ -1,0 +1,57 @@
+namespace FootballLifeModing.Engine.Sim;
+
+/// <summary>
+/// What a club pays (docs/economy.md, the wage floor): its league's pay scale on the going rate,
+/// and the least it pays any senior player.
+///
+/// The going rate follows a man's value alone, and a reserve worth a few thousand euros came out
+/// at €15–50 a week — at a Premier League club as much as in a Georgian one. Professional leagues
+/// do not pay that: France sets the least a first professional contract may pay at €2,800 a month
+/// in Ligue 1, €2,170 in Ligue 2 and €1,680 in National (LFP charter, 2024-25), Argentina's basic
+/// wages are €120–250 a week across its professional divisions, and the A-League's minimum is
+/// about €600 a week. Those minimums hardly move between divisions — they are agreed, not paid by
+/// the market — so the curve here is flat: a league's base comes from what its first elevens are
+/// paid, at a small power, fitted to the French figures. Where football is part-time the base
+/// can't be more than a fifth of what a first-eleven man earns, so a semi-professional league
+/// still pays semi-professional money. A club pays its league's base, a little more or less as
+/// its own first eleven is paid more or less than the league's; and a man is paid between 70%
+/// and all of it as his value comes up to his league's typical player's.
+/// </summary>
+public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0)
+{
+    /// <summary>A club whose league can pay the going rate in full, and that has no floor yet.</summary>
+    public static readonly Pay Full = new(1.0);
+
+    public static implicit operator Pay(double scale) => new(scale);
+
+    /// <summary>The least the club pays a senior player of this value.</summary>
+    public long Floor(long value) => Base <= 0 ? 0 : Economy.Round(Base * Spread(value, Typical));
+
+    /// <summary>A league's base where its first elevens' median wage is <see cref="AnchorEleven"/>: Ligue 1's minimum.</summary>
+    public const double AnchorBase = 650;
+    /// <summary>Ligue 1's median first-eleven wage as the career starts.</summary>
+    public const double AnchorEleven = 46_000;
+    /// <summary>How fast the base follows what the first elevens are paid: barely, as real minimums do.</summary>
+    public const double Curve = 0.16;
+    /// <summary>The most of a first-eleven man's wage the base can be: where football is part-time, part-time money.</summary>
+    public const double MostOfEleven = 0.2;
+    /// <summary>How much a club's own pay moves its floor from its league's.</summary>
+    public const double ClubTilt = 0.3;
+    /// <summary>The share of the base a man of next to no value is paid.</summary>
+    public const double Least = 0.7;
+    /// <summary>How fast a man's share of the base climbs with his value.</summary>
+    public const double ValueCurve = 0.2;
+
+    /// <summary>A league's base, from the median wage of its clubs' first elevens.</summary>
+    public static double LeagueBase(double elevenMedian) =>
+        elevenMedian <= 0 ? 0 : Math.Min(AnchorBase * Math.Pow(elevenMedian / AnchorEleven, Curve), MostOfEleven * elevenMedian);
+
+    /// <summary>A club's base: its league's, tilted by how its first eleven is paid against the league's.</summary>
+    public static double ClubBase(double leagueBase, double clubEleven, double leagueEleven) =>
+        leagueBase <= 0 || clubEleven <= 0 || leagueEleven <= 0 ? 0
+            : Math.Min(leagueBase * Math.Pow(clubEleven / leagueEleven, ClubTilt), MostOfEleven * clubEleven);
+
+    /// <summary>A man's share of the base: <see cref="Least"/> for one of no value, all of it from his league's typical player up.</summary>
+    public static double Spread(long value, long typical) =>
+        typical <= 0 ? 1.0 : Math.Clamp(Math.Pow(Math.Max(1, value) / (double)typical, ValueCurve), Least, 1.0);
+}

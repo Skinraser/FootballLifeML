@@ -1,7 +1,9 @@
 # Transfer Centre
 
 Status: 2026-11-26. Code: `FootballLifeModing.Engine/CareerGame.TransferCentre.cs`,
-`FootballLifeModing.Ui/career/app/pages/transfer-centre.ts`. Endpoint: `GET /api/career/transfer-centre`.
+`FootballLifeModing.Ui/career/app/pages/transfer-centre.ts`, `FootballLifeModing.Ui/career/app/shared/transfer-detail.ts`.
+Endpoints: `GET /api/career/transfer-centre`, `/transfer-centre/leagues`, `/transfer-centre/clubs`,
+`/transfer-centre/leagues/{id}`, `/transfer-centre/clubs/{id}`.
 Tests: `FootballLifeModing.Tests/TransferCentreTests.cs`. Mockup: `docs/mockups/transfers-centre.html`.
 
 Every move in the world in one window, on one screen. It is the first page of the **Transfers**
@@ -10,19 +12,55 @@ between jobs: it is about the world, not your club.
 
 ## What is on it
 
+Three pages, switched with the tabs under the totals (or LT / RT): **Deals**, **Leagues** and
+**Clubs**. The header, the totals and the part of the world you picked stay the same on all three.
+
+### Deals
+
 | | |
 |---|---|
 | **Header** | Whether a window is open and how many days it has left, and the window you are looking at. |
 | **Totals strip** | Spent, deals done (with loans and free moves counted apart), the average fee and the biggest fee of the window. They follow the part of the world you pick. |
 | **Headline deals** | The five biggest fees of that part of the world: one large card and four small ones, with the clubs' crests. Clicking one opens the player's card. |
 | **Filters** | World or one confederation (each with its number of deals), then a country, then one of its leagues. Then the kind of move, the line he plays in (GK / DEF / MID / ATT), a search on player or club, and your own club. Each filter in use is a chip that removes it. |
-| **Table** | Sortable on date, player, either club and fee; 25 deals a page. Your club's deals are marked. Clicking a row opens the player's card in the right-hand column. |
-| **Side panels** | Spending by league, the clubs that spent or took in the most, and how the deals split between transfers, loans and free moves. |
+| **Table** | Sortable on date, player, either club and fee; 25 deals a page. Your club's deals are marked. Clicking a row opens the deal. |
+| **Side panels** | Spending by league and the clubs that spent or took in the most (each opens its league or club, and **See all** opens its page), and how the deals split between transfers, loans and free moves. |
+
+### Leagues
+
+Every league of the part of the world with its clubs' business: spent, received, net, players in
+and out, and its biggest buy. Sorted on any column; there are only a few hundred, so the screen
+sorts them itself.
+
+### Clubs
+
+Every club of the part of the world, the biggest spender first, with the same columns. There are
+thousands, so the engine sorts and pages them, 25 a page, and a search finds a club by name.
+Sorting on net starts at the biggest spenders.
+
+## Popups
+
+A deal, a league or a club opens in one popup, and anything in it opens in the same popup, with
+**Back** to return:
+
+| | |
+|---|---|
+| **A deal** | The fee, the date, the kind of move and its tags, both clubs (each opens), and the player's card with its actions: make an offer, shortlist, scout. |
+| **A league** | Its totals, its ten biggest buys and ten biggest sales (each opens), and every club of it with its totals (each opens). |
+| **A club** | Its totals, its league (opens), and every player in and out (each opens). A club that did nothing in the window still opens, empty. |
+
+Net is what a club or league took in less what it paid: below zero is money spent.
 
 The confederation, country and league are the **part of the world**: they decide the totals, the
 headline deals, the side panels and the table. The kind of move, the line, the search and your club
 only narrow the table, so the headline deals stay the window's biggest even when you are looking
 for goalkeepers.
+
+## The Transfers page
+
+Because the Transfer Centre has every deal, yours included ("My club"), the Transfers page lost its
+**History** tab. Its **Search** no longer opens on the world's best 300 players either: it lists
+nobody until you type a name or set a filter (the Search button still lists everyone if pressed).
 
 ## What counts as a deal
 

@@ -64,14 +64,36 @@ public class FinanceTests
     [Fact]
     public void A_wage_budget_is_what_a_club_earns_and_has_saved_and_not_what_it_already_pays()
     {
-        // €52m a season of income: a club may spend a little over half of it a week on wages
+        // €52m a season of income: a club may spend 62% of it on wages, a fifty-second a week
         var plain = ClubFinance.WageBudget(income: 52_000_000, balance: 0);
-        Assert.Equal(550_000, plain);
+        Assert.Equal(620_000, plain);
         // money in the bank lets it pay a little more, and debt makes it pay less
         Assert.True(ClubFinance.WageBudget(income: 52_000_000, balance: 100_000_000) > plain);
         Assert.True(ClubFinance.WageBudget(income: 52_000_000, balance: -20_000_000) < plain);
         // and a club deep in the red has nothing to pay new wages with at all
         Assert.Equal(0, ClubFinance.WageBudget(income: 1_000_000, balance: -10_000_000));
+    }
+
+    [Fact]
+    public void A_professional_league_pays_its_reserves_a_professional_wage()
+    {
+        // fitted to France's minimums for a first professional contract, about €650 a week in
+        // Ligue 1, €500 in Ligue 2 and €390 in National
+        Assert.InRange(Pay.LeagueBase(46_000), 640, 660);
+        Assert.InRange(Pay.LeagueBase(7_400), 450, 520);
+        Assert.InRange(Pay.LeagueBase(1_800), 340, 400);
+        // where a first-eleven man earns €300 a week football is part-time, and so is the floor
+        Assert.Equal(60, Pay.LeagueBase(300), 3);
+        // a club paying its eleven more than its league pays its reserves more too
+        Assert.True(Pay.ClubBase(650, 100_000, 46_000) > Pay.ClubBase(650, 20_000, 46_000));
+        // a man of no value is paid 70% of the floor, one at his league's typical value all of it
+        Assert.Equal(0.7, Pay.Spread(1, 500_000), 3);
+        Assert.Equal(1.0, Pay.Spread(2_000_000, 500_000), 3);
+        // and that is what a reserve worth next to nothing is paid, where the going rate would be a few euros
+        var pay = new Pay(0.8, 600, 500_000);
+        Assert.Equal(420, Contracts.Wage(2_000, SquadStatus.Backup, pay));
+        // while a regular well above the floor is paid the going rate, as before
+        Assert.Equal(Contracts.Wage(5_000_000, SquadStatus.Regular, 0.8), Contracts.Wage(5_000_000, SquadStatus.Regular, pay));
     }
 
     [Fact]

@@ -55,7 +55,7 @@ public sealed partial class CareerGame
     /// </summary>
     /// <param name="months">How long a free agent has been without a club (<see cref="MonthsFree"/>); 0 for a man with one.</param>
     /// <param name="scale">What the buying club's league can afford (<see cref="PayScale"/>).</param>
-    static long WageOffered(long value, string status, long paid, long room, int age, int months, double scale)
+    static long WageOffered(long value, string status, long paid, long room, int age, int months, Pay scale)
     {
         var asks = Contracts.Demand(value, status, paid, staying: false, age, months, scale: scale);
         return asks <= room ? asks : Math.Max(Economy.Round(Contracts.Wage(value, status, scale) * Contracts.Unsigned(months)), room);

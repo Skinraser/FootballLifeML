@@ -44,8 +44,10 @@ public class WorldGrowthTests
         Assert.True(young > 0, $"the young abroad changed by {young:0.00}");
         Assert.True(old < 0, $"the old abroad changed by {old:0.00}");
 
-        // and by the summer some of the oldest of them have stopped
-        PlayTo(game, clubs[0], $"{Season + 1}-07-05");
+        // and within two summers some of the oldest of them have stopped. One summer was enough
+        // while a club let its last old reserve go to make room on its wage bill; with budgets
+        // that pay a professional's floor it may keep him another year (Sim.Pay)
+        PlayTo(game, clubs[0], $"{Season + 2}-07-05");
         var retired = db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player_growth WHERE retired = 1 AND player_id IN @ids",
             new { ids = before.Where(p => Age(p) >= 34).Select(p => p.Id).ToList() });
         Assert.True(retired > 0, "nobody abroad retired");

@@ -188,6 +188,14 @@ static class CareerEndpoints
                 string? line, string? q, bool? mine, string? sort, bool? asc, int? page) =>
             Run(w, c => c.TransferCentre(new TransferCentreQuery(period, confederation, country, league, type, line, q,
                 mine ?? false, sort, asc ?? false, page ?? 1))));
+        g.MapGet("/transfer-centre/leagues", (World w, string? period, string? confederation, long? country) =>
+            Run(w, c => c.TransferLeagues(new TransferCentreQuery(period, confederation, country))));
+        g.MapGet("/transfer-centre/clubs", (World w, string? period, string? confederation, long? country, long? league,
+                string? q, string? sort, bool? asc, int? page) =>
+            Run(w, c => c.TransferClubs(new TransferCentreQuery(period, confederation, country, league, Search: q,
+                Sort: sort, Ascending: asc ?? false, Page: page ?? 1))));
+        g.MapGet("/transfer-centre/leagues/{id:long}", (World w, long id, string? period) => Run(w, c => c.TransferLeague(id, period)));
+        g.MapGet("/transfer-centre/clubs/{id:long}", (World w, long id, string? period) => Run(w, c => c.TransferClub(id, period)));
         // the players you have put up for sale, and what you want for them (docs/selling.md)
         g.MapGet("/selling", (World w) => Run(w, c => c.Selling()));
         g.MapPost("/selling/{playerId:long}", (World w, long playerId, ListRequest r) =>

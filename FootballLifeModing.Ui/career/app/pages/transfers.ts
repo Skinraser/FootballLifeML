@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Column, DataList } from '@ui/shared/data-list';
 import { debounce } from '@ui/shared/debounce';
 import { POSITIONS, money } from '../core/format';
-import { Finances, Listed, LoanAskingView, LoanRequest, LoanView, LoansView, OfferView, TransferRecord, TransferTarget } from '../core/models';
+import { Finances, Listed, LoanAskingView, LoanRequest, LoanView, LoansView, OfferView, TransferTarget } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
@@ -69,7 +69,7 @@ const LINES: { chip: string; of: string[] }[] = [
 
         <div class="split" [class.searching]="tab() === 0">
           @if (tab() === 0) {
-            <form class="panel filters" aria-label="Filters" (submit)="$event.preventDefault(); search()">
+            <form class="panel filters" aria-label="Filters" (submit)="$event.preventDefault(); search(true, true)">
               <span class="label">Find players</span>
               <label class="fl">Name
                 <input class="in" type="search" placeholder="Any player" data-search [(ngModel)]="text" name="text" (ngModelChange)="searchSoon()" />
@@ -104,21 +104,17 @@ const LINES: { chip: string; of: string[] }[] = [
             @switch (tab()) {
               @case (0) {
                 <app-data-list [items]="results()" [columns]="columns" [idOf]="idOf" [selectedId]="selected()"
-                               (select)="selected.set($event.id)" (open)="selected.set($event.id)" emptyText="Nobody matches." />
+                               (select)="selected.set($event.id)" (open)="selected.set($event.id)" [emptyText]="asked() ? 'Nobody matches.' : 'Type a name or set a filter to look around the world. The deals already done are on the Transfer Centre.'" />
               }
               @case (1) {
                 <app-data-list [items]="shortlist()" [columns]="columns" [idOf]="idOf" [selectedId]="selected()"
                                (select)="selected.set($event.id)" (open)="selected.set($event.id)" emptyText="Shortlist players from their card." />
               }
               @case (2) {
-                <app-data-list [items]="history()" [columns]="historyColumns" [idOf]="recordId" [selectedId]="null"
-                               (select)="selected.set($event.playerId)" (open)="selected.set($event.playerId)" emptyText="No transfers yet." />
-              }
-              @case (3) {
                 <app-data-list [items]="offers()" [columns]="offerColumns" [idOf]="offerId" [selectedId]="offer()?.id ?? null"
                                (select)="pickOffer($event)" (open)="pickOffer($event)" emptyText="No open bids. Other clubs bid during the transfer windows." />
               }
-              @case (4) {
+              @case (3) {
                 <div class="panel-head">
                   <h2 class="title">For sale<span class="sub">what you want for them</span></h2>
                   <span class="spacer"></span>
@@ -153,7 +149,7 @@ const LINES: { chip: string; of: string[] }[] = [
                     one who is not.</p>
                 }
               }
-              @case (5) {
+              @case (4) {
                 <div class="panel-head">
                   <h2 class="title">Loans<span class="sub">to the end of the season</span></h2>
                   <span class="spacer"></span>
@@ -220,7 +216,7 @@ const LINES: { chip: string; of: string[] }[] = [
           </section>
 
           <section class="panel scroll">
-            @if (tab() === 3 && offer(); as o) {
+            @if (tab() === 2 && offer(); as o) {
               <div class="bid">
                 <span class="label">Bid received</span>
                 <b>{{ o.buyer }} offer {{ money(o.fee) }} for {{ o.player }}</b>
@@ -360,7 +356,8 @@ export class TransfersPage extends CareerPage {
   /** ?tab=offers opens the bids. */
   readonly tabName = input<string | undefined>(undefined, { alias: 'tab' });
 
-  protected override readonly tabs = ['Search', 'Shortlist', 'History', 'Bids', 'Selling', 'Loans'];
+  // no History: every deal, yours and the world's, is on the Transfer Centre (docs/transfer-centre.md)
+  protected override readonly tabs = ['Search', 'Shortlist', 'Bids', 'Selling', 'Loans'];
   protected override readonly hints = 'A Open · Y Search · X Accept a bid or agree a loan';
   protected readonly money = money;
   protected readonly lines = LINES;
@@ -370,7 +367,6 @@ export class TransfersPage extends CareerPage {
   protected readonly positions = POSITIONS;
   protected readonly results = signal<TransferTarget[]>([]);
   protected readonly shortlist = signal<TransferTarget[]>([]);
-  protected readonly history = signal<TransferRecord[]>([]);
   protected readonly selected = signal<number | null>(null);
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
   protected readonly selling = signal<Listed[]>([]);
@@ -379,7 +375,7 @@ export class TransfersPage extends CareerPage {
   protected readonly line = signal<number | null>(null);
 
   protected readonly counts = computed(() => [
-    this.results().length, this.shortlist().length, this.history().length, this.offers().length,
+    this.results().length, this.shortlist().length, this.offers().length,
     this.selling().length,
     this.loans().out.length + this.loans().in.length + this.asking().requests.length,
   ]);
@@ -410,10 +406,9 @@ export class TransfersPage extends CareerPage {
   protected text = '';
   protected position: number | null = null;
   protected maxAge: number | null = null;
-  protected minLevel: number | null = 65;
+  protected minLevel: number | null = null;
   protected maxValue: number | null = null;
   protected readonly idOf = (t: TransferTarget) => t.id;
-  protected readonly recordId = (t: TransferRecord) => t.id;
   protected readonly searchSoon = debounce(() => void this.search(), 300);
 
   protected readonly columns: Column<TransferTarget>[] = [
@@ -430,14 +425,6 @@ export class TransfersPage extends CareerPage {
     { label: '★', value: t => t.shortlisted, width: '34px', align: 'center', kind: 'check' },
   ];
 
-  protected readonly historyColumns: Column<TransferRecord>[] = [
-    { label: 'Date', value: t => t.date, width: '110px', kind: 'muted' },
-    { label: 'Player', value: t => t.player, kind: 'strong' },
-    { label: 'From', value: t => t.from ?? 'Free', kind: 'muted' },
-    { label: 'To', value: t => t.to ?? 'Released', kind: 'muted' },
-    { label: 'Fee', value: t => money(t.fee), width: '82px', align: 'end' },
-  ];
-
   protected readonly offerColumns: Column<OfferView>[] = [
     { label: 'Player', value: o => o.player, kind: 'strong' },
     { label: 'Bidder', value: o => o.buyer, kind: 'muted' },
@@ -447,6 +434,11 @@ export class TransfersPage extends CareerPage {
   ];
 
   private opened = false;
+
+  /** Whether the search has anything to go on: a name or any filter. */
+  protected asked() {
+    return !!this.text.trim() || this.line() !== null || this.position !== null || !!this.maxAge || !!this.minLevel || !!this.maxValue;
+  }
 
   /** The line chips are a shorthand for the position list: picking one clears the exact position. */
   protected setLine(i: number | null) {
@@ -460,19 +452,18 @@ export class TransfersPage extends CareerPage {
     if (!this.opened) {
       this.opened = true;
       if (p) this.selected.set(p);
-      if (this.tabName() === 'offers') this.tab.set(3);
+      if (this.tabName() === 'offers') this.tab.set(2);
     }
     await Promise.all([this.search(false), this.loadLists()]);
     this.cardVersion.update(v => v + 1);
   }
 
   private async loadLists() {
-    const [shortlist, history, offers, loans, home, selling, asking] = await Promise.all([
-      this.api.shortlist(), this.api.transfers(), this.api.offers(), this.api.loans(), this.api.home(),
+    const [shortlist, offers, loans, home, selling, asking] = await Promise.all([
+      this.api.shortlist(), this.api.offers(), this.api.loans(), this.api.home(),
       this.api.selling(), this.api.loanAsking(),
     ]);
     this.shortlist.set(shortlist);
-    this.history.set(history);
     this.offers.set(offers);
     this.loans.set(loans);
     this.selling.set(selling.listed);
@@ -480,7 +471,7 @@ export class TransfersPage extends CareerPage {
     this.purse.set(home.finances);
     const open = offers.find(o => o.id === this.offer()?.id) ?? offers.find(o => o.playerId === this.selected()) ?? offers[0] ?? null;
     this.offer.set(open);
-    if (open && this.tab() === 3) this.selected.set(open.playerId);
+    if (open && this.tab() === 2) this.selected.set(open.playerId);
   }
 
   /** Puts a player up for sale, or changes what you are asking for him. */
@@ -555,7 +546,14 @@ export class TransfersPage extends CareerPage {
    * no longer lists, so the card on the right is always one of the results on the left; a reload
    * of the page keeps whoever was open, which may be a player from a message.
    */
-  protected async search(fresh = true) {
+  protected async search(fresh = true, anyway = false) {
+    // nothing asked, nothing listed: the screen used to open on the world's best 300, which is
+    // the Transfer Centre's job now. The Search button still lists everyone if you press it.
+    if (!anyway && !this.asked()) {
+      this.results.set([]);
+      if (fresh && this.tab() === 0) this.selected.set(null);
+      return;
+    }
     await this.notify.guard(async () => {
       const list = await this.api.search({
         text: this.text, position: this.position, maxAge: this.maxAge || null, minLevel: this.minLevel || null,
@@ -654,13 +652,13 @@ export class TransfersPage extends CareerPage {
 
   protected override primary() {
     const o = this.offer();
-    if (this.tab() === 3 && o) void this.accept(o);
+    if (this.tab() === 2 && o) void this.accept(o);
     if (this.tab() === 4) void this.loanDeal();
   }
 
   protected override selectTab(i: number) {
     super.selectTab(i);
-    if (i === 3 && this.offer()) this.selected.set(this.offer()!.playerId);
+    if (i === 2 && this.offer()) this.selected.set(this.offer()!.playerId);
   }
 
   protected async changed() {

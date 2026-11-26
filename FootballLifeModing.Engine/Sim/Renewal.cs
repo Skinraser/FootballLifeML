@@ -83,7 +83,7 @@ public static class Renewal
     /// haggle over your own players' wages (docs/negotiation.md), at about half the weight, because
     /// here nobody is haggling: it is his first word.
     /// </summary>
-    public static long Demand(Personality who, long value, string status, long currentWage, int age, bool star = false, double scale = 1.0) =>
+    public static long Demand(Personality who, long value, string status, long currentWage, int age, bool star = false, Pay? scale = null) =>
         Economy.Round(Contracts.Demand(value, status, currentWage, staying: true, age, star: star, scale: scale)
                       * (1 + 0.08 * (who.Ambition - 10.5) / 9.5 - 0.12 * (who.Loyalty - 10.5) / 9.5));
 

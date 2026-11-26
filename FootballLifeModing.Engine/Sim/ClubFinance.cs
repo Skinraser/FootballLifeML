@@ -70,8 +70,11 @@ public static class ClubFinance
 
     /// <summary>A season's operating costs, beside the wages and what they drag with them.</summary>
     public static long Operating(long income) => Economy.Round(income * OperatingShare(income));
-    /// <summary>How much of a season's income may go on wages.</summary>
-    public const double WageShare = 0.55;
+    /// <summary>
+    /// How much of a season's income may go on wages: a little above what a league pays at its
+    /// going rate (CareerGame.WageTarget, 55%), so a club paying it has room to sign somebody.
+    /// </summary>
+    public const double WageShare = 0.62;
     /// <summary>How much of a season's income may go on fees.</summary>
     public const double TransferShare = 0.15;
     /// <summary>How much of the money already in the bank may go on fees.</summary>

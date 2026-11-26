@@ -96,3 +96,16 @@ const STATUSES: Record<string, string> = { key: 'key', regular: 'first-team', ro
 export function status(s: string | null | undefined): string {
   return s ? STATUSES[s] ?? s : '';
 }
+
+/** A fee as a headline says it: €1.24bn, €138m, €42.5m, €850k. */
+export function bigMoney(v: number): string {
+  const a = Math.abs(v);
+  if (a >= 1_000_000_000) return `€${(v / 1_000_000_000).toFixed(2)}bn`;
+  if (a >= 100_000_000) return `€${Math.round(v / 1_000_000)}m`;
+  return money(v) || '€0';
+}
+
+/** 2026-08-15 → 15 Aug */
+export function shortDay(iso: string): string {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}

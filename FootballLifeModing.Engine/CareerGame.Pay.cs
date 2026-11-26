@@ -18,25 +18,33 @@ public sealed partial class CareerGame
     /// <summary>
     /// What a league's clubs spend on wages, as a share of what they earn, when they pay the going
     /// rate in full. Above it the league pays less than the going rate. It sits under the share a
-    /// wage budget allows (ClubFinance.WageShare, 55%), so a club paying its league's rate has room
-    /// to sign somebody; at 60% the typical club started the season over its own budget. Real clubs
-    /// spend 50 to 75% of their turnover on wages, and with the costs a wage bill brings (35% of it)
-    /// and the club's own (5 to 20% of income) little more than half is what pays its way.
+    /// wage budget allows (ClubFinance.WageShare, 62%), so a club paying its league's rate has room
+    /// to sign somebody; when the two were 60% and 55% the typical club started the season over its
+    /// own budget. Real clubs spend 50 to 75% of their turnover on wages; with the costs a wage bill
+    /// brings (35% of it) and the club's own (5 to 20% of income) 55% leaves a typical club 10 to
+    /// 15% of what it earns for fees and savings. It was 50% until reserves were given a floor
+    /// (Sim.Pay), which the league pays out of the same money.
     /// </summary>
-    const double WageTarget = 0.5;
+    const double WageTarget = 0.55;
 
-    Dictionary<long, double>? _payScales;
+    Dictionary<long, Pay>? _payScales;
 
     /// <summary>
-    /// What a club's league can afford of the going wage: 1 where money is no object, less in a
-    /// poorer league. A club in no league, or one the season's money has not reached, pays in full.
+    /// What a club's league can afford of the going wage — 1 where money is no object, less in a
+    /// poorer league — and the least the club pays a senior player (Sim.Pay). A club in no league,
+    /// or one the season's money has not reached, pays in full and has no floor.
     /// </summary>
-    internal double PayScale(long club)
+    internal Pay PayScale(long club)
     {
-        _payScales ??= _conn.Rows<(long Club, double Scale)>("""
-                SELECT c.id, s.scale FROM club c JOIN career_pay_scale s ON s.competition_id = c.competition_id
-                """).ToDictionary(x => x.Club, x => x.Scale);
-        return _payScales.GetValueOrDefault(club, 1.0);
+        if (_payScales == null)
+        {
+            var floors = _conn.Rows<(long Club, long Base, long Typical)>("SELECT club_id, base, typical FROM career_pay_floor")
+                .ToDictionary(x => x.Club, x => (x.Base, x.Typical));
+            _payScales = _conn.Rows<(long Club, double Scale)>("""
+                    SELECT c.id, s.scale FROM club c JOIN career_pay_scale s ON s.competition_id = c.competition_id
+                    """).ToDictionary(x => x.Club, x => floors.TryGetValue(x.Club, out var f) ? new Pay(x.Scale, f.Base, f.Typical) : new Pay(x.Scale));
+        }
+        return _payScales.GetValueOrDefault(club, Pay.Full);
     }
 
     /// <summary>
@@ -45,12 +53,13 @@ public sealed partial class CareerGame
     /// sponsors, the merit money and what the owners put in — against what their men would cost at
     /// the going rate, each on a contract for his place in the squad.
     /// </summary>
-    void PlanPayScales(Dictionary<long, long> worth, Dictionary<long, List<(long Player, long Wage)>> natural,
+    void PlanPayScales(Dictionary<long, long> worth, Dictionary<long, List<(long Player, long Wage, long Value)>> natural,
                        Dictionary<long, long> league, Dictionary<long, int> tiers, Dictionary<long, long> pulls,
                        Dictionary<long, long?> nations, Dictionary<long, string?> codes, HashSet<long> topFlights,
                        Dictionary<long, long> earned)
     {
         var scales = new List<object>();
+        var floors = new List<object>();
         foreach (var clubs in worth.Keys.GroupBy(c => league[c]))
         {
             var competition = clubs.Key;
@@ -69,16 +78,50 @@ public sealed partial class CareerGame
                     var football = ClubFinance.Of(worth[club], tier, pull > 0 ? pull : worth[club]);
                     income += football.Total + football.Tv * ClubFinance.PrizeOfTv + backing;
                 }
-                bill += natural.TryGetValue(club, out var men) ? men.Sum(m => m.Wage) : 0;
+                bill += natural.TryGetValue(club, out var squad) ? squad.Sum(m => m.Wage) : 0;
             }
             // however little that is: a semi-professional league pays semi-professional wages
-            var scale = bill <= 0 || income <= 0 ? 1.0 : Math.Min(1.0, WageTarget * income / (bill * 52));
+            var going = bill <= 0 || income <= 0 ? 1.0 : Math.Min(1.0, WageTarget * income / (bill * 52));
+
+            // the least each club pays (Sim.Pay): from what the league's first elevens and the
+            // club's own would be paid at the going rate the league can afford
+            var men = clubs.Where(natural.ContainsKey).ToDictionary(c => c, c => natural[c]);
+            var elevens = men.ToDictionary(c => c.Key, c => Median(c.Value.Take(11).Select(m => m.Wage * going)));
+            var leagueEleven = Median(men.Values.SelectMany(m => m.Take(11)).Select(m => m.Wage * going));
+            var typical = (long)Median(men.Values.SelectMany(m => m).Select(m => (double)m.Value));
+            var leagueBase = Pay.LeagueBase(leagueEleven);
+            var bases = men.ToDictionary(c => c.Key, c => Pay.ClubBase(leagueBase, elevens[c.Key], leagueEleven));
+
+            // the floor is paid out of the same money as everything else, so the league's scale is
+            // worked out with it: what lifts a reserve comes off the going rate above him rather
+            // than out of the bank. And a league that could not pay even its floors from what it may
+            // spend on wages has its floors cut to half of that, so the going rate keeps the rest.
+            var afford = WageTarget * income / 52;
+            double Bill(double s, double cut) => men.Sum(c => c.Value.Sum(m =>
+                Math.Max(m.Wage * s, bases[c.Key] * cut * Pay.Spread(m.Value, typical))));
+            var floorBill = Bill(0, 1);
+            var cut = income <= 0 || floorBill <= 0.5 * afford ? 1.0 : 0.5 * afford / floorBill;
+            var scale = 1.0;
+            if (income > 0 && Bill(1, cut) > afford)
+            {
+                double lo = 0, hi = 1;
+                for (var i = 0; i < 30; i++)
+                {
+                    var mid = (lo + hi) / 2;
+                    if (Bill(mid, cut) > afford) hi = mid; else lo = mid;
+                }
+                scale = lo;
+            }
             scales.Add(new { competition, scale });
+            foreach (var (club, b) in bases)
+                if (b * cut >= 1) floors.Add(new { club, @base = Economy.Round(b * cut), typical });
         }
         using (var tx = _conn.BeginTransaction())
         {
             _conn.Execute("DELETE FROM career_pay_scale", transaction: tx);
             _conn.Execute("INSERT INTO career_pay_scale (competition_id, scale) VALUES (@competition, @scale)", scales, tx);
+            _conn.Execute("DELETE FROM career_pay_floor", transaction: tx);
+            _conn.Execute("INSERT INTO career_pay_floor (club_id, base, typical) VALUES (@club, @base, @typical)", floors, tx);
             tx.Commit();
         }
         _payScales = null;
@@ -97,5 +140,11 @@ public sealed partial class CareerGame
             new { club, level = me.Level }, tx);
         var age = PlayerItem.AgeAt(me.BirthDate, d);
         return Contracts.Wage(Economy.Value((int)me.Level, age), SquadStatus.Of(rank, age), PayScale(club));
+    }
+
+    static double Median(IEnumerable<double> values)
+    {
+        var sorted = values.OrderBy(v => v).ToList();
+        return sorted.Count == 0 ? 0 : sorted[sorted.Count / 2];
     }
 }

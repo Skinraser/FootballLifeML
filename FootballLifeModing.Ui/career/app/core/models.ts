@@ -1480,3 +1480,20 @@ export interface TransferCentreQuery {
   period?: string; confederation?: string; country?: number; league?: number; type?: string; line?: string;
   q?: string; mine?: boolean; sort?: string; asc?: boolean; page?: number;
 }
+/** What a club did in a window; net is what it took in less what it paid. */
+export interface TransferClubTotals {
+  club: TransferSide; spent: number; received: number; net: number; in: number; out: number; biggestBuy: TransferDeal | null;
+}
+export interface TransferLeagueTotals {
+  id: number; name: string; nationId: number; country: string; confederation: string;
+  spent: number; received: number; net: number; in: number; out: number; clubs: number; biggestBuy: TransferDeal | null;
+}
+export interface TransferLeaguesView { period: string; leagues: TransferLeagueTotals[] }
+export interface TransferClubsView { period: string; rows: TransferClubTotals[]; total: number; page: number; pages: number }
+export interface TransferLeagueDetail {
+  period: string; periodLabel: string; totals: TransferLeagueTotals;
+  buys: TransferDeal[]; sales: TransferDeal[]; clubs: TransferClubTotals[];
+}
+export interface TransferClubDetail {
+  period: string; periodLabel: string; totals: TransferClubTotals; ins: TransferDeal[]; outs: TransferDeal[];
+}

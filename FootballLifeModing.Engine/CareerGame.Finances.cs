@@ -52,7 +52,7 @@ public sealed partial class CareerGame
         // the world: a reserve on a reserve's wage. It used to be his whole going rate, reserves and
         // all, which put the wage bill of every club the career had not given contracts — most of the
         // world — at half as much again as its contracts would have been, and sank its lower divisions
-        var natural = new Dictionary<long, List<(long Player, long Wage)>>();
+        var natural = new Dictionary<long, List<(long Player, long Wage, long Value)>>();
         foreach (var club in rows.GroupBy(r => r.Club))
         {
             var rank = 0;
@@ -61,7 +61,7 @@ public sealed partial class CareerGame
                 var age = PlayerItem.AgeAt(r.BirthDate, at);
                 var value = Economy.Value((int)r.Level, age);
                 worth[r.Club] = worth.GetValueOrDefault(r.Club) + value;
-                (natural.TryGetValue(r.Club, out var list) ? list : natural[r.Club] = []).Add((r.Player, Contracts.Wage(value, SquadStatus.Of(rank++, age))));
+                (natural.TryGetValue(r.Club, out var list) ? list : natural[r.Club] = []).Add((r.Player, Contracts.Wage(value, SquadStatus.Of(rank++, age)), value));
                 league[r.Club] = r.Competition;
                 (levels.TryGetValue(r.Club, out var had) ? had : levels[r.Club] = []).Add((int)r.Level);
             }
@@ -77,8 +77,9 @@ public sealed partial class CareerGame
         PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, Earned());
         foreach (var (club, men) in natural)
         {
-            var scale = PayScale(club);
-            wages[club] = men.Sum(m => contracts.TryGetValue(m.Player, out var w) ? w : Economy.Round(m.Wage * scale));
+            var pay = PayScale(club);
+            wages[club] = men.Sum(m => contracts.TryGetValue(m.Player, out var w) ? w
+                : Math.Max(Economy.Round(m.Wage * pay.Scale), pay.Floor(m.Value)));
         }
 
         // a player on loan is in his borrowing club's squad above, so his whole wage has landed

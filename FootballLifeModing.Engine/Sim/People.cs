@@ -49,9 +49,13 @@ public static class Contracts
     /// (docs/economy.md).
     /// </summary>
     /// <param name="scale">What the paying club's league can afford against the rest of the world (CareerGame.PayScale): 1 where money is no object.</param>
-    /// There is no least wage: a part-timer in an Australian state league is paid a part-timer's money.
-    public static long Wage(long value, string status, double scale = 1.0) =>
-        Economy.Round(Economy.Wage(value) * SquadStatus.WageFactor(status) * scale);
+    /// The least is the paying club's own (<see cref="Pay"/>): a part-timer in an Australian state
+    /// league is still paid a part-timer's money, a reserve at a professional club a professional's.
+    public static long Wage(long value, string status, Pay? scale = null)
+    {
+        var pay = scale ?? Pay.Full;
+        return Math.Max(Economy.Round(Economy.Wage(value) * SquadStatus.WageFactor(status) * pay.Scale), pay.Floor(value));
+    }
 
     /// <summary>The longest contract he'll sign: older players only want short ones.</summary>
     public static int MaxYears(int age) => age >= 33 ? 1 : age >= 30 ? 3 : 5;
@@ -74,7 +78,7 @@ public static class Contracts
     /// <param name="star">A man still at the top past his prime (<see cref="Star"/>): he does not take less to stay.</param>
     /// <param name="scale">What the club he would sign for can afford (CareerGame.PayScale): the going rate there, not in the Premier League.</param>
     public static long Demand(long value, string status, long currentWage, bool staying, int age, int months = 0, bool star = false,
-                              double scale = 1.0)
+                              Pay? scale = null)
     {
         // to stay, a man in his prime asks a rise on what he has; past it he knows he is not the
         // player he was and asks to keep the top of what a man of his age keeps (PastPrime). To

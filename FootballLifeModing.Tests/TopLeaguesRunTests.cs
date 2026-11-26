@@ -301,6 +301,33 @@ public class TopLeaguesRunTests
                 report.Append($"    {g.Key,-28} {g.Count(),3} in  {g.Sum(m => m.Fee),15:N0}"
                             + $"   sold {paid.Where(m => m.From == g.Key).Sum(m => m.Fee),15:N0}\n");
 
+            // the money: clubs in debt, what the playing countries' clubs spent against what they
+            // earned in the season just kept, and what their contracts pay at the bottom
+            var debt = db.Connection.Query<(long World, long Playing)>("""
+                SELECT count(*), sum(n.game_id IN @codes) FROM career_club k JOIN club c ON c.id = k.club_id
+                JOIN competition co ON co.id = c.competition_id JOIN nation n ON n.id = co.nation_id WHERE k.balance < 0
+                """, new { codes }).Single();
+            report.Append($"\nmoney: {debt.World} clubs in the world in debt, {debt.Playing} of them in the playing countries\n");
+            var spent = db.Connection.Query<(string Nation, double Income, double Wages, double Running, double Net)>("""
+                SELECT n.name, sum(f.gate + f.tv + f.commercial + f.prize), sum(f.wages), sum(f.running), sum(f.transfers_out - f.transfers_in)
+                FROM career_club_finance f JOIN club c ON c.id = f.club_id JOIN competition co ON co.id = c.competition_id
+                JOIN nation n ON n.id = co.nation_id
+                WHERE n.game_id IN @codes AND f.season = (SELECT max(season) FROM career_club_finance)
+                GROUP BY n.name ORDER BY n.name
+                """, new { codes }).ToList();
+            foreach (var x in spent.Where(x => x.Income > 0))
+                report.Append($"  {x.Nation,-14} wages {x.Wages / x.Income,4:P0} of income, with running costs {(x.Wages + x.Running) / x.Income,4:P0}, "
+                            + $"net fees {x.Net / x.Income,5:P0}\n");
+            foreach (var l in leagues)
+            {
+                var pay = db.Connection.Query<long>("""
+                    SELECT k.wage FROM contract k JOIN club c ON c.id = k.club_id WHERE c.competition_id = @id ORDER BY k.wage
+                    """, new { id = l.Id }).ToList();
+                if (pay.Count == 0) continue;
+                long Q(double q) => pay[(int)((pay.Count - 1) * q)];
+                report.Append($"  {l.Name,-14} contracts {pay.Count,4}: least {Q(0),7:N0}  10% {Q(0.1),7:N0}  median {Q(0.5),8:N0}  under 100 {pay.Count(w => w < 100),3}\n");
+            }
+
             // the lists: who was on them, who was sold off them and at what share of what was first asked,
             // and who was let go unsold
             var listedNow = db.Connection.Query<(string Reason, long Waiting, long Count)>(

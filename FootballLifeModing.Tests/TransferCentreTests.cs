@@ -214,4 +214,74 @@ public class TransferCentreTests
             Assert.Equal(level.ToString(), rows[signing].Level);
         }
     }
+
+    [Fact]
+    public void Leagues_and_clubs_sum_what_they_paid_and_took_in()
+    {
+        var (tmp, db, clubs, farA, farB, game) = World();
+        using (tmp)
+        using (db)
+        {
+            Move(db, "2026-07-03", PlayerOf(db, farA), farA, clubs[0], 9_000_000);
+            Move(db, "2026-07-04", PlayerOf(db, clubs[1]), clubs[1], clubs[0], 4_000_000);
+            Move(db, "2026-07-05", PlayerOf(db, farB), farB, clubs[2], 1_000_000);
+            Move(db, "2026-07-06", PlayerOf(db, clubs[4]), null, farA, 0);
+
+            var leagues = game.TransferLeagues(new TransferCentreQuery()).Leagues.ToDictionary(l => l.Name);
+            var test = leagues["Test League"];
+            Assert.Equal(14_000_000, test.Spent);
+            Assert.Equal(4_000_000, test.Received);
+            Assert.Equal(-10_000_000, test.Net);
+            Assert.Equal(3, test.In);
+            var far = leagues["Far League"];
+            Assert.Equal(10_000_000, far.Net);
+            Assert.Equal(2, far.Clubs);
+            Assert.Equal(10_000_000, far.Received);
+            // the first is the one that spent most
+            Assert.Equal("Test League", game.TransferLeagues(new TransferCentreQuery()).Leagues[0].Name);
+            Assert.Equal(["Far League"], game.TransferLeagues(new TransferCentreQuery(Confederation: "CAF")).Leagues.Select(l => l.Name));
+
+            var spenders = game.TransferClubs(new TransferCentreQuery());
+            Assert.Equal(clubs[0], spenders.Rows[0].Club.Id);
+            Assert.Equal(13_000_000, spenders.Rows[0].Spent);
+            Assert.Equal(9_000_000, spenders.Rows[0].BiggestBuy?.Fee);
+            var sellers = game.TransferClubs(new TransferCentreQuery(Sort: "net", Ascending: true));
+            Assert.Equal(farA, sellers.Rows[^1].Club.Id);
+            Assert.Equal(clubs[0], sellers.Rows[0].Club.Id);
+            Assert.Equal([farB], game.TransferClubs(new TransferCentreQuery(Search: "far b")).Rows.Select(c => c.Club.Id));
+            Assert.Equal(1, game.TransferClubs(new TransferCentreQuery(PageSize: 10)).Pages);
+        }
+    }
+
+    [Fact]
+    public void A_league_and_a_club_open_on_their_biggest_deals()
+    {
+        var (tmp, db, clubs, farA, _, game) = World();
+        using (tmp)
+        using (db)
+        {
+            Move(db, "2026-07-03", PlayerOf(db, farA), farA, clubs[0], 9_000_000);
+            Move(db, "2026-07-04", PlayerOf(db, clubs[1]), clubs[1], clubs[0], 4_000_000);
+            Move(db, "2026-07-05", PlayerOf(db, clubs[0], 5), clubs[0], clubs[2], 2_000_000);
+            var league = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @club", new { club = clubs[0] });
+
+            var l = game.TransferLeague(league, null);
+            Assert.Equal("Test League", l.Totals.Name);
+            Assert.Equal([9_000_000, 4_000_000, 2_000_000], l.Buys.Select(d => d.Fee));
+            Assert.Equal([4_000_000, 2_000_000], l.Sales.Select(d => d.Fee));
+            Assert.Equal(clubs[0], l.Clubs[0].Club.Id);
+            Assert.All(l.Buys, d => Assert.NotEqual("", d.Level));
+
+            var c = game.TransferClub(clubs[0], null);
+            Assert.Equal([9_000_000, 4_000_000], c.Ins.Select(d => d.Fee));
+            Assert.Equal([2_000_000], c.Outs.Select(d => d.Fee));
+            Assert.Equal(-11_000_000, c.Totals.Net);
+
+            // a club that did nothing still opens, with nothing in it
+            var quiet = game.TransferClub(clubs[6], null);
+            Assert.Equal("Club 6", quiet.Totals.Club.Name);
+            Assert.Empty(quiet.Ins);
+            Assert.Equal(0, quiet.Totals.Spent);
+        }
+    }
 }

@@ -60,6 +60,10 @@ import {
   TransferRecord,
   TransferCentreQuery,
   TransferCentreView,
+  TransferClubDetail,
+  TransferClubsView,
+  TransferLeagueDetail,
+  TransferLeaguesView,
   TransferTarget,
   WorldCalendarView,
   WorldCompetitionView,
@@ -209,6 +213,10 @@ export class CareerApi {
   counterOffer = (id: number, fee: number) => this.post<CounterResult>(`/offers/${id}/counter`, { fee });
   transfers = () => this.get<TransferRecord[]>('/transfers');
   transferCentre = (q: TransferCentreQuery) => this.get<TransferCentreView>('/transfer-centre', { ...q });
+  transferLeagues = (q: TransferCentreQuery) => this.get<TransferLeaguesView>('/transfer-centre/leagues', { ...q });
+  transferClubs = (q: TransferCentreQuery) => this.get<TransferClubsView>('/transfer-centre/clubs', { ...q });
+  transferLeague = (id: number, period?: string) => this.get<TransferLeagueDetail>(`/transfer-centre/leagues/${id}`, { period });
+  transferClub = (id: number, period?: string) => this.get<TransferClubDetail>(`/transfer-centre/clubs/${id}`, { period });
   /** The players you have put up for sale, and what you want for them. */
   selling = () => this.get<SellingView>('/selling');
   listForTransfer = (playerId: number, asking?: number) =>
