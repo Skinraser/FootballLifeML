@@ -327,22 +327,4 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     &:hover b { color: var(--accent); }
   }
-
-  .go {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 38px;
-    padding: 0 18px;
-    border: 0;
-    border-radius: 10px;
-    cursor: pointer;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent-lip));
-    color: var(--accent-ink);
-    font: 700 13px var(--body-font);
-    box-shadow: 0 6px 16px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45);
-
-    .pad-btn { background: rgba(0, 0, 0, .18); color: var(--accent-ink); }
-    &:disabled { opacity: .6; cursor: default; }
-  }
 }

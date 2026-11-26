@@ -71,6 +71,9 @@ public sealed partial class CareerGame
         _turningClubs = null;
         try
         {
+            // first, whatever the world has gained since the career was cut from it: new leagues,
+            // clubs and players, for the countries turning now (CareerGame.WorldSync)
+            SyncWithWorld(d, calendarYear);
             Retirements(d);
             WorldRetirements(d);
             Expiries(d);

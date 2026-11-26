@@ -70,10 +70,23 @@ public class BodyStructureTests
         var uefa = all.Single(b => b.Id == "uefa");
         var unl = uefa.Competitions.Single(c => c.Id == "unl");
         // four leagues, and the top one plays its own finals
-        Assert.Equal(["unl-a", "unl-b", "unl-c", "unl-d", "unl-po-ab", "unl-po-bc", "unl-po-cd", "unl-sf", "unl-semi", "unl-f"],
+        Assert.Equal(["unl-a", "unl-b", "unl-c", "unl-d", "unl-po-ab", "unl-po-bc", "unl-sf", "unl-semi", "unl-f"],
             unl.Stages.Select(s => s.Id));
-        // every league's movement is written down, play-offs included
-        Assert.Equal(12, unl.Movements.Count);
+        // every league's movement is written down, play-offs included: UEFA's 2026-27 rules, which
+        // lead to three leagues of 18 — B and C winners up, League A's two worst fourth-placed teams
+        // down, the A/B and B/C play-offs for the rest, and all of League D up
+        Assert.Equal(8, unl.Movements.Count);
+        Assert.DoesNotContain(unl.Movements, m => m.From == "unl-b" && m.To == "unl-c");
+        Assert.Contains(unl.Movements, m => m.From == "unl-d" && m.Places.SequenceEqual([1, 4]) && m.To == "unl-c");
+        var stage = unl.Stages.ToDictionary(s => s.Id);
+        // eight in each play-off: B's runners-up against A's two worst thirds and two best fourths,
+        // and C's runners-up against B's fourth-placed teams
+        int Into(string po) => unl.Stages.Take(4).Sum(l => l.Out.Where(f => f.To == po)
+            .Sum(f => f.Best ?? f.Worst ?? l.Groups ?? 1));
+        Assert.Equal(8, Into("unl-po-ab"));
+        Assert.Equal(8, Into("unl-po-bc"));
+        Assert.Contains(stage["unl-a"].Out, f => f.To == "unl-po-ab" && f.Places.SequenceEqual([3, 3]) && f.Worst == 2);
+        Assert.Contains(stage["unl-a"].Out, f => f.To == "unl-po-ab" && f.Places.SequenceEqual([4, 4]) && f.Best == 2);
         Assert.True(unl.Tiers);
         // each league names its countries: the real 2026-27 line-ups, Russia added to League D
         Assert.Equal(55, unl.Entry.Rows.Sum(r => r.Members.Count * r.Places.Sum(p => p.Count)));

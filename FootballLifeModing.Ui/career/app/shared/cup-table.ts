@@ -5,9 +5,13 @@ import { ContStage, ContStanding } from '../core/models';
 /** What a run of places leads to, and the colour it is read in. */
 const COLOUR: Record<string, string> = {
   through: '#2dd4bf', playoff: '#60a5fa', drop: '#a78bfa', out: '#64748b',
+  promoted: '#4ade80', relegated: '#f87171', stays: '#94a3b8',
 };
-const ICON: Record<string, string> = { through: '●', playoff: '◐', drop: '▼', out: '✕' };
-interface Zone { kind: string; colour: string; icon: string; leads: string; from: number; to: number; best: number | null }
+const ICON: Record<string, string> = { through: '●', playoff: '◐', drop: '▼', out: '✕', promoted: '▲', relegated: '▼', stays: '•' };
+interface Zone {
+  kind: string; colour: string; icon: string; leads: string; from: number; to: number;
+  best: number | null; worst: number | null;
+}
 
 interface Line {
   row: ContStanding;
@@ -70,6 +74,9 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
                 <td class="club"><span class="club-in">
                   <fl-crest kind="clubs" [id]="l.row.clubId" [name]="l.row.club" />
                   <span class="name" [title]="l.row.club">{{ l.row.club }}</span>
+                  @if (nations()?.get(l.row.clubId); as n) {
+                    <fl-crest class="flag" kind="nations" [id]="n.id" [name]="n.name" [attr.title]="n.name" />
+                  }
                 </span></td>
                 <td>{{ l.row.played }}</td>
                 <td class="soft">{{ l.row.won }}</td><td class="soft">{{ l.row.drawn }}</td><td class="soft">{{ l.row.lost }}</td>
@@ -131,6 +138,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
     td.club { text-align: left; min-width: 160px; max-width: 220px; }
     .club-in { display: flex; align-items: center; gap: 10px; }
     .club-in fl-crest { --crest-size: 22px; flex: none; }
+    .club-in fl-crest.flag { --crest-size: 16px; opacity: .9; }
     td.club .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
     td.soft { color: var(--muted); }
     td.plus { color: var(--win, #2bb673); } td.minus { color: var(--loss, #ff5c6c); }
@@ -178,6 +186,11 @@ export class CupTable {
   readonly stage = input.required<ContStage>();
   /** The clubs picked out: yours, or the ones from a country you have chosen to follow. */
   readonly mine = input<readonly number[]>([]);
+  /**
+   * The country each club plays for, drawn as a flag after its name. Only a confederation's cup
+   * passes it: in a country's own cup every club is from that country, and a flag says nothing.
+   */
+  readonly nations = input<ReadonlyMap<number, { id: number; name: string }> | null>(null);
 
   /** How many places a group has; a league phase is one group of all of them. */
   private readonly size = computed(() =>
@@ -200,40 +213,60 @@ export class CupTable {
   });
 
   /**
-   * Every place of a group, and what it leads to. The competition's own rules say where some of
-   * them go; the rest are out, which no rule has to say and the table says for itself.
+   * Every rule for where a place leads, as the competition writes them. A place can have more
+   * than one: League A's fourth-placed teams split by their ranking across the groups, the best
+   * two to a play-off and the worst two down.
    */
+  private readonly given = computed<Zone[]>(() =>
+    [...(this.stage().zones ?? [])].filter(z => z.from >= 1)
+      .sort((a, b) => a.from - b.from || a.to - b.to)
+      .map(z => ({
+        kind: z.kind, colour: COLOUR[z.kind] ?? COLOUR['out'], icon: ICON[z.kind] ?? ICON['out'],
+        leads: z.leads, from: z.from, to: Math.min(Math.max(z.from, z.to), this.size()), best: z.best, worst: z.worst ?? null,
+      })));
+
+  /**
+   * A competition of leagues (the Nations League) moves teams between them; a place no rule
+   * mentions keeps its league, which is not the same thing as being out of a cup.
+   */
+  private readonly tiered = computed(() => this.given().some(z => z.kind === 'promoted' || z.kind === 'relegated'));
+
+  /** Every place of a group and what it leads to, for the key under the table. */
   private readonly zones = computed<Zone[]>(() => {
     const size = this.size();
-    const given = [...(this.stage().zones ?? [])].filter(z => z.from >= 1).sort((a, b) => a.from - b.from || a.to - b.to);
     const out: Zone[] = [];
     let at = 1;
-    for (const z of given) {
-      // a place can have two routes out — through, or the play-off for the ones who miss it. The
-      // first rule written for it is the one the table reads, so a later one over the same places
-      // is left alone rather than pushed down onto places it says nothing about.
-      if (z.from < at) continue;
-      const from = z.from;
-      const to = Math.min(Math.max(from, z.to), size);
-      if (from > to) continue;
-      if (from > at) out.push(this.plain(at, from - 1));
-      out.push({
-        kind: z.kind, colour: COLOUR[z.kind] ?? COLOUR['out'], icon: ICON[z.kind] ?? ICON['out'],
-        leads: z.leads, from, to, best: z.best,
-      });
-      at = to + 1;
+    for (const z of this.given()) {
+      if (z.from > at) out.push(this.plain(at, z.from - 1));
+      out.push(z);
+      at = Math.max(at, z.to + 1);
     }
     if (at <= size) out.push(this.plain(at, size));
     return out;
   });
 
   private plain(from: number, to: number): Zone {
-    return { kind: 'out', colour: COLOUR['out'], icon: ICON['out'], leads: 'Out', from, to, best: null };
+    return this.tiered()
+      ? { kind: 'stays', colour: COLOUR['stays'], icon: ICON['stays'], leads: `Stays in ${this.stage().name}`, from, to, best: null, worst: null }
+      : { kind: 'out', colour: COLOUR['out'], icon: ICON['out'], leads: 'Out', from, to, best: null, worst: null };
   }
 
-  private zoneAt(position: number) {
-    const zones = this.zones();
-    return zones.find(z => position >= z.from && position <= z.to) ?? zones[zones.length - 1] ?? this.plain(1, this.size());
+  /**
+   * Where one row's place leads. A rule for only the best or the worst of a place is read off the
+   * ranking of that place across the groups — points, goal difference, goals, as the engine ranks
+   * them — so each team is told its own outcome; whatever no rule takes is the plain one.
+   */
+  private zoneFor(row: ContStanding): Zone {
+    const rules = this.given().filter(z => row.position >= z.from && row.position <= z.to);
+    const ranked = rules.filter(z => z.best !== null || z.worst !== null);
+    if (ranked.length) {
+      const same = this.stage().table.filter(r => r.position === row.position)
+        .sort((a, b) => b.points - a.points || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst) || b.goalsFor - a.goalsFor);
+      const rank = same.findIndex(r => r.clubId === row.clubId);
+      const hit = ranked.find(z => z.best !== null ? rank < z.best : rank >= same.length - z.worst!);
+      if (hit) return hit;
+    }
+    return rules.find(z => z.best === null && z.worst === null) ?? this.plain(row.position, row.position);
   }
 
   /** Each club's last five in this stage, oldest first, as the league table writes them. */
@@ -253,7 +286,7 @@ export class CupTable {
   protected readonly bands = computed<Band[]>(() => {
     const mine = new Set(this.mine());
     const line = (row: ContStanding): Line => {
-      const zone = this.zoneAt(row.position);
+      const zone = this.zoneFor(row);
       return {
         row, zone,
         grp: this.grouped() ? letter(row.group) : '',
@@ -277,7 +310,8 @@ export class CupTable {
   /** The key under the table: each zone, its places and where they lead. */
   protected readonly key = computed(() => this.zones().map(z => ({
     colour: z.colour, leads: z.leads,
-    places: z.from === z.to ? nth(z.from) : `${z.from}–${z.to}`,
+    places: (z.best !== null ? `best ${z.best} ` : z.worst !== null ? `worst ${z.worst} ` : '')
+      + (z.from === z.to ? nth(z.from) : `${z.from}–${z.to}`),
   })));
 
   /**
@@ -288,6 +322,9 @@ export class CupTable {
   protected chip(z: Zone) {
     if (z.kind === 'playoff') return 'Play-off';
     if (z.kind === 'out') return 'Out';
+    if (z.kind === 'promoted') return 'Promoted';
+    if (z.kind === 'relegated') return 'Relegated';
+    if (z.kind === 'stays') return 'Stays';
     const at = z.leads.indexOf(' · ');
     return at > 0 ? z.leads.slice(0, at) : z.leads;
   }

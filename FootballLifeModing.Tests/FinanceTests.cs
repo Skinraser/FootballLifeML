@@ -86,6 +86,8 @@ public class FinanceTests
         Assert.Equal(60, Pay.LeagueBase(300), 3);
         // a club paying its eleven more than its league pays its reserves more too
         Assert.True(Pay.ClubBase(650, 100_000, 46_000) > Pay.ClubBase(650, 20_000, 46_000));
+        // but a club up from the part-time game pays at least 70% of its new league's base
+        Assert.Equal(455, Pay.ClubBase(650, 300, 46_000), 3);
         // a man of no value is paid 70% of the floor, one at his league's typical value all of it
         Assert.Equal(0.7, Pay.Spread(1, 500_000), 3);
         Assert.Equal(1.0, Pay.Spread(2_000_000, 500_000), 3);

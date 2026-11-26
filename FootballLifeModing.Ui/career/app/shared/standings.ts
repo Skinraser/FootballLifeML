@@ -3,12 +3,24 @@ import { Crest } from '@ui/shared/crest';
 import { PlaceMark, StandingRow } from '../core/models';
 
 /** What a place can lead to, in the order a row shows them and a zone takes its colour from. */
-const MOVES = ['promotion', 'playoff', 'relegation', 'group'];
+const MOVES = ['promotion', 'playoff-up', 'playoff', 'playoff-down', 'relegation', 'group'];
 /** Continental competitions take these in turn, in the order the table first meets them. */
 const CONTINENTAL = ['#60a5fa', '#a78bfa', '#2dd4bf', '#f472b6', '#38bdf8', '#c084fc'];
 const MOVE_COLOUR: Record<string, string> = {
-  promotion: '#34d399', playoff: '#fb923c', relegation: '#f87171', group: '#94a3b8',
+  promotion: '#34d399', 'playoff-up': '#a3e635', playoff: '#fbbf24', 'playoff-down': '#fb923c',
+  relegation: '#f87171', group: '#94a3b8',
 };
+const MOVE_ICON: Record<string, string> = {
+  promotion: '▲', 'playoff-up': '⇡', playoff: '⇅', 'playoff-down': '⇣', relegation: '▼', group: '◆',
+};
+const MOVE_CHIP: Record<string, string> = {
+  'playoff-up': 'Promotion play-off', playoff: 'Play-off', 'playoff-down': 'Relegation play-off',
+};
+
+/** A mark's kind as the table draws it: a play-off split by which way it can move the club. */
+function kindOf(m: PlaceMark) {
+  return m.kind === 'playoff' && m.way ? `playoff-${m.way}` : m.kind;
+}
 
 /** One thing a place leads to, as a row and the key under the table show it. */
 interface Zone { key: string; kind: string; colour: string; chip: string; icon: string; label: string; tip: string }
@@ -167,12 +179,13 @@ export class Standings {
     for (const m of ordered) {
       const key = m.label;
       if (byKey.has(key)) continue;
-      const move = MOVES.includes(m.kind);
+      const kind = kindOf(m);
+      const move = MOVES.includes(kind);
       byKey.set(key, {
-        key, kind: m.kind,
-        colour: move ? MOVE_COLOUR[m.kind] : CONTINENTAL[continental++ % CONTINENTAL.length],
-        icon: m.kind === 'promotion' ? '▲' : m.kind === 'relegation' ? '▼' : m.kind === 'playoff' ? '⇅' : m.kind === 'group' ? '◆' : '★',
-        chip: m.kind === 'playoff' ? 'Play-off' : m.kind === 'group' ? m.short : move ? m.competition : m.short,
+        key, kind,
+        colour: move ? MOVE_COLOUR[kind] : CONTINENTAL[continental++ % CONTINENTAL.length],
+        icon: MOVE_ICON[kind] ?? '★',
+        chip: MOVE_CHIP[kind] ?? (kind === 'group' ? m.short : move ? m.competition : m.short),
         label: m.label,
         tip: m.stage ? `${m.label} · ${m.stage}` : m.label,
       });
@@ -182,7 +195,7 @@ export class Standings {
 
   /** Continental places first, then promotion, the play-off, relegation and the groups of a split. */
   private rank(m: PlaceMark) {
-    const at = MOVES.indexOf(m.kind);
+    const at = MOVES.indexOf(kindOf(m));
     return at < 0 ? -1 : at;
   }
 

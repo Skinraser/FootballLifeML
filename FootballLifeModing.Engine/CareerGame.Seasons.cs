@@ -83,6 +83,13 @@ public sealed partial class CareerGame
         // a league that finished before any of this existed is settled on the day of its last
         // match, not left looking as though it were still playing. A save made part-way through a
         // season has months of finished football behind it and nothing written down about it.
+        // the ones already settled are not settled again. Doing it changed nothing, but it was a
+        // write all the same, and every screen that asks about the cups comes through here
+        // (EnsureWorldSeason): a write keeps a screen off the readers that work beside the day
+        // being played (Api.World.Read)
+        var settled = _conn.Rows<long>(
+            "SELECT competition_id FROM career_competition_season WHERE season = @season AND state = @settled",
+            new { season, settled = SeasonSettled }).ToHashSet();
         foreach (var competition in playing)
         {
             if (_conn.ExecuteScalar<long>("""
@@ -93,7 +100,7 @@ public sealed partial class CareerGame
                 SELECT max(date) FROM fixture WHERE season = @season AND competition_id = @competition AND home_goals IS NOT NULL
                 """, new { season, competition });
             if (last == null) continue;
-            SettleCompetitionSeason(competition, season, DateOnly.Parse(last));
+            if (!settled.Contains(competition)) SettleCompetitionSeason(competition, season, DateOnly.Parse(last));
             if (WorldLeagues().FirstOrDefault(l => l.CompetitionId == competition) is { } done)
                 SettleCountryIfDone(done.CountryCode, season, DateOnly.Parse(last));
         }

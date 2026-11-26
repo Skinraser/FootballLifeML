@@ -1068,7 +1068,11 @@ public sealed partial class CareerGame
     {
         if (stage.Kind is not ("groups" or "league_phase" or "column_league")) return [];
         var stages = StagesOf(body);
-        var zones = new List<(int From, int To, string Leads, string? Stage, string? Competition, int? Best)>();
+        // A tiered competition (the Nations League) sends places into play-offs that decide who
+        // goes up and who comes down; such a play-off is a play-off, whichever place goes to it.
+        var playoffs = competition.Movements.Where(m => m.Who is "winners" or "losers").Select(m => m.From).ToHashSet();
+        var zones = new List<(int From, int To, string Leads, string? Stage, string? Competition, int? Best, int? Worst)>();
+        var settled = new List<ContPlaceZone>();
         foreach (var flow in stage.Out.Where(f => f.Who == "places" && f.Places.Count > 0))
         {
             var from = flow.Places[0];
@@ -1081,7 +1085,12 @@ public sealed partial class CareerGame
             var leads = target?.Stage.Name is { Length: > 0 } named
                 ? same ? named : $"{ShortName(target!.Competition)} · {named}"
                 : flow.To;
-            zones.Add((from, to, leads, target?.Stage.Id, target?.Competition.Id, flow.Best));
+            if (playoffs.Contains(flow.To))
+            {
+                settled.Add(new ContPlaceZone(from, to, leads, "playoff", flow.Best, flow.Worst));
+                continue;
+            }
+            zones.Add((from, to, leads, target?.Stage.Id, target?.Competition.Id, flow.Best, flow.Worst));
         }
         // The best places in the table are going through, whatever they are going through to — a
         // qualifying group's winners reach the finals, which is not a drop however far away the
@@ -1099,9 +1108,22 @@ public sealed partial class CareerGame
             var kind = i == 0 || z.Stage == best.Stage ? "through"
                 : again || (z.Competition != null && (z.Competition == competition.Id || z.Competition == best.Competition)) ? "playoff"
                 : "drop";
-            read.Add(new ContPlaceZone(z.From, z.To, z.Leads, kind, z.Best));
+            read.Add(new ContPlaceZone(z.From, z.To, z.Leads, kind, z.Best, z.Worst));
         }
-        return read;
+        read.AddRange(settled);
+        // and the places that change league for the next edition, straight up or straight down:
+        // a league above this one is earlier in the file's list of stages
+        var order = competition.Stages.Select(st => st.Id).ToList();
+        foreach (var move in competition.Movements.Where(m => m.From == stage.Id && m.Who == "places"))
+        {
+            var from = move.Places.Count > 0 ? move.Places[0] : 1;
+            var to = move.Places.Count > 1 ? move.Places[^1] : from;
+            var up = order.IndexOf(move.To) < order.IndexOf(stage.Id);
+            var name = stages.GetValueOrDefault(move.To)?.Stage.Name ?? move.To;
+            read.Add(new ContPlaceZone(from, to, up ? $"Promoted to {name}" : $"Relegated to {name}",
+                up ? "promoted" : "relegated", move.Best, move.Worst));
+        }
+        return read.OrderBy(z => z.From).ThenBy(z => z.To).ToList();
     }
 
     /// <summary>The year a competition's own file is written for, however it is scheduled.</summary>
@@ -1402,7 +1424,7 @@ public sealed partial class CareerGame
             return new ContStageView(s.Id, s.Name, s.Kind, dates.Count > 0 ? Iso(dates[0]) : null,
                 dates.Count > 1 ? Iso(dates[^1]) : null, s.Legs, s.Groups ?? 0,
                 matches.Select(m => m.View(names)).ToList(), table, board.Contains(s.Id),
-                ZonesOf(found.Body, found.Competition, s));
+                ZonesOf(found.Body, found.Competition, s), s.Path);
         }).ToList();
 
         var winner = _conn.ExecuteScalar<long?>("SELECT club_id FROM career_cont_won WHERE edition = @edition AND competition = @competition",
@@ -1506,7 +1528,10 @@ public sealed record ContMatchView(int Group, int Matchday, int Tie, int Leg, st
 /// </param>
 public sealed record ContStageView(string Id, string Name, string Kind, string? From, string? To, int Legs, int Groups,
                                    IReadOnlyList<ContMatchView> Matches, IReadOnlyList<ContStandingRow> Table,
-                                   bool Bracketed = false, IReadOnlyList<ContPlaceZone>? Zones = null);
+                                   bool Bracketed = false, IReadOnlyList<ContPlaceZone>? Zones = null,
+                                   // which way through a round split in two belongs to: UEFA's "champions",
+                                   // "league" or "main" path; null for a round everybody plays
+                                   string? Path = null);
 
 /// <summary>
 /// What a run of places in a table is worth: where those clubs go when the stage ends. It is the
@@ -1521,7 +1546,7 @@ public sealed record ContStageView(string Id, string Name, string Kind, string? 
 /// competition). Places no rule mentions are out, which the screen says for itself.
 /// </param>
 /// <param name="Best">Only the best this many across the groups, where the rule says so.</param>
-public sealed record ContPlaceZone(int From, int To, string Leads, string Kind, int? Best = null);
+public sealed record ContPlaceZone(int From, int To, string Leads, string Kind, int? Best = null, int? Worst = null);
 
 /// <param name="Countries">The countries whose clubs take part, with those clubs; empty for a competition of national teams.</param>
 /// <param name="Year">The edition being read, as the career counts them.</param>

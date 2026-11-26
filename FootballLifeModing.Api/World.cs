@@ -21,6 +21,12 @@ public sealed class World : IDisposable
     }
 
     public WorldDb Db { get; private set; }
+
+    /// <summary>
+    /// The world template careers are cut from, when the open database is a save: its updates
+    /// reach the career at each season's end (CareerGame.WorldSync). Null in the database app.
+    /// </summary>
+    public string? Template { get; init; }
     public StructureStore Structures { get; }
     public string SnapshotsDir { get; }
 
@@ -94,11 +100,118 @@ public sealed class World : IDisposable
     static bool Same(string a, string b) =>
         string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
 
-    public async Task<T> Run<T>(Func<WorldDb, T> work)
+    /// <param name="changesWorld">
+    /// False for a write nothing in <see cref="Cached{T}"/> is made from — a message marked read —
+    /// so it doesn't throw away the world's answers for nothing.
+    /// </param>
+    public async Task<T> Run<T>(Func<WorldDb, T> work, bool changesWorld = true)
     {
         await _gate.WaitAsync();
         try { return await Task.Run(() => work(Db)); }
-        finally { _gate.Release(); }
+        finally
+        {
+            // after the work, not before: an answer read while it was going on may hold half of it
+            if (changesWorld) Interlocked.Increment(ref _generation);
+            _gate.Release();
+        }
+    }
+
+    // ---- reading alongside the writer ----
+    //
+    // Everything used to go through Run, one at a time, so a screen asking for six things got them
+    // one after another, and a day of the world being played — five seconds on a window Monday,
+    // nine at the season's turn — froze every screen until it was over. The database keeps a
+    // write-ahead log, which lets readers in while somebody writes, so a request that only reads
+    // goes through a read-only connection of its own instead and does not wait for the writer.
+    //
+    // What it reads is the database as it is that moment. The day loop is not one transaction, so
+    // a screen opened half way through a day sees the half that is done; the screen is drawn again
+    // when the day is over (CareerState.changed), so that is shown only for a moment.
+
+    /// <summary>How many requests may read at once: each holds a connection with its own page cache.</summary>
+    const int Readers = 3;
+    readonly SemaphoreSlim _readSlots = new(Readers, Readers);
+    readonly System.Collections.Concurrent.ConcurrentBag<WorldDb> _readers = [];
+
+    /// <summary>
+    /// Runs work that only reads, beside whatever the writer is doing. Work that turns out to write
+    /// after all — a getter that fills something in the first time it is asked — cannot on a
+    /// read-only connection: SQLite refuses its first write, so nothing of it is kept, and it is run
+    /// again through <see cref="Run{T}"/>, as everything used to be.
+    /// </summary>
+    public async Task<T> Read<T>(Func<WorldDb, T> work)
+    {
+        await _readSlots.WaitAsync();
+        try
+        {
+            var reader = Reader();
+            try { return await Task.Run(() => work(reader)); }
+            catch (SqliteException e) when (e.SqliteErrorCode == 8 /* SQLITE_READONLY */)
+            {
+                Console.Error.WriteLine($"[read] wrote, so run on the writer: {Where(e)}");
+            }
+            finally { _readers.Add(reader); }
+        }
+        finally { _readSlots.Release(); }
+        return await Run(work);
+    }
+
+    /// <summary>A reader on the open database: a pooled one, or a new one.</summary>
+    WorldDb Reader()
+    {
+        var path = Db.Path;
+        while (_readers.TryTake(out var r))
+        {
+            if (Same(r.Path, path)) return r;
+            r.Dispose();
+        }
+        return WorldDb.OpenToRead(path);
+    }
+
+    /// <summary>The engine's line that wrote, so a getter that writes can be found and put right.</summary>
+    static string Where(Exception e)
+    {
+        // the line that wrote, and the call the request made that led to it
+        var engine = (e.StackTrace ?? "").Split('\n').Select(l => l.Trim())
+            .Where(l => l.Contains("FootballLifeModing.Engine")).Select(l => l.Split(" in ")[0]).ToList();
+        return engine.Count == 0 ? e.Message : engine.Count == 1 ? engine[0] : $"{engine[0]}, from {engine[^1]}";
+    }
+
+    /// <summary>
+    /// Waits for every reader to finish and closes them all, for while the open database is swapped
+    /// or moved: Windows will not move a file somebody still has open.
+    /// </summary>
+    async Task CloseReaders()
+    {
+        for (var i = 0; i < Readers; i++) await _readSlots.WaitAsync();
+        try { while (_readers.TryTake(out var r)) r.Dispose(); }
+        finally { _readSlots.Release(Readers); }
+    }
+
+    // ---- answers worth keeping ----
+
+    long _generation;
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long Generation, object? Value)> _cache = new();
+
+    /// <summary>
+    /// An answer kept until the database next changes. The world's screens — the calendar of every
+    /// competition, the overview, the rankings, the transfer market by league — read the whole
+    /// world for each visit, and nothing they show moves until the career does. Any write through
+    /// <see cref="Run{T}"/> forgets them, so nothing kept here is older than the database.
+    /// </summary>
+    public async Task<T> Cached<T>(string key, Func<Task<T>> make)
+    {
+        var generation = Interlocked.Read(ref _generation);
+        if (_cache.TryGetValue(key, out var held) && held.Generation == generation) return (T)held.Value!;
+        var value = await make();
+        // kept only if nothing was written while it was being made
+        if (Interlocked.Read(ref _generation) == generation)
+        {
+            // the old ones are no use to anyone; and a search typed letter by letter is many keys
+            foreach (var old in _cache.Where(c => c.Value.Generation != generation || _cache.Count > 64)) _cache.TryRemove(old.Key, out _);
+            _cache[key] = (generation, value);
+        }
+        return value;
     }
 
     /// <summary>Closes the current database and opens another one (creating it if new).</summary>
@@ -107,11 +220,16 @@ public sealed class World : IDisposable
         await _gate.WaitAsync();
         try
         {
+            await CloseReaders();
             Db.Dispose();
             Db = await Task.Run(() => WorldDb.Open(path));
             DeletionSnapshot = null;
         }
-        finally { _gate.Release(); }
+        finally
+        {
+            Interlocked.Increment(ref _generation);
+            _gate.Release();
+        }
     }
 
     /// <summary>
@@ -124,6 +242,7 @@ public sealed class World : IDisposable
         await _gate.WaitAsync();
         try
         {
+            await CloseReaders();
             Db.Dispose();
             string to;
             try { to = move(); }
@@ -136,11 +255,16 @@ public sealed class World : IDisposable
             DeletionSnapshot = null;
             return to;
         }
-        finally { _gate.Release(); }
+        finally
+        {
+            Interlocked.Increment(ref _generation);
+            _gate.Release();
+        }
     }
 
     public void Dispose()
     {
+        while (_readers.TryTake(out var r)) r.Dispose();
         Db.Dispose();
         if (_copyPath != null) TryDelete(_copyPath);
     }

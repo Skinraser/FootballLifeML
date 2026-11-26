@@ -290,7 +290,9 @@ public static class BodyCheck
         var decidesALeague = c.Movements.Any(m => m.From == s.Id);
         if (!last && knockout && s.Kind == "knockout" && !decidesALeague && s.Out.All(f => f.Who != "winners"))
             Add("its winners go nowhere");
-        if (!last && table && s.Out.All(f => f.Who != "places")) Add("nobody goes on from it");
+        // and a league of one that sends everybody up or down between editions (League D of the
+        // 2026-27 Nations League, all of whose teams go up) plays for its next league, not a round
+        if (!last && table && !decidesALeague && s.Out.All(f => f.Who != "places")) Add("nobody goes on from it");
     }
 
     /// <summary>Every stage's incoming clubs: from the access lists, holders, extra places and other stages.</summary>

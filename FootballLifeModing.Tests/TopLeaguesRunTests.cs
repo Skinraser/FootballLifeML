@@ -326,6 +326,18 @@ public class TopLeaguesRunTests
                 if (pay.Count == 0) continue;
                 long Q(double q) => pay[(int)((pay.Count - 1) * q)];
                 report.Append($"  {l.Name,-14} contracts {pay.Count,4}: least {Q(0),7:N0}  10% {Q(0.1),7:N0}  median {Q(0.5),8:N0}  under 100 {pay.Count(w => w < 100),3}\n");
+                // and where the lowest of them came from: how each was signed, and the club's floor
+                foreach (var low in db.Connection.Query<(string Club, string Player, long Level, long Wage, string Status, string Ends, long? Floor, long? Loaned, string? Moved)>("""
+                        SELECT c.name, p.name, p.level, k.wage, k.status, k.ends, f.base,
+                               (SELECT 1 FROM loan o WHERE o.player_id = p.id),
+                               (SELECT t.date || ' ' || coalesce(fc.name, 'free') || ' fee ' || t.fee FROM transfer t LEFT JOIN club fc ON fc.id = t.from_club_id
+                                WHERE t.player_id = p.id ORDER BY t.date DESC LIMIT 1)
+                        FROM contract k JOIN club c ON c.id = k.club_id JOIN player p ON p.id = k.player_id
+                        LEFT JOIN career_pay_floor f ON f.club_id = c.id
+                        WHERE c.competition_id = @id AND k.wage < 100 ORDER BY k.wage LIMIT 8
+                        """, new { id = l.Id }))
+                    report.Append($"      {low.Wage,5} {low.Player,-24} {low.Level,3} {low.Status,-9} to {low.Ends} at {low.Club,-22} floor {low.Floor?.ToString() ?? "-",5}"
+                                + $"{(low.Loaned == 1 ? " on loan" : "")}  {low.Moved ?? "no move"}\n");
             }
 
             // the lists: who was on them, who was sold off them and at what share of what was first asked,
@@ -433,6 +445,7 @@ public class TopLeaguesRunTests
                 report.Append($"    {a.Name,-24} {a.Date} {names.GetValueOrDefault(a.From ?? 0, "free"),-22} -> {names.GetValueOrDefault(a.To ?? 0),-22} {a.Fee,12:N0}"
                             + $" | {b.Date} -> {names.GetValueOrDefault(b.To ?? 0),-22} {b.Fee,12:N0}{(b.To == a.From ? "  BACK" : "")}\n");
             File.WriteAllText(path, report.ToString());
+        if (Environment.GetEnvironmentVariable("FL26_KEEP") is { Length: > 0 } keep) db.Connection.Execute("VACUUM INTO @keep", new { keep });
 
             if (season < seasons - 1 && game.Info().SeasonOver) game.NextSeason();
         }

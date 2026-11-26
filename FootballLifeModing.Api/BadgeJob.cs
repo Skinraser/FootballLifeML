@@ -206,6 +206,15 @@ public sealed class BadgeJob(BadgeStore store, BadgeFetcher fetcher)
                     .Select(l => new LeagueWork(l.Key.LeagueId, l.Key.League,
                         l.Where(r => r.ClubId != null).Select(r => (r.ClubId!.Value, r.Club!)).ToList()))
                     .ToList()))
+            .ToList()
+            // and the countries with no league in the data that still field a national team: they
+            // need a flag as much as anybody, and none of their own pictures is stale
+            .Concat(db.Connection.Rows<(long Id, string Name)>("""
+                    SELECT n.id, n.name FROM nation n
+                    WHERE NOT EXISTS (SELECT 1 FROM competition c WHERE c.nation_id = n.id)
+                      AND EXISTS (SELECT 1 FROM club t WHERE t.nation_id = n.id AND t.kind = @kind)
+                    """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation })
+                .Select(n => new NationWork(n.Id, n.Name, [])))
             .ToList();
     }
 

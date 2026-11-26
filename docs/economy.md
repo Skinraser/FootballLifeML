@@ -533,8 +533,11 @@ next. The floor (`Sim/Pay.cs`) is built the same way:
 - **A league's base** is €650 × (its first elevens' median wage ÷ €46,000)^0.16, fitted to the
   French minimums, and never more than a fifth of that median — where football is part-time,
   part-time money: Serie D, the Derde Divisie, Romania's third league stay well under €100.
-- **A club's base** is its league's × (its own first eleven's median ÷ the league's)^0.3, again
-  never more than a fifth of its own: a rich club's reserves are paid more than a poor one's.
+- **A club's base** is its league's × (its own first eleven's median ÷ the league's)^0.3, kept
+  between 70% and 140% of the league's: a rich club's reserves are paid more than a poor one's, and
+  a club promoted from the part-time game pays its new league's minimum. (It was first held to a
+  fifth of the club's own first-eleven median, which left Sydney United, up from the NSW league,
+  paying A-League reserves €42 a week.)
 - **A man** is paid between 70% and all of it as his value comes up to his league's typical
   player's: (value ÷ typical)^0.2.
 - Nobody senior is paid below it — contracts, renewals, bids, the wage bill of men without one.

@@ -75,7 +75,7 @@ function parseHints(hints: string) {
           <span class="pad" [class.connected]="pad.status() !== 'No gamepad'" [title]="pad.status()"><i></i></span>
           <button class="advance" (click)="state.continue()" [disabled]="state.busy()">
             <span>
-              <b>{{ state.busy() ? 'Playing…' : 'Advance' }}</b>
+              <b>{{ state.busy() ? 'Playing…' : 'Continue' }}</b>
               <small>{{ nextMatch()?.text ?? 'to the next thing that wants you' }}</small>
             </span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -117,9 +117,8 @@ function parseHints(hints: string) {
             </svg>
             <span><b>{{ linked() ? 'In sync with FL26' : 'FL26 not linked' }}</b><small>{{ gameFolder() }}</small></span>
           </a>
-          <button class="go" (click)="state.continue()" [disabled]="state.busy()">
-            <span class="pad-btn wide">Start</span>{{ state.busy() ? 'Playing…' : 'Continue' }}
-          </button>
+          <!-- Continue is the top bar's button; this only says what the pad's Start does -->
+          <span class="hint"><span class="pad-btn wide">Start</span>Continue</span>
         }
       </footer>
     } @else {
@@ -213,9 +212,11 @@ export class App {
     this.dialog.afterOpened.subscribe(() => this.dialogs.update(n => n + 1));
     this.dialog.afterAllClosed.subscribe(() => this.dialogs.set(0));
     // the bar's facts are as old as the career: they reload with it, like a screen does
+    // — not with every tick of the clock: a run of days moves the clock after each one, and the bar
+    // asking for the home screen and the game link each time cost more than the day did
     effect(() => {
       this.state.version();
-      this.state.info();
+      this.state.started();
       untracked(() => void this.loadBar());
     });
     void this.open();

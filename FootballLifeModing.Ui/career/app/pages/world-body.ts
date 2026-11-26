@@ -4,9 +4,32 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import { ContMatch, ContStage, CupRound, WorldCompetition } from '../core/models';
-import { Bracket, BracketRound, cupBracket } from '../shared/bracket';
+import { BracketRound, BracketTie, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
+
+/** What UEFA calls each way through its qualifying rounds. */
+const PATH_NAMES: Record<string, string> = { champions: 'Champions Path', league: 'League Path', main: 'Main Path' };
+
+/** One match of a group stage or a league phase as Results lists it. */
+interface ResultLine {
+  key: string; tag: string; home: string; homeId: number; away: string; awayId: number;
+  score: string; played: boolean; winner: 'home' | 'away' | null; note: string;
+}
+interface ResultDay { date: string; matches: ResultLine[] }
+/** A stage of matches, not ties: a tab of Results that lists its days. */
+interface MatchPhase {
+  id: string; name: string; kind: 'matches'; days: ResultDay[]; paths: never[];
+  total: number; played: number; span: string;
+}
+const PATH_ORDER = ['', 'champions', 'league', 'main'];
+
+/** The competitions a confederation's clubs play: its cups, and the super cup between their winners. */
+const CLUB_KINDS = ['continental', 'super_cup'];
+
+/** What is being played first, then by name. */
+const byState = (a: WorldCompetition, b: WorldCompetition) =>
+  (a.state === 'underway' ? 0 : 1) - (b.state === 'underway' ? 0 : 1) || a.name.localeCompare(b.name);
 
 /**
  * A confederation's football, read the way a country's is: everything it runs down the left —
@@ -16,7 +39,7 @@ import { CareerPage } from '../shared/career-page';
  */
 @Component({
   selector: 'fl-world-body',
-  imports: [Crest, Bracket, CupTable],
+  imports: [Crest, CupTable],
   template: `
     <div class="body-screen">
       <!-- the confederation, and everything it runs -->
@@ -42,14 +65,13 @@ import { CareerPage } from '../shared/career-page';
           </div>
 
           @if (nationComps().length) {
-            <span class="k gap">National teams</span>
-            <div class="cups">
+            <div class="head-row gap"><span class="k">National teams</span><span class="muted">{{ nationComps().length }}</span></div>
+            <div class="tiers">
               @for (c of nationComps(); track c.id) {
-                <button class="cup" [class.on]="picked() === c.id" (click)="pick(c.id)">
-                  <span class="k tiny">{{ c.kind === 'national_team' ? 'National teams' : 'Super cup' }}</span>
-                  <b>{{ c.name }}</b>
-                  <small>{{ where(c) }}</small>
-                  <span class="go">View results ›</span>
+                <button class="tier" [class.on]="picked() === c.id" [attr.aria-pressed]="picked() === c.id" (click)="pick(c.id)">
+                  <fl-crest [kind]="c.badgeKind" [id]="c.badgeId" [name]="c.name" style="--crest-size: 26px" />
+                  <span class="what"><b>{{ c.name }}</b><small>{{ where(c) }}</small></span>
+                  <span class="n state" [class]="'n state ' + c.state"></span>
                 </button>
               }
             </div>
@@ -105,28 +127,79 @@ import { CareerPage } from '../shared/career-page';
             } @else {
               <div class="tables">
                 @for (s of tableStages(); track s.id) {
-                  <fl-cup-table [stage]="s" [mine]="picks()" />
+                  <fl-cup-table [stage]="s" [mine]="picks()" [nations]="clubNations()" />
                 }
               </div>
             }
           }
-          @case ('Knockout') {
-            <fl-bracket [rounds]="bracket()" [scrolls]="false"
-                        [emptyText]="country() === null ? 'Its knockout rounds have not been reached yet.' : 'No clubs from ' + countryName() + ' in its knockout rounds.'" />
-          }
           @default {
+            <!-- every stage of it, a tab each in the order they are played: a group stage reads as a
+                 results page, a knockout round as its ties, each on one line with its aggregate -->
+            @if (phases().length) {
+              <div class="segs rounds" role="tablist" aria-label="Stage">
+                @for (r of phases(); track r.id) {
+                  <button class="seg" role="tab" [class.on]="shownPhase()?.id === r.id" [attr.aria-selected]="shownPhase()?.id === r.id"
+                          (click)="phase.set(r.id)">{{ r.name }}</button>
+                }
+              </div>
+            }
             <div class="results">
-              @for (m of results(); track m.key) {
-                <div class="res" [class.mine]="mine(m.homeId) || mine(m.awayId)">
-                  <span class="stage">{{ m.stage }}</span>
-                  <span class="when">{{ shortDay(m.date) }}</span>
-                  <span class="h-side">{{ m.home }}</span>
-                  <span class="n mid-score">{{ m.score }}</span>
-                  <span class="a-side">{{ m.away }}</span>
-                  <span class="note">{{ m.note }}</span>
-                </div>
-              } @empty {
-                <p class="empty-state">{{ country() === null ? 'None of its stages has been played yet.' : 'No matches for clubs from ' + countryName() + ' yet.' }}</p>
+              @if (shownPhase(); as r) {
+                @if (r.kind === 'matches') {
+                  <section class="rs-stage">
+                    <header class="rs-head">
+                      <h3>{{ r.name }}</h3>
+                      <span>{{ r.played }} of {{ r.total }} played{{ r.span ? ' · ' + r.span : '' }}</span>
+                    </header>
+                    @for (d of r.days; track d.date) {
+                      <div class="rs-day">{{ longDay(d.date) }}</div>
+                      @for (m of d.matches; track m.key) {
+                        <div class="rs-row" [class.picked]="country() === null && (mine(m.homeId) || mine(m.awayId))" [class.todo]="!m.played">
+                          <span class="rs-tag">{{ m.tag }}</span>
+                          <span class="rs-club home" [class.won]="m.winner === 'home'" [class.lost]="m.winner === 'away'">
+                            @if (flagOf(m.homeId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name">{{ m.home }}</span><fl-crest kind="clubs" [id]="m.homeId" [name]="m.home" />
+                          </span>
+                          <span class="rs-score" [class.todo]="!m.played">{{ m.score }}</span>
+                          <span class="rs-club away" [class.won]="m.winner === 'away'" [class.lost]="m.winner === 'home'">
+                            <fl-crest kind="clubs" [id]="m.awayId" [name]="m.away" /><span class="rs-name">{{ m.away }}</span>@if (flagOf(m.awayId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
+                          </span>
+                          <span class="rs-note">{{ m.note }}</span>
+                        </div>
+                      }
+                    } @empty {
+                      <p class="rs-none">No clubs from {{ countryName() }} in this stage.</p>
+                    }
+                  </section>
+                } @else {
+                @for (p of r.paths; track p.id) {
+                <section class="rs-stage">
+                  <header class="rs-head" [class.path-head]="p.label">
+                    <h3>@if (p.label) { <span class="path-tag" [class]="'path-tag ' + p.path">{{ p.label }}</span> }{{ r.name }}</h3>
+                    <span>{{ p.total ? p.played + ' of ' + p.total + ' played' : 'not drawn yet' }}{{ p.date ? ' · ' + shortDay(p.date) : '' }}</span>
+                  </header>
+                  @for (t of p.ties; track t.key) {
+                    <div class="rs-row" [class.picked]="t.ours && country() === null" [class.todo]="!t.played">
+                      <span class="rs-tag">{{ t.date ? shortDay(t.date) : '' }}</span>
+                      <span class="rs-club home" [class.won]="t.home.through" [class.lost]="t.played && !t.home.through">
+                        @if (flagOf(t.home.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name">{{ t.home.name }}</span><fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" />
+                      </span>
+                      <span class="rs-score" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}</span>
+                      <span class="rs-club away" [class.won]="!!t.away?.through" [class.lost]="t.played && !t.away?.through">
+                        @if (t.away; as a) {
+                          <fl-crest kind="clubs" [id]="a.clubId" [name]="a.name" /><span class="rs-name">{{ a.name }}</span>@if (flagOf(a.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
+                        } @else { <span class="rs-name bye">no opponent</span> }
+                      </span>
+                      <span class="rs-note">{{ t.note }}</span>
+                    </div>
+                  } @empty {
+                    @if (p.total) { <p class="rs-none">No clubs from {{ countryName() }} in this round.</p> }
+                    @else { <p class="rs-none">The draw for this round is still to come.</p> }
+                  }
+                </section>
+                }
+                }
+              } @else {
+                <p class="empty-state">None of its stages has been drawn yet.</p>
               }
             </div>
           }
@@ -145,6 +218,7 @@ import { CareerPage } from '../shared/career-page';
     .spacer { flex: 1; }
     .head-row { display: flex; align-items: center; gap: 10px; }
     .head-row .muted { font-size: 12px; }
+    .head-row.gap { margin-top: 14px; }
     .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
     .box b { display: block; font: 700 16px var(--heading); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .box b.n { font-size: 22px; }
@@ -191,20 +265,43 @@ import { CareerPage } from '../shared/career-page';
     .seg.on { background: var(--accent); color: #1A1205; }
     .filter { font: inherit; font-size: 12px; color: inherit; padding: 6px 8px; border-radius: 8px;
       border: 1px solid var(--line); background: var(--panel-2); }
-    .middle fl-bracket { margin-top: 12px; }
 
     .tables { display: flex; flex-direction: column; gap: 22px; overflow: auto; flex: 1; min-height: 0; margin-top: 12px; }
     .tables fl-cup-table { flex: none; }
 
-    .results { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; margin-top: 12px; }
-    .res { display: grid; grid-template-columns: 150px 74px minmax(0, 1fr) 72px minmax(0, 1fr) 100px; gap: 10px;
-      align-items: center; padding: 7px 10px; border-radius: 9px; font-size: 13px; }
-    .res:nth-child(even) { background: rgba(255, 255, 255, .02); }
-    .res.mine { background: var(--accent-soft); }
-    .res .stage, .res .when, .res .note { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .res .h-side { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .res .a-side { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .res .mid-score { text-align: center; padding: 3px 0; border-radius: 6px; background: rgba(255, 255, 255, .05); }
+    /* class names of their own: .stage is the app's frame (career.scss), and a row that borrowed
+       it came out with the frame's boxes in it */
+    .results { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; margin-top: 12px; padding-right: 4px; }
+    .rs-stage { display: flex; flex-direction: column; }
+    .rs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
+    .rs-head h3 { margin: 0; font: 700 18px var(--heading); color: var(--text); }
+    .rs-head span { font-size: 12px; color: var(--faint); white-space: nowrap; }
+    .rs-head h3 { display: flex; align-items: center; gap: 10px; }
+    .rs-head .path-tag { font: 700 11px var(--body-font); letter-spacing: .08em; text-transform: uppercase; color: #F5B83D;
+      padding: 3px 9px; border-radius: 6px; background: rgba(245, 184, 61, .14); white-space: nowrap; }
+    .rs-head .path-tag.league, .rs-head .path-tag.main { color: #8CC4FF; background: rgba(90, 169, 255, .14); }
+    .rs-stage + .rs-stage { margin-top: 18px; }
+    .rs-day { font: 600 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 12px 10px 4px; }
+    .rs-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 64px minmax(0, 1fr) 96px; gap: 12px; align-items: center;
+      padding: 6px 10px; border-radius: 9px; font-size: 13.5px; }
+    .rs-row:hover { background: var(--hover); }
+    .rs-row.picked { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .rs-tag, .rs-note { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rs-note { text-align: right; }
+    .rs-club { display: flex; align-items: center; gap: 9px; min-width: 0; --crest-size: 22px; color: var(--text-2); }
+    .rs-club.home { justify-content: flex-end; text-align: right; }
+    .rs-club.won { color: var(--text); font-weight: 700; }
+    .rs-club.lost { color: var(--muted); }
+    .rs-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rs-score { text-align: center; padding: 4px 0; border-radius: 7px; background: var(--panel-3); font: 700 15px var(--heading); color: var(--text);
+      font-variant-numeric: tabular-nums; }
+    .rs-score.todo { background: transparent; border: 1px solid var(--line-strong); color: var(--faint); font-size: 12px; }
+    .rs-row.todo .rs-club { color: var(--muted); }
+    /* the country a club plays for, on the far side of its name from its crest */
+    .rs-club .rs-flag { --crest-size: 16px; opacity: .9; }
+    .rs-name.bye { color: var(--faint); font-style: italic; }
+    .segs.rounds { margin-top: 12px; flex-wrap: wrap; align-self: flex-start; }
+    .rs-none { margin: 0; padding: 10px; font-size: 12.5px; color: var(--faint); }
 
 
     @media (max-width: 1500px) { .body-screen { grid-template-columns: 330px minmax(0, 1fr); } }
@@ -257,12 +354,11 @@ export class WorldBodyPage extends CareerPage {
 
   /** What its clubs play for: the European nights, the continental cups, its super cup. */
   protected readonly clubComps = computed(() =>
-    this.comps().filter(c => c.kind === 'continental')
-      .sort((a, b) => (a.state === 'underway' ? 0 : 1) - (b.state === 'underway' ? 0 : 1) || a.name.localeCompare(b.name)));
+    this.comps().filter(c => CLUB_KINDS.includes(c.kind)).sort(byState));
 
-  /** And what its countries play for, which is read the same way. */
+  /** And what its countries play for, listed and read the same way. */
   protected readonly nationComps = computed(() =>
-    this.comps().filter(c => c.kind !== 'continental').sort((a, b) => a.name.localeCompare(b.name)));
+    this.comps().filter(c => !CLUB_KINDS.includes(c.kind)).sort(byState));
 
   protected readonly current = computed(() => this.comps().find(c => c.id === this.picked()) ?? null);
 
@@ -284,9 +380,12 @@ export class WorldBodyPage extends CareerPage {
     return said.filter(x => x).join(' · ');
   });
 
-  /** A competition with groups or a league phase opens on them; a pure knockout on its bracket. */
+  /**
+   * A competition with groups or a league phase opens on their tables; everything played, its
+   * knockout rounds among it, is under Results, a tab a stage. A pure knockout has only Results.
+   */
   protected readonly views = computed(() =>
-    this.tableStages().length > 0 ? ['Tables', 'Knockout', 'Results'] : ['Knockout', 'Tables', 'Results']);
+    this.tableStages().length > 0 ? ['Tables', 'Results'] : ['Results']);
 
   protected readonly viewOf = computed(() => {
     const views = this.views();
@@ -305,6 +404,17 @@ export class WorldBodyPage extends CareerPage {
   }
 
   protected readonly countryName = computed(() => this.countries().find(c => c.nationId === this.country())?.name ?? '');
+
+  /** Each club's country in this edition, for the flag beside its name. */
+  protected readonly clubNations = computed(() => {
+    const map = new Map<number, { id: number; name: string }>();
+    for (const c of this.countries()) for (const club of c.clubs) map.set(club, { id: c.nationId, name: c.name });
+    return map;
+  });
+
+  protected flagOf(club: number | null | undefined) {
+    return club == null ? null : this.clubNations().get(club) ?? null;
+  }
 
   private readonly countryClubs = computed(() => {
     const id = this.country();
@@ -365,22 +475,122 @@ export class WorldBodyPage extends CareerPage {
         score: t.score,
         note: t.note,
         played: t.score !== 'to play',
-        ours: yours !== null && (t.homeId === yours || t.awayId === yours),
+        // the chosen country's ties stand out, as its rows do in the tables; with none chosen, yours
+        ours: this.mine(t.homeId) || this.mine(t.awayId),
       })),
       bracketed: s.bracketed,
     }));
   });
 
-  /** Every match of every stage, oldest first: the competition as a plain list of results. */
-  protected readonly results = computed(() =>
-    this.shownStages()
-      .flatMap(s => s.matches.map(m => ({ ...m, stage: s.name })))
-      .sort((a, b) => a.date.localeCompare(b.date) || a.stage.localeCompare(b.stage))
-      .map((m, key) => ({
-        key, stage: m.stage, date: m.date, home: m.home, away: m.away, homeId: m.homeId, awayId: m.awayId,
-        score: m.homeGoals === null ? 'v' : `${m.homeGoals}–${m.awayGoals}`,
-        note: m.decidedBy ?? (m.pensHome !== null ? `${m.pensHome}–${m.pensAway} on pens` : ''),
-      })));
+  /**
+   * Every stage as a tab of Results, in the order they are played. A group stage or a league
+   * phase is its matches by day; a knockout round is its ties, the knockout's own reading of it
+   * (one tab for a round UEFA plays in two paths). With a country chosen, only its clubs.
+   */
+  protected readonly phases = computed(() => {
+    const rounds = this.knockout().map(r => ({ ...r, kind: 'ties' as const, days: [] as ResultDay[], span: '' }));
+    if (this.rounds().length) return rounds;
+    const chosen = this.countryClubs();
+    const out: ((typeof rounds)[number] | MatchPhase)[] = [];
+    for (const s of this.stages()) {
+      if (s.kind === 'knockout' || s.kind === 'final') {
+        const r = rounds.find(x => x.paths.some(p => p.id === s.id));
+        if (r && !out.includes(r)) out.push(r);
+        continue;
+      }
+      const matches = chosen ? s.matches.filter(m => chosen.has(m.homeId) || chosen.has(m.awayId)) : s.matches;
+      const sorted = [...matches].sort((a, b) => a.date.localeCompare(b.date) || a.group - b.group || a.tie - b.tie);
+      const days = [...new Set(sorted.map(m => m.date))].map(date => ({
+        date,
+        matches: sorted.filter(m => m.date === date).map((m, i) => this.resultRow(s, m, i)),
+      }));
+      const all = [...s.matches].sort((a, b) => a.date.localeCompare(b.date));
+      const first = all[0]?.date, last = all[all.length - 1]?.date;
+      out.push({
+        id: s.id, name: s.name, kind: 'matches', days, paths: [],
+        total: s.matches.length, played: s.matches.filter(m => m.homeGoals !== null).length,
+        span: first && last ? (first === last ? this.shortDay(first) : `${this.shortDay(first)} – ${this.shortDay(last)}`) : '',
+      });
+    }
+    return out;
+  });
+
+  /** Which stage's tab is open: the one picked, else the latest that has been played. */
+  protected readonly phase = signal('');
+  protected readonly shownPhase = computed(() => {
+    const all = this.phases();
+    return all.find(r => r.id === this.phase())
+      ?? [...all].reverse().find(r => r.played > 0)
+      ?? all[0] ?? null;
+  });
+
+  /**
+   * The knockout's rounds, in the order they are played, each with its ties: with a country
+   * chosen, only its clubs' ties. Every round keeps its tab either way.
+   */
+  protected readonly knockout = computed(() => {
+    const chosen = this.countryClubs() !== null;
+    const paths = new Map(this.stages().map(s => [s.id, s.path ?? null]));
+    // A qualifying round UEFA splits in two — the champions path and the league path — is two
+    // stages of the same name. They are one round to read: one tab, a heading for each path.
+    const rounds: {
+      id: string; name: string;
+      paths: { id: string; path: string | null; label: string; date: string | null; ties: BracketTie[]; total: number; played: number }[];
+      total: number; played: number;
+    }[] = [];
+    for (const r of this.bracket()) {
+      const path = paths.get(r.id) ?? null;
+      const part = {
+        id: r.id, path, label: path ? PATH_NAMES[path] ?? `${path[0].toUpperCase()}${path.slice(1)} path` : '', date: r.date,
+        ties: chosen ? r.ties.filter(t => t.ours) : r.ties,
+        total: r.ties.length, played: r.ties.filter(t => t.played).length,
+      };
+      const same = path ? rounds.find(x => x.name === r.name && x.paths.every(p => p.path && p.path !== path)) : undefined;
+      if (same) {
+        same.paths.push(part);
+        same.total += part.total;
+        same.played += part.played;
+      } else rounds.push({ id: r.id, name: r.name, paths: [part], total: part.total, played: part.played });
+    }
+    // the champions path first, as UEFA lists it
+    for (const r of rounds) r.paths.sort((a, b) => PATH_ORDER.indexOf(a.path ?? '') - PATH_ORDER.indexOf(b.path ?? ''));
+    return rounds;
+  });
+
+  private resultRow(s: ContStage, m: ContMatch, i: number): ResultLine {
+    const played = m.homeGoals !== null;
+    const group = s.groups > 1 && m.group > 0 ? `Group ${String.fromCharCode(64 + m.group)}` : '';
+    const leg = s.legs > 1 ? (m.leg === 1 ? '1st leg' : '2nd leg') : '';
+    const matchday = s.kind === 'league_phase' || s.kind === 'column_league' ? `Matchday ${m.matchday}` : '';
+    // the leg that settles a tie: a two-legged tie's second, or a match played once
+    const settles = s.kind !== 'groups' && s.kind !== 'league_phase' && s.kind !== 'column_league' && (s.legs <= 1 || m.leg === s.legs);
+    const first = s.legs > 1 && m.leg === s.legs
+      ? s.matches.find(x => x.tie === m.tie && x.leg === 1 && x !== m) : undefined;
+    // a draw in a group decides nothing; the match that settles a tie names whoever went through
+    const winner = !played ? null
+      : settles && m.winnerId === m.homeId ? 'home' : settles && m.winnerId === m.awayId ? 'away'
+      : m.homeGoals! > m.awayGoals! ? 'home' : m.awayGoals! > m.homeGoals! ? 'away' : null;
+    const notes: string[] = [];
+    if (played && first && first.homeGoals !== null) {
+      // the sides swap between the legs, so this match's home side was away in the first
+      notes.push(`agg ${m.homeGoals! + (first.homeId === m.homeId ? first.homeGoals! : first.awayGoals!)}–${m.awayGoals! + (first.homeId === m.homeId ? first.awayGoals! : first.homeGoals!)}`);
+    }
+    if (m.pensHome !== null) notes.push(`${m.pensHome}–${m.pensAway} pens`);
+    else if (m.decidedBy === 'penalties') notes.push('on penalties');
+    else if (m.decidedBy === 'extra time') notes.push('after extra time');
+    const note = notes.join(' · ');
+    return {
+      key: `${m.date}-${m.homeId}-${m.awayId}-${i}`,
+      tag: group || matchday || leg,
+      home: m.home, homeId: m.homeId, away: m.away, awayId: m.awayId,
+      score: played ? `${m.homeGoals}–${m.awayGoals}` : 'v',
+      played, winner, note,
+    };
+  }
+
+  protected longDay(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
 
   protected readonly played = computed(() =>
     this.stages().flatMap(s => s.matches).filter(m => m.homeGoals !== null).length);
@@ -404,7 +614,7 @@ export class WorldBodyPage extends CareerPage {
       return {
         tie, home: first.home, homeId: first.homeId, away: first.away, awayId: first.awayId,
         score: played ? `${forHome}–${forAway}` : 'to play',
-        note: first.decidedBy ? `on ${first.decidedBy}` : legs.length > 1 ? 'over two legs' : '',
+        note: first.decidedBy === 'extra time' ? 'after extra time' : first.decidedBy ? `on ${first.decidedBy}` : legs.length > 1 ? 'over two legs' : '',
         homeThrough: first.winnerId === first.homeId,
         awayThrough: first.winnerId === first.awayId,
       };
@@ -435,6 +645,7 @@ export class WorldBodyPage extends CareerPage {
       this.year.set(null);
     }
     this.picked.set(id);
+    this.phase.set('');
     this.stages.set([]);
     this.rounds.set([]);
     this.winner.set(null);

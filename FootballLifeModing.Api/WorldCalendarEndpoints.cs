@@ -19,8 +19,10 @@ static class WorldCalendarEndpoints
     {
         var g = api.MapGroup("/career/world");
 
+        // the whole world's calendar runs to a third of a megabyte and changes only when the career
+        // does, so it is kept until then (World.Cached), as the overview and the rankings are
         g.MapGet("", (World w, string? date, string? state, string? scope, string? kind, string? text) =>
-            w.Run(db =>
+            w.Cached($"world|{date}|{state}|{scope}|{kind}|{text}", () => w.Read(db =>
             {
                 var on = Parse(date) ?? CareerDate(db);
                 var badges = Badges(w, db);
@@ -40,12 +42,12 @@ static class WorldCalendarEndpoints
                     rows.Select(r => new ScopeCount(r.ScopeId, r.Scope, 0)).DistinctBy(s => s.Id)
                         .Select(s => s with { Underway = rows.Count(r => r.ScopeId == s.Id && r.State == "underway") })
                         .OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList());
-            }));
+            })));
 
         // a league's table and its fixtures, as the career has played them
         // competitionId names one group of a division played in groups, whose phases are read as
         // one league (CareerGame.LeaguePhases); without it the league the id names is read
-        g.MapGet("/table", (World w, string id, string? phase, int? season, bool? regularOnly, long? competitionId) => w.Run(db =>
+        g.MapGet("/table", (World w, string id, string? phase, int? season, bool? regularOnly, long? competitionId) => w.Read(db =>
         {
             var game = Game(w, db);
             // a league opens on the season it is playing, which need not be the career's
@@ -71,7 +73,7 @@ static class WorldCalendarEndpoints
         // one country's whole season: its divisions top to bottom, and what became of each of
         // them. Promotion and relegation are a country's business rather than a division's — a
         // club going down out of one is the club coming up into the next (CareerGame.CountrySeason)
-        g.MapGet("/country", (World w, string scope, int? season) => w.Run(db =>
+        g.MapGet("/country", (World w, string scope, int? season) => w.Read(db =>
         {
             var country = w.Structures.LoadAllShared().Select(f => f.Structure)
                 .FirstOrDefault(s => string.Equals(WorldCalendar.Slug(s.Name), scope, StringComparison.OrdinalIgnoreCase));
@@ -80,7 +82,7 @@ static class WorldCalendarEndpoints
                 : Game(w, db).CountrySeason(country.Country, season);
         }));
 
-        g.MapGet("/outcome", (World w, string id, int? season) => w.Run(db =>
+        g.MapGet("/outcome", (World w, string id, int? season) => w.Read(db =>
         {
             var game = Game(w, db);
             season ??= game.WorldSeasonNow(id);
@@ -90,7 +92,7 @@ static class WorldCalendarEndpoints
         }));
 
         // the parts of a league's season that have a table of their own
-        g.MapGet("/phases", (World w, string id, int? season) => w.Run(db =>
+        g.MapGet("/phases", (World w, string id, int? season) => w.Read(db =>
         {
             var game = Game(w, db);
             season ??= game.WorldSeasonNow(id);
@@ -98,7 +100,7 @@ static class WorldCalendarEndpoints
         }));
 
         // what a division played in groups is called as a whole: "Moldovan Liga 1", not its groups
-        g.MapGet("/family", (World w, string id) => w.Run(db =>
+        g.MapGet("/family", (World w, string id) => w.Read(db =>
         {
             var game = Game(w, db);
             // an object rather than a bare string: a bare one goes back as text/plain, which the
@@ -107,13 +109,13 @@ static class WorldCalendarEndpoints
         }));
 
         // the confederations' rankings of their associations, as the career has them now
-        g.MapGet("/rankings", (World w) => w.Run(db => Game(w, db).NationRankings()));
+        g.MapGet("/rankings", (World w) => w.Cached("rankings", () => w.Read(db => Game(w, db).NationRankings())));
 
         // FIFA's ranking of the countries, every one, as the career's internationals have moved it
         g.MapGet("/fifa-ranking", (World w, string? confederation) =>
-            w.Run(db => Game(w, db).FifaRanking(string.IsNullOrEmpty(confederation) ? null : confederation)));
+            w.Read(db => Game(w, db).FifaRanking(string.IsNullOrEmpty(confederation) ? null : confederation)));
 
-        g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Run(db =>
+        g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Read(db =>
         {
             var game = Game(w, db);
             season ??= game.WorldSeasonNow(id);
@@ -122,15 +124,15 @@ static class WorldCalendarEndpoints
         }));
 
         // a continental competition's season: its stages, their tables and their ties
-        g.MapGet("/continental", (World w, string id, int? season) => w.Run(db => Game(w, db).Continental(id, season)));
+        g.MapGet("/continental", (World w, string id, int? season) => w.Read(db => Game(w, db).Continental(id, season)));
 
         // a cup's season: its rounds, their ties and who went through
-        g.MapGet("/cup", (World w, string id, int? season) => w.Run(db => Game(w, db).Cup(id, season)));
+        g.MapGet("/cup", (World w, string id, int? season) => w.Read(db => Game(w, db).Cup(id, season)));
 
         // one competition's whole season, round by round (the id carries a slash for a body's, so it's a query)
         // what the world screen's lists are made of: a line a league, with the clubs it has, who
         // leads it today and how much of it your scouting knows, and the world's clubs in order
-        g.MapGet("/overview", (World w, int? top) => w.Run(db =>
+        g.MapGet("/overview", (World w, int? top) => w.Cached($"overview|{top}", () => w.Read(db =>
         {
             var game = Game(w, db);
             var on = CareerDate(db);
@@ -151,10 +153,10 @@ static class WorldCalendarEndpoints
                 .OrderBy(r => r.Country, StringComparer.OrdinalIgnoreCase).ThenBy(r => r.Tier)
                 .ToList();
             return new WorldOverviewView(rows, facts.Ranking, facts.You);
-        }));
+        })));
 
         g.MapGet("/competition", (World w, string id, string? date) =>
-            w.Run(db =>
+            w.Read(db =>
             {
                 var on = Parse(date) ?? CareerDate(db);
                 var c = Competitions(w, on, Game(w, db).CupRoundDays()).FirstOrDefault(c => c.Id == id)

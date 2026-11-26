@@ -168,6 +168,31 @@ public class TablePlacesTests
         Assert.Equal([2, 3, 4, 5], marks.Select(p => p.Position));
         Assert.All(marks, p => Assert.Equal("Promotion play-off for a place in Top Flight", p.Label));
         Assert.All(marks, p => Assert.Equal("Play-off", p.Short));
+        Assert.All(marks, p => Assert.Equal(CareerGame.PlayoffWays.Up, p.Way));
+    }
+
+    /// <summary>
+    /// The 2. Bundesliga's promotion play-off is written in the lower league's file, and the
+    /// Bundesliga's 16th joins it. For the 16th it is a relegation play-off — played to keep its
+    /// place — and its table says so, while the 3rd below plays it to go up.
+    /// </summary>
+    [Fact]
+    public void A_higher_leagues_club_in_a_promotion_play_off_is_marked_as_playing_off_against_relegation()
+    {
+        var (tmp, db, structures, clubs) = World(Season, null,
+            relegation: [new Movement { To = "test-2", Places = [7, 8] }],
+            promotion: [new Movement { To = "test-1", Places = [1, 1] }],
+            playoffs: [new Playoff { For = "promotion", To = "test-1", Places = [2, 2], Format = "final1", Final = $"{Season + 1}-05-30",
+                                     Join = [new GroupEntry { League = "test-1", Places = [6, 6] }] }]);
+        using var _t = tmp;
+        using var _d = db;
+        var game = Started(db, structures, clubs[0]);
+
+        var stay = Assert.Single(game.TablePlaces("test-1"), p => p.Kind == CareerGame.PlaceKinds.Playoff);
+        Assert.Equal((6, CareerGame.PlayoffWays.Down), (stay.Position, stay.Way));
+        Assert.Equal("Relegation play-off to keep its place in Top Flight", stay.Label);
+        var up = Assert.Single(game.TablePlaces("test-2"), p => p.Kind == CareerGame.PlaceKinds.Playoff);
+        Assert.Equal((2, CareerGame.PlayoffWays.Up), (up.Position, up.Way));
     }
 
     /// <summary>
@@ -192,11 +217,13 @@ public class TablePlacesTests
         Assert.Equal((8, "Relegation Group", "Second Flight"), (down.Position, down.Group, down.Competition));
         var stay = Assert.Single(top, p => p.Kind == CareerGame.PlaceKinds.Playoff);
         Assert.Equal((7, "Relegation Group"), (stay.Position, stay.Group));
-        Assert.Equal("Play-off to keep its place, against Second Flight's 2nd", stay.Label);
+        Assert.Equal("Relegation play-off to keep its place, against Second Flight's 2nd", stay.Label);
+        Assert.Equal(CareerGame.PlayoffWays.Down, stay.Way);
 
         var up = Assert.Single(game.TablePlaces("test-2"), p => p.Kind == CareerGame.PlaceKinds.Playoff);
         Assert.Equal((2, null), (up.Position, up.Group));
         Assert.Equal("Promotion play-off for a place in Top Flight, against Top Flight's Relegation Group 7th", up.Label);
+        Assert.Equal(CareerGame.PlayoffWays.Up, up.Way);
     }
 
     /// <summary>
@@ -266,7 +293,7 @@ public class TablePlacesTests
             Assert.Single(marks, p => p.Kind == CareerGame.PlaceKinds.Playoff);
         var before = Stay(game.TablePlaces("test-1"));
         Assert.Equal((7, null), (before.Position, before.Group));
-        Assert.Equal("Play-off to keep its place, against Second Flight's 2nd to 3rd", before.Label);
+        Assert.Equal("Relegation play-off to keep its place, against Second Flight's 2nd to 3rd", before.Label);
 
         // and it says the same thing once the four have played their round
         PlayOut(game, clubs[0]);

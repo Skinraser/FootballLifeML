@@ -15,7 +15,7 @@ static class GameLinkEndpoints
     {
         var g = api.MapGroup("/career/gamelink");
 
-        g.MapGet("", (World w, ResultWatcher watcher) => w.Run(db => Status(db, watcher)));
+        g.MapGet("", (World w, ResultWatcher watcher) => w.Read(db => Status(db, watcher)));
 
         g.MapPost("/install", async (World w, InstallRequest r) =>
         {

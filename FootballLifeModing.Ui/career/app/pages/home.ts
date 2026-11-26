@@ -703,15 +703,18 @@ export class HomePage extends CareerPage {
 
   protected readonly zoneKeys = computed(() => {
     const seen = new Map<string, string>();
-    for (const m of this.shown()) if (!seen.has(m.short || m.label)) seen.set(m.short || m.label, this.markColour(m));
-    return [...seen].slice(0, 4).map(([label, colour]) => ({ label, colour }));
+    for (const m of this.shown()) {
+      const name = m.kind === 'playoff' && m.way ? (m.way === 'up' ? 'Promotion play-off' : 'Relegation play-off') : m.short || m.label;
+      if (!seen.has(name)) seen.set(name, this.markColour(m));
+    }
+    return [...seen].slice(0, 6).map(([label, colour]) => ({ label, colour }));
   });
 
   private markColour(mark: PlaceMark): string {
     const kind = (mark.kind ?? '').toLowerCase();
     if (kind.includes('releg')) return '#FF6B7A';
     if (kind.includes('promo')) return '#3DD9C1';
-    if (kind.includes('play')) return '#F5B83D';
+    if (kind.includes('play')) return mark.way === 'up' ? '#A3E635' : mark.way === 'down' ? '#FB923C' : '#F5B83D';
     const comp = (mark.competition ?? '').toLowerCase();
     if (comp.includes('champions')) return '#5AA9FF';
     return '#8B7CFF';

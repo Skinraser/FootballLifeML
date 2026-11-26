@@ -116,8 +116,8 @@
   "members": [],
   "notes": [
    "The first edition (2026-27) has the real line-ups, as UEFA set them from 2024-25, with Russia added to League D; after that a country keeps its league from one edition to the next",
-   "A country keeps its league from one edition to the next: each group's winner goes up and each group's bottom club comes down",
-   "League A and B and C have four groups each and League D two, so four go up and down between A, B and C and two between C and D"
+   "2026-27 follows UEFA's adjusted rules (September 2026) that lead to three leagues of 18 from 2028-29: League B and C winners go up directly, League A's two worst fourth-placed teams go down, the A/B and B/C play-offs decide the rest, and all of League D goes up",
+   "The 2028-29 format (three leagues of 18) is not modelled yet; later editions reuse these stages"
   ]
  },
  "stages": [
@@ -164,7 +164,18 @@
       3
      ],
      "to": "unl-po-ab",
-     "next": false
+     "next": false,
+     "worst": 2
+    },
+    {
+     "who": "places",
+     "places": [
+      4,
+      4
+     ],
+     "to": "unl-po-ab",
+     "next": false,
+     "best": 2
     }
    ],
    "verify": [],
@@ -176,7 +187,7 @@
    "points": {},
    "draw_rules": [],
    "notes": [
-    "First and second go through; third plays off against League B's runners-up; fourth is relegated"
+    "First and second go to the quarter-finals; the two best third-placed teams stay up and the two worst play off against League B's runners-up, as do the two best fourth-placed teams; the two worst fourth-placed teams are relegated"
    ],
    "first_groups": [
     [
@@ -244,8 +255,8 @@
     {
      "who": "places",
      "places": [
-      3,
-      3
+      4,
+      4
      ],
      "to": "unl-po-bc",
      "next": false
@@ -260,7 +271,7 @@
    "points": {},
    "draw_rules": [],
    "notes": [
-    "Winners are promoted; runners-up play off against League A's third; third plays off against League C's runners-up; fourth is relegated"
+    "Group winners are promoted; runners-up play off for League A; third-placed teams stay; fourth-placed teams play off against League C's runners-up"
    ],
    "first_groups": [
     [
@@ -324,16 +335,6 @@
      ],
      "to": "unl-po-bc",
      "next": false
-    },
-    {
-     "who": "places",
-     "places": [
-      4,
-      4
-     ],
-     "best": 2,
-     "to": "unl-po-cd",
-     "next": false
     }
    ],
    "verify": [],
@@ -345,7 +346,7 @@
    "points": {},
    "draw_rules": [],
    "notes": [
-    "Winners are promoted; runners-up play off against League B's third; the two best-ranked fourth-placed teams play off against League D's runners-up, the two lowest-ranked are relegated"
+    "Group winners are promoted; runners-up play off against League B's fourth-placed teams; third and fourth stay in League C"
    ],
    "first_groups": [
     [
@@ -400,17 +401,7 @@
     "2026-11-16",
     "2026-11-19"
    ],
-   "out": [
-    {
-     "who": "places",
-     "places": [
-      2,
-      2
-     ],
-     "to": "unl-po-cd",
-     "next": false
-    }
-   ],
+   "out": [],
    "verify": [],
    "legs": 1,
    "extra_time": false,
@@ -420,7 +411,7 @@
    "points": {},
    "draw_rules": [],
    "notes": [
-    "Winners are promoted; runners-up play off against League C's two best fourth-placed teams"
+    "Every League D team is promoted to League C: 2026-27 is the last edition with a League D"
    ],
    "first_groups": [
     [
@@ -453,11 +444,11 @@
    "draw_rules": [],
    "out": [],
    "dates": [
-    "2027-03-20",
-    "2027-03-23"
+    "2027-03-25",
+    "2027-03-28"
    ],
    "notes": [
-    "League A's third-placed teams against League B's runners-up"
+    "League B's four runners-up against League A's two worst third-placed and two best fourth-placed teams; winners play in League A, losers in League B"
    ],
    "verify": []
   },
@@ -478,37 +469,11 @@
    "draw_rules": [],
    "out": [],
    "dates": [
-    "2027-03-20",
-    "2027-03-23"
+    "2027-03-25",
+    "2027-03-28"
    ],
    "notes": [
-    "League B's third-placed teams against League C's runners-up"
-   ],
-   "verify": []
-  },
-  {
-   "id": "unl-po-cd",
-   "name": "League C/D play-offs",
-   "kind": "knockout",
-   "clubs": 4,
-   "advance": 2,
-   "legs": 2,
-   "extra_time": true,
-   "away_goals": false,
-   "penalties": true,
-   "neutral": false,
-   "points": {},
-   "tiebreakers": [],
-   "draw": "seeded",
-   "draw_rules": [],
-   "out": [],
-   "dates": [
-    "2028-03-20",
-    "2028-03-23"
-   ],
-   "notes": [
-    "League C's two best fourth-placed teams against League D's runners-up",
-    "Played a year later than the other play-offs, in March 2028, to leave March 2027 free; its result moves teams for the 2028-29 edition"
+    "League C's four runners-up against League B's four fourth-placed teams; winners play in League B, losers in League C"
    ],
    "verify": []
   },
@@ -523,8 +488,8 @@
    "neutral": false,
    "draw": "fixed",
    "dates": [
-    "2027-03-20",
-    "2027-03-23"
+    "2027-03-25",
+    "2027-03-28"
    ],
    "out": [
     {
@@ -597,7 +562,8 @@
  "verify": [
   "The 2026-27 line-ups and groups are UEFA's real draw (League D has Russia added to D1, so it is a group of four and one of three); later editions are drawn by the career",
   "The ranking that picks the best and worst of a position is points, then goal difference, then goals scored; UEFA's own ranking also counts wins and away goals",
-  "Played every two years (2026/27, 2028/29, ...): the league phase between 5 September and 19 November, the play-offs and quarter-finals from 20 March, the finals by 8 June; match days inside those spans are approximate"
+  "Played every two years (2026/27, 2028/29, ...): the league phase between 5 September and 19 November, the play-offs and quarter-finals from 20 March, the finals by 8 June; match days inside those spans are approximate",
+  "Promotion, relegation and play-offs checked against UEFA's 2026-27 rules (uefa.com, 20 November 2026); the play-offs are played 25-30 March 2027, two legs, the higher-ranked team at home in the second"
  ],
  "tiers": true,
  "movements": [
@@ -608,8 +574,9 @@
     4,
     4
    ],
+   "worst": 2,
    "to": "unl-b",
-   "note": "League A's fourth-placed teams are relegated"
+   "note": "the two lowest-ranked fourth-placed teams of League A are relegated"
   },
   {
    "from": "unl-b",
@@ -622,16 +589,6 @@
    "note": "League B's winners are promoted"
   },
   {
-   "from": "unl-b",
-   "who": "places",
-   "places": [
-    4,
-    4
-   ],
-   "to": "unl-c",
-   "note": "League B's fourth-placed teams are relegated"
-  },
-  {
    "from": "unl-c",
    "who": "places",
    "places": [
@@ -642,25 +599,14 @@
    "note": "League C's winners are promoted"
   },
   {
-   "from": "unl-c",
-   "who": "places",
-   "places": [
-    4,
-    4
-   ],
-   "worst": 2,
-   "to": "unl-d",
-   "note": "the two lowest-ranked fourth-placed teams of League C go down"
-  },
-  {
    "from": "unl-d",
    "who": "places",
    "places": [
     1,
-    1
+    4
    ],
    "to": "unl-c",
-   "note": "League D's winners are promoted"
+   "note": "every League D team is promoted"
   },
   {
    "from": "unl-po-ab",
@@ -681,16 +627,6 @@
    "from": "unl-po-bc",
    "who": "losers",
    "to": "unl-c"
-  },
-  {
-   "from": "unl-po-cd",
-   "who": "winners",
-   "to": "unl-c"
-  },
-  {
-   "from": "unl-po-cd",
-   "who": "losers",
-   "to": "unl-d"
   }
  ]
 }

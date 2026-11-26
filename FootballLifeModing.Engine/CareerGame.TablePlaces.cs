@@ -120,7 +120,7 @@ public sealed partial class CareerGame
         foreach (var m in league.League.Promotion.Where(m => m.Group == null))
             AddDecided(m.Places, PlaceKinds.Promotion, "Promoted", $"Promotion to {NameOf(m.To)}", NameOf(m.To));
         foreach (var p in league.League.Playoffs.Where(p => p.Group == null))
-            AddDecided(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), NameOf(p.To));
+            AddDecided(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), NameOf(p.To), WayOf(p));
         foreach (var p in league.League.Playoffs.Where(p => p.For == PlayoffPurposes.Continental && p.Places.Count == 0))
         {
             var best = (p.Best ?? 0) + p.Stages.SelectMany(st => st.From).Sum(f => f.Best ?? 0);
@@ -137,7 +137,7 @@ public sealed partial class CareerGame
         foreach (var m in league.League.Promotion.Where(m => m.Group != null && Here(m.In)))
             Add(m.Places, PlaceKinds.Promotion, "Promoted", $"Promotion to {NameOf(m.To)}", m.Group, NameOf(m.To));
         foreach (var p in league.League.Playoffs.Where(p => p.Group != null && Here(p.In)))
-            Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To));
+            Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To), WayOf(p));
         foreach (var m in league.League.Relegation.Where(m => m.Group != null && Here(m.In)))
             Add(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", m.Group, NameOf(m.To));
         // the further runs of places a bracket draws on: the Torneo Federal A's championship
@@ -145,8 +145,8 @@ public sealed partial class CareerGame
         // group's table said nothing because only the first was named on the play-off itself
         foreach (var p in league.League.Playoffs)
         foreach (var j in p.Join.Where(j => j.League == null || j.League == league.League.Id))
-            if (j.Group != null) Add(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), j.Group, NameOf(p.To));
-            else AddDecided(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), NameOf(p.To));
+            if (j.Group != null) Add(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), j.Group, NameOf(p.To), WayOf(p));
+            else AddDecided(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), NameOf(p.To), WayOf(p));
         // a play-off of another league against one of this league's places: Liga 2's runner-up
         // plays Liga 1's Relegation Group 7th for its place. One that names a group belongs to
         // that group's table whichever stage the season is in; one that names none means a place
@@ -157,8 +157,8 @@ public sealed partial class CareerGame
         {
             var (on, group) = Settled(p.Against!.Place);
             Add([p.Against.Group != null ? p.Against.Place : on], PlaceKinds.Playoff, "Play-off",
-                $"Play-off to keep its place, against {other.Name}'s {Places(p.Places)}",
-                p.Against.Group ?? group, other.Name);
+                $"Relegation play-off to keep its place, against {other.Name}'s {Places(p.Places)}",
+                p.Against.Group ?? group, other.Name, PlayoffWays.Down);
         }
 
         // a group of this league that another league's rules read: Liga 1's promotion is the
@@ -171,7 +171,7 @@ public sealed partial class CareerGame
             foreach (var m in other.Relegation.Where(m => m.In == league.League.Id && m.Group != null))
                 Add(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", m.Group, NameOf(m.To));
             foreach (var p in other.Playoffs.Where(p => p.In == league.League.Id && p.Group != null))
-                Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To));
+                Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To), WayOf(p));
         }
 
         // what the opening phase's places are worth: which group each of them carries into. It is
@@ -207,7 +207,7 @@ public sealed partial class CareerGame
         return list.OrderBy(m => m.Position).ToList();
 
         // the same, but each place marked on the table that settles it rather than all on one
-        void AddDecided(List<int> places, string kind, string name, string label, string? to)
+        void AddDecided(List<int> places, string kind, string name, string label, string? to, string? way = null)
         {
             var from = places.Count > 0 ? places[0] : 0;
             if (from < 1) return;
@@ -215,26 +215,47 @@ public sealed partial class CareerGame
             for (var at = from; at <= last; at++)
             {
                 var (on, group) = Settled(at);
-                Add([on, on], kind, name, label, group, to);
+                Add([on, on], kind, name, label, group, to, way);
             }
         }
 
-        void Add(List<int> places, string kind, string name, string label, string? group = null, string? to = null)
+        void Add(List<int> places, string kind, string name, string label, string? group = null, string? to = null,
+                 string? way = null)
         {
             var from = places.Count > 0 ? places[0] : 0;
             if (from < 1) return;
             var last = Math.Min(clubs, places.Count > 1 ? places[^1] : from);
             for (var at = from; at <= last; at++)
                 if (!list.Any(m => m.Position == at && m.Kind == kind && m.Group == group))
-                    list.Add(new PlaceMark(at, to ?? name, name, "", label, kind, group));
+                    list.Add(new PlaceMark(at, to ?? name, name, "", label, kind, group, way));
         }
+
+        // Which way a play-off moves this table's clubs. Every play-off between divisions is
+        // written in the lower league's file as a promotion play-off, yet the clubs the higher
+        // league sends into it (its 16th, through a join) play to keep their place. So the way is
+        // read from where the play-off leads, compared with this league: a place in a division
+        // above is promotion; a place in this division, or one below, is keeping it.
+        string? WayOf(Playoff p)
+        {
+            if (p.For == PlayoffPurposes.Continental || p.To.Length == 0) return null;
+            if (LevelOf(p.To) is { } to)
+                return to < league.League.Level ? PlayoffWays.Up : PlayoffWays.Down;
+            return p.For == PlayoffPurposes.Relegation ? PlayoffWays.Down : PlayoffWays.Up;
+        }
+
+        int? LevelOf(string id) =>
+            country.Leagues.FirstOrDefault(l => l.Id == id)?.Level
+            ?? country.Groups.FirstOrDefault(g => g.Id == id)?.Level;
 
         // "Promotion play-off for a place in Liga 1, against Liga 1's Relegation Group 7th"
         string PlayoffLabel(Playoff p)
         {
             if (p.For == PlayoffPurposes.Continental) return "Play-off for a continental place";
-            var what = p.For == PlayoffPurposes.Relegation ? "Relegation play-off" : "Promotion play-off";
-            var label = p.To.Length > 0 ? $"{what} for a place in {NameOf(p.To)}" : what;
+            var way = WayOf(p);
+            var what = way == PlayoffWays.Down ? "Relegation play-off" : "Promotion play-off";
+            var label = p.To.Length == 0 ? what
+                : way == PlayoffWays.Down && p.To == league.League.Id ? $"{what} to keep its place in {NameOf(p.To)}"
+                : $"{what} for a place in {NameOf(p.To)}";
             if (p.Against is { } a)
                 label += $", against {NameOf(a.League)}'s {(a.Group is { Length: > 0 } g ? g + " " : "")}{Ordinal(a.Place)}";
             return label;

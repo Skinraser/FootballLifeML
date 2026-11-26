@@ -51,7 +51,10 @@ public static class ApiHost
         // a career is played in a save of its own, never in the world itself
         var open = options.App == ApiApp.Career ? SaveToOpen(saves, options.Database) : options.Database;
         builder.Services.AddSingleton(saves);
-        builder.Services.AddSingleton(new World(open, options.StructuresDir, options.SnapshotsDir ?? AppPaths.SnapshotsDir));
+        builder.Services.AddSingleton(new World(open, options.StructuresDir, options.SnapshotsDir ?? AppPaths.SnapshotsDir)
+        {
+            Template = options.App == ApiApp.Career ? options.Database : null,
+        });
         builder.Services.AddSingleton(pad ?? new PadEvents());
         builder.Services.AddSingleton<ImportJob>();
         builder.Services.AddSingleton<BadgeStore>();

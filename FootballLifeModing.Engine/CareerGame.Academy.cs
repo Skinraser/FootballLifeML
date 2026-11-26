@@ -58,7 +58,7 @@ public sealed partial class CareerGame
                 // the same way and from the same seed, so what the screen shows now is what he
                 // turns out to have: the one judgement this screen exists for cannot be "?".
                 Growth.Range(ceiling[p.Id], p.Level, spread),
-                FirstWage(p.Level, p.Age), p.Level >= weakest))
+                FirstWage(p.Level, p.Age, club), p.Level >= weakest))
             .ToList();
         var plan = _conn.QueryFirstOrDefault<(long Spend, string? Focus)>("SELECT spend, focus FROM career_academy WHERE club_id = @club", new { club });
         var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
@@ -69,9 +69,15 @@ public sealed partial class CareerGame
     /// <summary>
     /// What a boy's first professional contract pays: what any player of his ability and age is
     /// worth. He is not cheap because he is young — he is cheap because he is not very good yet,
-    /// and the day he is good he is paid for it like everybody else (docs/economy.md).
+    /// and the day he is good he is paid for it like everybody else (docs/economy.md). Never less
+    /// than his club's floor (Sim.Pay): a first professional contract at a professional club pays
+    /// a professional's wage — France's least is €2,800 a month in Ligue 1 for exactly this contract.
     /// </summary>
-    internal static long FirstWage(int level, int age) => Economy.Wage(Economy.Value(level, age));
+    internal long FirstWage(int level, int age, long club)
+    {
+        var value = Economy.Value(level, age);
+        return Math.Max(Economy.Wage(value), PayScale(club).Floor(value));
+    }
 
     /// <summary>
     /// Brings a boy through: he joins the senior squad on his first professional contract, and is
@@ -83,7 +89,7 @@ public sealed partial class CareerGame
         var club = AtWork(c);
         var boy = Academy(club, c.Date).FirstOrDefault(p => p.Id == playerId)
                   ?? throw new InvalidOperationException("he is not in your academy");
-        var wage = FirstWage(boy.Level, boy.Age);
+        var wage = FirstWage(boy.Level, boy.Age, club);
         var money = Finance(club);
         if (money.WageBill + wage > money.WageBudget)
             throw new InvalidOperationException($"€{Money(wage)} a week for {boy.Name} would take you over your wage budget");

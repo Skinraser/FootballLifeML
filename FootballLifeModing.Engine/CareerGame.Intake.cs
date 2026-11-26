@@ -117,7 +117,7 @@ public sealed partial class CareerGame
             foreach (var boy in academy)
                 switch (Intake.Decide(boy.Age, plan.GetValueOrDefault(boy.Id, SquadRole.Surplus)))
                 {
-                    case AcademyDecision.Promote: promote.Add((boy.Id, club, FirstWage(boy.Level, boy.Age))); break;
+                    case AcademyDecision.Promote: promote.Add((boy.Id, club, FirstWage(boy.Level, boy.Age, club))); break;
                     case AcademyDecision.Release: release.Add((boy.Id, club)); break;
                 }
         }

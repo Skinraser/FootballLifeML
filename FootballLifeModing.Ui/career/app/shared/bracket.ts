@@ -144,24 +144,26 @@ const STEP = 140;
                as a list, as the canvas reads an FA Cup round -->
           <div class="round-head">
             <span class="k">{{ r.name }}</span>
-            <span class="muted">{{ r.ties.length }} ties@if (r.date) { <span> · {{ day(r.date) }}</span> }</span>
+            <span class="muted">{{ listed(r).length }} of {{ r.ties.length }} ties@if (r.date) { <span> · {{ day(r.date) }}</span> }</span>
           </div>
+          <!-- one column, read as the results are: home, score, away, and how it was settled -->
           <div class="ties">
             @if (r.ties.length === 0) { <p class="empty-state">This round has not been drawn yet.</p> }
-            @for (t of r.ties; track t.key) {
-              <div class="tie-row" [class.ours]="t.ours" [class.waiting]="!t.played && !!t.away">
+            @else if (listed(r).length === 0) { <p class="empty-state">{{ onlyText() }}</p> }
+            @for (t of listed(r); track t.key) {
+              <div class="tie-row" [class.ours]="t.ours && !only()" [class.waiting]="!t.played && !!t.away">
                 <span class="side home" [class.through]="t.home.through" [class.out]="t.played && !t.home.through">
                   <b>{{ t.home.name }}</b>
-                  <fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" style="--crest-size: 18px" />
+                  <fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" style="--crest-size: 22px" />
                 </span>
-                <span class="n mid">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}</span>
+                <span class="n mid" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}</span>
                 <span class="side away" [class.through]="!!t.away?.through" [class.out]="t.played && !t.away?.through">
                   @if (t.away; as away) {
-                    <fl-crest kind="clubs" [id]="away.clubId" [name]="away.name" style="--crest-size: 18px" />
+                    <fl-crest kind="clubs" [id]="away.clubId" [name]="away.name" style="--crest-size: 22px" />
                     <b>{{ away.name }}</b>
                   } @else { <b class="bye">no opponent</b> }
                 </span>
-                @if (t.note) { <span class="how">{{ shortNote(t.note) }}</span> }
+                <span class="how">{{ t.note ? shortNote(t.note) : '' }}</span>
               </div>
             }
           </div>
@@ -276,21 +278,21 @@ const STEP = 140;
     /* -------------------------------------------------------------- the rounds before it, listed */
     .round-head { display: flex; align-items: baseline; gap: 10px; flex: none; }
     .round-head .muted { margin-left: auto; }
-    .ties { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; align-content: start; }
-    .tie-row { display: grid; grid-template-columns: minmax(0, 1fr) 78px minmax(0, 1fr); align-items: center; gap: 8px;
-      padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line);
-      font-size: 13px; }
-    .tie-row.ours { background: var(--accent-soft); border-color: var(--accent-line); }
-    .tie-row.waiting { border-style: dashed; }
-    .tie-row .side { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .tie-row .side.home { justify-content: flex-end; }
-    .tie-row .side b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-    .tie-row .side.through b { font-weight: 700; }
-    .tie-row .side.out b { color: #7D879A; }
+    .ties { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 6px; }
+    .tie-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 130px; align-items: center; gap: 12px;
+      padding: 6px 10px; border-radius: 9px; font-size: 13.5px; }
+    .tie-row:hover { background: var(--hover); }
+    .tie-row.ours { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .tie-row .side { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .tie-row .side.home { justify-content: flex-end; text-align: right; }
+    .tie-row .side b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: var(--text-2); }
+    .tie-row .side.through b { font-weight: 700; color: var(--text); }
+    .tie-row .side.out b { color: var(--muted); }
     .tie-row .side .bye { color: var(--faint); font-style: italic; }
-    .tie-row .mid { text-align: center; padding: 3px 0; border-radius: 6px; background: rgba(255, 255, 255, .06); }
-    .tie-row .how { grid-column: 1 / -1; text-align: center; font: 700 9px var(--body-font); letter-spacing: .1em;
-      text-transform: uppercase; color: var(--accent); }
+    .tie-row .mid { text-align: center; padding: 4px 0; border-radius: 7px; background: var(--panel-3); font: 700 15px var(--heading);
+      font-variant-numeric: tabular-nums; }
+    .tie-row .mid.todo { background: transparent; border: 1px solid var(--line-strong); color: var(--faint); font-size: 12px; }
+    .tie-row .how { text-align: right; font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   `,
 })
 export class Bracket {
@@ -299,6 +301,13 @@ export class Bracket {
   /** Kept for the callers that had it; the board is drawn whole either way. */
   readonly scrolls = input(true);
   readonly winner = input<string | null>(null);
+  /** The listed rounds show only the picked-out ties (a chosen country's); the board stays whole. */
+  readonly only = input(false);
+  readonly onlyText = input('None of the picked clubs played in this round.');
+
+  protected listed(r: BracketRound) {
+    return this.only() ? r.ties.filter(t => t.ours) : r.ties;
+  }
 
   protected readonly day = day;
   protected readonly FINAL_W = FINAL_W;

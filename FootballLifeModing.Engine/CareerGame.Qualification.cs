@@ -39,8 +39,18 @@ public sealed partial class CareerGame
     /// <param name="Kind">The competition's own id, for the colour a table draws the place in, or promotion | playoff | relegation | group.</param>
     /// <param name="Group">The table the place is read from when it is one group's (Liga 1's Relegation Group): the group's
     /// name as its fixtures carry it. Null for the league's own table.</param>
+    /// <param name="Way">A play-off's direction for the clubs of this table: <see cref="PlayoffWays.Up"/> (a promotion
+    /// play-off), <see cref="PlayoffWays.Down"/> (a relegation play-off, to keep the place), or null for one that
+    /// moves nobody between divisions (a continental place, a title knockout).</param>
     public sealed record PlaceMark(int Position, string Competition, string Short, string Stage, string Label, string Kind,
-                                   string? Group = null);
+                                   string? Group = null, string? Way = null);
+
+    /// <summary>Which way a play-off can move the clubs of the table it is marked on.</summary>
+    public static class PlayoffWays
+    {
+        public const string Up = "up";
+        public const string Down = "down";
+    }
 
     /// <summary>Every confederation's ranking of its associations, as it stands in the career.</summary>
     public List<NationRankingView> NationRankings()

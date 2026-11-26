@@ -1067,6 +1067,8 @@ export interface PlaceMark {
   kind: string;
   /** The group whose table the place is read from (Liga 1's Relegation Group); null for the league's own table. */
   group?: string | null;
+  /** A play-off's direction for this table's clubs: up (promotion play-off), down (relegation play-off), or none. */
+  way?: 'up' | 'down' | null;
 }
 
 export interface WorldTableView { league: WorldLeague | null; table: StandingRow[]; places: PlaceMark[] | null }
@@ -1250,6 +1252,8 @@ export interface ContStage {
   bracketed: boolean;
   /** What each run of places in the table is worth; empty for a stage that has no table. */
   zones: ContPlaceZone[];
+  /** Which way through a round split in two it belongs to: champions, league or main; null for everybody's. */
+  path: string | null;
 }
 
 /**
@@ -1267,6 +1271,8 @@ export interface ContPlaceZone {
   kind: string;
   /** Only the best this many across the groups, where the rule says so. */
   best: number | null;
+  /** Only the worst this many across the groups (League A's two worst fourth-placed teams). */
+  worst: number | null;
 }
 
 /** A country in a continental competition: our nation id (for the flag), its name, and its clubs taking part. */

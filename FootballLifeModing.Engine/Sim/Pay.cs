@@ -46,10 +46,19 @@ public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0)
     public static double LeagueBase(double elevenMedian) =>
         elevenMedian <= 0 ? 0 : Math.Min(AnchorBase * Math.Pow(elevenMedian / AnchorEleven, Curve), MostOfEleven * elevenMedian);
 
-    /// <summary>A club's base: its league's, tilted by how its first eleven is paid against the league's.</summary>
+    /// <summary>The least and most of its league's base a club's can be.</summary>
+    public const double ClubLeast = 0.7, ClubMost = 1.4;
+
+    /// <summary>
+    /// A club's base: its league's, tilted by how its first eleven is paid against the league's —
+    /// but within 70% to 140% of it. The league decides what a professional there is paid at
+    /// least: a club promoted from the part-time game pays its new league's minimum, not the
+    /// €40–60 it paid below. It used to be held to a fifth of the club's own first eleven, which
+    /// left Sydney United, up from the NSW league, paying A-League reserves €42 a week.
+    /// </summary>
     public static double ClubBase(double leagueBase, double clubEleven, double leagueEleven) =>
-        leagueBase <= 0 || clubEleven <= 0 || leagueEleven <= 0 ? 0
-            : Math.Min(leagueBase * Math.Pow(clubEleven / leagueEleven, ClubTilt), MostOfEleven * clubEleven);
+        leagueBase <= 0 || leagueEleven <= 0 ? 0
+            : leagueBase * Math.Clamp(Math.Pow(Math.Max(0, clubEleven) / leagueEleven, ClubTilt), ClubLeast, ClubMost);
 
     /// <summary>A man's share of the base: <see cref="Least"/> for one of no value, all of it from his league's typical player up.</summary>
     public static double Spread(long value, long typical) =>

@@ -115,8 +115,10 @@ export class CareerState {
 
   /**
    * Runs the career on to a day you pick, simulating your matches on the way. The server is asked
-   * for short pieces, about a day each, and every open screen is brought up to date after each
-   * one, so the calendar shows each day done as it is done rather than all at once at the end.
+   * for short pieces, about a day each, and the clock is moved on after each one, so the calendar
+   * shows the days going by. Only the clock, as Continue does: drawing the open screen again
+   * after every day cost the calendar a quarter of a second and a hundred kilobytes a day on top
+   * of the football. The screen is drawn once, on the day the run stops.
    * It stops at the day, or at anything that stops the career — a contract running out, the end
    * of the season.
    */
@@ -128,7 +130,8 @@ export class CareerState {
     try {
       for (let step = 0; step < 2000; step++) {
         const r = await this.api.simulateTo(date, 1);
-        await this.changed();
+        await this.refresh();
+        void this.showAlerts();
         if (r.date >= date) {
           this.notify.info(`${r.date}: ${r.text}`);
           return;
@@ -143,10 +146,10 @@ export class CareerState {
       this.notify.info('Still going — run it again to carry on.');
     } catch (e) {
       this.notify.error(e);
-      await this.changed();
     } finally {
       this.busy.set(false);
       this.simulatingTo.set(null);
+      await this.changed();
     }
   }
 

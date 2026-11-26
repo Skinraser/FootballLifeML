@@ -43,7 +43,13 @@ static class BadgeEndpoints
         g.MapPost("/nations", async (World w, BadgeFetcher f, CancellationToken token) =>
         {
             var nations = await w.Run(db => db.Connection.Rows<(long Id, string Name)>(
-                    "SELECT DISTINCT n.id, n.name FROM nation n JOIN competition c ON c.nation_id = n.id ORDER BY n.name")
+                    """
+                    SELECT n.id, n.name FROM nation n
+                    WHERE EXISTS (SELECT 1 FROM competition c WHERE c.nation_id = n.id)
+                       -- a country with no league in the data still plays under its flag
+                       OR EXISTS (SELECT 1 FROM club t WHERE t.nation_id = n.id AND t.kind = @kind)
+                    ORDER BY n.name
+                    """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation })
                 .Select(n => new BadgeTarget("nations", n.Id, n.Name)).ToList());
             return await f.Nations(nations, token);
         });
@@ -197,11 +203,35 @@ static class BadgeEndpoints
         {
             "competitions" => await LeagueNation(w, id),
             CupBadge.Kind => await CupNation(w, id),
+            // a national team is a row of the club table: it plays under its country's flag
+            "clubs" => await TeamNation(w, id),
             _ => null,
         };
         if (nation is not { } nationId) return null;
         var flag = store.FileOf("nations", nationId);
         return File.Exists(flag) ? flag : null;
+    }
+
+    /// <summary>
+    /// The national teams of the save that is open, by their club id. They are made when a career
+    /// starts, so their ids are the save's own: the map is read again for another save, and when an
+    /// id it has never seen turns up (a career started since).
+    /// </summary>
+    static (string Path, Dictionary<long, long> Teams)? _teams;
+
+    /// <summary>The country a national team plays for; null for a club.</summary>
+    static async Task<long?> TeamNation(World w, long club)
+    {
+        var path = w.Db.Path;
+        lock (Nations)
+            if (_teams is { } t && t.Path == path && (t.Teams.Count > 0 && club <= t.Teams.Keys.Max()))
+                return t.Teams.TryGetValue(club, out var n) ? n : null;
+        var teams = await w.Read(db => db.Connection.Rows<(long Id, long Nation)>(
+                "SELECT id, nation_id FROM club WHERE kind = @kind AND nation_id IS NOT NULL",
+                new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation })
+            .ToDictionary(r => r.Id, r => r.Nation));
+        lock (Nations) _teams = (path, teams);
+        return teams.TryGetValue(club, out var nation) ? nation : null;
     }
 
     static async Task<long?> LeagueNation(World w, long competition)
@@ -210,7 +240,7 @@ static class BadgeEndpoints
         long? nation;
         lock (Nations) known = Nations.TryGetValue(competition, out nation);
         if (known) return nation;
-        nation = await w.Run(db => db.Connection.Rows<long?>(
+        nation = await w.Read(db => db.Connection.Rows<long?>(
             "SELECT nation_id FROM competition WHERE id = @id", new { id = competition }).FirstOrDefault());
         lock (Nations) Nations[competition] = nation;
         return nation;
@@ -229,7 +259,7 @@ static class BadgeEndpoints
         {
             if (_cupNations == null)
             {
-                var nations = await w.Run(db => db.Connection.Rows<(long Id, string Name)>("SELECT id, name FROM nation")
+                var nations = await w.Read(db => db.Connection.Rows<(long Id, string Name)>("SELECT id, name FROM nation")
                     .GroupBy(n => n.Name, StringComparer.OrdinalIgnoreCase)
                     .ToDictionary(g => g.Key, g => g.First().Id, StringComparer.OrdinalIgnoreCase));
                 var map = new Dictionary<long, long?>();
