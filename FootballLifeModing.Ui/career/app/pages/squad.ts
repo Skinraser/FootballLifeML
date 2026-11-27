@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { reason, reasonShort, reasonTag, money, status } from '../core/format';
 import { DressingRoomView, PlayerCard, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
@@ -224,6 +225,12 @@ const RADAR: [string, string[]][] = [
 
               <div class="buttons">
                 <button class="btn-g" (click)="talk('renew')">Offer contract</button>
+                @if (listedAt(); as asking) {
+                  <button class="btn-g" (click)="sell()" [attr.title]="'Up for sale at ' + money(asking)">For sale · {{ money(asking) }}</button>
+                  <button class="btn-g" (click)="unlist()">Take off the list</button>
+                } @else {
+                  <button class="btn-g" (click)="sell()">Put up for sale</button>
+                }
                 <button class="btn-g" (click)="talk('loan-out')">Loan out</button>
                 <button class="btn-g danger" (click)="release()">Release</button>
               </div>
@@ -382,11 +389,14 @@ const RADAR: [string, string[]][] = [
 export class SquadPage extends CareerPage {
   protected override readonly hints = 'A Open · LT / RT Tabs';
   private readonly dialog = inject(MatDialog);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly rows = signal<SquadRow[]>([]);
   protected readonly room = signal<DressingRoomView | null>(null);
   protected readonly picked = signal<number | null>(null);
   protected readonly card = signal<PlayerCard | null>(null);
+  /** What you are asking for the picked player, when he is up for sale (docs/selling.md). */
+  protected readonly listedAt = signal<number | null>(null);
   protected readonly money = money;
   protected readonly reason = reason;
   protected readonly reasonTag = reasonTag;
@@ -584,7 +594,39 @@ export class SquadPage extends CareerPage {
 
   protected async pick(id: number) {
     this.picked.set(id);
-    await this.notify.guard(async () => this.card.set(await this.api.player(id)));
+    await this.notify.guard(async () => {
+      const [card, selling] = await Promise.all([this.api.player(id), this.api.selling().catch(() => null)]);
+      this.card.set(card);
+      this.listedAt.set(selling?.listed.find(l => l.playerId === id)?.asking ?? null);
+    });
+  }
+
+  /** Puts him up for sale or changes the price; blank takes what a club would ask, the price that sells. */
+  protected async sell() {
+    const p = this.card();
+    if (!p) return;
+    const now = this.listedAt();
+    const asked = prompt(now !== null
+      ? `What do you want for ${p.name}? He is up for sale at ${money(now)}.`
+      : `What do you want for ${p.name}? Leave it blank for the price a club would ask.`,
+      now !== null ? String(now) : '');
+    if (asked === null) return;
+    const value = asked.trim() === '' ? undefined : Number(asked.replace(/[^0-9]/g, ''));
+    await this.notify.guard(async () => {
+      const r = await this.api.listForTransfer(p.id, value);
+      this.notify.info(r.message);
+      await this.pick(p.id);
+    });
+  }
+
+  protected async unlist() {
+    const p = this.card();
+    if (!p) return;
+    await this.notify.guard(async () => {
+      const r = await this.api.unlist(p.id);
+      this.notify.info(r.message);
+      await this.pick(p.id);
+    });
   }
 
   protected async talk(kind: TalkKind) {
@@ -621,7 +663,11 @@ export class SquadPage extends CareerPage {
     const [rows, room] = await Promise.all([this.api.squad(), this.api.dressingRoom().catch(() => null)]);
     this.rows.set(rows);
     this.room.set(room);
-    const keep = rows.find(r => r.id === this.picked()) ?? rows.find(r => r.slot) ?? rows[0];
+    // the one you had; on opening, the man another screen sent you to (?player=, the dressing room)
+    const sent = Number(this.route.snapshot.queryParamMap.get('player'));
+    const keep = rows.find(r => r.id === this.picked())
+      ?? (this.picked() === null ? rows.find(r => r.id === sent) : undefined)
+      ?? rows.find(r => r.slot) ?? rows[0];
     if (keep) await this.pick(keep.id);
   }
 
