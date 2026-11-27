@@ -20,7 +20,9 @@ public sealed partial class CareerGame
     /// <param name="Fixture">Which match it came out of, so one match is not reported twice.</param>
     /// <param name="Haul">One man's afternoon rather than a result, which is capped separately.</param>
     /// <param name="Yours">It happened in your own country.</param>
-    readonly record struct Story(int Weight, string Text, long Fixture, bool Haul, bool Yours);
+    /// <param name="Player">The man whose afternoon it was, for a haul.</param>
+    readonly record struct Story(int Weight, string Text, long Fixture, bool Haul, bool Yours,
+                                 string? Player = null, int Goals = 0, int Assists = 0, bool Cup = false);
 
     /// <summary>
     /// The day's news from everywhere else. Run once a day after the world has played, inside the
@@ -53,8 +55,10 @@ public sealed partial class CareerGame
             if (s.Haul) hauls++;
             picked.Add(s);
         }
-        var best = picked.OrderByDescending(s => s.Weight).Select(s => s.Text).ToList();
-        Send(d, "news", best.Count == 1 ? "Elsewhere" : "Around the grounds", string.Join("\n", best));
+        var ordered = picked.OrderByDescending(s => s.Weight).ToList();
+        var best = ordered.Select(s => s.Text).ToList();
+        Send(d, "news", best.Count == 1 ? "Elsewhere" : "Around the grounds", string.Join("\n", best),
+            data: new { card = "results", items = ordered.Select(ResultCard).Where(x => x != null).ToList() });
     }
 
     /// <summary>
@@ -96,7 +100,7 @@ public sealed partial class CareerGame
             yield return new Story(weight, WorldNews.Result(
                 homeWon ? f.Home : f.Away, homeWon ? f.Away : f.Home,
                 (int)Math.Max(f.HomeGoals, f.AwayGoals), (int)Math.Min(f.HomeGoals, f.AwayGoals),
-                homeWon, loser - winner, margin, f.Cup != null, f.Id), f.Id, Haul: false, yours);
+                homeWon, loser - winner, margin, f.Cup != null, f.Id), f.Id, Haul: false, yours, Cup: f.Cup != null);
         }
     }
 
@@ -130,8 +134,29 @@ public sealed partial class CareerGame
             yield return new Story(weight, h.Goals >= WorldNews.ManyGoals
                 ? WorldNews.Haul(h.Player, h.Club, (int)h.Goals, game.Opponent, game.For, game.Against)
                 : WorldNews.Made(h.Player, h.Club, (int)h.Assists, game.Opponent),
-                h.Fixture, Haul: true, yours);
+                h.Fixture, Haul: true, yours, h.Player, (int)h.Goals, (int)h.Assists);
         }
+    }
+
+    /// <summary>
+    /// One story as its card draws it: the match it came from, both sides, and what kind of news
+    /// it is — a beating, a shock, or one man's afternoon.
+    /// </summary>
+    object? ResultCard(Story s)
+    {
+        var f = _conn.Rows<(long Home, long Away, long? Hg, long? Ag)>(
+            "SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture WHERE id = @id", new { id = s.Fixture }).FirstOrDefault();
+        if (f.Hg is not { } hg || f.Ag is not { } ag) return null;
+        var (competition, _) = CardCompetitionOf(s.Fixture);
+        var home = CardClubOf(f.Home);
+        var label = s.Haul ? (s.Goals >= WorldNews.ManyGoals ? (s.Goals == 3 ? "Hat-trick" : $"{s.Goals} goals") : $"{s.Assists} assists")
+            : Math.Abs(hg - ag) >= 4 ? "Thrashing" : s.Cup ? "Cup shock" : "Upset";
+        return new
+        {
+            fixtureId = s.Fixture, home, away = CardClubOf(f.Away), homeGoals = hg, awayGoals = ag,
+            competition, country = home.Country, label, text = s.Text, yours = s.Yours,
+            haul = s.Haul ? new { name = s.Player, goals = s.Goals, assists = s.Assists } : null,
+        };
     }
 
     /// <summary>Who they played and what it finished, from the fixture the haul was in.</summary>

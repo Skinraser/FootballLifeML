@@ -54,7 +54,7 @@ public static class Contracts
     public static long Wage(long value, string status, Pay? scale = null)
     {
         var pay = scale ?? Pay.Full;
-        return Math.Max(Economy.Round(Economy.Wage(value) * SquadStatus.WageFactor(status) * pay.Scale), pay.Floor(value));
+        return pay.Capped(Math.Max(Economy.Round(Economy.Wage(value) * SquadStatus.WageFactor(status) * pay.Scale), pay.Floor(value)), value);
     }
 
     /// <summary>The longest contract he'll sign: older players only want short ones.</summary>
@@ -85,8 +85,10 @@ public static class Contracts
         // move, he wants something for the upheaval, a little less of it as he gets older
         var stay = age <= 30 ? 1.05 : age <= 32 ? 1.03 : PastPrime(age, star).Top;
         var move = age switch { <= 30 => 1.15, <= 32 => 1.08, _ => 1.03 };
-        var asks = Math.Max(Wage(value, status, scale) * Prime(age), currentWage * (staying ? stay : move));
-        return Economy.Round(asks * Unsigned(months));
+        var asks = Economy.Round(Math.Max(Wage(value, status, scale) * Prime(age), currentWage * (staying ? stay : move)) * Unsigned(months));
+        // nobody in the league is paid more than its most, so a man already paid within it asks no
+        // more than that; one paid more elsewhere still asks what he has, and a club there can't meet it
+        return scale is { Cap: > 0 } capped && currentWage <= capped.Cap ? capped.Capped(asks, value) : asks;
     }
 
     /// <summary>

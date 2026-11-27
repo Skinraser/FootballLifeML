@@ -488,7 +488,8 @@ public sealed partial class CareerGame
             Contracts.ReleaseClause(Economy.Value(level, age), rng), d);
         var text = $"{ClubName(rival)} have signed {name} from {ClubName(seller)} for €{Money(fee)} "
                  + "while you were still talking about the fee.";
-        Send(d, "transfer", $"{name} joins {ClubName(rival)}", text, "player", t.PlayerId, Importance.Alert);
+        Send(d, "transfer", $"{name} joins {ClubName(rival)}", text, "player", t.PlayerId, Importance.Alert,
+            data: MoveCard("lost", t.PlayerId, seller, rival, d, fee: fee));
         return text;
     }
 }

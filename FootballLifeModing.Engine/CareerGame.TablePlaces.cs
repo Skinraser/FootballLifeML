@@ -172,6 +172,12 @@ public sealed partial class CareerGame
                 Add(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", m.Group, NameOf(m.To));
             foreach (var p in other.Playoffs.Where(p => p.In == league.League.Id && p.Group != null))
                 Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To), WayOf(p));
+            // the places this league sends into another league's bracket: the Bundesliga's 16th
+            // in the 2. Bundesliga's promotion play-off, written as a join in the lower file
+            foreach (var p in other.Playoffs)
+            foreach (var j in p.Join.Where(j => j.League == league.League.Id))
+                if (j.Group != null) Add(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p, other.Id), j.Group, NameOf(p.To), WayOf(p));
+                else AddDecided(j.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p, other.Id), NameOf(p.To), WayOf(p));
         }
 
         // what the opening phase's places are worth: which group each of them carries into. It is
@@ -248,7 +254,7 @@ public sealed partial class CareerGame
             ?? country.Groups.FirstOrDefault(g => g.Id == id)?.Level;
 
         // "Promotion play-off for a place in Liga 1, against Liga 1's Relegation Group 7th"
-        string PlayoffLabel(Playoff p)
+        string PlayoffLabel(Playoff p, string? owner = null)
         {
             if (p.For == PlayoffPurposes.Continental) return "Play-off for a continental place";
             var way = WayOf(p);
@@ -258,6 +264,16 @@ public sealed partial class CareerGame
                 : $"{what} for a place in {NameOf(p.To)}";
             if (p.Against is { } a)
                 label += $", against {NameOf(a.League)}'s {(a.Group is { Length: > 0 } g ? g + " " : "")}{Ordinal(a.Place)}";
+            // a bracket two leagues side by side share: the Regionalliga Nord's champion plays the
+            // Bayern champion, and each table names the other side ("against Regionalliga Bayern's 1st")
+            if (p.Join.Any(j => j.League is { Length: > 0 } x && x != (owner ?? league.League.Id)))
+            {
+                var sides = p.Join.Where(j => j.League is { Length: > 0 }).Select(j => (League: j.League!, j.Places))
+                    .Prepend((League: owner ?? league.League.Id, p.Places))
+                    .Where(x => x.League != league.League.Id)
+                    .Select(x => $"{NameOf(x.League)}'s {Places(x.Places)}");
+                label += $", against {string.Join(" and ", sides)}";
+            }
             return label;
         }
 

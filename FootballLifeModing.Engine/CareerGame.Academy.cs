@@ -101,7 +101,8 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         Send(c.Date, "squad", $"{boy.Name} signs his first professional contract",
-            $"{boy.Name} ({boy.Age}) comes up from the academy on €{Money(wage)} a week for {FirstContractYears} years.");
+            $"{boy.Name} ({boy.Age}) comes up from the academy on €{Money(wage)} a week for {FirstContractYears} years.",
+            data: MoveCard("promoted", playerId, null, club, c.Date, wage: wage));
         return Academy()!;
     }
 
@@ -136,7 +137,8 @@ public sealed partial class CareerGame
                   ?? throw new InvalidOperationException("he is not in your academy");
         _conn.Execute("UPDATE player SET club_id = NULL, youth = 0 WHERE id = @playerId", new { playerId });
         Send(c.Date, "squad", $"{boy.Name} is released",
-            $"{boy.Name} ({boy.Age}) has been let go without a professional contract.");
+            $"{boy.Name} ({boy.Age}) has been let go without a professional contract.",
+            data: MoveCard("youthReleased", playerId, club, null, c.Date));
         return Academy()!;
     }
 

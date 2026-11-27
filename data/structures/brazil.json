@@ -250,6 +250,7 @@
       ],
       "participants": [],
       "fallback": null,
+      "prize": 15500000,
       "verify": [
         "in reality the Serie A clubs in the Copa Libertadores join in the third round and the first two rounds are single matches won by the away side on a draw; with only the three national divisions in the data all 60 clubs enter in the first round and the missing state-cup qualifiers show as byes",
         "the two-legged round of 16 is modelled as a single match to keep the bracket short",

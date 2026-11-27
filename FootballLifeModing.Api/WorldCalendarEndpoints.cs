@@ -26,7 +26,7 @@ static class WorldCalendarEndpoints
             {
                 var on = Parse(date) ?? CareerDate(db);
                 var badges = Badges(w, db);
-                var rows = Competitions(w, on, Game(w, db).CupRoundDays())
+                var rows = Competitions(w, on, Game(w, db).WorldBegan(), Game(w, db).CupRoundDays())
                     .Select(c => Row(c, on, badges))
                     .Where(r => state is null or "" || r.State == state)
                     .Where(r => scope is null or "" || string.Equals(r.ScopeId, scope, StringComparison.OrdinalIgnoreCase))
@@ -75,7 +75,7 @@ static class WorldCalendarEndpoints
         // club going down out of one is the club coming up into the next (CareerGame.CountrySeason)
         g.MapGet("/country", (World w, string scope, int? season) => w.Read(db =>
         {
-            var country = w.Structures.LoadAllShared().Select(f => f.Structure)
+            var country = new StructureStore(w.PlayingDir).LoadAllShared().Select(f => f.Structure)
                 .FirstOrDefault(s => string.Equals(WorldCalendar.Slug(s.Name), scope, StringComparison.OrdinalIgnoreCase));
             return country == null
                 ? new CareerGame.CountrySeasonView(0, "", null, 0, [], [])
@@ -140,7 +140,7 @@ static class WorldCalendarEndpoints
             var facts = game.Overview(top ?? 8);
             var byCompetition = facts.Leagues.ToDictionary(l => l.CompetitionId);
             var mine = new CareerGame(db).Info().CompetitionId;
-            var rows = Competitions(w, on).Where(c => c.Kind == WorldCalendar.League)
+            var rows = Competitions(w, on, game.WorldBegan()).Where(c => c.Kind == WorldCalendar.League)
                 .Select(c => Row(c, on, badges))
                 .Where(r => r.CompetitionId is { } id && byCompetition.ContainsKey(id))
                 .Select(r =>
@@ -159,7 +159,7 @@ static class WorldCalendarEndpoints
             w.Read(db =>
             {
                 var on = Parse(date) ?? CareerDate(db);
-                var c = Competitions(w, on, Game(w, db).CupRoundDays()).FirstOrDefault(c => c.Id == id)
+                var c = Competitions(w, on, Game(w, db).WorldBegan(), Game(w, db).CupRoundDays()).FirstOrDefault(c => c.Id == id)
                         ?? throw new ArgumentException($"there's no competition \"{id}\" in the structure files");
                 return new WorldCompetitionView(Row(c, on, Badges(w, db)),
                     c.Stages.Select(s => new StageRow(s.Id, s.Name, Iso(s.From), s.To == s.From ? null : Iso(s.To),
@@ -167,11 +167,18 @@ static class WorldCalendarEndpoints
             }));
     }
 
-    /// <summary>Every competition, with its dates moved on to the season the career is in.</summary>
-    static List<CalendarCompetition> Competitions(World w, DateOnly on, IReadOnlyDictionary<string, string>? cupDays = null)
+    /// <summary>
+    /// Every competition, with its dates moved on to the season the career is in. An edition that
+    /// had begun before the world did (<paramref name="began"/>) is never played — the July-to-June
+    /// countries' 2025/26 and the confederations' cups of then keep their real results
+    /// (docs/league-structures.md, "The world begins on 1 January") — so the next one is shown
+    /// instead, as the career will play it, rather than one "under way" with nothing in it.
+    /// </summary>
+    static List<CalendarCompetition> Competitions(World w, DateOnly on, DateOnly? began,
+                                                  IReadOnlyDictionary<string, string>? cupDays = null)
     {
-        var countries = w.Structures.LoadAllShared().Select(f => f.Structure).ToList();
-        var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure).ToList();
+        var countries = new StructureStore(w.PlayingDir).LoadAllShared().Select(f => f.Structure).ToList();
+        var bodies = new BodyStore(Path.Combine(w.PlayingDir, "confederations")).LoadAllShared().Select(f => f.Structure).ToList();
         // the career's season a date belongs to
         var season = on.Month >= 7 ? on.Year : on.Year - 1;
         // Each file is moved by its own years. The files do not all describe the same year —
@@ -179,10 +186,25 @@ static class WorldCalendarEndpoints
         // football of the same moment — so one shift for the lot, read off whichever file came
         // first, placed every calendar-year country a year late (CareerGame.WorldSeason, ShiftFor).
         var all = countries
-            .SelectMany(country => WorldCalendar.Of(country)
-                .Select(c => Edition(c, season - (WorldCalendar.BaseSeason(country) ?? season), on)))
-            .Concat(bodies.SelectMany(body => WorldCalendar.Of(body))
-                .Select(c => Edition(c, season - c.Starts.Year, on)));
+            .SelectMany(country =>
+            {
+                var shift = season - (WorldCalendar.BaseSeason(country) ?? season);
+                // a country's season is played whole or not at all: a July-to-June one already
+                // going on the day the world began is not joined, cups and play-offs included.
+                // A calendar-year country's is always played, from the world's first day or on
+                // the way in for a career begun in July (CareerGame.ShiftFor)
+                if (!WorldCalendar.CalendarYear(country) && began is { } first
+                    && DateOnly.TryParse(country.Season.Starts, CultureInfo.InvariantCulture, out var starts)
+                    && WorldCalendar.AddYears(starts, shift) < first)
+                    shift++;
+                return WorldCalendar.Of(country).Select(c => Edition(c, shift, on));
+            })
+            .Concat(bodies.SelectMany(body => WorldCalendar.Of(body).Select(c => c.Kind == WorldCalendar.NationalTeam
+                // a national-team tournament comes round on its own cycle, not with the clubs' season
+                ? NationalEdition(c, body.Competitions.First(d => c.Id == $"{body.Id}/{d.Id}"), on, began)
+                // a confederation's or FIFA's club cup already going is not joined either
+                // (CareerGame.BeganBeforeTheCareer)
+                : Edition(c, season - c.Starts.Year, on) is var e && began is { } first && e.Starts < first ? e.Shift(1) : e)));
         return all.Select(c => OnTheDay(c, cupDays))
             .OrderBy(c => c.Starts).ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
     }
@@ -195,11 +217,44 @@ static class WorldCalendarEndpoints
     /// </summary>
     static CalendarCompetition Edition(CalendarCompetition c, int shift, DateOnly on)
     {
-        // a national-team tournament comes round every few years, not every year: its next
-        // edition is not this one a year on, and it keeps the place it always had
-        if (c.Kind == WorldCalendar.NationalTeam) return c.Shift(shift);
         var next = c.Shift(shift + 1);
         return next.Starts <= on ? next : c.Shift(shift);
+    }
+
+    /// <summary>
+    /// The edition of a national-team tournament to show on a date. Its file is written for one
+    /// edition (the World Cup's for 2030) and the others come every so many years from it
+    /// (<see cref="Cycle"/>), as the career plays them — not moved with the clubs' season, which
+    /// put the 2026 World Cup in 2025. The one being played if there is one; else the one that
+    /// finished since the clubs' season began; else the next. An edition already going on the
+    /// day the world began is not joined (its qualifying, the 2025 AFCON) and counts as not there.
+    /// </summary>
+    static CalendarCompetition NationalEdition(CalendarCompetition c, CompetitionDef def, DateOnly on, DateOnly? began)
+    {
+        if (Cycle.FileYear(def) is not { } file) return c;
+        var every = Cycle.YearsOf(def);
+        var first = Cycle.NextFrom(def, on.Year - Cycle.Span(def) - every);
+        var editions = Enumerable.Range(0, 4).Select(k => Entered(c.Shift(first + k * every - file), def, first + k * every))
+            .Where(e => began is not { } b || e.Starts >= b).ToList();
+        var seasonBegan = new DateOnly(on.Month >= 7 ? on.Year : on.Year - 1, 7, 1);
+        return editions.FirstOrDefault(e => e.Starts <= on && on <= e.Ends)
+               ?? editions.LastOrDefault(e => e.Ends < on && e.Ends >= seasonBegan)
+               ?? editions.FirstOrDefault(e => e.Starts > on)
+               ?? c;
+    }
+
+    /// <summary>
+    /// An edition filled by rows of its own (the 2026 World Cup's real 48) plays nothing before
+    /// the stage those rows enter: its play-off tournament has nobody, so it starts with its groups.
+    /// </summary>
+    static CalendarCompetition Entered(CalendarCompetition c, CompetitionDef def, int edition)
+    {
+        var entering = def.Entry.Rows.Where(r => r.Edition == edition)
+            .SelectMany(r => r.Places).Select(p => p.Stage).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (entering.Count == 0 || c.Stages.Where(st => entering.Contains(st.Id)).Select(st => (DateOnly?)st.From).Min() is not { } from)
+            return c;
+        var stages = c.Stages.Where(st => st.From >= from).ToList();
+        return stages.Count == 0 ? c : c with { Stages = stages, Starts = stages[0].From };
     }
 
     /// <summary>
@@ -245,7 +300,7 @@ static class WorldCalendarEndpoints
         var confederations = rows.Select(n => (n.GameId, Name: ConfederationName(n.Confederation)))
             .Where(n => n.Name != null)
             .GroupBy(n => (int)n.GameId).ToDictionary(g => g.Key, g => g.First().Name!);
-        var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure)
+        var bodies = new BodyStore(Path.Combine(w.PlayingDir, "confederations")).LoadAllShared().Select(f => f.Structure)
             .Where(b => !string.IsNullOrWhiteSpace(b.Confederation))
             .GroupBy(b => b.Confederation!, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => new BodyRef(g.First().Id, g.First().Name, g.First().Kind), StringComparer.OrdinalIgnoreCase);
@@ -310,7 +365,7 @@ static class WorldCalendarEndpoints
         return Parse(info.Date) ?? DateOnly.FromDateTime(DateTime.Today);
     }
 
-    static CareerGame Game(World w, FootballLifeModing.Data.WorldDb db) => new(db, w.Structures.Dir);
+    static CareerGame Game(World w, FootballLifeModing.Data.WorldDb db) => new(db, w.PlayingDir);
 
     static DateOnly? Parse(string? s) =>
         DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;

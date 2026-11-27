@@ -9,14 +9,19 @@ namespace FootballLifeModing.Engine;
 // The world's updates reaching a career already under way (docs/world-sync.md). A save is a copy
 // of the world taken the day its career began; the world goes on being edited after that — leagues
 // restored, clubs and real players added, names and kits corrected — and none of it used to reach
-// a career that had begun. Now, at each season's end, before the next one is laid out, the career
-// takes from the world what it does not have yet, for the countries whose season is turning:
+// a career that had begun. Now each country takes what it does not have yet on the day its own
+// season is settled, just before its next season is laid out (SettleCountryIfDone), so nothing
+// lands in a season being played:
 //
-//  - nations and leagues it has never seen;
+//  - leagues of its own the career has never seen;
 //  - clubs it has never seen, into their league — unless that league is already as big as its
 //    structure file says, which the career's own promotion and relegation now decide;
-//  - players it has never seen, at the clubs turning now or out of contract;
-//  - a club's name, short name, town and kits, and a country's name and code, as the world has them.
+//  - players it has never seen, at its clubs;
+//  - a club's name, short name, town and kits, and the country's name and code, as the world has them.
+//
+// A country the career has never had at all — with its leagues, clubs and players — and the free
+// agents the world has gained arrive on the career's turn of the year, 1 July, when the leagues
+// without a season are laid out (BeginNextYear).
 //
 // Nothing the career has played is touched: a player it already has keeps his club, his age, his
 // level and his contract, because those are the career's, not the world's. A row is recognised by
@@ -39,10 +44,11 @@ public sealed partial class CareerGame
     internal sealed record WorldSyncResult(int Nations, int Leagues, int Clubs, int Players, int ClubsRenamed, int LeftOut);
 
     /// <summary>
-    /// Takes the world's updates for the countries whose season turns today (see the file's head).
-    /// Returns null when there is no world to take them from.
+    /// Takes the world's updates for one country, by its number, on the day it settles — or, with
+    /// none, the countries the career has never had and the world's new free agents (see the
+    /// file's head). Returns null when there is no world to take them from.
     /// </summary>
-    internal WorldSyncResult? SyncWithWorld(DateOnly d, bool calendarYear)
+    internal WorldSyncResult? SyncWithWorld(DateOnly d, int? country)
     {
         if (_worldPath is not { } path || !File.Exists(path)) return null;
         // a career played in the world itself (tests, and careers from before saves) has nothing to take
@@ -51,7 +57,7 @@ public sealed partial class CareerGame
         _conn.Execute("ATTACH DATABASE @path AS w", new { path });
         try
         {
-            var result = Sync(calendarYear);
+            var result = Sync(country);
             if (result.Nations + result.Leagues + result.Clubs + result.Players > 0)
                 Send(d, "news", "The world has been updated", Describe(result));
             return result;
@@ -89,7 +95,7 @@ public sealed partial class CareerGame
         return text.ToString();
     }
 
-    WorldSyncResult Sync(bool calendarYear)
+    WorldSyncResult Sync(int? country)
     {
         // the world is only brought up to date by the database app, so it can be a version behind
         // or ahead of the save: only the columns both have are copied
@@ -98,30 +104,34 @@ public sealed partial class CareerGame
         using var tx = _conn.BeginTransaction();
 
         // ---- nations, by their country number ----
-        var nations = _conn.Rows<(long World, long? Save)>("""
-            SELECT wn.id, mn.id FROM w.nation wn LEFT JOIN main.nation mn ON mn.game_id = wn.game_id
-            """, transaction: tx).ToDictionary(x => x.World, x => x.Save);
+        var worldNations = _conn.Rows<(long World, long Code, long? Save)>("""
+            SELECT wn.id, wn.game_id, mn.id FROM w.nation wn LEFT JOIN main.nation mn ON mn.game_id = wn.game_id
+            """, transaction: tx);
+        var nations = worldNations.ToDictionary(x => x.World, x => x.Save);
+        // the world's nations in this call's reach: the one settling, or every one the career has never had
+        var inReach = worldNations.Where(x => country is { } c ? x.Code == c : x.Save == null).Select(x => x.World).ToHashSet();
         var newNations = 0;
-        foreach (var (world, save) in nations.ToList())
+        foreach (var world in inReach.ToList())
         {
-            if (save != null) continue;
+            if (nations[world] != null) continue;
             nations[world] = Copy("nation", world, columns["nation"], new(), tx);
             newNations++;
         }
-        _conn.Execute("""
-            UPDATE main.nation SET name = (SELECT wn.name FROM w.nation wn WHERE wn.game_id = main.nation.game_id),
-                                   code = (SELECT wn.code FROM w.nation wn WHERE wn.game_id = main.nation.game_id)
-            WHERE EXISTS (SELECT 1 FROM w.nation wn WHERE wn.game_id = main.nation.game_id
-                          AND (wn.name IS NOT main.nation.name OR wn.code IS NOT main.nation.code))
-            """, transaction: tx);
+        if (country is { } code)
+            _conn.Execute("""
+                UPDATE main.nation SET name = wn.name, code = wn.code
+                FROM (SELECT name, code FROM w.nation WHERE game_id = @code) wn
+                WHERE main.nation.game_id = @code AND (main.nation.name IS NOT wn.name OR main.nation.code IS NOT wn.code)
+                """, new { code }, tx);
 
         // ---- leagues ----
         var competitions = Matches("competition", tx);
+        var worldLeagueNation = _conn.Rows<(long Id, long Nation)>("SELECT id, nation_id FROM w.competition", transaction: tx)
+            .ToDictionary(x => x.Id, x => x.Nation);
         var newLeagues = new HashSet<long>();
         foreach (var (world, save) in competitions.ToList())
         {
-            if (save != null) continue;
-            var nation = _conn.ExecuteScalar<long>("SELECT nation_id FROM w.competition WHERE id = @world", new { world }, tx);
+            if (save != null || !worldLeagueNation.TryGetValue(world, out var nation) || !inReach.Contains(nation)) continue;
             if (nations.GetValueOrDefault(nation) is not { } into) continue;
             var id = Copy("competition", world, columns["competition"], new() { ["nation_id"] = into }, tx);
             competitions[world] = id;
@@ -129,13 +139,9 @@ public sealed partial class CareerGame
         }
         tx.Commit();
 
-        // which leagues are turning now is read from the structure files against the save's own
+        // how big each league may be is read from the structure files against the save's own
         // competitions, and a league added a moment ago is one of them now
         _worldLeagues = null;
-        _calendarYearCompetitions = null;
-        _turningClubs = null;
-        var calendarLeagues = CalendarYearCompetitions().ToHashSet();
-        bool TurningLeague(long? competition) => competition is { } c ? calendarLeagues.Contains(c) == calendarYear : !calendarYear;
         var sizes = WorldLeagues().GroupBy(l => l.CompetitionId).ToDictionary(g => g.Key, g => g.First().League.Clubs);
 
         using var tx2 = _conn.BeginTransaction();
@@ -151,10 +157,9 @@ public sealed partial class CareerGame
         var leftOut = 0;
         foreach (var (world, save) in clubs.OrderBy(c => c.Key).ToList())
         {
-            if (save != null || !worldClubs.TryGetValue(world, out var c)) continue;
+            if (save != null || !worldClubs.TryGetValue(world, out var c) || !inReach.Contains(c.Nation)) continue;
             if (nations.GetValueOrDefault(c.Nation) is not { } nation) continue;
             var competition = c.Competition is { } wc ? competitions.GetValueOrDefault(wc) : null;
-            if (!TurningLeague(competition)) continue;
             // a league already as big as its structure says is the career's own business now: its
             // promotion and relegation have decided who is in it. A new club waits for room there.
             if (competition is { } league && !newLeagues.Contains(league)
@@ -173,25 +178,23 @@ public sealed partial class CareerGame
             if (worldClubs[world].Parent is { } parent && clubs.GetValueOrDefault(parent) is { } above)
                 _conn.Execute("UPDATE main.club SET parent_club_id = @above WHERE id = @save", new { above, save }, tx2);
 
-        // the details of a club the career already has, as the world has them now: nothing the
-        // career itself ever changes
-        var turningClubs = clubs.Where(c => c.Value is { } s && TurningLeague(_conn.ExecuteScalar<long?>(
-                "SELECT competition_id FROM main.club WHERE id = @s", new { s }, tx2)))
-            .Select(c => (World: c.Key, Save: c.Value!.Value)).ToList();
+        // the details of the country's clubs the career already has, as the world has them now:
+        // nothing the career itself ever changes
         var renamed = 0;
-        foreach (var (world, save) in turningClubs)
-            renamed += _conn.Execute("""
-                UPDATE main.club SET name = wc.name, short_name = wc.short_name, city = wc.city, home_kit = wc.home_kit, away_kit = wc.away_kit
-                FROM (SELECT name, short_name, city, home_kit, away_kit FROM w.club WHERE id = @world) wc
-                WHERE main.club.id = @save AND (main.club.name IS NOT wc.name OR main.club.short_name IS NOT wc.short_name
-                    OR main.club.city IS NOT wc.city OR main.club.home_kit IS NOT wc.home_kit OR main.club.away_kit IS NOT wc.away_kit)
-                """, new { world, save }, tx2);
+        if (country != null)
+            foreach (var (world, save) in clubs.Where(c => c.Value != null && worldClubs.TryGetValue(c.Key, out var wc) && inReach.Contains(wc.Nation))
+                         .Select(c => (World: c.Key, Save: c.Value!.Value)).ToList())
+                renamed += _conn.Execute("""
+                    UPDATE main.club SET name = wc.name, short_name = wc.short_name, city = wc.city, home_kit = wc.home_kit, away_kit = wc.away_kit
+                    FROM (SELECT name, short_name, city, home_kit, away_kit FROM w.club WHERE id = @world) wc
+                    WHERE main.club.id = @save AND (main.club.name IS NOT wc.name OR main.club.short_name IS NOT wc.short_name
+                        OR main.club.city IS NOT wc.city OR main.club.home_kit IS NOT wc.home_kit OR main.club.away_kit IS NOT wc.away_kit)
+                    """, new { world, save }, tx2);
 
         // ---- players ----
-        // the world's men the career has never had, at a club turning now — or with none, at the
-        // summer's turn — and the men of a new club, linked to a source or not
+        // the world's men the career has never had: at a club of the country in reach, or — on the
+        // turn of the year — with no club at all; and the men of a new club, linked to a source or not
         var newClubs = added.Select(a => a.World).ToHashSet();
-        var turningSaveClubs = turningClubs.Select(c => c.Save).Concat(added.Select(a => a.Save)).ToHashSet();
         var players = Matches("player", tx2, linkedOnly: false);
         var worldPlayers = _conn.Rows<(long Id, long? Club, long? Nation, long Linked)>("""
             SELECT p.id, p.club_id, p.nation_id, EXISTS (SELECT 1 FROM w.source_link l WHERE l.entity = 'player' AND l.entity_id = p.id)
@@ -204,12 +207,13 @@ public sealed partial class CareerGame
             long? club = null;
             if (p.Club is { } wc)
             {
-                if (clubs.GetValueOrDefault(wc) is not { } at || !turningSaveClubs.Contains(at)) continue;
+                if (!worldClubs.TryGetValue(wc, out var at) || !inReach.Contains(at.Nation)) continue;
+                if (clubs.GetValueOrDefault(wc) is not { } into) continue;
                 // a man with no source to know him by again comes only with a club that is new
                 if (p.Linked == 0 && !newClubs.Contains(wc)) continue;
-                club = at;
+                club = into;
             }
-            else if (calendarYear || p.Linked == 0) continue;
+            else if (country != null || p.Linked == 0) continue;
             var nation = p.Nation is { } wn ? nations.GetValueOrDefault(wn) : null;
             Copy("player", world, columns["player"], new() { ["club_id"] = club, ["nation_id"] = nation }, tx2);
             newPlayers++;
@@ -218,9 +222,7 @@ public sealed partial class CareerGame
 
         // a league the files keep as several competitions, which a new one may be part of
         if (newLeagues.Count > 0 || added.Count > 0) MergeSourceLeagues();
-        _worldLeagues = null;
-        _calendarYearCompetitions = null;
-        _turningClubs = null;
+        ForgetStructures();
         _payScales = null;
         return new WorldSyncResult(newNations, newLeagues.Count, added.Count, newPlayers, renamed, leftOut);
     }

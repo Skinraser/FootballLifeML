@@ -126,6 +126,12 @@ export class CupEditor {
     return `${c.rounds.length} rounds · ${clubs} clubs enter · final ${final?.date || 'not dated'}`;
   });
 
+  /** The winner's prize: a real figure, or nothing to have it estimated. */
+  protected setPrize(value: number | string | null) {
+    const n = value === null || value === '' ? null : Math.max(0, Math.round(Number(value)));
+    this.edit(() => { this.cup().prize = n === null || Number.isNaN(n) ? null : n; });
+  }
+
   protected edit(write: () => void) {
     write();
     this.changed.emit();

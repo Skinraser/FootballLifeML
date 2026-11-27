@@ -189,6 +189,8 @@ public sealed partial class CareerGame
         // the famous ones make the news; a world of them would not fit in a message
         var known = gone.Where(g => g.Level >= 78 && g.Club != 0).OrderByDescending(g => g.Level).Take(10)
             .Select(g => $"{g.Name} ({ClubName(g.Club)})").ToList();
-        if (known.Count > 0) Send(d, "news", "Retiring around the world", string.Join(", ", known) + ".");
+        if (known.Count > 0) Send(d, "news", "Retiring around the world", string.Join(", ", known) + ".",
+            data: PeopleCardOf("neutral", gone.Where(g => g.Level >= 78 && g.Club != 0).OrderByDescending(g => g.Level).Take(10)
+                .Select(g => (Retired(g), (long?)g.Club, (string?)g.Why))));
     }
 }

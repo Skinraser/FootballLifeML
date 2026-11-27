@@ -272,6 +272,8 @@ public sealed partial class CareerGame
         var when = day.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture);
         Send(_drawingOn ?? (day < c.Date ? day : c.Date), "news", $"{cup.Name}: {round.Name} against {them}",
             $"The draw has been made. {(yours ? $"You are at home to {them}" : $"You go to {them}")} in the {round.Name.ToLowerInvariant()} "
-            + $"of the {cup.Name} on {when}.");
+            + $"of the {cup.Name} on {when}.",
+            data: new { card = "draw", cupId = cup.Id, cup = cup.Name, round = round.Name, legs = round.Legs, date = Iso(day),
+                        home = CardClubOf(home), away = CardClubOf(away), yoursAtHome = yours });
     }
 }

@@ -166,7 +166,8 @@ public sealed partial class CareerGame
         if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk) is { } said)
         {
             if (answer == Haggle.Countered)
-                Send(c.Date, "contract", $"{p.Name} wants more to stay", said, "player", playerId);
+                Send(c.Date, "contract", $"{p.Name} wants more to stay", said, "player", playerId,
+                    data: MoveCard("renewWants", playerId, null, c.ClubId, c.Date, wage: wage, asking: wants, until: ends));
             return new OfferResult(answer == Haggle.BrokenOff ? "broken" : "terms", wants, said,
                 terms with { Wage = wants }, talk);
         }
@@ -178,7 +179,8 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         var done = $"{p.Name} has signed until {ends} for €{Money(wage)} a week.";
-        Send(c.Date, "contract", $"{p.Name} signs a new contract", done, "player", playerId);
+        Send(c.Date, "contract", $"{p.Name} signs a new contract", done, "player", playerId,
+            data: MoveCard("renewed", playerId, null, c.ClubId, c.Date, wage: wage, until: ends));
         return new OfferResult("accepted", wage, done, terms, talk);
     }
 
@@ -196,15 +198,16 @@ public sealed partial class CareerGame
         if (MyClub(c) is not { } mine) return;
         // the end of your club's season: 30 June, or 31 December in a calendar-year country
         var end = ClubSeasonEnd(mine, SeasonCalendar.End(OnCalendarYear(mine) ? d.Year : c.SeasonYear));
-        var ending = _conn.Rows<(string Name, string Ends)>("""
-            SELECT p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
+        var ending = _conn.Rows<(long Id, string Name, string Ends)>("""
+            SELECT p.id, p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
             WHERE k.club_id = @club AND p.club_id = @club AND k.ends <= @end ORDER BY p.level DESC
             """, new { club = mine, end = Iso(end) });
         var when = end.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture);
         if (ending.Count > 0)
             Send(d, "contract", $"{ending.Count} contract{(ending.Count == 1 ? "" : "s")} end " + (end.Month == 12 ? "in December" : "this summer"),
                 $"These players leave on a free on {when} unless they sign again: {string.Join(", ", ending.Select(e => e.Name))}. Offer new contracts from their cards.",
-                importance: Importance.Stop);
+                importance: Importance.Stop,
+                data: PeopleCard("warn", ending.Select(e => (e.Id, (long?)null, (string?)$"ends {e.Ends}", (int?)null)), d));
     }
 
     /// <summary>
@@ -253,7 +256,8 @@ public sealed partial class CareerGame
         // the newest warning is the one to read: the earlier ones stay in the inbox but no longer
         // count as unread, so a month of weekly reminders does not pile up
         _conn.Execute("UPDATE message SET read = 1 WHERE kind = 'contract' AND read = 0");
-        Send(day, "contract", subject, body, going.Count == 1 ? "player" : null, going.Count == 1 ? going[0].Id : null, Importance.Alert);
+        Send(day, "contract", subject, body, going.Count == 1 ? "player" : null, going.Count == 1 ? going[0].Id : null, Importance.Alert,
+            data: PeopleCard("warn", going.Select(g => (g.Id, (long?)null, (string?)(g.In == 1 ? "runs out tomorrow" : $"runs out in {g.In} days"), (int?)null)), day));
         return going.Count == 1
             ? $"{going[0].Name}'s contract runs out {when} — offer him a new deal or he leaves on a free"
             : $"{going.Count} contracts run out within the month: {who}";
@@ -319,7 +323,7 @@ public sealed partial class CareerGame
             .ToDictionary(g => g.Id, g => (g.Potential, g.Fraction));
         var statuses = _conn.Rows<(long Id, string Status)>("SELECT player_id, status FROM contract").ToDictionary(x => x.Id, x => x.Status);
         var playing = PlayingTime(d);
-        var report = new List<(string Name, int Change)>();
+        var report = new List<(string Name, int Change, long Id)>();
         // who coaches each club, what your own squad is working on, and what each of your players
         // works on of his own (docs/training-and-staff.md)
         var (emphasis, intensity) = Plan();
@@ -383,7 +387,7 @@ public sealed partial class CareerGame
                 if (club == c.ClubId && (change != 0 || ageing > 0))
                 {
                     var moved = (int)_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id = p.Id }, tx) - p.Level;
-                    if (moved != 0) report.Add((p.Name, moved));
+                    if (moved != 0) report.Add((p.Name, moved, p.Id));
                 }
             }
             NotePeaks(tx);
@@ -393,7 +397,8 @@ public sealed partial class CareerGame
         var up = report.Where(r => r.Change > 0).OrderByDescending(r => r.Change).Take(8).Select(r => $"{r.Name} +{r.Change}").ToList();
         var down = report.Where(r => r.Change < 0).OrderBy(r => r.Change).Take(8).Select(r => $"{r.Name} {r.Change}").ToList();
         Send(d, "development", "Development report",
-            (up.Count > 0 ? $"Improved: {string.Join(", ", up)}. " : "") + (down.Count > 0 ? $"Declined: {string.Join(", ", down)}." : ""));
+            (up.Count > 0 ? $"Improved: {string.Join(", ", up)}. " : "") + (down.Count > 0 ? $"Declined: {string.Join(", ", down)}." : ""),
+            data: PeopleCard("dev", report.OrderByDescending(r => r.Change).Select(r => (r.Id, (long?)null, (string?)null, (int?)r.Change)), d));
     }
 
     /// <summary>
@@ -459,9 +464,12 @@ public sealed partial class CareerGame
             p => played(p, statuses.GetValueOrDefault(p.Id, SquadStatus.Rotation)), d);
         var yours = gone.Where(g => g.Club == c.ClubId).Select(g => g.Name).ToList();
         if (yours.Count > 0)
-            Send(d, "development", "Retirements", $"Retiring from your squad: {string.Join(", ", yours)}.", importance: Importance.Stop);
+            Send(d, "development", "Retirements", $"Retiring from your squad: {string.Join(", ", yours)}.", importance: Importance.Stop,
+                data: PeopleCardOf("neutral", gone.Where(g => g.Club == c.ClubId).Select(g => (Retired(g), (long?)null, (string?)g.Why))));
         var known = gone.Where(g => g.Club != c.ClubId).OrderByDescending(g => g.Level).Take(10).Select(g => $"{g.Name} ({ClubName(g.Club)})").ToList();
-        if (known.Count > 0) Send(d, "news", "Players retiring this summer", string.Join(", ", known) + ".");
+        if (known.Count > 0) Send(d, "news", "Players retiring this summer", string.Join(", ", known) + ".",
+            data: PeopleCardOf("neutral", gone.Where(g => g.Club != c.ClubId).OrderByDescending(g => g.Level).Take(10)
+                .Select(g => (Retired(g), (long?)g.Club, (string?)g.Why))));
     }
 
     /// <summary>
@@ -481,23 +489,27 @@ public sealed partial class CareerGame
         var left = new List<string>();
         // between jobs your old club is one of the world's: its players leaving are news, not yours to hear about
         var mine = MyClub(c);
-        var known = ending.Where(e => e.Club != mine && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
-            .Select(e => $"{e.Name} ({ClubName(e.Club)}, {WhyNotRenewed(e.Player, e.Club, e.Ends)})").ToList();
+        var famous = ending.Where(e => e.Club != mine && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
+            .Select(e => (e.Player, e.Name, e.Club, Why: WhyNotRenewed(e.Player, e.Club, e.Ends))).ToList();
+        var known = famous.Select(e => $"{e.Name} ({ClubName(e.Club)}, {e.Why})").ToList();
+        var leftIds = new List<long>();
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var e in ending)
             {
                 LeaveClub(e.Player, e.Club, d, tx);
-                if (e.Club == mine) left.Add(e.Name);
+                if (e.Club == mine) { left.Add(e.Name); leftIds.Add(e.Player); }
             }
             tx.Commit();
         }
         // and a man whose club turned down the move he wanted goes to the club that wanted him
         JoinSuitors(ending.Select(e => (e.Player, e.Club)), d);
         if (left.Count > 0)
-            Send(d, "contract", "Contracts ended", $"These players have left on a free: {string.Join(", ", left)}.", importance: Importance.Stop);
+            Send(d, "contract", "Contracts ended", $"These players have left on a free: {string.Join(", ", left)}.", importance: Importance.Stop,
+                data: PeopleCard("bad", leftIds.Select(id => (id, (long?)null, (string?)"left on a free", (int?)null)), d));
         if (known.Count > 0)
-            Send(d, "news", "Leaving on a free", string.Join("; ", known) + ".");
+            Send(d, "news", "Leaving on a free", string.Join("; ", known) + ".",
+                data: PeopleCard("neutral", famous.Select(e => (e.Player, (long?)e.Club, (string?)e.Why, (int?)null)), d));
     }
 
     /// <summary>He leaves his club with no new one: no contract, out of your XI and off offers.</summary>

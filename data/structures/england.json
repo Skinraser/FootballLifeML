@@ -591,6 +591,7 @@
         }
       ],
       "participants": [],
+      "prize": 4800000,
       "verify": [
         "replays in the qualifying rounds in 2026/27 (no replays from the first round on since 2024/25)",
         "the extra preliminary and preliminary rounds (levels 8 to 10) aren't in the data, so the qualifying rounds have fewer clubs than the real ones and byes even the bracket out",
@@ -717,6 +718,7 @@
         }
       ],
       "participants": [],
+      "prize": 210000,
       "verify": [
         "preliminary round date, and who plays it (the 2 clubs promoted into League Two and its 2 lowest that stayed)",
         "exact match days: only the weeks are published (first round w/c 3 Aug, third w/c 7 and 14 Sep, quarter-finals w/c 14 Dec, semi-final legs w/c 11 Jan and 1 Feb)",
@@ -811,6 +813,7 @@
         }
       ],
       "participants": [],
+      "prize": 130000,
       "verify": [
         "for levels 5 to 8; level 8 and the rounds before the third qualifying round aren't in the data",
         "the rounds each level enters, taken from a Wikipedia page flagged as possibly machine-written",

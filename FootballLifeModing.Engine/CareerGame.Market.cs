@@ -77,7 +77,7 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var squads = Squads(c.CompetitionId, d);
-        var deals = new List<string>();
+        var deals = new List<BoughtDeal>();
         foreach (var (club, squad) in squads)
         {
             if (club == MyClub(c)) continue;
@@ -116,7 +116,13 @@ public sealed partial class CareerGame
             if (deal == null && (lines.Count == 0 || firstTeam.Count < FullSquad)) deal = TryBuy(club, squad, usual, d, rng);
             if (deal != null) deals.Add(deal);
         }
-        if (deals.Count > 0) Send(d, "news", "Transfer news", string.Join(" ", deals));
+        if (deals.Count > 0)
+            Send(d, "news", "Transfer news", string.Join(" ", deals.Select(x => x.Text)),
+                data: new { card = "deals", deals = deals.Select(x => new
+                {
+                    player = CardPlayerOf(x.Player, d), from = x.From is { } f ? CardClubOf(f) : null, to = CardClubOf(x.To), fee = x.Fee,
+                    yourLeague = _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @id", new { id = x.To }) == c.CompetitionId,
+                }).ToList() });
         BidForYours(d, squads);
         // and somebody comes in for one of the players you have put up for sale, which happens
         // a good deal more often than a bid out of the blue (docs/selling.md)
@@ -184,7 +190,9 @@ public sealed partial class CareerGame
         Send(d, "offer", $"{ClubName(buyer)} bid for {player.Name}",
             $"{ClubName(buyer)}{Whereabouts(buyer)} offer €{Money(bid)} for {player.Name} (valued at €{Money(value)}). "
             + AnswerBy(d),
-            "player", player.Id, Importance.Alert);
+            "player", player.Id, Importance.Alert,
+            data: new { card = "bid", offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()"), buyer = CardClubOf(buyer), player = CardPlayerOf(player.Id, d), fee = bid, value,
+                        asking = (long?)null, by = Iso(OfferExpires(d)) });
     }
 
     /// <summary>
@@ -225,7 +233,7 @@ public sealed partial class CareerGame
     /// <summary>One club's go at a player of a line, around its own level and within its budget. Returns the news, if it signed one.</summary>
     /// <param name="least">The least a man will do: a departing starter's level, less a little (League successor).</param>
     /// <param name="talent">Buying for what he will be: a boy of 21 or under whose ceiling is the club's eleven.</param>
-    string? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng, int? least = null, bool talent = false)
+    BoughtDeal? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng, int? least = null, bool talent = false)
     {
         var c = Require();
         var strength = BestXi(buyer, squad).Strength;
@@ -272,7 +280,7 @@ public sealed partial class CareerGame
         if (p.Club == null)
         {
             Move(p.Id, null, buyer, 0, wage, years, status, clause, d);
-            return $"{ClubName(buyer)} sign {p.Name} on a free.";
+            return new BoughtDeal($"{ClubName(buyer)} sign {p.Name} on a free.", p.Id, null, buyer, 0);
         }
         // your players come up in BidForYours, as bids for you to answer
         if (p.Club == c.ClubId) return null;
@@ -293,8 +301,11 @@ public sealed partial class CareerGame
         if (fee > money.Transfer) return null;
         var from = ClubName(p.Club.Value);
         Move(p.Id, p.Club, buyer, fee, wage, years, status, clause, d);
-        return $"{ClubName(buyer)} sign {p.Name} from {from} for €{Money(fee)}.";
+        return new BoughtDeal($"{ClubName(buyer)} sign {p.Name} from {from} for €{Money(fee)}.", p.Id, p.Club, buyer, fee);
     }
+
+    /// <summary>A signing the world made, as the news tells it and as its card draws it.</summary>
+    sealed record BoughtDeal(string Text, long Player, long? From, long To, long Fee);
 
     /// <summary>
     /// The man of a league club's side it is about to lose with nobody to replace him: going at the
@@ -408,12 +419,14 @@ public sealed partial class CareerGame
                 var raised = $"{o.Buyer} will not go to €{Money(fee)} for {o.Player}, but they raise their bid to €{Money(settled)}.";
                 // an ordinary message, not an alert: you are in the room when they say it, and a
                 // dialog telling you what you have just been told — after you have sold him — is noise
-                Send(c.Date, "offer", $"{o.Buyer} raise their bid for {o.Player}", raised, "player", o.PlayerId);
+                Send(c.Date, "offer", $"{o.Buyer} raise their bid for {o.Player}", raised, "player", o.PlayerId,
+                    data: BidCard(o, settled, fee, "raised", c.Date));
                 return new CounterResult("improved", settled, raised);
             default:
                 _conn.Execute("UPDATE transfer_offer SET status = 'withdrawn' WHERE id = @offerId AND status = 'pending'", new { offerId });
                 var gone = $"{o.Buyer} will not pay €{Money(fee)} for {o.Player}. They have withdrawn their bid.";
-                Send(c.Date, "offer", $"{o.Buyer} withdraw their bid for {o.Player}", gone, "player", o.PlayerId);
+                Send(c.Date, "offer", $"{o.Buyer} withdraw their bid for {o.Player}", gone, "player", o.PlayerId,
+                    data: BidCard(o, o.Fee, fee, "withdrawn", c.Date));
                 return new CounterResult("withdrawn", o.Fee, gone);
         }
     }
@@ -451,7 +464,7 @@ public sealed partial class CareerGame
         Move(p.Id, club, o.BuyerId, fee, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age, scale: PayScale(o.BuyerId)),
             Contracts.Years(p.Age, rng), status, Contracts.ReleaseClause(p.Value, rng), c.Date);
         var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}.";
-        Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id);
+        Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id, data: MoveCard("sold", p.Id, club, o.BuyerId, c.Date, fee: fee));
         return text;
     }
 

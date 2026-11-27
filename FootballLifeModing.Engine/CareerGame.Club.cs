@@ -364,7 +364,9 @@ public sealed partial class CareerGame
                 {
                     Haggle.Rejected => "rejected", Haggle.Countered => "counter-offer", _ => "talks off",
                 };
-                Send(c.Date, "transfer", $"{p.Club} on {p.Name}: {headline}", text, "player", playerId);
+                Send(c.Date, "transfer", $"{p.Club} on {p.Name}: {headline}", text, "player", playerId,
+                    data: MoveCard(answer == Haggle.Rejected ? "rejected" : answer == Haggle.Countered ? "countered" : "talksOff",
+                                   playerId, p.ClubId, c.ClubId, c.Date, fee: fee, asking: wants));
                 // a club that will not sell at all has said no to a move he may have wanted, and
                 // then he waits for you (CareerGame.Suitors)
                 if (answer == Haggle.BrokenOff && Turned(playerId, seller, c.ClubId, w, c.Date))
@@ -380,7 +382,8 @@ public sealed partial class CareerGame
         {
             CloseTalk(TalkKinds.Transfer, playerId);
             var no = $"{p.Name} {unwilling} and will not join you" + (p.ClubId == null ? "." : $", whatever {p.Club} have agreed.");
-            Send(c.Date, "transfer", $"{p.Name} turns you down", no, "player", playerId);
+            Send(c.Date, "transfer", $"{p.Name} turns you down", no, "player", playerId,
+                data: MoveCard("declined", playerId, p.ClubId, c.ClubId, c.Date, fee: fee, wage: w));
             return new OfferResult("declined", asking, no, terms, talk);
         }
         // and now the man himself, who has a view of his own about the money
@@ -399,7 +402,8 @@ public sealed partial class CareerGame
         var done = p.ClubId == null
             ? $"{p.Name} has joined you on a free transfer, on €{Money(w)} a week."
             : $"{p.Name} has joined you from {p.Club} for €{Money(fee)}, on €{Money(w)} a week.";
-        Send(c.Date, "transfer", $"{p.Name} signs", done, "player", playerId);
+        Send(c.Date, "transfer", $"{p.Name} signs", done, "player", playerId,
+            data: MoveCard("signed", playerId, p.ClubId, c.ClubId, c.Date, fee: fee, wage: w));
         return new OfferResult("accepted", asking, done, terms);
     }
 
@@ -432,7 +436,8 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         Send(c.Date, "transfer", $"{p.Name} released",
-            $"{p.Name} has left the club and is a free agent.{(cost > 0 ? $" Paying off his contract cost €{Money(cost)}." : "")}", "player", playerId);
+            $"{p.Name} has left the club and is a free agent.{(cost > 0 ? $" Paying off his contract cost €{Money(cost)}." : "")}", "player", playerId,
+            data: MoveCard("released", playerId, c.ClubId, null, c.Date, wage: p.Contract?.Wage ?? 0, cost: cost));
     }
 
     /// <summary>Your club's transfers first, then the rest of the league's.</summary>

@@ -95,7 +95,9 @@ public sealed partial class CareerGame
             var days = hurt.First(h => h.PlayerId == id).InjuryDays;
             var country = ClubName(hurt.First(h => h.PlayerId == id).Team);
             Send(day, "injury", $"{name} hurt on international duty",
-                $"{name} came off injured playing for {country} and is out for about {days} days.", "player", id, Importance.Alert);
+                $"{name} came off injured playing for {country} and is out for about {days} days.", "player", id, Importance.Alert,
+                data: new { card = "medical", players = new[] { new { player = CardPlayerOf(id, day), what = (string?)$"Hurt playing for {country}",
+                    days, until = (string?)Iso(day.AddDays(days)), banned = 0 } } });
         }
     }
 
@@ -113,15 +115,16 @@ public sealed partial class CareerGame
         if (_conn.ExecuteScalar<long>(
                 "SELECT count(*) FROM message WHERE kind = 'call-up' AND (subject LIKE @like OR subject LIKE @old)",
                 new { like = $"% for {label}", old = $"%({window})" }) > 0) return;
-        var called = _conn.Rows<(string Player, string Country)>("""
-            SELECT p.name, t.name FROM career_national_squad s
+        var called = _conn.Rows<(string Player, string Country, long Id, long Team)>("""
+            SELECT p.name, t.name, p.id, t.id FROM career_national_squad s
             JOIN player p ON p.id = s.player_id JOIN club t ON t.id = s.club_id
             WHERE s.window = @window AND p.club_id = @club ORDER BY t.name, p.name
             """, new { window, club = MyClub(c) });
         if (called.Count == 0) return;
         var lines = called.Select(x => $"{x.Player} — {x.Country}");
         Send(day, "call-up", $"{(called.Count == 1 ? "1 of your players" : $"{called.Count} of your players")} called up for {label}",
-            $"Away with their countries for this window:\n{string.Join("\n", lines)}", null, null, Importance.Stop);
+            $"Away with their countries for this window:\n{string.Join("\n", lines)}", null, null, Importance.Stop,
+            data: PeopleCard("neutral", called.Select(x => (x.Id, (long?)x.Team, (string?)null, (int?)null)), day));
     }
 
     /// <summary>"2027-06" as a subject says it: the June 2027 internationals.</summary>

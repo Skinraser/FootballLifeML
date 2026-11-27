@@ -1,0 +1,320 @@
+country,league,level,strength,clubs,game_avg_week,game_top3_clubs_avg,real_avg_week,expected_for_strength,game_vs_expected
+England,Premier League,1,81.7,20,64210,161062,92500,53683,1.2
+Spain,Spanish First Division,1,81.0,20,53553,156461,44000,41081,1.3
+Germany,Bundesliga,1,79.6,18,43803,117707,35000,24150,1.81
+Italy,Italian Serie A,1,80.5,20,32063,81711,33000,34547,0.93
+Saudi Arabia,Saudi Premier Division,1,77.5,18,21303,51634,,10740,1.98
+Türkiye,Turkish Super League,1,78.0,18,19969,57484,20000,12821,1.56
+Qatar,Qatar Stars League,1,75.3,12,16050,30041,,4500,3.57
+France,Ligue 1 McDonald's,1,78.7,18,15956,53309,22000,17046,0.94
+Brazil,Brazilian National First Division,1,78.7,20,15711,28551,,16657,0.94
+United States,Major League Soccer,1,78.2,30,13798,25780,,13820,1.0
+Mexico,Mexican First Division,1,77.6,18,11483,24071,,11119,1.03
+United Arab Emirates,ADNOC Pro League,1,75.8,14,11094,22985,,5593,1.98
+Portugal,Portuguese Premier League,1,77.4,18,10748,28787,13000,10414,1.03
+Greece,Greek Super League 1,1,76.5,14,10510,19779,4750,7407,1.42
+Spain,Spanish Second Division,2,77.7,22,10063,29992,,11400,0.88
+England,Sky Bet Championship,2,78.0,24,9660,29095,,12747,0.76
+Japan,J1 League,1,76.8,20,8962,15734,,8156,1.1
+Germany,Bundesliga 2,2,76.6,18,8198,18693,,7654,1.07
+Russia,Russian Premier League,1,76.3,16,7823,20346,13500,6806,1.15
+Switzerland,Swiss Super League,1,75.3,12,6622,11891,5250,4569,1.45
+Argentina,Argentine Premier Division,1,78.0,30,6515,11724,,12796,0.51
+Brazil,Brazilian National Second Division,2,76.2,20,6169,16841,,6486,0.95
+Netherlands,VriendenLoterij Eredivisie,1,76.9,18,6004,15062,14000,8607,0.7
+Ecuador,Ecuadorian Serie A,1,75.6,16,5562,10650,,5228,1.06
+Italy,Serie BKT,2,76.6,20,5296,11657,,7669,0.69
+Austria,Austrian Premier Division,1,74.7,12,5290,12359,5250,3585,1.48
+Scotland,William Hill Premiership,1,75.2,12,5066,9143,6750,4414,1.15
+Norway,Norwegian Premier Division,1,75.6,16,4700,13176,2300,5168,0.91
+Korea Republic,Hana Bank K League 1,1,74.5,12,4573,8044,,3417,1.34
+Czechia,Czech First Division,1,75.3,16,4536,11755,2150,4500,1.01
+Colombia,Colombian First Division,1,76.0,20,4402,7102,,6087,0.72
+Denmark,3F Superliga,1,75.2,12,4216,6580,4750,4491,0.94
+Saudi Arabia,Saudi First Division League,2,73.6,18,4120,19096,,2352,1.75
+Paraguay,Paraguay First Division Primera División,1,74.5,12,3963,8579,,3404,1.16
+Poland,PKO Bank Polski Ekstraklasa,1,75.6,18,3742,6997,2900,5070,0.74
+Belgium,Jupiler Pro League,1,76.1,18,3657,7097,5700,6193,0.59
+Cyprus,Cypriot First Division,1,74.3,14,3556,6050,,3097,1.15
+Türkiye,Turkish 1. League,2,75.0,20,3454,8823,,4063,0.85
+Egypt,Egyptian Premier Division,1,74.5,20,3430,10292,,3352,1.02
+China PR,Chinese Super League,1,74.3,16,3392,5744,,3103,1.09
+Uruguay,Uruguayan First Division,1,75.4,16,3350,6104,,4749,0.71
+Peru,Peruvian First Division,1,75.1,18,3307,6564,,4296,0.77
+Bulgaria,Bulgarian First League,1,73.5,14,3266,10610,1150,2298,1.42
+Romania,Romanian First League,1,74.5,16,3257,7209,1820,3397,0.96
+Chile,Chilean First Division,1,75.3,16,3182,4393,,4517,0.7
+England,Sky Bet League One,3,75.6,24,3061,5478,,5129,0.6
+Israel,Israeli Premier League,1,73.8,14,3023,5930,,2531,1.19
+Azerbaijan,Azeri Premier League,1,73.0,12,3016,7279,1500,1856,1.62
+Serbia,Serbian SuperLeague,1,74.0,14,2963,5857,1850,2829,1.05
+France,Ligue 2 BKT,2,75.3,18,2930,6151,,4526,0.65
+Portugal,Portuguese Second League,2,74.4,18,2878,6575,,3244,0.89
+Morocco,Moroccan Premier Division,1,73.8,16,2862,7481,,2555,1.12
+Japan,J2 League,2,74.5,20,2746,7030,,3430,0.8
+Spain,Spanish Federation First Division B,3,73.7,20,2634,6178,,2449,1.08
+Hungary,Hungarian Division I,1,73.1,12,2588,4873,1850,1952,1.33
+Germany,3. Liga,3,74.6,20,2487,4774,,3483,0.71
+Croatia,Croatian First League,1,73.5,10,2446,4451,2150,2263,1.08
+Sweden,Swedish Premier Division,1,74.5,16,2327,3862,2300,3371,0.69
+Spain,Spanish Federation First Division A,3,73.2,20,2303,4855,,2076,1.11
+United States,USSL Championship Eastern Conference,1,73.1,25,2222,3641,,1963,1.13
+Argentina,Argentine Second Division,2,76.0,36,2209,3673,,6110,0.36
+Ukraine,Ukrainian Premier League,1,74.3,16,2179,5476,,3085,0.71
+Venezuela,Venezuelan Premier Division,1,73.5,14,2082,3508,,2285,0.91
+Mali,Malian Ligue 1,1,72.0,13,2044,5562,,1310,1.56
+Qatar,Qatari Second Division,2,67.4,11,2030,6812,,219,9.28
+Thailand,Thai League One,1,73.2,16,1837,4739,,2068,0.89
+Bolivia,Bolivian Premier Division,1,73.5,16,1819,3563,,2294,0.79
+Slovakia,Slovak First Division,1,72.2,12,1772,4111,,1399,1.27
+Greece,Greek Super League 2,2,71.9,16,1761,4011,,1218,1.45
+Italy,Italian Serie C/B,3,73.4,20,1677,4081,,2233,0.75
+Kazakhstan,Kazakhstan Premier League,1,73.0,16,1666,3715,1500,1856,0.9
+Iraq,Iraqi Stars League,1,73.0,20,1599,3799,,1867,0.86
+Mexico,Mexican Expansion League,2,71.9,16,1589,2984,,1222,1.3
+Italy,Italian Serie C/C,3,73.4,20,1581,3579,,2195,0.72
+Iran,Persian Gulf Premier League,1,73.5,18,1579,3762,,2246,0.7
+Russia,Russian First Division,2,73.0,18,1573,3777,,1867,0.84
+Tanzania,Tanzanian Mainland Premier Division,1,71.7,16,1573,5709,,1158,1.36
+Iceland,Icelandic Premier Division,1,70.6,12,1543,2740,,751,2.05
+Italy,Italian Serie C/A,3,73.1,20,1516,3379,,1944,0.78
+Algeria,Algerian League 1,1,72.4,16,1486,3726,,1502,0.99
+Sudan,Sudanese Premier League,1,71.2,17,1479,4736,,963,1.54
+Slovenia,Slovenian First League,1,72.0,10,1478,2803,1150,1310,1.13
+United Arab Emirates,UAE First Division,2,71.4,15,1407,4289,,1007,1.4
+Australia,Isuzu UTE A-League,1,72.0,12,1360,2176,,1288,1.06
+Lithuania,TOPsport A lyga,1,68.5,10,1345,3014,600,330,4.08
+Ecuador,Ecuadorian Serie B,2,70.2,12,1327,3487,,632,2.1
+Brazil,Brazilian National Third Division,3,73.3,20,1326,2660,,2084,0.64
+Chile,Chilean First Division B,2,73.5,16,1315,1986,,2316,0.57
+Costa Rica,Primera División de Costa Rica,1,70.9,10,1311,2324,,829,1.58
+Indonesia,Indonesian Super League,1,73.0,18,1304,2409,,1889,0.69
+England,Sky Bet League Two,4,73.2,24,1302,1956,,2028,0.64
+Uzbekistan,Uzbekistan Superleague,1,72.6,16,1282,2914,,1647,0.78
+Armenia,Armenian Premier League,1,70.3,12,1196,3491,600,676,1.77
+Netherlands,Keuken Kampioen Divisie,2,73.6,20,1183,2772,,2361,0.5
+Latvia,Tonybet Virsliga,1,68.0,10,1153,3571,600,281,4.1
+Bosnia and Herzegovina,Bosnian Premier League,1,70.8,10,1134,2171,,800,1.42
+Angola,Angolan Championship,1,71.0,16,1134,3875,,868,1.31
+Korea Republic,Hana Bank K League 2,2,72.9,17,1133,2345,,1814,0.62
+Scotland,William Hill Championship,2,69.8,10,1105,1739,,562,1.97
+Colombia,Colombian Second Division,2,73.1,16,1077,2315,,1986,0.54
+Spain,Spanish Federation Second Group 3,4,70.3,18,1058,1977,,663,1.6
+Poland,Polish First Division,2,72.7,18,1051,2855,,1660,0.63
+Uruguay,Uruguayan Second Professional Division,2,72.4,14,1040,2119,,1473,0.71
+Norway,Norwegian First Division,2,72.0,16,1033,2029,,1263,0.82
+Zimbabwe,Zimbabwean Premier Division,1,71.3,18,994,3505,,995,1.0
+Switzerland,Swiss Challenge League,2,70.8,10,991,1904,,825,1.2
+Canada,Canadian Premier League,1,67.8,8,978,1377,,258,3.79
+Libya,Libyan Premier League,1,71.9,28,970,4116,,1241,0.78
+Peru,Peruvian Second Division,2,71.9,18,959,2639,,1222,0.78
+Finland,Finnish Premier League,1,70.8,12,938,1549,,819,1.14
+France,French National,3,72.0,18,928,1786,,1290,0.72
+Georgia,Georgian National League,1,70.0,10,908,1750,258,587,1.55
+Argentina,Argentine Metropolitan B Zone,3,73.3,22,903,1631,,2092,0.43
+Malaysia,Malaysian Super League,1,70.5,12,900,2367,,731,1.23
+Belgium,Belgian Challenger Pro League,2,72.2,15,882,1480,,1404,0.63
+Vietnam,V.League One,1,70.6,14,881,1552,,744,1.18
+Republic of Ireland,Irish Premier Division,1,69.5,10,878,1367,,488,1.8
+Spain,Spanish Federation Second Group 2,4,69.9,18,862,1980,,570,1.51
+Czechia,Czech Second Division,2,70.3,16,835,1945,,674,1.24
+Germany,German Regional Division Southwest,4,71.0,18,830,1917,,870,0.95
+Germany,German Regional Division West,4,70.4,18,826,2023,,685,1.21
+South Africa,South African Premier Soccer League,1,72.2,16,810,1936,,1362,0.6
+Bahrain,Bahrain Premier League,1,68.9,12,810,2320,,386,2.1
+Denmark,Betinia Liga,2,71.3,12,801,1650,,987,0.81
+Spain,Spanish Federation Second Group 4,4,69.8,18,798,1958,,546,1.46
+Austria,Austrian First Division,2,71.1,16,788,2091,,925,0.85
+Kuwait,Kuwaiti Premier League,1,69.0,12,782,1578,,404,1.93
+Paraguay,Paraguay Second Division Intermedia,2,71.2,16,778,1962,,948,0.82
+Türkiye,Turkish 2. League Red Group,3,70.7,18,773,1769,,793,0.98
+Argentina,Argentine Torneo Federal A,3,73.6,37,752,1935,,2339,0.32
+Albania,Albanian Superleague,1,69.4,10,751,1252,,480,1.57
+DR Congo,DR Congo Premier Division A,1,70.5,13,750,2124,,721,1.04
+China PR,Chinese National First Division,2,69.7,16,749,1725,,536,1.4
+Türkiye,Turkish 2. League White Group,3,70.9,18,744,1401,,851,0.87
+Guatemala,Liga Nacional de Guatemala,1,69.3,12,734,1253,,454,1.62
+Congo,Congolese Championnat National,1,69.6,11,717,1343,,517,1.39
+Gambia,Gambian Premier Division,1,69.2,16,714,2497,,441,1.62
+Spain,Spanish Federation Second Group 5,4,69.4,18,713,1521,,464,1.54
+Spain,Spanish Federation Second Group 1,4,69.4,18,707,1634,,469,1.51
+Portugal,Portuguese Third Division - South,3,70.6,20,703,1398,,738,0.95
+Mauritania,Mauritanian Super D1,1,69.2,13,691,1940,,442,1.56
+Sweden,Swedish First Division Elite,2,71.3,16,686,1170,,982,0.7
+Germany,German Regional Division Northeast,4,70.3,17,684,1245,,667,1.03
+Serbia,Serbian First League,2,71.3,16,655,1297,,965,0.68
+Côte d'Ivoire,Ivorian Ligue 1,1,71.2,16,650,1081,,941,0.69
+Honduras,Liga Nacional de Honduras,1,69.1,12,649,1378,,416,1.56
+Montenegro,Montenegrin First League,1,70.1,10,632,1072,,611,1.03
+Japan,J3 League,3,71.0,20,621,987,,883,0.7
+Tunisia,Ligue Professionnelle 1,1,71.5,16,617,1647,,1075,0.57
+England,Enterprise National League,5,70.3,24,613,1161,,672,0.91
+Ghana,Ghanaian Premier Division,1,71.4,18,611,1257,,1008,0.61
+Israel,Israeli National League,2,69.9,16,602,1137,,564,1.07
+Guinea,Guinean Ligue 1,1,69.6,14,595,1528,,506,1.18
+Croatia,Croatian Second League,2,70.3,16,591,1303,,678,0.87
+Germany,German Regional Division Bavaria,4,69.3,20,571,1731,,458,1.25
+Faroe Islands,Faroese Premier League,1,65.8,10,567,1416,,117,4.85
+Germany,German Regional Division North,4,69.0,18,558,995,,410,1.36
+Belarus,Belarusian Highest League,1,70.0,16,550,1176,,599,0.92
+France,French National 2 - C,4,69.2,16,548,950,,443,1.24
+Hungary,Hungarian Division II,2,70.3,16,529,1385,,667,0.79
+Singapore,Singaporean Premier League,1,66.5,8,528,1864,,152,3.48
+France,French National 2 - A,4,68.6,16,521,866,,341,1.53
+Korea DPR,DPR Premier Football League,1,69.0,11,520,894,,410,1.27
+Cyprus,Cypriot Second Division,2,68.1,16,517,1174,,290,1.78
+France,French National 2 - B,4,68.9,16,514,929,,387,1.33
+Romania,Romanian Second League,2,70.2,22,509,1696,,648,0.79
+Zambia,Zambian Premier League,1,70.5,20,507,1067,,708,0.72
+Gabon,Gabonese National Foot 1,1,67.5,10,498,948,,224,2.22
+Bulgaria,Bulgarian Second League,2,69.1,18,486,1250,,414,1.18
+Jordan,Jordanian Premier Division,1,68.5,10,483,903,,331,1.46
+Malta,Maltese Premier League,1,67.9,12,482,1136,,266,1.81
+DR Congo,DR Congo Premier Division B,1,69.4,13,472,1027,,475,0.99
+Egypt,Egyptian Second Division,2,69.3,20,471,842,,449,1.05
+Senegal,Senegalese Ligue 1,1,70.6,16,467,602,,754,0.62
+Morocco,Moroccan First Division,2,69.2,16,467,745,,429,1.09
+Burkina Faso,Burkinabé D1,1,70.0,16,465,766,,606,0.77
+Ukraine,Ukrainian First League,2,69.8,16,461,693,,552,0.83
+India,Indian National Division,1,66.4,14,449,1141,,151,2.97
+Moldova,Moldovan Super Liga,1,65.4,8,447,935,,100,4.47
+Estonia,Estonian Premier League,1,67.5,10,442,1003,600,227,1.94
+Netherlands,Dutch Tweede Divisie,3,67.1,18,428,920,,197,2.17
+Andorra,Andorran First Division,1,65.8,10,428,853,,119,3.61
+Slovenia,Slovenian Second League,2,69.5,16,426,873,,489,0.87
+El Salvador,El Salvador Primera División,1,68.3,12,415,787,,309,1.34
+Benin,Beninese Ligue 1,1,69.2,15,412,745,,440,0.94
+Kosovo,Kosovan Superleague,1,68.4,10,402,707,,316,1.27
+Nigeria,Nigerian Premier League,1,71.1,20,386,759,,919,0.42
+Togo,Togolese First Division,1,69.2,14,383,576,,438,0.87
+Panama,Liga Panameña de Futbol,1,68.3,12,374,671,,314,1.19
+Russia,Russian Second Division A Gold,3,67.9,10,371,527,,263,1.41
+North Macedonia,North Macedonian First League,1,67.7,10,367,850,,246,1.49
+Botswana,Botswanan Premier Division,1,68.3,16,367,832,,304,1.21
+Iran,Azadegan League,2,68.2,16,352,735,,301,1.17
+England,Enterprise National League South,6,67.2,24,344,660,,202,1.7
+Switzerland,Swiss Promotion League,3,68.7,18,342,663,,359,0.95
+Poland,Polish Second Division,3,69.5,18,339,610,,483,0.7
+Hong Kong,Hong Kong Premier League,1,67.2,11,338,658,,201,1.68
+Uganda,Uganda Premier League,1,69.0,18,336,766,,409,0.82
+Lebanon,Lebanese Premier League,1,67.7,12,326,585,,248,1.32
+England,Enterprise National League North,6,67.3,24,324,484,,215,1.51
+Azerbaijan,Azeri First League,2,65.0,10,320,453,,88,3.64
+Costa Rica,Liga de Ascenso de Costa Rica,2,67.9,16,319,560,,267,1.19
+Scotland,William Hill League 1,3,65.5,10,318,568,,106,2.99
+Belgium,Belgian First National Division - ACFF,3,66.7,11,318,468,,164,1.94
+Italy,Italian Serie D Grp. E,4,66.9,18,315,573,,181,1.74
+Oman,Omani Professional League,1,67.9,14,314,658,,267,1.18
+Italy,Italian Serie D Grp. C,4,66.8,18,310,657,,176,1.76
+Kyrgyzstan,Kyrgyzstani High League,1,69.6,16,304,593,,506,0.6
+Dominican Republic,Liga Dominicana de Fútbol,1,63.4,8,304,449,,47,6.45
+Malawi,Malawian Super League,1,67.1,13,303,606,,195,1.55
+Italy,Italian Serie D Grp. D,4,67.0,18,301,621,,185,1.62
+Portugal,Portugal Championship - Group B,4,66.1,14,301,387,,135,2.23
+Italy,Italian Serie D Grp. F,4,66.5,18,300,620,,155,1.94
+Kenya,Kenyan Premier Division,1,68.8,18,300,593,,369,0.82
+Sierra Leone,Sierra Leonean Premier League,1,65.6,13,300,534,,111,2.7
+Chile,Chilean Second Division,3,69.6,14,298,483,,518,0.58
+Italy,Italian Serie D Grp. B,4,67.1,18,297,595,,192,1.55
+Mozambique,Mozambican Premier Division,1,68.5,14,296,590,,328,0.9
+Norway,Norwegian Second Division Group 1,3,68.5,14,294,442,,334,0.88
+Italy,Italian Serie D Grp. I,4,66.4,18,292,603,,148,1.97
+Albania,Albanian First Category,2,66.6,12,291,669,,160,1.82
+Luxembourg,Luxembourg National Division,1,67.9,16,291,676,,266,1.1
+Belgium,Belgian First National Division - VV,3,67.6,17,289,394,,239,1.21
+Montenegro,Montenegrin Second League,2,68.0,10,286,376,,273,1.04
+Venezuela,Venezuelan Second Division,2,68.9,16,282,530,,383,0.74
+Italy,Italian Serie D Grp. H,4,66.4,18,278,484,,148,1.87
+Portugal,Portugal Championship - Group D,4,65.5,14,276,432,,105,2.62
+Norway,Norwegian Second Division Group 2,3,68.8,14,275,383,,369,0.75
+Portugal,Portugal Championship - Group A,4,65.6,14,273,376,,109,2.51
+Italy,Italian Serie D Grp. G,4,66.2,18,269,449,,140,1.91
+Namibia,Namibian Premier Division,1,66.9,12,266,458,,180,1.48
+Cameroon,Cameroonian Elite One,1,68.3,14,266,380,,313,0.85
+Italy,Italian Serie D Grp. A,4,66.4,18,265,536,,149,1.78
+Croatia,Croatian Third League,3,67.1,16,260,357,,194,1.34
+Indonesia,Indonesian Championship Group II,2,64.8,10,259,501,,79,3.28
+Slovakia,Slovak Second Division,2,66.9,16,256,485,,181,1.41
+Cambodia,Cambodian Premier League,1,63.9,11,248,552,,58,4.3
+Bosnia and Herzegovina,Republic of Srpska First League,2,66.3,14,247,628,,144,1.72
+Austria,Austrian Regional League East,3,68.1,16,245,440,,283,0.87
+Bahrain,Bahrain First Division,2,65.9,12,241,485,,124,1.94
+Czechia,Czech Third Division CFL A,3,65.6,16,240,511,,111,2.16
+Portugal,Portugal Championship - Group C,4,65.0,14,239,364,,87,2.75
+Nicaragua,Primera Division Nicaraguense,1,65.6,10,239,357,,109,2.2
+Russia,Russian Second Division A Silver,4,66.0,10,236,359,,126,1.87
+Guatemala,Primera División de Ascenso Guatemala,2,67.8,20,232,427,,259,0.9
+Rwanda,Rwandan Premier Division,1,67.4,16,231,537,,220,1.05
+Ethiopia,Ethiopian Premier Division,1,68.5,18,230,308,,336,0.69
+Tajikistan,Tajikistani High League,1,66.2,12,230,437,,140,1.64
+Indonesia,Indonesian Championship Group I,2,64.7,10,228,337,,78,2.91
+Paraguay,Paraguay Primera B Metropolitana,3,69.3,17,228,425,,456,0.5
+South Africa,South African National First Division Championship,2,67.5,16,221,354,,225,0.98
+Denmark,CampoBet 2. Division,3,67.0,12,217,426,,186,1.17
+Austria,Austrian Regional League Central,3,66.7,16,216,359,,166,1.3
+Syria,Syrian Premier League,1,67.2,14,216,425,,201,1.07
+Trinidad and Tobago,TT Premier Football League Tier 1,1,66.6,12,216,356,,164,1.32
+Ukraine,Ukrainian Second League - Group B,3,63.7,9,211,373,,53,3.96
+Austria,Austrian Regional League West,3,67.9,32,207,380,,268,0.77
+Nigeria,Nigerian Second Division B,2,67.4,9,205,267,,221,0.93
+Sweden,Swedish First Division North,3,68.1,16,204,375,,285,0.72
+Georgia,Georgian National League 2,2,65.7,10,203,284,,112,1.81
+Australia,National Premier Leagues - Victoria,2,66.7,14,203,354,,166,1.22
+Nigeria,Nigerian Second Division A,2,66.4,9,202,305,,149,1.36
+Australia,National Premier Leagues - Queensland,2,64.8,12,197,258,,80,2.46
+Netherlands,Dutch Derde Divisie B,4,64.9,18,193,264,,84,2.3
+Bosnia and Herzegovina,Federation of BiH First League,2,67.1,16,192,398,,195,0.99
+Iceland,Icelandic First Division,2,66.9,12,186,361,,180,1.03
+DR Congo,DR Congolese Lower Divisions,,62.7,11,185,278,,36,5.08
+Tunisia,Ligue Professionnelle 2 - Group B,2,67.0,14,185,229,,185,1.0
+Tunisia,Ligue Professionnelle 2 - Group A,2,67.4,14,180,228,,220,0.82
+Sweden,Swedish First Division South,3,67.7,16,179,308,,242,0.74
+Ukraine,Ukrainian Second League - Group A,3,64.2,9,179,251,,64,2.82
+Netherlands,Dutch Derde Divisie A,4,64.5,18,176,263,,72,2.46
+Kazakhstan,Kazakhstan First League,2,66.2,14,176,621,,135,1.3
+Honduras,Liga de Ascenso de Honduras,2,67.7,34,175,389,,246,0.71
+Gibraltar,Gibraltar Football League,1,64.8,11,167,331,,79,2.11
+Finland,Finnish First Division Championship,2,65.8,10,166,233,,118,1.41
+Northern Ireland,Sports Direct Premiership,1,67.3,12,163,275,,210,0.78
+Philippines,Philippines Football League,1,63.9,10,160,354,,57,2.82
+Romania,Romanian Third League Group 3,3,63.0,12,152,213,,40,3.79
+Switzerland,Swiss First League Classic Group 3,4,64.8,16,150,255,,79,1.9
+Switzerland,Swiss First League Classic Group 1,4,64.7,16,140,177,,78,1.81
+Romania,Romanian Third League Group 7,3,63.0,12,140,227,,40,3.49
+Switzerland,Swiss First League Classic Group 2,4,64.8,16,138,206,,81,1.7
+Australia,National Premier Leagues - NSW,2,65.4,16,137,191,,103,1.33
+North Macedonia,North Macedonian Second League,2,65.3,14,133,289,,97,1.37
+Turkmenistan,Turkmenistani Higher League,1,63.7,8,133,294,,54,2.48
+Romania,Romanian Third League Group 6,3,63.1,12,132,196,,41,3.21
+New Zealand,New Zealand Northern League,1,64.2,12,131,193,,65,2.02
+Romania,Romanian Third League Group 2,3,62.6,12,130,184,,35,3.74
+Russia,Russian Second Division B - Group 1,5,64.2,14,128,213,,63,2.04
+South Sudan,South Sudanese Premier Division,1,64.6,11,128,181,,76,1.69
+Romania,Romanian Third League Group 4,3,62.7,12,126,156,,36,3.54
+Romania,Romanian Third League Group 1,3,62.7,12,124,168,,36,3.44
+Republic of Ireland,Irish First Division,2,65.0,10,121,151,,87,1.39
+Antigua and Barbuda,Antigua Premier Division,,62.0,1,119,119,,28,4.28
+Jamaica,Jamaican Premier League,1,66.2,14,118,190,,139,0.85
+Lithuania,Lithuanian I League,2,64.2,16,117,226,,63,1.86
+Romania,Romanian Third League Group 5,3,62.6,12,117,175,,34,3.44
+Russia,Russian Second Division B - Group 3,5,64.5,15,115,162,,73,1.58
+Russia,Russian Second Division B - Group 4,5,63.2,11,115,181,,43,2.7
+Romania,Romanian Third League Group 8,3,62.7,12,115,161,,36,3.2
+Belize,Premier League of Belize,1,62.5,7,111,153,,33,3.32
+Russia,Russian Second Division B - Group 2,5,64.4,15,107,144,,70,1.54
+Belarus,Belarusian First League,2,66.6,18,106,174,,158,0.67
+Lebanon,Lebanese Second Division,2,64.1,11,103,141,,62,1.64
+Australia,Football NSW League One,3,63.4,16,99,178,,46,2.13
+Barbados,Barbados Premier League,,62.8,1,93,93,,37,2.5
+St Lucia,SLFA SemiPro League,,61.3,1,83,83,,21,4.02
+Moldova,Moldovan Liga 1,2,62.2,12,78,115,,30,2.59
+Myanmar,Myanmar National League,1,62.0,12,71,131,,28,2.59
+Luxembourg,Luxembourg Division of Honour,2,63.7,16,67,91,,53,1.27
+Wales,JD Cymru Premier,1,62.1,16,66,138,,28,2.31
+New Zealand,New Zealand Central League,1,63.4,10,65,116,,47,1.39
+Australia,NNSW Northern League One,3,59.8,10,60,67,,12,5.14
+Somalia,Somali Premier Division,1,62.1,12,58,75,,29,2.01
+Turks and Caicos Islands,Provo Premier League,,59.7,1,52,52,,11,4.64
+San Marino,San Marino League,1,61.1,16,46,64,,19,2.41
+Moldova,Moldovan Liga 2,3,60.8,15,44,51,,17,2.63
+Sint Maarten,Sint Maarten Premier League,,45.7,1,24,24,,0,464.17

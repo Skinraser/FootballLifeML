@@ -48,18 +48,11 @@
       ],
       "promotion": [],
       "playoffs": [],
-      "relegation": [
-        {
-          "to": "aus-2",
-          "places": [
-            10,
-            12
-          ]
-        }
-      ],
+      "relegation": [],
       "bottom": false,
+      "closed": true,
       "verify": [
-        "the A-League is a closed league: there is no promotion or relegation to or from the state NPL competitions, and Football Australia has not committed to one; the career needs the pyramid joined up, so three down / three up (one per state league in the data) is invented",
+        "the A-League is a closed league, as in reality: there is no promotion or relegation to or from the state NPL competitions, and Football Australia has not committed to one",
         "the real league has 13 clubs including Auckland FC and Wellington Phoenix (New Zealand); the data has 12",
         "the title is decided by a finals series after the regular season; not expressible, so the premier (1st) is the champion",
         "match days approximate: the 2026-27 season runs mid-October to late April with the grand final in May"
@@ -91,15 +84,7 @@
         "h2h_goal_difference",
         "playoff"
       ],
-      "promotion": [
-        {
-          "to": "aus-1",
-          "places": [
-            1,
-            1
-          ]
-        }
-      ],
+      "promotion": [],
       "playoffs": [],
       "relegation": [
         {
@@ -145,15 +130,7 @@
         "h2h_goal_difference",
         "playoff"
       ],
-      "promotion": [
-        {
-          "to": "aus-1",
-          "places": [
-            1,
-            1
-          ]
-        }
-      ],
+      "promotion": [],
       "playoffs": [],
       "relegation": [
         {
@@ -198,15 +175,7 @@
         "h2h_goal_difference",
         "playoff"
       ],
-      "promotion": [
-        {
-          "to": "aus-1",
-          "places": [
-            1,
-            1
-          ]
-        }
-      ],
+      "promotion": [],
       "playoffs": [],
       "relegation": [
         {

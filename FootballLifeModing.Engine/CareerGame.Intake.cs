@@ -225,7 +225,7 @@ public sealed partial class CareerGame
         var missing = first ? MissingYearGroups(d) : [];
 
         var made = 0;
-        var yours = new List<(string Name, int Position, int Age, int Level, int Potential)>();
+        var yours = new List<(long Id, string Name, int Position, int Age, int Level, int Potential)>();
         using (var tx = _conn.BeginTransaction())
         {
             var names = new NamePool(_conn, tx);
@@ -259,7 +259,7 @@ public sealed partial class CareerGame
                         new { id, potential, level }, tx);
                     made++;
                     if (club == mine)
-                        yours.Add((_conn.ExecuteScalar<string>("SELECT name FROM player WHERE id = @id", new { id }, tx)!, position, age, level, potential));
+                        yours.Add((id, _conn.ExecuteScalar<string>("SELECT name FROM player WHERE id = @id", new { id }, tx)!, position, age, level, potential));
                 }
             }
             tx.Commit();
@@ -269,7 +269,13 @@ public sealed partial class CareerGame
             var spread = TrainingRules.PotentialSpread(StaffAt(me));
             Send(d, "squad", $"{yours.Count} boys join the academy",
                 "This year's intake: " + string.Join(", ", yours.OrderByDescending(b => b.Potential).Select(b =>
-                    $"{b.Name} ({Positions.Names[b.Position]}, {b.Age}, {b.Level}, could become {Growth.Range(b.Potential, b.Level, spread)})")) + ".");
+                    $"{b.Name} ({Positions.Names[b.Position]}, {b.Age}, {b.Level}, could become {Growth.Range(b.Potential, b.Level, spread)})")) + ".",
+                data: new { card = "intake", boys = yours.OrderByDescending(b => b.Potential).Select(b => new
+                {
+                    id = b.Id, name = b.Name, pos = Positions.Names[b.Position], age = b.Age, level = b.Level,
+                    low = b.Potential <= b.Level + 1 ? b.Level : Math.Max(b.Level, b.Potential - spread),
+                    high = b.Potential <= b.Level + 1 ? b.Level : Math.Min(99, b.Potential + spread),
+                }).ToList() });
         }
         return made;
     }

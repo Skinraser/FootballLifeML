@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 58;
+    public const int SchemaVersion = 59;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -797,6 +797,15 @@ public sealed class WorldDb : IDisposable
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             SetMeta("schema_version", "58", tx);
+            tx.Commit();
+        }
+        if (version < 59)
+        {
+            // 59: what a message is about, as figures the inbox draws a card from, beside the text
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('message') WHERE name = 'data'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE message ADD COLUMN data TEXT", transaction: tx);
+            SetMeta("schema_version", "59", tx);
             tx.Commit();
         }
         {

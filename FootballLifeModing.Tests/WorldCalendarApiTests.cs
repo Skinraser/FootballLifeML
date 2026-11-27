@@ -17,6 +17,7 @@ public sealed class WorldCalendarApiTests : IAsyncLifetime
     readonly TempDir _tmp = new();
     WebApplication _app = null!;
     HttpClient _http = null!;
+    string _db = null!;
 
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -33,7 +34,7 @@ public sealed class WorldCalendarApiTests : IAsyncLifetime
         NewLifeFixture.Write(src, "Europe",
             [new("100", "Arsenal", 204, "Premier League"), new("101", "Chelsea", 204, "Premier League")],
             Enumerable.Range(0, 24).Select(i => new Player($"{1000 + i}", $"Player {i:00}", "2000-05-17", i < 12 ? "100" : "101", Ability: 55 + i)));
-        var db = Path.Combine(_tmp.Path, "world.fl26db");
+        var db = _db = Path.Combine(_tmp.Path, "world.fl26db");
         using (var w = WorldDb.Open(db)) NewLifeImporter.Import(w, src);
 
         // the real structure files, so the calendar is the one the career plays
@@ -128,6 +129,57 @@ public sealed class WorldCalendarApiTests : IAsyncLifetime
         Assert.StartsWith($"{season + 1}-01", march[0].GetProperty("date").GetString());
         Assert.Contains(march, s => s.GetProperty("state").GetString() == "finished");
         Assert.Contains(march, s => s.GetProperty("state").GetString() == "upcoming");
+    }
+
+    /// <summary>
+    /// The world begins on 1 January, and a July-to-June season already going then is never
+    /// played: its real results stand. The calendar once showed it "under way" by its file's dates
+    /// — the Premier League, the DFB-Pokal, the Champions League with no fixtures and no results
+    /// — while opening one showed next season's. It shows next season's, still to come.
+    /// </summary>
+    [Fact]
+    public async Task A_season_under_way_when_the_world_began_is_not_shown_as_being_played()
+    {
+        var season = DateOnly.FromDateTime(DateTime.Today).Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        using (var w = WorldDb.Open(_db)) w.SetMeta("career.world_began", $"{season + 1}-01-01");
+        var view = await Get($"/api/career/world?date={season + 1}-04-15");
+        var all = view.GetProperty("competitions").EnumerateArray()
+            .ToDictionary(c => c.GetProperty("id").GetString()!);
+
+        foreach (var id in new[] { "eng-1", "eng-fa", "ger-pokal", "uefa/ucl" })
+        {
+            Assert.Equal("upcoming", all[id].GetProperty("state").GetString());
+            Assert.StartsWith($"{season + 1}-", all[id].GetProperty("starts").GetString());
+        }
+        // a calendar-year country plays its season from the world's first day
+        Assert.Equal("underway", all["nor-1"].GetProperty("state").GetString());
+        Assert.Equal("underway", all["conmebol/lib"].GetProperty("state").GetString());
+    }
+
+    /// <summary>
+    /// A national-team tournament comes round on its own cycle from the edition its file is
+    /// written for. Moved with the clubs' season instead, the World Cup written for 2030 was put
+    /// in 2025 and shown as long finished while the career was about to play the 2026 one.
+    /// </summary>
+    [Fact]
+    public async Task A_national_team_tournament_is_the_edition_of_its_cycle()
+    {
+        var view = await Get("/api/career/world?date=2026-05-29&kind=national_team");
+        var all = view.GetProperty("competitions").EnumerateArray()
+            .ToDictionary(c => c.GetProperty("id").GetString()!);
+
+        // the 2026 World Cup is still to come: its real 48 start at the groups, so the
+        // play-off tournament its file has in March is not played that year
+        var wc = all["fifa/wc"];
+        Assert.Equal("upcoming", wc.GetProperty("state").GetString());
+        Assert.StartsWith("2026-06", wc.GetProperty("starts").GetString());
+        Assert.StartsWith("2028-06", all["uefa/euro"].GetProperty("starts").GetString());
+
+        // during it, it is being played; a year on it is the 2030 one
+        Assert.Equal("underway", (await Get("/api/career/world/competition?id=fifa/wc&date=2026-06-20"))
+            .GetProperty("competition").GetProperty("state").GetString());
+        Assert.StartsWith("2030-", (await Get("/api/career/world/competition?id=fifa/wc&date=2027-07-15"))
+            .GetProperty("competition").GetProperty("starts").GetString());
     }
 
     [Fact]

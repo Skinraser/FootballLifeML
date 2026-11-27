@@ -82,7 +82,12 @@ public sealed record LiveView(FixtureView Fixture, int Minute, int HomeGoals, in
 public sealed record LeaderRow(long PlayerId, string Player, long ClubId, string Club, string Position, int Apps, int Minutes, int Goals, int Assists,
                                int Yellow, int Red, double? Rating);
 
-public sealed record AwardView(string Season, string Award, long PlayerId, string Player, string? Club, string? Value);
+/// <param name="Year">The season the award belongs to, as a number (2026), beside its label.</param>
+/// <param name="Position">The player's own position (CB, CMF…): where the team of the season stands him.</param>
+/// <param name="Apps">The player's league season at that club — appearances, goals, assists and mean rating — where it was played in the league you manage in.</param>
+public sealed record AwardView(string Season, string Award, long PlayerId, string Player, string? Club, string? Value,
+                               int Year = 0, long? ClubId = null, string Position = "", long? NationId = null, int? Age = null,
+                               int? Apps = null, int? Goals = null, int? Assists = null, double? Rating = null);
 
 /// <summary>
 /// A match as FL26 reports it, in the career's ids: the score, and as much detail as the game
@@ -110,8 +115,13 @@ public sealed record ScorerRow(long PlayerId, string Player, string Club, int Go
 /// <see cref="CareerGame.Importance"/>: how much it matters, which is what decides whether the
 /// calendar runs past it, stops on it, or stops and puts it on the screen.
 /// </param>
+/// <param name="Data">
+/// The figures the message is about (who, what for, by when), for the inbox to draw as a card. Its
+/// <c>card</c> field names the shape; null for a message that is only text, and for every message
+/// written before saves kept them.
+/// </param>
 public sealed record MessageView(long Id, string Date, string Kind, string Subject, string Body, bool Read, string? LinkKind, long? LinkId,
-                                 string Importance = CareerGame.Importance.Normal);
+                                 string Importance = CareerGame.Importance.Normal, System.Text.Json.JsonElement? Data = null);
 
 /// <param name="Potential">What the staff think he can become, as a range; only for your players.</param>
 /// <param name="LevelChange">Since the season began.</param>
@@ -356,7 +366,7 @@ public sealed record HomeView(CareerInfo Career, FixtureView? Next, MatchView? L
 /// </param>
 public sealed record ContinueResult(string Date, string Stopped, int Simulated, string Text,
                                     IReadOnlyList<MessageView>? Alerts = null, bool More = false,
-                                    long? Fixture = null);
+                                    long? Fixture = null, IReadOnlyList<MessageView>? News = null);
 
 public sealed record NationChoice(long Id, string Name, string? Code, int Leagues, long Clubs);
 

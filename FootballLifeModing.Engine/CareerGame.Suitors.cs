@@ -42,7 +42,9 @@ public sealed partial class CareerGame
             Send(d, "contract", $"{PlayerName(player)} wanted that move",
                 $"{PlayerName(player)} wanted to join {ClubName(suitor)} and will not sign a new contract with you. "
                 + $"When his deal ends he goes to them on a free, unless you sell him first.",
-                "player", player, importance: Importance.Stop);
+                "player", player, importance: Importance.Stop,
+                data: new { card = "suitor", player = CardPlayerOf(player, d), suitor = CardClubOf(suitor), wage, ends = deal.Ends,
+                            value = Economy.Value((int)p.Level, age) });
         return true;
     }
 
@@ -60,6 +62,7 @@ public sealed partial class CareerGame
         var c = Require();
         var yours = MyClub(c);
         var news = new List<string>();
+        var newsCards = new List<(long, long?, string?, int?)>();
         foreach (var (player, club) in ended)
         {
             if (SuitorOf(player, club) is not { } s || s.Suitor == club) continue;
@@ -77,10 +80,14 @@ public sealed partial class CareerGame
             if (s.Suitor == yours)
                 Send(d, "transfer", $"{p.Name} joins you",
                     $"{p.Name}'s contract at {ClubName(club)} has run out, and he has joined you on a free, on the €{Money(s.Wage)} a week you offered.",
-                    "player", player, importance: Importance.Stop);
+                    "player", player, importance: Importance.Stop,
+                    data: MoveCard("signed", player, club, s.Suitor, d, wage: s.Wage));
             else if (club == yours || p.Level >= 78)
+            {
                 news.Add($"{p.Name} ({ClubName(club)} to {ClubName(s.Suitor)})");
+                newsCards.Add((player, s.Suitor, $"from {ClubName(club)}", null));
+            }
         }
-        if (news.Count > 0) Send(d, "news", "Joining the clubs that wanted them", string.Join("; ", news) + ".");
+        if (news.Count > 0) Send(d, "news", "Joining the clubs that wanted them", string.Join("; ", news) + ".", data: PeopleCard("neutral", newsCards, d));
     }
 }

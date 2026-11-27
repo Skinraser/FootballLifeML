@@ -124,6 +124,21 @@ Additions to the body file:
 - **`passDown`: what happens to a place whose club is already in** (UEFA: the next club on the table; CONMEBOL: the best club not yet in; CAF: the cup runner-up, then the league). This is the default for every country of the body. A country can override it per place.
 - **`eligibility`:** whether a club relegated in the feeding season can enter (CONMEBOL: no), and whether reserve teams can (nobody). Today these aren't checked.
 - **`caps`:** at most N clubs per association per competition, or across the body (AFC 6, ACLE 5; CAF 2 including the holder). This is a small rule run after holders, the one place where the body overrules what a country has filled.
+- **Which ranking, and how it rolls** (since 2026-11-26, `CareerGame.Coefficients`). The rank
+  that hands out places is the career's live ranking: the file's published seasons, then a season
+  for every edition the career plays, each column weighted as the file weights its place (AFC
+  0.3…1, CAF 1…5; `LiveDef`). Two settings on the ranking say the rest:
+  - **`delay`**: how many seasons on its places are. UEFA and the AFC are **2**: the 2025/26
+    ranking sets 2027/28, so the career fills an edition from the ranking without the season just
+    played. CAF is **1** (null is 1). The rankings screen shows the ranking as it stands, with the
+    places each rank is worth; the league tables mark the places of the next edition, from the
+    delayed one.
+  - **`split`**: the competitions that each get a column every season, in the table's order. CAF
+    is `["cl", "cc"]`: 5 seasons are 10 columns, and a season the career plays scores each club by
+    the round it reached (`cl_winner`, `cc_group_third` … from the ranking's `points`), summed
+    over an association's clubs. Without it, a season is one column for all the club competitions.
+  Both are in the Structures tab's ranking editor, and the check flags a delay under 1, a split
+  naming no club competition of the body, and columns that aren't seasons × split.
 - **Feeding season:** no new field. The rule is "the country's latest season finished before the edition's first stage". A transition year (Japan 2026/27, MLS 2027/28) gets an explicit `feeds` on the country (§2.5).
 
 ## 2. Country side: the `continental` section

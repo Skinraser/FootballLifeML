@@ -484,7 +484,9 @@ public sealed partial class CareerGame
             Send(c.Date, "board", yours.Up ? $"{yours.Club} are promoted" : $"{yours.Club} are relegated",
                 yours.Up
                     ? $"{yours.Club} go up to the {yours.To} for next season — {yours.Why}."
-                    : $"{yours.Club} drop to the {yours.To} for next season — {yours.Why}.", importance: Importance.Stop);
+                    : $"{yours.Club} drop to the {yours.To} for next season — {yours.Why}.", importance: Importance.Stop,
+                data: new { card = "movement", yours = new { club = CardClubOf(yours.ClubId), up = yours.Up, from = yours.From, to = yours.To, why = yours.Why },
+                            countries = Array.Empty<object>() });
         }
         TellAboutMoves(c.Date, moves);
     }
@@ -501,7 +503,7 @@ public sealed partial class CareerGame
             SELECT c.id, n.name FROM competition c JOIN nation n ON n.id = c.nation_id
             """).ToDictionary(x => x.Competition, x => x.Nation);
         var byCountry = moves.GroupBy(m => countries.GetValueOrDefault(m.FromId, ""))
-            .Select(g => (Country: g.Key, Text: LeagueLines(g.ToList())))
+            .Select(g => (Country: g.Key, Text: LeagueLines(g.ToList()), Moves: g.ToList()))
             .Where(x => x.Text.Length > 0)
             .OrderBy(x => x.Country, StringComparer.OrdinalIgnoreCase).ToList();
         if (byCountry.Count == 0) return;
@@ -518,7 +520,7 @@ public sealed partial class CareerGame
         {
             var one = byCountry[0];
             Send(day, "news", one.Country.Length > 0 ? $"Promotion and relegation in {one.Country}" : "Promotion and relegation", one.Text,
-                read: !yours);
+                read: !yours, data: MovesCard([one]));
             return;
         }
         // the countries whose season ran past the career's year all settle together; each gets its
@@ -527,8 +529,20 @@ public sealed partial class CareerGame
         var listed = byCountry.Take(most).Select(x => $"{x.Country}: {x.Text}");
         var rest = byCountry.Count - most;
         Send(day, "news", "Promotion and relegation",
-            string.Join(" ", listed) + (rest > 0 ? $" And {rest} other countries settled their divisions." : ""), read: !yours);
+            string.Join(" ", listed) + (rest > 0 ? $" And {rest} other countries settled their divisions." : ""), read: !yours,
+            data: MovesCard(byCountry.Take(most)));
     }
+
+    /// <summary>Each country's moves as a card draws them: the club, from where, to where.</summary>
+    static object MovesCard(IEnumerable<(string Country, string Text, List<DivisionMove> Moves)> countries) => new
+    {
+        card = "movement", yours = (object?)null,
+        countries = countries.Select(x => new
+        {
+            country = x.Country,
+            moves = x.Moves.OrderByDescending(m => m.Up).Select(m => new { club = new CardClub(m.ClubId, m.Club, null, null), from = m.From, to = m.To, up = m.Up }).ToList(),
+        }).ToList(),
+    };
 
     /// <summary>One country's moves as sentences: the clubs that left each league, and where for.</summary>
     string LeagueLines(IReadOnlyList<DivisionMove> moves)

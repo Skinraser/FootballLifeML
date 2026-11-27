@@ -82,7 +82,7 @@ public sealed partial class CareerGame
             Send(d, "dressing-room", $"{p.Name} has asked to leave",
                 $"{p.Name} has asked for a move. He is {Morale.Word(morale)} and the staff call him {who.Read()}. " +
                 "Let him go, or turn him down — and if you turn him down, promise him something and keep it.",
-                "player", p.Id, Importance.Alert);
+                "player", p.Id, Importance.Alert, data: DressingCard("asked", [p.Id], d));
         }
     }
 
@@ -100,7 +100,7 @@ public sealed partial class CareerGame
         MoraleWord(playerId, RequestGranted);
         var name = PlayerName(playerId);
         var text = $"{name} can go. He is on the list, and the club will listen to what it is offered for him.";
-        Send(c.Date, "dressing-room", $"{name} is free to leave", text, "player", playerId);
+        Send(c.Date, "dressing-room", $"{name} is free to leave", text, "player", playerId, data: DressingCard("granted", [playerId], c.Date));
         return text;
     }
 
@@ -129,7 +129,7 @@ public sealed partial class CareerGame
         {
             MoraleWord(playerId, RequestRefused);
             var no = $"{name} has been told he is staying, and he has taken it as well as that is ever taken.";
-            Send(c.Date, "dressing-room", $"{name} is staying", no, "player", playerId);
+            Send(c.Date, "dressing-room", $"{name} is staying", no, "player", playerId, data: DressingCard("staying", [playerId], c.Date));
             return no;
         }
 
@@ -147,7 +147,12 @@ public sealed partial class CareerGame
         var text = promise == PromiseKinds.PlayingTime
             ? $"{name} stays, on your word that he will play. He will know by {due} whether that was worth anything."
             : $"{name} stays for now, on your word that he can go in the next window. That falls due on {due}.";
-        Send(c.Date, "dressing-room", $"{name} has your word", text, "player", playerId);
+        Send(c.Date, "dressing-room", $"{name} has your word", text, "player", playerId,
+            data: DressingCard("promised", [playerId], c.Date, new
+            {
+                kind = promise, made = Iso(c.Date), due,
+                detail = promise == PromiseKinds.PlayingTime ? "to play as much as his standing expects" : "to let him go in the next window",
+            }));
         return text;
     }
 
@@ -203,7 +208,9 @@ public sealed partial class CareerGame
                 kept
                     ? $"{mine.Name} was promised {promise.Detail}, and it came true. He will remember that."
                     : $"{mine.Name} was promised {promise.Detail}, and it did not come true. He is furious, and the dressing room knows.",
-                "player", promise.PlayerId, kept ? Importance.Stop : Importance.Alert);
+                "player", promise.PlayerId, kept ? Importance.Stop : Importance.Alert,
+                data: DressingCard(kept ? "kept" : "broken", [promise.PlayerId], d,
+                    new { kind = promise.Kind, made = promise.Made, due = promise.Due, detail = promise.Detail }));
         }
     }
 

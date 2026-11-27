@@ -27,6 +27,13 @@ public sealed class CountryStructure
     /// every body; a name left out falls back on the body's own default for it.
     /// </summary>
     public Dictionary<string, CountryContinental> Continental { get; set; } = [];
+    /// <summary>
+    /// What a player of the top division really earns a week on average, in euros, where it is
+    /// known. The country's money — what its clubs take and so what they pay — is brought down to
+    /// it where the game's own reckoning comes out well above (CareerGame.PlanCountryMoney). Null:
+    /// what a league of its strength pays (ClubFinance.TargetWage).
+    /// </summary>
+    public long? AverageWage { get; set; }
     public List<ExcludedLeague> Excluded { get; set; } = [];
     /// <summary>
     /// How the season before a career's first one really ended: what that first season's places
@@ -116,6 +123,11 @@ public sealed class LeagueStructure
     public string? PlacesGroup { get; set; }
     /// <summary>The bottom of the pyramid in the career: nobody goes down from it.</summary>
     public bool Bottom { get; set; }
+    /// <summary>
+    /// A closed league: nobody goes down from it and nobody comes up into it, whatever is played
+    /// below — the A-League, which has no promotion from the state leagues under it.
+    /// </summary>
+    public bool Closed { get; set; }
     /// <summary>
     /// The region this league is the league of, for a level played side by side by one league per
     /// region (<see cref="CountryStructure.Regions"/>). A club dropping into such a level joins the

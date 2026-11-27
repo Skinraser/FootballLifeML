@@ -16,6 +16,7 @@
    "truncate": true,
    "fixed": "season_end",
    "decides": "Places two seasons later: the 2026 ranking sets 2027/28",
+   "delay": 2,
    "points": {
     "win": 2,
     "draw": 1,

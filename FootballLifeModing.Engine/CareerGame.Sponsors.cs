@@ -180,7 +180,19 @@ public sealed partial class CareerGame
              + "They are shaped differently — one safe, one betting on you, one that gets you back to the table in a "
              + $"year. An empty slot pays nothing; if none is signed by {until.ToString("d MMMM", CultureInfo.InvariantCulture)}, "
              + "these go and new companies make offers. Answer them on Board & club.",
-             importance: Importance.Stop);
+             importance: Importance.Stop,
+             data: new
+             {
+                 card = "sponsor", closes = Iso(until),
+                 slots = empty.Select(s => new
+                 {
+                     slot = s.Slot, name = s.Name,
+                     offers = offers.Where(o => o.Slot == s.Slot).Select(o => new
+                     {
+                         sponsor = o.Sponsor, trade = o.Trade, kind = o.Kind, annual = o.Annual, bonusPc = o.BonusPc, years = o.Years,
+                     }).ToList(),
+                 }).ToList(),
+             });
     }
 
     /// <summary>The last season one club finished, and how big that table was.</summary>
@@ -375,6 +387,7 @@ public sealed partial class CareerGame
 
     void Sign(SponsorOfferRow o, int season)
     {
+        var before = DealWorth(o.ClubId).Payable;
         using var tx = _conn.BeginTransaction();
         _conn.Execute("""
             INSERT INTO career_sponsor (club_id, slot, sponsor, trade, kind, annual, bonus_pc, down_pc, up_pc,
@@ -399,6 +412,14 @@ public sealed partial class CareerGame
         tx.Commit();
         // what the club earns has changed, so the season's commercial money changes with it
         RefreshCommercial(o.ClubId);
+        // and so does what the board lets it pay: the wage budget is the wage share of what the
+        // club earns (ClubFinance.WageBudget), so a new deal's share is added to it now rather
+        // than at the end of the season. Only the money it guarantees: a bonus for winning things
+        // is counted when it is won (PaySponsorBonuses)
+        var added = DealWorth(o.ClubId).Payable - before;
+        if (added != 0)
+            _conn.Execute("UPDATE career_club SET wage_budget = max(0, wage_budget + @weekly) WHERE club_id = @club",
+                new { club = o.ClubId, weekly = Economy.Round(added * ClubFinance.WageShare / 52.0) });
     }
 
     /// <summary>What division a club is in, for what its clauses are worth.</summary>
@@ -503,9 +524,11 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c == null || !Managing(c)) return;
-        var stale = _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club AND closes <= @day",
+        _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club AND closes <= @day",
             new { club = c.ClubId, day = Iso(day) });
-        if (stale == 0) return;
+        // every empty slot with nothing on the table gets its three, whether last month's offers
+        // have just gone or were gone already: it used to wait for stale offers to clear, so a slot
+        // whose offers had disappeared some other way was never offered to anybody again
         OpenSponsorTalks(day, c.SeasonYear, renewed: true);
     }
 
@@ -636,10 +659,13 @@ public sealed partial class CareerGame
             }
         }
         if (paid.Count == 0) return;
+        // and what is won can be paid out in wages: its wage share goes on the budget at once,
+        // like a new deal's (Sign), and only now that the conditions it was signed on are met
         _conn.Execute("""
-            UPDATE career_club SET balance = balance + @Bonus, in_commercial = in_commercial + @Bonus
+            UPDATE career_club SET balance = balance + @Bonus, in_commercial = in_commercial + @Bonus,
+                                   wage_budget = wage_budget + @Weekly
             WHERE club_id = @Club
-            """, paid);
+            """, paid.Select(p => new { p.Club, p.Bonus, Weekly = Economy.Round(p.Bonus * ClubFinance.WageShare / 52.0) }));
         if (Current is { } c && MyClub(c) is { } mine)
         {
             var yours = paid.Where(p => p.Club == mine).Sum(p => p.Bonus);

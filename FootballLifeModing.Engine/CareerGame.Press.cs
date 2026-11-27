@@ -88,7 +88,10 @@ public sealed partial class CareerGame
             VALUES (@day, @ask, @club, @player, @question)
             """, new { day = Iso(d), ask = q.ToString(), club = q == Ask.Derby ? rival : null,
                        player = q == Ask.Player ? sulking.Id : (long?)null, question });
-        Send(d, "news", "The press want a word", question, importance: Importance.Stop);
+        Send(d, "news", "The press want a word", question, importance: Importance.Stop,
+            data: new { card = "press", pressId = _conn.ExecuteScalar<long>("SELECT max(id) FROM career_press"), question,
+                        about = q == Ask.Player ? sulking.Name : q == Ask.Derby && rival is { } rv ? ClubName(rv) : null,
+                        answered = (string?)null, fans = (string?)null, squad = (string?)null, board = (string?)null });
     }
 
     // ---- answering ----
@@ -147,7 +150,10 @@ public sealed partial class CareerGame
 
         var printed = Sim.Press.Printed(ask, line, c.ManagerName);
         Send(c.Date, "news", printed,
-            $"You were asked: “{row.Ask}”. {Sim.Lines.Title(line)}. It is in the papers now.");
+            $"You were asked: “{row.Ask}”. {Sim.Lines.Title(line)}. It is in the papers now.",
+            data: new { card = "press", pressId = id, question = _conn.ExecuteScalar<string?>("SELECT question FROM career_press WHERE id = @id", new { id }),
+                        about = (string?)null, answered = (string?)Sim.Lines.Title(line), fans = (string?)Reads(r.Fans), squad = (string?)Reads(r.Squad),
+                        board = (string?)Reads(r.Board), printed });
         return Media()!;
     }
 

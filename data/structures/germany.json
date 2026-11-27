@@ -188,14 +188,14 @@
         {
           "to": "ger-4",
           "places": [
-            18,
+            17,
             20
           ]
         }
       ],
       "bottom": false,
       "verify": [
-        "APPROXIMATED: really 17th-20th go down directly (4) and 4 Regionalliga champions come up (Südwest, West, the rotating Nordost spot, plus the winner of the Nord v Bayern champions' two-legged play-off). The format can't make two lower leagues play each other, so here 18th-20th go down and 17th / 16th each play a two-legged play-off against the Regionalliga Nord / Bayern champions (modelled on those leagues). On average 4 clubs still change places.",
+        "17th-20th go down directly (4), with no relegation play-off; 4 Regionalliga champions come up: Südwest, West, Nordost (its turn in the rotation for 2026/27), and the winner of the Nord v Bayern champions' two-legged play-off (written on the Regionalliga Nord, joined by the Bayern champion)",
         "reserve teams (Hoffenheim II, VfB Stuttgart II in 2026/27) can't be promoted or play in the 2. Bundesliga play-off; if a reserve team is relegated when its first team drops to the 3. Liga it is forced down: not modelled",
         "relegation play-off v 2. Bundesliga 16th: 28 May and 1 June 2027 (Wikipedia)",
         "last match day",
@@ -238,22 +238,29 @@
             1,
             1
           ],
+          "join": [
+            {
+              "league": "ger-4by",
+              "places": [
+                1,
+                1
+              ]
+            }
+          ],
           "format": "final2",
-          "against": {
-            "league": "ger-3",
-            "place": 17
-          },
-          "final": "2027-05-23"
+          "final": "2027-05-30"
         }
       ],
       "relegation": [],
       "bottom": true,
       "verify": [
-        "APPROXIMATED: in 2026/27 the Nord champion plays the Bayern champion over two legs for the 4th 3. Liga place; modelled as a two-legged play-off against the 3. Liga's 17th (see 3. Liga)",
+        "in 2026/27 the Nord champion plays the Bayern champion over two legs for the 4th 3. Liga place (Nordost has the rotating direct place: Nord 2022/23, Nordost 2023/24, Bayern 2024/25, Nord 2025/26); the play-off is written here and the Bayern champion joins it",
+        "the rotation moves on each season (2027/28 would be Bayern direct, Nord v Nordost); this file keeps the 2026/27 pairing every season",
+        "play-off dates approximate: final leg 30 May 2027, after the Regionalliga Bayern's last match on 22 May",
         "last match day not published in the sources read",
         "reserve teams can't be promoted to the 3. Liga",
         "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 1 round(s) a week apart after the last match on 2027-05-16"
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-30"
       ],
       "region": "nord"
     },
@@ -421,30 +428,15 @@
         "playoff"
       ],
       "promotion": [],
-      "playoffs": [
-        {
-          "for": "promotion",
-          "to": "ger-3",
-          "places": [
-            1,
-            1
-          ],
-          "format": "final2",
-          "against": {
-            "league": "ger-3",
-            "place": 16
-          },
-          "final": "2027-05-29"
-        }
-      ],
+      "playoffs": [],
       "relegation": [],
       "bottom": true,
       "verify": [
-        "APPROXIMATED: the Bayern champion plays the Nord champion over two legs for the 4th 3. Liga place; modelled as a two-legged play-off against the 3. Liga's 16th (see 3. Liga)",
+        "the Bayern champion plays the Nord champion over two legs for the 4th 3. Liga place in 2026/27; the play-off is written on the Regionalliga Nord, which this league's 1st joins",
         "last match day",
         "reserve teams can't be promoted and can't enter the DFB-Pokal",
         "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-29, 1 round(s) a week apart after the last match on 2027-05-22"
+        "the promotion play-off's final leg: 30 May 2027 (see Regionalliga Nord)"
       ],
       "region": "bayern"
     }
@@ -662,6 +654,7 @@
         }
       ],
       "participants": [],
+      "prize": 11000000,
       "verify": [
         "APPROXIMATED: the real 64 are last season's 18 Bundesliga + 18 2. Bundesliga clubs, the 3. Liga's top 4, the 21 regional cup winners and 3 extra places (Bavaria, Lower Saxony, Westphalia). The regional cups aren't in the data, so their 24 places go to the best-placed Regionalliga clubs of each region by the associations it covers (Nord 5, Nordost 6, West 4, Südwest 7, Bayern 2); some real entrants are Oberliga or lower clubs",
         "reserve teams can't enter, and 'highest' may pick one; 'all' of the Bundesliga / 2. Bundesliga and 'highest' of the 3. Liga use this season's leagues, not last season's",

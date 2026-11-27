@@ -190,9 +190,10 @@ public class TablePlacesTests
 
         var stay = Assert.Single(game.TablePlaces("test-1"), p => p.Kind == CareerGame.PlaceKinds.Playoff);
         Assert.Equal((6, CareerGame.PlayoffWays.Down), (stay.Position, stay.Way));
-        Assert.Equal("Relegation play-off to keep its place in Top Flight", stay.Label);
+        Assert.Equal("Relegation play-off to keep its place in Top Flight, against Second Flight's 2nd", stay.Label);
         var up = Assert.Single(game.TablePlaces("test-2"), p => p.Kind == CareerGame.PlaceKinds.Playoff);
         Assert.Equal((2, CareerGame.PlayoffWays.Up), (up.Position, up.Way));
+        Assert.Equal("Promotion play-off for a place in Top Flight, against Top Flight's 6th", up.Label);
     }
 
     /// <summary>

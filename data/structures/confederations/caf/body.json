@@ -15,6 +15,8 @@
    "truncate": false,
    "fixed": "after_finals",
    "decides": "Next season's places: the top 12 enter two clubs in each competition",
+   "delay": 1,
+   "split": ["cl", "cc"],
    "points": {
     "cl_winner": 6,
     "cl_runner_up": 5,

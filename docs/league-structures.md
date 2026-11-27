@@ -433,6 +433,10 @@ is in the world's 2026/27, which starts on 1 January 2026:
   confederation winners are taken as they are, and nothing of that season is simulated, its
   play-offs included (`Playing` guards them). It plays nothing until its 2026/27 starts in the
   summer, and its 30 June does not run a season end that once (its squads are already 2026/27's).
+  The World screen's calendar shows its 2026/27 as still to come, not its 2025/26 as under way
+  with nothing in it (`WorldCalendarEndpoints.Competitions`). A national-team tournament is
+  shown on its own cycle (`Cycle`, `NationalEdition`): the World Cup written for 2030 is the 2026
+  one in 2026, starting at its groups since its real 48 skip the play-off tournament.
 - **A competition already under way on 1 January** (the 2025/26 Champions League, AFCON 2025) is
   not joined half way (`BeganBeforeTheCareer`): its real winner stands.
 - **A tournament whose qualifying was over before 1 July 2026** is played by the teams that really

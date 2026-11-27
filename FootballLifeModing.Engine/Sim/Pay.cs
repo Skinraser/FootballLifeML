@@ -17,8 +17,29 @@ namespace FootballLifeModing.Engine.Sim;
 /// its own first eleven is paid more or less than the league's; and a man is paid between 70%
 /// and all of it as his value comes up to his league's typical player's.
 /// </summary>
-public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0)
+public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0, long Cap = 0)
 {
+    /// <summary>
+    /// The most one man is paid a week in a league, as a share of what its top clubs (the best-off
+    /// quarter) take in a year. A league's pay scale is one number for everybody, and in a league
+    /// with a few far better players than the rest it handed them nearly the world's going rate:
+    /// Georgian clubs paying €17–27k a week, more than Ukraine's best, out of €3–7m a year. The
+    /// real best-paid men of a small league earn a few hundred thousand a year; this is the
+    /// generous side of that, and it never touches a big league, whose top clubs earn hundreds of millions.
+    /// </summary>
+    public const double CapShare = 0.06;
+
+    /// <summary>
+    /// A wage held to the league's most, where it has one — except for a man worth what a
+    /// world-class player in his prime is (<see cref="StarValue"/>). Those are paid as stars
+    /// wherever they go: Messi at Inter Miami and Neymar at Santos earn many times what anybody
+    /// else in their leagues does, and the clubs sign them for exactly that.
+    /// </summary>
+    public long Capped(long wage, long value = 0) => Cap > 0 && value < StarValue ? Math.Min(wage, Cap) : wage;
+
+    /// <summary>What a man of 80 is worth at 27: from there, a star, whom no league's most holds (Contracts.StarStill).</summary>
+    public static readonly long StarValue = Economy.Value(Contracts.StarStill, 27);
+
     /// <summary>A club whose league can pay the going rate in full, and that has no floor yet.</summary>
     public static readonly Pay Full = new(1.0);
 

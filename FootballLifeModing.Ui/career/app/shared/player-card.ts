@@ -73,6 +73,12 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
             @if (p.clubId) { <button matButton (click)="talk('loan-in')">Loan him</button> }
           } @else {
             @if (p.terms) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
+            @if (listedAt(); as asking) {
+              <button matButton="tonal" (click)="sell()">For sale at {{ money(asking) }} · change</button>
+              <button matButton (click)="unlist()">Take off the list</button>
+            } @else {
+              <button matButton="tonal" (click)="sell()">Put up for sale</button>
+            }
             <button matButton="tonal" (click)="talk('loan-out')">Loan out</button>
             <button matButton class="danger-button" (click)="release()">Release</button>
           }
@@ -135,6 +141,8 @@ export class PlayerCardView {
   readonly changed = output<void>();
 
   protected readonly card = signal<PlayerCard | null>(null);
+  /** What you are asking for him, when he is one of yours up for sale (docs/selling.md). */
+  protected readonly listedAt = signal<number | null>(null);
   protected readonly money = money;
   protected readonly rating = (v: number) => 'rating ' + ratingClass(v);
   protected readonly status = status;
@@ -152,7 +160,46 @@ export class PlayerCardView {
       this.card.set(null);
       return;
     }
-    await this.notify.guard(async () => this.card.set(await this.api.player(id)));
+    await this.notify.guard(async () => {
+      const card = await this.api.player(id);
+      this.card.set(card);
+      this.listedAt.set(card.yours
+        ? (await this.api.selling().catch(() => null))?.listed.find(l => l.playerId === id)?.asking ?? null
+        : null);
+    });
+  }
+
+  /**
+   * Puts him up for sale, or changes the price: blank takes what a club would ask for him,
+   * the price that sells. The clubs that want a player of his kind then come to you.
+   */
+  protected async sell() {
+    const p = this.card();
+    if (!p) return;
+    const now = this.listedAt();
+    const asked = prompt(now !== null
+      ? `What do you want for ${p.name}? He is up for sale at ${money(now)}.`
+      : `What do you want for ${p.name}? Leave it blank for the price a club would ask.`,
+      now !== null ? String(now) : '');
+    if (asked === null) return;
+    const value = asked.trim() === '' ? undefined : Number(asked.replace(/[^0-9]/g, ''));
+    await this.notify.guard(async () => {
+      const r = await this.api.listForTransfer(p.id, value);
+      this.notify.info(r.message);
+      await this.load(p.id);
+      this.changed.emit();
+    });
+  }
+
+  protected async unlist() {
+    const p = this.card();
+    if (!p) return;
+    await this.notify.guard(async () => {
+      const r = await this.api.unlist(p.id);
+      this.notify.info(r.message);
+      await this.load(p.id);
+      this.changed.emit();
+    });
   }
 
   /** The sentence under the buttons: what the talks would open on, in his terms. */

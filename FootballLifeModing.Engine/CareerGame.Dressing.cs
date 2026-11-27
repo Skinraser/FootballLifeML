@@ -196,7 +196,7 @@ public sealed partial class CareerGame
                 ? $"{who} has had enough of watching. He wants to play, and he is not quiet about it in the dressing room."
                 : $"These players have had enough of watching: {who}. A squad in this mood plays below itself.",
             crossed.Count == 1 ? "player" : null, crossed.Count == 1 ? crossed[0] : null,
-            Importance.Alert);
+            Importance.Alert, data: DressingCard("unhappy", crossed, d));
     }
 
     // ---- what the screen reads ----

@@ -264,7 +264,8 @@ public sealed partial class CareerGame
         }
         ForgetStaff();
         Send(c.Date, "staff", $"{s.Name} joins the staff",
-            $"{s.Name} is your new {StaffRole.Title(s.Role).ToLowerInvariant()} ({s.Quality}), on €{Money(s.Wage)} a week.");
+            $"{s.Name} is your new {StaffRole.Title(s.Role).ToLowerInvariant()} ({s.Quality}), on €{Money(s.Wage)} a week.",
+            data: new { card = "staff", stage = "joined", name = s.Name, role = StaffRole.Title(s.Role), quality = s.Quality, wage = s.Wage, cost = 0L });
         return Staff()!;
     }
 
@@ -288,7 +289,8 @@ public sealed partial class CareerGame
         ForgetStaff();
         Send(c.Date, "staff", $"{s.Name} leaves",
             $"{s.Name} is no longer your {StaffRole.Title(s.Role).ToLowerInvariant()}." +
-            (cost > 0 ? $" Paying off his contract cost €{Money(cost)}." : ""));
+            (cost > 0 ? $" Paying off his contract cost €{Money(cost)}." : ""),
+            data: new { card = "staff", stage = "left", name = s.Name, role = StaffRole.Title(s.Role), quality = s.Quality, wage = s.Wage, cost });
         return Staff()!;
     }
 

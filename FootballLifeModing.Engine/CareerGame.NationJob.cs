@@ -151,7 +151,8 @@ public sealed partial class CareerGame
         LeaveJob(c, day, "sacked", "nation");
         Send(day, "board", $"{name} have sacked you",
              $"The association has decided on a change: {c.ManagerName} leaves {name} after {run.Lost} defeats in {NationForm} " +
-             "to sides it was expected to beat.", importance: Importance.Alert);
+             "to sides it was expected to beat.", importance: Importance.Alert,
+             data: JobCard("sacked", team, "nation", why: $"{run.Lost} defeats in {NationForm} to sides it was expected to beat."));
         return true;
     }
 
@@ -212,7 +213,17 @@ public sealed partial class CareerGame
         RateResult(m.Home, m.Away, result.HomeGoals, result.AwayGoals, ImportanceOf(m.Kind));
         SaveInternationals([new PlayedInternational(m.Home, m.Away, result, m.Kind, null)], squads, day, c.Seed);
         Send(day, "match", $"{ClubName(m.Home)} {result.HomeGoals} - {result.AwayGoals} {ClubName(m.Away)}",
-             $"Your country played {ClubName(m.Home == mine ? m.Away : m.Home)}.");
+             $"Your country played {ClubName(m.Home == mine ? m.Away : m.Home)}.",
+             data: new
+             {
+                 card = "results",
+                 items = new[]
+                 {
+                     new { fixtureId = 0L, home = CardClubOf(m.Home), away = CardClubOf(m.Away), homeGoals = result.HomeGoals, awayGoals = result.AwayGoals,
+                           competition = m.Kind == Friendly ? "Friendly" : "International", country = (string?)null, label = "Your country", text = "",
+                           yours = true, haul = (object?)null },
+                 },
+             });
         return $"{ClubName(m.Home)} {result.HomeGoals} - {result.AwayGoals} {ClubName(m.Away)}";
     }
 

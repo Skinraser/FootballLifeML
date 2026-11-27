@@ -75,7 +75,10 @@ public static class StructureRules
         var relegation = l.Relegation.Where(m => m.Group == null).ToList();
         // and a continental play-off moves nobody between divisions: it is a country's business
         // with its confederation, not part of the run of places up and down
-        var playoffs = l.Playoffs.Where(p => p.Group == null && p.Stages.Count == 0 && p.For != PlayoffPurposes.Continental).ToList();
+        // nor does one that another league's clubs join: the Regionalliga Nord champion plays the
+        // Bayern champion, one place of each table, which no run of this table's places describes
+        var playoffs = l.Playoffs.Where(p => p.Group == null && p.Stages.Count == 0 && p.For != PlayoffPurposes.Continental
+                                             && !JoinsAnotherLeague(l, p)).ToList();
         if (promotion.Count > 1 || relegation.Count > 1) return null;
         var up = promotion.FirstOrDefault();
         var down = relegation.FirstOrDefault();
@@ -99,12 +102,17 @@ public static class StructureRules
             down == null ? 0 : l.Clubs - down.Places[0] + 1, down?.To, l.Bottom);
     }
 
+    /// <summary>A play-off that clubs of another league join: two parallel leagues' champions playing each other.</summary>
+    public static bool JoinsAnotherLeague(LeagueStructure l, Playoff p) =>
+        p.Join.Any(j => j.League is { Length: > 0 } other && other != l.Id);
+
     /// <summary>Writes counts back as the league's promotion, play-off and relegation rows.</summary>
     public static void SetMovement(LeagueStructure l, LeagueMovement m)
     {
         var keptUp = l.Promotion.Where(x => x.Group != null).ToList();
         var keptDown = l.Relegation.Where(x => x.Group != null).ToList();
-        var keptTies = l.Playoffs.Where(x => x.Group != null || x.Stages.Count > 0 || x.For == PlayoffPurposes.Continental).ToList();
+        var keptTies = l.Playoffs.Where(x => x.Group != null || x.Stages.Count > 0 || x.For == PlayoffPurposes.Continental
+                                             || JoinsAnotherLeague(l, x)).ToList();
         l.Promotion = (m.Up > 0 && m.UpTo != null ? [new Movement { To = m.UpTo, Places = [1, m.Up] }] : new List<Movement>())
             .Concat(keptUp).ToList();
         var ties = new List<Playoff>();

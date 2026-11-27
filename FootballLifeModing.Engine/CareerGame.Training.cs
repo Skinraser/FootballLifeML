@@ -104,7 +104,9 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         Send(d, "medical", hurt.Count == 1 ? $"{hurt[0].Name} hurt in training" : $"{hurt.Count} hurt in training",
-            string.Join(" ", hurt.Select(h => $"{h.Name} is out for about {h.Days} days.")), importance: Importance.Alert);
+            string.Join(" ", hurt.Select(h => $"{h.Name} is out for about {h.Days} days.")), importance: Importance.Alert,
+            data: new { card = "medical", players = hurt.OrderByDescending(h => h.Days).Select(h => new { player = CardPlayerOf(h.Id, d),
+                what = (string?)"Hurt in training", days = h.Days, until = (string?)Iso(d.AddDays(h.Days)), banned = 0 }).ToList() });
     }
 
     /// <summary>

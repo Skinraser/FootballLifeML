@@ -16,7 +16,7 @@ public sealed partial class CareerGame
     /// in player_growth as retired, as before.
     /// </summary>
     /// <param name="playing">Each man's share of the minutes, as growth reads it.</param>
-    List<(string Name, long Club, int Level, string Why)> RetireAmong(IReadOnlyList<SquadPlayer> men, Func<SquadPlayer, double> playing,
+    List<(string Name, long Club, int Level, string Why, long Id, int Age, int Position)> RetireAmong(IReadOnlyList<SquadPlayer> men, Func<SquadPlayer, double> playing,
                                                                       DateOnly d)
     {
         var old = men.Where(p => p.Age >= Ageing.ThinksFrom).ToList();
@@ -29,7 +29,7 @@ public sealed partial class CareerGame
         var hurt = chunks.SelectMany(ids => _conn.Rows<(long Id, string Until)>(
                 "SELECT player_id, injured_until FROM player_state WHERE injured_until IS NOT NULL AND player_id IN @ids", new { ids }))
             .ToDictionary(x => x.Id, x => DateOnly.TryParse(x.Until, out var u) ? Math.Max(0, (u.DayNumber - d.DayNumber) / 30.4) : 0);
-        var gone = new List<(string Name, long Club, int Level, string Why)>();
+        var gone = new List<(string Name, long Club, int Level, string Why, long Id, int Age, int Position)>();
         using var tx = _conn.BeginTransaction();
         foreach (var p in old)
         {
@@ -42,7 +42,7 @@ public sealed partial class CareerGame
             // him: his country's does (CareerGame.NationIntake)
             if (p.ClubId != 0) LeaveClub(p.Id, p.ClubId, d, tx);
             MarkRetired(p.Id, p.Level, p.ClubId == 0 ? null : p.ClubId, d, tx);
-            gone.Add((p.Name, p.ClubId, p.Level, why));
+            gone.Add((p.Name, p.ClubId, p.Level, why, p.Id, p.Age, p.Position));
         }
         tx.Commit();
         return gone;

@@ -46,6 +46,17 @@
         <input matInput [ngModel]="r.fixed" (ngModelChange)="set(r, 'fixed', $event)" placeholder="season_end, mid_december, before_each_draw…" /></mat-form-field>
       <mat-form-field class="full"><mat-label>What it decides</mat-label>
         <input matInput [ngModel]="r.decides" (ngModelChange)="set(r, 'decides', $event)" /></mat-form-field>
+      @if (r.of === 'association') {
+        <div class="row">
+          <mat-form-field class="small"><mat-label>Places, seasons on</mat-label>
+            <input matInput type="number" min="1" [ngModel]="r.delay" (ngModelChange)="set(r, 'delay', num($event, 1, true))" placeholder="1" />
+            <mat-hint>2: a season's ranking sets the season after next (UEFA, AFC)</mat-hint></mat-form-field>
+          <mat-form-field class="full"><mat-label>A column each season for</mat-label>
+            <input matInput [ngModel]="(r.split ?? []).join(', ')"
+                   (ngModelChange)="set(r, 'split', splitIds($event))" placeholder="all its club competitions together" />
+            <mat-hint>competition ids, as the columns have them: cl, cc (CAF)</mat-hint></mat-form-field>
+        </div>
+      }
 
       <h3>Columns</h3>
       <p class="muted described">The table's columns as the body publishes them, oldest season first. A row's total is each

@@ -31,6 +31,10 @@ export class RankingEditor {
 
   protected readonly idError = signal<string | null>(null);
   protected readonly num = num;
+  /** "cl, cc" as the ids it names; nothing for one column a season. */
+  protected splitIds(text: string): string[] {
+    return text.split(/[,\s]+/).map(x => x.trim()).filter(x => x.length > 0);
+  }
   protected readonly find = signal('');
   protected newPoint = '';
 

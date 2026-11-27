@@ -382,21 +382,33 @@ public sealed partial class CareerGame
             var level = _conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id = job.Player });
             Send(d, "scouting", $"{scout} reports on {name}",
                 $"{scout} has watched {name}. He puts him at {ReadLevel((int)level, job.Player.Value, known)}, "
-                + $"and would now call him {Scouting.Word(known)}.", "player", job.Player.Value);
+                + $"and would now call him {Scouting.Word(known)}.", "player", job.Player.Value,
+                data: new { card = "scout", scout, competition = (string?)null, found = 0,
+                            players = new[] { new { player = CardPlayerOf(job.Player.Value, d) is { } sp ? sp with { Level = 0 } : null,
+                                                    reads = ReadLevel((int)level, job.Player.Value, known), known = Scouting.Word(known) } } });
             return;
         }
         var competition = db.NameOf("competition", job.Competition!.Value);
         // the ones worth your time are the ones he rates highest, not the ones he learned most about
-        var best = found
+        var picks = found
             .Select(f => (f.Player, Level: _conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id = f.Player })))
             .OrderByDescending(x => Reckon((int)x.Level, x.Player, KnowledgeOf(x.Player)))
             .Take(5)
-            .Select(x => $"{PlayerName(x.Player)} ({ReadLevel((int)x.Level, x.Player, KnowledgeOf(x.Player))})")
             .ToList();
+        var best = picks.Select(x => $"{PlayerName(x.Player)} ({ReadLevel((int)x.Level, x.Player, KnowledgeOf(x.Player))})").ToList();
         Send(d, "scouting", $"{scout} reports on the {competition}",
             found.Count == 0
                 ? $"{scout} has been round the {competition} and found nobody you did not already know about."
                 : $"{scout} has been round the {competition} and sent word on {found.Count} players. "
-                  + $"The ones he liked: {string.Join(", ", best)}.");
+                  + $"The ones he liked: {string.Join(", ", best)}.",
+            data: new
+            {
+                card = "scout", scout, competition, found = found.Count,
+                players = picks.Select(x => new
+                {
+                    player = CardPlayerOf(x.Player, d) is { } sp ? sp with { Level = 0 } : null,
+                    reads = ReadLevel((int)x.Level, x.Player, KnowledgeOf(x.Player)), known = Scouting.Word(KnowledgeOf(x.Player)),
+                }).ToList(),
+            });
     }
 }

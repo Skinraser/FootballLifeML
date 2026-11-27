@@ -64,6 +64,10 @@ public sealed class SaveStore(string savesDir, string worldPath)
 
     public string PathOf(string file) => Path.Combine(Dir, Path.GetFileName(file));
 
+    /// <summary>The folder of structure files a save's career plays from (World.PlayingDir), beside it.</summary>
+    public static string StructuresOf(string savePath) =>
+        Path.Combine(Path.GetDirectoryName(Path.GetFullPath(savePath))!, Path.GetFileNameWithoutExtension(savePath) + ".structures");
+
     /// <summary>
     /// A new save: the world copied under a name of your choosing. The copy is made with SQLite's
     /// own VACUUM INTO, so it is consistent even while the world is open, and compact.
@@ -76,6 +80,8 @@ public sealed class SaveStore(string savesDir, string worldPath)
         var path = Path.Combine(Dir, file + ".fl26db");
         if (File.Exists(path)) throw new ArgumentException($"there is already a save called \"{file}\"");
         if (!File.Exists(World)) throw new InvalidOperationException("there is no world database to start a career in");
+        // a folder left by a save of the same name that is gone would be taken for this one's
+        if (Directory.Exists(StructuresOf(path))) Directory.Delete(StructuresOf(path), true);
         CopyTo(World, path);
         return path;
     }
@@ -94,6 +100,7 @@ public sealed class SaveStore(string savesDir, string worldPath)
         if (!File.Exists(path)) throw new ArgumentException("no such save");
         File.Delete(path);
         foreach (var side in new[] { path + "-wal", path + "-shm" }) if (File.Exists(side)) File.Delete(side);
+        if (Directory.Exists(StructuresOf(path))) Directory.Delete(StructuresOf(path), true);
     }
 
     public string Rename(string file, string name)
@@ -111,6 +118,12 @@ public sealed class SaveStore(string savesDir, string worldPath)
         // renamed save opened with no career in it
         foreach (var side in new[] { "-wal", "-shm" })
             if (File.Exists(from + side)) File.Move(from + side, to + side, true);
+        // and the structure files its career plays from
+        if (!string.Equals(from, to, StringComparison.OrdinalIgnoreCase) && Directory.Exists(StructuresOf(from)))
+        {
+            if (Directory.Exists(StructuresOf(to))) Directory.Delete(StructuresOf(to), true);
+            Directory.Move(StructuresOf(from), StructuresOf(to));
+        }
         return to;
     }
 

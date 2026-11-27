@@ -222,7 +222,16 @@ public sealed partial class CareerGame
                     clubs.AddRange(field);
                     continue;
                 }
-                if (from.Stage == null) { clubs.AddRange(Run(po, from.League, from.Group, from.Places, season)); continue; }
+                if (from.Stage == null)
+                {
+                    // a run off another league's table waits for that league to finish too: the
+                    // Regionalliga Bayern plays on a week after the Nord, whose bracket its
+                    // champion joins, and its leader on the Nord's last day need not be champion
+                    if (from.League is { Length: > 0 } other && LeagueIn(po.League, other) is { } of
+                        && of.CompetitionId != po.League.CompetitionId && !Settled(of.CompetitionId, season)) return 0;
+                    clubs.AddRange(Run(po, from.League, from.Group, from.Places, season));
+                    continue;
+                }
                 var earlier = stages.FindIndex(x => string.Equals(x.Id, from.Stage, StringComparison.OrdinalIgnoreCase));
                 if (earlier < 0) continue;
                 if (from.Of == StageOutcome.Losers)

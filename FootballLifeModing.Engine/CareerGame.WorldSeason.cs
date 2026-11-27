@@ -742,6 +742,7 @@ public sealed partial class CareerGame
             DrawAhead(d);
             PlayContinentalDay(d);
             PayCupMoney();
+            RefreshWon(d);
         }
     }
 

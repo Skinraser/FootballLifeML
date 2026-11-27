@@ -547,8 +547,12 @@ public sealed partial class CareerGame
                 new { into, competition = to.Competition.Id, stage = to.Stage.Id, club });
         }
         if (alone && competition.Stages[^1].Id == stage.Id)
+        {
             _conn.Execute("INSERT OR REPLACE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
                 new { edition, competition = competition.Id, club });
+            // won: it takes the general folder's version of itself for the next (CareerGame.StructureRefresh)
+            _wonToday.Add(competition.Id);
+        }
     }
 
     /// <summary>
@@ -1036,7 +1040,9 @@ public sealed partial class CareerGame
                 {
                     edition, competition, stage, tie = group.Key, leg = last.Leg,
                     eh = atHome ? extra.Home : extra.Away, ea = atHome ? extra.Away : extra.Home,
-                    ph = atHome ? pens.Home : pens.Away, pa = atHome ? pens.Away : pens.Home,
+                    // a tie won in extra time had no shoot-out, and is not written down as a 0–0 one
+                    ph = pens.Home == pens.Away ? (int?)null : atHome ? pens.Home : pens.Away,
+                    pa = pens.Home == pens.Away ? (int?)null : atHome ? pens.Away : pens.Home,
                 }, tx);
             }
         }
@@ -1071,6 +1077,14 @@ public sealed partial class CareerGame
         // A tiered competition (the Nations League) sends places into play-offs that decide who
         // goes up and who comes down; such a play-off is a play-off, whichever place goes to it.
         var playoffs = competition.Movements.Where(m => m.Who is "winners" or "losers").Select(m => m.From).ToHashSet();
+        // which way it can move this league's teams: its winners play in a league above this one
+        // (a promotion play-off), or in this one (a relegation play-off, to keep the place)
+        var order = competition.Stages.Select(st => st.Id).ToList();
+        string Way(string playoff) =>
+            competition.Movements.FirstOrDefault(m => m.From == playoff && m.Who == "winners") is { } win
+            && order.IndexOf(win.To) is >= 0 and var at
+                ? at < order.IndexOf(stage.Id) ? "promotion_playoff" : "relegation_playoff"
+                : "playoff";
         var zones = new List<(int From, int To, string Leads, string? Stage, string? Competition, int? Best, int? Worst)>();
         var settled = new List<ContPlaceZone>();
         foreach (var flow in stage.Out.Where(f => f.Who == "places" && f.Places.Count > 0))
@@ -1087,7 +1101,10 @@ public sealed partial class CareerGame
                 : flow.To;
             if (playoffs.Contains(flow.To))
             {
-                settled.Add(new ContPlaceZone(from, to, leads, "playoff", flow.Best, flow.Worst));
+                var way = Way(flow.To);
+                var told = way == "promotion_playoff" ? $"Promotion play-off · {leads}"
+                    : way == "relegation_playoff" ? $"Relegation play-off · {leads}" : leads;
+                settled.Add(new ContPlaceZone(from, to, told, way, flow.Best, flow.Worst));
                 continue;
             }
             zones.Add((from, to, leads, target?.Stage.Id, target?.Competition.Id, flow.Best, flow.Worst));
@@ -1113,7 +1130,6 @@ public sealed partial class CareerGame
         read.AddRange(settled);
         // and the places that change league for the next edition, straight up or straight down:
         // a league above this one is earlier in the file's list of stages
-        var order = competition.Stages.Select(st => st.Id).ToList();
         foreach (var move in competition.Movements.Where(m => m.From == stage.Id && m.Who == "places"))
         {
             var from = move.Places.Count > 0 ? move.Places[0] : 1;
@@ -1176,8 +1192,11 @@ public sealed partial class CareerGame
                 WHERE edition = @edition AND competition = @competition AND stage = @stage AND winner_club_id IS NOT NULL LIMIT 1
                 """, new { edition, competition = competition.Id, stage = stage.Id });
             if (won is { } club)
+            {
                 _conn.Execute("INSERT OR REPLACE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
                     new { edition, competition = competition.Id, club });
+                _wonToday.Add(competition.Id);
+            }
         }
         Enter(rows);
     }
@@ -1414,7 +1433,8 @@ public sealed partial class CareerGame
             var matches = _conn.Rows<ContMatchRow>("""
                 SELECT id AS Id, grp AS Grp, matchday AS Matchday, tie AS Tie, leg AS Leg, date AS Date,
                        home_club_id AS HomeId, away_club_id AS AwayId, home_goals AS HomeGoals, away_goals AS AwayGoals,
-                       winner_club_id AS WinnerId, decided_by AS DecidedBy, pens_home AS PensHome, pens_away AS PensAway
+                       winner_club_id AS WinnerId, decided_by AS DecidedBy, pens_home AS PensHome, pens_away AS PensAway,
+                       coalesce(extra_home_goals, 0) AS ExtraHome, coalesce(extra_away_goals, 0) AS ExtraAway
                 FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage
                 ORDER BY grp, matchday, tie, leg
                 """, new { edition, competition = found.Competition.Id, stage = s.Id });
@@ -1505,11 +1525,14 @@ public sealed partial class CareerGame
 
     sealed record ContMatchRow(long Id, long Grp, long Matchday, long Tie, long Leg, string Date, long HomeId, long AwayId,
                                long? HomeGoals, long? AwayGoals, long? WinnerId, string? DecidedBy,
-                               long? PensHome, long? PensAway)
+                               long? PensHome, long? PensAway, long ExtraHome = 0, long ExtraAway = 0)
     {
         public ContMatchView View(Dictionary<long, string> names) => new((int)Grp, (int)Matchday, (int)Tie, (int)Leg, Date,
             HomeId, names.GetValueOrDefault(HomeId, "?"), AwayId, names.GetValueOrDefault(AwayId, "?"),
-            (int?)HomeGoals, (int?)AwayGoals, WinnerId, DecidedBy, (int?)PensHome, (int?)PensAway);
+            (int?)HomeGoals, (int?)AwayGoals, WinnerId, DecidedBy,
+            // a level pair is no shoot-out: a tie settled in extra time used to be written down as 0–0
+            PensHome != PensAway ? (int?)PensHome : null, PensHome != PensAway ? (int?)PensAway : null,
+            (int)ExtraHome, (int)ExtraAway);
     }
 }
 
@@ -1519,7 +1542,7 @@ public sealed record ContStandingRow(int Group, int Position, long ClubId, strin
 /// <param name="PensHome">The shoot-out, when the tie came to one; null when it didn't.</param>
 public sealed record ContMatchView(int Group, int Matchday, int Tie, int Leg, string Date, long HomeId, string Home,
                                    long AwayId, string Away, int? HomeGoals, int? AwayGoals, long? WinnerId, string? DecidedBy,
-                                   int? PensHome = null, int? PensAway = null);
+                                   int? PensHome = null, int? PensAway = null, int ExtraHome = 0, int ExtraAway = 0);
 
 /// <param name="Bracketed">
 /// Whether this stage keeps the board the stage before it left: its ties are that stage's winners,

@@ -232,6 +232,34 @@ public class FinanceTests
     }
 
     [Fact]
+    public void Next_seasons_wage_budget_counts_the_sponsors_already_signed_for_it()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            // a season with the shirt empty, and a deal signed in its last weeks
+            RunTo(game, "2027-06-20");
+            var deal = game.Sponsors().Offers.First(o => o.Slot == "shirt" && o.Kind == Sponsorship.Kinds.Flat);
+            game.AcceptSponsor(deal.Id);
+            RunTo(game, "2027-07-02");
+
+            var kept = db.Connection.Rows<(long Gate, long Tv, long Commercial, long Prize, long Balance)>(
+                "SELECT gate, tv, commercial, prize, balance FROM career_club_finance WHERE season = 2026 AND club_id = @club",
+                new { club = clubs[3] }).Single();
+            Assert.True(kept.Commercial < deal.Annual / 4, "the club was paid its sponsor for a season it had none");
+            var football = kept.Gate + kept.Tv + kept.Prize;
+            var budget = game.Finance(clubs[3]).WageBudget;
+            // what next season pays is the deal, not the nothing the last one did
+            Assert.InRange(budget, ClubFinance.WageBudget(football + deal.Annual, kept.Balance) * 0.97,
+                                   ClubFinance.WageBudget(football + deal.Annual, kept.Balance) * 1.03);
+            Assert.True(budget > ClubFinance.WageBudget(football + kept.Commercial, kept.Balance));
+        }
+    }
+
+    [Fact]
     public void Owners_bankroll_the_top_division_of_a_rich_league_and_nobody_else()
     {
         Assert.True(ClubFinance.Backing("KSA", true) > ClubFinance.Backing("USA", true));
@@ -258,14 +286,16 @@ public class FinanceTests
     [Fact]
     public void A_cup_pays_more_the_further_a_club_goes_and_the_final_most()
     {
-        const long tv = 100_000_000;
-        var rounds = Enumerable.Range(0, 6).Select(r => ClubFinance.CupPrize(tv, r, 6)).ToList();
+        // six rounds, the best clubs coming in at the third: their winner earns the whole prize
+        const long total = 4_800_000;
+        var rounds = Enumerable.Range(0, 6).Select(r => ClubFinance.CupRoundPrize(total, r, 6, from: 2)).ToList();
         Assert.Equal(rounds.OrderBy(x => x), rounds);
-        Assert.Equal(3_000_000, rounds[^1]);
-        // each round pays half the one after, so the winner's whole run is about twice the final
-        Assert.Equal(1_500_000, rounds[^2]);
-        Assert.InRange(rounds.Sum(), 5_500_000, 6_000_000);
-        // and a country whose league earns nothing pays nothing
-        Assert.Equal(0, ClubFinance.CupPrize(0, 5, 6));
+        // each round pays half the one after
+        Assert.InRange(rounds[^2] * 2 - rounds[^1], -20_000, 20_000);
+        // and from where the best clubs come in, the rounds add up to the prize; the final about half of it
+        Assert.InRange(rounds.Skip(2).Sum(), total * 0.98, total * 1.02);
+        Assert.InRange(rounds[^1], total * 0.5, total * 0.56);
+        // a cup that pays nothing pays nothing
+        Assert.Equal(0, ClubFinance.CupRoundPrize(0, 5, 6, 0));
     }
 }

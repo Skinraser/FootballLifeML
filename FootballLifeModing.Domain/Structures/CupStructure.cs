@@ -18,6 +18,13 @@ public sealed class CupStructure
     public List<CupSlot> Participants { get; set; } = [];
     /// <summary>Single match: who takes the second place when both places name the same club.</summary>
     public CupSlot? Fallback { get; set; }
+    /// <summary>
+    /// Knockout: what the winner earns over the whole run, in euros, from the round the cup's top
+    /// division enters — the real figure, where it is known. Each round won pays half the next,
+    /// so the final is about half of it. Null: estimated from what the clubs entering it earn
+    /// (ClubFinance.CupWinnerShare), a second cup of the same clubs at a quarter of that.
+    /// </summary>
+    public long? Prize { get; set; }
     public List<string> Verify { get; set; } = [];
 }
 

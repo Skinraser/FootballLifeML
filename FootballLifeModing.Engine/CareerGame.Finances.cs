@@ -33,39 +33,12 @@ public sealed partial class CareerGame
     /// <param name="season">The season just gone, whose takings are kept; null as a career begins.</param>
     internal void PlanFinances(DateOnly at, int? season = null)
     {
-        var rows = _conn.Rows<(long Club, long Competition, long Player, long Level, string BirthDate)>("""
-            SELECT p.club_id, c.competition_id, p.id, p.level, p.birth_date FROM player p JOIN club c ON c.id = p.club_id
-            LEFT JOIN player_growth g ON g.player_id = p.id
-            WHERE c.competition_id IS NOT NULL AND coalesce(g.retired, 0) = 0 AND p.youth = 0
-            """);
-        if (rows.Count == 0) return;
-        // a contract is what a player is really paid; a club of the wider world mostly has none,
-        // and what he is worth stands in. Worked out in C# rather than SQL on purpose: an
-        // estimate in SQL comes out under the real bill, and the club then signs nobody, ever.
+        var books = ReadSquads(at);
+        if (books == null) return;
+        var (worth, natural, league, levels) = books;
         var contracts = _conn.Rows<(long Player, long Wage)>("SELECT player_id, wage FROM contract")
             .ToDictionary(k => k.Player, k => k.Wage);
-        var worth = new Dictionary<long, long>();
         var wages = new Dictionary<long, long>();
-        var league = new Dictionary<long, long>();
-        var levels = new Dictionary<long, List<int>>();
-        // and what each man would be paid on a contract for his place in the squad, at any club in
-        // the world: a reserve on a reserve's wage. It used to be his whole going rate, reserves and
-        // all, which put the wage bill of every club the career had not given contracts — most of the
-        // world — at half as much again as its contracts would have been, and sank its lower divisions
-        var natural = new Dictionary<long, List<(long Player, long Wage, long Value)>>();
-        foreach (var club in rows.GroupBy(r => r.Club))
-        {
-            var rank = 0;
-            foreach (var r in club.OrderByDescending(r => r.Level))
-            {
-                var age = PlayerItem.AgeAt(r.BirthDate, at);
-                var value = Economy.Value((int)r.Level, age);
-                worth[r.Club] = worth.GetValueOrDefault(r.Club) + value;
-                (natural.TryGetValue(r.Club, out var list) ? list : natural[r.Club] = []).Add((r.Player, Contracts.Wage(value, SquadStatus.Of(rank++, age)), value));
-                league[r.Club] = r.Competition;
-                (levels.TryGetValue(r.Club, out var had) ? had : levels[r.Club] = []).Add((int)r.Level);
-            }
-        }
         var tiers = LeagueTiers();
         var pulls = CountryPulls(worth, league, tiers);
         var nations = _conn.Rows<(long Competition, long? Nation)>("SELECT id, nation_id FROM competition")
@@ -74,12 +47,15 @@ public sealed partial class CareerGame
         var topFlights = TopFlights(tiers);
         // what each league can afford to pay, from what it earns against what its men would cost
         // (PlanPayScales); a man without a contract is paid at that
+        // and how much money each country's football has: where the reckoning would pay its men far
+        // more than they really earn, everything its clubs take is brought down together (PlanCountryMoney)
+        PlanCountryMoney(books, tiers, pulls, nations, codes, topFlights);
         PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, Earned());
         foreach (var (club, men) in natural)
         {
             var pay = PayScale(club);
             wages[club] = men.Sum(m => contracts.TryGetValue(m.Player, out var w) ? w
-                : Math.Max(Economy.Round(m.Wage * pay.Scale), pay.Floor(m.Value)));
+                : pay.Capped(Math.Max(Economy.Round(m.Wage * pay.Scale), pay.Floor(m.Value)), m.Value));
         }
 
         // a player on loan is in his borrowing club's squad above, so his whole wage has landed
@@ -123,6 +99,11 @@ public sealed partial class CareerGame
         // much again as its budgets assumed and simply bank the difference (docs/economy.md).
         // Transfer fees are left out on purpose: selling a player is not turnover.
         var earned = Earned();
+        // except for its sponsors: what they will pay next season is already signed, so that is
+        // what counts rather than what they paid in the last one. A club that went a season with
+        // its shirt empty and has just signed a deal is not budgeted as if it never would.
+        var sponsorsPaid = _conn.Rows<(long Club, long Commercial)>("SELECT club_id, in_commercial FROM career_club")
+            .ToDictionary(e => e.Club, e => e.Commercial);
 
         var plans = worth.Select(w =>
         {
@@ -134,7 +115,9 @@ public sealed partial class CareerGame
             // the league's money, so it is income like any other (ClubFinance.OwnerMoney)
             var backing = nations.GetValueOrDefault(competition) is { } owned
                 ? ClubFinance.Backing(codes.GetValueOrDefault(owned), topFlights.Contains(competition)) : 0;
-            var football = ClubFinance.Of(w.Value, tier, pull);
+            var money = MoneyOf(club);
+            var football = ClubFinance.Of(w.Value, tier, pull).Scaled(money);
+            backing = Economy.Round(backing * Math.Min(1, money));
             var income = football with
             {
                 Tv = Economy.Round(football.Tv * ClubFinance.TvShare(w.Value, meanRoot.GetValueOrDefault(competition))) + backing,
@@ -145,7 +128,11 @@ public sealed partial class CareerGame
             // the reckoning covers the gate, the broadcasters and the sponsors, and the merit
             // money is the one other stream that arrives whatever else happens
             var turnover = earned.GetValueOrDefault(club) is > 0 and var had
-                ? had
+                // what the sponsors paid includes the bonuses the season actually won; what is
+                // signed for the next is only what the deals guarantee. Whichever is more counts,
+                // so neither a bonus earned nor a deal just signed is thrown away.
+                ? had - sponsorsPaid.GetValueOrDefault(club)
+                      + Math.Max(sponsorsPaid.GetValueOrDefault(club), commercial.GetValueOrDefault(club))
                 : income.Total + Economy.Round(income.Tv * ClubFinance.PrizeOfTv);
             var bill = wages[club];
             var balance = balances.TryGetValue(club, out var money) ? money : Economy.Round(bill * (double)OpeningWeeksOfWages);
@@ -179,8 +166,10 @@ public sealed partial class CareerGame
                 wage_bill = excluded.wage_bill, running_cost = excluded.running_cost, operating_cost = excluded.operating_cost
             """, plans, tx);
         tx.Commit();
-        // what a European night pays is read from these books, which have just been rewritten
+        // what a European night pays is read from these books, which have just been rewritten,
+        // and so is the most a league pays one man (LeagueWageCaps)
         ForgetContinentalFees();
+        _payScales = null;
     }
 
     /// <summary>
@@ -359,7 +348,9 @@ public sealed partial class CareerGame
         _conn.Execute("UPDATE career_club SET balance = balance + @prize, in_prize = in_prize + @prize WHERE club_id = @club", prizes);
         if (Current is { } c && MyClub(c) is { } at && prizes.FirstOrDefault(p => p.club == at) is { } mine && competition == c.CompetitionId)
             Send(c.Date, "finance", "Prize money",
-                $"{ClubName(at)} earned €{Money(mine.prize)} in prize money for the {SeasonCalendar.Label(season)} season.");
+                $"{ClubName(at)} earned €{Money(mine.prize)} in prize money for the {SeasonCalendar.Label(season)} season.",
+                data: new { card = "prize", competition = db.NameOf("competition", competition), season = SeasonCalendar.Label(season),
+                            amount = mine.prize, place = table.First(t => t.Club == at).Position, of = table.Count });
     }
 
     /// <summary>A fee changing hands: the money, the budgets, and both clubs' wage bills.</summary>

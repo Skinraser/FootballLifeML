@@ -684,9 +684,9 @@ public class NationalCupTests
         // winner is promoted, its runner-up plays off, and nobody is simply "out"
         var zones = game.Continental("tiny-league", Season)!.Stages.ToDictionary(s => s.Id, s => s.Zones!);
         Assert.Contains(zones["tl-a"], z => z.From == 4 && z.Kind == "relegated" && z.Leads == "Relegated to League B");
-        Assert.Contains(zones["tl-a"], z => z.From == 3 && z.Kind == "playoff");
+        Assert.Contains(zones["tl-a"], z => z.From == 3 && z.Kind == "relegation_playoff");
         Assert.Contains(zones["tl-b"], z => z.From == 1 && z.Kind == "promoted" && z.Leads == "Promoted to League A");
-        Assert.Contains(zones["tl-b"], z => z.From == 2 && z.Kind == "playoff");
+        Assert.Contains(zones["tl-b"], z => z.From == 2 && z.Kind == "promotion_playoff");
         Assert.DoesNotContain(zones["tl-b"], z => z.Kind == "through");
 
         // whoever came through the play-off is in the top league, and whoever lost it is below

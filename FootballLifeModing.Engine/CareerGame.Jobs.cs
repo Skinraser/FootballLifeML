@@ -225,7 +225,8 @@ public sealed partial class CareerGame
             _conn.Execute("UPDATE career_job_offer SET status = 'gone' WHERE club_id = @club AND status = 'open'", new { club });
             if (mine)
                 Send(day, "job", $"{name} have appointed a manager",
-                     $"{name} have given the job to someone else. Your interest in it has come to nothing.", importance: Importance.Stop);
+                     $"{name} have given the job to someone else. Your interest in it has come to nothing.", importance: Importance.Stop,
+                     data: JobCard("filled", club));
         }
         _conn.Execute("DELETE FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
     }
@@ -265,7 +266,8 @@ public sealed partial class CareerGame
             note: $"{name} would like you to take over.");
         Send(day, "job", $"{name} want to talk to you",
              $"{name} are looking for a manager — {pick.Reason} — and have asked whether you would take the job. " +
-             $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert);
+             $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert,
+             data: JobCard("approach", pick.ClubId, pick.Kind, id, pick.Reason, day.AddDays(JobOfferDays)));
     }
 
     long Offer(VacancyRow v, string kind, DateOnly date, DateOnly decides, DateOnly expires, string? note) =>
@@ -323,13 +325,14 @@ public sealed partial class CareerGame
                     new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
                 Send(day, "job", $"{name} have offered you the job",
                      $"{name} liked your application and would like you to take over. You have until {Iso(day.AddDays(JobOfferDays))} to answer.",
-                     "job", o.Id, Importance.Alert);
+                     "job", o.Id, Importance.Alert, data: JobCard("offered", o.ClubId, o.Job, o.Id, null, day.AddDays(JobOfferDays)));
             }
             else
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'rejected' WHERE id = @id", new { id = o.Id });
                 Send(day, "job", $"{name} have turned you down",
-                     $"{name} have thanked you for your interest and will be looking elsewhere.", importance: Importance.Stop);
+                     $"{name} have thanked you for your interest and will be looking elsewhere.", importance: Importance.Stop,
+                     data: JobCard("refused", o.ClubId, o.Job));
             }
         }
     }
@@ -344,7 +347,8 @@ public sealed partial class CareerGame
         {
             _conn.Execute("UPDATE career_job_offer SET status = 'expired' WHERE id = @id", new { id = o.Id });
             Send(day, "job", $"{ClubName(o.ClubId)} have withdrawn their offer",
-                 $"{ClubName(o.ClubId)} waited as long as they could and have moved on.", importance: Importance.Stop);
+                 $"{ClubName(o.ClubId)} waited as long as they could and have moved on.", importance: Importance.Stop,
+                 data: JobCard("withdrawn", o.ClubId, o.Job));
         }
     }
 
@@ -413,7 +417,7 @@ public sealed partial class CareerGame
         // stands today (CareerGame.MidSeason)
         if (Current is { } now) EnsureObjectives(now, day);
         AutoPick();
-        Send(day, "board", $"Welcome to {to}", $"The board welcomes {c.ManagerName} as the new manager of {to}.");
+        Send(day, "board", $"Welcome to {to}", $"The board welcomes {c.ManagerName} as the new manager of {to}.", data: JobCard("appointed", o.ClubId));
         return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
     }
 
@@ -440,7 +444,8 @@ public sealed partial class CareerGame
         }
         if (c.NationClubId is { } left) OpenVacancyAt(left, day, $"{from} are looking for a manager", "nation");
         Send(day, "board", $"You are the manager of {to}",
-             $"The association has appointed {c.ManagerName} manager of {to}. Your squad is yours to pick when the next window opens.");
+             $"The association has appointed {c.ManagerName} manager of {to}. Your squad is yours to pick when the next window opens.",
+             data: JobCard("appointed", o.ClubId, "nation"));
         return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
     }
 
@@ -474,7 +479,7 @@ public sealed partial class CareerGame
             var name = ClubName(country);
             LeaveJob(c, c.Date, "resigned", "nation");
             Send(c.Date, "board", $"You have resigned as manager of {name}",
-                 $"{c.ManagerName} has stepped down as manager of {name}.");
+                 $"{c.ManagerName} has stepped down as manager of {name}.", data: JobCard("resigned", country, "nation"));
             return $"You have resigned as manager of {name}.";
         }
         if (!Managing(c)) throw new InvalidOperationException("you have no club to resign from");
@@ -482,7 +487,8 @@ public sealed partial class CareerGame
         LeaveJob(c, c.Date, "resigned", "club");
         ReputationResigned(c, c.Date, club);
         Send(c.Date, "board", $"You have resigned as manager of {club}",
-             $"{c.ManagerName} has left {club} by mutual consent. You are out of work until another club comes for you.");
+             $"{c.ManagerName} has left {club} by mutual consent. You are out of work until another club comes for you.",
+             data: JobCard("resigned", c.ClubId));
         return $"You have resigned as manager of {club}.";
     }
 
@@ -493,7 +499,8 @@ public sealed partial class CareerGame
         LeaveJob(c, day, "sacked", "club");
         ReputationSacked(c, day, name);
         Send(day, "board", $"{name} have sacked you",
-             $"The board has lost patience: {why} {c.ManagerName} leaves {name} with immediate effect.", importance: Importance.Alert);
+             $"The board has lost patience: {why} {c.ManagerName} leaves {name} with immediate effect.", importance: Importance.Alert,
+             data: JobCard("sacked", c.ClubId, why: why));
     }
 
     /// <summary>Ends the spell of one kind, and puts the club or the country back on the market.</summary>

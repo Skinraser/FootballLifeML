@@ -153,7 +153,7 @@ static class CareerEndpoints
         g.MapGet("/competitions/outcome", (World w, long? id, int? season) =>
             Get(w, c => c.SeasonOutcome(id ?? c.Info().CompetitionId ?? 0, season)));
         g.MapGet("/competitions/continental", (World w, string id, int? season) => Get(w, c => c.Continental(id, season)));
-        g.MapGet("/leaders", (World w) => Get(w, c => c.Leaders()));
+        g.MapGet("/leaders", (World w, int? season) => Get(w, c => c.Leaders(season: season)));
         g.MapGet("/awards", (World w) => Get(w, c => c.Awards()));
         g.MapGet("/scorers", (World w) => Get(w, c => c.Scorers()));
 
@@ -281,15 +281,15 @@ static class CareerEndpoints
     // the structure files come with the database: with them the career plays the whole world, not just your league
     // and so does the world the career was cut from, whose updates reach it at each season's end
     static Task<T> Run<T>(World w, Func<CareerGame, T> work) =>
-        w.Run(db => work(new CareerGame(db, w.Structures.Dir).FromWorld(w.Template)));
+        w.Run(db => work(new CareerGame(db, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template)));
 
     /// <summary>The same for a request that only reads: beside the writer, not behind it (World.Read).</summary>
     static Task<T> Get<T>(World w, Func<CareerGame, T> work) =>
-        w.Read(db => work(new CareerGame(db, w.Structures.Dir).FromWorld(w.Template)));
+        w.Read(db => work(new CareerGame(db, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template)));
 
     /// <summary>A write none of the world's kept answers is made from (World.Cached): a message marked read.</summary>
     static Task<T> Quiet<T>(World w, Func<CareerGame, T> work) =>
-        w.Run(db => work(new CareerGame(db, w.Structures.Dir).FromWorld(w.Template)), changesWorld: false);
+        w.Run(db => work(new CareerGame(db, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template)), changesWorld: false);
 
     /// <summary>The same, over the world template rather than whichever database is open.</summary>
     static Task<T> OnWorld<T>(World w, SaveStore s, Func<CareerGame, T> work) =>

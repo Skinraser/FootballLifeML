@@ -978,3 +978,15 @@ body.pad-mode {
 .stage, .cdk-overlay-container {
   * { scrollbar-color: var(--line-strong) transparent; }
 }
+
+// What the career stopped for, big and in the middle of the screen (shared/alerts-dialog.ts):
+// the inbox's own card, with a gold edge so it reads as the thing to deal with now
+.stop-card {
+  --mat-dialog-container-max-width: 94vw;
+  --mat-dialog-container-shape: 20px;
+
+  .mat-mdc-dialog-surface {
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(245, 184, 61, .08);
+  }
+}

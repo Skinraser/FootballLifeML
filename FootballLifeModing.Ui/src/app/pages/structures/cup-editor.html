@@ -54,6 +54,13 @@
           </div>
         </section>
 
+        <section class="box">
+          <div class="box-head"><h3>Prize money</h3><span class="hint">What the winner earns over the whole run, from the round the best league in it comes in · each round pays half the next</span></div>
+          <mat-form-field subscriptSizing="dynamic"><mat-label>Winner's total (€)</mat-label>
+            <input matInput type="number" min="0" step="1000" placeholder="Estimated" [ngModel]="c.prize ?? null" (ngModelChange)="setPrize($event)" /></mat-form-field>
+          <p class="hint">Empty: estimated from what the clubs of the best league in it earn from television (about 5.6% of a season's), and a quarter of that for a second cup of the same clubs.</p>
+        </section>
+
         <div class="cols">
           @if (round(); as r) {
             @let i = roundAt();

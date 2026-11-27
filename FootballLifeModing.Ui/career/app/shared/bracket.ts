@@ -25,6 +25,8 @@ export interface BracketTie {
   /** Each side's own score, when the caller has them apart; the aggregate is split otherwise. */
   homeScore?: string;
   awayScore?: string;
+  /** A two-legged tie's first leg, "2–1", read from the home side's end as the tie is. */
+  firstLeg?: string;
   /** The shoot-out, when it came to one. */
   homePens?: number | null;
   awayPens?: number | null;
@@ -74,6 +76,7 @@ function cupTie(t: CupTie, clubId: number | null): BracketTie {
     homePens: pens ? t.pensHome : null,
     awayPens: pens ? t.pensAway : null,
     date: t.date,
+    firstLeg: two && t.homeGoals !== null ? `${t.homeGoals}–${t.awayGoals}` : '',
     // a shoot-out is never added into the score; it is said under it, with its own numbers
     note: pens
       ? `${t.pensHome}–${t.pensAway} on penalties`

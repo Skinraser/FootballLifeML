@@ -318,7 +318,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         if (first)
             Send(date, "board", $"Welcome to {clubName}",
-                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {FirstLeagueMatchLeft(c, YourSeason(c))}.");
+                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {FirstLeagueMatchLeft(c, YourSeason(c))}.",
+                data: JobCard("appointed", c.ClubId));
         // what the board wants of you, written down once rather than worked out again every time
         // a screen asks for it (docs/objectives.md). A calendar-year league of yours is half way
         // through its season in July: the board asked on 1 January, and asks again next January.
@@ -346,6 +347,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         // and staff taken on at the old world-wide rates are paid as their club pays
         RepriceStaff();
+        CapContracts();
         // and sponsorship from before there were three slots is moved onto the three
         MoveToThreeSponsorSlots();
         // and a save from before managers were chosen to suit their squads gets them now
@@ -548,7 +550,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var shown = order.Take(3).ToList();
         var text = string.Join(" · ", shown.Select(m => m.Subject));
         if (order.Count > shown.Count) text += $" — and {order.Count - shown.Count} more";
-        return new ContinueResult(date, "news", played, text, alerts);
+        // and everything it stopped for, warnings first, for the screen to put in front of you
+        return new ContinueResult(date, "news", played, text, alerts, News: order);
     }
 
     /// <summary>
@@ -766,6 +769,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         PayCupMoney();
         played += PlayNationalCupDay(d);
         played += PlayInternationalDay(d);
+        // an edition won today takes the general folder's version of itself, now the day is done
+        RefreshWon(d);
         return played;
     }
 
@@ -798,10 +803,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     void MonthlyReport(DateOnly d, long club)
     {
         var f = Finance(club);
+        var taken = f.Season.Gate + f.Season.Tv + f.Season.Commercial + f.Season.Prize + f.Season.TransfersIn;
+        var spent = f.Season.Wages + f.Season.Running + f.Season.TransfersOut;
         Send(d, "finance", $"Finances for {d.AddDays(-1).ToString("MMMM", CultureInfo.InvariantCulture)}",
             $"Balance €{Money(f.Balance)}. This season you have taken €{Money(f.Season.Gate + f.Season.Tv + f.Season.Commercial + f.Season.Prize + f.Season.TransfersIn)} " +
             $"and spent €{Money(f.Season.Wages + f.Season.Running + f.Season.TransfersOut)}. " +
-            $"Wages €{Money(f.WageBill)} a week of a €{Money(f.WageBudget)} budget. Transfer budget €{Money(f.TransferBudget)}.");
+            $"Wages €{Money(f.WageBill)} a week of a €{Money(f.WageBudget)} budget. Transfer budget €{Money(f.TransferBudget)}.",
+            data: new { card = "finance", month = d.AddDays(-1).ToString("MMMM", CultureInfo.InvariantCulture), balance = f.Balance,
+                        taken, spent, wages = f.WageBill, wageBudget = f.WageBudget, transferBudget = f.TransferBudget });
     }
 
     /// <summary>The final table, the board's verdict and the season's record.</summary>
@@ -879,7 +888,16 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
         SeasonAwards(c);
         // the end of your season is where the calendar stops for it, whatever day the world is on
-        Send(day, "board", $"The {YourSeasonLabel(c, ys)} season is over", summary, importance: Importance.Stop);
+        Send(day, "board", $"The {YourSeasonLabel(c, ys)} season is over", summary, importance: Importance.Stop,
+            data: new
+            {
+                card = "season", label = YourSeasonLabel(c, ys), place, of = group.Count, group = mine.Group, points = mine.Points,
+                won = mine.Won, drawn = mine.Drawn, lost = mine.Lost, goalsFor = mine.GoalsFor, goalsAgainst = mine.GoalsAgainst,
+                target, targetText = text, champion = CardClubOf(champion.ClubId), championPoints = champion.Points,
+                move = move is { } mv ? (object)new { up = mv.Up, to = mv.To } : null, verdict,
+                confidence, confidenceWas = (int)c.BoardConfidence,
+                objectives = Objectives(ys).Select(o => new { name = o.Name, text = o.Text, outcome = o.Outcome, result = o.ResultText }).ToList(),
+            });
         return summary;
     }
 
@@ -916,6 +934,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // the clubs that went up and down change divisions before the new season is laid out, and
         // your own career follows your club if it moved
         ApplyMoves(c.SeasonYear);
+        // the turn of the year: the cups and confederation competitions not being played take the
+        // general folder's version of themselves, and what the career has never had comes in — a
+        // country's files, and its leagues, clubs and players (CareerGame.StructureRefresh, WorldSync)
+        RefreshIdle(SeasonCalendar.Start(season));
+        SyncWithWorld(SeasonCalendar.Start(season), null);
         // the career follows its club now, not when the club moved: until this moment the career
         // still belonged to the league it had just played
         _conn.Execute(
@@ -968,25 +991,39 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
 
     const string MessageColumns =
         "id AS Id, date AS Date, kind AS Kind, subject AS Subject, body AS Body, read AS Read, " +
-        "link_kind AS LinkKind, link_id AS LinkId, importance AS Importance";
+        "link_kind AS LinkKind, link_id AS LinkId, importance AS Importance, data AS Data";
+
+    static readonly System.Text.Json.JsonSerializerOptions CardJson = new(System.Text.Json.JsonSerializerDefaults.Web);
 
     /// <param name="read">Filed as already read: news worth keeping in the inbox but not worth
     /// counting as something you have still to look at.</param>
+    /// <param name="data">The figures behind the text, kept as they were on the day, for the inbox
+    /// to draw a card from (<see cref="MessageView.Data"/>). An object with a <c>card</c> field.</param>
     internal void Send(DateOnly date, string kind, string subject, string body, string? linkKind = null, long? linkId = null,
-                       string importance = Importance.Normal, bool read = false) =>
+                       string importance = Importance.Normal, bool read = false, object? data = null) =>
         _conn.Execute("""
-            INSERT INTO message (date, kind, subject, body, link_kind, link_id, importance, read)
-            VALUES (@date, @kind, @subject, @body, @linkKind, @linkId, @importance, @read)
-            """, new { date = Iso(date), kind, subject, body, linkKind, linkId, importance, read = read ? 1 : 0 });
+            INSERT INTO message (date, kind, subject, body, link_kind, link_id, importance, read, data)
+            VALUES (@date, @kind, @subject, @body, @linkKind, @linkId, @importance, @read, @data)
+            """, new { date = Iso(date), kind, subject, body, linkKind, linkId, importance, read = read ? 1 : 0,
+                       data = data == null ? null : System.Text.Json.JsonSerializer.Serialize(data, CardJson) });
 
     public List<MessageView> Inbox() => Messages($"SELECT {MessageColumns} FROM message ORDER BY date DESC, id DESC LIMIT 500");
 
     List<MessageView> Messages(string sql, object? args = null) => _conn.Rows<MessageRow>(sql, args)
-        .Select(m => new MessageView(m.Id, m.Date, m.Kind, m.Subject, m.Body, m.Read != 0, m.LinkKind, m.LinkId, m.Importance))
+        .Select(m => new MessageView(m.Id, m.Date, m.Kind, m.Subject, m.Body, m.Read != 0, m.LinkKind, m.LinkId, m.Importance,
+            CardOf(m.Data)))
         .ToList();
 
+    /// <summary>A message's figures, read back; a payload that no longer parses is a message with only text.</summary>
+    static System.Text.Json.JsonElement? CardOf(string? data)
+    {
+        if (string.IsNullOrEmpty(data)) return null;
+        try { return System.Text.Json.JsonDocument.Parse(data).RootElement.Clone(); }
+        catch (System.Text.Json.JsonException) { return null; }
+    }
+
     sealed record MessageRow(long Id, string Date, string Kind, string Subject, string Body, long Read, string? LinkKind, long? LinkId,
-                             string Importance);
+                             string Importance, string? Data);
 
     /// <summary>The last message written, so a day can be asked what it raised of its own.</summary>
     long LastMessage() => _conn.ExecuteScalar<long>("SELECT coalesce(max(id), 0) FROM message");

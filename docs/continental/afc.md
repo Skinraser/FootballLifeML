@@ -279,6 +279,15 @@ association rank, the association's own club order (champion first) and the hold
 
 ## Rankings
 
+**In the game:** the career's live ranking keeps these weights by place, oldest 0.3 to newest 1
+(`CareerGame.LiveDef`): a season played in the career takes the 1 and the ones before it move down.
+Until 2026-11-26 it counted every season at 1, which ranked India 13th in the West (an ACGL direct
+place) instead of 15th, and reordered most of both regions. It now gives the AFC's own 2025/26
+totals and 2027/28 places for all 47 associations (`LiveRankingWeightsTests`).
+The places of an edition come from the ranking two seasons before it (`delay: 2` in body.json):
+in summer 2027 the career fills 2027/28 from the 2025/26 ranking, not from the 2026/27 season it
+has just played (`RankingDelayTests`; docs/continental-places.md).
+
 ### 2024/25 ranking → 2026/27 places
 
 **West**

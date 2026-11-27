@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Column, DataList } from '@ui/shared/data-list';
 import { debounce } from '@ui/shared/debounce';
 import { POSITIONS, money } from '../core/format';
-import { Finances, Listed, LoanAskingView, LoanRequest, LoanView, LoansView, OfferView, TransferTarget } from '../core/models';
+import { Finances, Listed, LoanAskingView, SquadRow, LoanRequest, LoanView, LoansView, OfferView, TransferTarget } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
@@ -118,7 +118,15 @@ const LINES: { chip: string; of: string[] }[] = [
                 <div class="panel-head">
                   <h2 class="title">For sale<span class="sub">what you want for them</span></h2>
                   <span class="spacer"></span>
-                  <button matButton="filled" [disabled]="!selected()" (click)="list()">Put him up for sale</button>
+                  <!-- your own squad, those not up for sale yet, in the order the squad screen has them -->
+                  <select class="sell-pick" [value]="sellPick() ?? ''" (change)="pickToSell(+$any($event.target).value || null)"
+                          aria-label="One of your players">
+                    <option value="">Choose one of your players…</option>
+                    @for (p of sellable(); track p.id) {
+                      <option [value]="p.id" [selected]="p.id === sellPick()">{{ p.position }} · {{ p.name }} · {{ p.age }} · worth {{ money(p.value) }}</option>
+                    }
+                  </select>
+                  <button matButton="filled" [disabled]="!sellPick()" (click)="list(sellPick()!)">Put him up for sale</button>
                 </div>
                 @if (selling().length) {
                   <ul class="for-sale">
@@ -311,6 +319,9 @@ const LINES: { chip: string; of: string[] }[] = [
     .asking .acts { display: flex; gap: 6px; }
     @media (max-width: 1100px) { .asking li, .asking.offered li { grid-template-columns: minmax(0, 1fr); } }
 
+    .sell-pick { min-width: 0; max-width: 360px; flex: 0 1 360px; height: 36px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: var(--panel-3); color: var(--text); font: 500 13px var(--body-font); }
+    .panel-head:has(.sell-pick) { gap: 10px; flex-wrap: wrap; }
     .for-sale { list-style: none; margin: 0; padding: 0; }
     .for-sale li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 120px auto; gap: 14px; align-items: center;
       padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -370,6 +381,15 @@ export class TransfersPage extends CareerPage {
   protected readonly selected = signal<number | null>(null);
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
   protected readonly selling = signal<Listed[]>([]);
+  /** Your squad, for picking who to put up for sale. */
+  private readonly squad = signal<SquadRow[]>([]);
+  protected readonly sellPick = signal<number | null>(null);
+  protected readonly sellable = computed(() => {
+    const listed = new Set(this.selling().map(p => p.playerId));
+    const order = (pos: string) => { const i = POSITIONS.indexOf(pos); return i < 0 ? 99 : i; };
+    return this.squad().filter(p => !listed.has(p.id))
+      .sort((a, b) => order(a.position) - order(b.position) || b.level - a.level || a.name.localeCompare(b.name));
+  });
   protected readonly asking = signal<LoanAskingView>({ requests: [], offered: [] });
   protected readonly purse = signal<Finances | null>(null);
   protected readonly line = signal<number | null>(null);
@@ -463,6 +483,9 @@ export class TransfersPage extends CareerPage {
       this.api.shortlist(), this.api.offers(), this.api.loans(), this.api.home(),
       this.api.selling(), this.api.loanAsking(),
     ]);
+    // between jobs there is no squad to sell from
+    this.squad.set(await this.api.squad().catch(() => []));
+    if (this.sellPick() !== null && !this.sellable().some(p => p.id === this.sellPick())) this.sellPick.set(null);
     this.shortlist.set(shortlist);
     this.offers.set(offers);
     this.loans.set(loans);
@@ -472,6 +495,12 @@ export class TransfersPage extends CareerPage {
     const open = offers.find(o => o.id === this.offer()?.id) ?? offers.find(o => o.playerId === this.selected()) ?? offers[0] ?? null;
     this.offer.set(open);
     if (open && this.tab() === 2) this.selected.set(open.playerId);
+  }
+
+  /** One of your players picked to sell: his card opens beside the list, with his price on it. */
+  protected pickToSell(id: number | null) {
+    this.sellPick.set(id);
+    if (id !== null) this.selected.set(id);
   }
 
   /** Puts a player up for sale, or changes what you are asking for him. */

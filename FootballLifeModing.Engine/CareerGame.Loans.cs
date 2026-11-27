@@ -114,7 +114,8 @@ public sealed partial class CareerGame
         CloseTalk(TalkKinds.Loan, playerId);
         Lend(playerId, owner, at, wage, wageShare, optionFee, obligation: false, c.Date);
         var text = $"{p.Name} has joined on loan from {p.Club} until {Iso(LoanEnd(c.Date))}, with you paying {wageShare}% of his wages.";
-        Send(c.Date, "transfer", $"{p.Name} joins on loan", text, "player", playerId);
+        Send(c.Date, "transfer", $"{p.Name} joins on loan", text, "player", playerId,
+            data: MoveCard("loanIn", playerId, owner, at, c.Date, wage: wage, wageShare: wageShare, until: Iso(LoanEnd(c.Date))));
         return new LoanResult(true, text);
     }
 
@@ -144,7 +145,8 @@ public sealed partial class CareerGame
         var club = takers[Seeded.Rng(c.Seed, 24, playerId * 1000 + c.Date.DayNumber).Next(takers.Count)];
         Lend(playerId, at, club, wage, wageShare, null, obligation: false, c.Date);
         var text = $"{p.Name} has gone to {ClubName(club)} on loan until {Iso(LoanEnd(c.Date))}; they pay {wageShare}% of his wages.";
-        Send(c.Date, "transfer", $"{p.Name} out on loan", text, "player", playerId);
+        Send(c.Date, "transfer", $"{p.Name} out on loan", text, "player", playerId,
+            data: MoveCard("loanOut", playerId, at, club, c.Date, wage: wage, wageShare: wageShare, until: Iso(LoanEnd(c.Date))));
         return new LoanResult(true, text);
     }
 
@@ -159,7 +161,8 @@ public sealed partial class CareerGame
         var at = ClubName(loan.ClubId);
         End(loan, c.Date, bought: false);
         var text = $"{name} has been recalled from his loan at {at}.";
-        Send(c.Date, "transfer", $"{name} recalled", text, "player", playerId);
+        Send(c.Date, "transfer", $"{name} recalled", text, "player", playerId,
+            data: MoveCard("recalled", playerId, loan.ClubId, loan.OwnerClubId, c.Date));
         return new LoanResult(true, text);
     }
 
@@ -289,7 +292,9 @@ public sealed partial class CareerGame
         if (Current is { } c && MyClub(c) is { } at && over.FirstOrDefault(l => l.OwnerClubId == at) != null)
             Send(d, "transfer", "Loans end",
                 $"{over.Count(l => l.OwnerClubId == at)} of your players are back from their loans: " +
-                string.Join(", ", over.Where(l => l.OwnerClubId == at).Select(l => PlayerName(l.PlayerId))) + ".", importance: Importance.Stop);
+                string.Join(", ", over.Where(l => l.OwnerClubId == at).Select(l => PlayerName(l.PlayerId))) + ".", importance: Importance.Stop,
+                data: PeopleCard("neutral", over.Where(l => l.OwnerClubId == at)
+                    .Select(l => (l.PlayerId, (long?)l.ClubId, (string?)$"back from {ClubName(l.ClubId)}", (int?)null)), d));
         return over.Count;
     }
 
@@ -378,7 +383,9 @@ public sealed partial class CareerGame
 
     LoanResult Refused(long playerId, string name, string club, string why, NegotiationView? talk = null)
     {
-        Send(Require().Date, "transfer", $"Loan refused: {name}", why, "player", playerId);
+        Send(Require().Date, "transfer", $"Loan refused: {name}", why, "player", playerId,
+            data: MoveCard("loanRefused", playerId, _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @playerId", new { playerId }),
+                           MyClub(Require()), Require().Date));
         return new LoanResult(false, why, talk);
     }
 }

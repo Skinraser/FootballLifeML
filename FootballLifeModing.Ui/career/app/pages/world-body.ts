@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { ContMatch, ContStage, CupRound, WorldCompetition } from '../core/models';
+import { ContMatch, ContStage, CupRound, NationRankRow, WorldCompetition } from '../core/models';
 import { BracketRound, BracketTie, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
@@ -132,6 +132,36 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
               </div>
             }
           }
+          @case ('Countries') {
+            <!-- how many clubs each country still has in it, the most first; a row opens its results -->
+            <div class="ct">
+              <div class="ct-row ct-head" [class.ranked]="ranked()">
+                @if (ranked()) { <span class="n" title="The confederation's ranking of its associations">Rank</span> }
+                <span>Country</span>
+                @if (ranked()) { <span class="n" [attr.title]="'Coefficient: ' + rankingSeasons()">Coef.</span> }<span class="n">In</span><span class="n">Out</span><span>Clubs</span>
+              </div>
+              @for (c of countryRuns(); track c.nationId) {
+                <button class="ct-row" [class.ranked]="ranked()" [class.gone]="c.left === 0" (click)="openCountry(c.nationId)"
+                        [attr.aria-label]="c.name + ': ' + c.left + ' of ' + c.clubs.length + ' still in'">
+                  @if (ranked()) { <span class="n rank">{{ c.rank ?? '–' }}</span> }
+                  <span class="ct-name"><fl-crest kind="nations" [id]="c.nationId" [name]="c.name" />{{ c.name }}</span>
+                  @if (ranked()) { <span class="n coef" [attr.title]="c.season !== null ? c.lastSeason + ': ' + coef(c.season) : null">{{ c.total !== null ? coef(c.total) : '–' }}</span> }
+                  <span class="n in">{{ c.left }}<small>/{{ c.clubs.length }}</small></span>
+                  <span class="n out">{{ c.clubs.length - c.left }}</span>
+                  <span class="ct-clubs">
+                    @for (k of c.clubs; track k.clubId) {
+                      <span class="ct-club" [class.out]="k.state === 'out'" [class.won]="k.state === 'won'"
+                            [attr.title]="k.name + ' — ' + k.where">
+                        <fl-crest kind="clubs" [id]="k.clubId" [name]="k.name" />
+                        <span class="ct-club-name">{{ k.name }}</span>
+                        <span class="ct-where">{{ k.where }}</span>
+                      </span>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+          }
           @default {
             <!-- every stage of it, a tab each in the order they are played: a group stage reads as a
                  results page, a knockout round as its ties, each on one line with its aggregate -->
@@ -183,7 +213,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                       <span class="rs-club home" [class.won]="t.home.through" [class.lost]="t.played && !t.home.through">
                         @if (flagOf(t.home.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name">{{ t.home.name }}</span><fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" />
                       </span>
-                      <span class="rs-score" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}</span>
+                      <span class="rs-score" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}@if (t.firstLeg) { <small class="rs-leg" title="First leg">({{ t.firstLeg }})</small> }</span>
                       <span class="rs-club away" [class.won]="!!t.away?.through" [class.lost]="t.played && !t.away?.through">
                         @if (t.away; as a) {
                           <fl-crest kind="clubs" [id]="a.clubId" [name]="a.name" /><span class="rs-name">{{ a.name }}</span>@if (flagOf(a.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
@@ -272,6 +302,38 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
     /* class names of their own: .stage is the app's frame (career.scss), and a row that borrowed
        it came out with the frame's boxes in it */
     .results { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; margin-top: 12px; padding-right: 4px; }
+    .ct { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; min-height: 0; }
+    .ct { container-type: inline-size; }
+    /* a narrow panel gives the clubs a line of their own under their country */
+    @container (max-width: 720px) {
+      .ct-row .ct-clubs { grid-column: 1 / -1; }
+      .ct-head > span:last-child { display: none; }
+    }
+    .ct-row { display: grid; grid-template-columns: minmax(120px, 200px) 52px 36px minmax(0, 1fr); min-width: 0; gap: 12px; align-items: center;
+      padding: 8px 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text-2);
+      font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+    .ct-row.ranked { grid-template-columns: 40px minmax(110px, 180px) 64px 52px 36px minmax(0, 1fr); }
+    .ct-row .n.rank { font: 700 13px var(--heading); color: var(--muted); }
+    .ct-row .n.coef { font: 600 12.5px var(--body-font); color: var(--text-2); }
+    .ct-row:hover { background: var(--hover); }
+    .ct-row.gone { color: var(--muted); }
+    .ct-head { cursor: default; font: 600 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .ct-head:hover { background: transparent; }
+    .ct-row .n { text-align: center; font: 700 15px var(--heading); font-variant-numeric: tabular-nums; }
+    .ct-head .n { font: inherit; }
+    .ct-row .n.in { color: var(--accent); }
+    .ct-row.gone .n.in { color: var(--muted); }
+    .ct-row .n small { font: 500 11px var(--body-font); color: var(--faint); }
+    .ct-row .n.out { color: var(--muted); }
+    .ct-name { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); --crest-size: 18px; min-width: 0; }
+    .ct-row.gone .ct-name { color: var(--muted); }
+    .ct-clubs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ct-club { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border-radius: 999px;
+      background: var(--panel-3); font-size: 12px; color: var(--text); --crest-size: 18px; max-width: 100%; }
+    .ct-club-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+    .ct-where { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+    .ct-club.out { background: transparent; color: var(--muted); opacity: .7; }
+    .ct-club.won { background: rgba(245, 184, 61, .16); color: #F5B83D; font-weight: 700; }
     .rs-stage { display: flex; flex-direction: column; }
     .rs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
     .rs-head h3 { margin: 0; font: 700 18px var(--heading); color: var(--text); }
@@ -295,6 +357,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
     .rs-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rs-score { text-align: center; padding: 4px 0; border-radius: 7px; background: var(--panel-3); font: 700 15px var(--heading); color: var(--text);
       font-variant-numeric: tabular-nums; }
+    .rs-leg { display: block; margin-top: 1px; font: 600 10.5px var(--body-font); color: var(--faint); }
     .rs-score.todo { background: transparent; border: 1px solid var(--line-strong); color: var(--faint); font-size: 12px; }
     .rs-row.todo .rs-club { color: var(--muted); }
     /* the country a club plays for, on the far side of its name from its crest */
@@ -384,8 +447,11 @@ export class WorldBodyPage extends CareerPage {
    * A competition with groups or a league phase opens on their tables; everything played, its
    * knockout rounds among it, is under Results, a tab a stage. A pure knockout has only Results.
    */
-  protected readonly views = computed(() =>
-    this.tableStages().length > 0 ? ['Tables', 'Results'] : ['Results']);
+  protected readonly views = computed(() => [
+    ...(this.tableStages().length > 0 ? ['Tables'] : []), 'Results',
+    // how each country's clubs are getting on, for a competition clubs of several countries play
+    ...(this.countries().length > 1 ? ['Countries'] : []),
+  ]);
 
   protected readonly viewOf = computed(() => {
     const views = this.views();
@@ -440,6 +506,99 @@ export class WorldBodyPage extends CareerPage {
     this.country.set(value === '' ? null : Number(value));
   }
 
+  /**
+   * The confederation's ranking of its associations, by our nation id: UEFA's coefficient, its
+   * clubs' points divided by how many it entered, season by season. A body ranked by region (the
+   * AFC's west and east) has a rank in its own region's.
+   */
+  private readonly rankings = signal<{ rows: NationRankRow[]; columns: string[] }[]>([]);
+  protected readonly ranking = computed(() => {
+    const map = new Map<number, NationRankRow>();
+    for (const r of this.rankings()) for (const row of r.rows) if (row.nationId && !map.has(row.nationId)) map.set(row.nationId, row);
+    return map;
+  });
+  protected readonly ranked = computed(() => this.countries().some(c => this.ranking().has(c.nationId)));
+  protected readonly rankingSeasons = computed(() => {
+    const cols = this.rankings()[0]?.columns ?? [];
+    return cols.length ? `${cols[0]} – ${cols[cols.length - 1]}` : '';
+  });
+
+  /** A coefficient as the confederation writes it: UEFA's to three places, a whole rating as it is. */
+  protected coef(x: number) { return Number.isInteger(x) ? String(x) : x.toFixed(3); }
+
+  /** A country's row of Countries opens its clubs' results. */
+  protected openCountry(nationId: number) {
+    this.country.set(nationId);
+    this.phase.set('');
+    this.view.set('Results');
+  }
+
+  /**
+   * Where each club of the edition stands: still in, out, or the winner, and the stage it is at
+   * or went out in. Read off the matches the screen already has: a knockout tie lost is out, a
+   * group finished is out unless its place leads on (the stage's zones) or the club is drawn in a
+   * later stage. A club that comes in at a later stage not drawn yet is still in.
+   */
+  private readonly clubRuns = computed(() => {
+    const stages = this.stages();
+    const runs = new Map<number, { state: 'in' | 'out' | 'won'; where: string }>();
+    const inStage = (s: ContStage, club: number) =>
+      s.matches.some(m => m.homeId === club || m.awayId === club) || s.table.some(t => t.clubId === club);
+    const clubs = new Set(this.countries().flatMap(c => c.clubs));
+    for (const club of clubs) {
+      const at = stages.map((s, i) => ({ s, i })).filter(x => inStage(x.s, club));
+      const last = at[at.length - 1];
+      if (!last) { runs.set(club, { state: 'in', where: 'to enter' }); continue; }
+      const s = last.s;
+      const later = stages.slice(last.i + 1).some(x => x.matches.length > 0 || x.table.length > 0);
+      if (s.kind === 'knockout' || s.kind === 'final') {
+        const legs = s.matches.filter(m => m.homeId === club || m.awayId === club);
+        const decided = legs.find(m => m.winnerId !== null);
+        if (!decided) runs.set(club, { state: 'in', where: s.name });
+        else if (decided.winnerId !== club) runs.set(club, { state: 'out', where: s.name });
+        else if (s.kind === 'final' || last.i === stages.length - 1) runs.set(club, { state: 'won', where: 'winner' });
+        // through, waiting for the next draw
+        else runs.set(club, { state: 'in', where: `through ${s.name.toLowerCase()}` });
+        continue;
+      }
+      const done = s.matches.length > 0 && s.matches.every(m => m.homeGoals !== null);
+      if (!done) { runs.set(club, { state: 'in', where: s.name }); continue; }
+      if (later) { runs.set(club, { state: 'out', where: s.name }); continue; }
+      const pos = s.table.find(t => t.clubId === club)?.position ?? 0;
+      const zone = s.zones.find(z => pos >= z.from && pos <= z.to);
+      runs.set(club, zone && zone.kind !== 'drop'
+        ? { state: 'in', where: zone.leads }
+        : { state: 'out', where: s.name });
+    }
+    return runs;
+  });
+
+  /** Every country of the edition with its clubs, the one with most still in first. */
+  protected readonly countryRuns = computed(() => {
+    const runs = this.clubRuns();
+    const names = new Map<number, string>();
+    for (const s of this.stages()) {
+      for (const m of s.matches) { names.set(m.homeId, m.home); names.set(m.awayId, m.away); }
+      for (const t of s.table) names.set(t.clubId, t.club);
+    }
+    const order = { won: 0, in: 1, out: 2 };
+    const ranks = this.ranking();
+    return this.countries().map(c => {
+      const r = ranks.get(c.nationId);
+      const clubs = c.clubs.map(clubId => ({ clubId, name: names.get(clubId) ?? 'To be drawn', ...(runs.get(clubId) ?? { state: 'in' as const, where: 'to enter' }) }))
+        .sort((a, b) => order[a.state] - order[b.state] || a.name.localeCompare(b.name));
+      return {
+        nationId: c.nationId, name: c.name, clubs, left: clubs.filter(k => k.state !== 'out').length,
+        rank: r?.rank ?? null, total: r?.total ?? null,
+        season: r?.values.length ? r.values[r.values.length - 1] : null, lastSeason: this.rankingSeasons().split(' – ').pop() ?? '',
+      };
+    })
+      // in the order of the confederation's ranking of its associations, where it has one; a
+      // country it does not rank comes after, and without a ranking the most still in come first
+      .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999) || (b.total ?? 0) - (a.total ?? 0)
+        || b.left - a.left || b.clubs.length - a.clubs.length || a.name.localeCompare(b.name));
+  });
+
   /** The stages as the screen shows them: with a country chosen, only its clubs' matches. */
   private readonly shownStages = computed(() => {
     const clubs = this.countryClubs();
@@ -473,6 +632,7 @@ export class WorldBodyPage extends CareerPage {
         home: { name: t.home, clubId: t.homeId, through: t.homeThrough },
         away: { name: t.away, clubId: t.awayId, through: t.awayThrough },
         score: t.score,
+        firstLeg: t.firstLeg,
         note: t.note,
         played: t.score !== 'to play',
         // the chosen country's ties stand out, as its rows do in the tables; with none chosen, yours
@@ -573,7 +733,7 @@ export class WorldBodyPage extends CareerPage {
     const notes: string[] = [];
     if (played && first && first.homeGoals !== null) {
       // the sides swap between the legs, so this match's home side was away in the first
-      notes.push(`agg ${m.homeGoals! + (first.homeId === m.homeId ? first.homeGoals! : first.awayGoals!)}–${m.awayGoals! + (first.homeId === m.homeId ? first.awayGoals! : first.homeGoals!)}`);
+      notes.push(`agg ${m.homeGoals! + (m.extraHome ?? 0) + (first.homeId === m.homeId ? first.homeGoals! : first.awayGoals!)}–${m.awayGoals! + (m.extraAway ?? 0) + (first.homeId === m.homeId ? first.awayGoals! : first.homeGoals!)}`);
     }
     if (m.pensHome !== null) notes.push(`${m.pensHome}–${m.pensAway} pens`);
     else if (m.decidedBy === 'penalties') notes.push('on penalties');
@@ -583,7 +743,9 @@ export class WorldBodyPage extends CareerPage {
       key: `${m.date}-${m.homeId}-${m.awayId}-${i}`,
       tag: group || matchday || leg,
       home: m.home, homeId: m.homeId, away: m.away, awayId: m.awayId,
-      score: played ? `${m.homeGoals}–${m.awayGoals}` : 'v',
+      // extra time is part of the score, said beside it as a.e.t.
+      score: !played ? 'v' : (m.extraHome ?? 0) + (m.extraAway ?? 0) > 0
+        ? `${m.homeGoals! + m.extraHome}–${m.awayGoals! + m.extraAway} a.e.t.` : `${m.homeGoals}–${m.awayGoals}`,
       played, winner, note,
     };
   }
@@ -611,10 +773,19 @@ export class WorldBodyPage extends CareerPage {
       const forHome = this.aggregate(legs, first.homeId);
       const forAway = this.aggregate(legs, first.awayId);
       const played = legs.every(m => m.homeGoals !== null);
+      // the shoot-out is on the leg that settled it, whose home side is the first leg's away side
+      // in a two-legged tie: turned round, it reads from the tie's home side like the score
+      const last = legs[legs.length - 1];
+      const shootout = legs.find(m => m.pensHome !== null);
+      const pens = shootout ? (shootout.homeId === first.homeId
+        ? `${shootout.pensHome}–${shootout.pensAway}` : `${shootout.pensAway}–${shootout.pensHome}`) : '';
+      const how = last.decidedBy ?? first.decidedBy;
       return {
         tie, home: first.home, homeId: first.homeId, away: first.away, awayId: first.awayId,
         score: played ? `${forHome}–${forAway}` : 'to play',
-        note: first.decidedBy === 'extra time' ? 'after extra time' : first.decidedBy ? `on ${first.decidedBy}` : legs.length > 1 ? 'over two legs' : '',
+        firstLeg: legs.length > 1 && first.homeGoals !== null ? `${first.homeGoals}–${first.awayGoals}` : '',
+        note: pens ? `${pens} on penalties` : how === 'penalties' ? 'on penalties'
+          : how === 'extra time' ? 'after extra time' : how ? `on ${how}` : legs.length > 1 && played ? 'over two legs' : '',
         homeThrough: first.winnerId === first.homeId,
         awayThrough: first.winnerId === first.awayId,
       };
@@ -622,7 +793,7 @@ export class WorldBodyPage extends CareerPage {
   }
 
   private aggregate(legs: ContMatch[], club: number) {
-    return legs.reduce((n, m) => n + (m.homeId === club ? (m.homeGoals ?? 0) : (m.awayGoals ?? 0)), 0);
+    return legs.reduce((n, m) => n + (m.homeId === club ? (m.homeGoals ?? 0) + (m.extraHome ?? 0) : (m.awayGoals ?? 0) + (m.extraAway ?? 0)), 0);
   }
 
   protected override async load() {
@@ -632,6 +803,8 @@ export class WorldBodyPage extends CareerPage {
     const world = await this.api.world();
     // a body's own competitions are the ones whose scope is the body itself
     this.comps.set(world.competitions.filter(c => c.bodyId === id && c.scopeId === c.bodyId));
+    // the ranking only orders the Countries tab, so a failure to read it leaves that unranked
+    this.api.worldRankings().then(all => this.rankings.set(all.filter(r => r.bodyId === id)), () => this.rankings.set([]));
     const asked = this.competition() || this.picked();
     const open = this.comps().find(c => c.id === asked) ?? this.clubComps()[0] ?? this.comps()[0];
     if (open) await this.pick(open.id);

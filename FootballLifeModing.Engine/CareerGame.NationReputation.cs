@@ -76,7 +76,8 @@ public sealed partial class CareerGame
                 Send(day, "news", $"{name}: {(moved > 0 ? $"your reputation rises to {after}" : moved < 0 ? $"your reputation falls to {after}" : "your reputation holds")}",
                     $"{worth.Detail} " + (moved == 0
                         ? $"Your reputation stays at {after}: about what a campaign like this is worth to a manager of your standing."
-                        : $"Your reputation {(moved > 0 ? "rises" : "falls")} by {Math.Abs(moved)} to {after}."));
+                        : $"Your reputation {(moved > 0 ? "rises" : "falls")} by {Math.Abs(moved)} to {after}."),
+                    data: new { card = "reputation", campaign = name, team = CardClubOf(team), from = (int)c.Reputation, to = after, standing = worth.Standing });
                 c = Require();
             }
         }

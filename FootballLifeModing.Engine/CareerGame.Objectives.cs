@@ -129,7 +129,9 @@ public sealed partial class CareerGame
                      ? "The board has said what it expects of the books this season: "
                      : $"You are in the {o.Name} this season, and the board has said what it expects of you there: ")
                  + $"{o.Text}. {o.Detail} It will be judged with the rest when the season is written up.",
-                 importance: Importance.Stop);
+                 importance: Importance.Stop,
+                 data: new { card = "objectives", stage = "added", label = o.Name, transferBudget = (long?)null,
+                             items = new[] { new { name = o.Name, kind = o.Kind, text = o.Text, detail = o.Detail } } });
     }
 
     /// <summary>Where each of these clubs stands by the strength of its side, 1 = strongest.</summary>
@@ -261,7 +263,9 @@ public sealed partial class CareerGame
                   $"{squad} {reason}", reason);
         Send(on, "board", $"The board has asked again: {LowerFirst(text)}",
              $"{reason} Your old objective — {LowerFirst(league.Text)} — was a place in a table that is no longer "
-             + $"played, so the board has put a new one to you: {text}. {squad}", importance: Importance.Stop);
+             + $"played, so the board has put a new one to you: {text}. {squad}", importance: Importance.Stop,
+             data: new { card = "objectives", stage = "revised", label = league.Name, transferBudget = (long?)null, was = league.Text,
+                         items = new[] { new { name = league.Name, kind = ObjectiveKinds.League, text, detail = $"{squad} {reason}" } } });
     }
 
     // ---- the books ----

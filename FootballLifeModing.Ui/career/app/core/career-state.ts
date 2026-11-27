@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Notify } from '@ui/core/notify';
 import { AlertsDialog } from '../shared/alerts-dialog';
 import { CareerApi } from './career-api';
-import { CareerInfo, ContinueResult } from './models';
+import { CareerInfo, ContinueResult, Message } from './models';
 
 /**
  * The career as the shell shows it (club, date, unread messages), and moving time on. Pages
@@ -37,6 +37,17 @@ export class CareerState {
 
   /** Whether a warning is on the screen, so a run of days doesn't stack one dialog on another. */
   private showing = false;
+  /** What the last stop was for, waiting to be put on the stop card with the warnings. */
+  private news: Message[] = [];
+
+  /**
+   * Says why the career stopped. A stop for news is the stop card's to show, big and in the middle
+   * of the screen; anything else is a line in the toast.
+   */
+  private tell(r: ContinueResult, line: string) {
+    if (r.news?.length) this.news = r.news;
+    if (r.stopped !== 'news' || !r.news?.length) this.notify.info(line);
+  }
 
   /**
    * Puts whatever the career has warned about in front of you. The career raises these wherever
@@ -46,25 +57,34 @@ export class CareerState {
    */
   private async showAlerts() {
     if (this.showing) return;
-    const alerts = await this.api.alerts().catch(() => []);
-    if (alerts.length === 0) return;
+    const alerts = await this.api.alerts().catch(() => [] as Message[]);
+    const news = this.news;
+    this.news = [];
+    // the warnings first, because they are what stopped you; then the rest of the day's news
+    const items = [...alerts, ...news.filter(n => !alerts.some(a => a.id === n.id))];
+    if (items.length === 0) return;
     this.showing = true;
     const ref = this.dialog.open(AlertsDialog, {
-      data: alerts,
-      // wider than Material's default: 560px is right at a desk and under a third of the
-      // window full-screen, where the type then reads small against everything around it
-      width: 'min(680px, 86vw)',
-      maxHeight: '72vh',
+      data: items,
+      // a card the size of the inbox's reading pane, in the middle of the screen: what stopped
+      // the career is the thing to look at, not a line at the bottom of it
+      width: 'min(1040px, 94vw)',
+      maxWidth: '94vw',
+      maxHeight: '88vh',
       autoFocus: 'first-tabbable',
       // the scrim stops at the hint bar, which keeps saying what the buttons do (career.scss)
       backdropClass: 'career-scrim',
-      panelClass: 'career-dialog',
+      panelClass: ['career-dialog', 'stop-card'],
     });
     ref.afterClosed().subscribe(() => {
       this.showing = false;
+      const answered = ref.componentInstance?.answered() ?? false;
       void this.notify.guard(async () => {
-        await this.api.alertsSeen(alerts.map(a => a.id));
+        if (alerts.length) await this.api.alertsSeen(alerts.map(a => a.id));
+        // seen on the card is read: the inbox should not ask for them again
+        for (const n of items) if (!n.read && !alerts.some(a => a.id === n.id)) await this.api.read(n.id);
         await this.refresh();
+        if (answered) this.version.update(v => v + 1);
       });
     });
   }
@@ -88,7 +108,7 @@ export class CareerState {
         r = await this.api.continueStep();
         played += r.simulated;
       }
-      this.notify.info(r.stopped === 'day' ? `${r.date}: ${played} matches played` : r.text);
+      this.tell(r, r.stopped === 'day' ? `${r.date}: ${played} matches played` : r.text);
       if (r.stopped === 'match') this.openMatchDay(r);
       // the season's end is a report worth reading rather than a line in a toast: the league's
       // own screen has the final table, who went up and down and what the season was worth
@@ -133,12 +153,12 @@ export class CareerState {
         await this.refresh();
         void this.showAlerts();
         if (r.date >= date) {
-          this.notify.info(`${r.date}: ${r.text}`);
+          this.tell(r, `${r.date}: ${r.text}`);
           return;
         }
         // it stopped short of the day asked for, and said why: that is worth reading
         if (r.stopped !== 'day') {
-          this.notify.info(r.text);
+          this.tell(r, r.text);
           if (r.stopped === 'match') this.openMatchDay(r);
           return;
         }

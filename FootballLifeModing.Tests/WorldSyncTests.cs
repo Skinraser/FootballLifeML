@@ -68,17 +68,23 @@ public class WorldSyncTests
         var before = save.Connection.QuerySingle<(long? Club, string Birth)>("SELECT club_id, birth_date FROM player WHERE id = @known", new { known });
         world.Connection.Execute("UPDATE player SET club_id = @club, birth_date = '1980-01-01' WHERE id = @known", new { club = clubs[3], known });
 
-        var result = game.SyncWithWorld(new DateOnly(Season + 1, 6, 30), calendarYear: false)!;
-
-        Assert.Equal((1, 1, 2, 3, 1), (result.Nations, result.Leagues, result.Clubs, result.Players, result.ClubsRenamed));
+        // the turn of the year brings the country the career has never had, with its league, clubs
+        // and men — and nothing of a country it has, which waits for that country's own season end
+        var year = game.SyncWithWorld(new DateOnly(Season + 1, 7, 1), country: null)!;
+        Assert.Equal((1, 1, 2, 2, 0), (year.Nations, year.Leagues, year.Clubs, year.Players, year.ClubsRenamed));
         var s = save.Connection;
         Assert.Equal(1, s.ExecuteScalar<long>("SELECT count(*) FROM nation WHERE game_id = 99"));
         var newFirst = s.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'TSE Club 0'");
         Assert.Equal(newFirst, s.ExecuteScalar<long>("SELECT parent_club_id FROM club WHERE name = 'TSE Club 0 B'"));
         Assert.Equal("TSE League", s.ExecuteScalar<string>("SELECT co.name FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @newFirst", new { newFirst }));
-        // the men of a new club come with it, linked to a source or not; a new man at an old club joins it
+        // the men of a new club come with it, linked to a source or not
         Assert.Equal(newFirst, s.ExecuteScalar<long>("SELECT club_id FROM player WHERE name = 'New Striker'"));
         Assert.Equal(1, s.ExecuteScalar<long>("SELECT count(*) FROM player WHERE name = 'Unknown Keeper'"));
+        Assert.Equal(0, s.ExecuteScalar<long>("SELECT count(*) FROM player WHERE name = 'Real Signing'"));
+
+        // the first country settles its season: its new man joins his club, its club takes its new name
+        var settled = game.SyncWithWorld(new DateOnly(Season + 1, 5, 30), country: 1)!;
+        Assert.Equal((0, 0, 0, 1, 1), (settled.Nations, settled.Leagues, settled.Clubs, settled.Players, settled.ClubsRenamed));
         Assert.Equal(clubs[1], s.ExecuteScalar<long>("SELECT club_id FROM player WHERE name = 'Real Signing'"));
         Assert.Equal(("TSA Club One", "Townsville"), s.QuerySingle<(string, string)>("SELECT name, city FROM club WHERE id = @club", new { club = clubs[1] }));
         // a man the career has is the career's: his club and his age stay as it has them
@@ -86,9 +92,11 @@ public class WorldSyncTests
         // and each new row is known by its source from now on
         Assert.Equal(1, s.ExecuteScalar<long>("SELECT count(*) FROM source_link WHERE source_id = 'new-player-0'"));
 
-        // so the next summer brings nothing twice
-        var again = game.SyncWithWorld(new DateOnly(Season + 2, 6, 30), calendarYear: false)!;
-        Assert.Equal((0, 0, 0, 0), (again.Nations, again.Leagues, again.Clubs, again.Players));
+        // so nothing comes twice
+        var again = game.SyncWithWorld(new DateOnly(Season + 2, 7, 1), country: null)!;
+        var againHere = game.SyncWithWorld(new DateOnly(Season + 2, 5, 30), country: 1)!;
+        Assert.Equal((0, 0, 0, 0), (again.Nations + againHere.Nations, again.Leagues + againHere.Leagues,
+                                    again.Clubs + againHere.Clubs, again.Players + againHere.Players));
     }
 
     [Fact]
@@ -102,7 +110,7 @@ public class WorldSyncTests
         var (nation, league) = world.Connection.QuerySingle<(long, long)>("SELECT nation_id, competition_id FROM club WHERE id = @club", new { club = clubs[0] });
         Add(world, Schemas.Club, new() { ["name"] = "TSA Club 4", ["nation_id"] = nation, ["competition_id"] = league }, "fifth");
 
-        var result = game.SyncWithWorld(new DateOnly(Season + 1, 6, 30), calendarYear: false)!;
+        var result = game.SyncWithWorld(new DateOnly(Season + 1, 5, 30), country: 1)!;
 
         Assert.Equal((0, 1), (result.Clubs, result.LeftOut));
         Assert.Equal(0, save.Connection.ExecuteScalar<long>("SELECT count(*) FROM club WHERE name = 'TSA Club 4'"));
@@ -116,7 +124,7 @@ public class WorldSyncTests
         using var _w = world;
         var game = new CareerGame(world, structures).FromWorld(world.Path);
         game.Start("Manager", clubs[0], seed: 3);
-        Assert.Null(game.SyncWithWorld(new DateOnly(Season + 1, 6, 30), calendarYear: false));
-        Assert.Null(new CareerGame(world, structures).SyncWithWorld(new DateOnly(Season + 1, 6, 30), calendarYear: false));
+        Assert.Null(game.SyncWithWorld(new DateOnly(Season + 1, 6, 30), country: null));
+        Assert.Null(new CareerGame(world, structures).SyncWithWorld(new DateOnly(Season + 1, 6, 30), country: null));
     }
 }

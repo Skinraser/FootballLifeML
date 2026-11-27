@@ -173,12 +173,14 @@ public sealed partial class CareerGame
         ListRefusers(forSale, d);
 
         // the famous ones who will not sign make the news
-        var known = refused.Select(r => (r.Reason, r.Club, P: _conn.Rows<(string Name, long Level)>(
+        var known = refused.Select(r => (r.Reason, r.Club, r.Player, P: _conn.Rows<(string Name, long Level)>(
                 "SELECT name, level FROM player WHERE id = @id", new { id = r.Player }).First()))
             .Where(x => x.P.Level >= 80).OrderByDescending(x => x.P.Level).Take(8).ToList();
         if (known.Count > 0)
             Send(d, "news", "Turning down new contracts",
-                string.Join("; ", known.Select(x => $"{x.P.Name} ({ClubName(x.Club)}) {x.Reason}")) + ".");
+                string.Join("; ", known.Select(x => $"{x.P.Name} ({ClubName(x.Club)}) {x.Reason}")) + ".",
+                data: new { card = "refusals", players = known.Select(x => new { player = CardPlayerOf(x.Player, d), club = CardClubOf(x.Club),
+                    reason = x.Reason }).ToList() });
     }
 
     /// <summary>

@@ -114,7 +114,8 @@ public sealed partial class CareerGame
         Send(day, "board", $"Board expectations for {label}",
             $"This is what the board is asking of you in {label}, and it is what you will be "
             + $"judged on when the season is written up.\n\n{wanted}\n\n"
-            + $"Your transfer budget is €{Money(Finance(c.ClubId).TransferBudget)}.", importance: Importance.Stop);
+            + $"Your transfer budget is €{Money(Finance(c.ClubId).TransferBudget)}.", importance: Importance.Stop,
+            data: ObjectivesCard("season", label, asked, Finance(c.ClubId).TransferBudget));
     }
 
     // ---- a career that begins with the new year ----
@@ -254,7 +255,7 @@ public sealed partial class CareerGame
     const string WorldBeganKey = "career.world_began";
 
     /// <summary>The world's first day: what a competition already under way then is measured against. Not the day you took over.</summary>
-    internal DateOnly? WorldBegan() =>
+    public DateOnly? WorldBegan() =>
         db.GetMeta(WorldBeganKey) is { } s && DateOnly.TryParse(s, out var d) ? d
         : Current is { } c && DateOnly.TryParse(c.StartedAt, out var started) ? started : null;
 
@@ -332,7 +333,8 @@ public sealed partial class CareerGame
         var club = ClubName(now.ClubId);
         Send(day, "board", $"Welcome to {club}",
             $"The board welcomes {now.ManagerName} as the new manager of {club}. "
-            + $"Your first league match is on {FirstLeagueMatchLeft(now, season)}.", importance: Importance.Stop);
+            + $"Your first league match is on {FirstLeagueMatchLeft(now, season)}.", importance: Importance.Stop,
+            data: JobCard("appointed", now.ClubId));
         AnnounceYourSeason(now, day, season);
     }
 }

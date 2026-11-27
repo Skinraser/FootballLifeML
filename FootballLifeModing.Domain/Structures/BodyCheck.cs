@@ -42,6 +42,12 @@ public static class BodyCheck
             if (r.Region != null && b.Regions.All(x => x.Id != r.Region)) Add($"is for region '{r.Region}', which isn't defined");
             if (r.Of == "association")
                 foreach (var d in r.Table.GroupBy(x => x.Code).Where(g => g.Count() > 1)) Add($"lists {d.Key} twice");
+            if (r.Delay is < 1) Add($"its places are {r.Delay} seasons on; 1 is the next season, 2 the one after");
+            foreach (var id in r.Split.Where(id => b.Competitions.All(c => c.Id != id || c.Kind != "club")))
+                Add($"has a column a season for '{id}', which isn't one of its club competitions");
+            // a season of a split ranking is a column for each of its competitions
+            if (r.Split.Count > 1 && r.Seasons is { } seasons && r.Columns.Count != seasons * r.Split.Count)
+                Add($"counts {seasons} seasons of {r.Split.Count} columns, but has {r.Columns.Count} columns");
         }
 
         var stages = AllStages(b).ToList();

@@ -186,7 +186,18 @@ export interface LeaderRow {
   rating: number | null;
 }
 
-export interface Award { season: string; award: string; playerId: number; player: string; club: string | null; value: string | null }
+export interface Award {
+  season: string; award: string; playerId: number; player: string; club: string | null; value: string | null;
+  /** The season as a number (2026), beside its label. */
+  year: number;
+  clubId: number | null;
+  /** The player's own position (CB, CMF…), where the team of the season stands him. */
+  position: string;
+  nationId: number | null;
+  age: number | null;
+  /** His league season at that club: appearances, goals, assists, mean rating. */
+  apps: number | null; goals: number | null; assists: number | null; rating: number | null;
+}
 
 export interface GameLinkStatus {
   installed: boolean;
@@ -244,6 +255,116 @@ export interface Message {
    * screen (CareerGame.Importance).
    */
   importance: 'normal' | 'stop' | 'alert';
+  /** The figures it is about, for the inbox to draw as a card; null for a message that is only text. */
+  data?: MessageCard | null;
+}
+
+/** A player as a message card shows him (CareerGame.CardPlayer). */
+export interface CardPlayer { id: number; name: string; pos: string; age: number; level: number; nation: string | null }
+/** A club as a message card shows it (CareerGame.CardClub). */
+export interface CardClub { id: number; name: string; league: string | null; country: string | null }
+
+/** The figures behind a message, one shape per kind of card (CareerGame.Cards). */
+export type MessageCard =
+  | {
+      card: 'bid'; offerId: number; buyer: CardClub; player: CardPlayer | null; fee: number; value: number; asking: number | null; by: string;
+      /** A bid that has moved since it came in. */
+      stage?: 'raised' | 'withdrawn';
+    }
+  | {
+      card: 'loan'; requestId: number; club: CardClub; player: CardPlayer | null; wageShare: number; wage: number; by: string;
+      stage?: 'improved' | 'withdrawn' | 'expired';
+    }
+  | {
+      card: 'match'; fixtureId: number; competition: string; stage: string | null; home: CardClub; away: CardClub;
+      homeGoals: number; awayGoals: number; homePens: number; awayPens: number; yoursAtHome: boolean;
+      goals: { minute: number; home: boolean; scorer: string | null; assist: string | null }[];
+      stats: { possession: number[]; shots: number[]; onTarget: number[]; xg: number[]; corners: number[] } | null;
+      best: { id: number; name: string; pos: string; rating: number; goals: number; assists: number } | null;
+      confidence: number; confidenceWas: number; mood: string;
+    }
+  | { card: 'confidence'; confidence: number; confidenceWas: number; mood: string; warningBelow: number }
+  | { card: 'medical'; players: { player: CardPlayer | null; what: string | null; days: number; until: string | null; banned: number; fit?: boolean }[] }
+  | { card: 'finance'; month: string; balance: number; taken: number; spent: number; wages: number; wageBudget: number; transferBudget: number }
+  | { card: 'suitor'; player: CardPlayer | null; suitor: CardClub; wage: number; ends: string; value: number }
+  | { card: 'intake'; boys: { id: number; name: string; pos: string; age: number; level: number; low: number; high: number }[] }
+  | { card: 'draw'; cupId: string; cup: string; round: string; legs: number; date: string; home: CardClub; away: CardClub; yoursAtHome: boolean }
+  | {
+      card: 'results';
+      items: {
+        fixtureId: number; home: CardClub; away: CardClub; homeGoals: number; awayGoals: number; competition: string;
+        country: string | null; label: string; text: string; yours: boolean;
+        haul: { name: string; goals: number; assists: number } | null;
+      }[];
+    }
+  | { card: 'deals'; deals: { player: CardPlayer | null; from: CardClub | null; to: CardClub; fee: number; yourLeague: boolean }[] }
+  | { card: 'refusals'; players: { player: CardPlayer | null; club: CardClub; reason: string }[] }
+  | {
+      card: 'sponsor'; closes: string;
+      slots: { slot: string; name: string; offers: { sponsor: string; trade: string; kind: string; annual: number; bonusPc: number; years: number }[] }[];
+    }
+  | {
+      card: 'award'; award: string; period: string; player: CardPlayer | null; club: CardClub;
+      rating: number; apps: number; goals: number; assists: number;
+    }
+  | {
+      card: 'awards'; season: string;
+      items: { award: string; player: CardPlayer | null; club: CardClub; value: string }[];
+      team: { player: CardPlayer | null; club: CardClub; line: string; position: string }[];
+    }
+  | {
+      card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked';
+      offerId: number | null; club: CardClub; job: 'club' | 'nation'; reason: string | null; until: string | null; why: string | null;
+      /** The club's standing and yours, on the one scale the job market reads. */
+      standing: number; yours: number;
+    }
+  | {
+      card: 'dressing'; stage: 'unhappy' | 'asked' | 'granted' | 'staying' | 'promised' | 'kept' | 'broken';
+      players: CardMood[];
+      promise: { kind: string; made: string; due: string; detail: string } | null;
+    }
+  | {
+      card: 'move';
+      stage: 'signed' | 'sold' | 'released' | 'loanIn' | 'loanOut' | 'recalled' | 'loanRefused' | 'rejected' | 'countered' | 'talksOff'
+        | 'declined' | 'lost' | 'renewWants' | 'renewed' | 'promoted' | 'youthReleased';
+      player: CardPlayer | null; from: CardClub | null; to: CardClub | null;
+      fee: number; wage: number; wageShare: number | null; until: string | null; asking: number | null; cost: number;
+    }
+  | {
+      card: 'people'; tone: 'good' | 'bad' | 'warn' | 'neutral' | 'dev';
+      players: { player: CardPlayer; club: CardClub | null; note: string | null; change: number | null }[];
+    }
+  | {
+      card: 'objectives'; stage: 'season' | 'added' | 'revised'; label: string; transferBudget: number | null; was?: string;
+      items: { name: string; kind: string; text: string; detail: string }[];
+    }
+  | {
+      card: 'season'; label: string; place: number; of: number; group: string | null; points: number;
+      won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number;
+      target: number; targetText: string; champion: CardClub; championPoints: number;
+      move: { up: boolean; to: string } | null; verdict: string; confidence: number; confidenceWas: number;
+      objectives: { name: string; text: string; outcome: string | null; result: string | null }[];
+    }
+  | {
+      card: 'movement';
+      yours: { club: CardClub; up: boolean; from: string; to: string; why: string } | null;
+      countries: { country: string; moves: { club: CardClub; from: string; to: string; up: boolean }[] }[];
+    }
+  | {
+      card: 'press'; pressId: number; question: string | null; about: string | null;
+      /** What you said and what it did, once you have said it. */
+      answered: string | null; fans: string | null; squad: string | null; board: string | null; printed?: string;
+    }
+  | { card: 'scout'; scout: string; competition: string | null; found: number; players: { player: CardPlayer | null; reads: string; known: string }[] }
+  | { card: 'staff'; stage: 'joined' | 'left'; name: string; role: string; quality: number; wage: number; cost: number }
+  | { card: 'prize'; competition: string; season: string; amount: number; place: number; of: number }
+  | { card: 'reputation'; campaign: string; team: CardClub; from: number; to: number; standing: number };
+
+/** One of your players as the dressing room sees him (CareerGame.CardMoodOf). */
+export interface CardMood {
+  player: CardPlayer | null; morale: number; mood: string; person: string;
+  /** The share of the minutes he has had, and the share his standing expects. */
+  share: number; expected: number; status: string;
 }
 
 export interface SquadRow {
@@ -941,6 +1062,8 @@ export interface ContinueResult {
   text: string;
   /** The warnings raised on the day it stopped, for the screen to show; empty on an ordinary day. */
   alerts: Message[] | null;
+  /** Everything the day stopped for, warnings first: what the stop card shows. */
+  news?: Message[] | null;
   /** A step of Continue taken a day at a time stopped only because the day was done: ask for the next. */
   more?: boolean;
   /** The match it stopped for, when it stopped for one: the match day to open. */
@@ -1233,6 +1356,9 @@ export interface ContMatch {
   /** The shoot-out, when it came to one; null when it didn't. */
   pensHome: number | null;
   pensAway: number | null;
+  /** Goals scored in extra time, kept apart from the ninety minutes'. */
+  extraHome: number;
+  extraAway: number;
   winnerId: number | null;
   decidedBy: string | null;
 }

@@ -12,6 +12,7 @@ import { Column, DataList } from '@ui/shared/data-list';
 import { Bracket, cupBracket } from '../shared/bracket';
 import { CareerPage } from '../shared/career-page';
 import { Standings } from '../shared/standings';
+import { AwardBoard } from '../shared/award-board';
 
 /** The parts of a division's season, in the order they read. */
 const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
@@ -29,7 +30,7 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
  */
 @Component({
   selector: 'fl-world-country',
-  imports: [MatButtonModule, Crest, Standings, Bracket, DataList],
+  imports: [MatButtonModule, Crest, Standings, Bracket, DataList, AwardBoard],
   template: `
     <div class="wcountry">
       <!-- the country, its pyramid and its cups -->
@@ -78,11 +79,13 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
           <h2 class="h mid">{{ pickedName() }}</h2>
           <span class="muted">{{ pickedSub() }}</span>
           <span class="spacer"></span>
-          <div class="segs" role="tablist" aria-label="View">
-            @for (v of views(); track v) {
-              <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
-            }
-          </div>
+          @if (views().length > 1) {
+            <div class="segs" role="tablist" aria-label="View">
+              @for (v of views(); track v) {
+                <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
+              }
+            </div>
+          }
           @if (seasons().length > 1) {
             <div class="segs seasons">
               @for (y of seasons(); track y.year) {
@@ -143,18 +146,18 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
               <p class="empty-state">This division has no fixtures for this season yet.</p>
             }
           }
-          @case ('Players') {
+          @case ('Statistics') {
             <div class="sub-head">
               @for (o of orders; track o.key) {
                 <button class="pick" [class.on]="order() === o.key" (click)="order.set(o.key)">{{ o.label }}</button>
               }
+              @if (statsNote(); as note) { <span class="stats-note">{{ note }}</span> }
             </div>
             <app-data-list [items]="players()" [columns]="playerColumns" [idOf]="scorerId"
-                           emptyText="No matches played yet." />
+                           emptyText="No league matches played in this season." />
           }
           @case ('Awards') {
-            <app-data-list [items]="awards()" [columns]="awardColumns" [idOf]="awardId"
-                           emptyText="Player of the month comes on the 1st; the season's awards at its end." />
+            <div class="awards-wrap"><fl-award-board [awards]="awardList()" /></div>
           }
           @case ('Bracket') {
             <fl-bracket [rounds]="bracket()" [scrolls]="false"
@@ -208,7 +211,7 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
     .h { font: 700 36px/1 var(--heading); margin: 0; }
     .h.mid { font-size: 24px; }
     .spacer { flex: 1; }
-    .head-row { display: flex; align-items: center; gap: 10px; }
+    .head-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
     .head-row .muted { font-size: 12px; }
     .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
     .box b { display: block; font: 700 16px var(--heading); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -256,6 +259,8 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
     .seg.on { background: var(--accent); color: #1A1205; }
     .middle fl-standings, .middle fl-bracket, .middle app-data-list { margin-top: 12px; }
     .sub-head { display: flex; align-items: center; gap: 8px; padding: 12px 0 0; flex-wrap: wrap; }
+    .stats-note { margin-left: auto; font-size: 12px; color: var(--faint); }
+    .awards-wrap { padding-top: 12px; overflow-y: auto; min-height: 0; }
     .note { margin: 10px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
     .pick { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer;
       font: 600 12px var(--body-font); color: var(--muted); background: rgba(255, 255, 255, .03); }
@@ -407,10 +412,10 @@ export class WorldCountryPage extends CareerPage {
    */
   protected readonly views = computed(() => {
     if (!this.picked()) return ['Season'];
-    const own = this.pickedIsYours() ? ['Players', 'Awards'] : [];
+    const own = this.pickedIsYours() ? ['Statistics', 'Awards'] : [];
     // a cup's ties are its bracket, which already shows both the played and the still to come;
     // a league's are a list of its rounds
-    return this.pickedIsCup() ? ['Bracket', ...own, 'Season'] : ['Table', 'Results', ...own, 'Season'];
+    return this.pickedIsCup() ? ['Bracket', ...own] : ['Table', 'Results', ...own];
   });
 
   protected readonly viewOf = computed(() => {
@@ -605,7 +610,11 @@ export class WorldCountryPage extends CareerPage {
   // ---- the players of the competition you are in, and what it has handed out ----
 
   protected readonly leaders = signal<LeaderRow[]>([]);
-  private readonly awardList = signal<Award[]>([]);
+  protected readonly awardList = signal<Award[]>([]);
+  /** Which season the statistics were read for, so a season picked later reads its own. */
+  private statsFor: number | null | undefined = undefined;
+  /** Said when the season on show is not the one asked for: the new one has no matches yet. */
+  protected readonly statsNote = signal<string | null>(null);
   protected readonly orders = [
     { key: 'rating', label: 'Rating' }, { key: 'goals', label: 'Goals' },
     { key: 'assists', label: 'Assists' }, { key: 'cards', label: 'Cards' },
@@ -624,8 +633,6 @@ export class WorldCountryPage extends CareerPage {
     }
   });
 
-  protected readonly awards = computed(() => this.awardList().map((a, i) => ({ ...a, id: i })));
-  protected readonly awardId = (a: { id: number }) => a.id;
   protected readonly scorerId = (s: LeaderRow) => s.playerId;
 
   protected readonly playerColumns: Column<LeaderRow>[] = [
@@ -640,25 +647,39 @@ export class WorldCountryPage extends CareerPage {
     { label: 'Avg', value: s => s.rating?.toFixed(2) ?? '', width: '56px', align: 'end', kind: 'strong' },
   ];
 
-  protected readonly awardColumns: Column<Award & { id: number }>[] = [
-    { label: 'Season', value: a => a.season, width: '80px', kind: 'muted' },
-    { label: 'Award', value: a => a.award, kind: 'strong' },
-    { label: 'Player', value: a => a.player },
-    { label: 'Club', value: a => a.club, kind: 'muted' },
-    { label: '', value: a => a.value, width: '70px', align: 'end', kind: 'muted' },
-  ];
-
-  /** Read once, when the competition you are in is the one on screen. */
+  /**
+   * Read when the competition you are in is the one on screen, for the season picked. The season
+   * just begun has no matches until its first matchday, so with no season picked an empty one
+   * shows the last season played instead, and says so — a tab that went blank the day the awards
+   * were handed out was no use to anyone.
+   */
   private async readYours() {
-    if (!this.pickedIsYours() || this.leaders().length) return;
-    const [leaders, awards] = await Promise.all([this.api.leaders(), this.api.awards()]);
-    this.leaders.set(leaders);
+    if (!this.pickedIsYours()) return;
+    const season = this.season();
+    if (this.statsFor === season) return;
+    this.statsFor = season;
+    const [leaders, awards] = await Promise.all([this.api.leaders(season ?? undefined), this.api.awards()]);
     this.awardList.set(awards);
+    this.statsNote.set(null);
+    const now = this.country()?.season;
+    if (leaders.length === 0 && (season === null || season === now)) {
+      const last = this.seasons().find(y => now != null && y.year < now);
+      if (last) {
+        const before = await this.api.leaders(last.year);
+        if (before.length) {
+          this.leaders.set(before);
+          this.statsNote.set(`${last.label} · this season has no league matches yet`);
+          return;
+        }
+      }
+    }
+    this.leaders.set(leaders);
   }
 
   protected async pickSeason(year: number) {
     this.season.set(year);
     await this.notify.guard(() => this.load());
+    void this.readYours();
   }
 
   /** Opening a division from the season view reads it here, in the middle. */

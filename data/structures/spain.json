@@ -900,6 +900,7 @@
         }
       ],
       "participants": [],
+      "prize": 1800000,
       "verify": [
         "126 clubs in reality, qualified by 2025/26 final places: all 20 LaLiga and 21 non-reserve Segunda clubs, the top 5 non-reserve of each Primera Federación group plus the best by coefficient (11), the top 5 non-reserve of each Segunda Federación group (25), the 18 Tercera group winners and 7 best runners-up (25), the 4 Copa Federación semi-finalists and 20 regional clubs. Modelled with this season's leagues: 'highest' rows stand for last season's places (clubs since promoted or relegated are approximated)",
         "the 7 best Tercera runners-up, the 4 Copa Federación semi-finalists and the 20 regional clubs (with their two-legged preliminary round, 26-27 Sep 2026) aren't expressible or not in the data, so the first round has 92 clubs instead of 112 and byes even it out",

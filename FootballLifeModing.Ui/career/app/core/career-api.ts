@@ -192,7 +192,7 @@ export class CareerApi {
   /** Which places of your own league lead into a continental competition this season. */
   tablePlaces = () => this.get<PlaceMark[]>('/table/places');
   scorers = () => this.get<ScorerRow[]>('/scorers');
-  leaders = () => this.get<LeaderRow[]>('/leaders');
+  leaders = (season?: number) => this.get<LeaderRow[]>('/leaders', { season });
   awards = () => this.get<Award[]>('/awards');
 
   gameLink = () => this.get<GameLinkStatus>('/gamelink');

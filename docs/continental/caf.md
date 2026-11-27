@@ -161,6 +161,11 @@ competitions, added up.
 
 ### Association ranking 2021/22–2025/26 → 2026/27
 
+**In the game:** `split: ["cl", "cc"]` on `caf-association` keeps a CL and a CC column for each of
+the five seasons (10 in all, weighted 1…5), and a season the career plays is scored by the round
+each club reached, summed over the association's clubs. Until 2026-11-26 the career kept only the
+last 5 columns, two and a half seasons, and scored its own seasons by wins and draws.
+
 Each season shows CL + CC points before weighting.
 
 | # | Assoc | 21/22 ×1 | 22/23 ×2 | 23/24 ×3 | 24/25 ×4 | 25/26 ×5 | Total |

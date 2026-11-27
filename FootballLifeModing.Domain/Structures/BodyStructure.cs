@@ -64,6 +64,20 @@ public sealed class RankingDef
     public string Fixed { get; set; } = "";
     /// <summary>What the frozen ranking decides, in words, e.g. "places two seasons later".</summary>
     public string Decides { get; set; } = "";
+    /// <summary>
+    /// How many seasons on the places it decides are: 1 when a season's ranking sets the next
+    /// season's places (CAF), 2 when it sets the season after that (UEFA, AFC: the 2025/26 ranking
+    /// sets 2027/28). Null is 1. The career fills an edition from the ranking this many seasons
+    /// before it, not from its newest one (CareerGame.LiveOrder).
+    /// </summary>
+    public int? Delay { get; set; }
+    /// <summary>
+    /// The competitions that each have a column of their own every season, in the order the table
+    /// has them: CAF's Champions League and Confederation Cup ("cl", "cc"). Empty: one column a
+    /// season, for all of the body's club competitions together. <see cref="Seasons"/> still counts
+    /// seasons, so CAF's 5 seasons are 10 columns.
+    /// </summary>
+    public List<string> Split { get; set; } = [];
     /// <summary>The formula's numbers by name (points per win, bonuses, competition weights).</summary>
     public Dictionary<string, double> Points { get; set; } = [];
     /// <summary>The table's columns as the body publishes them (oldest season first), each with its weight in the total.</summary>

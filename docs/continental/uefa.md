@@ -24,6 +24,7 @@ Abbreviations:
 - **Places:** the association ranking at the end of season N sets the places for season N+2.
   - The 2025 ranking (2020/21–2024/25) decides 2026/27.
   - The 2026 ranking decides 2027/28.
+  - **In the game:** `delay: 2` on `uefa-association`, so an edition is filled from the ranking without the season just played (docs/continental-places.md).
 - **Seeding:** club coefficients over 2021/22–2025/26, fixed before the season starts. [REG D.2]
 - **European Performance Spots:** the one-season association coefficient of the previous season.
 

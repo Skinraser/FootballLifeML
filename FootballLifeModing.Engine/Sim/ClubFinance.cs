@@ -121,6 +121,9 @@ public static class ClubFinance
     public sealed record Income(long Gate, long Tv, long Commercial)
     {
         public long Total => Gate + Tv + Commercial;
+        /// <summary>The same income at a country's money (CareerGame.MoneyOf).</summary>
+        public Income Scaled(double money) => money >= 1 ? this
+            : new(Economy.Round(Gate * money), Economy.Round(Tv * money), Economy.Round(Commercial * money));
         public static readonly Income None = new(0, 0, 0);
     }
 
@@ -145,20 +148,50 @@ public static class ClubFinance
     }
 
     /// <summary>
-    /// What winning a round of a national cup pays: the final pays a share of what a club of the
-    /// country's top division takes from television in a season, and every round before it half
-    /// the round after. A cup winner who played six rounds takes about twice the final's money in
-    /// all, and a club knocked out in the first round nothing — about what the FA Cup and the
-    /// DFB-Pokal pay, as a share of what their leagues earn.
+    /// What a player of a top division earns a week on average, from how strong it is (the mean
+    /// level of its best two hundred men): fitted to the real averages of thirty-two European
+    /// leagues, from the Premier League's €92k to Georgia's €258. Each point of strength is about
+    /// half as much again. Used where a country's file gives no figure of its own.
     /// </summary>
-    /// <param name="topTv">What a club of the country's top division takes from television a season, on average.</param>
-    /// <param name="round">The round won, from 0.</param>
-    /// <param name="rounds">How many rounds the cup has; the last is the final.</param>
-    public static long CupPrize(long topTv, int round, int rounds) =>
-        rounds <= 0 || topTv <= 0 ? 0 : Economy.Round(topTv * CupFinalShare / Math.Pow(2, Math.Max(0, rounds - 1 - round)));
+    public static double TargetWage(double strength) => Math.Exp(WageFitA + WageFitB * strength);
 
-    /// <summary>What winning the final pays, as a share of a top-division club's season of television.</summary>
-    public const double CupFinalShare = 0.03;
+    const double WageFitA = -20.558, WageFitB = 0.385;
+
+    /// <summary>
+    /// How far over its real wages a league's reckoning may come out before its money is brought
+    /// down: the big leagues sit within this of the real figures, and they are left as they were.
+    /// </summary>
+    public const double WageTolerance = 1.25;
+
+    /// <summary>
+    /// What a cup's winner earns over its whole run, as a share of a season of television for the
+    /// clubs of the best league in it, where the cup has no real figure of its own. Fitted to the
+    /// real cups (FA Cup, DFB-Pokal, Coppa Italia, Copa del Rey, Coupe de France, Türkiye Kupası,
+    /// Emperor's Cup, Copa do Brasil, Georgian Cup): across them the prize goes with the league's
+    /// money almost exactly in proportion, at about this share — though any one cup can be a third
+    /// of it or three times it, which is why the real figure is written on the cup where it is known.
+    /// </summary>
+    public const double CupWinnerShare = 0.056;
+
+    /// <summary>
+    /// A country's second cup for the same clubs — a league cup beside the national cup — when it
+    /// has no figure of its own: the real ones pay a small part of what the main cup does (the EFL
+    /// Cup about a twentieth of the FA Cup), and a quarter is the cautious side of that.
+    /// </summary>
+    public const double SecondCupShare = 0.25;
+
+    /// <summary>
+    /// What winning one round of a cup pays, out of what the winner earns over the run (<paramref name="winnerTotal"/>):
+    /// each round pays half the next, and the rounds from <paramref name="from"/> — where the cup's
+    /// best clubs come in — add up to the whole. The rounds before it pay on at the same halving.
+    /// </summary>
+    public static long CupRoundPrize(long winnerTotal, int round, int rounds, int from)
+    {
+        if (rounds <= 0 || winnerTotal <= 0 || round < 0 || round >= rounds) return 0;
+        from = Math.Clamp(from, 0, rounds - 1);
+        var whole = Enumerable.Range(from, rounds - from).Sum(r => Math.Pow(2, r - (rounds - 1)));
+        return Economy.Round(winnerTotal * Math.Pow(2, round - (rounds - 1)) / whole);
+    }
 
     /// <summary>
     /// A club's share of its league's broadcasting money, against an equal split (1.0): half the

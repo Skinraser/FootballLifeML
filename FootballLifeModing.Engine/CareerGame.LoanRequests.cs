@@ -116,7 +116,8 @@ public sealed partial class CareerGame
         Close(requestId, "accepted");
         var text = $"{p.Name} has gone to {ClubName(r.ClubId)} on loan until {Iso(LoanEnd(c.Date))}; "
                  + $"they pay {r.WageShare}% of his wages.";
-        Send(c.Date, "transfer", $"{p.Name} out on loan", text, "player", r.PlayerId);
+        Send(c.Date, "transfer", $"{p.Name} out on loan", text, "player", r.PlayerId,
+            data: MoveCard("loanOut", r.PlayerId, at, r.ClubId, c.Date, wage: wage, wageShare: (int)r.WageShare, until: Iso(LoanEnd(c.Date))));
         return new LoanResult(true, text);
     }
 
@@ -177,12 +178,14 @@ public sealed partial class CareerGame
                           + $"offer to {theirs}%. {Capital(talk.Why)}."
                         : $"{ClubName(r.ClubId)} will not improve on {theirs}% of {p.Name}'s wages. {Capital(talk.Why)}.";
                 if (moved)
-                    Send(c.Date, "offer", $"{ClubName(r.ClubId)} improve their loan offer for {p.Name}", text, "player", p.Id);
+                    Send(c.Date, "offer", $"{ClubName(r.ClubId)} improve their loan offer for {p.Name}", text, "player", p.Id,
+                        data: LoanCard(r, theirs, "improved", c.Date));
                 return new LoanResult(false, text, Seen(r.PlayerId, talk));
             default:
                 Close(requestId, "withdrawn");
                 var gone = $"{ClubName(r.ClubId)} will not pay {wageShare}% of {p.Name}'s wages. They have looked elsewhere.";
-                Send(c.Date, "transfer", $"{ClubName(r.ClubId)} withdraw their loan request", gone, "player", p.Id);
+                Send(c.Date, "transfer", $"{ClubName(r.ClubId)} withdraw their loan request", gone, "player", p.Id,
+                    data: LoanCard(r, r.WageShare, "withdrawn", c.Date));
                 return new LoanResult(false, gone);
         }
     }
@@ -280,7 +283,9 @@ public sealed partial class CareerGame
                 + $"end of the season, paying {share}% of his wages. He is {pick.Age} and not in your side; a season "
                 + "of football would do him more good than a year of yours. Answer on Transfers → Loans within "
                 + $"{LoanAskDays} days.",
-                "player", pick.Id, Importance.Alert);
+                "player", pick.Id, Importance.Alert,
+                data: new { card = "loan", requestId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()"), club = CardClubOf(club), player = CardPlayerOf(pick.Id, d), wageShare = share, wage,
+                            by = Iso(d.AddDays(LoanAskDays)) });
             return;
         }
     }
@@ -295,7 +300,8 @@ public sealed partial class CareerGame
         {
             Close(r.Id, "expired");
             Send(day, "transfer", $"{ClubName(r.ClubId)} have looked elsewhere",
-                 $"{ClubName(r.ClubId)} waited for an answer about {PlayerName(r.PlayerId)} and have taken somebody else.");
+                 $"{ClubName(r.ClubId)} waited for an answer about {PlayerName(r.PlayerId)} and have taken somebody else.",
+                 data: LoanCard(r, r.WageShare, "expired", day));
         }
     }
 }

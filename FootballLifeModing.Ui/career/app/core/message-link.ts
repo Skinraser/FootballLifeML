@@ -7,23 +7,40 @@ import { Message } from './models';
  * message the same way, so the rule lives here rather than in either of them.
  */
 export function followMessage(router: Router, m: Message): void {
-  if (m.kind === 'offer') void router.navigate(['/transfers'], { queryParams: { tab: 'offers', player: m.linkId } });
-  // a man asking to leave, or unhappy, is answered in the dressing room, not on the transfer screen
-  else if (m.kind === 'dressing-room' && m.linkKind === 'player' && m.linkId)
-    void router.navigate(['/dressing-room'], { queryParams: { player: m.linkId } });
-  else if (m.linkKind === 'player' && m.linkId) void router.navigate(['/transfers'], { queryParams: { player: m.linkId } });
-  else if (m.linkKind === 'job') void router.navigateByUrl('/jobs');
-  // a sponsor's proposal, review or clause is answered and read on the club's Finances screen
-  else if (m.kind === 'sponsor') void router.navigateByUrl('/club/finances');
-  else if (m.kind === 'match') void router.navigateByUrl('/fixtures');
+  const to = whereTo(m);
+  if (to) void router.navigate([to.path], { queryParams: to.query });
 }
 
 /** What the button that follows it should say, or null when it points nowhere. */
 export function followLabel(m: Message): string | null {
-  if (m.kind === 'offer') return 'Answer the bid';
-  if (m.linkKind === 'job') return 'Answer them';
-  if (m.kind === 'sponsor') return 'Club finances';
-  if (m.kind === 'dressing-room' && m.linkKind === 'player') return 'Dressing room';
-  if (m.linkKind === 'player') return 'View player';
-  return m.linkKind ? 'Open' : null;
+  return whereTo(m)?.label ?? null;
+}
+
+/** The screen a message belongs to: the one its subject is answered or read on. */
+function whereTo(m: Message): { label: string; path: string; query?: Record<string, unknown> } | null {
+  const d = m.data;
+  if (m.kind === 'offer') return { label: 'Answer the bid', path: '/transfers', query: { tab: 'offers', player: m.linkId } };
+  // a man asking to leave, or unhappy, is answered in the dressing room, not on the transfer screen
+  if (m.kind === 'dressing-room') return { label: 'Dressing room', path: '/dressing-room', query: m.linkId ? { player: m.linkId } : undefined };
+  if (m.linkKind === 'job' || d?.card === 'job') return { label: 'Jobs', path: '/jobs' };
+  if (d?.card === 'match' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };
+  // a sponsor's proposal, review or clause is answered and read on the club's Finances screen
+  if (m.kind === 'sponsor' || m.kind === 'finance') return { label: 'Club finances', path: '/club/finances' };
+  if (d?.card === 'intake' || (d?.card === 'move' && (d.stage === 'promoted' || d.stage === 'youthReleased'))) return { label: 'Academy', path: '/academy' };
+  if (m.linkKind === 'player' && m.linkId) return { label: 'View player', path: '/transfers', query: { player: m.linkId } };
+  switch (d?.card) {
+    case 'draw': return { label: 'Fixtures', path: '/fixtures' };
+    case 'deals': case 'refusals': return { label: 'Transfer Centre', path: '/transfer-centre' };
+    case 'results': case 'movement': return { label: 'All leagues', path: '/world' };
+    case 'award': case 'awards': case 'prize': return { label: 'Competition', path: '/competition' };
+    case 'season': case 'objectives': case 'confidence': return { label: 'Board', path: '/club' };
+    case 'staff': return { label: 'Staff', path: '/staff' };
+    case 'scout': return { label: 'Scouting', path: '/scouting' };
+    case 'reputation': return { label: 'Manager', path: '/manager' };
+    case 'medical': case 'suitor': return { label: 'Squad', path: '/squad' };
+    case 'people': return d.tone === 'dev' ? { label: 'Development', path: '/development' } : { label: 'Squad', path: '/squad' };
+  }
+  if (m.kind === 'match') return { label: 'Fixtures', path: '/fixtures' };
+  if (m.kind === 'board') return { label: 'Board', path: '/club' };
+  return null;
 }

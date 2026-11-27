@@ -234,6 +234,8 @@ export interface LeagueStructure {
   playoffs: Playoff[];
   relegation: Movement[];
   bottom: boolean;
+  /** A closed league: nobody goes down from it and nobody comes up into it (the A-League). */
+  closed?: boolean;
   /** The region this league is the league of, where its level is one league per region. */
   region?: string | null;
   verify: string[];
@@ -272,6 +274,8 @@ export interface CupStructure {
   entries: CupEntry[];
   participants: CupSlot[];
   fallback?: CupSlot | null;
+  /** Knockout: what the winner earns over the whole run, in euros; empty to estimate it from the clubs in it. */
+  prize?: number | null;
   verify: string[];
 }
 
@@ -451,6 +455,10 @@ export interface RankingDef {
   truncate: boolean;
   fixed: string;
   decides: string;
+  /** How many seasons on its places are: 2 when a season's ranking sets the season after next. Null is 1. */
+  delay?: number | null;
+  /** The competitions that each have a column of their own every season (CAF: cl, cc). */
+  split?: string[];
   points: Record<string, number>;
   /** The table as the body publishes it: its columns (oldest season first, each weighted) and rows. */
   columns: { label: string; weight: number }[];

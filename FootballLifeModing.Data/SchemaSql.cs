@@ -180,7 +180,7 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS message (id INTEGER PRIMARY KEY, date TEXT NOT NULL, kind TEXT NOT NULL, subject TEXT NOT NULL,
                                                 body TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0, link_kind TEXT, link_id INTEGER,
-                                                importance TEXT NOT NULL DEFAULT 'normal')
+                                                importance TEXT NOT NULL DEFAULT 'normal', data TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS message_importance ON message (importance, read)";
         // a player who has asked to leave, and what you said to him (docs/dressing-room.md)

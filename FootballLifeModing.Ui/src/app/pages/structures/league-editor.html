@@ -383,6 +383,7 @@
             country, not here.</p>
         }
         <h3>Going down</h3>
+        <mat-checkbox [checked]="!!league().closed" (change)="edit(l => l.closed = $event.checked)">Closed league: nobody goes down from it or comes up into it</mat-checkbox>
         <mat-checkbox [checked]="m.bottom" (change)="move({ bottom: $event.checked })">Bottom of the pyramid: nobody goes down</mat-checkbox>
         @if (!m.bottom) {
           <div class="line">

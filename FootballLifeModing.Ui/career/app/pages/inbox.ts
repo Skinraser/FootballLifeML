@@ -5,6 +5,7 @@ import { day } from '../core/format';
 import { followLabel, followMessage } from '../core/message-link';
 import { Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { MessageCardView, chipOf } from '../shared/message-card';
 import { PageHead } from '../shared/page-head';
 
 const KINDS: Record<string, string> = {
@@ -42,7 +43,7 @@ const TINTS: Record<string, [string, string]> = {
  */
 @Component({
   selector: 'fl-inbox',
-  imports: [MatButtonModule, PageHead],
+  imports: [MatButtonModule, PageHead, MessageCardView],
   template: `
     <div class="screen inbox">
       <fl-page-head eyebrow="Career" heading="Inbox" tone="info"
@@ -84,7 +85,11 @@ const TINTS: Record<string, [string, string]> = {
                     <small class="tag" [style.background]="tint(m.kind)" [style.color]="ink(m.kind)">{{ kind(m.kind) }}</small>
                   </span>
                   <b>{{ m.subject }}</b>
-                  <small class="prev">{{ preview(m.body) }}</small>
+                  @if (chip(m); as c) {
+                    <small class="chip">@if (c.lead) {<span>{{ c.lead }}</span>}<b>{{ c.strong }}</b>@if (c.tail) {<span>{{ c.tail }}</span>}</small>
+                  } @else {
+                    <small class="prev">{{ preview(m.body) }}</small>
+                  }
                 </span>
                 <span class="when">
                   {{ shortDay(m.date) }}
@@ -107,7 +112,7 @@ const TINTS: Record<string, [string, string]> = {
               <span class="when">{{ day(m.date) }}</span>
             </header>
             <hr />
-            <p class="text">{{ m.body }}</p>
+            <fl-message-card [message]="m" [messages]="messages()" (answered)="load()" />
             @if (label(m); as go) {
               <div class="answer">
                 <span class="label">What you can do</span>
@@ -162,6 +167,9 @@ const TINTS: Record<string, [string, string]> = {
     .msg b { display: block; font-weight: 500; font-size: 14px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .msg.unread b { font-weight: 700; }
     .msg .prev { display: block; font-size: 12px; color: var(--faint); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .msg .chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 6px; padding: 3px 8px; border-radius: 7px;
+      background: rgba(255, 255, 255, .05); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+    .msg .chip b { display: inline; margin: 0; font: 700 14px var(--heading); color: var(--text); overflow: hidden; text-overflow: ellipsis; }
     .msg .when { text-align: right; font-size: 11px; color: var(--faint); white-space: nowrap; }
     .msg .when em { display: block; margin-top: 8px; font-style: normal; font-size: 10px; font-weight: 700; color: var(--pink); }
 
@@ -174,7 +182,7 @@ const TINTS: Record<string, [string, string]> = {
     .letter h2 { margin-top: 6px; font-size: 30px; }
     .letter .head .when { font-size: 12px; color: var(--faint); }
     .letter hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
-    .letter .text { white-space: pre-wrap; font-size: 15px; line-height: 1.65; color: #c9d0dc; max-width: 860px; }
+
     .letter .answer { margin-top: auto; padding-top: 18px; }
     .letter .answer .actions { justify-content: flex-end; }
   `,
@@ -215,6 +223,8 @@ export class InboxPage extends CareerPage {
     const words = subject.replace(/[^\p{L}\p{N} ]/gu, ' ').split(' ').filter(w => w.length > 1);
     return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] ?? '?').slice(0, 2)).toUpperCase();
   }
+
+  protected readonly chip = chipOf;
 
   protected preview(body: string): string {
     const line = body.split('\n')[0];

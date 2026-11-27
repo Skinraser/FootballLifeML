@@ -64,12 +64,7 @@ public sealed partial class CareerGame
         foreach (var def in body.Rankings.Where(r => r.Of == "association"))
         {
             var (columns, rows) = LiveAssociation(body, def);
-            var live = new RankingDef
-            {
-                Id = def.Id, Method = def.Method, Decimals = def.Decimals, Truncate = def.Truncate,
-                Columns = columns.Select(l => new RankingColumn { Label = l, Weight = 1 }).ToList(),
-                Table = rows,
-            };
+            var live = LiveDef(def, columns, rows);
             var was = RankingTable.Ranked(def).ToDictionary(r => r.Row.Code, r => r.Rank, StringComparer.OrdinalIgnoreCase);
             var members = body.Regions.FirstOrDefault(r => r.Id == def.Region)?.Members;
             // the club competitions this ranking hands places out to, in the file's own order
@@ -114,7 +109,8 @@ public sealed partial class CareerGame
             var entries = new List<ContinentalEntry>();
             foreach (var row in competition.Entry.Rows.Where(r => r.Edition == null))
             {
-                if (!Covers(body, competition, row, code)) continue;
+                // beside the rank the screen shows, the places that rank is worth
+                if (!Covers(body, competition, row, code, now: true)) continue;
                 foreach (var place in row.Places)
                 {
                     if (seat?.Only is { Count: > 0 } only && !only.Contains(place.Slot)) continue;
@@ -289,11 +285,13 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Whether an access row is about this association: it names it, or its rank falls in the row's range.</summary>
-    bool Covers(BodyStructure body, CompetitionDef competition, AccessRow row, string code)
+    /// <param name="now">By the ranking as it stands today, which is what the rankings screen shows
+    /// beside each rank, rather than the one the next edition is filled from.</param>
+    bool Covers(BodyStructure body, CompetitionDef competition, AccessRow row, string code, bool now = false)
     {
         if (row.Members.Count > 0) return row.Members.Contains(code, StringComparer.OrdinalIgnoreCase);
         if (row.Ranks.Count == 0) return false;
-        var order = LiveOrder(body, competition.Entry.Ranking, row.Region);
+        var order = LiveOrder(body, competition.Entry.Ranking, row.Region, now);
         var rank = order.FindIndex(c => string.Equals(c, code, StringComparison.OrdinalIgnoreCase)) + 1;
         if (rank == 0) return false;
         var from = Math.Max(1, row.Ranks[0]);

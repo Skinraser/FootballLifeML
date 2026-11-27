@@ -496,12 +496,23 @@ public class ContinentalTests
         foreach (var tie in semis.Matches.GroupBy(m => m.Tie))
         {
             var first = tie.OrderBy(m => m.Leg).First();
-            var forHome = tie.Sum(m => m.HomeId == first.HomeId ? m.HomeGoals!.Value : m.AwayGoals!.Value);
-            var forAway = tie.Sum(m => m.HomeId == first.HomeId ? m.AwayGoals!.Value : m.HomeGoals!.Value);
+            // extra time counts in the aggregate
+            var forHome = tie.Sum(m => m.HomeId == first.HomeId ? m.HomeGoals!.Value + m.ExtraHome : m.AwayGoals!.Value + m.ExtraAway);
+            var forAway = tie.Sum(m => m.HomeId == first.HomeId ? m.AwayGoals!.Value + m.ExtraAway : m.HomeGoals!.Value + m.ExtraHome);
             var winner = tie.First().WinnerId;
             Assert.NotNull(winner);
-            if (forHome != forAway) Assert.Equal(forHome > forAway ? first.HomeId : first.AwayId, winner);
-            else Assert.Equal("penalties", tie.First().DecidedBy);
+            if (forHome != forAway)
+            {
+                Assert.Equal(forHome > forAway ? first.HomeId : first.AwayId, winner);
+                // won in play, extra time included: no shoot-out is shown, not even a 0–0 one
+                Assert.All(tie, m => Assert.Null(m.PensHome));
+            }
+            else
+            {
+                Assert.Equal("penalties", tie.First().DecidedBy);
+                var shootout = Assert.Single(tie, m => m.PensHome != null);
+                Assert.NotEqual(shootout.PensHome, shootout.PensAway);
+            }
             // both legs of a tie carry the same winner
             Assert.All(tie, m => Assert.Equal(winner, m.WinnerId));
         }

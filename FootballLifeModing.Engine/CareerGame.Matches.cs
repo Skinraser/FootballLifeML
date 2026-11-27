@@ -329,7 +329,7 @@ public sealed partial class CareerGame
         // them, exactly as the world does for every other country's (CareerGame.Caps)
         if (c.NationClubId is { } team && (f.Home == team || f.Away == team))
             SaveInternationals([new PlayedInternational(f.Home, f.Away, result, "international", null)], squads, c.Date, c.Seed);
-        AfterYourMatch(c, f.Home, f.Away, result, squads);
+        AfterYourMatch(c, fixtureId, f.Home, f.Away, result, squads);
         // your own last match of the season is the one that finishes your league, and it is
         // played here rather than on a day of the world's: its season ends now
         if (_conn.ExecuteScalar<string?>("SELECT date FROM fixture WHERE id = @fixtureId", new { fixtureId }) is { } played)
@@ -380,7 +380,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Your match's consequences: the board, and messages about the result, injuries and bans.</summary>
-    void AfterYourMatch(Row c, long home, long away, SimResult result, Dictionary<long, List<SquadPlayer>> squads)
+    void AfterYourMatch(Row c, long fixtureId, long home, long away, SimResult result, Dictionary<long, List<SquadPlayer>> squads)
     {
         // a match of your country's is not your club's board's business
         if (home != c.ClubId && away != c.ClubId) return;
@@ -401,15 +401,46 @@ public sealed partial class CareerGame
         FansAfterMatch(c.ClubId, home == c.ClubId ? away : home, points, atHome: home == c.ClubId);
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
+        var everyone = squads.Values.SelectMany(s => s).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());
+        var (competition, stage) = CardCompetitionOf(fixtureId);
+        var bestPlayer = best == null ? null : everyone.GetValueOrDefault(best.PlayerId);
+        var matchCard = new
+        {
+            card = "match", fixtureId, competition, stage,
+            home = CardClubOf(home), away = CardClubOf(away), homeGoals = hg, awayGoals = ag,
+            homePens = result.HomePens, awayPens = result.AwayPens, yoursAtHome = home == c.ClubId,
+            goals = result.Goals.Select(g => new
+            {
+                minute = g.Minute, home = g.Home,
+                scorer = g.Scorer is { } s ? everyone.GetValueOrDefault(s)?.Name : null,
+                assist = g.Assist is { } a ? everyone.GetValueOrDefault(a)?.Name : null,
+            }).ToList(),
+            stats = result.Stats is { } st ? new
+            {
+                possession = new[] { Math.Round(st.HomePossession), Math.Round(100 - st.HomePossession) },
+                shots = new[] { st.HomeShots, st.AwayShots }, onTarget = new[] { st.HomeOnTarget, st.AwayOnTarget },
+                xg = new[] { Math.Round(st.HomeXg, 2), Math.Round(st.AwayXg, 2) },
+                corners = new[] { st.HomeCorners, st.AwayCorners },
+            } : null,
+            best = best == null ? null : new
+            {
+                id = best.PlayerId, name = names.GetValueOrDefault(best.PlayerId, "?"),
+                pos = Positions.Names[Math.Clamp(best.Position, 0, Positions.Names.Length - 1)],
+                rating = Math.Round(best.Rating, 1), goals = best.Goals, assists = best.Assists,
+            },
+            confidence, confidenceWas = (int)c.BoardConfidence, mood = Board.Mood(confidence),
+        };
         Send(c.Date, "match", $"{word}: {ClubName(home)} {hg}–{ag} {ClubName(away)}",
             $"{(points == 3 ? "A good day" : points == 1 ? "A point" : "A day to forget")} against {opponent}." +
             (best != null ? $" Your best player: {names.GetValueOrDefault(best.PlayerId, "?")} ({best.Rating:0.0})." : "") +
             $" Board confidence is now {confidence} ({Board.Mood(confidence)}).",
             // you have just watched it: the result is kept for reference, not counted as news
-            read: true);
+            read: true, data: matchCard);
         if (confidence < Board.WarningBelow && c.BoardConfidence >= Board.WarningBelow)
             Send(c.Date, "board", "The board is losing patience", "Results have to improve, or the board will look for a new manager.",
-                 importance: Importance.Alert);
+                 importance: Importance.Alert,
+                 data: new { card = "confidence", confidence, confidenceWas = (int)c.BoardConfidence, mood = Board.Mood(confidence),
+                             warningBelow = Board.WarningBelow });
 
         var state = _conn.Rows<(long Id, string? Injury, string? Until, long Banned)>(
             "SELECT player_id, injury, injured_until, banned FROM player_state WHERE player_id IN @ids", new { ids = mine.Select(p => p.PlayerId).ToList() })
@@ -417,10 +448,14 @@ public sealed partial class CareerGame
         foreach (var p in mine.Where(p => p.InjuryDays > 0))
             if (state.TryGetValue(p.PlayerId, out var s))
                 Send(c.Date, "medical", $"{names.GetValueOrDefault(p.PlayerId, "A player")} injured",
-                    $"{names.GetValueOrDefault(p.PlayerId, "He")} has a {s.Injury?.ToLowerInvariant()} and is out until {s.Until}.", "player", p.PlayerId);
+                    $"{names.GetValueOrDefault(p.PlayerId, "He")} has a {s.Injury?.ToLowerInvariant()} and is out until {s.Until}.", "player", p.PlayerId,
+                    data: new { card = "medical", players = new[] { new { player = CardPlayerOf(p.PlayerId, c.Date), what = s.Injury,
+                        days = p.InjuryDays, until = s.Until, banned = 0 } } });
         foreach (var s in state.Values.Where(s => s.Banned > 0))
             Send(c.Date, "medical", $"{names.GetValueOrDefault(s.Id, "A player")} is banned",
-                $"{names.GetValueOrDefault(s.Id, "He")} misses the next {(s.Banned == 1 ? "match" : $"{s.Banned} matches")}.", "player", s.Id);
+                $"{names.GetValueOrDefault(s.Id, "He")} misses the next {(s.Banned == 1 ? "match" : $"{s.Banned} matches")}.", "player", s.Id,
+                data: new { card = "medical", players = new[] { new { player = CardPlayerOf(s.Id, c.Date), what = (string?)"Suspended",
+                    days = 0, until = (string?)null, banned = (int)s.Banned } } });
     }
 
     /// <summary>A new day: everybody recovers a little, and injuries that are over end.</summary>
@@ -448,7 +483,9 @@ public sealed partial class CareerGame
                     """, new { mine, club = AtWork(c) });
         }
         if (back.Count > 0)
-            Send(d, "medical", "Back from injury", $"Fit again: {string.Join(", ", back.Select(b => b.Name))}.");
+            Send(d, "medical", "Back from injury", $"Fit again: {string.Join(", ", back.Select(b => b.Name))}.",
+                data: new { card = "medical", players = back.Select(b => new { player = CardPlayerOf(b.Id, d), what = (string?)"Fit again", days = 0,
+                    until = (string?)null, banned = 0, fit = true }).ToList() });
     }
 
     // ---- reading matches ----
@@ -805,7 +842,7 @@ public sealed partial class CareerGame
     /// from that league's matches alone. A cup tie or a European night is another competition's
     /// record, so it is not counted here — the screens that show these are a league's own.
     /// </summary>
-    public List<LeaderRow> Leaders(int limit = 300, long? competitionId = null)
+    public List<LeaderRow> Leaders(int limit = 300, long? competitionId = null, int? season = null)
     {
         var c = Require();
         return _conn.Rows<LeaderRowDb>("""
@@ -814,7 +851,7 @@ public sealed partial class CareerGame
                    sum(m.yellow) AS Yellow, sum(m.red) AS Red, round(avg(m.rating), 2) AS Rating
             FROM player_match m JOIN fixture f ON f.id = m.fixture_id JOIN player p ON p.id = m.player_id JOIN club cl ON cl.id = m.club_id
             WHERE f.season = @s AND f.competition_id = @competition GROUP BY m.player_id, m.club_id ORDER BY Rating DESC LIMIT @limit
-            """, new { s = competitionId is null || competitionId == c.CompetitionId ? YourSeason(c) : (int)c.Season, competition = competitionId ?? c.CompetitionId, limit }).Select(l => new LeaderRow(l.PlayerId, l.Player, l.ClubId, l.Club, Positions.Names[l.Position], (int)l.Apps,
+            """, new { s = season ?? (competitionId is null || competitionId == c.CompetitionId ? YourSeason(c) : (int)c.Season), competition = competitionId ?? c.CompetitionId, limit }).Select(l => new LeaderRow(l.PlayerId, l.Player, l.ClubId, l.Club, Positions.Names[l.Position], (int)l.Apps,
                 (int)l.Minutes, (int)l.Goals, (int)l.Assists, (int)l.Yellow, (int)l.Red, l.Rating)).ToList();
     }
 

@@ -6,8 +6,10 @@ import { ContStage, ContStanding } from '../core/models';
 const COLOUR: Record<string, string> = {
   through: '#2dd4bf', playoff: '#60a5fa', drop: '#a78bfa', out: '#64748b',
   promoted: '#4ade80', relegated: '#f87171', stays: '#94a3b8',
+  promotion_playoff: '#a3e635', relegation_playoff: '#fb923c',
 };
-const ICON: Record<string, string> = { through: '●', playoff: '◐', drop: '▼', out: '✕', promoted: '▲', relegated: '▼', stays: '•' };
+const ICON: Record<string, string> = { through: '●', playoff: '◐', drop: '▼', out: '✕', promoted: '▲', relegated: '▼', stays: '•',
+  promotion_playoff: '⇡', relegation_playoff: '⇣' };
 interface Zone {
   kind: string; colour: string; icon: string; leads: string; from: number; to: number;
   best: number | null; worst: number | null;
@@ -156,7 +158,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
     .chip b { font-size: 11px; }
     /* a long round's name is cut here rather than allowed to push the table past its panel: the
        band over the row has already said it in full, and the chip keeps it as its title */
-    .chip .what { overflow: hidden; text-overflow: ellipsis; max-width: 108px; }
+    .chip .what { overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
 
     /* the band that opens a zone, in the slot a league's group heading uses */
     tr.band td { height: 32px; text-align: left; background: var(--panel-2);
@@ -321,6 +323,8 @@ export class CupTable {
    */
   protected chip(z: Zone) {
     if (z.kind === 'playoff') return 'Play-off';
+    if (z.kind === 'promotion_playoff') return 'Promotion play-off';
+    if (z.kind === 'relegation_playoff') return 'Relegation play-off';
     if (z.kind === 'out') return 'Out';
     if (z.kind === 'promoted') return 'Promoted';
     if (z.kind === 'relegated') return 'Relegated';

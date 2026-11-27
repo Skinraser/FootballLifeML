@@ -123,15 +123,23 @@ public static class StructureCheck
             var inAGroup = l.Relegation.Any(x => x.Group != null) || downInAPlayoff;
             // and send clubs up the same way: the Torneo Federal A's final and Reválida both go up
             var upInAGroup = l.Promotion.Any(x => x.Group != null) || l.Playoffs.Any(x => x.Group != null)
+                || l.Playoffs.Any(x => StructureRules.JoinsAnotherLeague(l, x))
                 || l.Playoffs.Any(po => PlayoffStages.Leaving(po).Any(x => LevelOf(x.Key) < l.Level));
-            if (!m.Bottom && m.Down == 0 && !inAGroup && s.Leagues.Any(x => x.Level == l.Level + 1)) Add("relegates nobody, but there's a level below");
+            if (!m.Bottom && !l.Closed && m.Down == 0 && !inAGroup && s.Leagues.Any(x => x.Level == l.Level + 1)) Add("relegates nobody, but there's a level below");
+            if (l.Closed && (m.Down > 0 || inAGroup)) Add("is closed, but relegates clubs");
             if (!m.Bottom && m.Down == 0 && !inAGroup && s.Leagues.All(x => x.Level != l.Level + 1)) Add("is the lowest level: mark it as the bottom of the pyramid");
             // a league whose clubs play their second phase in another league's groups goes up
             // through those groups rather than on its own (Moldova's Liga 1 Group B)
             var sendsClubsOn = s.Leagues.SelectMany(o => o.Phases?.Groups ?? []).SelectMany(g => g.Join).Any(j => j.League == l.Id)
                 || s.Leagues.SelectMany(o => o.Phases?.Stages ?? []).SelectMany(st => st.Groups)
-                    .SelectMany(g => g.From).Any(f => f.League == l.Id);
-            if (l.Level > 1 && m.Promoted == 0 && !sendsClubsOn && !upInAGroup) Add("promotes nobody");
+                    .SelectMany(g => g.From).Any(f => f.League == l.Id)
+                // or whose 1st joins another league's play-off (the Regionalliga Bayern champion
+                // plays the Nord champion, in the bracket the Nord's file writes)
+                || s.Leagues.Where(o => o.Id != l.Id).SelectMany(o => o.Playoffs).SelectMany(po => po.Join).Any(j => j.League == l.Id);
+            // nobody goes up into a closed league (the A-League), so the level under it keeps its clubs
+            var underClosed = s.Leagues.Where(x => x.Level == l.Level - 1).ToList() is { Count: > 0 } upper && upper.All(x => x.Closed);
+            if (l.Level > 1 && m.Promoted == 0 && !sendsClubsOn && !upInAGroup && !underClosed) Add("promotes nobody");
+            if (underClosed && m.Promoted > 0) Add("promotes into a closed league");
         }
 
         // Every group name a rule reads, which has to be a group some league of this country

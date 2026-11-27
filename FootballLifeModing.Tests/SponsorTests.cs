@@ -185,6 +185,85 @@ public class SponsorTests
     }
 
     [Fact]
+    public void Signing_a_sponsor_raises_the_wage_budget_at_once()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            var before = game.Finance(clubs[3]).WageBudget;
+            var deal = game.Sponsors().Offers.First(o => o.Slot == "shirt" && o.Kind == Sponsorship.Kinds.Flat);
+            game.AcceptSponsor(deal.Id);
+            // the wage share of what the deal pays a year, a week of it at a time
+            var flat = game.Finance(clubs[3]).WageBudget;
+            Assert.Equal(before + Economy.Round(deal.Annual * ClubFinance.WageShare / 52.0), flat);
+
+
+            // a deal that pays for winning things counts for its guaranteed money only: the
+            // bonus is not the club's until the season has earned it
+            var gamble = game.Sponsors().Offers.First(o => o.Slot == "kit" && o.Kind == Sponsorship.Kinds.Bonus);
+            Assert.True(gamble.BonusPc > 0);
+            game.AcceptSponsor(gamble.Id);
+            var pays = game.Sponsors().Deals.Single(d => d.Slot == "kit").Payable;
+            Assert.Equal(flat + Economy.Round(pays * ClubFinance.WageShare / 52.0), game.Finance(clubs[3]).WageBudget);
+        }
+    }
+
+    [Fact]
+    public void A_bonus_won_raises_the_wage_budget_when_it_is_paid()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            var gamble = game.Sponsors().Offers.First(o => o.Slot == "shirt" && o.Kind == Sponsorship.Kinds.Bonus);
+            game.AcceptSponsor(gamble.Id);
+            var before = game.Finance(clubs[3]).WageBudget;
+            var league = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @club", new { club = clubs[3] });
+            var annual = db.Connection.ExecuteScalar<long>("SELECT annual FROM career_sponsor WHERE club_id = @club AND slot = 'shirt'",
+                new { club = clubs[3] });
+
+            // a season that won nothing pays nothing, and the budget stays where it was
+            db.Connection.Execute("INSERT INTO career_league_final VALUES (2026, @league, @club, 20)", new { league, club = clubs[3] });
+            game.PaySponsorBonuses(2026, new DateOnly(2027, 6, 30));
+            Assert.Equal(before, game.Finance(clubs[3]).WageBudget);
+
+            // the title pays all of it, and its wage share is the club's to spend at once
+            db.Connection.Execute("UPDATE career_league_final SET position = 1 WHERE club_id = @club", new { club = clubs[3] });
+            game.PaySponsorBonuses(2026, new DateOnly(2027, 6, 30));
+            var bonus = Economy.Round(annual * gamble.BonusPc / 100.0);
+            Assert.Equal(before + Economy.Round(bonus * ClubFinance.WageShare / 52.0), game.Finance(clubs[3]).WageBudget);
+        }
+    }
+
+    [Fact]
+    public void An_empty_slot_whose_offers_have_gone_is_offered_again_on_the_first()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            game.AcceptSponsor(game.Sponsors().Offers.First(o => o.Slot == "kit").Id);
+            // the shirt's and the sleeve's offers are gone before their month is out — a Dinamo
+            // Batumi career found its two slots never offered to anybody again after that
+            db.Connection.Execute("DELETE FROM career_sponsor_offer");
+            game.RenewSponsorOffers(new DateOnly(2026, 8, 1));
+            var after = game.Sponsors().Offers;
+            Assert.Equal(new[] { "shirt", "sleeve" }, after.Select(o => o.Slot).Distinct().Order());
+            Assert.Equal(2 * Sponsorship.Shapes.Length, after.Count);
+            // and the 1st of a month with offers still open leaves them as they are
+            game.RenewSponsorOffers(new DateOnly(2026, 8, 1));
+            Assert.Equal(after.Select(o => o.Id), game.Sponsors().Offers.Select(o => o.Id));
+        }
+    }
+
+    [Fact]
     public void The_deals_with_a_review_are_looked_at_again_when_the_season_is_over()
     {
         var (tmp, db, clubs) = CareerTests.League();

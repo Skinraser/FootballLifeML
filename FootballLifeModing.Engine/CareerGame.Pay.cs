@@ -40,11 +40,71 @@ public sealed partial class CareerGame
         {
             var floors = _conn.Rows<(long Club, long Base, long Typical)>("SELECT club_id, base, typical FROM career_pay_floor")
                 .ToDictionary(x => x.Club, x => (x.Base, x.Typical));
-            _payScales = _conn.Rows<(long Club, double Scale)>("""
-                    SELECT c.id, s.scale FROM club c JOIN career_pay_scale s ON s.competition_id = c.competition_id
-                    """).ToDictionary(x => x.Club, x => floors.TryGetValue(x.Club, out var f) ? new Pay(x.Scale, f.Base, f.Typical) : new Pay(x.Scale));
+            var caps = LeagueWageCaps();
+            _payScales = _conn.Rows<(long Club, long Competition, double Scale)>("""
+                    SELECT c.id, c.competition_id, s.scale FROM club c JOIN career_pay_scale s ON s.competition_id = c.competition_id
+                    """).ToDictionary(x => x.Club, x =>
+                    {
+                        var cap = caps.GetValueOrDefault(x.Competition);
+                        return floors.TryGetValue(x.Club, out var f) ? new Pay(x.Scale, f.Base, f.Typical, cap) : new Pay(x.Scale, Cap: cap);
+                    });
         }
         return _payScales.GetValueOrDefault(club, Pay.Full);
+    }
+
+    /// <summary>
+    /// The most each league pays one man a week (<see cref="Pay.CapShare"/>): a share of what its
+    /// best-off quarter of clubs take in a season, from this season's books — the gate, the
+    /// broadcasters and the sponsors.
+    /// </summary>
+    Dictionary<long, long> LeagueWageCaps()
+    {
+        var clubs = _conn.Rows<(long Competition, double Income)>("""
+            SELECT c.competition_id, k.gate_match * @home + k.tv_income + k.commercial_income
+            FROM career_club k JOIN club c ON c.id = k.club_id WHERE c.competition_id IS NOT NULL
+            """, new { home = ClubFinance.HomeMatches });
+        return clubs.GroupBy(x => x.Competition).ToDictionary(g => g.Key, g =>
+        {
+            var best = g.Select(x => x.Income).OrderByDescending(x => x).Take(Math.Max(1, g.Count() / 4)).Average();
+            return best <= 0 ? 0L : Economy.Round(best * Pay.CapShare / 52);
+        });
+    }
+
+    /// <summary>
+    /// Contracts signed above their league's most before there was one are brought down to it,
+    /// once a save. They were never what the league could pay: a league's scale handed its few
+    /// far better men nearly the world's going rate. The clubs' wage bills come down with them.
+    /// </summary>
+    internal void CapContracts()
+    {
+        const string key = "wage_caps", version = "1";
+        if (db.GetMeta(key) == version) return;
+        _payScales = null;
+        // a man of star level keeps what he has, at any age: an old star's value has fallen with
+        // his years, but not what he was signed for (Pay.Capped)
+        var over = _conn.Rows<(long Player, long Club, long Wage, long Level)>("""
+                SELECT k.player_id, k.club_id, k.wage, p.level FROM contract k JOIN player p ON p.id = k.player_id
+                """)
+            .Where(k => k.Level < Contracts.StarStill)
+            .Select(k => (k.Player, k.Club, k.Wage, Cap: PayScale(k.Club).Capped(k.Wage)))
+            .Where(k => k.Cap < k.Wage).ToList();
+        using var tx = _conn.BeginTransaction();
+        foreach (var k in over)
+        {
+            _conn.Execute("UPDATE contract SET wage = @cap WHERE player_id = @player", new { cap = k.Cap, player = k.Player }, tx);
+            AddToWageBill(k.Club, k.Cap - k.Wage, tx);
+        }
+        db.SetMeta(key, version, tx);
+        tx.Commit();
+        if (Require() is var c && MyClub(c) is { } mine && over.Where(k => k.Club == mine).ToList() is { Count: > 0 } yours)
+        {
+            var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM player WHERE id IN @ids",
+                new { ids = yours.Select(k => k.Player).ToList() }).ToDictionary(x => x.Id, x => x.Name);
+            Send(c.Date, "finance", "Wages brought into line with the league",
+                $"Nobody in your league is paid more than €{Money(yours[0].Cap)} a week, and these contracts were above it: "
+                + string.Join(", ", yours.OrderByDescending(k => k.Wage).Select(k => $"{names.GetValueOrDefault(k.Player, "?")} (€{Money(k.Wage)} → €{Money(k.Cap)})"))
+                + $". Your wage bill is €{Money(yours.Sum(k => k.Wage - k.Cap))} a week lighter.");
+        }
     }
 
     /// <summary>

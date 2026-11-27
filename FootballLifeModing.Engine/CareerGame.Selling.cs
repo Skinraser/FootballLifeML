@@ -151,7 +151,9 @@ public sealed partial class CareerGame
             + $"€{Money(asking)}. They offer €{Money(bid)}"
             + (bid < asking ? ", which is under what you are asking. " : ". ")
             + AnswerBy(d),
-            "player", want.Id, Importance.Alert);
+            "player", want.Id, Importance.Alert,
+            data: new { card = "bid", offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()"), buyer = CardClubOf(buyer), player = CardPlayerOf(want.Id, d), fee = bid, value,
+                        asking = (long?)asking, by = Iso(OfferExpires(d)) });
     }
 
     /// <summary>

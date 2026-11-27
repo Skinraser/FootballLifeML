@@ -150,6 +150,11 @@ public sealed partial class CareerGame
         var playoffs = Playoffs().Where(po => po.League.CountryCode == country && po.Rules.For != PlayoffPurposes.Continental).ToList();
         if (playoffs.Any(po => PlayoffWinner(po, season) == null && !PlayoffOver(po, season, day))) return;
         ApplyMoves(season, country);
+        // the season is over, so the country takes the general folder's version of itself — its
+        // leagues and its rules, and its cups not being played — and whatever the world has gained
+        // for it: new clubs, new players, new names (CareerGame.StructureRefresh, CareerGame.WorldSync)
+        if (RefreshCountry(country, leagues: true)) ForgetStructures();
+        SyncWithWorld(day, country);
         // your club's country plays the calendar year, so its next season is weeks away rather
         // than waiting for July: the career goes where the club went now, not at the turn of the
         // career's year (NextSeason does that for a July-to-June league)

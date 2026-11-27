@@ -25,7 +25,6 @@ public sealed partial class CareerGame
             WHERE t.winner_club_id IS NOT NULL AND t.id NOT IN (SELECT tie_id FROM career_cup_paid)
             """);
         if (ties.Count == 0) return;
-        var tv = TopFlightTv();
         using var tx = _conn.BeginTransaction();
         foreach (var t in ties)
         {
@@ -33,7 +32,7 @@ public sealed partial class CareerGame
             // a bye is no round won, and a play-off is not a cup
             if (t.Away != null && cups.TryGetValue(t.Cup, out var cup))
             {
-                prize = ClubFinance.CupPrize(tv.GetValueOrDefault(cup.Country), t.RoundNo, cup.Rounds);
+                prize = ClubFinance.CupRoundPrize(cup.Prize, t.RoundNo, cup.Rounds, cup.From);
                 if (prize > 0)
                     _conn.Execute("UPDATE career_club SET balance = balance + @prize, in_prize = in_prize + @prize WHERE club_id = @club",
                         new { prize, club = t.Winner }, tx);
@@ -49,23 +48,55 @@ public sealed partial class CareerGame
         tx.Commit();
     }
 
-    /// <summary>Each country's own cups — not the play-offs run as cups — with its country and how many rounds it has.</summary>
-    Dictionary<string, (int Country, int Rounds)> NationalCups() =>
-        _nationalCups ??= WorldLeagues().Select(l => l.Country).DistinctBy(c => c.Country)
-            .SelectMany(c => c.Cups.Where(cup => cup.Kind == Domain.Structures.CupKinds.Knockout && cup.Rounds.Count > 0)
-                .Select(cup => (cup.Id, Country: c.Country, cup.Rounds.Count)))
-            .GroupBy(x => x.Id).ToDictionary(g => g.Key, g => (g.First().Country, g.First().Count));
+    /// <summary>A country's own cup, as its money is paid: how many rounds, what its winner earns over the run, and from which round.</summary>
+    internal sealed record CupPurse(int Country, int Rounds, long Prize, int From);
 
-    Dictionary<string, (int Country, int Rounds)>? _nationalCups;
-
-    /// <summary>What a club of each country's top division takes from television in a season, on average.</summary>
-    Dictionary<int, long> TopFlightTv()
+    /// <summary>
+    /// Each country's own cups — not the play-offs run as cups — with what each pays. A cup's
+    /// prize is the real one its structure gives (<see cref="Domain.Structures.CupStructure.Prize"/>);
+    /// otherwise it is worked out from the best league in it, so a cup for the non-league clubs pays
+    /// what non-league clubs earn and not what the national cup does, and a second cup for the same
+    /// clubs as the national cup pays a part of it. Its rounds are counted from where that league comes in.
+    /// </summary>
+    internal Dictionary<string, CupPurse> NationalCups()
     {
-        var top = WorldLeagues().GroupBy(l => l.CountryCode).ToDictionary(g => g.Key, g => g.OrderBy(l => l.League.Level).First().CompetitionId);
+        // read afresh each time: what the clubs earn moves every season
+        var leagues = WorldLeagues();
         var tv = _conn.Rows<(long Competition, double Tv)>("""
             SELECT c.competition_id, avg(k.tv_income) FROM career_club k JOIN club c ON c.id = k.club_id
-            WHERE c.competition_id IN @ids GROUP BY c.competition_id
-            """, new { ids = top.Values.ToList() }).ToDictionary(x => x.Competition, x => (long)x.Tv);
-        return top.ToDictionary(x => x.Key, x => tv.GetValueOrDefault(x.Value));
+            WHERE c.competition_id IS NOT NULL GROUP BY c.competition_id
+            """).ToDictionary(x => x.Competition, x => x.Tv);
+        var purses = new Dictionary<string, CupPurse>();
+        foreach (var country in leagues.GroupBy(l => l.Country.Country))
+        {
+            var structure = country.First().Country;
+            var top = country.Min(l => l.League.Level);
+            var mainTaken = false;
+            foreach (var cup in structure.Cups.Where(c => c.Kind == Domain.Structures.CupKinds.Knockout && c.Rounds.Count > 0))
+            {
+                // the leagues each entry names, a parallel-league group's by its leagues
+                List<WorldLeague> Named(string id)
+                {
+                    var group = structure.Groups.FirstOrDefault(g => g.Id == id)?.Leagues ?? [id];
+                    return country.Where(l => group.Contains(l.League.Id)).ToList();
+                }
+                var entering = cup.Entries.SelectMany(e => Named(e.League).Select(l => (e.Round, League: l))).ToList();
+                var best = entering.Count == 0 ? top : entering.Min(e => e.League.League.Level);
+                var bestIn = entering.Where(e => e.League.League.Level == best).ToList();
+                var from = bestIn.Count == 0 ? 0
+                    : bestIn.Min(e => Math.Max(0, cup.Rounds.FindIndex(r => r.Id == e.Round)));
+                var prize = cup.Prize ?? 0;
+                if (cup.Prize == null)
+                {
+                    var earns = bestIn.Select(e => tv.GetValueOrDefault(e.League.CompetitionId)).Where(x => x > 0)
+                        .DefaultIfEmpty(0).Average();
+                    var second = best == top && mainTaken;
+                    prize = Economy.Round(earns * ClubFinance.CupWinnerShare * (second ? ClubFinance.SecondCupShare : 1));
+                }
+                if (best == top) mainTaken = true;
+                purses.TryAdd(cup.Id, new CupPurse(structure.Country, cup.Rounds.Count, prize, from));
+            }
+        }
+        return purses;
     }
 }

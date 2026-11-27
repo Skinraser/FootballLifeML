@@ -27,6 +27,32 @@ public sealed class World : IDisposable
     /// reach the career at each season's end (CareerGame.WorldSync). Null in the database app.
     /// </summary>
     public string? Template { get; init; }
+
+    readonly object _folderLock = new();
+
+    /// <summary>
+    /// The structure files the open career plays from: a folder of its own beside its save,
+    /// made from the general folder the first time the save is played, and refreshed from it one
+    /// competition at a time when that competition is not being played (CareerGame.StructureRefresh).
+    /// In the database app, and in a career played in the world itself, the general folder.
+    /// </summary>
+    public string PlayingDir
+    {
+        get
+        {
+            if (Template == null || Same(Db.Path, Template)) return Structures.Dir;
+            var dir = SaveStore.StructuresOf(Db.Path);
+            lock (_folderLock)
+                if (!Directory.Exists(dir) && Directory.Exists(Structures.Dir))
+                {
+                    var making = dir + ".making";
+                    if (Directory.Exists(making)) Directory.Delete(making, true);
+                    Engine.CareerGame.CopyFolder(Structures.Dir, making);
+                    Directory.Move(making, dir);
+                }
+            return dir;
+        }
+    }
     public StructureStore Structures { get; }
     public string SnapshotsDir { get; }
 
