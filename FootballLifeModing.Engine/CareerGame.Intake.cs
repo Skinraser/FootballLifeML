@@ -105,12 +105,15 @@ public sealed partial class CareerGame
         if (boys.Count == 0) return (0, 0);
         var kept = _conn.Rows<(long Id, long Potential)>("SELECT player_id, potential FROM player_growth")
             .ToDictionary(x => x.Id, x => (int)x.Potential);
+        // every deciding club's senior squad in one read, not a read a club: there are thousands of them
+        var seniors = Players("p.club_id IN (SELECT value FROM json_each(@ids))", new { ids = SqlExtensions.IdList(boys.Select(b => b.Key)) }, d)
+            .ToLookup(p => p.ClubId);
         var promote = new List<(long Id, long Club, long Wage)>();
         var release = new List<(long Id, long Club)>();
         foreach (var academy in boys)
         {
             var club = academy.Key;
-            var squad = Squad(club, d);
+            var squad = seniors[club].ToList();
             // each boy weighed as though he were already in the senior squad, beside the men who are
             var plan = SquadPlan.Of(Formations.ByName(ShapeOf(club)), squad.Concat(academy).ToList(),
                 p => kept.TryGetValue(p.Id, out var potential) ? potential : PotentialOf(p.Id, p.Level, p.Age, club));
@@ -229,7 +232,7 @@ public sealed partial class CareerGame
         using (var tx = _conn.BeginTransaction())
         {
             var names = new NamePool(_conn, tx);
-            var templates = new TemplatePool(_conn, db, tx);
+            using var templates = new TemplatePool(db, tx);
             foreach (var (club, nation) in clubs)
             {
                 // each club takes its year in on its own season's last day, its share of the

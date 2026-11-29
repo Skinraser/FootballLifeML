@@ -1,6 +1,7 @@
 {
   "country": 208,
   "name": "France",
+  "average_wage": 22000,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

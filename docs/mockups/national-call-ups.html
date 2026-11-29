@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070a12; --bar: #0a0e19; --panel: #131a2a; --panel-2: #0e1422;
+  --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --row-line: rgba(255,255,255,.05);
+  --hover: rgba(255,255,255,.04); --fill: rgba(255,255,255,.04);
+  --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+  --accent: #f5b83d; --accent-ink: #1a1205; --accent-soft: rgba(245,184,61,.15); --accent-line: rgba(245,184,61,.45);
+  --good: #3dd9c1; --good-soft: rgba(61,217,193,.14); --info: #5aa9ff; --info-soft: rgba(90,169,255,.15);
+  --purple: #8b7cff; --purple-soft: rgba(139,124,255,.16); --danger: #ff5c6c; --danger-soft: rgba(255,92,108,.15);
+  --orange: #ffa27a; --pink: #ff8c97;
+  --gk: #F5B83D; --def: #5AA9FF; --mid: #3DD9C1; --fwd: #FF8C97;
+  --heading: 'Barlow Semi Condensed', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --card: linear-gradient(180deg, #131a2a 0%, #0e1422 100%);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 var(--body); }
+.app { width: 1680px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+.k { font: 600 10px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.n { font-family: var(--heading); font-variant-numeric: tabular-nums; }
+.muted { color: var(--faint); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; }
+
+/* the app's frame, drawn only so the screen sits in it */
+.top { height: 64px; display: flex; align-items: center; gap: 20px; padding: 0 28px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.top .who { display: flex; align-items: center; gap: 12px; }
+.flag { width: 34px; height: 23px; border-radius: 3px; background: linear-gradient(180deg, #E03C31 0 33%, #fff 33% 38%, #007749 38% 62%, #fff 62% 67%, #001489 67%); position: relative; overflow: hidden; }
+.flag.sm { width: 18px; height: 12px; border-radius: 2px; }
+.flag::after { content: ''; position: absolute; left: 0; top: 0; border-left: 14px solid #000; border-top: 11.5px solid transparent; border-bottom: 11.5px solid transparent; }
+.flag.sm::after { border-left-width: 7px; border-top-width: 6px; border-bottom-width: 6px; }
+.top b { font: 700 17px var(--heading); display: block; }
+.top small { color: var(--faint); font-size: 11px; }
+.top nav { margin: 0 auto; display: flex; gap: 4px; }
+.top nav a { padding: 8px 16px; border-radius: 999px; color: var(--faint); font-weight: 500; }
+.top nav a.on { background: var(--fill); color: var(--text); border: 1px solid var(--line-strong); }
+.top .go { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 9px 18px; font: 700 14px var(--heading); }
+.rail { height: 46px; display: flex; align-items: stretch; gap: 26px; padding: 0 28px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.015); }
+.rail a { display: flex; align-items: center; color: var(--muted); font-weight: 500; }
+.rail a.on { color: #3DD9C1; box-shadow: inset 0 -2px 0 #3DD9C1; font-weight: 600; }
+.switch { align-self: center; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--fill); border: 1px solid var(--line-strong); }
+.switch span { padding: 4px 12px; border-radius: 999px; font: 600 12px var(--body); color: var(--muted); display: flex; gap: 7px; align-items: center; }
+.switch span.on { background: var(--accent); color: var(--accent-ink); }
+
+.screen { flex: 1; padding: 18px 28px 22px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ------------------------------------------------------------------ the window strip */
+.strip { display: grid; grid-template-columns: 330px minmax(0, 1fr) 470px; gap: 16px; }
+.window h1 { margin: 6px 0 2px; font: 800 30px/1 var(--heading); }
+.window .state { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 11px var(--body); background: var(--fill); border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
+.pill.good { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.pill.warn { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.pill.bad { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+.pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.window p { margin: 10px 0 0; color: var(--faint); font-size: 12px; }
+
+.games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.game { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+.game.clash { border-color: rgba(255,92,108,.4); }
+.game .d { grid-row: span 2; text-align: center; }
+.game .d b { display: block; font: 700 22px/1 var(--heading); }
+.game .d small { font-size: 10px; color: var(--faint); letter-spacing: .1em; }
+.game .vs { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 6px; align-items: center; }
+.game .c { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.games-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+.meter-head { display: flex; align-items: baseline; gap: 10px; }
+.meter-head .big { font: 800 34px/1 var(--heading); }
+.meter-head .big small { font-size: 18px; color: var(--faint); }
+.lines { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.line-meter { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.line-meter .t { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.line-meter .t b { font: 700 15px var(--heading); color: var(--text); }
+.line-meter .t b.short { color: var(--accent); }
+.bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.07); margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 3px; }
+.acts { display: flex; gap: 8px; margin-top: 12px; }
+.btn { flex: 1; text-align: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--fill); color: var(--text); font: 600 12px var(--body); }
+.btn.p { background: var(--accent); color: var(--accent-ink); border-color: transparent; font: 700 14px var(--heading); flex: 1.4; }
+
+/* ------------------------------------------------------------------ the body */
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 16px; flex: 1; }
+
+.filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.seg { display: flex; padding: 3px; border-radius: 10px; background: var(--fill); border: 1px solid var(--line); }
+.seg span { padding: 5px 11px; border-radius: 7px; font: 600 12px var(--body); color: var(--muted); }
+.seg span.on { background: rgba(255,255,255,.1); color: var(--text); }
+.search { flex: 0 0 210px; padding: 7px 12px; border-radius: 10px; background: rgba(7,10,18,.55); border: 1px solid var(--line); color: var(--faint); }
+.tog { padding: 5px 10px; border-radius: 999px; font: 600 11px var(--body); border: 1px solid var(--line-strong); color: var(--muted); }
+.tog.on { background: var(--info-soft); border-color: transparent; color: var(--info); }
+.sort { margin-left: auto; color: var(--faint); font-size: 12px; }
+.sort b { color: var(--text); font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: 600 10px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 0 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th.num, td.num { text-align: right; }
+th.sorted { color: var(--accent); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--row-line); white-space: nowrap; vertical-align: middle; }
+tr.in td { background: rgba(245,184,61,.05); }
+tr.out td { opacity: .5; }
+tr.open td { background: rgba(90,169,255,.07); border-bottom: none; }
+.tick { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--accent-ink); font: 700 12px var(--body); }
+.tick.on { background: var(--accent); }
+.pos { display: inline-block; min-width: 36px; text-align: center; padding: 2px 6px; border-radius: 6px; font: 700 10px var(--body); }
+.p-gk { color: var(--gk); background: rgba(245,184,61,.14); } .p-def { color: var(--def); background: rgba(90,169,255,.14); }
+.p-mid { color: var(--mid); background: rgba(61,217,193,.14); } .p-fwd { color: var(--fwd); background: rgba(255,140,151,.14); }
+.nm { font-weight: 600; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font: 700 9px var(--body); letter-spacing: .06em; vertical-align: 1px; }
+.t-new { background: var(--purple-soft); color: #B3A8FF; }
+.t-form { background: var(--good-soft); color: var(--good); }
+.t-bench { background: var(--accent-soft); color: var(--accent); }
+.t-out { background: var(--danger-soft); color: var(--danger); }
+.t-xi { background: rgba(255,255,255,.1); color: var(--text); }
+.club { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.club small { color: var(--faint); }
+.ovr { display: inline-block; min-width: 30px; text-align: center; padding: 2px 0; border-radius: 6px; font: 700 14px var(--heading); background: var(--good-soft); color: #6FE6D3; }
+.ovr.fair { background: var(--accent-soft); color: var(--accent); }
+.form { display: inline-flex; gap: 2px; }
+.form i { width: 6px; border-radius: 1px; background: var(--good); }
+.mins { display: inline-flex; align-items: center; gap: 6px; }
+.mins .bar { width: 54px; margin: 0; }
+.fit { font-weight: 600; }
+.peek td { padding: 4px 8px 12px; background: rgba(90,169,255,.07); }
+.peek-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(7,10,18,.45); border: 1px solid var(--line); white-space: normal; }
+.peek-in b { display: block; font: 700 16px var(--heading); margin-top: 2px; }
+.peek-in .why { color: var(--muted); font-size: 12px; }
+.ratings { display: flex; gap: 4px; margin-top: 4px; }
+.ratings span { padding: 2px 6px; border-radius: 5px; font: 700 11px var(--heading); background: rgba(255,255,255,.07); }
+.ratings span.g { background: var(--good-soft); color: var(--good); }
+
+/* the squad */
+.squad { display: flex; flex-direction: column; gap: 12px; }
+.squad-head { display: flex; align-items: baseline; justify-content: space-between; }
+.squad-head h2 { margin: 0; font: 700 20px var(--heading); }
+.group h3 { margin: 4px 0 6px; display: flex; justify-content: space-between; font: 600 10px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.group h3 b { font: 700 13px var(--heading); letter-spacing: 0; color: var(--muted); }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.slot { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 14px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 9px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+.slot .who { min-width: 0; }
+.slot .who b { display: block; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot .who small { display: block; font-size: 10px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot .x { color: var(--faint); font-size: 12px; }
+.slot.empty { border-style: dashed; border-color: var(--accent-line); background: transparent; grid-template-columns: 1fr; color: var(--accent); font-size: 12px; font-weight: 600; text-align: center; }
+.slot.hurt { border-color: rgba(255,92,108,.35); }
+
+.checks { display: flex; flex-direction: column; gap: 8px; }
+.check { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--line); font-size: 12px; }
+.check i { width: 8px; height: 8px; border-radius: 50%; }
+.check span small { display: block; color: var(--faint); font-size: 11px; margin-top: 1px; }
+.check a { color: var(--accent); font-weight: 600; font-size: 11px; white-space: nowrap; }
+
+.hints { height: 40px; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-top: 1px solid var(--line); background: var(--bar); color: var(--faint); font-size: 12px; }
+.pad { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; font: 700 10px var(--body); margin-right: 6px; color: #0b0f1a; }
+.pad.a { background: #3dd9c1; } .pad.x { background: #5aa9ff; } .pad.y { background: #f5b83d; } .pad.w { background: rgba(255,255,255,.18); color: var(--text); }
+.ann { position: relative; }
+.ann::before { content: attr(data-n); position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: #8b7cff; color: #fff; font: 700 11px var(--body); display: grid; place-items: center; z-index: 2; box-shadow: 0 0 0 3px var(--bg); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="who"><span class="flag"></span><span><b>South Africa</b><small>National team · Season 2029</small></span></div>
+    <nav><a>Home</a><a class="on">Team</a><a>Transfers</a><a>Season</a><a>World</a><a>Career</a></nav>
+    <span class="muted">16/03/2029</span>
+    <span class="go">Continue »</span>
+  </header>
+  <nav class="rail">
+    <span class="switch"><span>Dinamo Batumi</span><span class="on"><span class="flag sm"></span>South Africa</span></span>
+    <a>Squad</a><a>Tactics</a><a class="on">Call-ups</a>
+  </nav>
+
+  <main class="screen">
+    <!-- ======================================================== the window -->
+    <section class="strip">
+      <div class="panel window ann" data-n="1">
+        <span class="k">The window</span>
+        <h1>March 2029</h1>
+        <div class="state">
+          <span class="pill good"><i></i>Open · 16–27 Mar</span>
+          <span class="pill warn">Locks at kick-off v Congo, 20 Mar</span>
+        </div>
+        <p>61st in the world · W3 D2 L5 since you took over · 4 matches in this window</p>
+      </div>
+
+      <div class="panel ann" data-n="2">
+        <div class="games-head"><span class="k">What the squad is for</span><span class="muted">2 World Cup qualifiers · 2 AFCON qualifiers</span></div>
+        <div class="games">
+          <div class="game"><span class="d"><b>20</b><small>MAR</small></span>
+            <span class="vs">v Congo <span class="pill" style="padding:1px 6px">H</span></span><span class="c">World Cup qualifying · group F, 3rd</span></div>
+          <div class="game"><span class="d"><b>24</b><small>MAR</small></span>
+            <span class="vs">at Togo <span class="pill" style="padding:1px 6px">A</span></span><span class="c">World Cup qualifying · 2nd · 4 days after</span></div>
+          <div class="game"><span class="d"><b>24</b><small>MAR</small></span>
+            <span class="vs">at Ghana <span class="pill" style="padding:1px 6px">A</span></span><span class="c">AFCON qualifying · group B, 1st</span></div>
+          <div class="game"><span class="d"><b>28</b><small>MAR</small></span>
+            <span class="vs">v Tanzania <span class="pill" style="padding:1px 6px">H</span></span><span class="c">AFCON qualifying · 4 days after</span></div>
+        </div>
+      </div>
+
+      <div class="panel ann" data-n="3">
+        <div class="meter-head"><span class="k" style="flex:1">Your squad</span><span class="big n">21<small> / 23</small></span></div>
+        <div class="lines">
+          <div class="line-meter"><div class="t">Keepers <b>3/3</b></div><div class="bar"><i style="width:100%;background:var(--gk)"></i></div></div>
+          <div class="line-meter"><div class="t">Defenders <b class="short">6/8</b></div><div class="bar"><i style="width:75%;background:var(--def)"></i></div></div>
+          <div class="line-meter"><div class="t">Midfield <b>8/7</b></div><div class="bar"><i style="width:100%;background:var(--mid)"></i></div></div>
+          <div class="line-meter"><div class="t">Forwards <b>4/5</b></div><div class="bar"><i style="width:80%;background:var(--fwd)"></i></div></div>
+        </div>
+        <div class="acts">
+          <span class="btn">Selectors' pick</span><span class="btn">Last squad</span><span class="btn">Clear</span>
+          <span class="btn p">Name the squad (X)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== the pool and the squad -->
+    <section class="body">
+      <div class="panel ann" data-n="4">
+        <div class="filters">
+          <span class="seg"><span class="on">All 214</span><span>GK</span><span>DEF</span><span>MID</span><span>FWD</span></span>
+          <span class="search">Search a name or club</span>
+          <span class="tog on">Fit only</span><span class="tog">Starting for his club</span><span class="tog">Uncapped</span><span class="tog">Under 23</span><span class="tog">Abroad</span>
+          <span class="sort">Sorted by <b>Ovr</b> · then form</span>
+        </div>
+        <table>
+          <thead><tr>
+            <th></th><th>Pos</th><th>Player</th><th>Club</th><th class="num">Age</th><th class="num sorted">Ovr ▼</th>
+            <th>Form · last 5</th><th>Club minutes</th><th class="num">Caps</th><th class="num">G</th><th class="num">Fit</th><th>Last in</th>
+          </tr></thead>
+          <tbody>
+            <tr class="in"><td><span class="tick on">✓</span></td><td><span class="pos p-mid">LMF</span></td><td><span class="nm">Percy Tau</span><span class="tag t-xi">XI</span></td>
+              <td><span class="club">Free agent</span></td><td class="num">35</td><td class="num"><span class="ovr">80</span></td>
+              <td><span class="form"><i style="height:10px"></i><i style="height:7px;background:var(--faint)"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:11px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:0%"></i></span><span class="muted">no club</span></span></td>
+              <td class="num">31</td><td class="num">6</td><td class="fit num" style="color:var(--good)">100%</td><td class="muted">Nov 2028</td></tr>
+
+            <tr class="in"><td><span class="tick on">✓</span></td><td><span class="pos p-fwd">CF</span></td><td><span class="nm">Lyle Foster</span><span class="tag t-form">IN FORM</span></td>
+              <td><span class="club">Burnley <small>· Premier League</small></span></td><td class="num">28</td><td class="num"><span class="ovr">78</span></td>
+              <td><span class="form"><i style="height:12px"></i><i style="height:11px"></i><i style="height:12px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:88%;background:var(--good)"></i></span>88%</span></td>
+              <td class="num">14</td><td class="num">4</td><td class="fit num" style="color:var(--good)">96%</td><td class="muted">—</td></tr>
+
+            <tr class="open"><td><span class="tick">+</span></td><td><span class="pos p-fwd">RWF</span></td><td><span class="nm">Antonio Van Wyk</span><span class="tag t-new">UNCAPPED</span></td>
+              <td><span class="club">Stellenbosch <small>· Premiership</small></span></td><td class="num">24</td><td class="num"><span class="ovr">77</span></td>
+              <td><span class="form"><i style="height:9px"></i><i style="height:12px"></i><i style="height:11px"></i><i style="height:12px"></i><i style="height:10px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:94%;background:var(--good)"></i></span>94%</span></td>
+              <td class="num">0</td><td class="num">0</td><td class="fit num" style="color:var(--good)">100%</td><td class="muted">never</td></tr>
+            <tr class="peek ann" data-n="5"><td colspan="12"><div class="peek-in">
+              <div><span class="k">Why look at him</span><b>7.4 average, 6 goals</b><span class="why">Starts every week for Stellenbosch; the selectors have never called him.</span>
+                <div class="ratings"><span class="g">7.8</span><span class="g">7.2</span><span>6.9</span><span class="g">7.9</span><span class="g">7.4</span></div></div>
+              <div><span class="k">In your XI he'd play</span><b>RWF · 77</b><span class="why">Tau there is 79 at 35, and this is four matches in nine days.</span></div>
+              <div><span class="k">Room for him</span><b>Forwards 4 / 5</b><span class="why">One place free: no one has to go.</span></div>
+              <div><span class="k">Club and country</span><b>No clash</b><span class="why">His club plays 17 and 31 Mar; nothing in the window.</span>
+                <div style="margin-top:8px;display:flex;gap:8px"><span class="btn p" style="flex:0 0 auto;padding:6px 14px">Call him up (A)</span><span class="btn" style="flex:0 0 auto;padding:6px 14px">Open card</span></div></div>
+            </div></td></tr>
+
+            <tr class="in"><td><span class="tick on">✓</span></td><td><span class="pos p-def">CB</span></td><td><span class="nm">Rushine De Reuck</span><span class="tag t-xi">XI</span></td>
+              <td><span class="club">Simba SC <small>· Tanzania</small></span></td><td class="num">32</td><td class="num"><span class="ovr">77</span></td>
+              <td><span class="form"><i style="height:9px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:8px;background:var(--faint)"></i><i style="height:9px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:71%;background:var(--good)"></i></span>71%</span></td>
+              <td class="num">27</td><td class="num">1</td><td class="fit num" style="color:var(--accent)">78%</td><td class="muted">Nov 2028</td></tr>
+
+            <tr><td><span class="tick">+</span></td><td><span class="pos p-def">LB</span></td><td><span class="nm">Aubrey Modiba</span><span class="tag t-bench">NOT PLAYING</span></td>
+              <td><span class="club">Mamelodi Sundowns <small>· Premiership</small></span></td><td class="num">33</td><td class="num"><span class="ovr">76</span></td>
+              <td><span class="form"><i style="height:6px;background:var(--faint)"></i><i style="height:5px;background:var(--faint)"></i><i style="height:4px;background:var(--faint)"></i><i style="height:0"></i><i style="height:0"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:18%;background:var(--accent)"></i></span>18%</span></td>
+              <td class="num">42</td><td class="num">2</td><td class="fit num" style="color:var(--good)">100%</td><td class="muted">Nov 2028</td></tr>
+
+            <tr><td><span class="tick">+</span></td><td><span class="pos p-def">CB</span></td><td><span class="nm">Siyabonga Ngezana</span></td>
+              <td><span class="club">FCSB <small>· Romania</small></span></td><td class="num">31</td><td class="num"><span class="ovr">76</span></td>
+              <td><span class="form"><i style="height:10px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:9px"></i><i style="height:10px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:82%;background:var(--good)"></i></span>82%</span></td>
+              <td class="num">18</td><td class="num">0</td><td class="fit num" style="color:var(--good)">97%</td><td class="muted">Sep 2028</td></tr>
+
+            <tr class="out"><td><span class="tick">–</span></td><td><span class="pos p-gk">GK</span></td><td><span class="nm">Ronwen Williams</span><span class="tag t-out">OUT · 2 APR</span></td>
+              <td><span class="club">Sheffield Wed. <small>· Championship</small></span></td><td class="num">36</td><td class="num"><span class="ovr fair">74</span></td>
+              <td><span class="form"><i style="height:10px"></i><i style="height:9px"></i><i style="height:0"></i><i style="height:0"></i><i style="height:0"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:60%;background:var(--good)"></i></span>60%</span></td>
+              <td class="num">26</td><td class="num">0</td><td class="fit num" style="color:var(--danger)">hurt</td><td class="muted">Nov 2028</td></tr>
+
+            <tr class="in"><td><span class="tick on">✓</span></td><td><span class="pos p-mid">DMF</span></td><td><span class="nm">Teboho Mokoena</span></td>
+              <td><span class="club">Mamelodi Sundowns <small>· Premiership</small></span></td><td class="num">32</td><td class="num"><span class="ovr fair">76</span></td>
+              <td><span class="form"><i style="height:8px"></i><i style="height:10px"></i><i style="height:9px"></i><i style="height:9px"></i><i style="height:10px"></i></span></td>
+              <td><span class="mins"><span class="bar"><i style="width:79%;background:var(--good)"></i></span>79%</span></td>
+              <td class="num">7</td><td class="num">1</td><td class="fit num" style="color:var(--good)">92%</td><td class="muted">Nov 2028</td></tr>
+            <tr><td colspan="12" class="muted" style="text-align:center;border:none;padding-top:10px">206 more · keepers, defenders, midfielders, forwards</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="panel squad">
+        <div class="squad-head ann" data-n="6"><h2>The 23</h2><span class="muted">avg 76.4 · age 28.9 · 412 caps</span></div>
+
+        <div class="group"><h3>Goalkeepers <b>3 / 3</b></h3><div class="slots">
+          <div class="slot"><span class="pos p-gk">GK</span><span class="who"><b>Brandon Petersen</b><small>Dinamo Batumi · 2 caps</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-gk">GK</span><span class="who"><b>Sipho Chaine</b><small>Orlando Pirates · 4 caps</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-gk">GK</span><span class="who"><b>Ricardo Goss</b><small>SuperSport Utd · 3 caps</small></span><span></span><span class="x">×</span></div>
+        </div></div>
+
+        <div class="group"><h3>Defenders <b style="color:var(--accent)">6 / 8</b></h3><div class="slots">
+          <div class="slot"><span class="pos p-def">LB</span><span class="who"><b>Samukele Kabini</b><small>Molde · 6</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot hurt"><span class="pos p-def">CB</span><span class="who"><b>Rushine De Reuck</b><small>Simba SC · 78% fit</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-def">CB</span><span class="who"><b>Tylon Smith</b><small>New England · 12</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-def">CB</span><span class="who"><b>Mbekezeli Mbokazi</b><small>Chicago Fire · 11</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-def">RB</span><span class="who"><b>Keanu Cupido</b><small>Sundowns · 2</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-def">RB</span><span class="who"><b>Gift Links</b><small>BG Pathum · 18</small></span><span></span><span class="x">×</span></div>
+          <div class="slot empty">+ A left back</div>
+          <div class="slot empty">+ Any defender</div>
+        </div></div>
+
+        <div class="group"><h3>Midfielders <b>8 / 7</b></h3><div class="slots">
+          <div class="slot"><span class="pos p-mid">LMF</span><span class="who"><b>Percy Tau</b><small>Free agent · 31</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">CMF</span><span class="who"><b>Shandre Campbell</b><small>Club Brugge · 9</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">DMF</span><span class="who"><b>Teboho Mokoena</b><small>Sundowns · 7</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">RMF</span><span class="who"><b>Luther Singh</b><small>AGL Limassol · 15</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">AMF</span><span class="who"><b>Neo Maema</b><small>Sundowns · 12</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">DMF</span><span class="who"><b>Luke Le Roux</b><small>Cercle Brugge · 8</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">CMF</span><span class="who"><b>Yaya Sithole</b><small>Tondela · 5</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-mid">CMF</span><span class="who"><b>Kyle Jurgens</b><small>Durban City · 0</small></span><span class="tag t-new">NEW</span><span class="x">×</span></div>
+        </div></div>
+
+        <div class="group"><h3>Forwards <b>4 / 5</b></h3><div class="slots">
+          <div class="slot"><span class="pos p-fwd">CF</span><span class="who"><b>Keletso Makgalwa</b><small>Sundowns · 13</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-fwd">CF</span><span class="who"><b>Thapelo Maseko</b><small>Sundowns · 10</small></span><span class="tag t-xi">XI</span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-fwd">CF</span><span class="who"><b>Lyle Foster</b><small>Burnley · 14</small></span><span></span><span class="x">×</span></div>
+          <div class="slot"><span class="pos p-fwd">LWF</span><span class="who"><b>Mfundo Vilakazi</b><small>Kaizer Chiefs · 3</small></span><span></span><span class="x">×</span></div>
+          <div class="slot empty">+ A forward</div>
+        </div></div>
+
+        <div class="group ann" data-n="7"><h3>Before you name it</h3><div class="checks">
+          <div class="check"><i style="background:var(--danger)"></i><span>Ronwen Williams is in your XI but hurt<small>Petersen starts in goal instead</small></span><a>Tactics ›</a></div>
+          <div class="check"><i style="background:var(--accent)"></i><span>One left back<small>Kabini plays all four matches if no one else comes in</small></span><a>Show LBs ›</a></div>
+          <div class="check"><i style="background:var(--accent)"></i><span>Four matches in nine days, two on 24 March<small>Your XI would play twice in a day: take enough to rotate</small></span><a>›</a></div>
+          <div class="check"><i style="background:var(--info)"></i><span>Dinamo Batumi lose Petersen for the window<small>Your own club gives up one player to you</small></span><a></a></div>
+        </div></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="hints">
+    <span><span class="pad a">A</span>Call up / let go</span><span><span class="pad x">X</span>Name the squad</span>
+    <span><span class="pad y">Y</span>Selectors' pick</span><span><span class="pad w">LT / RT</span>Line</span>
+  </footer>
+</div>
+</body>
+</html>

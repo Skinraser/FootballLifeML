@@ -1,6 +1,7 @@
 {
   "country": 236,
   "name": "Spain",
+  "average_wage": 44000,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

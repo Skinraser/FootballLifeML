@@ -8,7 +8,9 @@ public sealed record CareerInfo(bool Started, string? Manager = null, long? Club
                                 // between jobs: the club named above is the one you were last at
                                 bool Managing = true,
                                 // a career waiting for its first job: the day you take over the club named above
-                                string? Arrives = null);
+                                string? Arrives = null,
+                                // the country you manage beside the club, if you manage one: its team's id and name
+                                long? NationTeamId = null, string? NationTeam = null);
 
 /// <summary>
 /// A match on a screen. <paramref name="Kind"/> says which competition it belongs to — league,
@@ -131,7 +133,9 @@ public sealed record SquadRow(long Id, string Name, string Position, string Line
                               int Apps = 0, int Minutes = 0, double? Rating = null, int Yellow = 0, int Red = 0, int Fitness = 100, double Form = 6.5,
                               string? Unavailable = null,
                               /// <summary>"On loan from Example FC", or "At Example FC until …" for one of yours who is out.</summary>
-                              string? Loan = null);
+                              string? Loan = null,
+                              /// <summary>A national squad's: the club he plays for, and that club's id (0 for none).</summary>
+                              string? Club = null, long? ClubId = null);
 
 public sealed record ContractView(long Wage, string Starts, string Ends, long? ReleaseClause, string Status);
 
@@ -163,7 +167,9 @@ public sealed record PlayerCard(long Id, string Name, string Position, int Age, 
                                 /// </summary>
                                 int Reckon = 0, 
                                 /// <summary>0–100, how well you know him (docs/scouting.md).</summary>
-                                int Known = 100, string Word = "known");
+                                int Known = 100, string Word = "known",
+                                /// <summary>What he is worth as you see him, which is what a screen shows; <see cref="Value"/> is the truth.</summary>
+                                long ValueRead = 0);
 
 public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere);
 
@@ -277,6 +283,23 @@ public sealed record IncomeView(long Gate, long Tv, long Commercial, long Total)
 public sealed record LedgerView(long Gate, long Tv, long Commercial, long Prize, long TransfersIn,
                                 long Wages, long Running, long TransfersOut, long Profit);
 
+/// <summary>One season of a club's books, and where its prize money came from (docs/economy.md).</summary>
+/// <param name="Year">The season's key: the year it starts in.</param>
+/// <param name="Current">The season under way, whose books are still open.</param>
+/// <param name="League">Where the club finished and what that paid; null while the season runs, or for a season not managed.</param>
+/// <param name="Cups">Each domestic cup: how far the club went, and what it earned there.</param>
+/// <param name="Continental">Each continental competition: what it paid. It is counted with broadcasting, as UEFA's is.</param>
+/// <param name="Earned">Each competition: the gate at its home matches and the prize money it paid.</param>
+public sealed record SeasonBooksView(int Year, bool Current, SeasonFinanceView Figures, LeaguePrizeView? League,
+                                     IReadOnlyList<PrizeLineView> Cups, IReadOnlyList<PrizeLineView> Continental,
+                                     IReadOnlyList<EarnedView> Earned);
+
+/// <param name="Of">How many clubs the league had; 0 when not known.</param>
+public sealed record LeaguePrizeView(string Competition, int Position, int Of, int Points, long Prize);
+
+/// <param name="Reached">How far the club went: "Winners", "Final", "Quarter-finals" ….</param>
+public sealed record PrizeLineView(string Name, string Reached, long Amount);
+
 public sealed record SeasonFinanceView(string Season, long Income, long Gate, long Tv, long Commercial, long Prize, long TransfersIn,
                                        long Costs, long Wages, long Running, long TransfersOut, long Profit, long Balance);
 
@@ -330,10 +353,27 @@ public sealed record JobsView(bool Managing, string? Club, int Reputation, strin
 /// <param name="Window">The international window open today, if one is; null the rest of the year.</param>
 /// <param name="Since">The day you took the country.</param>
 /// <param name="Picked">The players in the squad for the open window.</param>
+/// <param name="Next">The window open now, or the next one to open: what the call-ups are for.</param>
+/// <param name="Shape">How many of each line a squad is meant to have.</param>
+/// <param name="LastSquad">The squad named for the window before, to start again from.</param>
+/// <param name="WindowMatches">The country's matches in that window.</param>
+/// <param name="PoolTotal">How many players could be picked at all; the pool is the best of them.</param>
 public sealed record CountryView(long Id, string Name, int Rank, double Points, string? Window, string? Since,
-                                 (int Played, int Won, int Drawn, int Lost) Record,
+                                 RecordView Record,
                                  IReadOnlyList<CareerGame.NationalPlayerView> Pool, IReadOnlyList<long> Picked,
-                                 IReadOnlyList<CareerGame.InternationalView> Matches);
+                                 IReadOnlyList<CareerGame.InternationalView> Matches,
+                                 CallUpWindowView? Next = null, IReadOnlyList<LabelValue>? Shape = null,
+                                 IReadOnlyList<long>? LastSquad = null, string? LastWindow = null, long? MyClubId = null,
+                                 IReadOnlyList<CareerGame.InternationalView>? WindowMatches = null, int PoolTotal = 0,
+                                 IReadOnlyList<long>? SelectorsPick = null);
+
+/// <summary>Played, won, drawn, lost. A record type rather than a tuple: the JSON writer sends a tuple as {}.</summary>
+public sealed record RecordView(int Played, int Won, int Drawn, int Lost);
+
+/// <param name="Open">The squad can be named today.</param>
+/// <param name="Locked">The country has played in it, so the squad is fixed.</param>
+/// <param name="LocksOn">The day of its first match, when the squad is fixed.</param>
+public sealed record CallUpWindowView(string Id, string From, string To, bool Open, bool Locked, string? LocksOn);
 
 /// <param name="Standing">
 /// How big a job your own club is on the same 0-100 scale, so the screen can say where you are

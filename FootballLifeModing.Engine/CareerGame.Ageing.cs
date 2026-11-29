@@ -22,12 +22,14 @@ public sealed partial class CareerGame
         var old = men.Where(p => p.Age >= Ageing.ThinksFrom).ToList();
         if (old.Count == 0) return [];
         var c = Require();
-        // in chunks: the world's men of 32 and over are more than SQLite takes in one IN list
-        var chunks = old.Select(p => p.Id).Chunk(5000).ToList();
-        var peaks = chunks.SelectMany(ids => _conn.Rows<(long Id, long Peak)>("SELECT player_id, peak FROM player_peak WHERE player_id IN @ids", new { ids }))
+        // the world's men of 32 and over, tens of thousands of them, as one parameter (SqlExtensions.IdList)
+        var ids = SqlExtensions.IdList(old.Select(p => p.Id));
+        var peaks = _conn.Rows<(long Id, long Peak)>(
+                "SELECT player_id, peak FROM player_peak WHERE player_id IN (SELECT value FROM json_each(@ids))", new { ids })
             .ToDictionary(x => x.Id, x => (int)x.Peak);
-        var hurt = chunks.SelectMany(ids => _conn.Rows<(long Id, string Until)>(
-                "SELECT player_id, injured_until FROM player_state WHERE injured_until IS NOT NULL AND player_id IN @ids", new { ids }))
+        var hurt = _conn.Rows<(long Id, string Until)>(
+                "SELECT player_id, injured_until FROM player_state WHERE injured_until IS NOT NULL AND player_id IN (SELECT value FROM json_each(@ids))",
+                new { ids })
             .ToDictionary(x => x.Id, x => DateOnly.TryParse(x.Until, out var u) ? Math.Max(0, (u.DayNumber - d.DayNumber) / 30.4) : 0);
         var gone = new List<(string Name, long Club, int Level, string Why, long Id, int Age, int Position)>();
         using var tx = _conn.BeginTransaction();
@@ -68,15 +70,19 @@ public sealed partial class CareerGame
     /// <returns>How many stopped.</returns>
     internal int UnsignedRetirements(DateOnly d)
     {
+        // from the releases, not from the players: the world has a quarter of a million men without
+        // a club and only the ones released during the career are asked about. Each man's last
+        // release, the day and the club that let him go, in one pass over them.
         var men = _conn.Rows<(long Id, long Level, string? Birth, string Left, long? Club)>("""
-            SELECT p.id, p.level, p.birth_date, max(t.date),
-                   (SELECT t2.from_club_id FROM transfer t2 WHERE t2.player_id = p.id AND t2.to_club_id IS NULL
-                    ORDER BY t2.date DESC LIMIT 1)
-            FROM player p
-            JOIN transfer t ON t.player_id = p.id AND t.to_club_id IS NULL
+            WITH released AS (
+                SELECT player_id, date, from_club_id,
+                       row_number() OVER (PARTITION BY player_id ORDER BY date DESC, id DESC) AS n
+                FROM transfer WHERE to_club_id IS NULL)
+            SELECT p.id, p.level, p.birth_date, r.date, r.from_club_id
+            FROM released r
+            JOIN player p ON p.id = r.player_id
             LEFT JOIN player_growth g ON g.player_id = p.id
-            WHERE p.club_id IS NULL AND coalesce(g.retired, 0) = 0
-            GROUP BY p.id
+            WHERE r.n = 1 AND p.club_id IS NULL AND coalesce(g.retired, 0) = 0
             """);
         var stop = men.Where(m => DateOnly.TryParse(m.Birth, out var born) && DateOnly.TryParse(m.Left, out var left)
                                   && Ageing.UnsignedRetires((int)((d.DayNumber - born.DayNumber) / 365.25),

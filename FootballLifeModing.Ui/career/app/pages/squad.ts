@@ -43,8 +43,25 @@ const COLUMNS: { key: string; label: string; title: string; num?: boolean; value
   { key: 'ends', label: 'Contract', title: 'When his contract ends', num: true, value: r => r.contractEnds },
 ];
 
+/**
+ * A national squad's columns: no contracts, wages or potential — a country pays nobody and
+ * develops nobody — but each man's club, and his caps, goals and ratings for the country.
+ */
+const NATION_COLUMNS: typeof COLUMNS = [
+  COLUMNS[0], COLUMNS[1],
+  { key: 'club', label: 'Club', title: 'The club he plays for', value: r => r.club ?? '' },
+  COLUMNS[2], COLUMNS[3],
+  { key: 'fit', label: 'Fit', title: 'Fitness', num: true, value: r => r.fitness },
+  { key: 'form', label: 'Form', title: 'Form over the last five', num: true, value: r => r.form },
+  { key: 'apps', label: 'Caps', title: 'Caps for the country', num: true, value: r => r.apps },
+  { key: 'goals', label: 'G', title: 'Goals for the country', num: true, value: r => r.goals },
+  { key: 'ast', label: 'A', title: 'Assists for the country', num: true, value: r => r.assists },
+  { key: 'rating', label: 'Rtg', title: 'Average rating for the country', num: true, value: r => r.rating },
+  { key: 'value', label: 'Value', title: 'Market value', num: true, value: r => r.value },
+];
+
 /** Columns that read best smallest first when you first sort by them. */
-const ASCENDING = new Set(['pos', 'name', 'age', 'ends', 'role']);
+const ASCENDING = new Set(['pos', 'name', 'age', 'ends', 'role', 'club']);
 
 /** The six sides of the radar, and the abilities each one averages. */
 const RADAR: [string, string[]][] = [
@@ -67,7 +84,7 @@ const RADAR: [string, string[]][] = [
       <!-- --------------------------------------------------- the shape of it -->
       <div class="strip">
         <div class="title">
-          <span class="label team">First team · {{ rows().length }} players</span>
+          <span class="label team">{{ nation() ? 'National squad' : 'First team' }} · {{ rows().length }} players</span>
           <h1>Squad</h1>
           <p>Avg level <b class="n">{{ averages().level }}</b> · age <b class="n">{{ averages().age }}</b>
              · value <b class="n">{{ money(averages().value) }}</b></p>
@@ -107,7 +124,7 @@ const RADAR: [string, string[]][] = [
             <table>
               <thead>
                 <tr>
-                  @for (c of cols; track c.key) {
+                  @for (c of cols(); track c.key) {
                     <th [class.num]="c.num" [class.on]="sort().key === c.key" [title]="c.title" (click)="sortBy(c.key)">{{ c.label }}{{ arrow(c.key) }}</th>
                   }
                 </tr>
@@ -122,10 +139,13 @@ const RADAR: [string, string[]][] = [
                       @if (p.unavailable) { <span class="flag out" [title]="reason(p.unavailable)">{{ reasonTag(p.unavailable) }}</span> }
                       @if (p.loan) { <span class="flag loan" [title]="p.loan">LOAN</span> }
                     </td>
+                    @if (nation()) { <td class="club">{{ p.club }}</td> }
                     <td class="num">{{ p.age }}</td>
                     <td class="num"><span class="ovr n" [class]="tier(p.level)">{{ p.level }}</span></td>
-                    <td class="num pot">{{ p.potential ?? '' }}</td>
-                    <td class="num" [class.up]="p.levelChange > 0" [class.down]="p.levelChange < 0">{{ p.levelChange > 0 ? '+' + p.levelChange : p.levelChange || '' }}</td>
+                    @if (!nation()) {
+                      <td class="num pot">{{ p.potential ?? '' }}</td>
+                      <td class="num" [class.up]="p.levelChange > 0" [class.down]="p.levelChange < 0">{{ p.levelChange > 0 ? '+' + p.levelChange : p.levelChange || '' }}</td>
+                    }
                     <td class="num" [style.color]="fitColour(p.fitness)">{{ p.fitness }}%</td>
                     <td class="num">{{ p.form.toFixed(1) }}</td>
                     <td class="num">{{ p.apps }}</td>
@@ -133,12 +153,14 @@ const RADAR: [string, string[]][] = [
                     <td class="num">{{ p.assists }}</td>
                     <td class="num">{{ p.rating?.toFixed(2) ?? '—' }}</td>
                     <td class="num">{{ money(p.value) }}</td>
-                    <td class="num">{{ money(p.wage) }}</td>
-                    <td class="role">{{ status(p.status) }}</td>
-                    <td class="num" [class.ends]="endingSoon(p)">{{ ends(p.contractEnds) }}</td>
+                    @if (!nation()) {
+                      <td class="num">{{ money(p.wage) }}</td>
+                      <td class="role">{{ status(p.status) }}</td>
+                      <td class="num" [class.ends]="endingSoon(p)">{{ ends(p.contractEnds) }}</td>
+                    }
                   </tr>
                 } @empty {
-                  <tr><td class="empty-state" [attr.colspan]="cols.length">Nobody in the squad.</td></tr>
+                  <tr><td class="empty-state" [attr.colspan]="cols().length">Nobody in the squad.</td></tr>
                 }
               </tbody>
             </table>
@@ -168,7 +190,9 @@ const RADAR: [string, string[]][] = [
                 <span class="pill" [class]="tier(p.level)"><b class="n">{{ p.level }}</b><small>OVR</small></span>
                 @if (p.potential) { <span class="pill pot"><b class="n">{{ p.potential }}</b><small>POT</small></span> }
                 <span class="spacer"></span>
-                @if (p.contract) { <span class="role"><small>Role</small><b>{{ status(p.contract.status) }}</b></span> }
+                @if (nation()) {
+                  <span class="role"><small>Club</small><b>{{ row()?.club ?? p.club ?? 'Free agent' }}</b></span>
+                } @else if (p.contract) { <span class="role"><small>Role</small><b>{{ status(p.contract.status) }}</b></span> }
               </div>
             </div>
 
@@ -208,7 +232,8 @@ const RADAR: [string, string[]][] = [
                 </div>
               </div>
 
-              @if (p.contract; as k) {
+              <!-- his contract is his club's business, and so is selling him: a country has neither -->
+              @if (!nation() && p.contract; as k) {
                 <div class="box contract">
                   <div class="box-head">
                     <span class="label">Contract</span>
@@ -223,6 +248,7 @@ const RADAR: [string, string[]][] = [
                 </div>
               }
 
+              @if (!nation()) {
               <div class="buttons">
                 <button class="btn-g" (click)="talk('renew')">Offer contract</button>
                 @if (listedAt(); as asking) {
@@ -234,6 +260,7 @@ const RADAR: [string, string[]][] = [
                 <button class="btn-g" (click)="talk('loan-out')">Loan out</button>
                 <button class="btn-g danger" (click)="release()">Release</button>
               </div>
+              }
             </div>
           } @else {
             <p class="empty-state">Choose a player from the list.</p>
@@ -301,6 +328,7 @@ const RADAR: [string, string[]][] = [
     td.down { color: var(--pink); }
     td.ends { color: var(--accent); font-weight: 700; }
     td.role { color: var(--muted); }
+    td.club { color: var(--muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ovr { display: inline-grid; place-items: center; min-width: 30px; height: 24px; border-radius: 7px; font-size: 14px; }
     .out-line { margin-top: 6px; display: inline-block; padding: 3px 10px; border-radius: 999px;
       background: var(--danger-soft); color: var(--danger); font: 600 11.5px var(--body-font); }
@@ -460,14 +488,16 @@ export class SquadPage extends CareerPage {
 
   // --------------------------------------------------------- the squad list
 
-  protected readonly cols = COLUMNS;
+  /** The country you manage on show: its call-ups, read like a club's squad (CareerState.side). */
+  protected readonly nation = computed(() => this.state.side() === 'nation');
+  protected readonly cols = computed(() => this.nation() ? NATION_COLUMNS : COLUMNS);
   /** The column the list is sorted by; by position, keeper first, until you pick another. */
   protected readonly sort = signal<{ key: string; desc: boolean }>({ key: 'pos', desc: false });
 
   protected readonly list = computed(() => {
     const { key, desc } = this.sort();
     const byPos = (a: SquadRow, b: SquadRow) => order(a.position) - order(b.position) || b.level - a.level;
-    const col = COLUMNS.find(c => c.key === key);
+    const col = this.cols().find(c => c.key === key);
     if (!col?.value) return [...this.rows()].sort((a, b) => (desc ? -1 : 1) * byPos(a, b));
     const get = col.value;
     return [...this.rows()].sort((a, b) => {
@@ -660,7 +690,11 @@ export class SquadPage extends CareerPage {
   }
 
   protected async load() {
-    const [rows, room] = await Promise.all([this.api.squad(), this.api.dressingRoom().catch(() => null)]);
+    const nation = this.nation();
+    const [rows, room] = await Promise.all([
+      nation ? this.api.squad(undefined, 'nation') : this.api.squad(),
+      nation ? Promise.resolve(null) : this.api.dressingRoom().catch(() => null),
+    ]);
     this.rows.set(rows);
     this.room.set(room);
     // the one you had; on opening, the man another screen sent you to (?player=, the dressing room)

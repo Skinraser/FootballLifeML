@@ -22,11 +22,15 @@ public sealed partial class CareerGame
 
     internal List<BodyStructure> Bodies()
     {
-        if (_bodies != null) return _bodies;
+        // a competition with a next format is read in the one being played (CareerGame.NextFormat);
+        // and read again on the first day that can change (CareerGame.NextFormat)
+        if (_bodies != null && (_formatsRecheck is not { } recheck || (Current is { } now && now.Date < recheck))) return _bodies;
         if (_structuresDir == null) return _bodies = [];
+        _formatsRecheck = null;
         var dir = Path.Combine(_structuresDir, "confederations");
-        return _bodies = Directory.Exists(dir) ? new BodyStore(dir).LoadAllShared().Select(f => f.Structure).ToList() : [];
+        return _bodies = Directory.Exists(dir) ? new BodyStore(dir).LoadAllShared().Select(f => WithFormats(f.Structure)).ToList() : [];
     }
+
 
     /// <summary>
     /// Every competition a confederation stages for clubs: its cups, and its super cup. A super
@@ -205,6 +209,9 @@ public sealed partial class CareerGame
                     rows.Add(new { edition, competition = competition.Id, stage = extra.Stage, club });
 
         Enter(rows);
+        // and a place in a competition still to be drawn whose club this one has just taken goes
+        // to the next club, rather than being lost (CareerGame.Places)
+        PassDownDisplaced(body, competition, edition);
     }
 
     /// <summary>The club that won a competition of a body in the edition before this one.</summary>
@@ -329,9 +336,9 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// The knockout stages whose field is settled before their first night: every stage that sends
-    /// clubs into one is a stage of the same competition, and all of them are played. A stage that
-    /// also takes clubs from another competition, or extra places a file names, waits for its
-    /// first night as before — what feeds it may still be being played elsewhere.
+    /// clubs into one is played — its own competition's, or this edition's round of another (the
+    /// losers of one cup dropping into the next). A stage that takes extra places a file names, or
+    /// holders of other trophies, waits for its first night as before.
     /// </summary>
     /// <param name="firstYear">The year a competition's file describes.</param>
     /// <param name="schedule">A competition's stages' days in an edition, given the edition and the file's year.</param>
@@ -363,12 +370,28 @@ public sealed partial class CareerGame
                         .Where(f => f.Stage.Out.Any(flow => !flow.Next && Target(body, stages, flow.To) is { } to
                                                             && to.Competition.Id == competition.Id && to.Stage.Id == stage.Id))
                         .ToList();
-                    if (feeders.Count == 0 || feeders.Any(f => f.Competition.Id != competition.Id)) continue;
-                    if (!feeders.All(f => StageDrawn(edition, competition.Id, f.Stage.Id) && StagePlayedOut(edition, competition.Id, f.Stage.Id)))
+                    if (feeders.Count == 0) continue;
+                    // a stage fed from another competition too — the Conference League's third
+                    // round takes the Europa League's second-round losers — is drawn as soon as
+                    // that one's round is over as well, as UEFA does, rather than on its own first
+                    // night with the round before it long finished. The feeding round has to be
+                    // this edition's: drawn, played out, and on its days before this stage's.
+                    if (!feeders.All(f => f.Competition.Id == competition.Id
+                            ? StageDrawn(edition, competition.Id, f.Stage.Id) && StagePlayedOut(edition, competition.Id, f.Stage.Id)
+                            : FedThisEdition(f.Competition, f.Stage, edition, dates[0])))
                         continue;
                     Draw(body, competition, stage, dates, edition);
                 }
             }
+        }
+
+        // a round of another competition that feeds this one: its edition is being played, it is
+        // drawn and played out, and its days in that edition all come before the stage it feeds
+        bool FedThisEdition(CompetitionDef other, StageDef round, int edition, DateOnly first)
+        {
+            if (!Cycle.Plays(other, edition) || firstYear(other) is not { } otherYear) return false;
+            if (!StageDrawn(edition, other.Id, round.Id) || !StagePlayedOut(edition, other.Id, round.Id)) return false;
+            return schedule(other, edition, otherYear).TryGetValue(round.Id, out var days) && days.Count > 0 && days[^1] < first;
         }
     }
 
@@ -511,11 +534,20 @@ public sealed partial class CareerGame
             {
                 "groups" => FirstGroupsOf(competition, stage, edition, pool) is { } fixedGroups
                     ? FixedGroupMatches(fixedGroups, stage, dates, rng)
-                    : GroupMatches(pool, stage, dates, rng, SmallGroupTeams(body, competition, stage, edition)),
-                "league_phase" => LeaguePhaseMatches(pool, stage, dates, rng),
+                    : GroupMatches(GroupSeeding(body, competition, stage, edition, pool), stage, dates, rng,
+                        SmallGroupTeams(body, competition, stage, edition), GroupApart(body, competition, stage)),
+                "league_phase" => stage.Draw == "pots"
+                    ? LeaguePhaseMatches(GroupSeeding(body, competition, stage, edition, pool), stage, dates, rng,
+                        AssociationOf(stage), stage.DrawRules.Contains("banned_pairs") ? BannedPair : null)
+                    : LeaguePhaseMatches(pool, stage, dates, rng),
                 "column_league" => ColumnLeagueMatches(body, competition, stage, edition, pool, dates, rng),
                 _ => KnockoutMatches(pool, stage, dates, rng, strengths, bye != null ? bracket : BracketOrder(body, competition, stage, edition, pool)),
             };
+            // each competition's days come from its own file, so a country in the World Cup's and
+            // its continent's qualifiers at once, or a club in two cups, can be given two matches on
+            // one day: those are moved to the nearest day both sides are free
+            matches = Spread(matches, BusyDays(matches, edition, competition.Id, stage.Id, tx),
+                Require().Date.AddDays(1), MoveDays(competition));
             _conn.Execute("""
                 INSERT INTO career_cont_match (edition, competition, stage, grp, matchday, tie, leg, date, home_club_id, away_club_id)
                 VALUES (@edition, @competition, @stage, @Group, @Matchday, @Tie, @Leg, @date, @Home, @Away)
@@ -525,6 +557,8 @@ public sealed partial class CareerGame
             }), tx);
         }
         tx.Commit();
+        // reaching the stage is paid for on the day it is drawn, a bye as much as a tie (CareerGame.ContinentalPrizes)
+        PayStageReached(body, competition, stage, edition, bye is { } got ? [.. pool, got] : pool);
         ScheduleYourNights(edition, competition.Id, stage.Id);
         if (bye is { } free) SendOn(body, competition, stage, edition, free, alone: pool.Count == 0);
         // a stage nobody reached, or one of a single club, sends its clubs straight on
@@ -552,6 +586,7 @@ public sealed partial class CareerGame
                 new { edition, competition = competition.Id, club });
             // won: it takes the general folder's version of itself for the next (CareerGame.StructureRefresh)
             _wonToday.Add(competition.Id);
+            PayWinner(competition, edition, club);
         }
     }
 
@@ -577,6 +612,139 @@ public sealed partial class CareerGame
     }
 
     public sealed record ContMatch(int Group, int Matchday, int Tie, int Leg, DateOnly Date, long Home, long Away);
+
+    /// <summary>The days apart a team's matches of different competitions have to be: two days' rest between them.</summary>
+    const int RestDays = 3;
+
+    /// <summary>
+    /// The days a match of a competition may be moved to: any for a country, whose windows have no
+    /// league around them; a European night for a club, whose weekends are its league's.
+    /// </summary>
+    static Func<DateOnly, bool> MoveDays(CompetitionDef competition) =>
+        competition.Kind == "national_team" ? _ => true : d => EuropeanNights.Contains(d.DayOfWeek);
+
+    /// <summary>The days the stage's teams already play other competitions' matches, or this one's other stages.</summary>
+    Dictionary<long, List<DateOnly>> BusyDays(List<ContMatch> matches, int edition, string competition, string stage,
+                                              SqliteTransaction? tx = null)
+    {
+        var teams = matches.SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        var busy = new Dictionary<long, List<DateOnly>>();
+        if (teams.Count == 0) return busy;
+        var from = Iso(matches.Min(m => m.Date).AddDays(-30));
+        var to = Iso(matches.Max(m => m.Date).AddDays(30));
+        foreach (var (date, home, away) in _conn.Query<(string, long, long)>("""
+                     SELECT date, home_club_id, away_club_id FROM career_cont_match
+                     WHERE date BETWEEN @from AND @to AND NOT (edition = @edition AND competition = @competition AND stage = @stage)
+                     """, new { from, to, edition, competition, stage }, tx))
+            foreach (var t in new[] { home, away })
+                if (teams.Contains(t))
+                    (busy.TryGetValue(t, out var l) ? l : busy[t] = []).Add(ParseDate(date)!.Value);
+        return busy;
+    }
+
+    /// <summary>
+    /// A stage's matches with no team playing twice too close together. A match keeps its day
+    /// unless one of its teams plays another competition within <see cref="RestDays"/> of it, or
+    /// this stage again that same day; then it goes to the nearest day, later first, that is free
+    /// for both — never before <paramref name="notBefore"/>, and a tie's later leg never before
+    /// its earlier one. The days a file sets for a stage itself may be closer than the rest (a
+    /// tournament can play every other day); a moved match keeps the full rest from everything. A
+    /// match with no free day within a fortnight keeps its own.
+    /// </summary>
+    public static List<ContMatch> Spread(List<ContMatch> matches, IReadOnlyDictionary<long, List<DateOnly>> busy,
+                                         DateOnly notBefore, Func<DateOnly, bool>? allowed = null, int reach = 14)
+    {
+        // every team's days so far: Strict for other competitions and moved matches, else the file's own day
+        var days = new Dictionary<long, List<(DateOnly Day, bool Strict)>>();
+        foreach (var (t, l) in busy) days[t] = l.Select(d => (d, true)).ToList();
+        var legs = new Dictionary<(int, int, long, long), DateOnly>();
+        var result = new List<ContMatch>(matches.Count);
+        foreach (var m in matches.OrderBy(m => m.Date).ThenBy(m => m.Leg).ThenBy(m => m.Matchday))
+        {
+            var tie = (m.Group, m.Tie, Math.Min(m.Home, m.Away), Math.Max(m.Home, m.Away));
+            DateOnly? after = m.Tie > 0 && legs.TryGetValue(tie, out var earlier) ? earlier : null;
+            var day = m.Date;
+            if (!Free(m.Home, day, false) || !Free(m.Away, day, false) || day <= after)
+            {
+                DateOnly? found = null;
+                for (var k = 1; k <= reach && found == null; k++)
+                    foreach (var d in new[] { m.Date.AddDays(k), m.Date.AddDays(-k) })
+                        if (d >= notBefore && (after == null || d > after) && (allowed == null || allowed(d))
+                            && Free(m.Home, d, true) && Free(m.Away, d, true))
+                        { found = d; break; }
+                if (found is { } f) day = f;
+            }
+            var moved = day != m.Date;
+            foreach (var t in new[] { m.Home, m.Away })
+                (days.TryGetValue(t, out var l) ? l : days[t] = []).Add((day, moved));
+            if (m.Tie > 0) legs[tie] = day;
+            result.Add(moved ? m with { Date = day } : m);
+        }
+        return result;
+
+        bool Free(long team, DateOnly d, bool moving)
+        {
+            if (!days.TryGetValue(team, out var l)) return true;
+            foreach (var (b, strict) in l)
+                if (Math.Abs(b.DayNumber - d.DayNumber) < (strict || moving ? RestDays : 1)) return false;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// Matches still to play that put a team on the pitch twice in one day — drawn by an older
+    /// build, before a stage looked at the others' days — moved apart the way a draw now does
+    /// (Spread). Each stage gives way only to the stages drawn before it, so the later one moves.
+    /// </summary>
+    internal void SpreadDrawnClashes()
+    {
+        var c = Current;
+        if (c == null) return;
+        var today = Iso(c.Date);
+        var clashing = _conn.Query<(long Edition, string Competition, string Stage, long First)>("""
+            SELECT b.edition, b.competition, b.stage, min(b.id) FROM career_cont_match a
+            JOIN career_cont_match b ON b.id > a.id AND b.date = a.date
+             AND (b.home_club_id IN (a.home_club_id, a.away_club_id) OR b.away_club_id IN (a.home_club_id, a.away_club_id))
+            WHERE a.date > @today AND b.home_goals IS NULL
+            GROUP BY b.edition, b.competition, b.stage ORDER BY min(b.id)
+            """, new { today }).ToList();
+        if (clashing.Count == 0) return;
+        var defs = ContinentalCompetitions().GroupBy(x => x.Competition.Id).ToDictionary(g => g.Key, g => g.First().Competition);
+        foreach (var (edition, competition, stage, _) in clashing)
+        {
+            var rows = _conn.Query<(long Id, long Grp, long Matchday, long Tie, long Leg, string Date, long Home, long Away)>("""
+                SELECT id, grp, matchday, tie, leg, date, home_club_id, away_club_id FROM career_cont_match
+                WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NULL AND date > @today
+                """, new { edition, competition, stage, today }).ToList();
+            if (rows.Count == 0) continue;
+            var matches = rows.Select(r => new ContMatch((int)r.Grp, (int)r.Matchday, (int)r.Tie, (int)r.Leg,
+                ParseDate(r.Date)!.Value, r.Home, r.Away)).ToList();
+            var teams = matches.SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+            // what stands in its way: the stages drawn before it, played or not, and its own matches already played
+            var first = rows.Min(r => r.Id);
+            var busy = new Dictionary<long, List<DateOnly>>();
+            foreach (var (date, home, away) in _conn.Query<(string, long, long)>("""
+                         SELECT date, home_club_id, away_club_id FROM career_cont_match
+                         WHERE CASE WHEN edition = @edition AND competition = @competition AND stage = @stage
+                                    THEN home_goals IS NOT NULL OR date <= @today ELSE id < @first END
+                         """, new { first, edition, competition, stage, today }))
+                foreach (var t in new[] { home, away })
+                    if (teams.Contains(t)) (busy.TryGetValue(t, out var l) ? l : busy[t] = []).Add(ParseDate(date)!.Value);
+            var spread = Spread(matches, busy, c.Date.AddDays(1), defs.TryGetValue(competition, out var def) ? MoveDays(def) : null);
+            // Spread keeps each match's teams, leg and round, so each is found again by them
+            var now = spread.ToDictionary(m => (m.Group, m.Matchday, m.Tie, m.Leg, m.Home, m.Away), m => m.Date);
+            using var tx = _conn.BeginTransaction();
+            foreach (var (r, m) in rows.Zip(matches))
+            {
+                if (!now.TryGetValue((m.Group, m.Matchday, m.Tie, m.Leg, m.Home, m.Away), out var d) || d == m.Date) continue;
+                _conn.Execute("UPDATE career_cont_match SET date = @date WHERE id = @id", new { date = Iso(d), id = r.Id }, tx);
+                // a match of a team of yours is on your fixture list as well
+                _conn.Execute("UPDATE fixture SET date = @date WHERE cont_match_id = @id AND home_goals IS NULL",
+                    new { date = Iso(d), id = r.Id }, tx);
+            }
+            tx.Commit();
+        }
+    }
 
     /// <summary>
     /// The order a knockout round takes its clubs in, when it follows another knockout of the same
@@ -645,43 +813,78 @@ public sealed partial class CareerGame
         return list;
     }
 
-    /// <summary>Groups: the clubs are spread over the groups, and each group plays itself home and away.</summary>
-    /// <summary>A group stage's draw, for tests: <paramref name="small"/> are the teams for the smaller groups.</summary>
-    public static List<ContMatch> GroupDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, IReadOnlySet<long>? small = null) =>
-        GroupMatches(pool, stage, dates, rng, small);
+    /// <summary>A group stage's draw, for tests: <paramref name="pool"/> is best seed first, and <paramref name="small"/> are the teams for the smaller groups.</summary>
+    public static List<ContMatch> GroupDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, IReadOnlySet<long>? small = null,
+                                            Func<long, List<long>, bool>? apart = null) =>
+        GroupMatches(pool, stage, dates, rng, small, apart);
 
-    static List<ContMatch> GroupMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng,
-                                        IReadOnlySet<long>? small = null)
+    /// <summary>
+    /// Groups, drawn from pots: <paramref name="seeded"/> is the field best first, and each pot is
+    /// the next as many teams as there are groups still to be given one, drawn one to a group —
+    /// so every group has one of the best, one of the next and so on, rather than one group of
+    /// the five weakest. The teams the file sends to the smaller groups (Euro qualifying's Nations
+    /// League quarter-finalists) are spread over those first, best apart. <paramref name="apart"/>
+    /// says when a team may not join a group as it stands (a second club of its association, a
+    /// second national team of its confederation); a pot no draw can keep apart is drawn without it.
+    /// </summary>
+    static List<ContMatch> GroupMatches(List<long> seeded, StageDef stage, List<DateOnly> dates, Random rng,
+                                        IReadOnlySet<long>? small = null, Func<long, List<long>, bool>? apart = null)
     {
-        var groups = Math.Max(1, Math.Min(stage.Groups ?? 1, pool.Count / 2));
-        var shuffled = pool.OrderBy(_ => rng.Next()).ToList();
+        var groups = Math.Max(1, Math.Min(stage.Groups ?? 1, seeded.Count / 2));
         var buckets = Enumerable.Range(0, groups).Select(_ => new List<long>()).ToList();
-        var big = pool.Count % groups;
+        var big = seeded.Count % groups;
+        var size = seeded.Count / groups;
         var meetings = Math.Max(1, stage.Meetings ?? 2);
+        int Room(int g) => size + (g < big ? 1 : 0);
+        var rest = seeded.ToList();
         if (small is { Count: > 0 } && big > 0)
         {
             // groups of two sizes, the bigger ones first: the teams the file names go in the
-            // smaller ones, spread one at a time, and the rest fill what is left
-            var size = pool.Count / groups;
-            int Room(int g) => size + (g < big ? 1 : 0);
-            var smallGroups = groups - big;
-            var next = 0;
-            foreach (var team in shuffled.Where(small.Contains))
+            // smaller ones, a pot at a time, so the best of them are in different groups
+            var named = seeded.Where(small.Contains).ToList();
+            var smallGroups = Enumerable.Range(big, groups - big).ToList();
+            for (var at = 0; at < named.Count; at += smallGroups.Count)
             {
-                var g = Enumerable.Range(0, smallGroups).Select(k => big + (next + k) % smallGroups)
-                    .Where(k => buckets[k].Count < Room(k)).DefaultIfEmpty(-1).First();
-                if (g < 0) break;
-                buckets[g].Add(team);
-                next = g - big + 1;
+                var open = smallGroups.Where(g => buckets[g].Count < Room(g)).ToList();
+                if (open.Count == 0) break;
+                DrawPot(named.Skip(at).Take(open.Count).ToList(), open);
             }
             var placed = buckets.SelectMany(b => b).ToHashSet();
-            var rest = shuffled.Where(t => !placed.Contains(t)).ToList();
-            var r = 0;
-            for (var g = 0; g < groups; g++)
-                while (buckets[g].Count < Room(g) && r < rest.Count) buckets[g].Add(rest[r++]);
+            rest = rest.Where(t => !placed.Contains(t)).ToList();
         }
-        else
-            for (var i = 0; i < shuffled.Count; i++) buckets[i % groups].Add(shuffled[i]);
+        // pot by pot: the groups with the fewest teams and room left each take one of the next best
+        while (rest.Count > 0)
+        {
+            var open = Enumerable.Range(0, groups).Where(g => buckets[g].Count < Room(g)).ToList();
+            if (open.Count == 0) break;
+            var fewest = open.Min(g => buckets[g].Count);
+            open = open.Where(g => buckets[g].Count == fewest).ToList();
+            var pot = rest.Take(open.Count).ToList();
+            rest = rest.Skip(pot.Count).ToList();
+            DrawPot(pot, open);
+        }
+
+        // One pot into as many groups: drawn at random, each team to a group none of whose teams
+        // it must be kept apart from; tried again where the draw ran itself into a corner, and
+        // drawn freely if it can't be done at all.
+        void DrawPot(List<long> pot, List<int> open)
+        {
+            for (var attempt = 0; attempt < 200; attempt++)
+            {
+                var free = open.OrderBy(_ => rng.Next()).ToList();
+                var into = new List<(long Team, int Group)>();
+                foreach (var team in pot.OrderBy(_ => rng.Next()))
+                {
+                    var g = free.FindIndex(k => apart == null || attempt == 199 || !apart(team, buckets[k]));
+                    if (g < 0) break;
+                    into.Add((team, free[g]));
+                    free.RemoveAt(g);
+                }
+                if (into.Count < pot.Count) continue;
+                foreach (var (team, g) in into) buckets[g].Add(team);
+                return;
+            }
+        }
         var most = buckets.Max(b => b.Count);
         var list = new List<ContMatch>();
         foreach (var (clubs, g) in buckets.Select((b, i) => (b, i)))
@@ -694,6 +897,13 @@ public sealed partial class CareerGame
                 var rounds = (clubs.Count % 2 == 0 ? clubs.Count - 1 : clubs.Count) * meetings;
                 days = dates.Skip(Math.Max(0, dates.Count - rounds)).ToList();
             }
+            // pot rivals: the other team of its pot twice, everybody else once (CareerGame.NextFormat)
+            if (stage.PotRivals)
+            {
+                foreach (var f in PotRivalMatches(clubs, rng, dates))
+                    list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
+                continue;
+            }
             // a round robin, so every club of the group plays once on each match day — counting a
             // match at a time would put several of a club's matches on the same day and leave it
             // with nothing on another
@@ -701,6 +911,86 @@ public sealed partial class CareerGame
                 list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
         }
         return list;
+    }
+
+    /// <summary>
+    /// A group stage's field, best seed first, for its pots: national teams by the ranking, clubs
+    /// by their association's rank and their place in it (<see cref="ColumnSeeding"/>), the holder
+    /// first where the file puts it in pot one.
+    /// </summary>
+    List<long> GroupSeeding(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, List<long> pool)
+    {
+        List<long> order;
+        if (competition.Kind == "national_team")
+        {
+            var rank = NationalTeamsOf(body).Select((t, i) => (t, i)).ToDictionary(x => x.t, x => x.i);
+            order = pool.OrderBy(t => rank.GetValueOrDefault(t, int.MaxValue)).ToList();
+        }
+        else
+        {
+            order = ColumnSeeding(body, competition, stage, edition, pool).Select(x => x.Club).ToList();
+            if (stage.DrawRules.Contains("holder_pot_one") && competition.Entry.Holders.Count > 0
+                && HolderOf(competition.Entry.Holders[0].Of, edition) is { } holder && order.Remove(holder))
+                order.Insert(0, holder);
+        }
+        // anybody the seeding missed goes last, strongest first
+        var missing = pool.Except(order).ToList();
+        if (missing.Count > 0)
+            order.AddRange(Strengths(missing).OrderByDescending(x => x.Value).Select(x => x.Key));
+        return order.Where(pool.Contains).ToList();
+    }
+
+    /// <summary>
+    /// The associations UEFA does not draw together, for political reasons, where a stage's draw
+    /// rules say banned_pairs. The body file has no list of its own (it notes them under verify),
+    /// so it is UEFA's long-standing one.
+    /// </summary>
+    static readonly HashSet<(string, string)> BannedPairs = new[]
+    {
+        ("RUS", "UKR"), ("KVX", "SRB"), ("KVX", "BIH"), ("KVX", "RUS"), ("ARM", "AZE"), ("GIB", "ESP"), ("BLR", "UKR"),
+    }.SelectMany(p => new[] { p, (p.Item2, p.Item1) }).ToHashSet();
+
+    static bool BannedPair(string a, string b) => BannedPairs.Contains((a, b));
+
+    /// <summary>A club's association, for a draw that keeps associations apart; null for a stage whose rules don't.</summary>
+    Func<long, string?>? AssociationOf(StageDef stage)
+    {
+        if (!stage.DrawRules.Any(r => r is "same_association_apart" or "same_association_apart_if_possible" or "max_two_per_association"))
+            return null;
+        var codes = ClubNations();
+        return club => codes.TryGetValue(club, out var code) ? code : null;
+    }
+
+    /// <summary>
+    /// Who may not join a group as it stands, by the stage's draw rules: a second club of one
+    /// association (same_association_apart, or a third with max_two_per_association), or a second
+    /// national team of one confederation (confederations_apart; UEFA's may have two, as at the
+    /// World Cup). Null when the stage keeps nobody apart.
+    /// </summary>
+    Func<long, List<long>, bool>? GroupApart(BodyStructure body, CompetitionDef competition, StageDef stage)
+    {
+        var rules = stage.DrawRules;
+        if (competition.Kind == "national_team")
+        {
+            if (!rules.Contains("confederations_apart")) return null;
+            var conf = _conn.Rows<(long Team, long Conf)>("""
+                SELECT c.id, coalesce(n.confederation, 0) FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.kind = @kind
+                """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation }).ToDictionary(x => x.Team, x => x.Conf);
+            var uefa = Array.IndexOf(FootballLifeModing.Domain.Schema.Schemas.Confederations, "UEFA");
+            return (team, group) =>
+            {
+                var mine = conf.GetValueOrDefault(team);
+                return mine > 0 && group.Count(o => conf.GetValueOrDefault(o) == mine) >= (mine == uefa ? 2 : 1);
+            };
+        }
+        var most = rules.Contains("same_association_apart") || rules.Contains("same_association_apart_if_possible") ? 1
+            : rules.Contains("max_two_per_association") ? 2 : 0;
+        var banned = rules.Contains("banned_pairs");
+        if (most == 0 && !banned) return null;
+        var codes = ClubNations();
+        return (team, group) => codes.GetValueOrDefault(team) is { } code
+                                && ((most > 0 && group.Count(o => codes.GetValueOrDefault(o) == code) >= most)
+                                    || (banned && group.Any(o => codes.GetValueOrDefault(o) is { } other && BannedPair(code, other))));
     }
 
     /// <summary>
@@ -822,20 +1112,266 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// A league phase: one table, in which each club plays a set number of the others, half of them
-    /// at home (UEFA's Swiss model). The opponents come from the first rounds of a round robin over
-    /// a shuffled field, so every club plays the same number of matches, nobody meets the same club
-    /// twice, and no club plays twice on a matchday. The draw is not by pot: a club's eight
-    /// opponents are simply eight of the field.
+    /// at home (UEFA's Swiss model). Drawn by pots where the file says so: <paramref name="seeded"/>
+    /// is the field best first, cut into the stage's pots, and each club meets the same number from
+    /// every pot — two of each of four in the Champions League, one of each of six in the
+    /// Conference League. <paramref name="country"/> keeps a club from meeting its own association
+    /// and from meeting more than two of any other, and <paramref name="banned"/> keeps apart the
+    /// associations that may not be drawn together. A field the pots don't divide (one short, as a
+    /// career's first editions can be) is drawn as before, from a round robin over the shuffled field.
     /// </summary>
-    public static List<ContMatch> LeaguePhaseDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng) =>
-        LeaguePhaseMatches(pool, stage, dates, rng);
+    public static List<ContMatch> LeaguePhaseDraw(List<long> seeded, StageDef stage, List<DateOnly> dates, Random rng,
+                                                  Func<long, string?>? country = null, Func<string, string, bool>? banned = null) =>
+        LeaguePhaseMatches(seeded, stage, dates, rng, country, banned);
 
-    static List<ContMatch> LeaguePhaseMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng)
+    static List<ContMatch> LeaguePhaseMatches(List<long> seeded, StageDef stage, List<DateOnly> dates, Random rng,
+                                              Func<long, string?>? country = null, Func<string, string, bool>? banned = null)
     {
-        var teams = pool.OrderBy(_ => rng.Next()).Select(c => (long?)c).ToList();
+        var want = Math.Clamp(stage.Matches ?? 6, 1, Math.Max(1, seeded.Count - 1));
+        var pots = stage.Pots ?? 0;
+        if (stage.Draw == "pots" && pots > 1 && seeded.Count % pots == 0 && want % pots == 0 && want % 2 == 0)
+            for (var attempt = 0; attempt < 20; attempt++)
+            {
+                if (PotOpponents(seeded, pots, want / pots, rng, country, banned) is not { } pairs) break;
+                if (InRounds(pairs, want, rng) is not { } rounds) continue;
+                var homes = HomeAndAway(pairs);
+                return rounds.SelectMany((round, r) => round.Select(e =>
+                {
+                    var (home, away) = homes.Contains((e.A, e.B)) ? (e.A, e.B) : (e.B, e.A);
+                    return new ContMatch(0, r + 1, 0, 1, dates[Math.Min(r, dates.Count - 1)], home, away);
+                })).ToList();
+            }
+        // a field the pots don't divide (a club short or over) is drawn the old way, from a round
+        // robin over a shuffled field, the shuffle then mended — two clubs change places in it when
+        // that breaks no more of the association rules — until it breaks none or time is up
+        var order = seeded.OrderBy(_ => rng.Next()).ToList();
+        var kept = ShuffledLeague(order, want, dates);
+        var keptScore = RuleScore(kept.Select(m => (m.Home, m.Away)).ToList(), country, banned);
+        for (var step = 0; step < 20000 && keptScore > 0; step++)
+        {
+            var (x, y) = (rng.Next(order.Count), rng.Next(order.Count));
+            if (x == y) continue;
+            (order[x], order[y]) = (order[y], order[x]);
+            var drawn = ShuffledLeague(order, want, dates);
+            var score = RuleScore(drawn.Select(m => (m.Home, m.Away)).ToList(), country, banned);
+            if (score <= keptScore) (kept, keptScore) = (drawn, score);
+            else (order[x], order[y]) = (order[y], order[x]);
+        }
+        return kept;
+    }
+
+    /// <summary>
+    /// Who meets whom: every club <paramref name="perPot"/> opponents from each pot, its own
+    /// included, none twice. Each pair of pots is joined in a ring (club x of one meets clubs x,
+    /// x+1, … of the other) and each pot in a ring of itself, over an order drawn afresh each try;
+    /// the try that breaks the fewest of the association rules is kept, the first that breaks none
+    /// at once. Null when the pots are too small for the number asked.
+    /// </summary>
+    static List<(long A, long B)>? PotOpponents(List<long> seeded, int pots, int perPot, Random rng,
+                                                Func<long, string?>? country, Func<string, string, bool>? banned)
+    {
+        var size = seeded.Count / pots;
+        // a club's opponents from its own pot: a ring of it, so the pot must hold that many others
+        if (perPot >= size || (perPot % 2 == 1 && size % 2 == 1)) return null;
+        List<(long, long)>? best = null;
+        var bestScore = int.MaxValue;
+        // a few fresh starts, each a random draw mended step by step: two clubs of a pot change
+        // places, or two pots' rings turn; a change is kept when it breaks no more of the rules than
+        // before, and now and then when it breaks one more, so the mending doesn't stall
+        for (var start = 0; start < 8 && bestScore > 0; start++)
+        {
+            var order = Enumerable.Range(0, pots)
+                .Select(p => seeded.Skip(p * size).Take(size).OrderBy(_ => rng.Next()).ToList()).ToList();
+            var shifts = new int[pots, pots];
+            for (var i = 0; i < pots; i++)
+                for (var j = i + 1; j < pots; j++) shifts[i, j] = rng.Next(size);
+
+            List<(long, long)> Build()
+            {
+                var pairs = new List<(long, long)>();
+                for (var i = 0; i < pots; i++)
+                {
+                    // its own pot: offsets 1, 2, … each give every club one more opponent either
+                    // side, and half way round gives one more where the number is odd
+                    for (var d = 1; d <= perPot / 2; d++)
+                        for (var x = 0; x < size; x++) pairs.Add((order[i][x], order[i][(x + d) % size]));
+                    if (perPot % 2 == 1)
+                        for (var x = 0; x < size / 2; x++) pairs.Add((order[i][x], order[i][x + size / 2]));
+                    // every pot after it: the next perPot clubs round the other pot's ring
+                    for (var j = i + 1; j < pots; j++)
+                        for (var x = 0; x < size; x++)
+                            for (var t = 0; t < perPot; t++) pairs.Add((order[i][x], order[j][(x + t + shifts[i, j]) % size]));
+                }
+                return pairs;
+            }
+
+            var current = Build();
+            var score = RuleScore(current, country, banned);
+            if (score < bestScore) (best, bestScore) = (current, score);
+            for (var step = 0; step < 15000 && bestScore > 0; step++)
+            {
+                var p = rng.Next(pots);
+                Action undo;
+                if (rng.Next(4) == 0 && pots > 1)
+                {
+                    var q = rng.Next(pots - 1);
+                    var (i, j) = p <= q ? (p, q + 1) : (q + 1, p);
+                    var was = shifts[i, j];
+                    shifts[i, j] = rng.Next(size);
+                    undo = () => shifts[i, j] = was;
+                }
+                else
+                {
+                    var (x, y) = (rng.Next(size), rng.Next(size));
+                    if (x == y) continue;
+                    (order[p][x], order[p][y]) = (order[p][y], order[p][x]);
+                    undo = () => (order[p][x], order[p][y]) = (order[p][y], order[p][x]);
+                }
+                var tried = Build();
+                var now = RuleScore(tried, country, banned);
+                if (now <= score || (now <= score + 1 && rng.Next(50) == 0))
+                {
+                    (current, score) = (tried, now);
+                    if (score < bestScore) (best, bestScore) = (current, score);
+                }
+                else undo();
+            }
+        }
+        return best;
+    }
+
+    /// <summary>How badly a draw breaks the association rules: a club against its own association or a banned one counts heavily, a third opponent of one association lightly.</summary>
+    static int RuleScore(List<(long A, long B)> pairs, Func<long, string?>? country, Func<string, string, bool>? banned)
+    {
+        if (country == null) return 0;
+        var score = 0;
+        var met = new Dictionary<(long, string), int>();
+        foreach (var (a, b) in pairs)
+        {
+            var (ca, cb) = (country(a), country(b));
+            if (ca == null || cb == null) continue;
+            if (ca == cb || banned?.Invoke(ca, cb) == true) score += 100;
+            met[(a, cb)] = met.GetValueOrDefault((a, cb)) + 1;
+            met[(b, ca)] = met.GetValueOrDefault((b, ca)) + 1;
+        }
+        return score + met.Values.Sum(n => Math.Max(0, n - 2));
+    }
+
+    /// <summary>
+    /// The matches laid out over the match days, every club once on each: an edge colouring of the
+    /// draw, each colour a match day, coloured one match at a time and mended by swapping two match
+    /// days along a chain where a match finds no day free for both its clubs. Null when it can't
+    /// be done in the days there are.
+    /// </summary>
+    static List<List<(long A, long B)>>? InRounds(List<(long A, long B)> pairs, int days, Random rng)
+    {
+        for (var attempt = 0; attempt < 100; attempt++)
+        {
+            // at[club][day]: who the club plays that day, if anybody
+            var at = new Dictionary<long, long?[]>();
+            long?[] Of(long club) => at.TryGetValue(club, out var d) ? d : at[club] = new long?[days];
+            var failed = false;
+
+            // the chain from `start` on day x, then y, x, …: its days swapped, unless it runs into
+            // `avoid`, whose free day x it would take
+            bool Swap(long start, long avoid, int x, int y)
+            {
+                var chain = new List<(long, long, int)>();
+                var cur = start;
+                var col = x;
+                while (Of(cur)[col] is { } next)
+                {
+                    if (next == avoid || chain.Count > pairs.Count) return false;
+                    chain.Add((cur, next, col));
+                    cur = next;
+                    col = col == x ? y : x;
+                }
+                if (cur == avoid) return false;
+                foreach (var (p, q, c) in chain) { Of(p)[c] = null; Of(q)[c] = null; }
+                foreach (var (p, q, c) in chain)
+                {
+                    var other = c == x ? y : x;
+                    Of(p)[other] = q;
+                    Of(q)[other] = p;
+                }
+                return Of(start)[x] == null && Of(avoid)[x] == null;
+            }
+            foreach (var (a, b) in pairs.OrderBy(_ => rng.Next()))
+            {
+                var da = Of(a);
+                var db = Of(b);
+                var both = Enumerable.Range(0, days).Where(d => da[d] == null && db[d] == null).ToList();
+                int day;
+                if (both.Count > 0) day = both[rng.Next(both.Count)];
+                else
+                {
+                    // no day free for both: swap two days along the chain of matches that starts at
+                    // one club, which frees a day there without touching the other — tried for every
+                    // pair of days free at one club or the other, from either end
+                    day = -1;
+                    var freeA = Enumerable.Range(0, days).Where(d => da[d] == null).ToList();
+                    var freeB = Enumerable.Range(0, days).Where(d => db[d] == null).ToList();
+                    foreach (var (from, to, x, y) in freeA.SelectMany(fa => freeB.Select(fb => (b, a, fa, fb)))
+                                 .Concat(freeB.SelectMany(fb => freeA.Select(fa => (a, b, fb, fa)))))
+                    {
+                        // `from` plays on day x and is free on y; `to` is free on x
+                        if (Swap(from, to, x, y)) { day = x; break; }
+                    }
+                    if (day < 0) { failed = true; break; }
+                }
+                da[day] = b;
+                db[day] = a;
+            }
+            if (failed) continue;
+            var rounds = Enumerable.Range(0, days).Select(_ => new List<(long, long)>()).ToList();
+            foreach (var (club, row) in at)
+                for (var d = 0; d < days; d++)
+                    if (row[d] is { } other && club < other) rounds[d].Add((club, other));
+            if (rounds.Sum(r => r.Count) == pairs.Count) return rounds;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Who is at home in each match: the draw walked round in circuits, each match oriented the
+    /// way the walk goes, so every club is at home in exactly half its matches.
+    /// </summary>
+    static HashSet<(long Home, long Away)> HomeAndAway(List<(long A, long B)> pairs)
+    {
+        var left = new Dictionary<long, List<(long To, int Edge)>>();
+        for (var i = 0; i < pairs.Count; i++)
+        {
+            var (a, b) = pairs[i];
+            (left.TryGetValue(a, out var la) ? la : left[a] = []).Add((b, i));
+            (left.TryGetValue(b, out var lb) ? lb : left[b] = []).Add((a, i));
+        }
+        var used = new bool[pairs.Count];
+        var homes = new HashSet<(long, long)>();
+        foreach (var start in left.Keys.ToList())
+        {
+            var cur = start;
+            while (true)
+            {
+                var list = left[cur];
+                while (list.Count > 0 && used[list[^1].Edge]) list.RemoveAt(list.Count - 1);
+                if (list.Count == 0) break;
+                var (to, edge) = list[^1];
+                list.RemoveAt(list.Count - 1);
+                used[edge] = true;
+                homes.Add((cur, to));
+                cur = to;
+            }
+        }
+        return homes;
+    }
+
+    /// <summary>The old league phase: the first rounds of a round robin over the field in the order given.</summary>
+    static List<ContMatch> ShuffledLeague(List<long> pool, int want, List<DateOnly> dates)
+    {
+        var teams = pool.Select(c => (long?)c).ToList();
         if (teams.Count % 2 == 1) teams.Add(null);          // a bye, for an odd field
         var n = teams.Count;
-        var want = Math.Clamp(stage.Matches ?? 6, 1, n - 1);
+        want = Math.Clamp(want, 1, n - 1);
         var homes = pool.ToDictionary(p => p, _ => 0);
         var list = new List<ContMatch>();
         for (var round = 0; round < want; round++)
@@ -936,8 +1472,8 @@ public sealed partial class CareerGame
             // yours is: before this they got nothing at all and your own club got all of it
             // (docs/economy.md). A country's qualifier pays nobody — it has no club books.
             var countries = NationsAmong(matches.SelectMany(m => new[] { m.Home, m.Away }).Distinct().ToList()).ToHashSet();
-            PayContinentalNights(matches.Where(m => !countries.Contains(m.Home) && !countries.Contains(m.Away))
-                .Select(m => (m.Competition, m.Home, m.Away)).ToList(), tx);
+            PayContinentalNights(matches.Zip(results).Where(x => !countries.Contains(x.First.Home) && !countries.Contains(x.First.Away))
+                .Select(x => (x.First.Id, x.First.Competition, x.First.Home, x.First.Away, x.Second.h, x.Second.a)).ToList(), tx);
             tx.Commit();
         }
         // a country's match is kept against its players too: a cap each, and what it took out of
@@ -1142,6 +1678,54 @@ public sealed partial class CareerGame
         return read.OrderBy(z => z.From).ThenBy(z => z.To).ToList();
     }
 
+    /// <summary>
+    /// The places of a group stage that are ranked against each other across the groups — the
+    /// best eight runners-up of Euro qualifying, a finals' best third-placed teams — as the draw
+    /// ranks them: on the same matches where the groups are not the same size (results against the
+    /// teams below the smallest group's size left out), then points, goal difference, goals. Each
+    /// team is told where its rank took it. One ranking per place; none for a stage of one table.
+    /// </summary>
+    internal List<ContRankingView> RankingsOf(CompetitionDef def, StageDef stage, int edition,
+                                             List<ContStandingRow> table, List<ContPlaceZone> zones)
+    {
+        var groups = table.Select(r => r.Group).Distinct().Count();
+        if (groups < 2) return [];
+        var sizes = table.GroupBy(r => r.Group).Select(g => g.Count()).ToList();
+        var smallest = sizes.Min();
+        var result = new List<ContRankingView>();
+        var competition = def.Id;
+        var rules = stage.Out.Select(f => (f.Who, f.Places, f.Best, f.Worst, f.SameMatches))
+            .Concat(def.Movements.Where(m => m.From == stage.Id).Select(m => (m.Who, m.Places, m.Best, m.Worst, SameMatches: false)));
+        var places = rules
+            .Where(f => f.Who == "places" && (f.Best != null || f.Worst != null) && f.Places.Count > 0)
+            .SelectMany(f => Enumerable.Range(f.Places[0], (f.Places.Count > 1 ? f.Places[^1] : f.Places[0]) - f.Places[0] + 1)
+                .Select(p => (Place: p, f.SameMatches)))
+            .GroupBy(x => x.Place).OrderBy(g => g.Key);
+        foreach (var place in places)
+        {
+            var same = place.Any(x => x.SameMatches) && sizes.Min() != sizes.Max();
+            var candidates = table.Where(r => r.Position == place.Key).ToList();
+            if (candidates.Count < 2) continue;
+            if (same) candidates = OnSameMatches(edition, competition, stage.Id, table, candidates);
+            var ranked = candidates.OrderByDescending(r => r.Points).ThenByDescending(r => r.GoalsFor - r.GoalsAgainst)
+                .ThenByDescending(r => r.GoalsFor).ThenBy(r => r.Club, StringComparer.OrdinalIgnoreCase).ToList();
+            // what each rank leads to: the zones for this place that take only the best or the worst
+            var here = zones.Where(z => place.Key >= z.From && place.Key <= z.To).ToList();
+            var plain = here.FirstOrDefault(z => z.Best == null && z.Worst == null);
+            var rows = ranked.Select((r, i) =>
+            {
+                var zone = here.FirstOrDefault(z => z.Best is { } b ? i < b : z.Worst is { } w && i >= ranked.Count - w) ?? plain;
+                return new ContRankedRow(i + 1, r.Group, r.ClubId, r.Club, r.Played, r.Won, r.Drawn, r.Lost, r.GoalsFor, r.GoalsAgainst,
+                    r.Points, zone?.Leads, zone?.Kind);
+            }).ToList();
+            var note = same
+                ? $"In the groups of more than {smallest}, results against the teams placed below {Ordinal(smallest)} don't count, so every team is ranked on the same matches."
+                : null;
+            result.Add(new ContRankingView(place.Key, $"Ranking of the {Ordinal(place.Key)}-placed teams", note, rows));
+        }
+        return result;
+    }
+
     /// <summary>The year a competition's own file is written for, however it is scheduled.</summary>
     static int? YearOf(CompetitionDef competition) =>
         competition.Kind == "national_team" ? TournamentYear(competition) : FirstYear(competition);
@@ -1172,6 +1756,8 @@ public sealed partial class CareerGame
     /// <summary>The clubs a finished stage sends on, to the stages its file names — of this competition or another.</summary>
     void Advance(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
     {
+        // what the stage pays the clubs it knocked out, or by final place (CareerGame.ContinentalPrizes)
+        PayStageDecided(competition, stage, edition);
         var stages = StagesOf(body);
         var rows = new List<object>();
         foreach (var flow in stage.Out)
@@ -1196,6 +1782,7 @@ public sealed partial class CareerGame
                 _conn.Execute("INSERT OR REPLACE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
                     new { edition, competition = competition.Id, club });
                 _wonToday.Add(competition.Id);
+                PayWinner(competition, edition, club);
             }
         }
         Enter(rows);
@@ -1294,7 +1881,7 @@ public sealed partial class CareerGame
             """, new { edition, competition, stage });
         return candidates.Select(r =>
         {
-            int points = 0, scored = 0, conceded = 0;
+            int points = 0, scored = 0, conceded = 0, won = 0, drawn = 0, lost = 0;
             foreach (var m in matches)
             {
                 if (m.Home != r.ClubId && m.Away != r.ClubId) continue;
@@ -1304,8 +1891,9 @@ public sealed partial class CareerGame
                 scored += f;
                 conceded += a;
                 points += f > a ? 3 : f == a ? 1 : 0;
+                if (f > a) won++; else if (f == a) drawn++; else lost++;
             }
-            return r with { Points = points, GoalsFor = scored, GoalsAgainst = conceded };
+            return r with { Points = points, GoalsFor = scored, GoalsAgainst = conceded, Played = won + drawn + lost, Won = won, Drawn = drawn, Lost = lost };
         }).ToList();
     }
 
@@ -1441,10 +2029,11 @@ public sealed partial class CareerGame
             var table = s.Kind is "groups" or "league_phase" or "column_league"
                 ? ContinentalStandings(edition, found.Competition.Id, s.Id)
                 : [];
+            var zones = ZonesOf(found.Body, found.Competition, s);
             return new ContStageView(s.Id, s.Name, s.Kind, dates.Count > 0 ? Iso(dates[0]) : null,
                 dates.Count > 1 ? Iso(dates[^1]) : null, s.Legs, s.Groups ?? 0,
                 matches.Select(m => m.View(names)).ToList(), table, board.Contains(s.Id),
-                ZonesOf(found.Body, found.Competition, s), s.Path);
+                zones, s.Path, RankingsOf(found.Competition, s, edition, table, zones));
         }).ToList();
 
         var winner = _conn.ExecuteScalar<long?>("SELECT club_id FROM career_cont_won WHERE edition = @edition AND competition = @competition",
@@ -1554,7 +2143,18 @@ public sealed record ContStageView(string Id, string Name, string Kind, string? 
                                    bool Bracketed = false, IReadOnlyList<ContPlaceZone>? Zones = null,
                                    // which way through a round split in two belongs to: UEFA's "champions",
                                    // "league" or "main" path; null for a round everybody plays
-                                   string? Path = null);
+                                   string? Path = null,
+                                   // one place of every group ranked against the others, where the
+                                   // stage sends only the best or the worst of it on (RankingsOf)
+                                   IReadOnlyList<ContRankingView>? Rankings = null);
+
+/// <param name="Place">The place in each group being ranked: 2 for the runners-up.</param>
+/// <param name="Note">How the ranking is counted, where it is not simply the group tables' points.</param>
+public sealed record ContRankingView(int Place, string Title, string? Note, IReadOnlyList<ContRankedRow> Rows);
+
+/// <param name="Leads">Where the rank took the team, as the table's zones say it; Kind is the zone's.</param>
+public sealed record ContRankedRow(int Rank, int Group, long ClubId, string Club, int Played, int Won, int Drawn, int Lost,
+                                   int GoalsFor, int GoalsAgainst, int Points, string? Leads, string? Kind);
 
 /// <summary>
 /// What a run of places in a table is worth: where those clubs go when the stage ends. It is the

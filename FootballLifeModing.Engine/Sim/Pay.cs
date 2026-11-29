@@ -23,11 +23,12 @@ public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0,
     /// The most one man is paid a week in a league, as a share of what its top clubs (the best-off
     /// quarter) take in a year. A league's pay scale is one number for everybody, and in a league
     /// with a few far better players than the rest it handed them nearly the world's going rate:
-    /// Georgian clubs paying €17–27k a week, more than Ukraine's best, out of €3–7m a year. The
-    /// real best-paid men of a small league earn a few hundred thousand a year; this is the
-    /// generous side of that, and it never touches a big league, whose top clubs earn hundreds of millions.
+    /// Georgian clubs paying €17–27k a week, more than Ukraine's best. In a small league the best-paid
+    /// man of a top club takes something like a tenth of what it turns over — a Georgian club of a
+    /// million euros a year pays its star a hundred-odd thousand — and it never touches a big league,
+    /// whose top clubs earn hundreds of millions.
     /// </summary>
-    public const double CapShare = 0.06;
+    public const double CapShare = 0.12;
 
     /// <summary>
     /// A wage held to the league's most, where it has one — except for a man worth what a
@@ -66,6 +67,31 @@ public readonly record struct Pay(double Scale, long Base = 0, long Typical = 0,
     /// <summary>A league's base, from the median wage of its clubs' first elevens.</summary>
     public static double LeagueBase(double elevenMedian) =>
         elevenMedian <= 0 ? 0 : Math.Min(AnchorBase * Math.Pow(elevenMedian / AnchorEleven, Curve), MostOfEleven * elevenMedian);
+
+    /// <summary>
+    /// The least a club's base can be, however poor its country's football: a professional in a
+    /// top flight is paid something like €100–150 a week at the very least, and a lower division
+    /// pays its men a little less. Everything else about the floor moves with the league's money —
+    /// a country's football brought down to what it really pays (CareerGame.Money) takes its floor
+    /// down with it — and without this a Georgian club paid its reserves €3 to €24 a week.
+    /// </summary>
+    public static double LeastBase(int tier) => tier <= 1 ? 150 : 100;
+
+    /// <summary>
+    /// <see cref="LeastBase"/> as far as the league can pay it: where paying it to every senior
+    /// man would take more than half of what its clubs may spend on wages, the league is not a
+    /// professional one, whatever its tier — a part-time lower division, a top flight of amateurs —
+    /// and its least comes down to what that half pays. Held to the full amount there, its clubs'
+    /// bills ran to five times their budgets and nobody could sign anybody.
+    /// </summary>
+    /// <param name="afford">What the league's clubs may spend on wages a week, together.</param>
+    /// <param name="seniors">How many senior men they pay.</param>
+    public static double AffordableLeast(int tier, double afford, double seniors)
+    {
+        var least = LeastBase(tier);
+        var need = least * seniors;
+        return afford <= 0 || need <= 0.5 * afford ? (afford <= 0 ? 0 : least) : least * 0.5 * afford / need;
+    }
 
     /// <summary>The least and most of its league's base a club's can be.</summary>
     public const double ClubLeast = 0.7, ClubMost = 1.4;

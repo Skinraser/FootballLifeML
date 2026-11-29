@@ -27,6 +27,51 @@ public class CalendarStopsTests
     }
 
     [Fact]
+    public void A_bid_left_unanswered_stops_the_calendar_again_on_its_last_day()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Test Manager", clubs[2], season: 2026, seed: 7);
+        var today = DateOnly.Parse(game.Info().Date!);
+        var player = game.SquadList().OrderByDescending(p => p.Level).First().Id;
+        var last = today.AddDays(5).ToString("yyyy-MM-dd");
+        db.Connection.Execute("""
+            INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires)
+            VALUES (@date, @player, @buyer, 1000000, 'pending', @last)
+            """, new { date = today.ToString("yyyy-MM-dd"), player, buyer = clubs[0], last });
+
+        // pressed on and on, it does not go past the last day without asking again
+        var r = RunUntil(game, clubs[2], x => string.CompareOrdinal(x.Date, last) >= 0 || (x.News ?? []).Any(m => m.Subject.StartsWith("Last day to answer")));
+        Assert.Equal(last, r.Date);
+        Assert.Contains(r.News ?? [], m => m.Subject.StartsWith("Last day to answer") && m.Importance == CareerGame.Importance.Alert);
+        // and the bid can still be answered that day
+        Assert.Equal("pending", db.Connection.ExecuteScalar<string>("SELECT status FROM transfer_offer WHERE player_id = @player", new { player }));
+    }
+
+    [Fact]
+    public void The_end_of_your_season_comes_with_its_card()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Test Manager", clubs[2], season: 2026, seed: 7);
+        // your matches are played on their own screen, as they are in the game, so the season
+        // ends on the last of them and is reported by the next Continue
+        var r = game.Continue();
+        for (var i = 0; i < 400 && r.Stopped != "season-end"; i++)
+        {
+            if (r.Stopped == "match" && game.NextToPlay(clubs[2]) is { } f) game.Simulate(f);
+            r = game.Continue();
+        }
+        Assert.Equal("season-end", r.Stopped);
+        // the screen puts what it stopped for in front of you: here, the season's own card
+        Assert.Contains(r.News ?? [], m => m.Subject.EndsWith("season is over", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void A_contract_running_out_stops_the_calendar_and_comes_back_as_a_warning()
     {
         var (tmp, db, clubs) = CareerTests.League();

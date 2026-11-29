@@ -31,7 +31,9 @@ public sealed partial class CareerGame
                              Dictionary<long, (long Potential, long Start)> Growth, Dictionary<long, StateRow> State, string Today, bool Yours,
                              Dictionary<long, string> Loans,
                              /// <summary>How wide a range the club's staff can put a potential in.</summary>
-                             int Spread);
+                             int Spread,
+                             /// <summary>What the club pays a man it never wrote a contract for, by his level and age (Uncontracted).</summary>
+                             Func<int, int, long> Unwritten);
 
     internal sealed record StateRow(long PlayerId, double Fitness, double Form, string? Injury, string? InjuredUntil, long Banned)
     {
@@ -65,8 +67,14 @@ public sealed partial class CareerGame
             .ToDictionary(l => l.Player, l => l.Club == clubId
                 ? $"On loan from {l.OwnerName}"
                 : $"On loan at {l.ClubName} until {l.Until}");
-        return new RowContext(SeasonStats(YourSeason(c), players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
-            TrainingRules.PotentialSpread(StaffAt(clubId)));
+        // a man with no contract is on what his place in the squad pays at this club's league, as
+        // its wage bill has him (Uncontracted) — not the world's rate for his value
+        var levels = _conn.Rows<long>("SELECT level FROM player WHERE club_id = @clubId AND youth = 0", new { clubId });
+        var scale = PayScale(clubId);
+        long Unwritten(int level, int age) =>
+            Contracts.Wage(Economy.Value(level, age), SquadStatus.Of(levels.Count(l => l > level), age), scale);
+        return new RowContext(SeasonStats(ClubSeason(clubId), players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
+            TrainingRules.PotentialSpread(StaffAt(clubId)), Unwritten);
     }
 
     static SquadRow SquadRowOf(SquadPlayer p, RowContext x, string? slot)
@@ -77,7 +85,7 @@ public sealed partial class CareerGame
         var hasGrowth = x.Growth.TryGetValue(p.Id, out var g);
         var st = x.State.GetValueOrDefault(p.Id);
         return new SquadRow(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position), p.Age, p.Level, value,
-            k?.Wage ?? Economy.Wage(value), s.Goals, s.Assists, slot, k?.Ends, k?.Status,
+            k?.Wage ?? x.Unwritten(p.Level, p.Age), s.Goals, s.Assists, slot, k?.Ends, k?.Status,
             x.Yours && hasGrowth ? Growth.Range((int)g.Potential, p.Level, x.Spread) : null, hasGrowth ? p.Level - (int)g.Start : 0,
             s.Apps, s.Minutes, s.Rating, s.Yellow, s.Red, (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(x.Today),
             x.Loans.GetValueOrDefault(p.Id));
@@ -168,7 +176,7 @@ public sealed partial class CareerGame
         var age = PlayerItem.AgeAt((string)row["birth_date"]!, c.Date);
         var level = Convert.ToInt32(_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id }));
         var value = Economy.Value(level, age, PotentialOf(id, level, age, clubId));
-        var stats = SeasonStats(YourSeason(c), [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
+        var stats = SeasonStats(ClubSeason(clubId), [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
         var st = _conn.Rows<StateRow>($"SELECT {StateColumns} FROM player_state s WHERE s.player_id = @id", new { id }).FirstOrDefault();
         // how well you know him decides what you are shown of him, and of nothing else: Level and
         // Value on this record stay TRUE, because the engine reads them to work out what a club
@@ -185,10 +193,18 @@ public sealed partial class CareerGame
         var shortlisted = _conn.ExecuteScalar<long>("SELECT count(*) FROM shortlist WHERE player_id = @id", new { id }) > 0;
         var growth = _conn.Rows<(long Potential, long Start, long Retired)>(
             "SELECT potential, season_start_level, retired FROM player_growth WHERE player_id = @id", new { id }).FirstOrDefault();
+        var reckon = Reckon(level, id, known);
+        var valueRead = ValueAsRead(id, level, reckon, age, clubId, (int)growth.Potential);
         var mine = MyClub(c);
         var yours = clubId == mine;
         var k = ContractOf(id);
         var contract = k == null ? null : new ContractView(k.Wage, k.Starts, k.Ends, k.ReleaseClause, k.Status);
+        // what he is paid now: his contract, or — for the many men the world never wrote one for —
+        // what his place in his squad pays at his club's league, as its wage bill has him. Reading
+        // the world's rate for his value instead showed a Georgian reserve on a Bundesliga wage, and
+        // told what he asks nothing of what he earns, so a man on a fortune elsewhere asked a small
+        // club for a pittance
+        var paid = k?.Wage ?? (clubId is { } his ? Uncontracted(id, his, c.Date) : Economy.Wage(value));
 
         long? asking = null;
         if (clubId is { } other && other != mine) asking = TransferRules.Answer(0, FeeValue(value, k?.Ends, c.Date), KeyPlayer(other, id, c.Date)).Asking;
@@ -200,14 +216,16 @@ public sealed partial class CareerGame
             // the place he would have with you; between jobs there is no squad to place him in
             List<SquadPlayer> with = mine is { } at ? Squad(at, c.Date) : [];
             var status = yours ? k?.Status ?? StatusIn(with, id, level, age) : StatusIn(with, id, level, age);
-            terms = new TermsView(Contracts.Demand(value, status, k?.Wage ?? 0, staying: yours, age, clubId == null ? MonthsFree(id, c.Date) : 0,
-                    star: age > 30 && level >= Contracts.StarStill && Contracts.Star(level, Peaks().GetValueOrDefault(id), age),
-                    // what your league pays, to stay or to come
-                    scale: mine is { } paying ? PayScale(paying) : 1.0),
+            var star = age > 30 && level >= Contracts.StarStill && Contracts.Star(level, Peaks().GetValueOrDefault(id), age);
+            var months = clubId == null ? MonthsFree(id, c.Date) : 0;
+            // what he is worth, and a little of what your league pays, to stay or to come
+            terms = new TermsView(mine is { } paying
+                    ? Asks(id, value, level, age, clubId == null ? 0 : paid, staying: yours, months, paying, c.Date, star)
+                    : Contracts.Demand(value, clubId == null ? 0 : paid, staying: yours, age, months, star, market: MarketOf(id, level), playing: PlayedShare(id, c.Date)),
                 Contracts.MaxYears(age), status, yours);
         }
         return new PlayerCard(id, (string)row["name"]!, Schemas.Positions[Convert.ToInt32(row["registered_position"])], age, (string)row["birth_date"]!, level,
-            clubId, db.NameOf("club", clubId), db.NameOf("nation", row["nation_id"] as long?), value, k?.Wage ?? Economy.Wage(value),
+            clubId, db.NameOf("club", clubId), db.NameOf("nation", row["nation_id"] as long?), value, paid,
             Convert.ToInt32(row["height"]), Schemas.Feet[Convert.ToInt32(row["stronger_foot"])], abilities, positions, skills,
             stats.Goals, stats.Assists, yours, shortlisted, asking, contract, terms,
             // what he might become: your own men always, and a man your scouts have watched enough
@@ -228,7 +246,20 @@ public sealed partial class CareerGame
                 : null,
             growth.Potential > 0 ? level - (int)growth.Start : 0, growth.Retired != 0, stats.Apps, stats.Minutes, stats.Rating,
             (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate),
-            ReadLevel(level, id, known), Reckon(level, id, known), known, Scouting.Word(known));
+            ReadLevel(level, id, known), reckon, known, Scouting.Word(known), valueRead);
+    }
+
+    /// <summary>
+    /// What he is worth as you see him: your guess at his level, and his ceiling misread by as
+    /// much as his level is. The search list and his card both read this, so a player is worth the
+    /// same in both places. The card once priced his true level and ceiling while the list priced
+    /// your guess without any ceiling, and a prospect read €550K in the list and €6M on his card.
+    /// The engine's own sums keep the true value (PlayerCard.Value).
+    /// </summary>
+    long ValueAsRead(long id, int level, int reckon, int age, long? clubId, int grownPotential)
+    {
+        var potential = grownPotential > 0 ? grownPotential : PotentialOf(id, level, age, clubId);
+        return Economy.Value(reckon, age, potential + reckon - level);
     }
 
     /// <summary>One of the club's three best players.</summary>
@@ -242,9 +273,9 @@ public sealed partial class CareerGame
         var c = Require();
         var shortlist = _conn.Rows<long>("SELECT player_id FROM shortlist").ToHashSet();
         return _conn.Rows<(long Id, string Name, long Position, string BirthDate, long Level, long? ClubId, string? Club,
-                           string? Nation, long? Competition, long? NationId, long? Continent)>("""
+                           string? Nation, long? Competition, long? NationId, long? Continent, long Potential)>("""
             SELECT p.id, p.name, p.registered_position, p.birth_date, p.level, p.club_id, cl.name, n.name,
-                   cl.competition_id, p.nation_id, n.confederation
+                   cl.competition_id, p.nation_id, n.confederation, coalesce(g.potential, 0)
             FROM player p LEFT JOIN club cl ON cl.id = p.club_id LEFT JOIN nation n ON n.id = p.nation_id
             LEFT JOIN player_growth g ON g.player_id = p.id
             WHERE (p.club_id IS NULL OR p.club_id <> @club) AND coalesce(g.retired, 0) = 0 AND p.youth = 0
@@ -266,7 +297,7 @@ public sealed partial class CareerGame
                 var known = KnowledgeOf(p.Id, p.ClubId, p.Competition, p.NationId, p.Continent, (int)p.Level);
                 var think = Reckon((int)p.Level, p.Id, known);
                 return new TransferTarget(p.Id, p.Name, Schemas.Positions[(int)p.Position], age, think, p.ClubId, p.Club, p.Nation,
-                    Economy.Value(think, age), shortlist.Contains(p.Id),
+                    ValueAsRead(p.Id, (int)p.Level, think, age, p.ClubId, (int)p.Potential), shortlist.Contains(p.Id),
                     ReadLevel((int)p.Level, p.Id, known), known, Scouting.Word(known));
             })
             .Where(t => (maxAge == null || t.Age <= maxAge) && (maxValue == null || t.Value <= maxValue)
@@ -280,7 +311,10 @@ public sealed partial class CareerGame
     public List<TransferTarget> Shortlist()
     {
         var ids = _conn.Rows<long>("SELECT player_id FROM shortlist ORDER BY added");
-        return ids.Select(id => Player(id)).Select(p => new TransferTarget(p.Id, p.Name, p.Position, p.Age, p.Level, p.ClubId, p.Club, p.Nation, p.Value, true)).ToList();
+        return ids.Select(id => Player(id))
+            // what you make of him, as the search has it: the true level and value are the engine's
+            .Select(p => new TransferTarget(p.Id, p.Name, p.Position, p.Age, p.Reckon, p.ClubId, p.Club, p.Nation, p.ValueRead, true,
+                p.LevelRead, p.Known, p.Word)).ToList();
     }
 
     public void SetShortlisted(long playerId, bool on)
@@ -316,7 +350,6 @@ public sealed partial class CareerGame
         if (fee > money.TransferBudget) throw new InvalidOperationException($"the fee is more than your transfer budget (€{Money(money.TransferBudget)})");
         if (money.WageBill + w > money.WageBudget)
             throw new InvalidOperationException($"a wage of €{Money(w)} a week would take you over your wage budget");
-
         // his club first, then him. A release clause is not a negotiation: it is a number his club
         // agreed to in writing, and meeting it ends the argument before it starts
         long asking = 0;
@@ -385,6 +418,15 @@ public sealed partial class CareerGame
             Send(c.Date, "transfer", $"{p.Name} turns you down", no, "player", playerId,
                 data: MoveCard("declined", playerId, p.ClubId, c.ClubId, c.Date, fee: fee, wage: w));
             return new OfferResult("declined", asking, no, terms, talk);
+        }
+        // the least your club pays a senior man (Sim.Pay): nobody signs beneath it, however long he
+        // has waited, and haggling can't take him there either
+        if (PayScale(c.ClubId).Floor(p.Value) is var least && w < least)
+        {
+            var lead = p.ClubId == null ? "" : $"{p.Club} accept €{Money(fee)}, but ";
+            return new OfferResult("terms", asking,
+                lead + $"{p.Name} will not sign for less than €{Money(least)} a week, the least your club pays a senior player.",
+                terms with { Wage = Math.Max(least, terms.Wage) }, talk);
         }
         // and now the man himself, who has a view of his own about the money
         if (WageTalk(playerId, p, w, staying: false, out var wageAnswer, out var wageWants, out var wageTalk) is { } said)

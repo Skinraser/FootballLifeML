@@ -69,27 +69,68 @@ public static class Contracts
     });
 
     /// <summary>
-    /// The wage he asks: what his value and place in the squad earn, and more than he has now
-    /// (a little more to stay, more to move) — the more so in his prime (<see cref="Prime"/>), when
-    /// he knows what he is worth to a club and that he will not be worth it for ever. Past it he
-    /// asks less on top: his value has fallen with his age, and so has what he can ask for.
+    /// The wage he asks: what he is worth, not the place a club has for him. It is his rating and
+    /// age (his value), priced at what men of his level are paid where they play (his market), only
+    /// partly at what the club he would sign for pays — and then how long he has been without a
+    /// club and how much he has been playing. On top, more than he has now (a little more to stay,
+    /// more to move), the more so in his prime (<see cref="Prime"/>), and less of it the less he
+    /// has played: a man stuck in the reserves is glad of the same money somewhere he will play.
+    ///
+    /// <para>
+    /// It used to be the club's going rate for the place he would have in its squad, at its own
+    /// league's scale. A man worth a first-team wage in Italy asked a Georgian club the Georgian
+    /// rate for a reserve — €15 a week for a 66-rated goalkeeper who would be its first choice —
+    /// because Georgia pays 3% of the world's rate and the squad's eighteen outfielders were all
+    /// rated above him.
+    /// </para>
     /// </summary>
     /// <param name="months">For a free agent, how long he has been without a club (<see cref="Unsigned"/>).</param>
     /// <param name="star">A man still at the top past his prime (<see cref="Star"/>): he does not take less to stay.</param>
-    /// <param name="scale">What the club he would sign for can afford (CareerGame.PayScale): the going rate there, not in the Premier League.</param>
-    public static long Demand(long value, string status, long currentWage, bool staying, int age, int months = 0, bool star = false,
-                              Pay? scale = null)
+    /// <param name="scale">What the club he would sign for pays (CareerGame.PayScale): its floor, its most, and its league's scale.</param>
+    /// <param name="market">What leagues pay men of his level, where they play (CareerGame.MarketScale); 0 when not known, and then the club's own.</param>
+    /// <param name="playing">How much he has been playing, 0–1 (CareerGame.PlayedShare).</param>
+    public static long Demand(long value, long currentWage, bool staying, int age, int months = 0, bool star = false,
+                              Pay? scale = null, double market = 0, double playing = 1)
     {
+        var pay = scale ?? Pay.Full;
+        var played = Math.Clamp(playing, 0, 1);
         // to stay, a man in his prime asks a rise on what he has; past it he knows he is not the
         // player he was and asks to keep the top of what a man of his age keeps (PastPrime). To
-        // move, he wants something for the upheaval, a little less of it as he gets older
+        // move, he wants something for the upheaval, a little less of it as he gets older. A man
+        // who has hardly played asks no rise at all
         var stay = age <= 30 ? 1.05 : age <= 32 ? 1.03 : PastPrime(age, star).Top;
         var move = age switch { <= 30 => 1.15, <= 32 => 1.08, _ => 1.03 };
-        var asks = Economy.Round(Math.Max(Wage(value, status, scale) * Prime(age), currentWage * (staying ? stay : move)) * Unsigned(months));
+        var rise = staying ? stay : move;
+        if (rise > 1) rise = 1 + (rise - 1) * played;
+        var worth = Economy.Wage(value) * Priced(market, pay.Scale) * Prime(age) * Bench(played);
+        var asks = Economy.Round(Math.Max(worth, currentWage * rise) * Unsigned(months));
+        // never under the least the club pays a senior man, however long he has waited
+        asks = Math.Max(asks, pay.Floor(value));
         // nobody in the league is paid more than its most, so a man already paid within it asks no
         // more than that; one paid more elsewhere still asks what he has, and a club there can't meet it
-        return scale is { Cap: > 0 } capped && currentWage <= capped.Cap ? capped.Capped(asks, value) : asks;
+        return pay.Cap > 0 && currentWage <= pay.Cap ? pay.Capped(asks, value) : asks;
     }
+
+    /// <summary>How much the club he would sign for weighs against his own market, going down a league and going up one.</summary>
+    public const double DownWeight = 0.3, UpWeight = 0.7;
+
+    /// <summary>
+    /// The scale his wage is priced at: his market, pulled towards the paying club's league — a
+    /// little when it pays less (he knows what he is worth, and a poorer league has to come some
+    /// way to him), most of the way when it pays more (he knows what they can afford).
+    /// </summary>
+    public static double Priced(double market, double club)
+    {
+        if (market <= 0 || club <= 0) return Math.Max(club, market) is > 0 and var any ? any : 1.0;
+        var w = club < market ? DownWeight : UpWeight;
+        return Math.Pow(market, 1 - w) * Math.Pow(club, w);
+    }
+
+    /// <summary>The least share of his worth a man who never plays asks; all of it for one who always does.</summary>
+    public const double BenchLeast = 0.7;
+
+    /// <summary>What playing this much leaves of his asking: a man in the reserves for a season asks less to get out.</summary>
+    public static double Bench(double playing) => BenchLeast + (1 - BenchLeast) * Math.Clamp(playing, 0, 1);
 
     /// <summary>
     /// The share of what he earns now that a man past his prime keeps on a new deal: a range, not a

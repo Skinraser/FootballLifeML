@@ -199,7 +199,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         using var tx = _conn.BeginTransaction();
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
-                                       "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place",
+                                       "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
                                        "career_international", "career_shape", "career_style", "career_nation_size", "career" })
@@ -347,7 +347,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         // and staff taken on at the old world-wide rates are paid as their club pays
         RepriceStaff();
+        // and a country's money brought down to what its football really pays, before the most any
+        // one man there is paid is read off its books
+        RescaleCountryMoney();
         CapContracts();
+        // and each European night paid before nights were kept by competition, written down
+        RecordPastNightsOnce();
+        // and nobody in a senior squad paid under the least a professional is (Pay.LeastBase)
+        FloorContractsOnce();
         // and sponsorship from before there were three slots is moved onto the three
         MoveToThreeSponsorSlots();
         // and a save from before managers were chosen to suit their squads gets them now
@@ -356,6 +363,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // a save an older build moved into its club's new division early belongs to the league it
         // is still playing; put it back before anything is shown
         RepairCareerLeague();
+        // and a country taken after its stage was drawn gets the matches it was left to the world
+        SyncCountryNights();
+        // and two matches one team was drawn on the same day, by a build before draws looked at each other's days
+        SpreadDrawnClashes();
         c = Require();
         var names = _conn.QuerySingle<(string Club, string Competition, string? Nation)>("""
             SELECT cl.name, co.name, n.name FROM club cl, competition co LEFT JOIN nation n ON n.id = co.nation_id
@@ -365,7 +376,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
         return new CareerInfo(true, c.ManagerName, c.ClubId, names.Club, c.CompetitionId, names.Competition, names.Nation, c.GameDate,
             YourSeasonLabel(c, YourSeason(c)), unread, SeasonCalendar.Window(c.Date), (int)c.BoardConfidence, SeasonOverForNow(c), position,
-            Managing(c), Arrives() is { } arrives ? Iso(arrives) : null);
+            Managing(c), Arrives() is { } arrives ? Iso(arrives) : null,
+            c.NationClubId, c.NationClubId is { } nation ? ClubName(nation) : null);
     }
 
     /// <summary>Contracts for a running career that has none, with wage budgets that fit them.</summary>
@@ -447,7 +459,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         if (Arrives() is { } arrive) return ToArrival(c, arrive, budget, until);
         // your season ended since the career last moved — your last match played on its own
         // screen — and that is the thing to show before another day goes by
-        if (SeasonToReport() is { } ended) return new ContinueResult(c.GameDate, "season-end", 0, ended);
+        // — with its message, so the screen puts the season's card in front of you as it does when
+        // the season ends in the middle of a run, not only a line at the bottom of the screen
+        if (SeasonToReport() is { } ended) return new ContinueResult(c.GameDate, "season-end", 0, ended, News: SeasonMessage());
         // The world's year turns on 1 July inside the day loop, without stopping (Days, TurnTheYear).
         // A career sitting on 30 June with its year written up begins the next here and goes on.
         if (YearOver(c))
@@ -464,19 +478,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         RepairOverrunningStagesOnce();
         // a match of yours that is due and not played — today's, or a cup tie drawn while the
         // career went by — is the next thing to happen, whatever else is in the calendar
-        var waiting = _conn.Rows<(long Id, string Home, string Away, string Date)>("""
-            SELECT f.id, h.name, a.name, f.date FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
-            WHERE f.season IN @s AND f.home_goals IS NULL AND f.date <= @date
-              AND (f.home_club_id IN @sides OR f.away_club_id IN @sides)
-            ORDER BY f.date, f.id
-            """, new { s = MySeasons(c), date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
-        if (waiting.Id != 0)
-            return new ContinueResult(waiting.Date, "match", 0, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it",
-                                      Fixture: waiting.Id);
-        // your country's match, which the world has left for you
-        if (NextInternational(c) is { } international && string.CompareOrdinal(international.Date, c.GameDate) <= 0)
-            return new ContinueResult(international.Date, "international", 0,
-                $"{international.Home} v {international.Away}: your country plays today");
+        if (MatchWaiting(0, []) is { } waiting) return waiting;
 
         // a league whose last regular match has just been played splits now, so the groups it
         // splits into are there to be found among what is left of the season
@@ -500,6 +502,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // appearing to have died. The calendar has no end of its own to stop at.
             var horizon = until ?? c.Date.AddYears(1);
             var world = Days(c.Date, horizon, budget ?? TimeSpan.FromSeconds(4));
+            if (MatchWaiting(world.Played, world.Raised) is { } drawn) return drawn;
             return WithSeasonEnd(Reached(Iso(world.Day), world.Played, world.Raised, $"{world.Played} matches played")
                 with { More = until != null && world.Raised.Count == 0 && !Due(Require(), world.Day) });
         }
@@ -512,10 +515,20 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // — so the career stops there too rather than running on past what you were told; or it
         // reached the day it was asked to stop at, and there is more of the same Continue to come
         if (upTo.Day < day)
+        {
+            // a tie of yours drawn on the day it is played — a cup round, a continental qualifier —
+            // stopped the days on its own day: that is your match day, and the stop opens it, with
+            // whatever else the day raised, rather than leaving it for one more Continue
+            if (MatchWaiting(upTo.Played, upTo.Raised) is { } drawn) return drawn;
             return WithSeasonEnd(Reached(Iso(upTo.Day), upTo.Played, upTo.Raised, $"{upTo.Played} matches played")
                 with { More = upTo.Raised.Count == 0 && upTo.Day == stopAt && !Due(Require(), upTo.Day) });
+        }
         // the days may have turned the world's year on the way
         c = Require();
+        // the match day's own news — a bid, the board, the press — is told with the day, as any
+        // other day's is: it used to be dropped here, so a stop on a match day said only how many
+        // matches were played and the board's or the press's question went by unseen
+        var beforePlay = LastMessage();
         var played = PlayDay(day, MyClub(c) ?? 0);
         // your own league's matches are played here rather than by the world's day, so the day it
         // finishes is settled here too — a league ends its season on its own last match day
@@ -528,10 +541,43 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
               AND (home_club_id IN @sides OR away_club_id IN @sides)
             ORDER BY date, id LIMIT 1
             """, new { next, sides = MySides(c) });
-        var result = new ContinueResult(next, mineToday != null ? "match" : "day", played,
-            mineToday != null ? "Match day: play your match in FL26, or simulate it" : $"{played} matches played",
-            Fixture: mineToday);
-        return mineToday != null ? result : WithSeasonEnd(result);
+        var raisedToday = upTo.Raised.Concat(RaisedSince(beforePlay)).DistinctBy(m => m.Id).ToList();
+        if (mineToday != null)
+        {
+            var news = Reached(next, played, raisedToday, "");
+            return new ContinueResult(next, "match", played, "Match day: play your match in FL26, or simulate it",
+                news.Alerts, Fixture: mineToday, News: news.News);
+        }
+        if (MatchWaiting(played, raisedToday) is { } international) return international;
+        // a day of your league without a match of yours — a club without you in it, a career
+        // between jobs still following its old league — is not a stop: the run goes on through it
+        return WithSeasonEnd(Reached(next, played, raisedToday, $"{played} matches played")
+            with { More = until != null && raisedToday.Count == 0 });
+    }
+
+    /// <summary>
+    /// A match of yours that is due and not played — today's, or a tie drawn on the day it is
+    /// played while the career went through it — or your country's, as the place the career stops,
+    /// carrying the news the days raised on the way. Null when nothing of yours is waiting.
+    /// </summary>
+    ContinueResult? MatchWaiting(int played, IReadOnlyList<MessageView> raised)
+    {
+        var c = Require();
+        var news = Reached(c.GameDate, played, raised, "");
+        var waiting = _conn.Rows<(long Id, string Home, string Away, string Date)>("""
+            SELECT f.id, h.name, a.name, f.date FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
+            WHERE f.season IN @s AND f.home_goals IS NULL AND f.date <= @date
+              AND (f.home_club_id IN @sides OR f.away_club_id IN @sides)
+            ORDER BY f.date, f.id
+            """, new { s = MySeasons(c), date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
+        if (waiting.Id != 0)
+            return new ContinueResult(waiting.Date, "match", played, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it",
+                                      news.Alerts, Fixture: waiting.Id, News: news.News);
+        // your country's match, which the world has left for you
+        if (NextInternational(c) is { } international && string.CompareOrdinal(international.Date, c.GameDate) <= 0)
+            return new ContinueResult(international.Date, "international", played,
+                $"{international.Home} v {international.Away}: your country plays today", news.Alerts, News: news.News);
+        return null;
     }
 
     /// <summary>
@@ -647,6 +693,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // and what the rest of the world did with its Saturday (docs/world-news.md)
             WorldNewsFor(d);
             ExpireOffers(d);
+            // and a bid or a loan request of yours on its last day is put to you again (CareerGame.AnswersDue)
+            RemindAnswersDue(d);
             Recover(d);
             // a scouting trip is days of the calendar, not a button: the men who are due back
             // report today (docs/scouting.md)
@@ -654,6 +702,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             if (d.DayOfWeek == DayOfWeek.Monday)
             {
                 PayWeekly();
+                // and where that leaves your own books, kept week by week for the finances screen
+                KeepFinanceWeek(d);
                 TrainingInjuries(d);
                 // and a week of being played, or not (docs/dressing-room.md)
                 SettleMorale(d);
@@ -661,9 +711,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 ReviewShapes(d, c.Season);
                 // and where the table leaves the supporters, read weekly like everything else
                 if (MyClub(c) is { } supported) FansAfterWeek(supported);
-                // and a reporter finds something to ask about, if the week has given him one
-                // (docs/press.md)
-                PressFor(d);
+                // and what you said that had to come true, then the week's questions: a reporter,
+                // the board, one of your players — whoever the week gave something to ask
+                // (docs/conversations.md)
+                JudgePledges(d);
+                ConversationsFor(d);
                 if (window != null)
                 {
                     // the clubs talk to the men whose deals are running down before anybody is
@@ -765,6 +817,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlayTiesDueOn(d);
         DrawAhead(d);
         played += PlayContinentalDay(d);
+        // a European run that outlived your season's write-up is judged the day it ends
+        JudgeLateObjectives(d);
         // and what the cup ties settled today pay (CareerGame.CupMoney)
         PayCupMoney();
         played += PlayNationalCupDay(d);
@@ -1050,6 +1104,13 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                    AND NOT EXISTS (SELECT 1 FROM career_job_offer j WHERE j.id = m.link_id AND j.status = 'open'))
         ORDER BY date, id
         """, new { alert = Importance.Alert });
+
+    /// <summary>The message that closed your latest season (CareerGame.YourSeason), when there is one.</summary>
+    List<MessageView> SeasonMessage() => Messages($"""
+        SELECT {MessageColumns} FROM message m
+        WHERE kind = 'board' AND json_extract(data, '$.card') = 'season'
+        ORDER BY date DESC, id DESC LIMIT 1
+        """);
 
     /// <summary>Marks warnings as seen, once the screen has shown them.</summary>
     public void MarkSeen(IReadOnlyList<long> ids)

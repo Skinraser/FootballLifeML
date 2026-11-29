@@ -27,6 +27,9 @@ public sealed partial class CareerGame
 
         /// <summary>That he will be let go in the next window.</summary>
         public const string Sell = "sell";
+
+        /// <summary>That he will be offered a new contract (docs/conversations.md).</summary>
+        public const string Contract = "contract";
     }
 
     public static class PromiseStatus
@@ -193,6 +196,9 @@ public sealed partial class CareerGame
             {
                 // gone is kept: he asked to go and he went, however he went
                 PromiseKinds.Sell => mine == null,
+                // a new contract signed since the day you said it, whatever its terms
+                PromiseKinds.Contract => mine != null
+                     && string.CompareOrdinal(ContractOf(mine.Id)?.Starts ?? "", promise.Made) >= 0,
                 // still here and playing as much as his standing asks
                 _ => mine != null
                      && shares.GetValueOrDefault(mine.Id) >= Morale.Expected(StatusOf(club, mine.Id, d)) * 0.8,

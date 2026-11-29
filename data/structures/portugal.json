@@ -1,6 +1,7 @@
 {
   "country": 228,
   "name": "Portugal",
+  "average_wage": 13000,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

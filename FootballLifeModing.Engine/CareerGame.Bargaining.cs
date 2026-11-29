@@ -482,7 +482,7 @@ public sealed partial class CareerGame
         if (squad.Count(q => q.Level >= xi - FirstTeamBelow) >= FullSquad) return null;
         var rng = Seeded.Rng(c.Seed, 31, t.Id);
         var status = StatusIn(squad, t.PlayerId, level, age);
-        var wage = Contracts.Demand(Economy.Value(level, age), status, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false, age, scale: PayScale(rival));
+        var wage = Asks(t.PlayerId, Economy.Value(level, age), level, age, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false, 0, rival, d);
         var name = PlayerName(t.PlayerId);
         Move(t.PlayerId, seller, rival, fee, wage, Contracts.Years(age, rng), status,
             Contracts.ReleaseClause(Economy.Value(level, age), rng), d);

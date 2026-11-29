@@ -1229,5 +1229,49 @@
    "edition": 2025,
    "club": "Aston Villa"
   }
- ]
+ ],
+ "prizes": {
+  "reach": {
+   "uel-q1": 175000,
+   "uel-q2": 175000,
+   "uel-q3-cp": 175000,
+   "uel-q3-mp": 175000,
+   "uel-po": 175000,
+   "uel-lp": 4310000,
+   "uel-kpo": 300000,
+   "uel-r16": 1750000,
+   "uel-qf": 2500000,
+   "uel-sf": 4200000,
+   "uel-final": 7000000
+  },
+  "out": {},
+  "win": 450000,
+  "draw": 150000,
+  "table": {
+   "share": 75000,
+   "bands": [
+    {
+     "places": [
+      1,
+      8
+     ],
+     "amount": 600000
+    },
+    {
+     "places": [
+      9,
+      16
+     ],
+     "amount": 300000
+    }
+   ]
+  },
+  "value": 297000,
+  "winner": 6000000,
+  "notes": [
+   "UEFA circular 48/2026: distribution to clubs, 2024-27 cycle, 2026/27 season",
+   "Qualifying rounds pay EUR 175k a round played",
+   "value: one share of the European (EUR 217k) and non-European (EUR 80k) parts together"
+  ]
+ }
 }

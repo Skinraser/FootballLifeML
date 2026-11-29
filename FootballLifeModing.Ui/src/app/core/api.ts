@@ -53,6 +53,8 @@ export class Api {
     form.append('file', file, file.name);
     return this.call(() => this.http.post<{ kind: string; id: number; name: string; bytes: number }>(`/api/badges/${kind}/${id}`, form));
   };
+  /** The ids of one kind that have a picture, so a list can be filtered by it. */
+  badgesHave = (kind: string) => this.get<number[]>(`/badges/have/${kind}`);
   removeBadge = (kind: string, id: number) =>
     this.call(() => this.http.delete<{ kind: string; id: number; removed: boolean }>(`/api/badges/${kind}/${id}`));
 

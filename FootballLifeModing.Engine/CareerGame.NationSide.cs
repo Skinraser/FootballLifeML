@@ -1,0 +1,134 @@
+using Dapper;
+using FootballLifeModing.Engine.Sim;
+using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Structures;
+using Microsoft.Data.Sqlite;
+
+namespace FootballLifeModing.Engine;
+
+// The country you manage, read the way your club is read. The screens show one team at a time —
+// the club or the country, switched in the bar — and the Season tab's fixtures, calendar and
+// competitions follow whichever is on show, so a national manager reads his qualifiers where he
+// reads his league rather than only on a page of his own.
+public sealed partial class CareerGame
+{
+    /// <summary>Kept clear of the cup ties' and the continental matches' ids, which are negative too.</summary>
+    const long FriendlyIds = 2_000_000_000;
+
+    /// <summary>A country's continental match that is not a row of <c>fixture</c>, kept clear of the clubs' (ContinentalFixtures).</summary>
+    const long CountryMatchIds = 1_000_000_000;
+
+    /// <summary>
+    /// Every match of the country you manage this season: its qualifiers and tournament games
+    /// (rows of <c>fixture</c>, played like your club's matches), the ones of them it played
+    /// before they were yours, and its friendlies, which live in their own table and are played
+    /// from the national team's screen. A country's season is the confederations' — July to June
+    /// — whatever its league's is. Empty when you manage no country.
+    /// </summary>
+    public List<FixtureView> NationFixtures()
+    {
+        EnsureWorldSeason();
+        var c = Require();
+        if (c.NationClubId is not { } team) return [];
+        var from = Iso(SeasonCalendar.Start(c.SeasonYear));
+        var own = YourCupFixtures(team).Select(f => f with { Yours = true }).ToList();
+        // the country's competitive matches nobody mirrored: the ones played before you took over
+        var names = NationalCompetitions().ToDictionary(x => x.Competition.Id, x => x.Competition);
+        var before = _conn.Rows<ContFixtureRow>("""
+                SELECT m.id AS Id, m.competition AS Competition, m.stage AS Stage, m.date AS Date,
+                       m.home_club_id AS HomeId, h.name AS Home, m.away_club_id AS AwayId, a.name AS Away,
+                       m.home_goals AS HomeGoals, m.away_goals AS AwayGoals, m.pens_home AS PensHome, m.pens_away AS PensAway
+                FROM career_cont_match m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
+                WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.date >= @from
+                  AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+                """, new { team, from })
+            .Where(m => names.ContainsKey(m.Competition))
+            .Select(m =>
+            {
+                var comp = names[m.Competition];
+                return new FixtureView(-(CountryMatchIds + m.Id), 0, m.Date, m.HomeId, m.Home, m.AwayId, m.Away,
+                    (int?)m.HomeGoals, (int?)m.AwayGoals, null, false, null, comp.Name, WorldCalendar.Continental,
+                    comp.Stages.FirstOrDefault(s => s.Id == m.Stage)?.Name ?? m.Stage, CupBadge.Kind, CupBadge.IdOf(comp.Id),
+                    (int?)m.PensHome, (int?)m.PensAway);
+            });
+        var friendlies = _conn.Rows<(long Id, string Date, string Kind, long HomeId, string Home, long AwayId, string Away,
+                long? HomeGoals, long? AwayGoals)>("""
+                SELECT m.id, m.date, m.kind, m.home_club_id, h.name, m.away_club_id, a.name, m.home_goals, m.away_goals
+                FROM career_international m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
+                WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.date >= @from
+                """, new { team, from })
+            .Select(m => new FixtureView(-(FriendlyIds + m.Id), 0, m.Date, m.HomeId, m.Home, m.AwayId, m.Away,
+                (int?)m.HomeGoals, (int?)m.AwayGoals, null, true, null,
+                m.Kind == Friendly ? "Friendly" : "International", "international", null));
+        return own.Concat(before).Concat(friendlies)
+            .Where(f => string.CompareOrdinal(f.Date, from) >= 0)
+            .OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList();
+    }
+
+    /// <summary>
+    /// The competitions the country you manage is in: the qualifying it is playing and the
+    /// tournaments it has reached. A tournament is kept by the edition it was drawn in, which is
+    /// not always this season's (a World Cup qualified for over two years is played in the summer
+    /// after), so an edition still being played is the country's whatever year it carries.
+    /// </summary>
+    List<MyCompetitionView> NationCompetitions(long team, int season)
+    {
+        var national = NationalCompetitions().ToList();
+        var ids = _conn.Rows<string>("""
+            SELECT competition FROM (
+                SELECT competition, edition FROM career_cont_entry WHERE club_id = @team AND edition = @season
+                UNION
+                SELECT competition, edition FROM career_cont_match
+                WHERE (home_club_id = @team OR away_club_id = @team) AND (edition = @season OR home_goals IS NULL))
+            GROUP BY competition ORDER BY max(edition) DESC, competition
+            """, new { team, season });
+        var mine = new List<MyCompetitionView>();
+        foreach (var id in ids)
+        {
+            var found = national.FirstOrDefault(x => x.Competition.Id == id);
+            if (found.Competition == null) continue;
+            mine.Add(new MyCompetitionView($"{found.Body.Id}/{found.Competition.Id}", found.Competition.Name,
+                "continental", CupBadge.Kind, CupBadge.IdOf(found.Competition.Id)));
+        }
+        return mine;
+    }
+
+    // ---- the country's matches being yours ----
+
+    /// <summary>
+    /// Puts every match the country you manage still has to play in a drawn stage on your list,
+    /// as the draw does for a country that was already yours (ScheduleYourNights). A country taken
+    /// between a draw and its matches would otherwise have them played by the world while you
+    /// watched. Matches already on the list are left alone, so it costs nothing to ask again.
+    /// </summary>
+    void SyncCountryNights()
+    {
+        var c = Current;
+        if (c?.NationClubId is not { } team) return;
+        // read first: this is asked on every read of the career, and a read that so much as tries
+        // to write is sent on to the writer, behind whatever the day loop is doing (World.Read)
+        if (_conn.ExecuteScalar<long>("""
+                SELECT count(*) FROM career_cont_match m
+                WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.home_goals IS NULL AND m.date >= @today
+                  AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+                """, new { team, today = c.GameDate }) == 0) return;
+        _conn.Execute("""
+            INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, cup_round, cont_match_id, leg)
+            SELECT @season, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
+            FROM career_cont_match m
+            WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.home_goals IS NULL AND m.date >= @today
+              AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+            """, new { season = c.Season, team, today = c.GameDate });
+    }
+
+    /// <summary>
+    /// Gives a country you no longer manage its unplayed matches back: they stop being rows of
+    /// your fixture list, so the world plays them on their day like anyone else's.
+    /// </summary>
+    void DropCountryNights(long team, SqliteTransaction tx) =>
+        _conn.Execute("""
+            DELETE FROM fixture
+            WHERE cont_match_id IS NOT NULL AND home_goals IS NULL AND (home_club_id = @team OR away_club_id = @team)
+              AND cont_match_id IN (SELECT id FROM career_cont_match WHERE home_goals IS NULL)
+            """, new { team }, tx);
+}

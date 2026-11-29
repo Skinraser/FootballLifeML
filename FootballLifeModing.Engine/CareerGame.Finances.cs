@@ -51,6 +51,15 @@ public sealed partial class CareerGame
         // more than they really earn, everything its clubs take is brought down together (PlanCountryMoney)
         PlanCountryMoney(books, tiers, pulls, nations, codes, topFlights);
         PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, Earned());
+        // and anybody under this season's floor is raised to it before the bills are added up
+        var raised = BelowFloors(at);
+        using (var raising = _conn.BeginTransaction())
+        {
+            RaiseToFloors(raised, raising);
+            raising.Commit();
+        }
+        foreach (var k in raised) contracts[k.Player] = k.Floor;
+        TellAboutRaises(raised);
         foreach (var (club, men) in natural)
         {
             var pay = PayScale(club);
@@ -115,9 +124,9 @@ public sealed partial class CareerGame
             // the league's money, so it is income like any other (ClubFinance.OwnerMoney)
             var backing = nations.GetValueOrDefault(competition) is { } owned
                 ? ClubFinance.Backing(codes.GetValueOrDefault(owned), topFlights.Contains(competition)) : 0;
-            var money = MoneyOf(club);
-            var football = ClubFinance.Of(w.Value, tier, pull).Scaled(money);
-            backing = Economy.Round(backing * Math.Min(1, money));
+            var countryMoney = MoneyOf(club);
+            var football = ClubFinance.Of(w.Value, tier, pull).Scaled(countryMoney);
+            backing = Economy.Round(backing * Math.Min(1, countryMoney));
             var income = football with
             {
                 Tv = Economy.Round(football.Tv * ClubFinance.TvShare(w.Value, meanRoot.GetValueOrDefault(competition))) + backing,
@@ -169,7 +178,7 @@ public sealed partial class CareerGame
         // what a European night pays is read from these books, which have just been rewritten,
         // and so is the most a league pays one man (LeagueWageCaps)
         ForgetContinentalFees();
-        _payScales = null;
+        _payScales = null; _marketScales = null;
     }
 
     /// <summary>
@@ -279,11 +288,13 @@ public sealed partial class CareerGame
         // your own European nights are mirrored into the fixture list, so they are paid here;
         // the world's are played out of career_cont_match and paid there (PlayContinentalMatches)
         var ids = matches.Select(m => m.FixtureId).ToList();
-        var nights = _conn.Rows<(string Competition, long Home, long Away)>("""
-            SELECT m.competition, f.home_club_id, f.away_club_id FROM fixture f
+        var scores = matches.ToDictionary(m => m.FixtureId, m => (m.Result.HomeGoals, m.Result.AwayGoals));
+        var nights = _conn.Rows<(long Fixture, long Match, string Competition, long Home, long Away)>("""
+            SELECT f.id, m.id, m.competition, f.home_club_id, f.away_club_id FROM fixture f
             JOIN career_cont_match m ON m.id = f.cont_match_id
             WHERE f.id IN @ids AND f.cont_match_id IS NOT NULL
-            """, new { ids }, tx);
+            """, new { ids }, tx)
+            .Select(n => (n.Match, n.Competition, n.Home, n.Away, scores[n.Fixture].HomeGoals, scores[n.Fixture].AwayGoals)).ToList();
         PayContinentalNights(nights, tx);
     }
 
@@ -295,19 +306,72 @@ public sealed partial class CareerGame
     /// so a Champions League night was worth twenty times more to Madrid than to the champions of
     /// Moldova playing them, when in life it is the same cheque (docs/economy.md).
     /// </summary>
-    internal void PayContinentalNights(IReadOnlyList<(string Competition, long Home, long Away)> nights,
+    internal void PayContinentalNights(IReadOnlyList<(long Match, string Competition, long Home, long Away, int HomeGoals, int AwayGoals)> nights,
                                        SqliteTransaction? tx = null)
     {
         if (nights.Count == 0) return;
+        // a competition that publishes its prize money pays by results and rounds instead
+        // (CareerGame.ContinentalPrizes); the rest pay the flat fee
+        var prized = PayMatchPrizes(nights, tx);
         var fees = ContinentalFees(tx);
-        foreach (var group in nights.GroupBy(n => n.Competition))
+        foreach (var group in nights.Where(n => !prized.Contains(n.Match)).GroupBy(n => n.Competition))
         {
             var fee = fees.GetValueOrDefault(group.Key);
             if (fee <= 0) continue;
-            _conn.Execute("""
-                UPDATE career_club SET balance = balance + @fee, in_tv = in_tv + @fee WHERE club_id IN @clubs
-                """, new { fee, clubs = group.SelectMany(n => new[] { n.Home, n.Away }).Distinct().ToList() }, tx);
+            // paid as a prize is, and kept the same way, so the books can say which competition
+            // the money came from as soon as it is paid (FinanceSeasons)
+            foreach (var n in group)
+            {
+                var edition = _conn.ExecuteScalar<int>("SELECT edition FROM career_cont_match WHERE id = @id", new { id = n.Match }, tx);
+                PayPrize(edition, group.Key, "night:" + n.Match, n.Home, fee, tx);
+                PayPrize(edition, group.Key, "night:" + n.Match, n.Away, fee, tx);
+            }
         }
+    }
+
+    /// <summary>
+    /// Before a European night's flat fee was kept by competition, it went into the club's
+    /// broadcasting money with nothing to say where from. Once a save, your club's past nights are
+    /// written down — the money itself was paid at the time and is not paid again — so its books
+    /// can show what each competition brought in. What they paid is read off the closed books: a
+    /// season's broadcasting money less the club's yearly deal is what its European nights earned,
+    /// shared over them. The fee worked out today would not do: it follows the clubs' books as they
+    /// are now, and said six Georgian nights of 2027 paid more than the club's whole broadcasting
+    /// income that year.
+    /// </summary>
+    const string NightsRecordedKey = "cont_nights_recorded", NightsRecordedVersion = "1";
+
+    internal void RecordPastNightsOnce()
+    {
+        if (db.GetMeta(NightsRecordedKey) == NightsRecordedVersion) return;
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE name = 'career_cont_prize'") == 0) return;
+        if (Current is { } c && MyClub(c) is { } club)
+        {
+            var deal = _conn.ExecuteScalar<long?>("SELECT tv_income FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+            var books = _conn.Rows<(long Season, long Tv)>("SELECT season, tv FROM career_club_finance WHERE club_id = @club", new { club })
+                .ToDictionary(x => (int)x.Season, x => x.Tv);
+            // your played nights in editions that kept no prize for you: they were paid flat
+            var nights = _conn.Rows<(long Match, int Edition, string Competition)>("""
+                SELECT m.id, m.edition, m.competition FROM career_cont_match m
+                WHERE m.home_goals IS NOT NULL AND (m.home_club_id = @club OR m.away_club_id = @club)
+                  AND NOT EXISTS (SELECT 1 FROM career_cont_prize p
+                                  WHERE p.edition = m.edition AND p.competition = m.competition AND p.club_id = @club)
+                """, new { club });
+            using var tx = _conn.BeginTransaction();
+            // an edition is booked to the season it starts in, as the books show it (FinanceSeasons)
+            foreach (var season in nights.GroupBy(n => n.Edition))
+            {
+                if (!books.TryGetValue(season.Key, out var tv) || tv - deal <= 0) continue;
+                var fee = (tv - deal) / season.Count();
+                foreach (var n in season)
+                    _conn.Execute("""
+                        INSERT OR IGNORE INTO career_cont_prize (edition, competition, what, club_id, amount)
+                        VALUES (@edition, @competition, @what, @club, @fee)
+                        """, new { edition = n.Edition, competition = n.Competition, what = "night:" + n.Match, club, fee }, tx);
+            }
+            tx.Commit();
+        }
+        db.SetMeta(NightsRecordedKey, NightsRecordedVersion);
     }
 
     Dictionary<string, long>? _continentalFees;
@@ -433,14 +497,127 @@ public sealed partial class CareerGame
         var c = Require();
         // a club's books are kept by the club, and between jobs you keep none
         if ((clubId ?? MyClub(c)) is not { } club) return [];
+        var label = SeasonLabelOf(club);
         return _conn.Rows<(long Season, long Gate, long Tv, long Commercial, long Prize, long In, long Wages, long Running, long Out, long Balance)>("""
             SELECT season, gate, tv, commercial, prize, transfers_in, wages, running, transfers_out, balance
             FROM career_club_finance WHERE club_id = @club ORDER BY season DESC
             """, new { club })
-            .Select(f => new SeasonFinanceView(SeasonCalendar.Label((int)f.Season),
+            .Select(f => new SeasonFinanceView(label((int)f.Season),
                 f.Gate + f.Tv + f.Commercial + f.Prize + f.In, f.Gate, f.Tv, f.Commercial, f.Prize, f.In,
                 f.Wages + f.Running + f.Out, f.Wages, f.Running, f.Out,
                 f.Gate + f.Tv + f.Commercial + f.Prize + f.In - f.Wages - f.Running - f.Out, f.Balance))
             .ToList();
+    }
+
+    /// <summary>
+    /// What a club calls its seasons: "2027" in a calendar-year league, "2026/27" elsewhere. The
+    /// books used to say "2026/27" for a Georgian club's 2026, which is the season it played.
+    /// </summary>
+    Func<int, string> SeasonLabelOf(long club) =>
+        _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @club", new { club }) is { } league
+            ? s => LeagueSeasonLabel(league, s)
+            : SeasonCalendar.Label;
+
+    /// <summary>
+    /// A club's books season by season, the one under way first, each with where its prize money
+    /// came from: the league's merit money for where it finished, each cup's rounds, and each
+    /// continental competition. The books keep only the season's total of prize money, so the
+    /// league's share is what is left of it once the cups' are taken off — every round of a cup is
+    /// recorded as it is paid (career_cup_paid), and the league pays once, when it is settled.
+    /// </summary>
+    public List<SeasonBooksView> FinanceSeasons(long? clubId = null)
+    {
+        var c = Require();
+        if ((clubId ?? MyClub(c)) is not { } club) return [];
+        var label = SeasonLabelOf(club);
+        var current = club == MyClub(c) ? YourSeason(c) : c.SeasonYear;
+        var closed = FinanceHistory(club);
+        var years = _conn.Rows<long>("SELECT season FROM career_club_finance WHERE club_id = @club ORDER BY season DESC", new { club })
+            .Select(y => (int)y).ToList();
+        var books = new List<SeasonBooksView>();
+
+        // the season under way: what the ledger has taken so far
+        var now = Finance(club).Season;
+        if (!years.Contains(current))
+            books.Add(Books(club, current, true, new SeasonFinanceView(label(current),
+                now.Gate + now.Tv + now.Commercial + now.Prize + now.TransfersIn, now.Gate, now.Tv, now.Commercial, now.Prize, now.TransfersIn,
+                now.Wages + now.Running + now.TransfersOut, now.Wages, now.Running, now.TransfersOut, now.Profit, Finance(club).Balance)));
+        for (var i = 0; i < years.Count; i++) books.Add(Books(club, years[i], false, closed[i]));
+        return books;
+    }
+
+    SeasonBooksView Books(long club, int season, bool current, SeasonFinanceView figures)
+    {
+        // each cup: the rounds it won, and so how far it went
+        var cupNames = WorldCups().GroupBy(w => w.Cup.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().Cup, StringComparer.Ordinal);
+        var cups = _conn.Rows<(string Cup, long Won, long Prize)>("""
+                SELECT t.cup, max(t.round_no), sum(p.prize) FROM career_cup_paid p JOIN career_cup_tie t ON t.id = p.tie_id
+                WHERE p.club_id = @club AND t.season = @season AND t.away_club_id IS NOT NULL
+                GROUP BY t.cup
+                """, new { club, season })
+            .Where(x => cupNames.ContainsKey(x.Cup) && cupNames[x.Cup].Kind == Domain.Structures.CupKinds.Knockout)
+            .Select(x =>
+            {
+                var cup = cupNames[x.Cup];
+                // the round after the last one it won is where it went out, or still is
+                var won = (int)x.Won;
+                var reached = won >= cup.Rounds.Count - 1 ? "Winners"
+                    : cup.Rounds[won + 1].Name is { Length: > 0 } next ? next : $"Round {won + 2}";
+                return new PrizeLineView(cup.Name, reached, x.Prize);
+            })
+            .Where(x => x.Amount > 0)
+            .OrderByDescending(x => x.Amount).ToList();
+
+        // each continental competition, by the edition that starts in this season
+        var continental = new List<PrizeLineView>();
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE name = 'career_cont_prize'") > 0)
+        {
+            var names = ContinentalCompetitions().GroupBy(x => x.Competition.Id, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.First().Competition.Name, StringComparer.Ordinal);
+            var stages = ContinentalCompetitions().SelectMany(x => x.Competition.Stages.Select(st => (x.Competition.Id, st.Id, st.Name)))
+                .GroupBy(x => (x.Item1, x.Item2)).ToDictionary(g => g.Key, g => g.First().Name);
+            continental = _conn.Rows<(string Competition, long Amount, long Won)>("""
+                    SELECT competition, sum(amount), max(what = 'winner') FROM career_cont_prize
+                    WHERE club_id = @club AND edition = @season GROUP BY competition
+                    """, new { club, season })
+                .Select(x =>
+                {
+                    // how far it went: the last stage it played in
+                    var last = _conn.ExecuteScalar<string?>("""
+                        SELECT stage FROM career_cont_match WHERE edition = @season AND competition = @competition
+                          AND (home_club_id = @club OR away_club_id = @club) ORDER BY date DESC, id DESC LIMIT 1
+                        """, new { season, competition = x.Competition, club });
+                    var reached = x.Won == 1 ? "Winners"
+                        : last != null && stages.TryGetValue((x.Competition, last), out var name) ? name : "";
+                    return new PrizeLineView(names.GetValueOrDefault(x.Competition, x.Competition), reached, x.Amount);
+                })
+                .OrderByDescending(x => x.Amount).ToList();
+        }
+
+        // the league: where it finished, and the merit money that left in the season's prize total
+        LeaguePrizeView? league = null;
+        if (!current && _conn.Rows<(long Competition, long Position, long Points)>("""
+                SELECT competition_id, position, points FROM career_season WHERE season = @season AND club_id = @club
+                """, new { season, club }).FirstOrDefault() is { Competition: > 0 } row)
+        {
+            var of = _conn.ExecuteScalar<long>("""
+                SELECT count(*) FROM (SELECT home_club_id FROM fixture WHERE competition_id = @competition AND season = @season
+                                      UNION SELECT away_club_id FROM fixture WHERE competition_id = @competition AND season = @season)
+                """, new { competition = row.Competition, season });
+            // what the league paid, as its own message says, for your seasons since the message
+            // carried the amount; before that, what the season's prize total leaves once the cups'
+            // rounds are taken off (a book rescaled since, CareerGame.Money, leaves that a little out)
+            var paid = Current is { } c && club == MyClub(c)
+                ? _conn.ExecuteScalar<long?>("""
+                    SELECT json_extract(data, '$.amount') FROM message
+                    WHERE json_extract(data, '$.card') = 'prize' AND date >= @from AND date < @to
+                    ORDER BY date DESC LIMIT 1
+                    """, new { from = Iso(YourSeasonOpens(c, season)), to = Iso(YourSeasonOpens(c, season + 1)) })
+                : null;
+            league = new LeaguePrizeView(db.NameOf("competition", row.Competition) ?? "", (int)row.Position, (int)of, (int)row.Points,
+                paid ?? Math.Max(0, figures.Prize - cups.Sum(x => x.Amount)));
+        }
+        return new SeasonBooksView(season, current, figures, league, cups, continental,
+            EarnedIn(club, season, figures.Gate, league, cups, continental));
     }
 }

@@ -54,10 +54,32 @@ public class WorldGrowthTests
     }
 
     [Fact]
+    public void A_european_night_shows_in_the_books_by_its_competition_as_soon_as_it_is_paid()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 11);
+        PlayTo(game, clubs[0], $"{Season}-10-01");
+        // a club that has played in Europe by now, and what it was paid for it, kept by competition
+        var played = db.Connection.Query<(long Club, long Amount)>("""
+            SELECT club_id, sum(amount) FROM career_cont_prize WHERE edition = @Season GROUP BY club_id ORDER BY 2 DESC LIMIT 1
+            """, new { Season }).Single();
+        Assert.True(played.Amount > 0);
+        var books = game.FinanceSeasons(played.Club).Single(b => b.Year == Season);
+        Assert.True(books.Current);
+        Assert.Equal(played.Amount, books.Continental.Sum(x => x.Amount));
+        Assert.All(books.Continental, x => Assert.False(string.IsNullOrEmpty(x.Reached)));
+    }
+
+    [Fact]
     public void A_club_with_a_long_list_of_reserves_still_buys_and_nobody_is_sold_on_at_once()
     {
-        // first the window as it is, to find a club abroad that buys in it
-        long buyer;
+        // first the window as it is, to find the clubs abroad that buy in it. The market in a world
+        // this small is a handful of deals, and which of a few clubs on two signings each comes out
+        // on top is down to the order they fell in — so each of the busiest is tried, not one
+        List<long> buyers;
         {
             var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
             using var _t = tmp;
@@ -66,12 +88,12 @@ public class WorldGrowthTests
             game.Start("Manager", clubs[0], seed: 11);
             db.Connection.Execute("UPDATE career_club SET transfer_budget = 500000000, wage_budget = 50000000");
             PlayTo(game, clubs[0], $"{Season}-09-01");
-            buyer = db.Connection.ExecuteScalar<long>("""
+            buyers = db.Connection.Query<long>("""
                 SELECT t.to_club_id FROM transfer t JOIN club c ON c.id = t.to_club_id
                 WHERE c.competition_id <> (SELECT competition_id FROM club WHERE id = @mine)
-                GROUP BY t.to_club_id ORDER BY count(*) DESC, t.to_club_id LIMIT 1
-                """, new { mine = clubs[0] });
-            Assert.NotEqual(0, buyer);
+                GROUP BY t.to_club_id ORDER BY count(*) DESC, t.to_club_id LIMIT 4
+                """, new { mine = clubs[0] }).ToList();
+            Assert.NotEmpty(buyers);
         }
         // then the same window with that club listed the way the source data lists the big ones:
         // its first team and forty youth and reserve players well below it
@@ -79,17 +101,20 @@ public class WorldGrowthTests
             var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
             using var _t = tmp;
             using var _d = db;
-            var nation = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @buyer", new { buyer });
             using (var tx = db.Connection.BeginTransaction())
             {
+                foreach (var buyer in buyers)
                 for (var i = 0; i < 40; i++)
                 {
                     var values = new Dictionary<string, object?>
                     {
-                        ["name"] = $"Reserve {i}", ["birth_date"] = "2008-03-01", ["nation_id"] = nation, ["club_id"] = buyer,
+                        ["name"] = $"Reserve {buyer}-{i}", ["birth_date"] = "2008-03-01",
+                        ["nation_id"] = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @buyer", new { buyer }, tx), ["club_id"] = buyer,
                         ["registered_position"] = (long)(i % 12 + 1), ["height"] = 180L, ["weight"] = 75L,
                     };
-                    foreach (var a in Schemas.Abilities) values[Schemas.ColumnOf(a)] = 45L;
+                    // well below any first team in this small world, whose elevens are in the fifties: a
+                    // reserve within twelve of the eleven counts as a first-teamer (FirstTeamBelow)
+                    foreach (var a in Schemas.Abilities) values[Schemas.ColumnOf(a)] = 40L;
                     db.Insert(Schemas.Player, values, tx);
                 }
                 tx.Commit();
@@ -97,12 +122,12 @@ public class WorldGrowthTests
             var game = new CareerGame(db, structures);
             game.Start("Manager", clubs[0], seed: 11);
             db.Connection.Execute("UPDATE career_club SET transfer_budget = 500000000, wage_budget = 50000000");
-            Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @buyer", new { buyer }) > 50);
+            Assert.All(buyers, buyer => Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @buyer", new { buyer }) > 50));
             PlayTo(game, clubs[0], $"{Season}-09-01");
 
             // a head count called a list like that full from the first day; its first team is not
-            Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM transfer WHERE to_club_id = @buyer", new { buyer }) > 0,
-                "the club with the long list signed nobody");
+            Assert.True(buyers.Any(buyer => db.Connection.ExecuteScalar<long>("SELECT count(*) FROM transfer WHERE to_club_id = @buyer", new { buyer }) > 0),
+                "none of the clubs with the long list signed anybody");
             // and nobody bought in the window was sold on again in it
             var twice = db.Connection.Query<string>("""
                 SELECT group_concat(t.date || ' ' || t.from_club_id || '>' || t.to_club_id || ' ' || t.fee, '; ')

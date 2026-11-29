@@ -1,6 +1,7 @@
 {
   "country": 193,
   "name": "Armenia",
+  "average_wage": 600,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

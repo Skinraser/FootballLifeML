@@ -1,6 +1,7 @@
 {
   "country": 303,
   "name": "Serbia",
+  "average_wage": 1850,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

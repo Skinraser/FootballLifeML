@@ -8,6 +8,7 @@ import { bigMoney, shortDay } from '../core/format';
 import { TransferClubDetail, TransferDeal, TransferLeagueDetail } from '../core/models';
 import { openCareerDialog } from './dialogs';
 import { PlayerCardView } from './player-card';
+import { TeamLink } from './team-link';
 
 /** What the Transfer Centre's popup shows: a deal, a league's window or a club's. */
 export type TransferView =
@@ -30,7 +31,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
  */
 @Component({
   selector: 'fl-transfer-detail',
-  imports: [Crest, MatDialogModule, NgTemplateOutlet, PlayerCardView],
+  imports: [Crest, MatDialogModule, NgTemplateOutlet, PlayerCardView, TeamLink],
   template: `
     <div class="bar">
       @if (stack().length > 1) { <button class="nav" (click)="back()">‹ Back</button> }
@@ -60,7 +61,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
             <div class="route">
               @if (d.from; as f) {
                 <button class="side" (click)="go({ kind: 'club', id: f.id, name: f.name })">
-                  <fl-crest kind="clubs" [id]="f.id" [name]="f.name" />
+                  <fl-crest kind="clubs" [id]="f.id" [flTeam]="f.id" [name]="f.name" />
                   <span><b>{{ f.name }}</b><small>{{ f.league ?? f.country }} · {{ f.country }}</small></span>
                 </button>
               } @else {
@@ -68,7 +69,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
               }
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
               <button class="side" (click)="go({ kind: 'club', id: d.to.id, name: d.to.name })">
-                <fl-crest kind="clubs" [id]="d.to.id" [name]="d.to.name" />
+                <fl-crest kind="clubs" [id]="d.to.id" [flTeam]="d.to.id" [name]="d.to.name" />
                 <span><b>{{ d.to.name }}</b><small>{{ d.to.league ?? d.to.country }} · {{ d.to.country }}</small></span>
               </button>
             </div>
@@ -98,7 +99,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
               <tbody>
                 @for (c of l.clubs; track c.club.id) {
                   <tr (click)="go({ kind: 'club', id: c.club.id, name: c.club.name })">
-                    <td><span class="cl"><fl-crest kind="clubs" [id]="c.club.id" [name]="c.club.name" />{{ c.club.name }}</span></td>
+                    <td><span class="cl"><fl-crest kind="clubs" [id]="c.club.id" [flTeam]="c.club.id" [name]="c.club.name" />{{ c.club.name }}</span></td>
                     <td class="r">{{ big(c.spent) }}</td><td class="r">{{ big(c.received) }}</td>
                     <td class="r net" [class.neg]="c.net < 0" [class.up]="c.net > 0">{{ signed(c.net) }}</td>
                     <td class="r">{{ c.in }}</td><td class="r">{{ c.out }}</td>
@@ -111,7 +112,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
         @case ('club') {
           @if (club(); as c) {
             <div class="ent-head">
-              <fl-crest kind="clubs" [id]="c.totals.club.id" [name]="c.totals.club.name" />
+              <fl-crest kind="clubs" [id]="c.totals.club.id" [flTeam]="c.totals.club.id" [name]="c.totals.club.name" />
               <div><h2>{{ c.totals.club.name }}</h2>
                 <span class="sub">
                   @if (c.totals.club.leagueId; as lid) {

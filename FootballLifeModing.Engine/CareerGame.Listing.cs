@@ -257,13 +257,13 @@ public sealed partial class CareerGame
             var suitors = new List<Suitor>();
             for (var i = FirstAtOrBelow(clubs, x.Level + below); i < clubs.Count && clubs[i].Strength >= lowest && suitors.Count < Suitors; i++)
                 if (clubs[i].Club != x.Club && clubs[i].Budget >= x.Asking
-                    && WageOffered(value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0, PayScale(clubs[i].Club)) <= clubs[i].Room)
+                    && WageOffered(x.Player, (int)x.Level, value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0, clubs[i].Club, d) <= clubs[i].Room)
                     suitors.Add(clubs[i]);
             if (suitors.Count == 0) continue;
             var buyer = suitors[rng.Next(suitors.Count)];
             var status = StatusAt(buyer);
             // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
-            var wage = WageOffered(value, status, x.Wage, buyer.Room, age, 0, PayScale(buyer.Club));
+            var wage = WageOffered(x.Player, (int)x.Level, value, status, x.Wage, buyer.Room, age, 0, buyer.Club, d);
             if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club, buyer.Club).Goes) continue;
             // a club that sold him itself lately wants a reason to have him back (BuyBackReason)
             var sold = _conn.Rows<(long Id, long? Level)>("""

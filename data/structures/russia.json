@@ -1,6 +1,7 @@
 {
   "country": 230,
   "name": "Russia",
+  "average_wage": 13500,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

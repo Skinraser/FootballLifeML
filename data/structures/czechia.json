@@ -1,6 +1,7 @@
 {
   "country": 202,
   "name": "Czechia",
+  "average_wage": 2150,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

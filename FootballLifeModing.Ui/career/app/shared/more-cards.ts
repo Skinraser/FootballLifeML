@@ -7,7 +7,8 @@ import { Crest } from '@ui/shared/crest';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money, shortDay } from '../core/format';
-import { CardClub, CardMood, JobOffer, Message, MessageCard, PressView } from '../core/models';
+import { CardClub, CardMood, ConversationView, JobOffer, Message, MessageCard } from '../core/models';
+import { Conversation } from './conversation';
 import { CARD_STYLES } from './card-styles';
 import { confirm } from './dialogs';
 
@@ -15,7 +16,7 @@ type Of<K extends MessageCard['card']> = Extract<MessageCard, { card: K }>;
 
 /** The kinds of card this component draws; message-card.ts draws the rest. */
 export const MORE_CARDS: string[] = [
-  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'scout', 'staff', 'prize', 'reputation',
+  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'talk', 'pledge', 'scout', 'staff', 'prize', 'reputation',
 ];
 
 const ordinal = (n: number) => {
@@ -66,7 +67,10 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
     case 'movement': return d.yours
       ? { lead: d.yours.up ? 'Up to' : 'Down to', strong: d.yours.to, down: !d.yours.up }
       : { lead: '', strong: `${d.countries.reduce((n, c) => n + c.moves.length, 0)}`, tail: 'clubs moved' };
-    case 'press': return d.answered ? { lead: 'You said', strong: d.answered } : { lead: '', strong: 'Your answer?' };
+    case 'press': return d.answered ? { lead: 'You said', strong: d.answered } : null;
+    case 'talk': return d.said ? { lead: 'You said', strong: d.said.length > 34 ? d.said.slice(0, 32) + '…' : d.said }
+      : { lead: d.from, strong: 'Your answer?' };
+    case 'pledge': return { lead: d.to === 'fans' ? 'The supporters' : 'The board', strong: d.kept ? 'Word kept' : 'Word broken', down: !d.kept };
     case 'scout': return d.competition
       ? { lead: '', strong: `${d.found}`, tail: 'players watched' }
       : { lead: d.players[0]?.player?.name ?? '', strong: d.players[0]?.reads ?? '' };
@@ -81,11 +85,12 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
  * The second half of the inbox's cards: awards, jobs, the dressing room, your own transfers,
  * lists of players, the board's objectives and the season's end, promotion, the press, scouting,
  * staff, prize money and reputation. Drawn inside fl-message-card, which owns the text under it.
- * A job offer, a player asking to leave and a press question are answered here while still open.
+ * A job offer, a player asking to leave and a question from the press, the board or a player are
+ * answered here while still open.
  */
 @Component({
   selector: 'fl-more-cards',
-  imports: [Crest, MatButtonModule, NgTemplateOutlet],
+  imports: [Conversation, Crest, MatButtonModule, NgTemplateOutlet],
   template: `
     @if (award(); as x) {
       <div class="panel-in gold-line">
@@ -306,27 +311,41 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
         <p class="h">“{{ x.question ?? '…' }}”</p>
       </div>
       @if (x.answered) {
-        <div class="panel-in">
-          <small class="caps">You said</small><b class="h sm">{{ x.answered }}</b>
-          <div class="effects">
-            <span>Fans <b>{{ x.fans }}</b></span><span>Squad <b>{{ x.squad }}</b></span><span>Board <b>{{ x.board }}</b></span>
-          </div>
-        </div>
-      } @else if (livePress()?.line === null) {
-        @let lp = livePress()!;
-        <div class="grid2">
-          @for (l of lp.lines; track l.line) {
-            <button class="answer" type="button" (click)="say(lp.id, l.line, l.title)">
-              <b class="h sm">{{ l.title }}</b>
-              <span class="effects"><span>Fans <b>{{ l.fans }}</b></span><span>Squad <b>{{ l.squad }}</b></span><span>Board <b>{{ l.board }}</b></span></span>
-            </button>
-          }
-        </div>
-      } @else if (livePress()?.line && livePress()!.line !== 'ignored') {
-        <div class="mc-note"><span>You answered: <b>{{ said(livePress()!) }}</b>.</span></div>
+        <div class="panel-in"><small class="caps">You said</small><b class="h sm">{{ x.answered }}</b>
+          @if (x.printed) { <small>{{ x.printed }}</small> }</div>
       } @else {
         <div class="mc-note"><span>This one has gone: the press stopped waiting for an answer.</span></div>
       }
+    }
+
+    <!-- a question from the press, the board or a player (docs/conversations.md) -->
+    @if (talk(); as x) {
+      @if (liveTalk(); as live) {
+        <fl-conversation [view]="live" (answered)="talked($event)" />
+      } @else {
+        <div class="quote">
+          <small class="caps">{{ x.from }}{{ x.about && x.who !== 'player' ? ' · ' + x.about : '' }}</small>
+          <p class="h">“{{ x.question }}”</p>
+        </div>
+        @if (x.said) {
+          <div class="panel-in">
+            <small class="caps">You said</small><b class="h sm">“{{ x.said }}”</b>
+            @if (x.printed && x.who === 'press') { <small>{{ x.printed }}</small> }
+          </div>
+          @if (x.reactions.length) { <ul class="reactions">@for (r of x.reactions; track $index) { <li>{{ r }}</li> }</ul> }
+          @if (x.pledge) { <div class="mc-note"><span>You are held to it: <b>{{ x.pledge }}</b></span></div> }
+        } @else if (talkGone()) {
+          <div class="mc-note"><span>This one has gone: they stopped waiting for an answer.</span></div>
+        }
+      }
+    }
+
+    @if (pledge(); as x) {
+      <div class="panel-in" [class.up-line]="x.kept" [class.down-line]="!x.kept">
+        <small class="caps">{{ x.kept ? 'Word kept' : 'Word broken' }} · {{ x.to === 'fans' ? 'the supporters' : 'the board' }}</small>
+        <b class="h sm">You said you would {{ x.detail }}.</b>
+      </div>
+      @if (x.reactions.length) { <ul class="reactions">@for (r of x.reactions; track $index) { <li>{{ r }}</li> }</ul> }
     }
 
     @if (scout(); as x) {
@@ -442,6 +461,7 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
     .answer:hover { border-color: var(--accent-line); background: var(--accent-soft); }
     .rep { display: flex; align-items: baseline; gap: 10px; } .rep b { font-size: 30px; }
     s { color: var(--faint); }
+    .reactions { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; }
   `],
 })
 export class MoreCards {
@@ -471,6 +491,8 @@ export class MoreCards {
   protected readonly season = this.pick('season');
   protected readonly movement = this.pick('movement');
   protected readonly press = this.pick('press');
+  protected readonly talk = this.pick('talk');
+  protected readonly pledge = this.pick('pledge');
   protected readonly scout = this.pick('scout');
   protected readonly staff = this.pick('staff');
   protected readonly prize = this.pick('prize');
@@ -479,7 +501,9 @@ export class MoreCards {
   /** The offer, the request or the question as it stands now: answered on the card only while still open. */
   protected readonly liveJob = signal<JobOffer | null>(null);
   private readonly liveRequest = signal<number | null>(null);
-  protected readonly livePress = signal<PressView | null>(null);
+  protected readonly liveTalk = signal<ConversationView | null>(null);
+  /** The question was looked up and is no longer open: answered somewhere else, or lapsed. */
+  protected readonly talkGone = signal(false);
   protected readonly actions = computed(() => this.liveJob() ? 'job' : this.liveRequest() ? 'request' : null);
 
   constructor() {
@@ -493,7 +517,8 @@ export class MoreCards {
   private async loadLive(d: MessageCard | null) {
     this.liveJob.set(null);
     this.liveRequest.set(null);
-    this.livePress.set(null);
+    this.liveTalk.set(null);
+    this.talkGone.set(false);
     if (d?.card === 'job' && d.offerId && (d.stage === 'approach' || d.stage === 'offered')) {
       const jobs = await this.api.jobs().catch(() => null);
       if (this.data() === d) this.liveJob.set(jobs?.talking.find(o => o.id === d.offerId && o.kind === 'approach') ?? null);
@@ -501,9 +526,12 @@ export class MoreCards {
       const id = d.players[0].player.id;
       const room = await this.api.dressingRoom().catch(() => null);
       if (this.data() === d) this.liveRequest.set(room?.players.some(p => p.id === id && p.asked) ? id : null);
-    } else if (d?.card === 'press' && !d.answered) {
-      const p = await this.api.press().catch(() => null);
-      if (this.data() === d) this.livePress.set(p && p.id === d.pressId ? p : null);
+    } else if (d?.card === 'talk' && !d.said) {
+      const t = await this.api.conversation(d.talkId).catch(() => null);
+      if (this.data() !== d) return;
+      // open: answered here; answered elsewhere: what came of it; lapsed: said so
+      if (t && (t.choices.length || t.said)) this.liveTalk.set(t);
+      else this.talkGone.set(true);
     }
   }
 
@@ -539,18 +567,13 @@ export class MoreCards {
     });
   }
 
-  protected async say(id: number, line: string, title: string) {
-    await this.notify.guard(async () => {
-      await this.api.say(id, line);
-      this.notify.info(`You said: ${title}`);
-      this.answered.emit();
-      await this.state.changed();
-    });
+  protected talked(done: ConversationView) {
+    this.liveTalk.set(done);
+    this.answered.emit();
   }
 
   // ---- small sums the templates need ----
 
-  protected said(p: PressView) { return p.lines.find(l => l.line === p.line)?.title ?? p.line; }
   protected jobStage(x: Of<'job'>) { return JOB_STAGES[x.stage]; }
   protected moveStage(x: Of<'move'>) { return MOVE_STAGES[x.stage]; }
   protected dressingStage(x: Of<'dressing'>) { return DRESSING_STAGES[x.stage]; }

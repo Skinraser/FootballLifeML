@@ -156,3 +156,39 @@ fixture list, and no country ever falling open — every one of those was real u
 
 The squad is yours to name while a window is open, up to 23 of the eligible players, and it is
 fixed once the country has played in that window. Name nobody and the selectors pick for you.
+
+### On the screens, the way the club is (2026-11-28)
+
+The country is shown the way the club is, not on a page of its own under the World tab. Holding
+both jobs, the row under the top bar carries a **club / country switch** on the Team and Season
+tabs (`CareerState.side`, remembered between sessions); holding only the country, the screens show
+it without asking. With the country on show:
+
+- the top bar names it, with its flag, and its next match;
+- **Team** mirrors the club's where a country has the same thing: **Squad** (the call-ups as a
+  list — club, caps, goals and ratings for the country, fitness and form; no wages, contracts or
+  selling) and **Tactics** (its own shape, XI and instructions, kept in `career_nation_tactics` and
+  `career_nation_lineup`, which its matches — simulated or watched — are played with), plus
+  **Call-ups**, where the squad is named. Staff, the academy, development and the dressing room
+  stay the club's. Between windows the squad is the side the selectors would pick today, so the XI
+  can be set before the squad is named; a player who is not called up is replaced by the best left;
+- **Fixtures** and **Calendar** read its qualifiers, tournament games and friendlies
+  (`CareerGame.NationFixtures`), July to June whatever your league's season is;
+- **Competition** opens on its first competition, and lists all of them in the row.
+
+The Competition row lists **every competition of the team on show** — the club's league, its
+domestic cups and its continental ones — and opens a continental one at `/competition/continental`,
+the confederation screen kept inside the Season tab. The European nights used to be reachable only
+from the World tab. A calendar-year league's season meets two continental editions (the one ending
+in its spring, the one starting in its summer), and both are listed.
+
+A country taken after a stage was drawn has that stage's remaining matches put on your list when
+the job is taken (and, for older saves, when the career is opened) — before, the world played them
+for you. Leaving a country hands its unplayed matches back to the world.
+
+Every match of yours — club or country — keeps both team sheets in full (`player_match`), whatever
+league it belongs to: the world's other matches keep only the lines where something happened
+(docs/match-detail.md), which left a national match's report with seven of your starters and one
+of the opponent's. Played through in a save (March 2029, South Africa): simulated and watched
+matches both start the XI set on the country's Tactics screen, and an instruction changed during a
+watched national match changes the country's instructions, not the club's.

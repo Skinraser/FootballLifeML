@@ -76,5 +76,18 @@
    "edition": 2026,
    "club": "Paris Saint-Germain"
   }
- ]
+ ],
+ "prizes": {
+  "reach": {
+   "usc-final": 4000000
+  },
+  "out": {},
+  "win": 0,
+  "draw": 0,
+  "value": 0,
+  "winner": 1000000,
+  "notes": [
+   "UEFA circular 48/2026: EUR 4m to each club, EUR 1m more to the winner"
+  ]
+ }
 }

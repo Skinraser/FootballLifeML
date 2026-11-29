@@ -1,8 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { day, ordinal, outcome, score } from '../core/format';
-import { Fixture, ManagerView } from '../core/models';
+import { Fixture, ManagerView, TrophiesView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 
 /** The five steps a reputation climbs, and where each begins. */
@@ -14,7 +14,7 @@ const STANDING = [
 /** You: your record, the seasons behind you, the matches just gone, and ending the career. */
 @Component({
   selector: 'fl-manager',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, RouterLink],
   template: `
     @if (m(); as m) {
       <div class="screen no-tabs manager">
@@ -103,7 +103,7 @@ const STANDING = [
 
             <div class="mgr-col">
               <section class="panel">
-                <span class="label">Trophy cabinet</span>
+                <div class="cab-head"><span class="label">Trophy cabinet</span><a routerLink="/manager/trophies">All trophies →</a></div>
                 <div class="cabinet">
                   @for (t of cabinet(m); track t.key) {
                     <div class="trophy" [class.won]="t.won">
@@ -197,6 +197,8 @@ const STANDING = [
     }
   `,
   styles: `
+    .cab-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .cab-head a { font-size: 12px; color: var(--accent); text-decoration: none; }
     /* ------------------------------------------- the career, in the canvas's three columns */
     .mgr-row { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) minmax(0, .9fr); gap: 18px; }
     .mgr-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -365,21 +367,20 @@ export class ManagerPage extends CareerPage {
   }
 
   /**
-   * The cabinet: a trophy for every season you won something, and the places you have finished.
-   * The career keeps no trophy list of its own, so what is shown is what the seasons say.
+   * The cabinet: the trophies you have won, newest first (CareerGame.Trophies), and empty shelves
+   * for the rest. The whole list, with your best in every competition, is on the Trophies tab.
    */
-  protected cabinet(m: ManagerView) {
-    const won = m.seasons.filter(s => s.position === 1)
-      .map(s => ({ key: s.competition || 'Champions', year: s.season, won: true, colour: '#F5B83D' }));
-    const up = m.seasons.filter(s => s.position === 2 || s.position === 3)
-      .map(s => ({ key: ordinal(s.position) + ' place', year: s.season, won: true, colour: '#B8C0CF' }));
-    const cabinet = [...won, ...up];
+  protected cabinet(_m: ManagerView) {
+    const colours: Record<string, string> = { league: '#F5B83D', cup: '#3DD9C1', continental: '#5AA9FF', international: '#8B7CFF' };
+    const cabinet = (this.honours()?.trophies ?? [])
+      .map(t => ({ key: t.competition, year: t.season, won: true, colour: colours[t.kind] ?? '#F5B83D' }));
     while (cabinet.length < 6) {
       cabinet.push({ key: cabinet.length < 3 ? 'Still to win' : 'Empty shelf', year: '—', won: false, colour: '#3A4458' });
     }
     return cabinet.slice(0, 6).map((t, i) => ({ ...t, key: t.key, year: t.year, id: i }));
   }
   protected readonly played = signal<Fixture[]>([]);
+  protected readonly honours = signal<TrophiesView | null>(null);
   protected readonly confirm = signal(false);
   protected readonly day = day;
   protected readonly ordinal = ordinal;
@@ -426,11 +427,13 @@ export class ManagerPage extends CareerPage {
 
   protected async load() {
     const club = this.state.info()?.clubId ?? null;
-    const [m, fixtures] = await Promise.all([
+    const [m, fixtures, honours] = await Promise.all([
       this.api.manager(),
       this.api.fixtures({ clubId: club ?? undefined, all: true }).catch(() => [] as Fixture[]),
+      this.api.trophies().catch(() => null),
     ]);
     this.m.set(m);
+    this.honours.set(honours);
     // `all` widens the answer to the whole competition, so the diary picks its own club back out
     this.played.set(club === null ? fixtures : fixtures.filter(f => f.homeId === club || f.awayId === club));
   }

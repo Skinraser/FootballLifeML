@@ -105,7 +105,7 @@ public sealed partial class CareerGame
         var made = 0;
         using var tx = _conn.BeginTransaction();
         var names = new NamePool(_conn, tx);
-        var templates = new TemplatePool(_conn, db, tx);
+        using var templates = new TemplatePool(db, tx);
         foreach (var (nation, count) in shortOf)
         {
             var rng = Seeded.Rng(c.Seed, 33, nation * 10_000 + d.Year);

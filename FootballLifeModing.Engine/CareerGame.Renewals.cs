@@ -98,12 +98,10 @@ public sealed partial class CareerGame
                     var status = Renewal.StatusOf(role, best.Contains(p.Id));
                     var who = Personality.Of(c.Seed, p.Id);
                     var expects = Renewal.Expects(p.Level, eleven, p.Age);
-                    var wants = expects >= 0.6 ? (best.Contains(p.Id) ? SquadStatus.Key : SquadStatus.Regular)
-                        : expects >= 0.35 ? SquadStatus.Rotation : p.Age <= 20 ? SquadStatus.Youth : SquadStatus.Backup;
                     var star = Contracts.Star(p.Level, peaks.GetValueOrDefault(p.Id), p.Age);
                     // what his league pays a man like him, not what the world's richest would (PayScale)
                     var scale = PayScale(club.Key);
-                    var demand = Renewal.Demand(who, value, wants, deal.Wage, p.Age, star, scale);
+                    var demand = Renewal.Demand(who, value, deal.Wage, p.Age, star, scale, MarketOf(p.Id, p.Level), PlayedShare(p.Id, d));
                     // what the club would pay a man in his place, and in his prime never less than he
                     // earns now: a club that wants to keep a man at his best does not open by cutting
                     // his pay; past it, it does (Renewal.Keeps). How far it goes towards what he asks

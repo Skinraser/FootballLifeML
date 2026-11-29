@@ -1,6 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
 import { PlaceMark, StandingRow } from '../core/models';
+import { TeamLink } from './team-link';
 
 /** What a place can lead to, in the order a row shows them and a zone takes its colour from. */
 const MOVES = ['promotion', 'playoff-up', 'playoff', 'playoff-down', 'relegation', 'group'];
@@ -36,7 +37,7 @@ interface Line { row: StandingRow; nth: number; zones: Zone[]; main: Zone | null
  */
 @Component({
   selector: 'fl-standings',
-  imports: [Crest],
+  imports: [Crest, TeamLink],
   template: `
     <div class="wrap">
       <table>
@@ -60,8 +61,8 @@ interface Line { row: StandingRow; nth: number; zones: Zone[]; main: Zone | null
                 [style.--zone]="l.main?.colour ?? null" (click)="open.emit(l.row.clubId)">
               <td class="pos"><span class="num">{{ l.nth }}</span></td>
               <td class="club"><span class="club-in">
-                <fl-crest kind="clubs" [id]="l.row.clubId" [name]="l.row.club" />
-                <span class="name" [title]="l.row.club">{{ l.row.club }}</span>
+                <fl-crest kind="clubs" [id]="l.row.clubId" [flTeam]="l.row.clubId" [name]="l.row.club" />
+                <span class="name" [title]="l.row.club" [flTeam]="l.row.clubId">{{ l.row.club }}</span>
               </span></td>
               <td>{{ l.row.played }}</td>
               <td class="soft">{{ l.row.won }}</td><td class="soft">{{ l.row.drawn }}</td><td class="soft">{{ l.row.lost }}</td>

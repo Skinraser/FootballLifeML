@@ -193,6 +193,8 @@ public sealed partial class CareerGame
         if (_wonToday.Count == 0) return;
         var won = _wonToday.Distinct().ToList();
         _wonToday.Clear();
+        // an edition over may be the last of a format: the next is read from now (CareerGame.NextFormat)
+        if (Bodies().Any(b => b.Competitions.Any(c => c.Next != null && won.Contains(c.Id)))) ForgetStructures();
         if (!Refreshing) return;
         foreach (var competition in won)
             if (BodyFolderOf(competition) is { } folder) RefreshBody(folder, day.AddDays(1), competition);

@@ -92,7 +92,11 @@ static class CareerEndpoints
         g.MapGet("/alerts", (World w) => Get(w, c => c.Alerts()));
         g.MapPost("/alerts/seen", (World w, SeenRequest r) => Quiet(w, c => { c.MarkSeen(r.Ids ?? []); return true; }));
 
-        g.MapGet("/squad", (World w, long? clubId) => Get(w, c => c.SquadList(clubId)));
+        // side=nation: the country you manage, its call-ups as a squad (CareerGame.NationTactics)
+        g.MapGet("/squad", (World w, long? clubId, string? side) =>
+            Get(w, c => side == "nation" ? c.NationSquadList() : c.SquadList(clubId)));
+        // any club of the world: its name, league place, squad and money (CareerGame.Team)
+        g.MapGet("/teams/{id:long}", (World w, long id) => Get(w, c => c.Team(id)));
         g.MapGet("/players/{id:long}", (World w, long id) => Get(w, c => c.Player(id)));
         g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
@@ -100,10 +104,14 @@ static class CareerEndpoints
         // he signs, he names a figure of his own, or he walks out (docs/negotiation.md)
         g.MapPost("/players/{id:long}/talk", (World w, long id, RenewRequest r) => Run(w, c => c.Talk(id, r.Wage, r.Years)));
 
-        g.MapGet("/tactics", (World w) => Get(w, c => c.Tactics()));
-        g.MapPut("/tactics", (World w, TacticsRequest r) => Run(w, c => c.SetTactics(r.Formation, r.Players)));
-        g.MapPost("/tactics/auto", (World w, AutoPickRequest r) => Run(w, c => c.AutoPick(r.Formation)));
-        g.MapPut("/tactics/instructions", (World w, InstructionsView i) => Run(w, c => c.SetInstructions(i)));
+        // side=nation: the country's own shape, XI and instructions, which its matches are played with
+        g.MapGet("/tactics", (World w, string? side) => Get(w, c => side == "nation" ? c.NationTactics() : c.Tactics()));
+        g.MapPut("/tactics", (World w, TacticsRequest r, string? side) =>
+            Run(w, c => side == "nation" ? c.SetNationTactics(r.Formation, r.Players) : c.SetTactics(r.Formation, r.Players)));
+        g.MapPost("/tactics/auto", (World w, AutoPickRequest r, string? side) =>
+            Run(w, c => side == "nation" ? c.AutoPickNation(r.Formation) : c.AutoPick(r.Formation)));
+        g.MapPut("/tactics/instructions", (World w, InstructionsView i, string? side) =>
+            Run(w, c => side == "nation" ? c.SetNationInstructions(i) : c.SetInstructions(i)));
 
         // a match you watch: it plays a few minutes at a time, and waits at half-time and at the end
         g.MapGet("/fixtures/{id:long}/live", (World w, long id) => Get(w, c => c.Live(id)));
@@ -114,9 +122,11 @@ static class CareerEndpoints
 
         // a club's season is its league, its cups and whatever it is playing in Europe; asking for
         // "all" or for one round is asking about the league, and leaves the cups out
-        g.MapGet("/fixtures", (World w, long? clubId, int? round, bool? all, int? season) =>
+        g.MapGet("/fixtures", (World w, long? clubId, int? round, bool? all, int? season, string? side) =>
             Get(w, c =>
             {
+                // the country you manage: its qualifiers, tournament games and friendlies
+                if (side == "nation") return c.NationFixtures();
                 // the club whose matches are yours is the one you manage now: a career between
                 // jobs has none, and its old club's fixtures are not its own any more
                 var club = all == true ? null : clubId ?? c.MyClubId();
@@ -147,7 +157,7 @@ static class CareerEndpoints
         // The competitions your own club is in, and how each of them stands. Each takes a season,
         // so the screen can look back over the ones already played; without one it is this season.
         g.MapGet("/seasons", (World w) => Get(w, c => c.Seasons()));
-        g.MapGet("/competitions", (World w, int? season) => Get(w, c => c.MyCompetitions(season)));
+        g.MapGet("/competitions", (World w, int? season, long? team) => Get(w, c => c.MyCompetitions(season, team)));
         g.MapGet("/competitions/cup", (World w, string id, int? season) => Get(w, c => c.Cup(id, season)));
         // how a season ended for your league: champions, who went up and down, who is in Europe
         g.MapGet("/competitions/outcome", (World w, long? id, int? season) =>
@@ -159,6 +169,14 @@ static class CareerEndpoints
 
         g.MapGet("/transfers/search", (World w, string? text, int? position, int? maxAge, int? minLevel, long? maxValue) =>
             Get(w, c => c.Search(text, position, maxAge, minLevel, maxValue)));
+        // the full search, squad needs, one man's fit and cost, and saved searches (docs/transfers-search.md)
+        g.MapPost("/transfers/find", (World w, SearchQuery q) => Get(w, c => c.Find(q)));
+        g.MapGet("/transfers/options", (World w) => Get(w, c => c.SearchOptions()));
+        g.MapGet("/transfers/needs", (World w) => Get(w, c => c.SquadNeeds()));
+        g.MapGet("/transfers/fit/{id:long}", (World w, long id) => Get(w, c => c.TransferFit(id)));
+        g.MapGet("/transfers/saved", (World w) => Get(w, c => c.SavedSearches()));
+        g.MapPost("/transfers/saved", (World w, SaveSearchRequest r) => Run(w, c => c.SaveSearch(r.Name, r.Query)));
+        g.MapDelete("/transfers/saved/{id:long}", (World w, long id) => Run(w, c => { c.DeleteSearch(id); return true; }));
         g.MapGet("/shortlist", (World w) => Get(w, c => c.Shortlist()));
         g.MapPut("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, true); return true; }));
         g.MapDelete("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, false); return true; }));
@@ -252,15 +270,22 @@ static class CareerEndpoints
         g.MapGet("/club", (World w) => Get(w, c => c.Club()));
         // the people who pay to be there (docs/fans.md)
         g.MapGet("/fans", (World w) => Get(w, c => c.Support()));
-        // facing the media (docs/press.md)
-        g.MapGet("/press", (World w) => Get(w, c => c.Media()));
-        g.MapPost("/press/{id:long}", (World w, long id, SayRequest r) => Run(w, c => c.Say(id, r.Line)));
+        // what the press, the board and your players ask you, and what you say (docs/conversations.md)
+        g.MapGet("/conversations", (World w) => Get(w, c => c.Conversations()));
+        g.MapGet("/conversations/{id:long}", (World w, long id) => Get(w, c => c.Conversation(id)));
+        g.MapPost("/conversations/{id:long}", (World w, long id, SayRequest r) => Run(w, c => c.Answer(id, r.Choice)));
         g.MapPut("/fans/ticket", (World w, TicketRequest r) => Run(w, c => new { message = c.SetTicketPrice(r.Price) }));
         g.MapGet("/club/finances", (World w, long? clubId) => Get(w, c => c.FinanceHistory(clubId)));
+        // each season's books with where its prize money came from, the one under way first
+        g.MapGet("/club/finances/seasons", (World w, long? clubId) => Get(w, c => c.FinanceSeasons(clubId)));
+        // the balance week by week and where the season is heading (docs/economy.md)
+        g.MapGet("/club/finances/outlook", (World w) => Get(w, c => c.FinanceOutlook()));
         // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
         g.MapGet("/club/sponsors", (World w) => Get(w, c => c.Sponsors()));
         g.MapPost("/club/sponsors/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptSponsor(id) }));
         g.MapGet("/manager", (World w) => Get(w, c => c.Manager()));
+        g.MapGet("/manager/trophies", (World w) => Get(w, c => c.Trophies()));
+        g.MapGet("/manager/trophies/season", (World w, string reference, long club) => Get(w, c => c.SeasonDetail(reference, club)));
 
         // the manager market: the jobs open around the world, the ones you are talking to clubs
         // about, and leaving the one you have
@@ -308,7 +333,8 @@ public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Year
 /// <summary>What you want for a player another club has bid for.</summary>
 public sealed record CounterRequest(long Fee);
 public sealed record TicketRequest(long Price);
-public sealed record SayRequest(string Line);
+public sealed record SayRequest(string Choice);
+public sealed record SaveSearchRequest(string Name, SearchQuery Query);
 public sealed record LoanCounterRequest(int WageShare);
 public sealed record BorrowRequest(long PlayerId, int WageShare, long? OptionFee);
 public sealed record TrainingRequest(string Emphasis, string Intensity);

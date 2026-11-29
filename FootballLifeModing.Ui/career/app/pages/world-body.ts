@@ -7,6 +7,7 @@ import { ContMatch, ContStage, CupRound, NationRankRow, WorldCompetition } from 
 import { BracketRound, BracketTie, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
+import { TeamLink } from '../shared/team-link';
 
 /** What UEFA calls each way through its qualifying rounds. */
 const PATH_NAMES: Record<string, string> = { champions: 'Champions Path', league: 'League Path', main: 'Main Path' };
@@ -39,7 +40,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
  */
 @Component({
   selector: 'fl-world-body',
-  imports: [Crest, CupTable],
+  imports: [Crest, CupTable, TeamLink],
   template: `
     <div class="body-screen">
       <!-- the confederation, and everything it runs -->
@@ -152,7 +153,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                     @for (k of c.clubs; track k.clubId) {
                       <span class="ct-club" [class.out]="k.state === 'out'" [class.won]="k.state === 'won'"
                             [attr.title]="k.name + ' — ' + k.where">
-                        <fl-crest kind="clubs" [id]="k.clubId" [name]="k.name" />
+                        <fl-crest kind="clubs" [id]="k.clubId" [flTeam]="k.clubId" [name]="k.name" />
                         <span class="ct-club-name">{{ k.name }}</span>
                         <span class="ct-where">{{ k.where }}</span>
                       </span>
@@ -187,11 +188,11 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                         <div class="rs-row" [class.picked]="country() === null && (mine(m.homeId) || mine(m.awayId))" [class.todo]="!m.played">
                           <span class="rs-tag">{{ m.tag }}</span>
                           <span class="rs-club home" [class.won]="m.winner === 'home'" [class.lost]="m.winner === 'away'">
-                            @if (flagOf(m.homeId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name">{{ m.home }}</span><fl-crest kind="clubs" [id]="m.homeId" [name]="m.home" />
+                            @if (flagOf(m.homeId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name" [flTeam]="m.homeId">{{ m.home }}</span><fl-crest kind="clubs" [id]="m.homeId" [flTeam]="m.homeId" [name]="m.home" />
                           </span>
                           <span class="rs-score" [class.todo]="!m.played">{{ m.score }}</span>
                           <span class="rs-club away" [class.won]="m.winner === 'away'" [class.lost]="m.winner === 'home'">
-                            <fl-crest kind="clubs" [id]="m.awayId" [name]="m.away" /><span class="rs-name">{{ m.away }}</span>@if (flagOf(m.awayId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
+                            <fl-crest kind="clubs" [id]="m.awayId" [flTeam]="m.awayId" [name]="m.away" /><span class="rs-name" [flTeam]="m.awayId">{{ m.away }}</span>@if (flagOf(m.awayId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
                           </span>
                           <span class="rs-note">{{ m.note }}</span>
                         </div>
@@ -211,12 +212,12 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                     <div class="rs-row" [class.picked]="t.ours && country() === null" [class.todo]="!t.played">
                       <span class="rs-tag">{{ t.date ? shortDay(t.date) : '' }}</span>
                       <span class="rs-club home" [class.won]="t.home.through" [class.lost]="t.played && !t.home.through">
-                        @if (flagOf(t.home.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name">{{ t.home.name }}</span><fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" />
+                        @if (flagOf(t.home.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }<span class="rs-name" [flTeam]="t.home.clubId">{{ t.home.name }}</span><fl-crest kind="clubs" [id]="t.home.clubId" [flTeam]="t.home.clubId" [name]="t.home.name" />
                       </span>
                       <span class="rs-score" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}@if (t.firstLeg) { <small class="rs-leg" title="First leg">({{ t.firstLeg }})</small> }</span>
                       <span class="rs-club away" [class.won]="!!t.away?.through" [class.lost]="t.played && !t.away?.through">
                         @if (t.away; as a) {
-                          <fl-crest kind="clubs" [id]="a.clubId" [name]="a.name" /><span class="rs-name">{{ a.name }}</span>@if (flagOf(a.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
+                          <fl-crest kind="clubs" [id]="a.clubId" [flTeam]="a.clubId" [name]="a.name" /><span class="rs-name" [flTeam]="a.clubId">{{ a.name }}</span>@if (flagOf(a.clubId); as f) { <fl-crest class="rs-flag" kind="nations" [id]="f.id" [name]="f.name" [attr.title]="f.name" /> }
                         } @else { <span class="rs-name bye">no opponent</span> }
                       </span>
                       <span class="rs-note">{{ t.note }}</span>
@@ -466,7 +467,12 @@ export class WorldBodyPage extends CareerPage {
   }
 
   protected shortDay(iso: string | null) {
-    return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    if (!iso) return '';
+    // the year only when it is not this one: a Nations League written as "starts 5 Sep" in October
+    // reads as next month, when it is a year after that
+    const today = this.state.info()?.date?.slice(0, 4);
+    const year = iso.slice(0, 4) !== today;
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) });
   }
 
   protected readonly countryName = computed(() => this.countries().find(c => c.nationId === this.country())?.name ?? '');

@@ -69,6 +69,17 @@ public static class Wishes
     public static (bool Goes, string Why) AcceptsMove(Personality who, int level, double buyer, int age, long offered, long paid, bool wantedHome,
                                                       int homecoming = 0)
     {
+        var (score, why) = MoveScore(who, level, buyer, age, offered, paid, wantedHome, homecoming);
+        return (score >= 0, why);
+    }
+
+    /// <summary>
+    /// How far a move pulls him (<see cref="AcceptsMove"/>): at or above 0 he goes, and the further
+    /// above, the keener he is. What the search reads as "would join" (CareerGame.TransferSearch).
+    /// </summary>
+    public static (double Score, string Why) MoveScore(Personality who, int level, double buyer, int age, long offered, long paid,
+                                                       bool wantedHome, int homecoming = 0)
+    {
         var ambition = Trait(who.Ambition);
         var loyalty = Trait(who.Loyalty);
         // a club well below him: a few levels is nothing, a different class of football is
@@ -82,7 +93,7 @@ public static class Wishes
             : homecoming switch { HisClub => 0.9 + 0.6 * Math.Max(0, loyalty), HisCountry => 0.4 + 0.4 * Math.Max(0, loyalty), _ => 0 };
         var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home) }
             .Where(x => x.Item2 < 0).OrderBy(x => x.Item2).Select(x => x.Item1).FirstOrDefault() ?? "";
-        return (0.6 + stepDown + money + home + returning >= 0, why);
+        return (0.6 + stepDown + money + home + returning, why);
     }
 
     /// <summary>Why a man will not sign again at a club that turned down the move he wanted (<see cref="WantsMove"/>).</summary>

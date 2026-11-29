@@ -13,6 +13,7 @@ import { Bracket, cupBracket } from '../shared/bracket';
 import { CareerPage } from '../shared/career-page';
 import { Standings } from '../shared/standings';
 import { AwardBoard } from '../shared/award-board';
+import { TeamLink } from '../shared/team-link';
 
 /** The parts of a division's season, in the order they read. */
 const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
@@ -30,7 +31,7 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
  */
 @Component({
   selector: 'fl-world-country',
-  imports: [MatButtonModule, Crest, Standings, Bracket, DataList, AwardBoard],
+  imports: [MatButtonModule, Crest, Standings, Bracket, DataList, AwardBoard, TeamLink],
   template: `
     <div class="wcountry">
       <!-- the country, its pyramid and its cups -->
@@ -130,13 +131,13 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
                     </header>
                     @for (f of r.games; track f.id) {
                       <div class="game" [class.yours]="f.yours" [class.later]="f.homeGoals === null">
-                        <span class="side home"><span class="nm">{{ f.home }}</span><fl-crest kind="clubs" [id]="f.homeId" [name]="f.home" /></span>
+                        <span class="side home"><span class="nm" [flTeam]="f.homeId">{{ f.home }}</span><fl-crest kind="clubs" [id]="f.homeId" [flTeam]="f.homeId" [name]="f.home" /></span>
                         @if (f.homeGoals !== null) {
                           <span class="n score">{{ f.homeGoals }}–{{ f.awayGoals }}</span>
                         } @else {
                           <span class="score to-come">v</span>
                         }
-                        <span class="side away"><fl-crest kind="clubs" [id]="f.awayId" [name]="f.away" /><span class="nm">{{ f.away }}</span></span>
+                        <span class="side away"><fl-crest kind="clubs" [id]="f.awayId" [flTeam]="f.awayId" [name]="f.away" /><span class="nm" [flTeam]="f.awayId">{{ f.away }}</span></span>
                       </div>
                     }
                   </section>
@@ -185,8 +186,8 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
                         @for (r of part.rows; track r.clubId + r.label) {
                           <div class="line">
                             @if (r.position !== null) { <span class="pos">{{ r.position }}</span> }
-                            <fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" />
-                            <b>{{ r.club }}</b>
+                            <fl-crest kind="clubs" [id]="r.clubId" [flTeam]="r.clubId" [name]="r.club" />
+                            <b [flTeam]="r.clubId">{{ r.club }}</b>
                             <span class="what">{{ r.label }}@if (r.detail) { <i>{{ r.detail }}</i> }</span>
                           </div>
                         }
@@ -477,7 +478,10 @@ export class WorldCountryPage extends CareerPage {
   }
 
   protected shortDay(iso: string | null) {
-    return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    if (!iso) return '';
+    // the year only when it is not this one, as on the world pages (World.shortDay)
+    const year = iso.slice(0, 4) !== this.state.info()?.date?.slice(0, 4);
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) });
   }
 
   protected parts(d: CountryDivision) {
@@ -485,6 +489,8 @@ export class WorldCountryPage extends CareerPage {
   }
 
   protected async load() {
+    // the country you manage on show: the bar opens its first competition instead (app.ts)
+    if (!this.scope() && this.state.side() === 'nation') return;
     const scope = this.scope() || await this.yourCountry();
     if (!scope) return;
     this.shown = scope;

@@ -37,6 +37,8 @@ public sealed partial class CareerGame
         public required int Season { get; init; }
         public required HashSet<long> Taken { get; init; }
         public required HashSet<long> Relegated { get; init; }
+        /// <summary>Places already settled that stand as they are: those of a competition already drawn.</summary>
+        public IReadOnlyDictionary<(string Competition, string Slot, int N), SettledPlace>? Keep { get; init; }
         /// <summary>Set when a source read something not decided yet (a cup final still to come).</summary>
         public bool Pending { get; set; }
     }
@@ -148,6 +150,12 @@ public sealed partial class CareerGame
         }
         foreach (var (seat, rule) in seats)
         {
+            if (x.Keep?.GetValueOrDefault((seat.Competition.Id, seat.Slot, seat.N)) is { } kept)
+            {
+                if (kept.ClubId is { } k) x.Taken.Add(k);
+                list.Add(kept);
+                continue;
+            }
             var (source, ifTaken, ifIneligible, note) = rule;
             if (stopAt != null && source.Kind == SourceKinds.Playoff && source.Playoff == stopAt) break;
             var (club, miss, how) = Pick(x, source, seat.N);
@@ -424,11 +432,60 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
+    /// A competition just drawn may have taken clubs on top of the places — a holder, a holder's
+    /// place played for by somebody else, UEFA's European Performance Spots — that hold a place in
+    /// a competition of the same months still to be drawn: Arsenal, in the Europa League by the FA
+    /// Cup, taken into the Champions League. A club plays one of them, so that place passes down by
+    /// the country's rule as though the club had been in already when the places were settled.
+    /// The places of competitions already drawn stand.
+    /// </summary>
+    internal void PassDownDisplaced(BodyStructure body, CompetitionDef competition, int edition)
+    {
+        var alsoIn = AtTheSameTime(body, competition, edition);
+        var started = alsoIn.Where(id => EditionStarted(edition, id)).ToList();
+        var waiting = alsoIn.Except(started).ToList();
+        if (waiting.Count == 0) return;
+        var entered = _conn.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @started",
+            new { edition, started }).ToHashSet();
+        var countries = _conn.Rows<string>("""
+            SELECT DISTINCT country FROM career_cont_place
+            WHERE edition = @edition AND body = @body AND competition IN @waiting AND club_id IN @entered
+            """, new { edition, body = body.Id, waiting, entered = entered.ToList() }).ToList();
+        foreach (var code in countries)
+        {
+            var keep = _conn.Rows<(string Competition, string Slot, long N, string Stage, long? ClubId, string How)>("""
+                    SELECT competition, slot, n, stage, club_id, how FROM career_cont_place
+                    WHERE edition = @edition AND body = @body AND country = @code
+                    """, new { edition, body = body.Id, code })
+                .Where(r => !waiting.Contains(r.Competition))
+                .ToDictionary(r => (r.Competition, r.Slot, (int)r.N), r => new SettledPlace(r.Competition, r.Slot, (int)r.N, r.Stage, r.ClubId, r.How));
+            var taken = new HashSet<long>(entered);
+            foreach (var other in body.Competitions.Where(c => c.Kind == "club"))
+            foreach (var holder in other.Entry.Holders.Where(h => h.PassesDown))
+                if (HolderOf(holder.Of, edition) is { } won) taken.Add(won);
+            if (SettledFor(body, code, edition, taken, out _, keep: keep) is not { } settled) continue;
+            var placed = ApplyCaps(body, code, edition, settled);
+            using var tx = _conn.BeginTransaction();
+            _conn.Execute("DELETE FROM career_cont_place WHERE edition = @edition AND body = @body AND country = @code AND competition IN @waiting",
+                new { edition, body = body.Id, code, waiting }, tx);
+            _conn.Execute("""
+                INSERT OR REPLACE INTO career_cont_place (edition, body, country, competition, slot, n, stage, club_id, how, ord)
+                VALUES (@edition, @body, @country, @competition, @slot, @n, @stage, @club, @how, @ord)
+                """, placed.Select((p, ord) => (p, ord)).Where(t => waiting.Contains(t.p.Competition))
+                    .Select(t => new { edition, body = body.Id, country = code, competition = t.p.Competition, slot = t.p.Slot, n = t.p.N,
+                                       stage = t.p.Stage, club = t.p.ClubId, how = t.p.How, ord = t.ord }), tx);
+            tx.Commit();
+        }
+    }
+
+    /// <summary>
     /// One country's places in an edition, with the clubs <paramref name="taken"/> counted as in
     /// already. Null when it has neither a league nor a cup of its own clubs.
     /// </summary>
     List<SettledPlace>? SettledFor(BodyStructure body, string code, int edition, HashSet<long> taken, out bool pending,
-                                   string? stopAt = null)
+                                   string? stopAt = null,
+                                   IReadOnlyDictionary<(string Competition, string Slot, int N), SettledPlace>? keep = null)
     {
         pending = false;
         var top = TopLeagueOf(code);
@@ -439,6 +496,7 @@ public sealed partial class CareerGame
         {
             Body = body, Code = code, Top = top, Country = country, Own = own, Edition = edition, Season = season,
             Taken = taken, Relegated = body.Exclude.Contains(PlaceExclusions.Relegated) ? RelegatedIn(season) : [],
+            Keep = keep,
         };
         var list = SettleCountry(x, stopAt);
         pending = x.Pending;

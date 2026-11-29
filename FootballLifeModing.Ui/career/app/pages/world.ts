@@ -12,6 +12,7 @@ import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionO
 /** A row of the lists: DataList keys its rows by a number, the API by a competition id. */
 type Row<T> = T & { key: number };
 import { CareerPage } from '../shared/career-page';
+import { TeamLink } from '../shared/team-link';
 
 /** 2026-11-04 → 4 Nov 2026: the lists carry two dates a row, so they leave the weekday out. */
 function shortDay(iso: string | null | undefined): string {
@@ -36,7 +37,7 @@ const KINDS: Record<string, string> = {
  */
 @Component({
   selector: 'fl-world',
-  imports: [MatButtonModule, DataList, Crest],
+  imports: [MatButtonModule, DataList, Crest, TeamLink],
   template: `
     <div class="screen world-screen">
       <div class="world-main">
@@ -137,7 +138,7 @@ const KINDS: Record<string, string> = {
                 <span class="n c clubs">{{ r.clubs }}</span>
                 <span class="scout"><i><b [style.width.%]="r.scouted"></b></i><span class="n">{{ r.scouted }}%</span></span>
                 <span class="leader">
-                  @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
+                  @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [flTeam]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
                   <span class="nm">{{ r.leader || '—' }}</span>
                 </span>
                 <span class="acts">
@@ -177,7 +178,7 @@ const KINDS: Record<string, string> = {
                       <span class="n c clubs">{{ r.clubs }}</span>
                       <span class="scout"><i><b [style.width.%]="r.scouted"></b></i><span class="n">{{ r.scouted }}%</span></span>
                       <span class="leader">
-                        @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
+                        @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [flTeam]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
                         <span class="nm">{{ r.leader || '—' }}</span>
                       </span>
                       <span class="acts"><button (click)="openLeague(r)">Table</button></span>
@@ -288,8 +289,8 @@ const KINDS: Record<string, string> = {
             @for (r of clubRanking(); track r.clubId) {
               <div class="elo-row" [class.mine]="r.yours">
                 <span class="n rank">{{ r.rank }}</span>
-                <fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
-                <span class="nm">{{ r.club }}</span>
+                <fl-crest kind="clubs" [id]="r.clubId" [flTeam]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
+                <span class="nm" [flTeam]="r.clubId">{{ r.club }}</span>
                 <span class="n val">{{ r.strength }}</span>
               </div>
             }
@@ -1127,7 +1128,11 @@ export class WorldPage extends CareerPage {
 
   protected shortDay(iso: string | null | undefined): string {
     if (!iso) return '';
-    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    // the year only when it is not this one: a Nations League written as "starts 5 Sep" in October
+    // reads as next month, when it is a year after that
+    const today = this.state.info()?.date?.slice(0, 4);
+    const year = iso.slice(0, 4) !== today;
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) });
   }
 
   protected readonly bodies = computed(() => {

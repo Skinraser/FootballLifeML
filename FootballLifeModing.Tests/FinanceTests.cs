@@ -12,6 +12,40 @@ namespace FootballLifeModing.Tests;
 /// </summary>
 public class FinanceTests
 {
+    [Fact]
+    public void Each_season_has_its_books_with_where_the_prize_money_came_from()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Test Manager", clubs[2], season: 2026, seed: 7);
+
+        // the season under way, its books still open
+        var open = Assert.Single(game.FinanceSeasons());
+        Assert.True(open.Current);
+        Assert.Null(open.League);
+
+        // a season played and its year turned: its books are closed, with where you finished
+        var r = game.Continue();
+        for (var i = 0; i < 400 && r.Stopped != "season-end"; i++)
+        {
+            if (r.Stopped == "match" && game.NextToPlay(clubs[2]) is { } f) game.Simulate(f);
+            r = game.Continue();
+        }
+        TheYear.Finish(game);
+        game.Continue();
+        var books = game.FinanceSeasons();
+        Assert.True(books[0].Current);
+        var played = books.Single(b => b.Year == 2026);
+        Assert.False(played.Current);
+        var league = Assert.IsType<LeaguePrizeView>(played.League);
+        Assert.InRange(league.Position, 1, league.Of);
+        // the league's money and the cups' make up the season's prize money
+        Assert.Equal(played.Figures.Prize, league.Prize + played.Cups.Sum(x => x.Amount));
+        Assert.Equal(played.Figures.Season, game.FinanceHistory().Single(h => h.Season == played.Figures.Season).Season);
+    }
+
     /// <summary>
     /// Runs the career on to a day. SimulateTo stops at anything that wants an answer — a
     /// contract running out, the season ending — so it is called again until the day is reached.

@@ -26,8 +26,8 @@ public class WageCapTests
     {
         var georgia = new Pay(0.63, Cap: 7_300);
         var good = Economy.Value(76, 26);
-        Assert.Equal(7_300, Contracts.Demand(good, "key", 7_300, staying: true, 26, scale: georgia));
+        Assert.Equal(7_300, Contracts.Demand(good, 7_300, staying: true, 26, scale: georgia));
         // from a richer league he wants at least what he has, which the club cannot meet
-        Assert.True(Contracts.Demand(good, "key", 20_000, staying: false, 26, scale: georgia) > 20_000);
+        Assert.True(Contracts.Demand(good, 20_000, staying: false, 26, scale: georgia) > 20_000);
     }
 }

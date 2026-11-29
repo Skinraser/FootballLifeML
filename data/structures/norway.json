@@ -1,6 +1,7 @@
 {
   "country": 226,
   "name": "Norway",
+  "average_wage": 2300,
   "season": {
     "starts": "2026-01-01",
     "ends": "2026-12-31",

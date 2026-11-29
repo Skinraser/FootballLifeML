@@ -1,30 +1,25 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { Column, DataList } from '@ui/shared/data-list';
 import { debounce } from '@ui/shared/debounce';
 import { POSITIONS, money } from '../core/format';
-import { Finances, Listed, LoanAskingView, SquadRow, LoanRequest, LoanView, LoansView, OfferView, TransferTarget } from '../core/models';
+import { Finances, Listed, LoanAskingView, SquadRow, LoanRequest, LoanView, LoansView, OfferView, SavedSearch, SearchOptions, SearchQuery,
+  SearchResult, SearchRow, SquadNeed, TransferTarget } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
 import { PlayerCardView } from '../shared/player-card';
 import { confirm, firstValue, openCareerDialog } from '../shared/dialogs';
 import { NegotiationDialog, TalkData } from '../shared/negotiation-dialog';
-
-/** The four lines a search can be narrowed to, and the positions each covers. */
-const LINES: { chip: string; of: string[] }[] = [
-  { chip: 'GK', of: ['GK'] },
-  { chip: 'DEF', of: ['CB', 'LB', 'RB'] },
-  { chip: 'MID', of: ['DMF', 'CMF', 'LMF', 'RMF', 'AMF'] },
-  { chip: 'ATT', of: ['LWF', 'RWF', 'SS', 'CF'] },
-];
+import { AVAILABILITY, SearchFilters } from '../shared/search-filters';
+import { TransferFitView } from '../shared/transfer-fit';
 
 /** Finding players anywhere in the world, the shortlist, and the club's transfers; offers are made from the player's card. */
 @Component({
   selector: 'fl-transfers',
-  imports: [BetweenJobs, FormsModule, MatButtonModule, DataList, PageHead, PlayerCardView],
+  imports: [BetweenJobs, FormsModule, MatButtonModule, DataList, PageHead, PlayerCardView, SearchFilters, TransferFitView],
   template: `
     <div class="screen transfers">
       <fl-page-head eyebrow="Club" heading="Transfers"
@@ -67,44 +62,53 @@ const LINES: { chip: string; of: string[] }[] = [
           </div>
         </div>
 
+        @if (tab() === 0 && needs().length) {
+          <section class="needs" aria-label="Where your squad is short">
+            <span class="needs-label">Where your squad is short</span>
+            @for (n of needs(); track $index) {
+              <button type="button" class="need" [attr.data-kind]="n.kind" (click)="searchFor(n)">
+                <span class="need-top"><span class="pin">{{ n.position }}</span><b>{{ n.title }}</b></span>
+                <small>{{ n.detail }}</small>
+              </button>
+            }
+          </section>
+        }
+
         <div class="split" [class.searching]="tab() === 0">
           @if (tab() === 0) {
-            <form class="panel filters" aria-label="Filters" (submit)="$event.preventDefault(); search(true, true)">
-              <span class="label">Find players</span>
-              <label class="fl">Name
-                <input class="in" type="search" placeholder="Any player" data-search [(ngModel)]="text" name="text" (ngModelChange)="searchSoon()" />
-              </label>
-              <div class="fl">Position
-                <div class="four">
-                  <button type="button" [class.on]="line() === null" (click)="setLine(null)">All</button>
-                  @for (l of lines; track l.chip; let i = $index) {
-                    <button type="button" [class.on]="line() === i" (click)="setLine(i)">{{ l.chip }}</button>
-                  }
-                </div>
-              </div>
-              <label class="fl">Exact position
-                <select class="in" [(ngModel)]="position" name="position" (ngModelChange)="search()">
-                  <option [ngValue]="null">Any position</option>
-                  @for (p of positions; track $index) { <option [ngValue]="$index">{{ p }}</option> }
-                </select>
-              </label>
-              <label class="fl">Oldest
-                <input class="in" type="number" placeholder="Any age" [(ngModel)]="maxAge" name="maxAge" (ngModelChange)="searchSoon()" />
-              </label>
-              <label class="fl">Lowest level
-                <input class="in" type="number" placeholder="Any level" [(ngModel)]="minLevel" name="minLevel" (ngModelChange)="searchSoon()" />
-              </label>
-              <label class="fl">Dearest (€m)
-                <input class="in" type="number" placeholder="Any price" [(ngModel)]="maxValue" name="maxValue" (ngModelChange)="searchSoon()" />
-              </label>
-              <button type="submit" class="btn-p">Search · {{ results().length }} found</button>
-            </form>
+            <section class="panel filters">
+              <fl-search-filters [(query)]="query" [options]="options()" [saved]="saved()"
+                                 (save)="saveSearch($event)" (forget)="forgetSearch($event)" />
+            </section>
           }
           <section class="panel list-panel">
             @switch (tab()) {
               @case (0) {
-                <app-data-list [items]="results()" [columns]="columns" [idOf]="idOf" [selectedId]="selected()"
-                               (select)="selected.set($event.id)" (open)="selected.set($event.id)" [emptyText]="asked() ? 'Nobody matches.' : 'Type a name or set a filter to look around the world. The deals already done are on the Transfer Centre.'" />
+                <div class="toolbar">
+                  @if (chips().length) {
+                    <div class="chips">
+                      @for (c of chips(); track c.label) {
+                        <span class="chip">{{ c.label }}<button type="button" [attr.aria-label]="'Remove ' + c.label" (click)="clearChip(c.clear)">×</button></span>
+                      }
+                    </div>
+                  }
+                  <div class="tools">
+                    <span class="found"><b>{{ result()?.total ?? 0 }}</b> players
+                      <small>of {{ (result()?.world ?? 0).toLocaleString('en-GB') }} in the world{{ result()?.capped ? ' · only the strongest 5,000 matches were read: narrow it to see more' : '' }}</small></span>
+                    <span class="spacer"></span>
+                    <label class="sort">Sort by
+                      <select [ngModel]="query().sort ?? 'fit'" (ngModelChange)="setQuery({ sort: $event })" aria-label="Sort by">
+                        @for (o of sorts; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
+                      </select>
+                    </label>
+                    <button matButton="outlined" [disabled]="(query().page ?? 0) === 0" (click)="turnPage(-1)">‹</button>
+                    <span class="pages">{{ pageLabel() }}</span>
+                    <button matButton="outlined" [disabled]="!hasNext()" (click)="turnPage(1)">›</button>
+                  </div>
+                </div>
+                <app-data-list [items]="rows()" [columns]="searchColumns" [idOf]="rowId" [selectedId]="selected()"
+                               (select)="selected.set($event.id)" (open)="selected.set($event.id)"
+                               emptyText="Nobody matches. Loosen a filter, or reset them all." />
               }
               @case (1) {
                 <app-data-list [items]="shortlist()" [columns]="columns" [idOf]="idOf" [selectedId]="selected()"
@@ -240,6 +244,7 @@ const LINES: { chip: string; of: string[] }[] = [
                 </div>
               </div>
             }
+            @if (tab() === 0 || tab() === 1) { <fl-transfer-fit [playerId]="selected()" [version]="cardVersion()" /> }
             <fl-player-card [playerId]="selected()" [version]="cardVersion()" (changed)="changed()" />
           </section>
         </div>
@@ -290,9 +295,39 @@ const LINES: { chip: string; of: string[] }[] = [
       .meter.wages { display: none; }
     }
 
+    /* ------------------------------------------- where the squad is short */
+    .needs { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .needs-label { flex-basis: 100%; font: 700 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .need { flex: 1 1 200px; max-width: 320px; display: flex; flex-direction: column; gap: 3px; padding: 8px 12px; text-align: left;
+      border-radius: 11px; border: 1px solid var(--line); background: var(--fill); color: var(--text); font: inherit; cursor: pointer; }
+    .need:hover { border-color: var(--accent-line); }
+    .need[data-kind='short'], .need[data-kind='cover'] { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .need-top { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .need small { font-size: 11.5px; color: var(--muted); }
+    .pin { display: inline-block; min-width: 30px; text-align: center; padding: 1px 5px; border-radius: 4px; background: var(--panel-2);
+      font: 700 9.5px var(--body-font); letter-spacing: .05em; color: var(--muted); }
+    /* --------------------------------------------- the results' toolbar */
+    .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 4px 0 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+    .chip button { width: 18px; height: 18px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: inherit;
+      cursor: pointer; font: 700 11px/18px sans-serif; padding: 0; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .found b { font: 700 18px var(--heading); }
+    .found small { margin-left: 6px; font-size: 11.5px; color: var(--faint); }
+    .sort { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .sort select { height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--panel-3);
+      color: var(--text); font: 500 12.5px var(--body-font); }
+    .pages { font-size: 12px; color: var(--muted); min-width: 60px; text-align: center; }
+    .tools button[matButton] { min-width: 36px; height: 32px; padding: 0 8px; }
+    .list-panel:has(.toolbar) { display: flex; flex-direction: column; min-height: 0; }
+    .list-panel:has(.toolbar) app-data-list { flex: 1; min-height: 0; }
     /* ------------------------------------------------- the search's filters */
-    .transfers .split.searching { grid-template-columns: 280px minmax(0, 1.1fr) minmax(360px, 1fr); }
-    .filters { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+    .transfers .split.searching { grid-template-columns: 270px minmax(0, 2fr) minmax(300px, .7fr); }
+    .transfers { grid-template-rows: auto auto minmax(0, 1fr); }
+    .transfers:has(> .needs) { grid-template-rows: auto auto auto minmax(0, 1fr); }
+    .filters { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-height: 0; overflow: auto; }
     .filters .fl { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
     .filters .in { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong);
       background: var(--fill); color: var(--text); font: inherit; font-size: 13px; }
@@ -338,7 +373,6 @@ const LINES: { chip: string; of: string[] }[] = [
     .for-sale .acts { display: flex; gap: 6px; }
     @media (max-width: 1100px) { .for-sale li { grid-template-columns: minmax(0, 1fr); } }
 
-    .transfers { grid-template-rows: auto auto minmax(0, 1fr); }
     .transfers .split { grid-template-columns: minmax(0, 1.65fr) minmax(350px, 1fr); }
     .list-panel { padding: 10px 12px 12px; }
     .spacer { flex: 1; }
@@ -371,12 +405,22 @@ export class TransfersPage extends CareerPage {
   protected override readonly tabs = ['Search', 'Shortlist', 'Bids', 'Selling', 'Loans'];
   protected override readonly hints = 'A Open · Y Search · X Accept a bid or agree a loan';
   protected readonly money = money;
-  protected readonly lines = LINES;
   protected readonly offers = signal<OfferView[]>([]);
   protected readonly offer = signal<OfferView | null>(null);
   protected readonly offerId = (o: OfferView) => o.id;
-  protected readonly positions = POSITIONS;
-  protected readonly results = signal<TransferTarget[]>([]);
+  /** What the search asks for: the filters, the sort and the page (docs/transfers-search.md). */
+  protected readonly query = signal<SearchQuery>({ sort: 'fit', page: 0, pageSize: 100 });
+  protected readonly result = signal<SearchResult | null>(null);
+  protected readonly rows = computed(() => this.result()?.rows ?? []);
+  protected readonly options = signal<SearchOptions | null>(null);
+  protected readonly saved = signal<SavedSearch[]>([]);
+  protected readonly needs = signal<SquadNeed[]>([]);
+  protected readonly rowId = (r: SearchRow) => r.id;
+  protected readonly sorts = [
+    { key: 'fit', label: 'Best fit for us' }, { key: 'level', label: 'Level' }, { key: 'potential', label: 'Potential' },
+    { key: 'value', label: 'Value, lowest first' }, { key: 'wage', label: 'Wage, lowest first' }, { key: 'age', label: 'Age, youngest first' },
+    { key: 'contract', label: 'Contract ends soonest' },
+  ];
   protected readonly shortlist = signal<TransferTarget[]>([]);
   protected readonly selected = signal<number | null>(null);
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
@@ -395,7 +439,7 @@ export class TransfersPage extends CareerPage {
   protected readonly line = signal<number | null>(null);
 
   protected readonly counts = computed(() => [
-    this.results().length, this.shortlist().length, this.offers().length,
+    this.result()?.total ?? 0, this.shortlist().length, this.offers().length,
     this.selling().length,
     this.loans().out.length + this.loans().in.length + this.asking().requests.length,
   ]);
@@ -423,11 +467,6 @@ export class TransfersPage extends CareerPage {
   ];
 
   protected readonly cardVersion = signal(0);
-  protected text = '';
-  protected position: number | null = null;
-  protected maxAge: number | null = null;
-  protected minLevel: number | null = null;
-  protected maxValue: number | null = null;
   protected readonly idOf = (t: TransferTarget) => t.id;
   protected readonly searchSoon = debounce(() => void this.search(), 300);
 
@@ -445,6 +484,20 @@ export class TransfersPage extends CareerPage {
     { label: '★', value: t => t.shortlisted, width: '34px', align: 'center', kind: 'check' },
   ];
 
+  protected readonly searchColumns: Column<SearchRow>[] = [
+    { label: 'Pos', value: r => r.alt ? `${r.position} · ${r.alt}` : r.position, width: '70px' },
+    { label: 'Player', value: r => r.injured ? `${r.name} (injured)` : r.name, kind: 'strong' },
+    { label: 'Age', value: r => r.age, width: '40px', align: 'end' },
+    // what you RECKON he is: a number once you know him, a range until then (docs/scouting.md)
+    { label: 'Lvl', value: r => r.levelRead || r.level, width: '58px', align: 'center' },
+    { label: 'Club', value: r => r.club ?? 'Free agent', kind: 'muted', crest: r => ({ kind: 'clubs' as const, id: r.clubId ?? null, name: r.club ?? '' }) },
+    // listed shows instead of the date: what matters then is that his club will sell
+    { label: 'Contract', value: r => r.status === 'listed' ? 'Listed' : r.contractEnds ?? (r.clubId ? '—' : 'Free'), width: '84px', kind: 'muted' },
+    { label: 'Wage', value: r => r.wage ? money(r.wage) : '—', width: '60px', align: 'end' },
+    { label: 'Value', value: r => money(r.value), width: '64px', align: 'end' },
+    { label: 'Join', value: r => joinWord(r.join), width: '72px', kind: 'badge' },
+    { label: '★', value: r => r.shortlisted, width: '30px', align: 'center', kind: 'check' },
+  ];
   protected readonly offerColumns: Column<OfferView>[] = [
     { label: 'Player', value: o => o.player, kind: 'strong' },
     { label: 'Bidder', value: o => o.buyer, kind: 'muted' },
@@ -454,17 +507,16 @@ export class TransfersPage extends CareerPage {
   ];
 
   private opened = false;
+  private searched = false;
 
-  /** Whether the search has anything to go on: a name or any filter. */
-  protected asked() {
-    return !!this.text.trim() || this.line() !== null || this.position !== null || !!this.maxAge || !!this.minLevel || !!this.maxValue;
-  }
-
-  /** The line chips are a shorthand for the position list: picking one clears the exact position. */
-  protected setLine(i: number | null) {
-    this.line.set(i);
-    this.position = null;
-    void this.search();
+  constructor() {
+    super();
+    // every change to the filters, the sort or the page searches again, a moment after the last one
+    effect(() => {
+      this.query();
+      if (!this.searched) return;
+      untracked(() => this.searchSoon());
+    });
   }
 
   protected async load() {
@@ -474,7 +526,8 @@ export class TransfersPage extends CareerPage {
       if (p) this.selected.set(p);
       if (this.tabName() === 'offers') this.tab.set(2);
     }
-    await Promise.all([this.search(false), this.loadLists()]);
+    await Promise.all([this.search(false), this.loadLists(), this.loadSearchLists()]);
+    this.searched = true;
     this.cardVersion.update(v => v + 1);
   }
 
@@ -570,29 +623,105 @@ export class TransfersPage extends CareerPage {
     });
   }
 
+  /** The lists the filters choose from, your saved searches and where your squad is short. */
+  private async loadSearchLists() {
+    const [options, saved, needs] = await Promise.all([
+      this.options() ? Promise.resolve(this.options()!) : this.api.searchOptions(),
+      this.api.savedSearches(), this.api.squadNeeds().catch(() => []),
+    ]);
+    this.options.set(options);
+    this.saved.set(saved);
+    this.needs.set(needs);
+  }
+
   /**
    * Runs the search. A new search the user asked for (fresh) also moves the card off a player it
    * no longer lists, so the card on the right is always one of the results on the left; a reload
    * of the page keeps whoever was open, which may be a player from a message.
    */
-  protected async search(fresh = true, anyway = false) {
-    // nothing asked, nothing listed: the screen used to open on the world's best 300, which is
-    // the Transfer Centre's job now. The Search button still lists everyone if you press it.
-    if (!anyway && !this.asked()) {
-      this.results.set([]);
-      if (fresh && this.tab() === 0) this.selected.set(null);
-      return;
-    }
+  protected async search(fresh = true) {
     await this.notify.guard(async () => {
-      const list = await this.api.search({
-        text: this.text, position: this.position, maxAge: this.maxAge || null, minLevel: this.minLevel || null,
-        maxValue: this.maxValue ? Math.round(this.maxValue * 1_000_000) : null,
-      });
-      const line = this.line();
-      this.results.set(line === null ? list : list.filter(t => LINES[line].of.includes(t.position)));
-      const listed = this.results().some(r => r.id === this.selected());
-      if (fresh && this.tab() === 0 && !listed) this.selected.set(this.results()[0]?.id ?? null);
-      else if (this.selected() === null && this.results().length) this.selected.set(this.results()[0].id);
+      const asked = this.query();
+      const r = await this.api.find(asked);
+      if (this.query() !== asked) return;
+      this.result.set(r);
+      const listed = r.rows.some(x => x.id === this.selected());
+      if (fresh && this.tab() === 0 && !listed) this.selected.set(r.rows[0]?.id ?? null);
+      else if (this.selected() === null && r.rows.length) this.selected.set(r.rows[0].id);
+    });
+  }
+
+  protected setQuery(patch: Partial<SearchQuery>) {
+    this.query.set({ ...this.query(), ...patch, page: 0 });
+  }
+
+  protected turnPage(step: number) {
+    this.query.set({ ...this.query(), page: Math.max(0, (this.query().page ?? 0) + step) });
+  }
+
+  protected readonly hasNext = computed(() => {
+    const r = this.result();
+    return !!r && (r.page + 1) * r.pageSize < r.total;
+  });
+
+  protected readonly pageLabel = computed(() => {
+    const r = this.result();
+    if (!r || r.total === 0) return '0';
+    return `${r.page * r.pageSize + 1}–${Math.min(r.total, (r.page + 1) * r.pageSize)}`;
+  });
+
+  /** A hole in the squad, searched for: men for that position who would come and you can pay for. */
+  protected searchFor(n: SquadNeed) {
+    this.query.set({ sort: 'fit', page: 0, pageSize: this.query().pageSize, positions: [n.position], willing: true, affordable: true,
+      maxAge: n.kind === 'age' ? 29 : null });
+  }
+
+  /** Every filter that is set, as a chip that takes it off again. */
+  protected readonly chips = computed(() => {
+    const q = this.query();
+    const o = this.options();
+    const out: { label: string; clear: Partial<SearchQuery> }[] = [];
+    if (q.text) out.push({ label: `“${q.text}”`, clear: { text: null } });
+    if (q.positions?.length) out.push({ label: q.positions.join(', ') + (q.canPlay ? ' (can play)' : ''), clear: { positions: null } });
+    if (q.minAge || q.maxAge) out.push({ label: `Age ${q.minAge ?? 'any'}–${q.maxAge ?? 'any'}`, clear: { minAge: null, maxAge: null } });
+    if (q.minLevel) out.push({ label: `Level ${q.minLevel}+`, clear: { minLevel: null } });
+    if (q.minPotential) out.push({ label: `Potential ${q.minPotential}+`, clear: { minPotential: null } });
+    if (q.maxFee) out.push({ label: `Fee ≤ ${money(q.maxFee)}`, clear: { maxFee: null } });
+    if (q.maxWage) out.push({ label: `Wage ≤ ${money(q.maxWage)}/wk`, clear: { maxWage: null } });
+    if (q.affordable) out.push({ label: 'Affordable now', clear: { affordable: false } });
+    if (q.availability) out.push({ label: AVAILABILITY.find(a => a.key === q.availability)?.label ?? q.availability, clear: { availability: null } });
+    if (q.willing) out.push({ label: 'Would join us', clear: { willing: false } });
+    if (q.hideInjured) out.push({ label: 'Not injured', clear: { hideInjured: false } });
+    if (q.hideRivals) out.push({ label: 'Not at league rivals', clear: { hideRivals: false } });
+    if (q.confederation) out.push({ label: o?.confederations.find(c => c.id === q.confederation)?.name ?? 'Confederation', clear: { confederation: null } });
+    for (const id of q.countries ?? [])
+      out.push({ label: o?.countries.find(c => c.id === id)?.name ?? 'Country', clear: { countries: (q.countries ?? []).filter(c => c !== id) } });
+    if (q.league) out.push({ label: o?.leagues.find(l => l.id === q.league)?.name ?? 'League', clear: { league: null } });
+    if (q.nationality) out.push({ label: `${o?.countries.find(c => c.id === q.nationality)?.name ?? ''} nationality`, clear: { nationality: null } });
+    if (q.clubLevels?.length) out.push({ label: `${q.clubLevels.join('/')} clubs`, clear: { clubLevels: null } });
+    if (q.foot != null) out.push({ label: q.foot === 1 ? 'Left-footed' : 'Right-footed', clear: { foot: null } });
+    if (q.minHeight) out.push({ label: `${q.minHeight}cm+`, clear: { minHeight: null } });
+    if (q.skill) out.push({ label: q.skill, clear: { skill: null } });
+    if (q.personality) out.push({ label: q.personality, clear: { personality: null } });
+    if (q.knowledge) out.push({ label: { well: 'Known well', partly: 'Partly known', unknown: 'Not scouted' }[q.knowledge] ?? q.knowledge, clear: { knowledge: null } });
+    if (q.shortlistOnly) out.push({ label: 'Shortlist', clear: { shortlistOnly: false } });
+    return out;
+  });
+
+  protected clearChip(clear: Partial<SearchQuery>) { this.setQuery(clear); }
+
+  protected async saveSearch(name: string) {
+    await this.notify.guard(async () => {
+      await this.api.saveSearch(name, this.query());
+      this.saved.set(await this.api.savedSearches());
+      this.notify.info(`Saved “${name}”`);
+    });
+  }
+
+  protected async forgetSearch(id: number) {
+    await this.notify.guard(async () => {
+      await this.api.deleteSearch(id);
+      this.saved.set(await this.api.savedSearches());
     });
   }
 
@@ -694,4 +823,9 @@ export class TransfersPage extends CareerPage {
     await this.loadLists();
     await this.state.refresh();
   }
+}
+
+
+function joinWord(j: string) {
+  return j === 'keen' ? 'Keen' : j === 'open' ? 'Open' : 'Unlikely';
 }

@@ -89,7 +89,8 @@ public sealed partial class CareerGame
             {
                 if (have.Contains((club, slot))) continue;
                 var rng = Seeded.Rng(seed, 61, club * 10 + HashOf(slot) % 10 + season);
-                var worthHere = Sponsorship.SlotValue(value, share, appeal);
+                // at what the club's country's football really earns (MoneyOf)
+                var worthHere = Economy.Round(Sponsorship.SlotValue(value, share, appeal) * Math.Min(1, MoneyOf(club)));
                 var standing = standings.GetValueOrDefault(club, 40);
                 var three = Proposals(rng, slot, worthHere, standing).ToList();
                 var wants = Sponsorship.Preferred(rng, standing);
@@ -155,7 +156,7 @@ public sealed partial class CareerGame
         {
             // a new month brings new companies, so the day is part of who they are
             var rng = Seeded.Rng(c.Seed, 61, club * 10 + HashOf(slot) % 10 + season + day.DayNumber * 100L);
-            offers.AddRange(Proposals(rng, slot, Sponsorship.SlotValue(value, share, appeal), standing)
+            offers.AddRange(Proposals(rng, slot, Economy.Round(Sponsorship.SlotValue(value, share, appeal) * Math.Min(1, MoneyOf(club))), standing)
                 .Select(o => new OfferedDeal(club, slot, o.Sponsor, o.Trade, o.Kind, o.Annual, o.BonusPc, o.Years,
                     o.DownPc, o.UpPc, o.ReviewPc, o.ReviewBoth ? 1 : 0, was, field, season, Iso(until))));
         }

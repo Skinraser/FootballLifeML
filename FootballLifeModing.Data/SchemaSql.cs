@@ -171,6 +171,11 @@ static class SchemaSql
         // every fixture of the season, which once the world is a few seasons old is 75,000 rows
         yield return "CREATE INDEX IF NOT EXISTS fixture_season_home ON fixture (season, home_club_id)";
         yield return "CREATE INDEX IF NOT EXISTS fixture_season_away ON fixture (season, away_club_id)";
+        // the cup ties that are fixtures of yours. The world's ties are played without one, and
+        // every day asks which ties are not yours (`NOT IN (SELECT cup_tie_id FROM fixture …)`),
+        // a read of every fixture there is each time: the 1 July of a save a season old spent 3 s
+        // on it a day for the cup money and a third of its time on the play-offs' second legs.
+        yield return "CREATE INDEX IF NOT EXISTS fixture_cup_tie ON fixture (cup_tie_id) WHERE cup_tie_id IS NOT NULL";
         yield return """
             CREATE TABLE IF NOT EXISTS fixture_goal (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
                                                      minute INTEGER NOT NULL, club_id INTEGER NOT NULL, player_id INTEGER, assist_id INTEGER)
@@ -213,6 +218,10 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
                                                  from_club_id INTEGER, to_club_id INTEGER, fee INTEGER NOT NULL, level INTEGER)
             """;
+        // a player's moves, found by player: the world's market writes tens of thousands of these a
+        // season, and without it every question about one man's history read all of them (the summer's
+        // UnsignedRetirements ran for hours on a save a season old). Made on every open, like the tables.
+        yield return "CREATE INDEX IF NOT EXISTS transfer_player ON transfer (player_id, date)";
         // schema 5: each player's contract (one at a time; loans come later)
         yield return """
             CREATE TABLE IF NOT EXISTS contract (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
@@ -253,6 +262,23 @@ static class SchemaSql
             WITHOUT ROWID
             """;
         yield return "CREATE INDEX IF NOT EXISTS player_match_player ON player_match (player_id)";
+        // schema 62: every player's season, club by club, added to as each match of the world is
+        // kept. player_match keeps a row for everybody only in your own league — elsewhere only for
+        // a goal, an assist, a card or an injury, which is most of what it costs — so a club of any
+        // other league had no appearances, minutes or ratings to show. One row per man per season
+        // per club is a few hundred thousand rows, not millions. A rating is kept as its sum and
+        // count so the average stays right as matches are added.
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_season (player_id INTEGER NOT NULL, season INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                      apps INTEGER NOT NULL DEFAULT 0, starts INTEGER NOT NULL DEFAULT 0,
+                                                      minutes INTEGER NOT NULL DEFAULT 0, goals INTEGER NOT NULL DEFAULT 0,
+                                                      assists INTEGER NOT NULL DEFAULT 0, yellow INTEGER NOT NULL DEFAULT 0,
+                                                      red INTEGER NOT NULL DEFAULT 0, rating_sum REAL NOT NULL DEFAULT 0,
+                                                      rated INTEGER NOT NULL DEFAULT 0,
+                                                      PRIMARY KEY (player_id, season, club_id))
+            WITHOUT ROWID
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS player_season_club ON player_season (club_id, season)";
         yield return """
             CREATE TABLE IF NOT EXISTS match_event (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
                                                     minute INTEGER NOT NULL, kind TEXT NOT NULL, club_id INTEGER NOT NULL,
@@ -359,6 +385,13 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_cont_won (edition INTEGER NOT NULL, competition TEXT NOT NULL, club_id INTEGER NOT NULL,
                                                         PRIMARY KEY (edition, competition))
+            """;
+        // a competition's prize money, each sum paid once: what for ("reach:ucl-lp", "out:uecl-q3-mp",
+        // "match:812", "table:uel-lp", "value", "winner") and how much (docs/economy.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_prize (edition INTEGER NOT NULL, competition TEXT NOT NULL, what TEXT NOT NULL,
+                                                          club_id INTEGER NOT NULL, amount INTEGER NOT NULL,
+                                                          PRIMARY KEY (edition, competition, what, club_id))
             """;
         // schema 12: a league played in phases (docs/league-structures.md). A fixture of a second
         // phase names the group it belongs to; the carry row is what each club took into it.
@@ -776,6 +809,63 @@ static class SchemaSql
                                                           ord INTEGER NOT NULL,
                                                           PRIMARY KEY (edition, body, country, competition, slot, n))
             """;
+
+        // schema 60: what the press, the board and your players asked you, and what you said
+        // (docs/conversations.md). The facts the question was asked from are kept beside it, so the
+        // answers can be built again whenever it is looked at.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_conversation (id INTEGER PRIMARY KEY, date TEXT NOT NULL,
+                                                            -- 'press', 'board' or 'player'
+                                                            who TEXT NOT NULL, topic TEXT NOT NULL,
+                                                            -- your club on the day: a question does not follow you to another job
+                                                            club_id INTEGER NOT NULL,
+                                                            about_player_id INTEGER, about_club_id INTEGER, fixture_id INTEGER,
+                                                            question TEXT NOT NULL, facts TEXT,
+                                                            -- null until you answer; lapsed when they stop waiting
+                                                            answer TEXT, answered TEXT, answer_text TEXT, printed TEXT,
+                                                            reactions TEXT, pledge TEXT, lapsed INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_conversation_topic ON career_conversation (topic, date)";
+        // and what you said that has to come true, with the day it falls due and what keeping or
+        // breaking it will do
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_pledge (id INTEGER PRIMARY KEY, conversation_id INTEGER, club_id INTEGER NOT NULL,
+                                                      -- 'fans' or 'board'
+                                                      audience TEXT NOT NULL, kind TEXT NOT NULL,
+                                                      player_id INTEGER, about_club_id INTEGER, fixture_id INTEGER,
+                                                      season INTEGER NOT NULL DEFAULT 0, target INTEGER NOT NULL DEFAULT 0,
+                                                      span INTEGER NOT NULL DEFAULT 0,
+                                                      made TEXT NOT NULL, due TEXT NOT NULL,
+                                                      -- 'open', 'kept', 'broken', or 'void' once you have left the club
+                                                      status TEXT NOT NULL, judged TEXT, detail TEXT NOT NULL,
+                                                      on_kept TEXT NOT NULL, on_broken TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_pledge_open ON career_pledge (status)";
+
+        // schema 61: your club's money week by week — the balance and the season's takings and
+        // spending so far, written each Monday after the wages — so the finances screen can draw a
+        // season as it went rather than one point at its end (docs/economy.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_finance_week (club_id INTEGER NOT NULL, date TEXT NOT NULL, season INTEGER NOT NULL,
+                                                            balance INTEGER NOT NULL, income INTEGER NOT NULL, costs INTEGER NOT NULL,
+                                                            PRIMARY KEY (club_id, date))
+            """;
+        // the searches you have kept on the transfer screen, each the filters as the screen sent
+        // them (docs/transfers-search.md); made on any open, as every career table is
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_saved_search (id INTEGER PRIMARY KEY, name TEXT NOT NULL, query TEXT NOT NULL,
+                                                            saved TEXT NOT NULL)
+            """;
+        // the country you manage has a side of its own: its shape, its XI by slot and its
+        // instructions, kept apart from the club's (Engine.CareerGame.NationTactics)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_nation_tactics (id INTEGER PRIMARY KEY CHECK (id = 1), formation TEXT NOT NULL DEFAULT '4-3-3',
+                                                              mentality INTEGER NOT NULL DEFAULT 2, pressing INTEGER NOT NULL DEFAULT 1,
+                                                              line INTEGER NOT NULL DEFAULT 1, tempo INTEGER NOT NULL DEFAULT 1,
+                                                              width INTEGER NOT NULL DEFAULT 1, passing INTEGER NOT NULL DEFAULT 1,
+                                                              counter INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE TABLE IF NOT EXISTS career_nation_lineup (slot INTEGER PRIMARY KEY, player_id INTEGER NOT NULL)";
     }
 
     static string Column(FieldDef f)

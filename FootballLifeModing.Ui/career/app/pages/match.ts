@@ -526,7 +526,10 @@ export class MatchPage extends CareerPage implements OnDestroy {
     if (!m) return;
     const instructions = { ...m.instructions, [key]: value };
     this.live.set({ ...m, instructions });
-    await this.notify.guard(() => this.api.setInstructions(instructions));
+    // the country's match changes the country's instructions, not the club's
+    const nation = this.state.info()?.nationTeamId ?? null;
+    const side = nation !== null && (m.fixture.homeId === nation || m.fixture.awayId === nation) ? 'nation' : 'club';
+    await this.notify.guard(() => this.api.setInstructions(instructions, side));
   }
 
   // ---- leaving ----

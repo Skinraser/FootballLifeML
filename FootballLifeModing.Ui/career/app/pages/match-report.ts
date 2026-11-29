@@ -5,6 +5,7 @@ import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import { MatchEvent, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { TeamLink } from '../shared/team-link';
 
 /** What a mark on the event strip looks like, by what happened. */
 const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean }> = {
@@ -23,7 +24,7 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
  */
 @Component({
   selector: 'fl-match-report',
-  imports: [MatButtonModule, Crest],
+  imports: [MatButtonModule, Crest, TeamLink],
   template: `
     @if (match(); as m) {
       <div class="report">
@@ -34,7 +35,7 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
               <div class="h">{{ m.fixture.home }}</div>
               <div class="muted">{{ scorers(m, true) }}</div>
             </div>
-            <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 64px" />
+            <fl-crest kind="clubs" [id]="m.fixture.homeId" [flTeam]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 64px" />
           </div>
           <div class="middle">
             <div class="k">{{ where(m) }}</div>
@@ -46,7 +47,7 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
             <span class="result" [class]="'result ' + outcome(m)">{{ verdict(m) }}</span>
           </div>
           <div class="side away">
-            <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 64px" />
+            <fl-crest kind="clubs" [id]="m.fixture.awayId" [flTeam]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 64px" />
             <div class="who">
               <div class="h">{{ m.fixture.away }}</div>
               <div class="muted">{{ scorers(m, false) }}</div>
@@ -99,7 +100,7 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
               @for (g of m.goals; track g.minute + g.clubId + (g.scorer ?? '')) {
                 <div class="goal" [class.away]="g.clubId === m.fixture.awayId">
                   <span class="n min">{{ g.minute }}'</span>
-                  <fl-crest kind="clubs" [id]="g.clubId" [name]="g.clubId === m.fixture.homeId ? m.fixture.home : m.fixture.away"
+                  <fl-crest kind="clubs" [id]="g.clubId" [flTeam]="g.clubId" [name]="g.clubId === m.fixture.homeId ? m.fixture.home : m.fixture.away"
                             style="--crest-size: 20px" />
                   <span class="who"><b>{{ g.scorer ?? 'Unknown' }}</b>@if (g.assist) { <small>assist {{ g.assist }}</small> }</span>
                   <span class="n running">{{ runningScore(m, g) }}</span>

@@ -288,6 +288,110 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void A_round_fed_by_another_competitions_losers_is_drawn_once_that_round_is_over()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // the second competition's first round sends its losers into a qualifying round of the
+        // first, two weeks later (the Europa League's second round and the Conference League's third)
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var senior = body.Competitions[0];
+        senior.Stages.Insert(0, new StageDef
+        {
+            Id = "tcl-q", Name = "Qualifying round", Kind = "knockout", Legs = 2, Clubs = 4,
+            Dates = [$"{Season}-08-25", $"{Season}-09-01"],
+        });
+        var junior = new CompetitionDef
+        {
+            Id = "tel", Name = "Test Europa League", Short = "TEL", Kind = "club", Edition = senior.Edition,
+            Entry = new EntryRules
+            {
+                Ranking = "tbf-assoc",
+                Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "N3", Stage = "tel-q1" }, new SlotPlace { Slot = "N4", Stage = "tel-q1" }] }],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "tel-q1", Name = "First qualifying round", Kind = "knockout", Legs = 2, Clubs = 8,
+                    Dates = [$"{Season}-08-04", $"{Season}-08-11"],
+                    Out = [new Flow { Who = "losers", To = "tcl-q" }],
+                },
+            ],
+        };
+        body.Competitions = [senior, junior];
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        for (var i = 0; i < 400 && string.CompareOrdinal(game.Info().Date!, $"{Season}-08-18") < 0; i++)
+        {
+            var r = game.SimulateTo($"{Season}-08-18");
+            if (r.Stopped == "season-end") break;
+        }
+
+        // the feeding round is over, and the round it fed is drawn a week before its first night
+        Assert.Equal(0L, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'tel' AND stage = 'tel-q1' AND home_goals IS NULL"));
+        Assert.Equal(1L, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_drawn WHERE competition = 'tcl' AND stage = 'tcl-q'"));
+        var ties = db.Connection.Rows<(string Date, long? Goals)>(
+            "SELECT date, home_goals FROM career_cont_match WHERE competition = 'tcl' AND stage = 'tcl-q'").ToList();
+        Assert.Equal(4, ties.Count);
+        Assert.All(ties, t => Assert.Null(t.Goals));
+    }
+
+    [Fact]
+    public void A_competition_with_prize_money_pays_by_round_result_place_and_title()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        body.Competitions[0].Prizes = new CompetitionPrizes
+        {
+            Reach = new() { ["tcl-grp"] = 1_000_000, ["tcl-sf"] = 500_000, ["tcl-final"] = 700_000 },
+            Out = new() { ["tcl-sf"] = 50_000 },
+            Win = 10_000, Draw = 3_000,
+            Table = new TablePrizes { Share = 1_000, Bands = [new PrizeBand { Places = [1, 1], Amount = 100_000 }] },
+            Value = 2_000, Winner = 999_000,
+        };
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        PlayOut(game, club);
+
+        long Paid(string what) => db.Connection.ExecuteScalar<long>(
+            "SELECT coalesce(sum(amount), 0) FROM career_cont_prize WHERE competition = 'tcl' AND what LIKE @what", new { what });
+        long Count(string what) => db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_prize WHERE competition = 'tcl' AND what LIKE @what", new { what });
+        // the eight clubs of the group stage, the four of the semi-finals, the two of the final
+        Assert.Equal(8 * 1_000_000, Paid("reach:tcl-grp"));
+        Assert.Equal(4 * 500_000, Paid("reach:tcl-sf"));
+        Assert.Equal(2 * 700_000, Paid("reach:tcl-final"));
+        // the share by standing: one to eight shares among the eight
+        Assert.Equal(2_000 * (1 + 2 + 3 + 4 + 5 + 6 + 7 + 8), Paid("value"));
+        // every group match paid for its result: a winner, or both sides of a draw
+        var results = db.Connection.Rows<(long Home, long Away)>(
+            "SELECT home_goals, away_goals FROM career_cont_match WHERE competition = 'tcl' AND stage = 'tcl-grp'").ToList();
+        Assert.Equal(results.Sum(r => r.Home == r.Away ? 6_000L : 10_000L), Paid("match:%"));
+        // the table by place: each group's two clubs ranked across both, the best with its band
+        Assert.Equal(1_000 * (1 + 2 + 3 + 4 + 5 + 6 + 7 + 8) + 100_000, Paid("table:tcl-grp"));
+        // the two knocked out of the semi-finals, and the winner on top
+        Assert.Equal(2, Count("out:tcl-sf"));
+        var winner = db.Connection.ExecuteScalar<long>("SELECT club_id FROM career_cont_won WHERE competition = 'tcl'");
+        Assert.Equal(999_000, db.Connection.ExecuteScalar<long>(
+            "SELECT amount FROM career_cont_prize WHERE competition = 'tcl' AND what = 'winner' AND club_id = @winner", new { winner }));
+    }
+
+    [Fact]
     public void A_club_in_a_competition_of_another_part_of_the_year_can_still_enter()
     {
         var (tmp, db, structures, _) = Continent(Season);
@@ -630,6 +734,153 @@ public class ContinentalTests
         Assert.All(pool, t => Assert.Single(groups.Values, g => g.Contains(t)));
     }
 
+    [Theory]
+    [InlineData(4, 8)]
+    [InlineData(6, 6)]
+    public void A_league_phase_is_drawn_from_pots_with_associations_apart(int pots, int matches)
+    {
+        // 36 clubs best first, three from each of twelve associations spread over the pots
+        var pool = Enumerable.Range(1, 36).Select(i => (long)i).ToList();
+        string Code(long t) => $"A{(t - 1) % 12}";
+        var stage = new StageDef { Id = "lp", Kind = "league_phase", Draw = "pots", Pots = pots, Matches = matches };
+        var dates = Enumerable.Range(0, matches).Select(i => new DateOnly(2027, 9, 15).AddDays(i * 14)).ToList();
+        foreach (var seed in new[] { 1, 2, 3, 4 })
+        {
+            var drawn = CareerGame.LeaguePhaseDraw(pool, stage, dates, new Random(seed), t => Code(t), (a, b) => a == "A0" && b == "A1" || a == "A1" && b == "A0");
+            Assert.Equal(36 * matches / 2, drawn.Count);
+            var size = 36 / pots;
+            foreach (var club in pool)
+            {
+                var mine = drawn.Where(m => m.Home == club || m.Away == club).ToList();
+                var against = mine.Select(m => m.Home == club ? m.Away : m.Home).ToList();
+                Assert.Equal(matches, mine.Count);
+                Assert.Equal(matches / 2, mine.Count(m => m.Home == club));
+                Assert.Equal(matches, mine.Select(m => m.Matchday).Distinct().Count());
+                Assert.Equal(matches, against.Distinct().Count());
+                // the same number from every pot
+                Assert.All(against.GroupBy(o => (o - 1) / size), g => Assert.Equal(matches / pots, g.Count()));
+                Assert.Equal(pots, against.Select(o => (o - 1) / size).Distinct().Count());
+                // never its own association nor a banned one, never three of another
+                Assert.DoesNotContain(against, o => Code(o) == Code(club));
+                Assert.All(against.GroupBy(Code), g => Assert.True(g.Count() <= 2));
+                if (Code(club) == "A0") Assert.DoesNotContain(against, o => Code(o) == "A1");
+            }
+        }
+    }
+
+    [Fact]
+    public void A_league_phase_keeps_seven_clubs_of_one_association_apart()
+    {
+        // the 2029/30 Champions League of a career: seven English clubs, five Italian, and so down
+        var counts = new[] { 7, 5, 4, 4, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1 };
+        var codes = counts.SelectMany((n, i) => Enumerable.Repeat($"A{i}", n)).ToList();
+        var stage = new StageDef { Id = "lp", Kind = "league_phase", Draw = "pots", Pots = 4, Matches = 8 };
+        var dates = Enumerable.Range(0, 8).Select(i => new DateOnly(2029, 9, 15).AddDays(i * 14)).ToList();
+        foreach (var seed in new[] { 1, 2, 3 })
+        {
+            // the associations spread over the seeding as a ranking would leave them
+            var rng = new Random(seed);
+            var shuffled = codes.OrderBy(_ => rng.Next()).ToList();
+            var pool = Enumerable.Range(1, 36).Select(i => (long)i).ToList();
+            string Code(long t) => shuffled[(int)t - 1];
+            var drawn = CareerGame.LeaguePhaseDraw(pool, stage, dates, new Random(seed), Code);
+            Assert.Equal(144, drawn.Count);
+            Assert.DoesNotContain(drawn, m => Code(m.Home) == Code(m.Away));
+        }
+    }
+
+    [Fact]
+    public void A_team_in_two_competitions_is_never_given_two_matches_too_close()
+    {
+        // South Africa (1) plays its World Cup qualifiers on 20 and 24 March; the Cup of Nations
+        // qualifiers were given 24 and 28 March for it, against Ghana (2) and Tanzania (3)
+        var d = (int day) => new DateOnly(2029, 3, day);
+        var busy = new Dictionary<long, List<DateOnly>> { [1] = [d(20), d(24)] };
+        var matches = new List<CareerGame.ContMatch>
+        {
+            new(1, 5, 0, 1, d(24), 2, 1), new(1, 6, 0, 1, d(28), 1, 3),
+            new(1, 5, 0, 1, d(24), 3, 4),
+        };
+        var spread = CareerGame.Spread(matches, busy, d(1));
+        var all = busy[1].Concat(spread.Where(m => m.Home == 1 || m.Away == 1).Select(m => m.Date)).Order().ToList();
+        Assert.All(all.Zip(all.Skip(1)), p => Assert.True(p.Second.DayNumber - p.First.DayNumber >= 3, $"{p.First} and {p.Second}"));
+        // the match not involving South Africa keeps its day
+        Assert.Equal(d(24), spread.Single(m => m.Home == 3 && m.Away == 4).Date);
+    }
+
+    [Fact]
+    public void A_stage_with_two_matchdays_on_one_day_spreads_them_and_keeps_legs_in_order()
+    {
+        var d = (int day) => new DateOnly(2026, 8, day);
+        // three matchdays of a group all given the 13th
+        var group = new List<CareerGame.ContMatch> { new(1, 1, 0, 1, d(13), 1, 2), new(1, 2, 0, 1, d(13), 3, 1), new(1, 3, 0, 1, d(13), 1, 4) };
+        var days = CareerGame.Spread(group, new Dictionary<long, List<DateOnly>>(), d(1)).Select(m => m.Date).Order().ToList();
+        Assert.Equal(3, days.Distinct().Count());
+        // a tie's second leg pushed into: the first leg must still come before it
+        var tie = new List<CareerGame.ContMatch> { new(0, 0, 1, 1, d(18), 5, 6), new(0, 0, 1, 2, d(25), 6, 5) };
+        var busy = new Dictionary<long, List<DateOnly>> { [5] = [d(18)], [6] = [d(25)] };
+        var legs = CareerGame.Spread(tie, busy, d(1));
+        Assert.True(legs.Single(m => m.Leg == 1).Date < legs.Single(m => m.Leg == 2).Date);
+        Assert.DoesNotContain(legs, m => m.Date == d(18) || m.Date == d(25));
+    }
+
+    /// <summary>A club's match moved for a clash stays on a European night, clear of its weekend league.</summary>
+    [Fact]
+    public void A_clubs_moved_match_stays_midweek()
+    {
+        var wed = new DateOnly(2027, 9, 15);
+        var spread = CareerGame.Spread([new(0, 1, 0, 1, wed, 1, 2)], new Dictionary<long, List<DateOnly>> { [1] = [wed] }, wed.AddDays(-30),
+            day => day.DayOfWeek is DayOfWeek.Tuesday or DayOfWeek.Wednesday or DayOfWeek.Thursday);
+        Assert.Contains(spread[0].Date.DayOfWeek, new[] { DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday });
+        Assert.True(Math.Abs(spread[0].Date.DayNumber - wed.DayNumber) >= 3);
+    }
+
+    [Fact]
+    public void A_league_phase_the_pots_dont_divide_still_keeps_associations_apart()
+    {
+        // 37 clubs, one over, from twelve associations: drawn without pots, but never two of one
+        var pool = Enumerable.Range(1, 37).Select(i => (long)i).ToList();
+        string Code(long t) => $"A{(t - 1) % 12}";
+        var stage = new StageDef { Id = "lp", Kind = "league_phase", Draw = "pots", Pots = 6, Matches = 6 };
+        var dates = Enumerable.Range(0, 6).Select(i => new DateOnly(2029, 10, 1).AddDays(i * 14)).ToList();
+        var drawn = CareerGame.LeaguePhaseDraw(pool, stage, dates, new Random(4), Code);
+        Assert.DoesNotContain(drawn, m => Code(m.Home) == Code(m.Away));
+    }
+
+    [Fact]
+    public void Groups_are_drawn_from_pots_one_of_each_to_a_group()
+    {
+        // 48 teams best first in 12 groups: every group has one of the best twelve, one of the
+        // next twelve and so on, never a group of the weakest
+        var pool = Enumerable.Range(1, 48).Select(i => (long)i).ToList();
+        var stage = new StageDef { Id = "gs", Kind = "groups", Groups = 12, Meetings = 2 };
+        var dates = Enumerable.Range(0, 6).Select(i => new DateOnly(2027, 9, 1).AddDays(i * 7)).ToList();
+        foreach (var seed in new[] { 1, 2, 3 })
+        {
+            var matches = CareerGame.GroupDraw(pool, stage, dates, new Random(seed));
+            var groups = matches.SelectMany(m => new[] { (m.Group, Team: m.Home), (m.Group, Team: m.Away) }).Distinct()
+                .GroupBy(x => x.Group).ToDictionary(g => g.Key, g => g.Select(x => x.Team).ToList());
+            Assert.Equal(12, groups.Count);
+            foreach (var g in groups.Values)
+                Assert.Equal([0, 1, 2, 3], g.Select(t => (int)((t - 1) / 12)).OrderBy(p => p).ToList());
+        }
+    }
+
+    [Fact]
+    public void A_group_draw_keeps_apart_the_teams_its_rules_say()
+    {
+        // two clubs of each of 16 associations, 8 groups of 4: no group has two of one association
+        var pool = Enumerable.Range(1, 32).Select(i => (long)i).ToList();
+        string Code(long t) => $"A{(t - 1) % 16}";
+        var stage = new StageDef { Id = "gs", Kind = "groups", Groups = 8, Meetings = 2 };
+        var dates = Enumerable.Range(0, 6).Select(i => new DateOnly(2027, 9, 1).AddDays(i * 7)).ToList();
+        var matches = CareerGame.GroupDraw(pool, stage, dates, new Random(9), apart: (team, group) => group.Any(o => Code(o) == Code(team)));
+        var groups = matches.SelectMany(m => new[] { (m.Group, Team: m.Home), (m.Group, Team: m.Away) }).Distinct()
+            .GroupBy(x => x.Group).Select(g => g.Select(x => x.Team).ToList()).ToList();
+        Assert.Equal(8, groups.Count);
+        Assert.All(groups, g => Assert.Equal(g.Count, g.Select(Code).Distinct().Count()));
+    }
+
     [Fact]
     public void A_league_says_which_of_its_places_lead_into_the_continental_cup()
     {
@@ -915,5 +1166,47 @@ public class ContinentalTests
         Assert.NotEmpty(view.Stages[0].Zones!);
         Assert.Empty(view.Stages[1].Zones!);
         Assert.Empty(view.Stages[2].Zones!);
+    }
+
+    [Fact]
+    public void A_european_run_is_still_going_until_a_later_round_is_drawn_without_you()
+    {
+        // a calendar-year league writes its season up in December with the league phase still on:
+        // the board must not judge a run that has not ended (docs/objectives.md)
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        var c = db.Connection;
+        foreach (var t in new[] { "career_cont_match", "career_cont_entry", "career_cont_drawn", "career_cont_won" })
+            c.Execute($"DELETE FROM {t} WHERE competition = 'tcl'");
+        var us = clubs[0];
+        var them = clubs[1];
+        c.Execute("INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@e, 'tcl', 'tcl-grp', @us)", new { e = Season, us });
+        c.Execute("INSERT INTO career_cont_drawn (edition, competition, stage) VALUES (@e, 'tcl', 'tcl-grp')", new { e = Season });
+        c.Execute("""
+            INSERT INTO career_cont_match (edition, competition, stage, date, home_club_id, away_club_id)
+            VALUES (@e, 'tcl', 'tcl-grp', '2026-10-01', @us, @them)
+            """, new { e = Season, us, them });
+
+        // a match still to play
+        Assert.True(game.StillInContinental(Season, "tbf/tcl", us));
+        // every group match played, the semi-finals not drawn yet: waiting, not out
+        c.Execute("UPDATE career_cont_match SET home_goals = 0, away_goals = 1 WHERE competition = 'tcl'");
+        Assert.True(game.StillInContinental(Season, "tbf/tcl", us));
+        // the semi-finals drawn without you: the run is over
+        c.Execute("INSERT INTO career_cont_drawn (edition, competition, stage) VALUES (@e, 'tcl', 'tcl-sf')", new { e = Season });
+        Assert.False(game.StillInContinental(Season, "tbf/tcl", us));
+        // and drawn with you in them, still going
+        c.Execute("INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@e, 'tcl', 'tcl-sf', @us)", new { e = Season, us });
+        c.Execute("""
+            INSERT INTO career_cont_match (edition, competition, stage, date, home_club_id, away_club_id)
+            VALUES (@e, 'tcl', 'tcl-sf', '2027-02-01', @them, @us)
+            """, new { e = Season, us, them });
+        Assert.True(game.StillInContinental(Season, "tbf/tcl", us));
+        // the edition won by somebody: over whatever else
+        c.Execute("INSERT INTO career_cont_won (edition, competition, club_id) VALUES (@e, 'tcl', @them)", new { e = Season, them });
+        Assert.False(game.StillInContinental(Season, "tbf/tcl", us));
     }
 }

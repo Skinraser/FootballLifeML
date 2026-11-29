@@ -1,6 +1,7 @@
 {
   "country": 224,
   "name": "Netherlands",
+  "average_wage": 14000,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

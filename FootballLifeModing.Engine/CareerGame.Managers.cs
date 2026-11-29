@@ -116,7 +116,8 @@ public sealed partial class CareerGame
     /// </summary>
     public DugoutView? ManagerOf(long clubId)
     {
-        if (Current is { } c && MyClub(c) == clubId) return null;
+        // and nothing for the country you manage either: its dugout is yours too
+        if (Current is { } c && (MyClub(c) == clubId || c.NationClubId == clubId)) return null;
         var style = StyleOf(clubId);
         return new DugoutView(style.Name, style.How, ShapeOf(clubId), Of(style.Plan).Describe());
     }

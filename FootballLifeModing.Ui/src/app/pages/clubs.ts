@@ -1,6 +1,5 @@
 import { Component, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -11,7 +10,7 @@ import { RecordEditor } from '../shared/record-editor';
 
 @Component({
   selector: 'app-clubs',
-  imports: [FormsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, DataList, RecordEditor],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, DataList, RecordEditor],
   template: `
     <section class="panel">
       <div class="filters">
@@ -22,7 +21,12 @@ import { RecordEditor } from '../shared/record-editor';
             <mat-option [value]="null">All nations</mat-option>
             @for (n of nations(); track n.id) { <mat-option [value]="n.id">{{ n.name }}</mat-option> }
           </mat-select></mat-form-field>
-        <mat-checkbox [(ngModel)]="onlyMadeUp" (ngModelChange)="search()">Only with made-up players</mat-checkbox>
+        <mat-form-field subscriptSizing="dynamic"><mat-label>Show</mat-label>
+          <mat-select [(ngModel)]="show" (ngModelChange)="search()">
+            <mat-option value="all">All clubs</mat-option>
+            <mat-option value="madeUp">With made-up players</mat-option>
+            <mat-option value="noCrest">Without a crest</mat-option>
+          </mat-select></mat-form-field>
         <span class="count">{{ count() }}</span>
       </div>
       <app-data-list [items]="items()" [columns]="columns" [idOf]="idOf" [selectedId]="selectedId()" (select)="select($event)" (open)="edit()" />
@@ -43,7 +47,8 @@ export class ClubsPage extends EntityPage<ClubItem> {
   protected readonly squad = signal<PlayerItem[]>([]);
   protected readonly selectedPlayer = signal<number | null>(null);
   protected readonly playerId = (p: PlayerItem) => p.id;
-  protected onlyMadeUp = false;
+  /** One dropdown for the ways to narrow the list, so the filter row stays on one line. */
+  protected show: 'all' | 'madeUp' | 'noCrest' = 'all';
 
   protected readonly columns: Column<ClubItem>[] = [
     { label: 'Club', value: c => c.name, kind: 'strong' },
@@ -71,8 +76,18 @@ export class ClubsPage extends EntityPage<ClubItem> {
 
   protected itemId(c: ClubItem) { return c.id; }
   protected async query() {
-    // made-up clubs are few, so look through every club for them, not just the first page
-    const rows = await this.api.clubs({ text: this.text, nationId: this.nationId, limit: this.onlyMadeUp ? 100000 : this.limit });
-    return this.onlyMadeUp ? rows.filter(c => c.madeUp > 0) : rows;
+    // these narrow the whole world, so look through every club, not just the first page;
+    // the crests are asked for again each time, so one put on by hand drops off the list
+    const narrowed = this.show !== 'all';
+    const [rows, have] = await Promise.all([
+      this.api.clubs({ text: this.text, nationId: this.nationId, limit: narrowed ? 100000 : this.limit }),
+      this.show === 'noCrest' ? this.api.badgesHave('clubs') : Promise.resolve([] as number[]),
+    ]);
+    if (this.show === 'madeUp') return rows.filter(c => c.madeUp > 0);
+    if (this.show === 'noCrest') {
+      const withCrest = new Set(have);
+      return rows.filter(c => !withCrest.has(c.id));
+    }
+    return rows;
   }
 }

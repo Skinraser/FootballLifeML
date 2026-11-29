@@ -148,6 +148,71 @@ public sealed class CompetitionDef
     /// holders, super cups and FIFA's club competitions are filled from. Null: none given.
     /// </summary>
     public List<PastWinner>? PastWinners { get; set; }
+    /// <summary>
+    /// The competition's next format, written beside the one being played (docs/structures-next-format.md):
+    /// a whole competition of its own, played from the edition its <see cref="Edition"/> names. The
+    /// 2026-27 Nations League is four leagues and 2028-29 three of 18; both are in one file, and a
+    /// career plays the first until that edition is over and the second from then. Its stages keep
+    /// the ids of the ones they replace where something else names them (the leagues, the play-offs,
+    /// the quarter-finals), so a country's league carries over. Null: one format for every edition.
+    /// </summary>
+    public CompetitionDef? Next { get; set; }
+    /// <summary>
+    /// The format played before this one, when this is a <see cref="Next"/> the career has moved
+    /// on to: the rules that move the countries of its last edition into this one's leagues.
+    /// Set when the structures are read, never written.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public CompetitionDef? Before { get; set; }
+    /// <summary>
+    /// What the competition pays its clubs, round by round (docs/economy.md). Null: every match
+    /// pays both clubs a flat share of what its entrants earn, as before.
+    /// </summary>
+    public CompetitionPrizes? Prizes { get; set; }
+}
+
+/// <summary>
+/// A competition's prize money, in euros, as its organiser publishes it (UEFA's distribution
+/// circular): a fixed sum for each stage reached, one for being knocked out of a stage, a bonus
+/// for each win and draw of a table stage, a share by final place in it, a share by standing for
+/// the clubs that reach it, and one for winning it.
+/// </summary>
+public sealed class CompetitionPrizes
+{
+    /// <summary>Paid to every club that plays a stage, when it is drawn: stage id → euros. A qualifying round's fee, a league phase's starting fee, a knockout round's.</summary>
+    public Dictionary<string, long> Reach { get; set; } = [];
+    /// <summary>Paid to the clubs knocked out of a knockout stage, when it is decided: stage id → euros.</summary>
+    public Dictionary<string, long> Out { get; set; } = [];
+    /// <summary>Each win of a match in a table stage (league phase, groups).</summary>
+    public long Win { get; set; }
+    /// <summary>Each draw of a match in a table stage.</summary>
+    public long Draw { get; set; }
+    /// <summary>Paid by final place in a table stage, when it is played out.</summary>
+    public TablePrizes? Table { get; set; }
+    /// <summary>
+    /// The standing share (UEFA's value pillar): the clubs reaching the first table stage are ranked
+    /// on their country's place and their own strength, and the last gets one share of this, the
+    /// one above two, and so on. Null or 0: none.
+    /// </summary>
+    public long Value { get; set; }
+    /// <summary>On top of everything else, to the winner.</summary>
+    public long Winner { get; set; }
+    public List<string> Notes { get; set; } = [];
+}
+
+/// <summary>A table stage's prize by final place: shares counted up from the bottom, and bands on top.</summary>
+public sealed class TablePrizes
+{
+    /// <summary>One share to the last club, two to the one above it, and so on.</summary>
+    public long Share { get; set; }
+    public List<PrizeBand> Bands { get; set; } = [];
+}
+
+/// <summary>A sum paid to the clubs finishing in a range of places (1–8: €2m).</summary>
+public sealed class PrizeBand
+{
+    public List<int> Places { get; set; } = [];
+    public long Amount { get; set; }
 }
 
 /// <summary>Who enters, and at which stage.</summary>
@@ -340,6 +405,14 @@ public sealed class StageDef
     /// drawn. Empty: every edition is drawn.
     /// </summary>
     public List<List<string>> FirstGroups { get; set; } = [];
+    /// <summary>
+    /// Groups in which each team plays the other team of its pot home and away and everybody else
+    /// once: the Nations League from 2028-29, two of each pot in a group of six, six matches against
+    /// five teams. A group of an odd size (League C's seven) plays everybody once instead, on one
+    /// more match day, so it starts a window earlier. Meetings are ignored.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PotRivals { get; set; }
 
     public List<Flow> Out { get; set; } = [];
     /// <summary>Match dates of this edition (each leg or matchday), as yyyy-MM-dd.</summary>

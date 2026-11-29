@@ -79,6 +79,28 @@ public static class BodyCheck
         }
         // the place names it gives out and what each means where a country does not say
         p.AddRange(ContinentalCheck.OfBody(b));
+        // a competition's next format is checked as the body will be once a career plays it
+        foreach (var c in b.Competitions.Where(c => c.Next != null).ToList())
+        {
+            var next = c.Next!;
+            if (!int.TryParse(next.Edition.Split('/')[0], out var from) || !int.TryParse(c.Edition.Split('/')[0], out var now) || from <= now)
+                p.Add(new(c.Id, null, $"{c.Name}: its next format has to name a later edition than '{c.Edition}' (it names '{next.Edition}')"));
+            var was = b.Competitions;
+            var played = new CompetitionDef
+            {
+                Id = c.Id, Kind = c.Kind, Name = next.Name.Length > 0 ? next.Name : c.Name, Short = next.Short.Length > 0 ? next.Short : c.Short,
+                Edition = next.Edition, Every = next.Every ?? c.Every, Entry = next.Entry, Stages = next.Stages, Tiers = next.Tiers,
+                Movements = next.Movements, Byes = next.Byes, Verify = next.Verify, Next = next.Next,
+            };
+            b.Competitions = was.Select(x => ReferenceEquals(x, c) ? played : x).ToList();
+            try
+            {
+                p.AddRange(Problems(b, all.Select(x => ReferenceEquals(x, b) ? b : x).ToList())
+                    .Where(x => x.CompetitionId == c.Id)
+                    .Select(x => x with { Message = $"next format ({next.Edition}): {x.Message}" }));
+            }
+            finally { b.Competitions = was; }
+        }
         return p;
     }
 

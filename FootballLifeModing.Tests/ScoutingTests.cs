@@ -136,6 +136,27 @@ public class ScoutingTests
         Assert.Contains(found, t => truth[t.Id] != t.Level);
     }
 
+    [Fact]
+    public void A_player_is_worth_the_same_in_the_search_as_on_his_card()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 3);
+
+        // the list priced your guess and the card priced the truth, so a man your scouts had
+        // misread showed €540K in one and €9M in the other — and the card gave his real level away
+        var found = game.Search(null, null, null, null, null, limit: 200);
+        Assert.Contains(found, t => t.LevelRead.Contains('–', StringComparison.Ordinal));
+        foreach (var t in found.Take(60))
+        {
+            var card = game.Player(t.Id);
+            Assert.Equal(t.Value, card.ValueRead);
+            Assert.Equal(t.Level, card.Reckon);
+        }
+    }
+
     // ---- sending somebody ----
 
     /// <summary>A career with a scout on the staff, whatever the club's standing would have given it.</summary>

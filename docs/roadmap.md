@@ -16,7 +16,7 @@ This file is the to-do list. These are built and have their own documents:
 - **What is kept from a match** — [match-detail.md](match-detail.md). *Built.*
 - **The world's news** — [world-news.md](world-news.md). *Built.*
 - **The fans** — [fans.md](fans.md). *Built.*
-- **The media** — [press.md](press.md). *Built.*
+- **The media, the board and your players** — [conversations.md](conversations.md). *Built* (it replaced [press.md](press.md)).
 - **The other dugouts** — [managers.md](managers.md). *Built.*
 
 Everything below is still to do, roughly in the order it is worth doing.

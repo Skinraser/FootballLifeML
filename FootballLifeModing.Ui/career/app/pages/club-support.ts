@@ -3,15 +3,16 @@ import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { money } from '../core/format';
-import { ClubView, FansView, PressView } from '../core/models';
+import { ClubView, ConversationsView, FansView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { ClubHero } from '../shared/club-hero';
+import { Conversation } from '../shared/conversation';
 
-/** The people around the club: what stands behind the team, who comes through the gate, the press. */
+/** The people around the club: what stands behind the team, who comes through the gate, and who wants a word. */
 @Component({
   selector: 'fl-club-support',
-  imports: [BetweenJobs, DecimalPipe, FormsModule, MatButtonModule, ClubHero],
+  imports: [BetweenJobs, Conversation, DecimalPipe, FormsModule, MatButtonModule, ClubHero],
   template: `
     <div class="screen no-tabs board-screen">
       @if (state.info()?.managing === false) {
@@ -130,33 +131,39 @@ import { ClubHero } from '../shared/club-hero';
             </section>
           }
 
-          <!-- facing the media (docs/press.md) -->
-          @if (press(); as q) {
-            <section class="panel">
-              <div class="panel-head">
-                <h2 class="title">The press <span class="sub">{{ q.date }}</span></h2>
-              </div>
-              <p class="asked">&ldquo;{{ q.question }}&rdquo;</p>
-              @if (q.line === 'ignored') {
-                <p class="note">You never answered, and they stopped waiting. It ran without you.</p>
-              } @else if (q.line) {
-                <p class="note printed"><b>{{ q.printed }}</b></p>
-                <p class="note">It is in the papers now. There is nothing more to say about it.</p>
-              } @else {
-                <p class="note">
-                  There is no right answer. What calms the dressing room is what tells the board you
-                  are rattled, and what the supporters cheer is what you then have to make true.
-                </p>
-                <ul class="lines">
-                  @for (l of q.lines; track l.line) {
-                    <li>
-                      <button matButton="tonal" [disabled]="busy()" (click)="say(q.id, l.line)">{{ l.title }}</button>
-                      <span class="effect">Fans {{ l.fans }} · Squad {{ l.squad }} · Board {{ l.board }}</span>
-                    </li>
+          <!-- what the press, the board and your players ask you, and what you said (docs/conversations.md) -->
+          @if (talks(); as t) {
+            <div class="club-row">
+              <section class="panel">
+                <span class="label">Who wants a word</span>
+                @for (c of t.open; track c.id) {
+                  <fl-conversation [view]="c" (answered)="load()" />
+                } @empty {
+                  <p class="note">Nobody is waiting on you. The press, the board and your players come to you when the week gives them something to ask.</p>
+                }
+                @if (t.recent.length) {
+                  <span class="label sub-label">Lately</span>
+                  @for (c of t.recent; track c.id) {
+                    <details class="past">
+                      <summary><b>{{ c.from }}</b> · {{ c.question }}<span class="when">{{ c.date }}</span></summary>
+                      <fl-conversation [view]="c" />
+                    </details>
                   }
+                }
+              </section>
+              <section class="panel">
+                <span class="label">Your word</span>
+                <p class="note">What you have said in public or to the board that has to come true. Each is judged on the day it falls due.</p>
+                <ul class="wants">
+                  @for (p of t.pledges; track p.id) {
+                    <li [class.good]="p.status === 'kept'" [class.bad]="p.status === 'broken'">
+                      <b>{{ p.to === 'fans' ? 'To the supporters' : 'To the board' }}: {{ p.detail }}</b>
+                      <span>{{ pledgeState(p.status) }} · said {{ p.made }}{{ p.status === 'open' ? ' · due ' + p.due : '' }}</span>
+                    </li>
+                  } @empty { <li><span>You have not given anybody your word yet.</span></li> }
                 </ul>
-              }
-            </section>
+              </section>
+            </div>
           }
         </div>
       }
@@ -192,11 +199,11 @@ import { ClubHero } from '../shared/club-hero';
     .wants li.bad { border-left-color: var(--danger); }
     .wants li span { font-size: 12.5px; color: var(--muted); }
 
-    .asked { margin: 0 0 8px; font: italic 500 15px/1.4 inherit; }
-    .lines { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .lines li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .lines .effect { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .printed b { color: var(--accent); }
+    .sub-label { margin-top: 6px; }
+    .past { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--inset); }
+    .past summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+    .past summary .when { float: right; color: var(--faint); font-size: 12px; }
+    .past[open] summary { margin-bottom: 10px; }
 
     @media (max-width: 1100px) { .club-row { grid-template-columns: minmax(0, 1fr); } }
   `,
@@ -205,7 +212,7 @@ export class ClubSupportPage extends CareerPage {
   protected override readonly hints = '';
   protected readonly club = signal<ClubView | null>(null);
   protected readonly fans = signal<FansView | null>(null);
-  protected readonly press = signal<PressView | null>(null);
+  protected readonly talks = signal<ConversationsView | null>(null);
   protected readonly staff = signal<{ role: string; title: string; quality: number; have: number; room: number }[]>([]);
   protected readonly busy = signal(false);
   protected readonly money = money;
@@ -235,29 +242,19 @@ export class ClubSupportPage extends CareerPage {
   });
 
   protected async load() {
-    const [club, fans, press, staff] = await Promise.all([
-      this.api.club(), this.api.fans(), this.api.press(), this.api.staff().catch(() => null),
+    const [club, fans, talks, staff] = await Promise.all([
+      this.api.club(), this.api.fans(), this.api.conversations().catch(() => null), this.api.staff().catch(() => null),
     ]);
     // what stands behind the team: the staff you employ, for the facilities card
     this.staff.set((staff?.roles ?? []).map(r => ({ role: r.role, title: r.title, quality: r.quality, have: r.have, room: r.room })));
     this.club.set(club);
-    this.press.set(press);
+    this.talks.set(talks);
     this.fans.set(fans);
     if (fans) this.price = fans.ticket;
   }
 
-  /** Answers them. Three rooms were listening and they hear different things. */
-  protected async say(id: number, line: string) {
-    this.busy.set(true);
-    try {
-      await this.notify.guard(async () => {
-        const r = await this.api.say(id, line);
-        this.notify.info(r.printed ?? 'It is in the papers.');
-        await this.load();
-      });
-    } finally {
-      this.busy.set(false);
-    }
+  protected pledgeState(status: string) {
+    return status === 'open' ? 'Still to come' : status === 'kept' ? 'Kept' : status === 'broken' ? 'Broken' : 'No longer yours to keep';
   }
 
   /** Sets what a ticket costs. They notice being gouged far more than being given a discount. */

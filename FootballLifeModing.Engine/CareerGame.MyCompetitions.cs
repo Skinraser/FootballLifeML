@@ -14,10 +14,15 @@ namespace FootballLifeModing.Engine;
 public sealed partial class CareerGame
 {
     /// <param name="of">The season to read, or the one being played when none is given.</param>
-    public List<MyCompetitionView> MyCompetitions(int? of = null)
+    /// <param name="team">
+    /// Whose competitions: the country you manage when it is named, your club otherwise
+    /// (CareerGame.NationSide).
+    /// </param>
+    public List<MyCompetitionView> MyCompetitions(int? of = null, long? team = null)
     {
         EnsureWorldSeason();
         var c = Current;
+        if (c != null && team is { } t && t == c.NationClubId) return NationCompetitions(t, of ?? YourSeason(c));
         // the last club's while you are between jobs: this screen is for watching football, not
         // for running a club, and the league you were in is the one you go on following. Nothing
         // on it is claimed as yours any more — no table row is marked, and no match is yours to
@@ -62,11 +67,16 @@ public sealed partial class CareerGame
             if (cup != null) mine.Add(new MyCompetitionView(cup.Id, cup.Name, "cup", CupBadge.Kind, CupBadge.IdOf(cup.Id)));
         }
 
-        // the edition being played, which is the latest one the club was entered into
+        // the edition being played, which is the latest one the club was entered into. A
+        // confederation's season runs July to June whatever the league's does, so a calendar-year
+        // league's season meets two editions: the one finishing in its spring, the one starting
+        // in its summer (an edition is named for the year it starts)
         var continental = ContinentalCompetitions().ToList();
-        foreach (var id in _conn.Rows<string>(
-                     "SELECT DISTINCT competition FROM career_cont_entry WHERE club_id = @clubId AND edition = @season",
-                     new { clubId, season }))
+        var editions = OnCountryYear(c) ? new[] { season - 1, season } : [season];
+        foreach (var id in _conn.Rows<string>("""
+                     SELECT competition FROM career_cont_entry WHERE club_id = @clubId AND edition IN @editions
+                     GROUP BY competition ORDER BY max(edition), competition
+                     """, new { clubId, editions }))
         {
             var found = continental.FirstOrDefault(x => x.Competition.Id == id);
             if (found.Competition == null) continue;

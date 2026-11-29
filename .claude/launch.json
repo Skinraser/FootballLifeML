@@ -330,6 +330,97 @@
       ],
       "port": 5211,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-perf",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-heANAP/de879d45-b3e6-46f9-9dae-bc25ff334da3/scratchpad/app/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5213",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-c",
+        "Release",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5213,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-team",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/222f7220-025a-4a64-96ee-38ad00d29ea1/scratchpad/team/home",
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/222f7220-025a-4a64-96ee-38ad00d29ea1/scratchpad/team/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5215",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5215,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-talk",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-s2wDn1/dca585b4-6da6-4a5b-a4a7-236c8d14ec65/scratchpad/talk/home",
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-s2wDn1/dca585b4-6da6-4a5b-a4a7-236c8d14ec65/scratchpad/talk/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5231",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5231,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-natl",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-41F6yB/a484be58-042c-4ffa-af98-dc689377587b/scratchpad/natl/home",
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-41F6yB/a484be58-042c-4ffa-af98-dc689377587b/scratchpad/natl/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5233",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5233,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-cal",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/34552a7b-d216-486a-a75f-e0aea60059b3/scratchpad/cal/home",
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/34552a7b-d216-486a-a75f-e0aea60059b3/scratchpad/cal/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5241",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5241,
+      "autoPort": false
     }
   ]
 }

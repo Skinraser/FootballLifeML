@@ -16,6 +16,10 @@ export const routes: Routes = [
   // the Season tab's Competition is the country screen, opened on the league you are in: one
   // screen reads every competition of the world, yours among them
   { path: 'competition', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
+  // a continental competition of yours — your club's European nights, your country's qualifiers
+  // and tournaments — drawn by the confederation screen but kept in the Season section, so the
+  // Champions League is one click from your league table rather than three tabs away in the World
+  { path: 'competition/continental', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   // another competition of your country, drawn by the World screen's component but kept inside the
   // Competition section, so opening the division below yours does not move the rail to the World
   { path: 'world', loadComponent: () => import('./pages/world').then(m => m.WorldPage) },
@@ -30,10 +34,13 @@ export const routes: Routes = [
   { path: 'dressing-room', loadComponent: () => import('./pages/dressing-room').then(m => m.DressingRoomPage) },
   // the club is three screens, not one scroll: what the board asks of you, the money, and the
   // people around it. They share the hero strip (shared/club-hero) and nothing else
+  // any club of the world, from its name or crest wherever it appears (shared/team-link.ts)
+  { path: 'team', loadComponent: () => import('./pages/team').then(m => m.TeamPage) },
   { path: 'club', loadComponent: () => import('./pages/club').then(m => m.ClubPage) },
   { path: 'club/finances', loadComponent: () => import('./pages/club-finances').then(m => m.ClubFinancesPage) },
   { path: 'club/support', loadComponent: () => import('./pages/club-support').then(m => m.ClubSupportPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
+  { path: 'manager/trophies', loadComponent: () => import('./pages/trophies').then(m => m.TrophiesPage) },
   { path: 'jobs', loadComponent: () => import('./pages/jobs').then(m => m.JobsPage) },
   { path: 'country', loadComponent: () => import('./pages/country').then(m => m.CountryPage) },
   { path: 'link', loadComponent: () => import('./pages/link').then(m => m.LinkPage) },
@@ -110,7 +117,6 @@ export const CAREER_NAV: NavSection[] = [
     id: 'world', title: 'World', colour: '#7FD18B',
     pages: [
       { path: '/world', title: 'All leagues', icon: 'world' },
-      { path: '/country', title: 'National team', icon: 'country' },
     ],
   },
   {
@@ -120,6 +126,7 @@ export const CAREER_NAV: NavSection[] = [
       { path: '/club/finances', title: 'Finances', icon: 'club' },
       { path: '/club/support', title: 'Supporters', icon: 'country' },
       { path: '/manager', title: 'Manager', icon: 'manager' },
+      { path: '/manager/trophies', title: 'Trophies', icon: 'manager' },
       { path: '/jobs', title: 'Jobs', icon: 'jobs' },
       { path: '/link', title: 'FL26 link', icon: 'club' },
       { path: '/saves', title: 'Saves', icon: 'club' },
@@ -127,7 +134,22 @@ export const CAREER_NAV: NavSection[] = [
   },
 ];
 
+/**
+ * The Team section while the country you manage is on show: the club's own screens where a
+ * country has the same thing — its squad and its tactics, read and set the same way — and the
+ * call-ups, which only a country has. A country has no contracts, training ground, staff or
+ * academy, so those stay the club's.
+ */
+export const NATION_TEAM_PAGES: RailItem[] = [
+  { path: '/squad', title: 'Squad', icon: 'squad' },
+  { path: '/tactics', title: 'Tactics', icon: 'tactics' },
+  { path: '/country', title: 'Call-ups', icon: 'country' },
+];
+
+/** The club's Team screens that a country has a version of, so the switch leaves you on them. */
+export const SHARED_TEAM_PAGES = new Set(['/squad', '/tactics']);
+
 /** Every screen the bar names, in the order it names them. */
-export const CAREER_RAIL: RailItem[] = CAREER_NAV.flatMap(s => s.pages);
+export const CAREER_RAIL: RailItem[] = [...CAREER_NAV.flatMap(s => s.pages), ...NATION_TEAM_PAGES];
 
 export const CAREER_SECTIONS: Section[] = CAREER_RAIL.map(r => ({ path: r.path, title: r.title }));

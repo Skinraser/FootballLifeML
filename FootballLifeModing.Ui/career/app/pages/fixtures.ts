@@ -10,6 +10,7 @@ import { day, outcome, score } from '../core/format';
 import { ExportReport, Fixture, GameLinkStatus, MatchStats, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { TeamTalk } from '../shared/team-talk';
+import { TeamLink } from '../shared/team-link';
 
 const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: '🟥', injury: '✚', sub: '⇄' };
 
@@ -20,7 +21,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
  */
 @Component({
   selector: 'fl-fixtures',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, TeamTalk],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, TeamTalk, TeamLink],
   template: `
     <div class="screen fixtures">
       <div class="split fixtures-split">
@@ -46,8 +47,8 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
               <button class="fx" [class.next]="f.id === matchDay()?.id" [class.on]="f.id === selected()" (click)="choose(f)">
                 <span class="n when">{{ shortDate(f.date) }}</span>
                 <span class="comp"><i [style.background]="compColour(f)"></i>{{ f.competition ?? state.info()?.competition }}</span>
-                <span class="ha">{{ f.homeId === state.info()?.clubId ? 'HOME' : 'AWAY' }}</span>
-                <fl-crest kind="clubs" [id]="oppId(f)" [name]="oppName(f)" style="--crest-size: 22px" />
+                <span class="ha">{{ f.homeId === state.teamId() ? 'HOME' : 'AWAY' }}</span>
+                <fl-crest kind="clubs" [id]="oppId(f)" [flTeam]="oppId(f)" [name]="oppName(f)" style="--crest-size: 22px" />
                 <span class="opp">{{ oppName(f) }}</span>
                 <span class="n sc" [class.none]="f.homeGoals === null">{{ f.homeGoals === null ? '—' : score(f) }}</span>
                 <span class="res" [class]="resultOf(f)">{{ resultLabel(f) }}</span>
@@ -61,6 +62,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
       </section>
       <div class="right-col">
       <section class="panel season-card">
+        @if (state.side() === 'club') {
         <div class="race">
         <div class="race-head">
           <span class="label">Points race · {{ state.info()?.competition }}</span>
@@ -75,6 +77,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
         </svg>
         <div class="race-foot"><span>MD1</span><span>MD{{ Math.max(1, Math.round(race().played / 2)) }}</span><span>MD{{ race().played }}</span></div>
         </div>
+        }
 
         <div class="record">
         <div class="three">
@@ -98,10 +101,10 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
             <span class="chip">{{ m.fixture.stage ?? 'Round ' + m.fixture.round }} · {{ day(m.fixture.date) }}</span>
             <div class="big-score">
               <span class="team">
-                <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 28px" />{{ m.fixture.home }}</span>
+                <fl-crest kind="clubs" [id]="m.fixture.homeId" [flTeam]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 28px" />{{ m.fixture.home }}</span>
               <span class="score">{{ score(m.fixture) }}</span>
               <span class="team">{{ m.fixture.away }}
-                <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 28px" /></span>
+                <fl-crest kind="clubs" [id]="m.fixture.awayId" [flTeam]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 28px" /></span>
             </div>
             @if (m.fixture.homeGoals !== null) {
               <button matButton="filled" [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">Match report</button>
@@ -237,14 +240,30 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
           </span>
           <div class="big-score">
             <span class="team">
-              <fl-crest kind="clubs" [id]="t.homeId" [name]="t.home" style="--crest-size: 28px" />{{ t.home }}</span>
+              <fl-crest kind="clubs" [id]="t.homeId" [flTeam]="t.homeId" [name]="t.home" style="--crest-size: 28px" />{{ t.home }}</span>
             <span class="score">{{ score(t) }}</span>
             <span class="team">{{ t.away }}
-              <fl-crest kind="clubs" [id]="t.awayId" [name]="t.away" style="--crest-size: 28px" /></span>
+              <fl-crest kind="clubs" [id]="t.awayId" [flTeam]="t.awayId" [name]="t.away" style="--crest-size: 28px" /></span>
           </div>
           </div>
-          <p class="muted">The rest of the world plays its cups and its European nights on its own, so this one has a
-            result but no report. Your league matches are the ones you manage.</p>
+          @if (t.kind === 'international') {
+            <!-- a friendly of your country's: arranged per window, played from here or from the squad screen -->
+            @if (t.homeGoals === null) {
+              <p class="muted">A friendly in the {{ shortDate(t.date) }} window. Name the squad for it on the national team's
+                Squad screen; the selectors pick for you if you don't.</p>
+              <div class="actions center">
+                <button matButton="tonal" routerLink="/country">Squad</button>
+                @if (t.date <= (state.info()?.date ?? '')) {
+                  <button matButton="filled" (click)="playFriendly(t)">Play it</button>
+                }
+              </div>
+            } @else {
+              <p class="muted">A friendly: its result moves the ranking, but it keeps no report.</p>
+            }
+          } @else {
+            <p class="muted">The rest of the world plays its cups and its European nights on its own, so this one has a
+              result but no report. Your league matches are the ones you manage.</p>
+          }
         }
       </section>
       </div>
@@ -436,7 +455,7 @@ export class FixturesPage extends CareerPage {
   });
   /** Your season in six numbers, for the strip under the page head. */
   protected readonly tally = computed(() => {
-    const club = this.state.info()?.clubId ?? null;
+    const club = this.state.teamId() ?? null;
     const played = this.fixtures().filter(f => f.homeGoals !== null);
     const gf = played.reduce((n, f) => n + (f.homeId === club ? f.homeGoals! : f.awayGoals!), 0);
     const ga = played.reduce((n, f) => n + (f.homeId === club ? f.awayGoals! : f.homeGoals!), 0);
@@ -454,7 +473,7 @@ export class FixturesPage extends CareerPage {
   });
 
   protected readonly record = computed(() => {
-    const club = this.state.info()?.clubId ?? null;
+    const club = this.state.teamId() ?? null;
     const r = this.fixtures().map(f => outcome(f, club)).filter(x => x);
     return `W${r.filter(x => x === 'W').length} D${r.filter(x => x === 'D').length} L${r.filter(x => x === 'L').length}`;
   });
@@ -524,22 +543,23 @@ export class FixturesPage extends CareerPage {
   });
 
   protected oppId(f: Fixture): number {
-    return f.homeId === this.state.info()?.clubId ? f.awayId : f.homeId;
+    return f.homeId === this.state.teamId() ? f.awayId : f.homeId;
   }
 
   protected oppName(f: Fixture): string {
-    return f.homeId === this.state.info()?.clubId ? f.away : f.home;
+    return f.homeId === this.state.teamId() ? f.away : f.home;
   }
 
   protected compColour(f: Fixture): string {
     const name = f.competition ?? '';
+    if (f.kind === 'international') return '#7FD18B';
     if (name === this.state.info()?.competition) return '#5AA9FF';
     return f.stage ? '#8B7CFF' : '#F5B83D';
   }
 
   protected resultOf(f: Fixture): 'W' | 'D' | 'L' | 'NEXT' | '' {
     if (f.homeGoals === null) return f.id === this.matchDay()?.id ? 'NEXT' : '';
-    const mineHome = f.homeId === this.state.info()?.clubId;
+    const mineHome = f.homeId === this.state.teamId();
     const me = mineHome ? f.homeGoals : f.awayGoals!;
     const them = mineHome ? f.awayGoals! : f.homeGoals;
     return me > them ? 'W' : me === them ? 'D' : 'L';
@@ -559,7 +579,7 @@ export class FixturesPage extends CareerPage {
    * above the drop, spread evenly over the season — a pace, not a prediction.
    */
   protected readonly race = computed(() => {
-    const club = this.state.info()?.clubId;
+    const club = this.state.teamId();
     const mine = this.fixtures().filter(f => f.homeGoals !== null && (f.homeId === club || f.awayId === club));
     const table = this.table();
     const size = table.length || 18;
@@ -590,7 +610,7 @@ export class FixturesPage extends CareerPage {
 
   /** How the season splits home and away, as the canvas's two bars read it. */
   protected readonly splits = computed(() => {
-    const club = this.state.info()?.clubId;
+    const club = this.state.teamId();
     const of = (home: boolean) => {
       const list = this.fixtures().filter(f => f.homeGoals !== null && (home ? f.homeId === club : f.awayId === club));
       const w = list.filter(f => this.resultOf(f) === 'W').length;
@@ -613,18 +633,20 @@ export class FixturesPage extends CareerPage {
       width: '1.6fr', kind: 'muted',
       crest: f => ({ kind: f.badgeKind ?? 'competitions', id: f.badgeId, name: f.competition ?? '' }),
     },
-    { label: '', value: f => (f.homeId === this.state.info()?.clubId ? 'H' : 'A'), width: '24px', align: 'center' },
+    { label: '', value: f => (f.homeId === this.state.teamId() ? 'H' : 'A'), width: '24px', align: 'center' },
     {
       label: 'Opponent', value: f => this.opponent(f).name, kind: 'strong',
       crest: f => ({ kind: 'clubs' as const, ...this.opponent(f) }),
     },
     { label: 'Score', value: f => score(f), width: '120px', align: 'center' },
-    { label: '', value: f => outcome(f, this.state.info()?.clubId ?? null), width: '28px', align: 'center' },
+    { label: '', value: f => outcome(f, this.state.teamId() ?? null), width: '28px', align: 'center' },
   ];
 
   protected async load() {
     const [list, link, home] = await Promise.all([
-      this.api.fixtures(), this.api.gameLink(), this.api.home().catch(() => null),
+      // the team on show: a country has no league, so no table either to draw the pace from
+      this.api.fixtures(this.state.side() === 'nation' ? { side: 'nation' } : {}), this.api.gameLink(),
+      this.state.side() === 'nation' ? Promise.resolve(null) : this.api.home().catch(() => null),
     ]);
     this.fixtures.set(list);
     this.link.set(link);
@@ -633,7 +655,7 @@ export class FixturesPage extends CareerPage {
     const asked = Number(this.fixture());
     // a cup tie has no match report behind it, so the screen opens on a league match
     const league = list.filter(f => f.id > 0);
-    const current = league.find(f => f.id === (this.selected() ?? asked)) ?? league.find(f => f.homeGoals === null) ?? league[league.length - 1];
+    const current = league.find(f => f.id === (this.selected() ?? asked)) ?? list.find(f => f.id === asked) ?? league.find(f => f.homeGoals === null) ?? league[league.length - 1];
     if (current) await this.choose(current);
   }
 
@@ -648,7 +670,7 @@ export class FixturesPage extends CareerPage {
 
   /** The other club in one of your matches. */
   private opponent(f: Fixture) {
-    const yours = this.state.info()?.clubId;
+    const yours = this.state.teamId();
     return f.homeId === yours ? { id: f.awayId, name: f.away } : { id: f.homeId, name: f.home };
   }
 
@@ -718,6 +740,12 @@ export class FixturesPage extends CareerPage {
       this.notify.info('Result saved');
       await this.state.changed();
     }
+  }
+
+  /** A friendly is a row of its own table; its id on the list is that row's, made negative. */
+  protected async playFriendly(f: Fixture) {
+    const id = -f.id - 2_000_000_000;
+    if (await this.notify.guard(async () => this.notify.info((await this.api.simulateInternational(id)).message))) await this.state.changed();
   }
 
   protected async simulate() {

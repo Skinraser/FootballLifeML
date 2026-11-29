@@ -78,13 +78,14 @@ public static class Renewal
     }
 
     /// <summary>
-    /// What a man asks to stay: the going rate for the place he thinks he has (Contracts.Demand), and
+    /// What a man asks to stay: what he is worth and has been playing (Contracts.Demand), and
     /// then himself — an ambitious man asks more, a loyal one less. It is the same pull as in a
     /// haggle over your own players' wages (docs/negotiation.md), at about half the weight, because
     /// here nobody is haggling: it is his first word.
     /// </summary>
-    public static long Demand(Personality who, long value, string status, long currentWage, int age, bool star = false, Pay? scale = null) =>
-        Economy.Round(Contracts.Demand(value, status, currentWage, staying: true, age, star: star, scale: scale)
+    public static long Demand(Personality who, long value, long currentWage, int age, bool star = false, Pay? scale = null,
+                              double market = 0, double playing = 1) =>
+        Economy.Round(Contracts.Demand(value, currentWage, staying: true, age, star: star, scale: scale, market: market, playing: playing)
                       * (1 + 0.08 * (who.Ambition - 10.5) / 9.5 - 0.12 * (who.Loyalty - 10.5) / 9.5));
 
     /// <summary>

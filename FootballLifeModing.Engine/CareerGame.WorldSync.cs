@@ -125,9 +125,9 @@ public sealed partial class CareerGame
                 """, new { code }, tx);
 
         // ---- leagues ----
-        var competitions = Matches("competition", tx);
-        var worldLeagueNation = _conn.Rows<(long Id, long Nation)>("SELECT id, nation_id FROM w.competition", transaction: tx)
-            .ToDictionary(x => x.Id, x => x.Nation);
+        var diff = _worldDiff ??= Diff(tx);
+        var competitions = diff.Competitions;
+        var worldLeagueNation = diff.LeagueNations;
         var newLeagues = new HashSet<long>();
         foreach (var (world, save) in competitions.ToList())
         {
@@ -147,9 +147,8 @@ public sealed partial class CareerGame
         using var tx2 = _conn.BeginTransaction();
 
         // ---- clubs ----
-        var clubs = Matches("club", tx2);
-        var worldClubs = _conn.Rows<(long Id, long Nation, long? Competition, long? Parent)>(
-            "SELECT id, nation_id, competition_id, parent_club_id FROM w.club", transaction: tx2).ToDictionary(c => c.Id);
+        var clubs = diff.Clubs;
+        var worldClubs = diff.WorldClubs;
         var counts = _conn.Rows<(long Competition, long Clubs)>(
             "SELECT competition_id, count(*) FROM main.club WHERE competition_id IS NOT NULL GROUP BY competition_id", transaction: tx2)
             .ToDictionary(x => x.Competition, x => (int)x.Clubs);
@@ -195,15 +194,10 @@ public sealed partial class CareerGame
         // the world's men the career has never had: at a club of the country in reach, or — on the
         // turn of the year — with no club at all; and the men of a new club, linked to a source or not
         var newClubs = added.Select(a => a.World).ToHashSet();
-        var players = Matches("player", tx2, linkedOnly: false);
-        var worldPlayers = _conn.Rows<(long Id, long? Club, long? Nation, long Linked)>("""
-            SELECT p.id, p.club_id, p.nation_id, EXISTS (SELECT 1 FROM w.source_link l WHERE l.entity = 'player' AND l.entity_id = p.id)
-            FROM w.player p
-            """, transaction: tx2).ToDictionary(p => p.Id);
         var newPlayers = 0;
-        foreach (var (world, save) in players)
+        foreach (var p in diff.NewPlayers.Values.ToList())
         {
-            if (save != null || !worldPlayers.TryGetValue(world, out var p)) continue;
+            var world = p.Id;
             long? club = null;
             if (p.Club is { } wc)
             {
@@ -216,6 +210,7 @@ public sealed partial class CareerGame
             else if (country != null || p.Linked == 0) continue;
             var nation = p.Nation is { } wn ? nations.GetValueOrDefault(wn) : null;
             Copy("player", world, columns["player"], new() { ["club_id"] = club, ["nation_id"] = nation }, tx2);
+            diff.NewPlayers.Remove(world);
             newPlayers++;
         }
         tx2.Commit();
@@ -223,9 +218,35 @@ public sealed partial class CareerGame
         // a league the files keep as several competitions, which a new one may be part of
         if (newLeagues.Count > 0 || added.Count > 0) MergeSourceLeagues();
         ForgetStructures();
-        _payScales = null;
+        _payScales = null; _marketScales = null;
         return new WorldSyncResult(newNations, newLeagues.Count, added.Count, newPlayers, renamed, leftOut);
     }
+
+    /// <summary>
+    /// What the world has that the save may not, read once for a game (a request) and kept up to
+    /// date as rows are copied: comparing the world's four hundred thousand players with the save's
+    /// takes seconds, and on a day in late June a hundred countries settle.
+    /// </summary>
+    sealed record WorldDiff(Dictionary<long, long?> Competitions, Dictionary<long, long> LeagueNations, Dictionary<long, long?> Clubs,
+                            Dictionary<long, (long Id, long Nation, long? Competition, long? Parent)> WorldClubs,
+                            Dictionary<long, (long Id, long? Club, long? Nation, long Linked)> NewPlayers);
+
+    WorldDiff? _worldDiff;
+
+    WorldDiff Diff(Microsoft.Data.Sqlite.SqliteTransaction tx) => new(
+        Matches("competition", tx),
+        _conn.Rows<(long Id, long Nation)>("SELECT id, nation_id FROM w.competition", transaction: tx).ToDictionary(x => x.Id, x => x.Nation),
+        Matches("club", tx),
+        _conn.Rows<(long Id, long Nation, long? Competition, long? Parent)>(
+            "SELECT id, nation_id, competition_id, parent_club_id FROM w.club", transaction: tx).ToDictionary(c => c.Id),
+        // the world's men the save has none of: no source of theirs is one of the save's
+        _conn.Rows<(long Id, long? Club, long? Nation, long Linked)>("""
+            SELECT p.id, p.club_id, p.nation_id, EXISTS (SELECT 1 FROM w.source_link l WHERE l.entity = 'player' AND l.entity_id = p.id)
+            FROM w.player p
+            WHERE NOT EXISTS (SELECT 1 FROM w.source_link wl
+                              JOIN main.source_link ml ON ml.entity = 'player' AND ml.source = wl.source AND ml.source_id = wl.source_id
+                              WHERE wl.entity = 'player' AND wl.entity_id = p.id)
+            """, transaction: tx).ToDictionary(p => p.Id));
 
     /// <summary>The columns of a table the world and the save both have, the id aside.</summary>
     List<string> SharedColumns(string table)

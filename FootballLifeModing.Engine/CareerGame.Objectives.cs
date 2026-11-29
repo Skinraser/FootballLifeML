@@ -483,6 +483,10 @@ public sealed partial class CareerGame
             // club never played a match in. A number is always a real answer, and it has to be
             // able to be zero (out in the first round) or below it (a season spent losing money).
             if (answer is not { } reached) continue;
+            // a European run is not over because your league's season is: a calendar-year league
+            // writes its season up in December, with the league phase still being played and the
+            // knockouts in February. It is judged when the run ends (JudgeLateObjectives)
+            if (o.Kind == ObjectiveKinds.Continental && StillInContinental(season, o.Competition, c.ClubId)) continue;
             // a league is met by finishing at or above the place; a knockout by reaching the round
             var met = o.Kind == ObjectiveKinds.League ? reached <= o.Target : reached >= o.Target;
             _conn.Execute("""
@@ -552,6 +556,92 @@ public sealed partial class CareerGame
         return (index, $"went out in the {InSentence(competition.Stages[index].Name)}");
     }
 
+    /// <summary>
+    /// Whether a club's run in a European competition is still going: it has a match to play, or a
+    /// stage it has been entered into and not yet played, or it has played the last stage it reached
+    /// and the next one has not been drawn yet. It is over once the edition has a winner, or a stage
+    /// after the furthest it reached has been drawn without it — never on a guess in between, so a
+    /// run waiting for a draw is never called finished.
+    /// </summary>
+    internal bool StillInContinental(int season, string key, long club)
+    {
+        var competitionId = key.Contains('/') ? key[(key.IndexOf('/') + 1)..] : key;
+        var found = ContinentalCompetitions().FirstOrDefault(x => x.Competition.Id == competitionId);
+        if (found.Competition is not { Stages.Count: > 0 } competition) return false;
+        var editions = new[] { season, season + 1 };
+        var args = new { competition = competitionId, editions, club };
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_cont_won WHERE competition = @competition AND edition IN @editions", args) > 0)
+            return false;
+        if (_conn.ExecuteScalar<long>("""
+                SELECT count(*) FROM career_cont_match
+                WHERE competition = @competition AND edition IN @editions AND (home_club_id = @club OR away_club_id = @club)
+                  AND home_goals IS NULL
+                """, args) > 0) return true;
+        var reached = _conn.Rows<string>("""
+                SELECT stage FROM career_cont_match
+                WHERE competition = @competition AND edition IN @editions AND (home_club_id = @club OR away_club_id = @club)
+                UNION SELECT stage FROM career_cont_entry WHERE competition = @competition AND edition IN @editions AND club_id = @club
+                """, args)
+            .Select(st => competition.Stages.FindIndex(x => x.Id == st)).Where(i => i >= 0).ToList();
+        if (reached.Count == 0) return false;
+        // entered into a stage that has not been drawn yet
+        var drawn = _conn.Rows<string>("SELECT stage FROM career_cont_drawn WHERE competition = @competition AND edition IN @editions", args)
+            .ToHashSet(StringComparer.Ordinal);
+        var furthest = reached.Max();
+        if (!drawn.Contains(competition.Stages[furthest].Id)) return true;
+        if (furthest == competition.Stages.Count - 1) return false;
+        // a later stage drawn without you is the end of the run; none drawn yet, and you wait for it
+        return !Enumerable.Range(furthest + 1, competition.Stages.Count - furthest - 1).Any(i => drawn.Contains(competition.Stages[i].Id));
+    }
+
+    /// <summary>
+    /// Judges the European objectives a season's write-up left open because the run was still going,
+    /// on the day it ends, and tells you what the board made of it. A run that somehow never ends is
+    /// judged as it stands once its season is two behind.
+    /// </summary>
+    internal void JudgeLateObjectives(DateOnly day)
+    {
+        var c = Current;
+        if (c == null || MyClub(c) is not { } club) return;
+        var now = YourSeason(c);
+        // a run marked missed at a write-up while it was still going (before the write-up waited for
+        // it): opened again, and what the miss cost with the board given back, to be judged properly
+        foreach (var early in _conn.Rows<ObjectiveRow>($"""
+                     SELECT {ObjectiveColumns} FROM career_objective
+                     WHERE club_id = @club AND kind = '{ObjectiveKinds.Continental}' AND outcome = '{ObjectiveOutcomes.Missed}'
+                       AND season >= @since
+                     """, new { club, since = now - 1 }))
+        {
+            if (!StillInContinental((int)early.Season, early.Competition, club)) continue;
+            _conn.Execute("UPDATE career_objective SET outcome = NULL, result = NULL, result_text = NULL, closed_on = NULL WHERE id = @id",
+                new { id = early.Id });
+            _conn.Execute("UPDATE career SET board_confidence = max(0, min(100, board_confidence + 2)) WHERE id = 1");
+        }
+        var open = _conn.Rows<ObjectiveRow>($"""
+            SELECT {ObjectiveColumns} FROM career_objective
+            WHERE club_id = @club AND kind = '{ObjectiveKinds.Continental}' AND outcome IS NULL
+              AND season IN (SELECT season FROM career_season WHERE club_id = @club)
+            """, new { club });
+        if (open.Count == 0) return;
+        foreach (var o in open)
+        {
+            if (StillInContinental((int)o.Season, o.Competition, club) && o.Season >= now - 1) continue;
+            var (answer, what) = ContinentalReached((int)o.Season, o.Competition, club);
+            if (answer is not { } reached) continue;
+            var met = reached >= o.Target;
+            _conn.Execute("""
+                UPDATE career_objective SET outcome = @outcome, result = @reached, result_text = @what, closed_on = @day WHERE id = @id
+                """, new { id = o.Id, outcome = met ? ObjectiveOutcomes.Met : ObjectiveOutcomes.Missed, reached, what, day = Iso(day) });
+            // the same weight the season's write-up gives each objective beyond the league
+            _conn.Execute("UPDATE career SET board_confidence = max(0, min(100, board_confidence + @by)) WHERE id = 1",
+                new { by = met ? 2 : -2 });
+            Send(day, "board", $"The board on the {o.Name}",
+                $"{o.Text}: {(met ? "met" : "missed")} — you {what}. "
+                + (met ? "The board is pleased with the run." : "The board had hoped for more from the run."),
+                importance: Importance.Normal);
+        }
+    }
+
     /// <summary>What the board makes of a season's objectives beyond the league: a line, and a nudge.</summary>
     internal (string Line, int Confidence) ObjectiveVerdict(Row c, int season, int confidence)
     {
@@ -561,13 +651,21 @@ public sealed partial class CareerGame
               AND outcome IN ('{ObjectiveOutcomes.Met}', '{ObjectiveOutcomes.Missed}')
             ORDER BY id
             """, new { season, club = c.ClubId });
-        if (judged.Count == 0) return ("", confidence);
+        // a European run still going is left for the day it ends, and the write-up says so
+        var waiting = _conn.Rows<string>($"""
+            SELECT name FROM career_objective
+            WHERE season = @season AND club_id = @club AND kind = '{ObjectiveKinds.Continental}' AND outcome IS NULL
+            ORDER BY id
+            """, new { season, club = c.ClubId });
+        var still = waiting.Count == 0 ? ""
+            : $" The {string.Join(" and the ", waiting)} {(waiting.Count == 1 ? "is" : "are")} still being played: the board will judge {(waiting.Count == 1 ? "it" : "them")} when your run ends.";
+        if (judged.Count == 0) return (still, confidence);
         var met = judged.Count(o => o.Outcome == ObjectiveOutcomes.Met);
         // the cups move the board, but nothing like the league does: a season is still its table
         var moved = Math.Clamp(confidence + (met * 2) - ((judged.Count - met) * 2), 0, 100);
         var parts = judged.Select(o =>
             $"{o.Name}: {LowerFirst(o.Text)} — {(o.Outcome == ObjectiveOutcomes.Met ? "met" : "missed")}, you {o.ResultText}");
-        return ($" Beyond the league — {string.Join("; ", parts)}.", moved);
+        return ($" Beyond the league — {string.Join("; ", parts)}.{still}", moved);
     }
 }
 

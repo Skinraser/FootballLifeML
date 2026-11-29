@@ -6,6 +6,13 @@ import { AlertsDialog } from '../shared/alerts-dialog';
 import { CareerApi } from './career-api';
 import { CareerInfo, ContinueResult, Message } from './models';
 
+export type Side = 'club' | 'nation';
+const SIDE_KEY = 'fl-career-side';
+
+function readSide(): Side {
+  try { return localStorage.getItem(SIDE_KEY) === 'nation' ? 'nation' : 'club'; } catch { return 'club'; }
+}
+
 /**
  * The career as the shell shows it (club, date, unread messages), and moving time on. Pages
  * reload when `version` changes, so after Continue every open screen shows the new day.
@@ -23,6 +30,36 @@ export class CareerState {
   readonly busy = signal(false);
   /** The day a run to a day is heading for, while it runs; the calendar marks the days still to go. */
   readonly simulatingTo = signal<string | null>(null);
+  /**
+   * Moves on with every day a run goes through, which `version` does not: the calendar reloads
+   * your own matches on it, so each result shows as its day is done rather than when the run ends.
+   */
+  readonly dayDone = signal(0);
+
+  /**
+   * Which of your teams the screens show: the club or the country you manage beside it. The Team
+   * and Season tabs follow it, switched in the bar under the top one. Holding only one of the two
+   * jobs, the screens show that one whatever was last chosen.
+   */
+  private readonly chosenSide = signal<Side>(readSide());
+  readonly hasNation = computed(() => (this.info()?.nationTeamId ?? null) !== null);
+  /** Both jobs at once: only then is there anything to switch between. */
+  readonly canSwitch = computed(() => this.hasNation() && this.info()?.managing !== false);
+  readonly side = computed<Side>(() => {
+    if (!this.hasNation()) return 'club';
+    if (this.info()?.managing === false) return 'nation';
+    return this.chosenSide();
+  });
+  /** The team on show: the club's id, or the country's team's. */
+  readonly teamId = computed(() => this.side() === 'nation' ? this.info()?.nationTeamId ?? null : this.info()?.clubId ?? null);
+  readonly teamName = computed(() => this.side() === 'nation' ? this.info()?.nationTeam ?? '' : this.info()?.club ?? '');
+
+  setSide(side: Side) {
+    this.chosenSide.set(side);
+    try { localStorage.setItem(SIDE_KEY, side); } catch { /* a private window keeps nothing */ }
+    // every open screen reads the team on show again
+    this.version.update(v => v + 1);
+  }
 
   async refresh() {
     await this.notify.guard(async () => this.info.set(await this.api.info()));
@@ -46,7 +83,8 @@ export class CareerState {
    */
   private tell(r: ContinueResult, line: string) {
     if (r.news?.length) this.news = r.news;
-    if (r.stopped !== 'news' || !r.news?.length) this.notify.info(line);
+    // the season's end comes with its card, which says more than the line would
+    if (!(r.stopped === 'news' || r.stopped === 'season-end') || !r.news?.length) this.notify.info(line);
   }
 
   /**
@@ -104,6 +142,7 @@ export class CareerState {
       let played = r.simulated;
       for (let step = 0; r.more && step < 400; step++) {
         await this.refresh();
+        this.dayDone.update(v => v + 1);
         void this.showAlerts();
         r = await this.api.continueStep();
         played += r.simulated;
@@ -139,8 +178,9 @@ export class CareerState {
    * shows the days going by. Only the clock, as Continue does: drawing the open screen again
    * after every day cost the calendar a quarter of a second and a hundred kilobytes a day on top
    * of the football. The screen is drawn once, on the day the run stops.
-   * It stops at the day, or at anything that stops the career — a contract running out, the end
-   * of the season.
+   * It runs until the day, not through it: the career stops on the evening before, so the day you
+   * picked — and a match of yours on it — is still to be played. It stops earlier for anything that
+   * stops the career — a contract running out, your match when it is not simulated.
    */
   async simulateTo(date: string) {
     const info = this.info();
@@ -148,11 +188,14 @@ export class CareerState {
     this.busy.set(true);
     this.simulatingTo.set(date);
     try {
+      // the server runs through the day it is given, so it is given the one before yours
+      const eve = dayBefore(date);
       for (let step = 0; step < 2000; step++) {
-        const r = await this.api.simulateTo(date, 1);
+        const r = await this.api.simulateTo(eve, 1);
         await this.refresh();
+        this.dayDone.update(v => v + 1);
         void this.showAlerts();
-        if (r.date >= date) {
+        if (r.date >= eve) {
           this.tell(r, `${r.date}: ${r.text}`);
           return;
         }
@@ -173,4 +216,10 @@ export class CareerState {
     }
   }
 
+}
+
+/** The day before a yyyy-MM-dd day, as one. */
+export function dayBefore(day: string) {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
 }

@@ -425,7 +425,8 @@ public class CareerTests
                   < Economy.Value(82, 27) / Economy.Wage(Economy.Value(82, 27)));
         // and there is no least wage: a man of 40 is paid next to nothing, not a professional's floor
         Assert.InRange(Economy.Wage(Economy.Value(40, 27)), 1, Economy.WageFloor - 1);
-        Assert.True(Contracts.Demand(1_000_000, SquadStatus.Key, 0, staying: false, 27) > Contracts.Demand(1_000_000, SquadStatus.Backup, 0, staying: false, 27));
+        // and a man who has been playing asks more than one stuck in the reserves
+        Assert.True(Contracts.Demand(1_000_000, 0, staying: false, 27) > Contracts.Demand(1_000_000, 0, staying: false, 27, playing: 0.2));
     }
 
     /// <summary>A side of eleven players at one level, plus a bench, for trying the match engine out.</summary>

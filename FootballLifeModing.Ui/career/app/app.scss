@@ -232,6 +232,61 @@
     b { font-weight: 600; font-size: 13px; }
     &.on { box-shadow: none; }
   }
+
+  // the club or the country: which of your teams the Team and Season tabs are showing
+  .side-switch {
+    align-self: center;
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--fill);
+    border: 1px solid var(--bar-line-2);
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 26px;
+      padding: 0 12px 0 6px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: 600 12px var(--body-font);
+      white-space: nowrap;
+      cursor: pointer;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &:hover { color: var(--bar-text); }
+      &.on { background: var(--accent); color: #1A1205; }
+    }
+  }
+
+  // every competition of the team on show, on the Competition screen
+  .your-comps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-left: 18px;
+    border-left: 1px solid var(--bar-line-2);
+
+    a {
+      height: 28px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      border: 1px solid var(--bar-line-2);
+      font-size: 12px;
+      gap: 7px;
+
+      &.on { box-shadow: none; background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    }
+  }
 }
 
 // ------------------------------------------------- the bars, in a narrow window

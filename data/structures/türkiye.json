@@ -1,6 +1,7 @@
 {
   "country": 190,
   "name": "Türkiye",
+  "average_wage": 20000,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

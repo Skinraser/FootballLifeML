@@ -37,7 +37,7 @@ const SET_PIECES: [string, string][] = [
   selector: 'fl-tactics',
   imports: [BetweenJobs],
   template: `
-    @if (state.info()?.managing === false) {
+    @if (state.info()?.managing === false && state.side() === 'club') {
       <fl-between-jobs what="Picking a side" />
     } @else if (t(); as t) {
       <div class="tactics">
@@ -101,7 +101,12 @@ const SET_PIECES: [string, string][] = [
               }
             </div>
             <span class="spacer"></span>
-            <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span>
+            @if (state.side() === 'nation') {
+              <!-- a country is measured by the world ranking, not against a league -->
+              <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} in the world</span>
+            } @else {
+              <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span>
+            }
             <button class="plan-btn" (click)="plan()">{{ t.formation }} · the plan</button>
           </div>
 
@@ -360,7 +365,9 @@ export class TacticsPage extends CareerPage {
     const miss = t.slots.filter(s => !s.player).length;
     return miss
       ? `${shape}. ${miss} place${miss === 1 ? '' : 's'} still empty — the engine fills them with whoever is left.`
-      : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.`;
+      : this.state.side() === 'nation'
+        ? `${shape}. Strength ${t.strength}; the country is ${ordinal(t.strengthRank)} in the world ranking.`
+        : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.`;
   });
 
   protected readonly ratings = computed(() => {
@@ -467,11 +474,12 @@ export class TacticsPage extends CareerPage {
   }
 
   private async instructions(i: Instructions) {
-    await this.notify.guard(async () => this.t.set(await this.api.setInstructions(i)));
+    await this.notify.guard(async () => this.t.set(await this.api.setInstructions(i, this.state.side())));
   }
 
   protected async load() {
-    const t = await this.api.tactics();
+    // the team on show: your club's side, or the country's (CareerState.side)
+    const t = await this.api.tactics(this.state.side());
     this.t.set(t);
     void this.loadScout();
     void this.loadCards();
@@ -485,6 +493,18 @@ export class TacticsPage extends CareerPage {
   }
 
   private async loadScout() {
+    if (this.state.side() === 'nation') {
+      // the country's next opponent, from its own list; what the other country's staff would put
+      // out is not read here, so only the name is shown
+      try {
+        const team = this.state.teamId();
+        const n = (await this.api.fixtures({ side: 'nation' })).find(f => f.homeGoals === null);
+        this.their.set(n ? { name: n.homeId === team ? n.away : n.home, ha: n.homeId === team ? 'H' : 'A' } : null);
+      } catch { this.their.set(null); }
+      this.dug.set(null);
+      this.them.set([]);
+      return;
+    }
     try {
       const h = await this.api.home();
       const n = h.next;
@@ -506,7 +526,7 @@ export class TacticsPage extends CareerPage {
   }
 
   private async save(formation: string, players: (number | null)[]) {
-    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players)));
+    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.side())));
     this.slot.set(null);
     void this.loadCards();
   }
@@ -516,7 +536,7 @@ export class TacticsPage extends CareerPage {
   }
 
   protected async auto() {
-    await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation)));
+    await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation, this.state.side())));
     this.slot.set(null);
     void this.loadCards();
   }
@@ -561,7 +581,7 @@ export class TacticsPage extends CareerPage {
     const t = this.t();
     if (!t) return;
     const ref = openCareerDialog<TacticsPlanDialog, TacticsPlanData, Tactics>(
-      this.dialog, TacticsPlanDialog, { tactics: t });
+      this.dialog, TacticsPlanDialog, { tactics: t, side: this.state.side() });
     ref.afterClosed().subscribe(() => void this.load());
   }
 }

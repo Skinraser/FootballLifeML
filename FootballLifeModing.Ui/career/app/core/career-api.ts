@@ -14,7 +14,9 @@ import {
   LoanAskingView,
   OppositionReport,
   FansView,
-  PressView,
+  ConversationView,
+  FinanceOutlook,
+  ConversationsView,
   ScoutingView,
   SellingView,
   SponsorsView,
@@ -40,6 +42,8 @@ import {
   LeagueChoice,
   LiveView,
   ManagerView,
+  TrophiesView,
+  SeasonDetailView,
   MatchView,
   Message,
   LeaguePhase,
@@ -69,12 +73,13 @@ import {
   WorldCompetitionView,
   WorldFixturesView,
   WorldTableView,
+  SeasonBooks,
   SeasonFinance,
   LoansView,
   LoanResult,
   StaffScreen,
   TrainingView,
-} from './models';
+  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch } from './models';
 
 type Params = Record<string, string | number | boolean | null | undefined>;
 
@@ -152,7 +157,10 @@ export class CareerApi {
   alerts = () => this.get<Message[]>('/alerts');
   alertsSeen = (ids: number[]) => this.post<boolean>('/alerts/seen', { ids });
 
-  squad = (clubId?: number) => this.get<SquadRow[]>('/squad', { clubId });
+  /** side 'nation': the country you manage, its call-ups as a squad. */
+  squad = (clubId?: number, side?: 'club' | 'nation') => this.get<SquadRow[]>('/squad', { clubId, side });
+  /** Any club of the world: its name, league place, squad and money (CareerGame.Team). */
+  team = (id: number) => this.get<TeamView | null>(`/teams/${id}`);
   /** What your squad has been doing on the ball; your own club only (docs/match-detail.md). */
   player = (id: number) => this.get<PlayerCard>(`/players/${id}`);
   release = (id: number) => this.post<boolean>(`/players/${id}/release`);
@@ -170,10 +178,14 @@ export class CareerApi {
     this.post<{ message: string }>(`/scouting/${staffId}/competition/${competitionId}`, {});
   recallScout = (staffId: number) => this.post<{ message: string }>(`/scouting/${staffId}/recall`, {});
 
-  tactics = () => this.get<Tactics | null>('/tactics');
-  setTactics = (formation: string, players: (number | null)[]) => this.put<Tactics>('/tactics', { formation, players });
-  autoPick = (formation?: string) => this.post<Tactics>('/tactics/auto', { formation });
-  setInstructions = (i: Instructions) => this.put<Tactics>('/tactics/instructions', i);
+  // side 'nation': the country's own shape, XI and instructions
+  tactics = (side?: 'club' | 'nation') => this.get<Tactics | null>(`/tactics${side === 'nation' ? '?side=nation' : ''}`);
+  setTactics = (formation: string, players: (number | null)[], side?: 'club' | 'nation') =>
+    this.put<Tactics>(`/tactics${side === 'nation' ? '?side=nation' : ''}`, { formation, players });
+  autoPick = (formation?: string, side?: 'club' | 'nation') =>
+    this.post<Tactics>(`/tactics/auto${side === 'nation' ? '?side=nation' : ''}`, { formation });
+  setInstructions = (i: Instructions, side?: 'club' | 'nation') =>
+    this.put<Tactics>(`/tactics/instructions${side === 'nation' ? '?side=nation' : ''}`, i);
 
   live = (id: number) => this.get<LiveView>(`/fixtures/${id}/live`);
   advance = (id: number, minutes: number) => this.post<LiveView>(`/fixtures/${id}/live/advance?minutes=${minutes}`);
@@ -182,7 +194,9 @@ export class CareerApi {
   abandonLive = (id: number) => this.delete<boolean>(`/fixtures/${id}/live`);
 
   cupDates = () => this.get<CupDate[]>('/cup-dates');
-  fixtures = (q: { clubId?: number; round?: number; all?: boolean; season?: number } = {}) => this.get<Fixture[]>('/fixtures', q);
+  /** side 'nation': the country you manage, its qualifiers, tournament games and friendlies. */
+  fixtures = (q: { clubId?: number; round?: number; all?: boolean; season?: number; side?: 'club' | 'nation' } = {}) =>
+    this.get<Fixture[]>('/fixtures', q);
   match = (id: number) => this.get<MatchView>(`/fixtures/${id}`);
   simulate = (id: number) => this.post<MatchView>(`/fixtures/${id}/simulate`);
   enterResult = (id: number, home: number, away: number) => this.post<MatchView>(`/fixtures/${id}/result`, { home, away });
@@ -203,6 +217,14 @@ export class CareerApi {
 
   search = (q: { text?: string; position?: number | null; maxAge?: number | null; minLevel?: number | null; maxValue?: number | null }) =>
     this.get<TransferTarget[]>('/transfers/search', q);
+  // the full search, where the squad is short, one man's fit and cost, and saved searches (docs/transfers-search.md)
+  find = (q: SearchQuery) => this.post<SearchResult>('/transfers/find', q);
+  searchOptions = () => this.get<SearchOptions>('/transfers/options');
+  squadNeeds = () => this.get<SquadNeed[]>('/transfers/needs');
+  transferFit = (id: number) => this.get<TransferFit | null>(`/transfers/fit/${id}`);
+  savedSearches = () => this.get<SavedSearch[]>('/transfers/saved');
+  saveSearch = (name: string, query: SearchQuery) => this.post<SavedSearch>('/transfers/saved', { name, query });
+  deleteSearch = (id: number) => this.delete<boolean>(`/transfers/saved/${id}`);
   shortlist = () => this.get<TransferTarget[]>('/shortlist');
   setShortlisted = (id: number, on: boolean) => (on ? this.put<boolean>(`/shortlist/${id}`) : this.delete<boolean>(`/shortlist/${id}`));
   offer = (playerId: number, fee: number, wage: number, years: number) => this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years });
@@ -262,7 +284,8 @@ export class CareerApi {
   // the competitions your own club is in: its league, its cups, its European campaign. Each
   // takes a season, so the screen can look back; without one it is the season being played.
   seasons = () => this.get<number[]>('/seasons');
-  myCompetitions = (season?: number) => this.get<MyCompetition[]>('/competitions', { season });
+  /** team: the country you manage, for its competitions; your club's otherwise. */
+  myCompetitions = (season?: number, team?: number) => this.get<MyCompetition[]>('/competitions', { season, team });
   seasonOutcome = (season?: number, id?: number) => this.get<SeasonOutcomeView>('/competitions/outcome', { season, id });
   myCup = (id: string, season?: number) => this.get<CupView | null>('/competitions/cup', { id, season });
   myContinental = (id: string, season?: number) => this.get<ContinentalView | null>('/competitions/continental', { id, season });
@@ -307,14 +330,22 @@ export class CareerApi {
   /** What the supporters make of you, and who has come (docs/fans.md). */
   fans = () => this.get<FansView | null>('/fans');
   setTicketPrice = (price: number) => this.put<{ message: string }>('/fans/ticket', { price });
-  /** What you have been asked in public, and what you can say to it (docs/press.md). */
-  press = () => this.get<PressView | null>('/press');
-  say = (id: number, line: string) => this.post<PressView>(`/press/${id}`, { line });
+  /** What the press, the board and your players have asked you, and what you are held to (docs/conversations.md). */
+  conversations = () => this.get<ConversationsView>('/conversations');
+  conversation = (id: number) => this.get<ConversationView | null>(`/conversations/${id}`);
+  answer = (id: number, choice: string) => this.post<ConversationView>(`/conversations/${id}`, { choice });
   clubFinances = (clubId?: number) => this.get<SeasonFinance[]>('/club/finances', { clubId });
+  clubFinanceSeasons = (clubId?: number) => this.get<SeasonBooks[]>('/club/finances/seasons', { clubId });
+  /** Your club's balance week by week, and where the season is heading. */
+  financeOutlook = () => this.get<FinanceOutlook | null>('/club/finances/outlook');
   /** Who pays to have their name on the club, and the proposals waiting for an answer. */
   sponsors = () => this.get<SponsorsView>('/club/sponsors');
   acceptSponsor = (id: number) => this.post<{ message: string }>(`/club/sponsors/${id}/accept`, {});
   manager = () => this.get<ManagerView>('/manager');
+  /** Your trophies, and your best in every competition you have been in. */
+  trophies = () => this.get<TrophiesView>('/manager/trophies');
+  /** One season of one competition under you: its matches, record and scorers. */
+  seasonDetail = (reference: string, club: number) => this.get<SeasonDetailView>('/manager/trophies/season', { reference, club });
 
   jobs = () => this.get<JobsView>('/jobs');
   applyForJob = (clubId: number) => this.post<{ message: string }>(`/jobs/${clubId}/apply`, {});

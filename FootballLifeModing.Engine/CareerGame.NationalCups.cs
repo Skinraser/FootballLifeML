@@ -203,19 +203,27 @@ public sealed partial class CareerGame
     /// </summary>
     internal Dictionary<string, List<long>>? TiersFromLastEdition(BodyStructure body, CompetitionDef competition, int edition)
     {
-        var tiers = TiersOf(competition);
-        if (tiers.Count < 2) return null;
+        var now = TiersOf(competition);
+        if (now.Count < 2) return null;
+        // the leagues of every format the competition has had: the last edition may have been the old one's
+        var all = new List<string>(now);
+        for (var f = competition.Before; f != null; f = f.Before) all.AddRange(TiersOf(f).Where(t => !all.Contains(t)));
         var last = _conn.ExecuteScalar<long?>("""
-            SELECT max(edition) FROM career_cont_entry WHERE competition = @competition AND edition < @edition AND stage IN @tiers
-            """, new { competition = competition.Id, edition, tiers });
+            SELECT max(edition) FROM career_cont_entry WHERE competition = @competition AND edition < @edition AND stage IN @all
+            """, new { competition = competition.Id, edition, all });
         if (last is not { } previous) return null;
+        // what happened last time is read by the rules it was played under: the 2026-27 Nations
+        // League's own promotions and relegations fill the three leagues of 2028-29 (CareerGame.NextFormat)
+        var played = FormatOf(competition, (int)previous);
+        var tiers = TiersOf(played);
+        if (tiers.Count < 2) return null;
 
         var members = tiers.ToDictionary(t => t, t => _conn.Rows<long>("""
             SELECT club_id FROM career_cont_entry WHERE edition = @previous AND competition = @competition AND stage = @stage
             """, new { previous, competition = competition.Id, stage = t }).ToList());
         // a league's byes were entered in a later stage, which the teams who came through its
         // groups joined too: those of that stage in no league are the byes
-        foreach (var bye in competition.Byes.Where(b => members.ContainsKey(b.Stage)))
+        foreach (var bye in played.Byes.Where(b => members.ContainsKey(b.Stage)))
         {
             var inAny = members.Values.SelectMany(m => m).ToHashSet();
             members[bye.Stage].AddRange(_conn.Rows<long>("""
@@ -224,8 +232,18 @@ public sealed partial class CareerGame
         }
         if (members.Values.All(m => m.Count == 0)) return null;
 
-        if (competition.Movements.Count > 0) Move(competition, (int)previous, members);
-        else Swap(competition, (int)previous, tiers, members);
+        if (played.Movements.Count > 0) Move(played, (int)previous, members);
+        else Swap(played, (int)previous, tiers, members);
+
+        // into this format's leagues: a league it no longer has sends whoever is left in it to the bottom one
+        if (!ReferenceEquals(played, competition))
+        {
+            var into = now.ToDictionary(t => t, t => members.GetValueOrDefault(t) ?? []);
+            foreach (var (tier, teams) in members.Where(m => !into.ContainsKey(m.Key)))
+                into[now[^1]] = into[now[^1]].Concat(teams).ToList();
+            members = into;
+            tiers = now;
+        }
 
         // a country that played no part last time starts at the bottom
         var placed = members.Values.SelectMany(m => m).ToHashSet();

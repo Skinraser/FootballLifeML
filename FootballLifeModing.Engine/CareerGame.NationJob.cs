@@ -82,7 +82,7 @@ public sealed partial class CareerGame
     // ---- national jobs falling open ----
 
     /// <summary>How many of a country's players the squad screen offers: the best of them.</summary>
-    const int PoolShown = 60;
+    const int PoolShown = 150;
 
     /// <summary>How many of a country's last matches are looked at when judging its manager.</summary>
     const int NationForm = 5;
@@ -270,6 +270,9 @@ public sealed partial class CareerGame
         EnsureNationalTeamsOnce();
         SeedRatings();
         var window = WindowOn(c.Date);
+        // the window the call-ups are for: the one open, or else the next one
+        var next = window ?? Calendar().Windows.Where(w => string.CompareOrdinal(w.To, c.GameDate) >= 0)
+            .OrderBy(w => w.From, StringComparer.Ordinal).FirstOrDefault();
         var ranking = FifaRanking();
         var mine = ranking.FirstOrDefault(r => r.Id == team);
         var spell = _conn.Rows<(string Started, string? Ended)>(
@@ -283,17 +286,42 @@ public sealed partial class CareerGame
         // list nobody can pick from. What a selector actually looks at is the best of them, so
         // that is what the screen gets — and whoever is already in the squad, however he is
         // playing, because a squad you cannot see all of is worse than a short list.
-        var pool = PlayersByNationality(team, c.Date)
+        var everyone = PlayersByNationality(team, c.Date);
+        var (lastWindow, lastSquad) = LastSquadBefore(team, next?.Id);
+        // the side your XI comes from today, so the screen can say who is in it and who each man would displace
+        var side = NationalSquadOn(team, c.Date);
+        var xi = NationLineup(side);
+        var keep = picked.Concat(lastSquad).Concat(xi.Filled.Select(x => x.Player.Id)).ToHashSet();
+        var pool = everyone
             .OrderByDescending(p => p.Level).ThenBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
-            .Where((p, i) => i < PoolShown || picked.Contains(p.Id))
+            .Where((p, i) => i < PoolShown || keep.Contains(p.Id))
             .ToList();
-        var clubs = ClubNamesOf(pool.Select(p => p.ClubId));
+        var matches = Named(CountryMatches(team, 60));
+        var inWindow = next == null ? [] : matches
+            .Where(m => string.CompareOrdinal(m.Date, next.From) >= 0 && string.CompareOrdinal(m.Date, next.To) <= 0)
+            .OrderBy(m => m.Date, StringComparer.Ordinal).ThenBy(m => m.Id).ToList();
+        var nextView = next == null ? null : new CallUpWindowView(next.Id, next.From, next.To, window != null,
+            inWindow.Any(m => m.HomeGoals != null), inWindow.FirstOrDefault()?.Date);
         return new CountryView(team, ClubName(team), mine?.Rank ?? 0, Math.Round(mine?.Points ?? 0, 1),
-            window?.Id, spell.Started, record,
-            pool.Select(p => new NationalPlayerView(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position),
-                clubs.GetValueOrDefault(p.ClubId, FreeAgent), p.Level, p.Age, p.Available, p.Out)).ToList(),
+            window?.Id, spell.Started, new RecordView(record.Item1, record.Item2, record.Item3, record.Item4),
+            CallUpRows(team, pool, xi, next),
             picked.ToList(),
-            CountryMatches(team));
+            matches.Take(20).ToList(),
+            nextView, SquadShape.Select(s => new LabelValue(s.Line, s.Want)).ToList(), lastSquad, lastWindow,
+            MyClub(c), inWindow, everyone.Count, Pick(team, c.Date).Select(p => p.Id).ToList());
+    }
+
+    /// <summary>
+    /// A country's competitive matches as the screen says them: the competition and its stage by
+    /// name ("FIFA World Cup qualification", "Group stage") rather than the ids they are kept by.
+    /// A friendly keeps its kind, which is how the screen tells what it can play itself.
+    /// </summary>
+    List<InternationalView> Named(List<InternationalView> matches)
+    {
+        var national = NationalCompetitions().GroupBy(x => x.Competition.Id).ToDictionary(g => g.Key, g => g.First().Competition);
+        return matches.Select(m => national.TryGetValue(m.Window, out var comp)
+            ? m with { Kind = comp.Name, Window = comp.Stages.FirstOrDefault(s => s.Id == m.Kind)?.Name ?? m.Kind }
+            : m).ToList();
     }
 
     (int Played, int Won, int Drawn, int Lost) InternationalRecord(long team, string from)

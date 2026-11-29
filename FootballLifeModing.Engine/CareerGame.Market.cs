@@ -270,8 +270,8 @@ public sealed partial class CareerGame
         var value = Economy.Value(p.Level, p.Age);
         var status = StatusIn(squad, p.Id, p.Level, p.Age);
         // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
-        var wage = WageOffered(value, status, p.Club == null ? 0 : ContractOf(p.Id)?.Wage ?? 0, money.Wage - bill, p.Age,
-            p.Club == null ? MonthsFree(p.Id, d) : 0, PayScale(buyer));
+        var wage = WageOffered(p.Id, p.Level, value, status, p.Club == null ? 0 : ContractOf(p.Id)?.Wage ?? 0, money.Wage - bill, p.Age,
+            p.Club == null ? MonthsFree(p.Id, d) : 0, buyer, d);
         if (bill + wage > money.Wage) return null;
         if (!Goes(p.Id, p.Level, p.Age, strength, wage, p.Club, buyer).Goes) return null;
         var years = Contracts.Years(p.Age, rng);
@@ -461,7 +461,7 @@ public sealed partial class CareerGame
         var p = Player(o.PlayerId);
         var status = StatusIn(buyerSquad, p.Id, p.Level, p.Age);
         var rng = Seeded.Rng(c.Seed, 9, offerId);
-        Move(p.Id, club, o.BuyerId, fee, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age, scale: PayScale(o.BuyerId)),
+        Move(p.Id, club, o.BuyerId, fee, Asks(p.Id, p.Value, p.Level, p.Age, p.Contract?.Wage ?? 0, staying: false, 0, o.BuyerId, c.Date),
             Contracts.Years(p.Age, rng), status, Contracts.ReleaseClause(p.Value, rng), c.Date);
         var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}.";
         Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id, data: MoveCard("sold", p.Id, club, o.BuyerId, c.Date, fee: fee));
@@ -485,7 +485,7 @@ public sealed partial class CareerGame
     {
         var p = Player(playerId);
         var status = StatusIn(Squad(buyer, d), p.Id, p.Level, p.Age);
-        Turned(playerId, club, buyer, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age, scale: PayScale(buyer)), d);
+        Turned(playerId, club, buyer, Asks(p.Id, p.Value, p.Level, p.Age, p.Contract?.Wage ?? 0, staying: false, 0, buyer, d), d);
     }
 
     /// <summary>The last day a bid made on this date can be answered: a week, or the window's

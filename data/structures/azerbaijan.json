@@ -1,6 +1,7 @@
 {
   "country": 195,
   "name": "Azerbaijan",
+  "average_wage": 1500,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

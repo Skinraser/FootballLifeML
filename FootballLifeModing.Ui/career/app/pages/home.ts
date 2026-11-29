@@ -4,6 +4,7 @@ import { Crest } from '@ui/shared/crest';
 import { day, money, ordinal, outcome } from '../core/format';
 import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { TeamLink } from '../shared/team-link';
 
 /** What playing at home is worth, in the same points the two XIs' strengths are counted in. */
 const HomeAdvantage = 1.2;
@@ -36,7 +37,7 @@ interface Tape {
  */
 @Component({
   selector: 'fl-home',
-  imports: [RouterLink, Crest],
+  imports: [RouterLink, Crest, TeamLink],
   template: `
     @if (home(); as h) {
       <div class="home">
@@ -60,7 +61,7 @@ interface Tape {
 
             <div class="sides">
               <div class="side">
-                <fl-crest kind="clubs" [id]="n.homeId" [name]="n.home" style="--crest-size: 96px" />
+                <fl-crest kind="clubs" [id]="n.homeId" [flTeam]="n.homeId" [name]="n.home" style="--crest-size: 96px" />
                 <div>
                   <div class="club">{{ n.home }}</div>
                   <div class="under">
@@ -95,7 +96,7 @@ interface Tape {
                     <span class="n">{{ ordinal(rowOf(n.awayId)?.position) }}</span>
                   </div>
                 </div>
-                <fl-crest kind="clubs" [id]="n.awayId" [name]="n.away" style="--crest-size: 96px" />
+                <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 96px" />
               </div>
             </div>
 
@@ -201,8 +202,8 @@ interface Tape {
                 <div class="t-row" [class.yours]="r.yours" [style.--zone]="zoneOf(r.clubId)">
                   <span class="n pos">{{ r.position }}</span>
                   <span class="club">
-                    <fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
-                    <span class="name">{{ r.club }}</span>
+                    <fl-crest kind="clubs" [id]="r.clubId" [flTeam]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
+                    <span class="name" [flTeam]="r.clubId">{{ r.club }}</span>
                   </span>
                   <span class="n num played">{{ r.played }}</span>
                   <span class="n num">{{ r.goalDifference > 0 ? '+' : '' }}{{ r.goalDifference }}</span>
@@ -272,7 +273,7 @@ interface Tape {
             @for (f of runIn(); track f.id) {
               <a class="fix" routerLink="/fixtures">
                 <span class="n when">{{ shortDate(f.date) }}</span>
-                <fl-crest kind="clubs" [id]="f.oppId" [name]="f.opp" style="--crest-size: 18px" />
+                <fl-crest kind="clubs" [id]="f.oppId" [flTeam]="f.oppId" [name]="f.opp" style="--crest-size: 18px" />
                 <span class="opp">{{ f.opp }} <span class="muted">{{ f.ha }}</span></span>
                 <span class="bar"><i [style.width.%]="f.strength" [style.background]="f.colour"></i></span>
               </a>

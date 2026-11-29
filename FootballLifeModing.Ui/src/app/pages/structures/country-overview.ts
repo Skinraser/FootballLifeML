@@ -60,6 +60,9 @@ import { Timeline, TimelineRow } from './timeline';
                 <input matInput type="date" [value]="s.season.starts" (change)="setSeason('starts', $any($event.target).value)" /></mat-form-field>
               <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Season ends</mat-label>
                 <input matInput type="date" [value]="s.season.ends" (change)="setSeason('ends', $any($event.target).value)" /></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Average top-flight wage (€ a week)</mat-label>
+                <input matInput type="number" min="0" placeholder="From its strength" [value]="s.averageWage ?? ''"
+                       (change)="setAverageWage($any($event.target).value)" /></mat-form-field>
             </div>
             @for (w of s.season.windows; track $index) {
               <div class="line">
@@ -245,6 +248,12 @@ export class CountryOverview {
   }
 
   protected setSeason(which: 'starts' | 'ends', v: string) { this.structure().season[which] = v; this.changed.emit(); }
+  /** What a top-flight player really earns a week; empty to go by the league's strength. Its clubs' money is brought down to it where the game pays far more. */
+  protected setAverageWage(v: string) {
+    const n = v === '' ? null : Math.max(0, Math.round(Number(v)));
+    this.structure().averageWage = n === null || Number.isNaN(n) ? null : n;
+    this.changed.emit();
+  }
   protected setWindow(i: number, which: 'opens' | 'closes', v: string) { this.structure().season.windows[i][which] = v; this.changed.emit(); }
   protected removeWindow(i: number) { this.structure().season.windows.splice(i, 1); this.changed.emit(); }
   protected addWindow() {

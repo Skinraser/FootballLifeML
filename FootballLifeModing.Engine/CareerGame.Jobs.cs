@@ -443,6 +443,8 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         if (c.NationClubId is { } left) OpenVacancyAt(left, day, $"{from} are looking for a manager", "nation");
+        // the stages already drawn are yours from today: the old country's go back to the world
+        SyncCountryNights();
         Send(day, "board", $"You are the manager of {to}",
              $"The association has appointed {c.ManagerName} manager of {to}. Your squad is yours to pick when the next window opens.",
              data: JobCard("appointed", o.ClubId, "nation"));
@@ -512,7 +514,11 @@ public sealed partial class CareerGame
             _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = @kind",
                 new { day = Iso(day), why, kind }, tx);
             if (kind == "nation")
+            {
                 _conn.Execute("UPDATE career SET nation_club_id = NULL WHERE id = 1", transaction: tx);
+                // its qualifiers still to play are the world's again (CareerGame.NationSide)
+                DropCountryNights(leaving, tx);
+            }
             else
             {
                 _conn.Execute("UPDATE career SET unemployed_since = @day WHERE id = 1", new { day = Iso(day) }, tx);

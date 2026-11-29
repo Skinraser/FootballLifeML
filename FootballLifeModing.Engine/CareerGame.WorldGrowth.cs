@@ -2,6 +2,7 @@ using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Schema;
 using FootballLifeModing.Engine.Sim;
+using Microsoft.Data.Sqlite;
 
 namespace FootballLifeModing.Engine;
 
@@ -74,11 +75,10 @@ public sealed partial class CareerGame
             """, rows, tx);
         ChangeAbilitiesInBulk(changes, Seeded.Rng(c.Seed, 9, d.DayNumber), tx);
         NotePeaks(tx);
-        foreach (var ids in local.Select(p => p.Id).Chunk(5000))
-            _conn.Execute("""
-                INSERT INTO player_peak (player_id, peak) SELECT id, level FROM player WHERE id IN @ids
-                ON CONFLICT(player_id) DO UPDATE SET peak = max(peak, excluded.peak)
-                """, new { ids }, tx);
+        _conn.Execute("""
+            INSERT INTO player_peak (player_id, peak) SELECT id, level FROM player WHERE id IN (SELECT value FROM json_each(@ids))
+            ON CONFLICT(player_id) DO UPDATE SET peak = max(peak, excluded.peak)
+            """, new { ids = SqlExtensions.IdList(local.Select(p => p.Id)) }, tx);
         tx.Commit();
     }
 
@@ -104,12 +104,24 @@ public sealed partial class CareerGame
     {
         var columns = string.Join(", ", GrowthColumns);
         var sets = string.Join(", ", GrowthColumns.Select(col => $"{col} = @{col}"));
+        // one statement, prepared once and given each player's values in turn: a hundred thousand
+        // players change in a summer, and handing each its own command through Dapper was most of
+        // the season turn's time
+        using var update = _conn.CreateCommand();
+        update.Transaction = tx;
+        update.CommandText = $"UPDATE player SET {sets}, level = @level WHERE id = @id";
+        var slots = GrowthColumns.Select(col => update.Parameters.Add("@" + col, SqliteType.Integer)).ToArray();
+        var levelSlot = update.Parameters.Add("@level", SqliteType.Integer);
+        var idSlot = update.Parameters.Add("@id", SqliteType.Integer);
+        update.Prepare();
         foreach (var batch in changes.Chunk(WorldGrowthBatch))
         {
             var by = batch.ToDictionary(x => x.Id);
-            var updates = new List<DynamicParameters>();
-            using (var r = _conn.ExecuteReader($"SELECT id, registered_position, {columns} FROM player WHERE id IN @ids",
-                       new { ids = by.Keys.ToList() }, tx))
+            var updates = new List<(long Id, long[] Values, long Level)>();
+            // in id order, as the IN list always read them: the rolls are taken in this order
+            using (var r = _conn.ExecuteReader(
+                       $"SELECT id, registered_position, {columns} FROM player WHERE id IN (SELECT value FROM json_each(@ids)) ORDER BY id",
+                       new { ids = SqlExtensions.IdList(by.Keys) }, tx))
             {
                 while (r.Read())
                 {
@@ -127,15 +139,17 @@ public sealed partial class CareerGame
                             now = Math.Clamp(now + (moved.Contains(col) ? change : 0) - lost, 40, 99);
                         values[col] = now;
                     }
-                    var args = new DynamicParameters();
-                    args.Add("id", id);
-                    foreach (var col in GrowthColumns) args.Add(col, values[col]);
-                    args.Add("level", PlayerLevel.Of(col => values.GetValueOrDefault(col, 40)));
-                    updates.Add(args);
+                    updates.Add((id, GrowthColumns.Select(col => values[col]).ToArray(),
+                                 PlayerLevel.Of(col => values.GetValueOrDefault(col, 40))));
                 }
             }
-            foreach (var args in updates)
-                _conn.Execute($"UPDATE player SET {sets}, level = @level WHERE id = @id", args, tx);
+            foreach (var (id, values, level) in updates)
+            {
+                for (var i = 0; i < slots.Length; i++) slots[i].Value = values[i];
+                levelSlot.Value = level;
+                idSlot.Value = id;
+                update.ExecuteNonQuery();
+            }
         }
     }
 

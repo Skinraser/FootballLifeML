@@ -113,6 +113,8 @@ public sealed partial class CareerGame
     Lineup LineupOf(long clubId, IReadOnlyList<SquadPlayer> squad)
     {
         var c = Require();
+        // the country you manage plays the side you picked for it, as your club does
+        if (clubId == c.NationClubId) return NationLineup(squad);
         if (clubId != MyClub(c)) return BestXi(clubId, squad);
         var available = squad.Where(p => p.Available).ToList();
         var saved = SavedLineup();
@@ -127,7 +129,8 @@ public sealed partial class CareerGame
         var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
         // a keeper on the bench, then the best of the rest
         var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
-        return new Side(xi, bench, clubId == MyClub(Require()) ? MyPlan() : StyleOf(clubId).Plan);
+        var c = Require();
+        return new Side(xi, bench, clubId == MyClub(c) ? MyPlan() : clubId == c.NationClubId ? NationPlan() : StyleOf(clubId).Plan);
     }
 
     List<long?> SavedLineup()
@@ -207,6 +210,10 @@ public sealed partial class CareerGame
         using var own = outer == null ? _conn.BeginTransaction() : null;
         var tx = outer ?? own!;
         static int? Pens(SimResult r, bool home) => r.HomePens == 0 && r.AwayPens == 0 ? null : home ? r.HomePens : r.AwayPens;
+        // the matches played for the first time, and their seasons: a result kept again (an FL26
+        // result over a simulated one) is already in the players' seasons and is not added twice
+        var fresh = _conn.Rows<(long Id, long Season)>("SELECT id, season FROM fixture WHERE id IN @ids AND home_goals IS NULL",
+            new { ids = matches.Select(m => m.FixtureId).ToList() }, tx).ToDictionary(f => f.Id, f => f.Season);
         _conn.Execute("""
             UPDATE fixture SET home_goals = @h, away_goals = @a, played_by = @playedBy,
                                pens_home = @ph, pens_away = @pa
@@ -214,6 +221,7 @@ public sealed partial class CareerGame
             """, matches.Select(m => new { h = m.Result.HomeGoals, a = m.Result.AwayGoals, playedBy = m.PlayedBy, fixtureId = m.FixtureId,
                                             ph = Pens(m.Result, true), pa = Pens(m.Result, false) }), tx);
         var ids = matches.Select(m => m.FixtureId).ToList();
+        var yours = Current is { } career ? MySides(career).ToHashSet() : [];
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event" })
             _conn.Execute($"DELETE FROM {table} WHERE fixture_id IN @ids", new { ids }, tx);
         _conn.Execute("INSERT INTO fixture_goal (fixture_id, minute, club_id, player_id, assist_id) VALUES (@fixtureId, @Minute, @club, @Scorer, @Assist)",
@@ -222,9 +230,24 @@ public sealed partial class CareerGame
             INSERT INTO player_match (fixture_id, player_id, club_id, position, started, minute_on, minute_off, goals, assists, yellow, red, injured, rating)
             VALUES (@fixtureId, @PlayerId, @club, @Position, @Started, @MinuteOn, @MinuteOff, @Goals, @Assists, @Yellow, @Red, @injured, @Rating)
             """, matches.SelectMany(m => m.Result.Players
-                .Where(p => Worth((p.Home ? m.Home : m.Away), p))
+                // a match of yours is kept whole, both sides, whatever league it belongs to: it has
+                // a report, and your country's opponents are in no league of yours (CareerGame.MatchDetail)
+                .Where(p => yours.Contains(m.Home) || yours.Contains(m.Away) || Worth((p.Home ? m.Home : m.Away), p))
                 .Select(p => new { fixtureId = m.FixtureId, p.PlayerId, club = p.Home ? m.Home : m.Away, p.Position,
                     p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red, injured = p.InjuryDays > 0, p.Rating })), tx);
+        // every player's season, everyone who played, wherever in the world (player_season)
+        _conn.Execute("""
+            INSERT INTO player_season (player_id, season, club_id, apps, starts, minutes, goals, assists, yellow, red, rating_sum, rated)
+            VALUES (@PlayerId, @season, @club, 1, @starts, @minutes, @Goals, @Assists, @Yellow, @Red, @ratingSum, @rated)
+            ON CONFLICT (player_id, season, club_id) DO UPDATE SET
+                apps = apps + 1, starts = starts + excluded.starts, minutes = minutes + excluded.minutes,
+                goals = goals + excluded.goals, assists = assists + excluded.assists, yellow = yellow + excluded.yellow,
+                red = red + excluded.red, rating_sum = rating_sum + excluded.rating_sum, rated = rated + excluded.rated
+            """, matches.Where(m => fresh.ContainsKey(m.FixtureId)).SelectMany(m => m.Result.Players
+                .Where(p => p.PlayerId > 0)
+                .Select(p => new { p.PlayerId, season = fresh[m.FixtureId], club = p.Home ? m.Home : m.Away, starts = p.Started ? 1 : 0,
+                    minutes = p.MinuteOff - p.MinuteOn, p.Goals, p.Assists, p.Yellow, p.Red,
+                    ratingSum = p.Rating, rated = 1 })), tx);
         _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
             matches.SelectMany(m => m.Result.Events.Select(e => new { fixtureId = m.FixtureId, e.Minute, e.Kind, club = e.Home ? m.Home : m.Away, e.PlayerId, e.OtherId })), tx);
 
@@ -397,6 +420,8 @@ public sealed partial class CareerGame
         // and what the result did to the dressing room: more to the men who were on the pitch
         // than to the ones who watched it (docs/dressing-room.md)
         MoraleAfterMatch(c.ClubId, c.Date, points, mine.Select(p => p.PlayerId).ToHashSet());
+        // and a promise about this match is judged the evening it is played (docs/conversations.md)
+        JudgePledges(c.Date);
         // and what it did to the people who paid to watch it (docs/fans.md)
         FansAfterMatch(c.ClubId, home == c.ClubId ? away : home, points, atHome: home == c.ClubId);
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
@@ -534,7 +559,8 @@ public sealed partial class CareerGame
                 Stage = round is { Legs: 2 } && leg != null ? $"{name}, {(leg == 1 ? "first" : "second")} leg" : name,
             };
         }
-        var european = ContinentalCompetitions().FirstOrDefault(x => x.Competition.Id == cupId).Competition;
+        // a country's qualifier is mirrored the same way, from the national-team competitions
+        var european = ContinentalCompetitions().Concat(NationalCompetitions()).FirstOrDefault(x => x.Competition.Id == cupId).Competition;
         if (european == null) return f;
         return f with
         {
@@ -641,6 +667,8 @@ public sealed partial class CareerGame
         var c = Require();
         var f = FixtureRowOf(fixtureId);
         var named = f.Cup == null ? f.View(MyClub(c)) : CupMatch(f.View(MyClub(c)), f.Cup, f.CupRound, f.Leg);
+        // the country you manage plays its qualifiers as fixtures too, and they are yours to play
+        if (c.NationClubId is { } nation && (f.HomeId == nation || f.AwayId == nation)) named = named with { Yours = true };
         var goals = _conn.Rows<(long Minute, long Club, string? Scorer, string? Assist)>("""
             SELECT g.minute, g.club_id, s.name, a.name FROM fixture_goal g
             LEFT JOIN player s ON s.id = g.player_id LEFT JOIN player a ON a.id = g.assist_id
@@ -660,8 +688,11 @@ public sealed partial class CareerGame
         if (f.HomeGoals == null)
         {
             // before the match: how the two XIs compare
-            hs = Math.Round(LineupOf(f.HomeId, Squad(f.HomeId, c.Date)).Strength, 1);
-            aws = Math.Round(LineupOf(f.AwayId, Squad(f.AwayId, c.Date)).Strength, 1);
+            // a country's side is its call-ups, not a squad of a club's (it has no players of its own)
+            var countries = NationsAmong([f.HomeId, f.AwayId]).ToHashSet();
+            List<SquadPlayer> SideFor(long team) => countries.Contains(team) ? NationalSquadOn(team, c.Date) : Squad(team, c.Date);
+            hs = Math.Round(LineupOf(f.HomeId, SideFor(f.HomeId)).Strength, 1);
+            aws = Math.Round(LineupOf(f.AwayId, SideFor(f.AwayId)).Strength, 1);
         }
         var stats = _conn.Rows<MatchStatsRow>("""
             SELECT home_possession AS HomePossession, home_shots AS HomeShots, away_shots AS AwayShots, home_on_target AS HomeOnTarget,
@@ -868,6 +899,20 @@ public sealed partial class CareerGame
     /// </summary>
     Dictionary<long, SeasonLine> SeasonStats(long season, IReadOnlyCollection<long>? players = null)
     {
+        // every player's season as it was added up match by match (player_season): the whole world,
+        // not just your league, whose rows alone player_match keeps in full
+        if (players is { Count: > 0 })
+        {
+            var kept = players.Chunk(2000).SelectMany(ids => _conn.Rows<SeasonLineDb>("""
+                SELECT player_id AS PlayerId, sum(apps) AS Apps, sum(starts) AS Starts, sum(minutes) AS Minutes, sum(goals) AS Goals,
+                       sum(assists) AS Assists, sum(yellow) AS Yellow, sum(red) AS Red,
+                       CASE WHEN sum(rated) > 0 THEN round(sum(rating_sum) / sum(rated), 2) END AS Rating
+                FROM player_season WHERE season = @season AND player_id IN @ids GROUP BY player_id
+                """, new { season, ids })).ToList();
+            if (kept.Count > 0)
+                return kept.ToDictionary(s => s.PlayerId, s => new SeasonLine((int)s.Apps, (int)s.Starts, (int)s.Minutes, (int)s.Goals,
+                    (int)s.Assists, (int)s.Yellow, (int)s.Red, s.Rating));
+        }
         var rows = players == null
             ? _conn.Rows<SeasonLineDb>($"""
                 SELECT {SeasonLineColumns}
@@ -885,6 +930,17 @@ public sealed partial class CareerGame
                 """, new { season, players });
         return rows.ToDictionary(s => s.PlayerId, s => new SeasonLine((int)s.Apps, (int)s.Starts, (int)s.Minutes, (int)s.Goals, (int)s.Assists,
             (int)s.Yellow, (int)s.Red, s.Rating));
+    }
+
+    /// <summary>
+    /// The season a club is in, or last played: yours by the career's year, any other by its own
+    /// matches — a Spanish club's 2026/27 is season 2026 while a Georgian club is already on 2027.
+    /// </summary>
+    internal long ClubSeason(long? clubId)
+    {
+        var c = Require();
+        if (clubId is not { } club || club == MyClub(c)) return YourSeason(c);
+        return _conn.ExecuteScalar<long?>("SELECT max(season) FROM player_season WHERE club_id = @club", new { club }) ?? YourSeason(c);
     }
 
     const string SeasonLineColumns =

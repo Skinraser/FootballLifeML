@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
-import { ContStage, ContStanding } from '../core/models';
+import { ContRankedRow, ContStage, ContStanding } from '../core/models';
+import { TeamLink } from './team-link';
 
 /** What a run of places leads to, and the colour it is read in. */
 const COLOUR: Record<string, string> = {
@@ -40,7 +41,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
  */
 @Component({
   selector: 'fl-cup-table',
-  imports: [Crest],
+  imports: [Crest, TeamLink],
   template: `
     <div class="head">
       <h3>{{ stage().name }}</h3>
@@ -74,8 +75,8 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
                   @if (l.grp) { <span class="grp">{{ l.grp }}</span> }
                 </td>
                 <td class="club"><span class="club-in">
-                  <fl-crest kind="clubs" [id]="l.row.clubId" [name]="l.row.club" />
-                  <span class="name" [title]="l.row.club">{{ l.row.club }}</span>
+                  <fl-crest kind="clubs" [id]="l.row.clubId" [flTeam]="l.row.clubId" [name]="l.row.club" />
+                  <span class="name" [title]="l.row.club" [flTeam]="l.row.clubId">{{ l.row.club }}</span>
                   @if (nations()?.get(l.row.clubId); as n) {
                     <fl-crest class="flag" kind="nations" [id]="n.id" [name]="n.name" [attr.title]="n.name" />
                   }
@@ -105,6 +106,52 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
           <span class="item" [style.--zone]="z.colour"><i></i><b>{{ z.places }}</b>{{ z.leads }}</span>
         }
       </div>
+    }
+
+    @for (k of rankings(); track k.place) {
+      <section class="ranking">
+        <div class="head">
+          <h3>{{ k.title }}</h3>
+          <span class="sub">{{ k.rows.length }} teams, one from each group</span>
+        </div>
+        @if (k.note) { <p class="note">{{ k.note }}</p> }
+        <table>
+          <thead>
+            <tr>
+              <th class="pos">#</th>
+              <th class="club">Club</th>
+              <th>Grp</th>
+              <th>P</th><th>W</th><th>D</th><th>L</th>
+              <th class="wide">GF</th><th class="wide">GA</th><th>GD</th>
+              <th class="pts">Pts</th>
+              <th class="ahead">Leads to</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of k.rows; track r.row.clubId) {
+              <tr class="zoned" [class.yours]="r.yours" [class.edge]="r.edge" [style.--zone]="r.zone.colour">
+                <td class="pos"><span class="num">{{ r.row.rank }}</span></td>
+                <td class="club"><span class="club-in">
+                  <fl-crest kind="clubs" [id]="r.row.clubId" [flTeam]="r.row.clubId" [name]="r.row.club" />
+                  <span class="name" [title]="r.row.club" [flTeam]="r.row.clubId">{{ r.row.club }}</span>
+                  @if (nations()?.get(r.row.clubId); as n) {
+                    <fl-crest class="flag" kind="nations" [id]="n.id" [name]="n.name" [attr.title]="n.name" />
+                  }
+                </span></td>
+                <td class="soft">{{ grpLetter(r.row.group) }}</td>
+                <td>{{ r.row.played }}</td>
+                <td class="soft">{{ r.row.won }}</td><td class="soft">{{ r.row.drawn }}</td><td class="soft">{{ r.row.lost }}</td>
+                <td class="soft wide">{{ r.row.goalsFor }}</td><td class="soft wide">{{ r.row.goalsAgainst }}</td>
+                <td [class.plus]="r.row.goalsFor > r.row.goalsAgainst" [class.minus]="r.row.goalsFor < r.row.goalsAgainst">{{ diff(r.row) }}</td>
+                <td class="pts">{{ r.row.points }}</td>
+                <td class="ahead">
+                  <span class="chip" [title]="r.zone.leads"><b>{{ r.zone.icon }}</b><span class="what">{{ chip(r.zone) }}</span></span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
     }
   `,
   styles: `
@@ -180,6 +227,8 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
 
     /* the panel it sits in, not the window: the goals for and against go first, then the form,
        so that what a place leads to is never the part cut */
+    .ranking { margin-top: 26px; }
+    .ranking .note { margin: -4px 2px 10px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
     @container (max-width: 760px) { th.wide, td.wide { display: none; } }
     @container (max-width: 640px) { th.recent, td.recent { display: none; } }
   `,
@@ -259,6 +308,10 @@ export class CupTable {
    * them — so each team is told its own outcome; whatever no rule takes is the plain one.
    */
   private zoneFor(row: ContStanding): Zone {
+    // the engine's own ranking of this place, where it sent one: counted on the same matches as
+    // the draw counts them, which the group tables' points are not when the groups differ in size
+    const ranked0 = this.stage().rankings?.find(k => k.place === row.position)?.rows.find(r => r.clubId === row.clubId);
+    if (ranked0) return this.zoneOf(ranked0);
     const rules = this.given().filter(z => row.position >= z.from && row.position <= z.to);
     const ranked = rules.filter(z => z.best !== null || z.worst !== null);
     if (ranked.length) {
@@ -270,6 +323,26 @@ export class CupTable {
     }
     return rules.find(z => z.best === null && z.worst === null) ?? this.plain(row.position, row.position);
   }
+
+  /** The zone a ranked team's place took it to, as the engine named it. */
+  private zoneOf(r: ContRankedRow): Zone {
+    if (!r.kind || !r.leads) return this.plain(r.rank, r.rank);
+    const given = this.given().find(z => z.leads === r.leads && z.kind === r.kind);
+    return given ?? { kind: r.kind, colour: COLOUR[r.kind] ?? COLOUR['out'], icon: ICON[r.kind] ?? ICON['out'],
+      leads: r.leads, from: r.rank, to: r.rank, best: null, worst: null };
+  }
+
+  /** The rankings across the groups, each row coloured by where its rank took it. */
+  protected readonly rankings = computed(() => {
+    const mine = new Set(this.mine());
+    return (this.stage().rankings ?? []).map(k => {
+      const rows = k.rows.map(row => ({ row, zone: this.zoneOf(row), yours: mine.has(row.clubId), edge: false }));
+      rows.forEach((l, i) => { l.edge = i > 0 && rows[i - 1].zone.leads !== l.zone.leads; });
+      return { ...k, rows };
+    });
+  });
+
+  protected grpLetter(group: number) { return letter(group); }
 
   /** Each club's last five in this stage, oldest first, as the league table writes them. */
   private readonly form = computed(() => {
@@ -333,7 +406,7 @@ export class CupTable {
     return at > 0 ? z.leads.slice(0, at) : z.leads;
   }
 
-  protected diff(r: ContStanding) {
+  protected diff(r: { goalsFor: number; goalsAgainst: number }) {
     const d = r.goalsFor - r.goalsAgainst;
     return d > 0 ? `+${d}` : `${d}`;
   }

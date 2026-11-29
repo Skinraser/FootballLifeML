@@ -36,9 +36,10 @@ public sealed partial class CareerGame
     {
         var (c, f, squads) = YourMatch(fixtureId);
         var state = Load(fixtureId) ?? Kickoff(fixtureId, f, squads);
-        var yoursIsHome = f.Home == c.ClubId;
-        // your instructions can have changed since kick-off
-        if (yoursIsHome) state.HomePlan = MyPlan(); else state.AwayPlan = MyPlan();
+        var yoursIsHome = f.Home == YourSideIn(c, f);
+        // your instructions can have changed since kick-off: the country's own when it is the country's match
+        var plan = YourSideIn(c, f) == c.NationClubId ? NationPlan() : MyPlan();
+        if (yoursIsHome) state.HomePlan = plan; else state.AwayPlan = plan;
         var rules = RulesFor(fixtureId);
         var to = Math.Min(state.Minute + Math.Clamp(minutes, 1, 120), Stop(state.Minute, state.Minutes));
         MatchEngine.Play(state, to, Known(squads), m => Seeded.Rng(c.Seed, 20 + m, fixtureId),
@@ -63,7 +64,7 @@ public sealed partial class CareerGame
     {
         var (c, f, squads) = YourMatch(fixtureId);
         var state = Load(fixtureId) ?? throw new InvalidOperationException("that match hasn't kicked off");
-        var problem = MatchEngine.Substitute(state, f.Home == c.ClubId, off, on, Known(squads));
+        var problem = MatchEngine.Substitute(state, f.Home == YourSideIn(c, f), off, on, Known(squads));
         if (problem != null) throw new InvalidOperationException(problem);
         Store(state);
         return View(c, fixtureId, f, state, squads);
@@ -108,7 +109,7 @@ public sealed partial class CareerGame
     LiveView View(Row c, long fixtureId, (long Home, long Away) f, MatchState state, Dictionary<long, List<SquadPlayer>> squads)
     {
         var known = Known(squads);
-        var yoursIsHome = f.Home == c.ClubId;
+        var yoursIsHome = f.Home == YourSideIn(c, f);
         var fixture = NamedFixture(fixtureId);
         var pitch = state.Lines.Where(l => l.Home == yoursIsHome).OrderByDescending(l => l.OnPitch).ThenBy(l => l.Position)
             .Select(l => LivePlayer(l, known)).ToList();
@@ -129,7 +130,9 @@ public sealed partial class CareerGame
             state.Feed.OrderByDescending(x => x.Minute).Select(x => new FeedView(x.Minute, x.Kind, x.Home, x.Text)).ToList(),
             new MatchStatsView(st.HomePossession, st.HomeShots, st.AwayShots, st.HomeOnTarget, st.AwayOnTarget, st.HomeCorners,
                 st.AwayCorners, st.HomeFouls, st.AwayFouls, st.HomeXg, st.AwayXg),
-            pitch, bench, used, MatchEngine.MaxSubs - used, Instructions(), finished,
+            pitch, bench, used, MatchEngine.MaxSubs - used,
+            // the instructions of the side playing: the country's in the country's match
+            YourSideIn(c, f) == c.NationClubId ? Of(NationPlan()) : Instructions(), finished,
             // the break it is standing in, and only while it stands there. Advance never runs past
             // a break (Stop), so the clock lands exactly on one; reading these as "at or past"
             // made every minute of the second half report half-time, and the watching screen,

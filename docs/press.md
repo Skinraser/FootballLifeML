@@ -1,5 +1,10 @@
 # Facing the media
 
+> **Replaced 2026-11-27 by [conversations.md](conversations.md)**: the press, the board and your
+> players ask about what actually happened, answers are read off the people who hear them, the
+> assistant's read replaces the `+ / −` marks, and promises are judged when they fall due. What
+> follows is the first cut, kept for its history.
+
 Status: 2026-11-12. Code: `FootballLifeModing.Engine/Sim/Press.cs`,
 `FootballLifeModing.Engine/CareerGame.Press.cs`. Schema 46. Screen: **Club → Supporters**.
 The media half of [fans.md](fans.md).

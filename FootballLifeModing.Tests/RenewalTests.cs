@@ -111,11 +111,11 @@ public class RenewalTests
         Assert.Equal((0.75, 0.80), Contracts.PastPrime(35));
         Assert.True(Contracts.PastPrime(31).Floor >= 0.95);
         // he asks for the top of it, and a club that needs him opens there, one that does not lower
-        Assert.Equal(180_000, Contracts.Demand(1, SquadStatus.Backup, 200_000, staying: true, 33));
+        Assert.Equal(180_000, Contracts.Demand(1, 200_000, staying: true, 33));
         Assert.Equal(180_000, Renewal.Keeps(200_000, 33, SquadRole.Starter));
         Assert.Equal(170_000, Renewal.Keeps(200_000, 33, SquadRole.Surplus));
         // so a man in the side signs, which a 25% cut did not let him do
-        var demand = Renewal.Demand(Ordinary, 1, SquadStatus.Regular, 200_000, 33);
+        var demand = Renewal.Demand(Ordinary, 1, 200_000, 33);
         var offer = Renewal.Offer(Renewal.Keeps(200_000, 33, SquadRole.Starter), demand, SquadRole.Starter, 33);
         Assert.Equal(RenewalAnswer.Signs, Renewal.Answer(Ordinary, Happy() with { Offer = offer, Demand = demand, Age = 33 }).Answer);
     }
@@ -128,7 +128,7 @@ public class RenewalTests
         Assert.False(Contracts.Star(79, 86, 34));
         Assert.False(Contracts.Star(81, 82, 34));
         Assert.Equal(200_000, Renewal.Keeps(200_000, 34, SquadRole.Cover, star: true));
-        Assert.Equal(200_000, Contracts.Demand(1, SquadStatus.Key, 200_000, staying: true, 34, star: true));
+        Assert.Equal(200_000, Contracts.Demand(1, 200_000, staying: true, 34, star: true));
         Assert.Equal(14_000, Renewal.Offer(10_000, 14_000, SquadRole.Starter, 34, star: true));
     }
 
@@ -136,23 +136,56 @@ public class RenewalTests
     public void A_man_asks_most_in_his_prime()
     {
         // the same worth and place: at 27 he asks more than at 22 or at 34
-        var prime = Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 27);
-        Assert.True(prime > Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 22));
-        Assert.True(prime > Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 34));
+        var prime = Contracts.Demand(5_000_000, 0, staying: false, 27);
+        Assert.True(prime > Contracts.Demand(5_000_000, 0, staying: false, 22));
+        Assert.True(prime > Contracts.Demand(5_000_000, 0, staying: false, 34));
         // and past it he asks a smaller rise on what he has
-        Assert.True(Contracts.Demand(1, SquadStatus.Backup, 200_000, staying: true, 34) < Contracts.Demand(1, SquadStatus.Backup, 200_000, staying: true, 28));
+        Assert.True(Contracts.Demand(1, 200_000, staying: true, 34) < Contracts.Demand(1, 200_000, staying: true, 28));
     }
 
     [Fact]
     public void A_free_agent_nobody_signs_comes_down_in_what_he_asks()
     {
-        var fresh = Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 27, months: 0);
-        var later = Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 27, months: 4);
-        var long_ = Contracts.Demand(5_000_000, SquadStatus.Regular, 0, staying: false, 27, months: 24);
+        var fresh = Contracts.Demand(5_000_000, 0, staying: false, 27, months: 0);
+        var later = Contracts.Demand(5_000_000, 0, staying: false, 27, months: 4);
+        var long_ = Contracts.Demand(5_000_000, 0, staying: false, 27, months: 24);
         Assert.True(later < fresh);
         Assert.True(long_ < later);
         // but not below what he would rather stop than play for
-        Assert.True(long_ >= fresh * 0.44);
+        Assert.True(long_ >= fresh * 0.43);  // 45%, give or take the rounding of both
+    }
+
+    [Fact]
+    public void A_free_agent_long_without_a_club_still_asks_the_clubs_least()
+    {
+        // a poor league, where the going rate for him is next to nothing and the floor is what he is paid
+        var poor = new Pay(0.03, Base: 39, Typical: 23_000);
+        var least = poor.Floor(900_000);
+        var waited = Contracts.Demand(900_000, 0, staying: false, 31, months: 12, scale: poor);
+        Assert.True(least > 0);
+        Assert.True(waited >= least, $"asks €{waited}, the club's least is €{least}");
+    }
+
+    [Fact]
+    public void What_he_asks_is_his_own_worth_and_only_partly_the_clubs_league()
+    {
+        // a 66 of 31, priced where men of his level play (a fifth of the world's rate), joining a
+        // league that pays 3% of it: he comes some of the way down, not all of it
+        var value = Economy.Value(66, 31);
+        var poor = new Pay(0.03);
+        var own = Contracts.Demand(value, 0, staying: false, 31, scale: new Pay(0.2));
+        var there = Contracts.Demand(value, 0, staying: false, 31, scale: poor, market: 0.2);
+        var allTheWay = Contracts.Demand(value, 0, staying: false, 31, scale: poor);
+        Assert.True(there < own);
+        Assert.True(there > 2 * allTheWay, $"asks €{there}; at the club's own rate €{allTheWay}");
+        // a richer league he takes most of the way up
+        var rich = Contracts.Demand(value, 0, staying: false, 31, scale: new Pay(1.0), market: 0.2);
+        Assert.True(rich > own * 2);
+        // the longer without a club, and the less he has played, the less he asks
+        Assert.True(Contracts.Demand(value, 0, staying: false, 31, months: 8, scale: poor, market: 0.2) < there);
+        Assert.True(Contracts.Demand(value, 0, staying: false, 31, scale: poor, market: 0.2, playing: 0.1) < there);
+        // and a man stuck in the reserves asks no rise to move
+        Assert.Equal(1_000, Contracts.Demand(1, 1_000, staying: false, 27, playing: 0));
     }
 
     // ---- the talks in a career ----

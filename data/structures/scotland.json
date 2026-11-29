@@ -1,6 +1,7 @@
 {
   "country": 232,
   "name": "Scotland",
+  "average_wage": 6750,
   "season": {
     "starts": "2026-07-01",
     "ends": "2027-06-30",

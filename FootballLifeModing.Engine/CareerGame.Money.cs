@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using Dapper;
 using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Model;
 using FootballLifeModing.Engine.Sim;
 
 namespace FootballLifeModing.Engine;
@@ -58,9 +59,11 @@ public sealed partial class CareerGame
     }
 
     const string MoneyKey = "country_money";
+    const string MoneyAppliedKey = "country_money_applied", MoneyAppliedVersion = "2";
+
 
     Dictionary<long, double>? _money;
-    Dictionary<long, long>? _clubNations;
+    Dictionary<long, long>? _moneyNations;
 
     /// <summary>A club's country's money: 1 where its football earns what its reckoning says, less where that came out too high.</summary>
     internal double MoneyOf(long club)
@@ -70,10 +73,10 @@ public sealed partial class CareerGame
                 .ToDictionary(x => long.Parse(x.Key, CultureInfo.InvariantCulture), x => x.Value)
             : [];
         if (_money.Count == 0) return 1;
-        _clubNations ??= _conn.Rows<(long Club, long Nation)>("""
+        _moneyNations ??= _conn.Rows<(long Club, long Nation)>("""
             SELECT c.id, co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE co.nation_id IS NOT NULL
             """).ToDictionary(x => x.Club, x => x.Nation);
-        return _clubNations.TryGetValue(club, out var nation) ? _money.GetValueOrDefault(nation, 1) : 1;
+        return _moneyNations.TryGetValue(club, out var nation) ? _money.GetValueOrDefault(nation, 1) : 1;
     }
 
     /// <summary>
@@ -87,10 +90,18 @@ public sealed partial class CareerGame
     internal Dictionary<long, double> PlanCountryMoney(SquadBooks books, Dictionary<long, int> tiers, Dictionary<long, long> pulls,
                                                        Dictionary<long, long?> nations, Dictionary<long, string?> codes, HashSet<long> topFlights)
     {
+        var money = new Dictionary<long, double>();
+        // without the structure files the world is your league alone, and nothing measures it
+        // against the real one: its money is the reckoning's
+        if (WorldLeagues().Count == 0)
+        {
+            db.SetMeta(MoneyKey, "{}");
+            _money = null;
+            return money;
+        }
         var real = WorldLeagues().GroupBy(l => l.NationId)
             .Where(g => g.First().Country.AverageWage is > 0)
             .ToDictionary(g => g.Key, g => (double)g.First().Country.AverageWage!.Value);
-        var money = new Dictionary<long, double>();
         foreach (var country in books.Worth.Keys.Where(c => nations.GetValueOrDefault(books.League[c]) != null)
                      .GroupBy(c => nations[books.League[c]]!.Value))
         {
@@ -111,38 +122,59 @@ public sealed partial class CareerGame
             }
             if (income <= 0 || men <= 0) continue;
             var strength = clubs.SelectMany(c => books.Levels[c]).OrderByDescending(l => l).Take(200).Average();
-            var target = real.TryGetValue(country.Key, out var known) ? known : ClubFinance.TargetWage(strength);
+            // the strongest leagues' reckoning was fitted to what their clubs really turn over,
+            // and it is left alone: the trouble is where a squad's worth on the world's scale
+            // runs ahead of the money a small country's football has
+            if (strength >= ClubFinance.CalibratedStrength) continue;
+            var known = real.TryGetValue(country.Key, out var figure);
+            // and where owners pay for the football, it pays far more than its strength: without a
+            // real figure to go on, a bankrolled league keeps what it has
+            if (!known && clubs.Any(c => ClubFinance.Backing(codes.GetValueOrDefault(country.Key), topFlights.Contains(books.League[c])) > 0))
+                continue;
+            var target = known ? figure : ClubFinance.TargetWage(strength);
             var paid = Math.Min(bill, WageTarget * income / 52) / men;
             if (paid <= target * ClubFinance.WageTolerance) continue;
             money[country.Key] = Math.Clamp(target * men * 52 / (WageTarget * income), 0.02, 1.0);
         }
         db.SetMeta(MoneyKey, JsonSerializer.Serialize(money.ToDictionary(x => x.Key.ToString(CultureInfo.InvariantCulture), x => Math.Round(x.Value, 4))));
         _money = null;
-        _clubNations = null;
+        _moneyNations = null;
         return money;
     }
 
     /// <summary>
-    /// A career begun before a country's money was measured has every figure of its clubs at the
-    /// old reckoning: their books, their contracts, their sponsors, their staff. They are brought
-    /// down once, all by the same factor, so a club keeps its place among its rivals and its
-    /// balance keeps what it means — a debt of three months' takings is still three months'.
+    /// Brings every country's figures to the money it has now (<see cref="PlanCountryMoney"/>), once
+    /// a save. A career begun before a country's money was measured has every figure of its clubs at
+    /// the old reckoning, and one opened by an earlier version of this has them at that version's
+    /// factors: each country is moved from the factor it has to the one it should, by their ratio.
+    /// Its books, its contracts, its sponsors and its staff all move together, so a club keeps its
+    /// place among its rivals and its balance keeps what it means — a debt of three months'
+    /// takings is still three months'.
     /// </summary>
     internal void RescaleCountryMoney()
     {
-        const string key = "country_money_applied", version = "1";
+        const string key = MoneyAppliedKey, version = MoneyAppliedVersion;
         if (db.GetMeta(key) == version) return;
         var c = Require();
+        // what the figures are at now: nothing brought down, or what an earlier version left
+        var had = _conn.ExecuteScalar<string?>("SELECT value FROM meta WHERE key = @MoneyKey", new { MoneyKey }) is { } json
+            ? JsonSerializer.Deserialize<Dictionary<string, double>>(json)!
+                .ToDictionary(x => long.Parse(x.Key, CultureInfo.InvariantCulture), x => x.Value)
+            : new Dictionary<long, double>();
         if (ReadSquads(c.Date) is not { } books) { db.SetMeta(key, version); return; }
         var tiers = LeagueTiers();
         var pulls = CountryPulls(books.Worth, books.League, tiers);
         var nations = _conn.Rows<(long Competition, long? Nation)>("SELECT id, nation_id FROM competition")
             .ToDictionary(x => x.Competition, x => x.Nation);
-        var money = PlanCountryMoney(books, tiers, pulls, nations, NationCodes(), TopFlights(tiers));
-        var clubs = books.League.Keys.Where(club => MoneyOf(club) < 1).Select(club => new { club, f = MoneyOf(club) }).ToList();
+        var now = PlanCountryMoney(books, tiers, pulls, nations, NationCodes(), TopFlights(tiers));
+        var moves = books.League
+            .Select(x => (Club: x.Key, Nation: nations.GetValueOrDefault(x.Value)))
+            .Where(x => x.Nation != null)
+            .Select(x => new { club = x.Club, f = now.GetValueOrDefault(x.Nation!.Value, 1) / had.GetValueOrDefault(x.Nation!.Value, 1) })
+            .Where(x => Math.Abs(x.f - 1) > 1e-6).ToList();
         using (var tx = _conn.BeginTransaction())
         {
-            const string books_ = """
+            _conn.Execute("""
                 UPDATE career_club SET balance = round(balance * @f), transfer_budget = round(transfer_budget * @f),
                     wage_budget = round(wage_budget * @f), gate_match = round(gate_match * @f), tv_income = round(tv_income * @f),
                     commercial_income = round(commercial_income * @f), wage_bill = round(wage_bill * @f),
@@ -151,32 +183,34 @@ public sealed partial class CareerGame
                     in_prize = round(in_prize * @f), in_transfers = round(in_transfers * @f), out_wages = round(out_wages * @f),
                     out_running = round(out_running * @f), out_transfers = round(out_transfers * @f)
                 WHERE club_id = @club
-                """;
-            _conn.Execute(books_, clubs, tx);
+                """, moves, tx);
             _conn.Execute("""
                 UPDATE career_club_finance SET gate = round(gate * @f), tv = round(tv * @f), commercial = round(commercial * @f),
                     prize = round(prize * @f), transfers_in = round(transfers_in * @f), wages = round(wages * @f),
                     running = round(running * @f), transfers_out = round(transfers_out * @f), balance = round(balance * @f)
                 WHERE club_id = @club
-                """, clubs, tx);
-            _conn.Execute("UPDATE contract SET wage = max(1, round(wage * @f)) WHERE club_id = @club", clubs, tx);
-            _conn.Execute("UPDATE career_sponsor SET annual = round(annual * @f) WHERE club_id = @club", clubs, tx);
-            _conn.Execute("UPDATE career_sponsor_offer SET annual = round(annual * @f) WHERE club_id = @club", clubs, tx);
-            _conn.Execute("UPDATE staff SET wage = max(1, round(wage * @f)) WHERE club_id = @club", clubs, tx);
-            _conn.Execute("UPDATE career_pay_floor SET base = round(base * @f) WHERE club_id = @club", clubs, tx);
-            // what a league could afford of the world's going rate comes down with its money
-            var scales = clubs.Select(x => (Competition: books.League[x.club], x.f)).DistinctBy(x => x.Competition)
-                .Select(x => new { competition = x.Competition, x.f });
-            _conn.Execute("UPDATE career_pay_scale SET scale = scale * @f WHERE competition_id = @competition", scales, tx);
+                """, moves, tx);
+            _conn.Execute("UPDATE contract SET wage = max(1, round(wage * @f)) WHERE club_id = @club", moves, tx);
+            _conn.Execute("UPDATE career_sponsor SET annual = round(annual * @f) WHERE club_id = @club", moves, tx);
+            _conn.Execute("UPDATE career_sponsor_offer SET annual = round(annual * @f) WHERE club_id = @club", moves, tx);
+            _conn.Execute("UPDATE staff SET wage = max(1, round(wage * @f)) WHERE club_id = @club", moves, tx);
+            _conn.Execute("UPDATE career_pay_floor SET base = round(base * @f) WHERE club_id = @club", moves, tx);
+            // what a league could afford of the world's going rate moves with its money
+            var scales = moves.Select(x => new { competition = books.League[x.club], x.f }).DistinctBy(x => x.competition);
+            _conn.Execute("UPDATE career_pay_scale SET scale = min(1.0, scale * @f) WHERE competition_id = @competition", scales, tx);
             db.SetMeta(key, version, tx);
             tx.Commit();
         }
-        _payScales = null;
+        _payScales = null; _marketScales = null;
         ForgetStaff();
-        if (MyClub(c) is { } mine && MoneyOf(mine) is var f && f < 1)
+        // said only the first time your country's money comes down
+        if (MyClub(c) is { } mine && !had.ContainsKey(_moneyNationOf(mine)) && MoneyOf(mine) is var f && f < 1)
             Send(c.Date, "finance", "Your league's money, as it really is",
                 $"Football in {_conn.ExecuteScalar<string>("SELECT n.name FROM club cl JOIN competition co ON co.id = cl.competition_id JOIN nation n ON n.id = co.nation_id WHERE cl.id = @mine", new { mine })} "
                 + $"earns and pays about {f:P0} of what the books had it at, and every figure of its clubs — takings, balances, budgets, "
                 + "contracts, sponsors and staff — has been brought down to that together. Your place among your rivals is just where it was.");
     }
+
+    long _moneyNationOf(long club) =>
+        _conn.ExecuteScalar<long?>("SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @club", new { club }) ?? 0;
 }

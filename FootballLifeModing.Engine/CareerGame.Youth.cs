@@ -75,7 +75,7 @@ public sealed partial class CareerGame
         // the pools read as they go, so they take the transaction with them: a connection with
         // one open gives a command without it nothing
         var names = new NamePool(_conn, tx);
-        var templates = new TemplatePool(_conn, db, tx);
+        using var templates = new TemplatePool(db, tx);
         foreach (var club in thin)
         {
             var squad = have.GetValueOrDefault(club.Club) ?? [];
@@ -224,9 +224,13 @@ public sealed partial class CareerGame
     /// A real player of each position to copy, from the same country where there is one. Read
     /// once and held, since one template serves every youth player made from it.
     /// </summary>
-    sealed class TemplatePool(SqliteConnection conn, WorldDb db, SqliteTransaction tx)
+    sealed class TemplatePool(WorldDb db, SqliteTransaction tx) : IDisposable
     {
         readonly Dictionary<(int Position, long? Nation), List<IReadOnlyDictionary<string, object?>>> _held = [];
+
+        // asked once for every position of every country an intake reaches, thousands of times a
+        // summer, so the statement is compiled once
+        WorldDb.RowQuery? _ofNation, _ofAnyone;
 
         public IReadOnlyDictionary<string, object?>? For(int position, long? nation, Random rng)
         {
@@ -239,13 +243,21 @@ public sealed partial class CareerGame
         List<IReadOnlyDictionary<string, object?>> Of(int position, long? nation)
         {
             if (_held.TryGetValue((position, nation), out var held)) return held;
-            var ids = conn.Query<long>($"""
-                SELECT id FROM player
-                WHERE registered_position = @position AND level BETWEEN 55 AND 80
-                  {(nation == null ? "" : "AND nation_id = @nation")}
-                ORDER BY id LIMIT 8
-                """, new { position = (long)position, nation }, tx).ToList();
-            return _held[(position, nation)] = ids.Select(id => (IReadOnlyDictionary<string, object?>)db.Row(Schemas.Player, id, tx)).ToList();
+            // `+level` keeps SQLite off the level index: through it, the first eight of a position
+            // by id meant reading and sorting every player of 55 to 80, over a second each time,
+            // where walking the players in order finds them in the first few hundred
+            const string Templates = "registered_position = @position AND +level BETWEEN 55 AND 80";
+            var rows = nation == null
+                ? (_ofAnyone ??= db.Query(Schemas.Player, $"{Templates} ORDER BY id LIMIT 8", tx, "@position")).Run((long)position)
+                : (_ofNation ??= db.Query(Schemas.Player, $"{Templates} AND nation_id = @nation ORDER BY id LIMIT 8", tx, "@position", "@nation"))
+                    .Run((long)position, nation);
+            return _held[(position, nation)] = rows.Select(r => (IReadOnlyDictionary<string, object?>)r).ToList();
+        }
+
+        public void Dispose()
+        {
+            _ofNation?.Dispose();
+            _ofAnyone?.Dispose();
         }
     }
 }

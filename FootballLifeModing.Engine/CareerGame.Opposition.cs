@@ -154,7 +154,7 @@ public sealed partial class CareerGame
     List<DangerMan> LikelyEleven(long club, IReadOnlyList<SquadPlayer> squad)
     {
         var c = Require();
-        var season = SeasonStats(YourSeason(c), squad.Select(p => p.Id).ToList());
+        var season = SeasonStats(ClubSeason(club), squad.Select(p => p.Id).ToList());
         var xi = BestXi(club, squad);
         // the position each man would be asked to fill, not the one on his registration: a report
         // that lists two left backs because both are registered there tells you nothing about the

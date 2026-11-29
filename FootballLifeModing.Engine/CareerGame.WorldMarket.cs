@@ -607,7 +607,7 @@ public sealed partial class CareerGame
         var seller = at.GetValueOrDefault(p.Id);
         // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
         var paid = seller != 0 ? ContractOf(p.Id)?.Wage ?? 0 : 0;
-        var wage = WageOffered(value, status, paid, club.Wage - bill, p.Age, seller == 0 ? MonthsFree(p.Id, d) : 0, PayScale(club.Club));
+        var wage = WageOffered(p.Id, p.Level, value, status, paid, club.Wage - bill, p.Age, seller == 0 ? MonthsFree(p.Id, d) : 0, club.Club, d);
         // a club reaching down to him makes up the step down in money, as far as its room allows:
         // a tenth more for every level he drops beyond the few nobody minds
         if (Veteran(club, p) && p.Level - strength > 3)

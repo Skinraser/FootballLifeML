@@ -439,3 +439,20 @@ not your club, exactly as this section asked. The rules are in
 - The exact FIFA window dates for 2026–2030 (the calendar is published through 2030).
 - Whether the existing saves can take the window change, or need the same repair pass the cup
   dates did.
+
+### CAF's two qualifying competitions kept off each other's days (2026-11-29)
+
+AFCON qualifying is played every two years, September to March, and World Cup qualifying every
+four. Both were written for one season each, and in a World Cup qualifying season (2028-29, 2032-33)
+the AFCON qualifying edition moved on by two years landed on three of the World Cup days: 24
+September, 2 October and 24 March. Every African country then played twice on each of them, and a
+manager of one was stopped twice on the same date with the same tired players.
+
+The international windows of a season have ten match slots, and World Cup qualifying took all ten,
+so no choice of days could have kept both in one season. World Cup qualifying now runs over two
+seasons, as CAF actually plays it: six matchdays in 2027-28 (22, 26, 30 September, 4 October, 10
+and 14 November) and four in 2028-29 on the slots AFCON qualifying leaves free (20 and 28
+September, 5 and 9 June). It still ends on 9 June 2029 and still fills the 2030 World Cup — the
+edition it fills is read from the two files' own years. Laid out edition by edition to 2040, no
+CAF national-team competition shares a day with another. A career already playing the 2028
+edition keeps its days until that edition is over, as with any structure edit.

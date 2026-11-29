@@ -30,7 +30,7 @@ worth €100m from one worth €100k.
 | **Broadcast** | from the country's pull and the league's level | monthly, a twelfth at a time |
 | **Commercial** (sponsors, merchandise, the owner) | the sum of the club's four signed sponsorship deals, which come to 22/28ths of what the squad trades on, and more for a big name ([sponsorship.md](sponsorship.md)) | monthly, a twelfth at a time; bonuses as a lump when the tables are written up |
 | **Prize money** | the league's pool, shared by final position | when the league settles |
-| **European nights** | a share of what the competition's own entrants earn, per match, to both clubs | as the match is played |
+| **European prize money** | where the competition's file has a `prizes` block (UEFA's three cups and Super Cup): its published sums — a fee per round reached, wins and draws in the league phase, a share by final place and by standing, knock-out money, the title; elsewhere a share of what the competition's own entrants earn, per match, to both clubs | a round's fee when it is drawn, a result's when it is played, a place's when the stage is over |
 | **Transfer fees** | what the club is paid | on the day |
 
 Broadcast money falls away fast down a pyramid (it is divided by the cube of the level), because
@@ -155,6 +155,33 @@ entered in that competition take between them, the same cheque to both sides of 
 the world's clubs are paid out of `career_cont_match` as yours are out of `fixture`. That is what
 makes a European run a fortune to a small club and a useful season to a big one, which is how the
 money really falls.
+
+**A European run pays by round and result (2026-11-27).** The flat fee paid a Conference League
+qualifier in July what it paid the final, a loss what it paid a win, and nothing for the title — a
+Georgian club took €480k a night in the qualifiers, where UEFA pays €175k a round. A competition
+can now carry its organiser's own figures (`prizes` in its file, `CareerGame.ContinentalPrizes`);
+UEFA's come from its distribution circular for 2026/27:
+
+| | Champions League | Europa League | Conference League |
+|---|---|---|---|
+| Each qualifying round played | €175k | €175k | €175k |
+| Knocked out | play-offs €4.29m | — | Q1 €150k, Q2 €350k, Q3 €550k, play-offs €750k |
+| League phase | €18.62m | €4.31m | €3.17m |
+| Win / draw | €2.1m / €700k | €450k / €150k | €400k / €133k |
+| Final place (shares from the bottom) | €275k a share | €75k | €28k |
+| 1st–8th / 9th–16th on top | €2m / €1m | €600k / €300k | €400k / €200k |
+| Standing share (value pillar) | €1.281m a share | €297k | €86k |
+| Knockout play-offs / last 16 / QF / SF / final | €1m / €11m / €12.5m / €15m / €18.5m | €300k / €1.75m / €2.5m / €4.2m / €7m | €200k / €800k / €1.3m / €2.5m / €4m |
+| Winning it | €6.5m | €6m | €3m |
+
+The Super Cup pays each club €4m and the winner €1m more. The value pillar ranks a league
+phase's 36 clubs on the average of their country's place (UEFA's market ranking stands in for the
+country's TV market) and their own strength (the career keeps no club coefficient), and the last
+gets one share, the first thirty-six. Left out: the €260k for a domestic champion that does not
+reach a league phase, and the round fees UEFA withholds from clubs going on to a league phase.
+Every sum is paid once and kept in `career_cont_prize`. It is counted as television income, as
+UEFA's is. A career's own copy of the files takes the new block for each competition's next
+edition (docs/world-sync.md).
 
 **The costs that are not wages were a flat share of the wage bill**, and that got both ends wrong
 at once: a Premier League club's whole outgoings came to 55% of what it earned, while a German

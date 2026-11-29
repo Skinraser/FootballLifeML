@@ -1,6 +1,7 @@
 {
   "country": 209,
   "name": "Georgia",
+  "average_wage": 258,
   "season": {
     "starts": "2026-01-01",
     "ends": "2026-12-31",

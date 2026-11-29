@@ -8,6 +8,8 @@ import { INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, Instructions, T
 export interface TacticsPlanData {
   /** The side as the page has it; the dialog goes on from there and hands it back changed. */
   tactics: Tactics;
+  /** Whose plan: the country you manage, or your club when left out. */
+  side?: 'club' | 'nation';
 }
 
 /**
@@ -175,7 +177,7 @@ export class TacticsPlanDialog {
 
   protected async formation(f: string) {
     const players = this.t().slots.map(s => s.player?.id ?? null);
-    this.t.set(await this.api.setTactics(f, players));
+    this.t.set(await this.api.setTactics(f, players, this.data.side));
   }
 
   protected async set(key: InstructionKey, value: number) {
@@ -188,7 +190,7 @@ export class TacticsPlanDialog {
   }
 
   private async instructions(i: Instructions) {
-    this.t.set(await this.api.setInstructions(i));
+    this.t.set(await this.api.setInstructions(i, this.data.side));
   }
 
   protected close() {

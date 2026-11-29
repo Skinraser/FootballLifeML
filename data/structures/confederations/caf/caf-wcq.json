@@ -3,7 +3,7 @@
  "name": "FIFA World Cup qualification",
  "short": "World Cup qualifying",
  "kind": "national_team",
- "edition": "2028",
+ "edition": "2027",
  "every": 4,
  "entry": {
   "rows": [
@@ -46,14 +46,14 @@
    ],
    "draw": "pots",
    "dates": [
+    "2027-09-22",
+    "2027-09-26",
+    "2027-09-30",
+    "2027-10-04",
+    "2027-11-10",
+    "2027-11-14",
     "2028-09-20",
-    "2028-09-24",
     "2028-09-28",
-    "2028-10-02",
-    "2028-11-14",
-    "2028-11-18",
-    "2029-03-20",
-    "2029-03-24",
     "2029-06-05",
     "2029-06-09"
    ],
@@ -80,7 +80,7 @@
     }
    ],
    "notes": [
-    "Played over the international windows of 2028 and 2029"
+    "Played over two seasons, 2027-28 and 2028-29, in the windows AFCON qualifying leaves free: it plays every other September to March (24 Sep, 2 Oct, 11 and 15 Nov, 24 and 28 Mar in 2028-29), so the 2028-29 matchdays are 20 and 28 September and the June window. Both on the same days had every African country playing twice on three days of that season"
    ],
    "legs": 1,
    "extra_time": false,

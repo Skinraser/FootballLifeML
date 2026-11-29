@@ -1,6 +1,7 @@
 {
   "country": 205,
   "name": "Estonia",
+  "average_wage": 600,
   "season": {
     "starts": "2026-01-01",
     "ends": "2026-12-31",

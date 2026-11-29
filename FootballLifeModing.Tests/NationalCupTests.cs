@@ -725,4 +725,124 @@ public class NationalCupTests
         Assert.True(asFriendly > 0);
         Assert.True(asFinals > asFriendly * 3, $"finals {asFinals} should dwarf a friendly's {asFriendly}");
     }
+
+    /// <summary>
+    /// The Nations League from 2028-29: a group of six, two of each pot, in which each team plays the
+    /// other of its pot home and away and the other four once (docs/structures-next-format.md).
+    /// </summary>
+    [Fact]
+    public void A_group_of_pot_rivals_plays_its_pot_twice_and_everybody_else_once()
+    {
+        var clubs = new List<long> { 1, 2, 3, 4, 5, 6 };
+        var days = Enumerable.Range(0, 6).Select(i => new DateOnly(2028, 9, 21).AddDays(i * 7)).ToList();
+        for (var seed = 0; seed < 20; seed++)
+        {
+            var m = CareerGame.PotRivalMatches(clubs, new Random(seed), days).ToList();
+            Assert.Equal(18, m.Count);
+            Assert.Equal(6, m.Select(x => x.Round).Distinct().Count());
+            foreach (var team in clubs)
+            {
+                var mine = m.Where(x => x.Home == team || x.Away == team).ToList();
+                Assert.Equal(6, mine.Count);
+                Assert.Equal(3, mine.Count(x => x.Home == team));
+                // once a match day
+                Assert.Equal(6, mine.Select(x => x.Round).Distinct().Count());
+                var rival = clubs[(clubs.IndexOf(team) / 2) * 2 + (1 - clubs.IndexOf(team) % 2)];
+                var opponents = mine.Select(x => x.Home == team ? x.Away : x.Home).ToList();
+                Assert.Equal(2, opponents.Count(o => o == rival));
+                // home once and away once against the rival
+                Assert.Single(mine, x => x.Home == team && x.Away == rival);
+                Assert.Equal(5, opponents.Distinct().Count());
+            }
+        }
+        // a group of seven plays everybody once, on seven match days, the first of them earlier
+        var seven = new List<long> { 1, 2, 3, 4, 5, 6, 7 };
+        var more = new List<DateOnly> { new(2028, 9, 7) }.Concat(days).ToList();
+        var g7 = CareerGame.PotRivalMatches(seven, new Random(3), more).ToList();
+        Assert.Equal(21, g7.Count);
+        Assert.Equal(7, g7.Select(x => x.Round).Distinct().Count());
+        Assert.Contains(g7, x => x.Date == new DateOnly(2028, 9, 7));
+        foreach (var team in seven)
+            Assert.Equal(6, g7.Where(x => x.Home == team || x.Away == team).Select(x => x.Home == team ? x.Away : x.Home).Distinct().Count());
+    }
+
+    /// <summary>
+    /// A file with two formats: three leagues this edition, two from the next (as the Nations League
+    /// goes from four to three in 2028-29). The first is played to the end, its own rules move the
+    /// countries, and the next edition is played in the new leagues.
+    /// </summary>
+    [Fact]
+    public void A_competition_plays_its_next_format_once_the_old_ones_last_edition_is_over()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        body.Competitions.Clear();
+        StageDef League(string id, string name, int count, int year, bool rivals = false) => new()
+        {
+            Id = id, Name = name, Kind = "groups", Clubs = count, Groups = 1, Meetings = 1, Draw = "pots", PotRivals = rivals,
+            Tiebreakers = ["points", "goal_difference", "goals_for"],
+            Dates = [$"{year}-11-10", $"{year}-11-14", $"{year}-11-18"],
+        };
+        body.Competitions.Add(new CompetitionDef
+        {
+            Id = "tiny-league", Name = "Tiny League", Short = "TL", Kind = "national_team", Edition = $"{Season}", Tiers = true,
+            Entry = new EntryRules
+            {
+                Rows =
+                [
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-a", Count = 3 }] },
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-b", Count = 3 }] },
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-c", Count = 2 }] },
+                ],
+            },
+            Stages = [League("tl-a", "League A", 3, Season), League("tl-b", "League B", 3, Season), League("tl-c", "League C", 2, Season)],
+            // the last edition of three leagues: B's winner goes up, and all of C into B
+            Movements =
+            [
+                new TierMove { From = "tl-b", Places = [1, 1], To = "tl-a" },
+                new TierMove { From = "tl-c", Places = [1, 2], To = "tl-b" },
+            ],
+            Next = new CompetitionDef
+            {
+                Edition = $"{Season + 1}", Tiers = true,
+                Entry = new EntryRules
+                {
+                    Rows =
+                    [
+                        new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-a", Count = 4 }] },
+                        new AccessRow { Places = [new SlotPlace { Slot = "all", Stage = "tl-b" }] },
+                    ],
+                },
+                Stages = [League("tl-a", "League A", 4, Season + 1), League("tl-b", "League B", 4, Season + 1)],
+            },
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 6, 30));
+        game.NextSeason();
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 11, 19));
+
+        List<long> In(int edition, string tier) => db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = 'tiny-league' AND stage = @tier",
+            new { edition, tier }).ToList();
+        var (oldA, oldB, oldC) = (In(Season, "tl-a"), In(Season, "tl-b"), In(Season, "tl-c"));
+        Assert.Equal((3, 3, 2), (oldA.Count, oldB.Count, oldC.Count));
+        var (newA, newB) = (In(Season + 1, "tl-a"), In(Season + 1, "tl-b"));
+        // the new edition has the new leagues, filled by the old rules: A kept and B's winner added,
+        // B what was left of it and the whole of the abolished League C
+        Assert.Equal(4, newA.Count);
+        Assert.Equal(4, newB.Count);
+        Assert.Empty(In(Season + 1, "tl-c"));
+        Assert.All(oldA, t => Assert.Contains(t, newA));
+        Assert.All(oldC, t => Assert.Contains(t, newB));
+        Assert.Equal(oldA.Concat(oldB).Concat(oldC).Order(), newA.Concat(newB).Order());
+        // and it is played in the new format: four in a league, every one of them meeting the other three
+        Assert.Equal(6, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'tiny-league' AND edition = @e AND stage = 'tl-a'", new { e = Season + 1 }));
+    }
 }

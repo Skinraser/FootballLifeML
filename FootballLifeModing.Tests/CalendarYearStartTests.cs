@@ -248,7 +248,7 @@ public class CalendarYearStartTests
         foreach (var player in new[] { summer, home })
             db.Connection.Execute("""
                 INSERT INTO contract (player_id, club_id, wage, starts, ends, status)
-                VALUES (@player, (SELECT club_id FROM player WHERE id = @player), 1000, @starts, @ends, 'rotation')
+                VALUES (@player, (SELECT club_id FROM player WHERE id = @player), 150, @starts, @ends, 'rotation')
                 ON CONFLICT(player_id) DO UPDATE SET ends = excluded.ends
                 """, new { player, starts = $"{season}-07-01", ends = $"{season + 1}-06-30" });
         long? ClubOf(long player) => db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @player", new { player });
@@ -264,7 +264,8 @@ public class CalendarYearStartTests
         // club's season is half played
         RunTo($"{season + 1}-07-02");
         Assert.Null(ClubOf(home));
-        Assert.Equal(summerClub, ClubOf(summer));
+        // still under contract somewhere: at his club, or at one that bought him from it in the market
+        Assert.NotNull(ClubOf(summer));
         long Books(long club, int of) => db.Connection.ExecuteScalar<long>(
             "SELECT count(*) FROM career_club_finance WHERE club_id = @club AND season = @of", new { club, of });
         Assert.Equal(1, Books(homeClub, season));

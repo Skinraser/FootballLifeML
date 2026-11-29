@@ -173,6 +173,16 @@ On the day the season is written up, `JudgeObjectives` marks every open row:
   final shared a number, so "Win the cup" was met by a beaten finalist. Schema 28 moves the asks
   already written.)
 
+**A European run still going is not judged at the write-up.** A calendar-year league (Georgia,
+the Nordics, the Americas) writes its season up in December, with the league phase still being
+played and the knockouts in February. `StillInContinental` says a run is going while the club has a
+match to play, a stage it has been entered into and not yet drawn, or the next stage has not been
+drawn yet; it is over once the edition has a winner or a later stage is drawn without the club. The
+write-up says the competition is still being played, and `JudgeLateObjectives` (every day) judges it
+the day the run ends, with the same ±2 and a message from the board. A run marked missed early by
+an older build is opened again and the 2 it cost given back. (Until 2026-11-28 Dinamo Batumi's
+"reach the knockout phase play-offs" was missed on 2 December with two matchdays left.)
+
 The league objective is what the write-up quotes and what moves the board's confidence. The cups
 and Europe move confidence a little (±2 each) and are listed in the season summary.
 

@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 59;
+    public const int SchemaVersion = 62;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -63,7 +63,11 @@ public sealed class WorldDb : IDisposable
         return new WorldDb(path, conn);
     }
 
-    public void Dispose() => _conn.Dispose();
+    public void Dispose()
+    {
+        foreach (var insert in _inserts.Values) insert.Dispose();
+        _conn.Dispose();
+    }
 
     // ---- schema ----
 
@@ -808,6 +812,39 @@ public sealed class WorldDb : IDisposable
             SetMeta("schema_version", "59", tx);
             tx.Commit();
         }
+        if (version < 60)
+        {
+            // 60: what the press, the board and your players asked you, and what you said (docs/conversations.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "60", tx);
+            tx.Commit();
+        }
+        if (version < 61)
+        {
+            // 61: your club's money week by week (docs/economy.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "61", tx);
+            tx.Commit();
+        }
+        if (version < 62)
+        {
+            // 62: every player's season club by club (player_season), started from what the matches
+            // already kept say. That is every goal, assist and card in the world, but appearances,
+            // minutes and ratings only for your own league: the rest were never written down
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            _conn.Execute("""
+                INSERT OR REPLACE INTO player_season (player_id, season, club_id, apps, starts, minutes, goals, assists, yellow, red, rating_sum, rated)
+                SELECT m.player_id, f.season, m.club_id, count(*), sum(m.started), sum(m.minute_off - m.minute_on), sum(m.goals), sum(m.assists),
+                       sum(m.yellow), sum(m.red), coalesce(sum(m.rating), 0), count(m.rating)
+                FROM player_match m JOIN fixture f ON f.id = m.fixture_id
+                GROUP BY m.player_id, f.season, m.club_id
+                """, transaction: tx, commandTimeout: 600);
+            SetMeta("schema_version", "62", tx);
+            tx.Commit();
+        }
         {
             // the career's own tables are all "if not exists", so every open makes sure they are
             // there: a save stamped with a version by a build that did not yet have one of them
@@ -1013,17 +1050,49 @@ public sealed class WorldDb : IDisposable
 
     // ---- one record ----
 
-    public Dictionary<string, object?> Row(EntitySchema schema, long id, SqliteTransaction? tx = null)
+    public Dictionary<string, object?> Row(EntitySchema schema, long id, SqliteTransaction? tx = null) =>
+        Rows(schema, "id = $id", tx, ("$id", id)) is [var row] ? row : throw new KeyNotFoundException($"no {schema.Name} {id}");
+
+    /// <summary>Every record that matches, whole, in one read: <paramref name="where"/> is SQL after WHERE, with its parameters.</summary>
+    public List<Dictionary<string, object?>> Rows(EntitySchema schema, string where, SqliteTransaction? tx,
+                                                  params (string Name, object? Value)[] args)
     {
-        using var cmd = _conn.CreateCommand();
+        using var query = Query(schema, where, tx, args.Select(a => a.Name).ToArray());
+        return query.Run(args.Select(a => a.Value).ToArray());
+    }
+
+    /// <summary>
+    /// <see cref="Rows"/> as a statement compiled once and asked many times, for a caller that
+    /// asks the same question of many values: a record's hundred columns cost more to compile
+    /// than to read. Disposed with its caller.
+    /// </summary>
+    public RowQuery Query(EntitySchema schema, string where, SqliteTransaction? tx, params string[] parameters)
+    {
+        var cmd = _conn.CreateCommand();
         cmd.Transaction = tx;
-        cmd.CommandText = $"SELECT {string.Join(", ", schema.Fields.Select(f => f.Column))} FROM {schema.Table} WHERE id = $id";
-        cmd.Parameters.AddWithValue("$id", id);
-        using var r = cmd.ExecuteReader();
-        if (!r.Read()) throw new KeyNotFoundException($"no {schema.Name} {id}");
-        var row = new Dictionary<string, object?>();
-        for (var i = 0; i < schema.Fields.Count; i++) row[schema.Fields[i].Column] = r.IsDBNull(i) ? null : r.GetValue(i);
-        return row;
+        cmd.CommandText = $"SELECT {string.Join(", ", schema.Fields.Select(f => f.Column))} FROM {schema.Table} WHERE {where}";
+        foreach (var name in parameters) cmd.Parameters.Add(new SqliteParameter(name, null));
+        return new RowQuery(schema, cmd);
+    }
+
+    public sealed class RowQuery(EntitySchema schema, SqliteCommand cmd) : IDisposable
+    {
+        /// <param name="values">The parameters' values, in the order they were named.</param>
+        public List<Dictionary<string, object?>> Run(params object?[] values)
+        {
+            for (var i = 0; i < values.Length; i++) cmd.Parameters[i].Value = values[i] ?? DBNull.Value;
+            using var r = cmd.ExecuteReader();
+            var rows = new List<Dictionary<string, object?>>();
+            while (r.Read())
+            {
+                var row = new Dictionary<string, object?>();
+                for (var i = 0; i < schema.Fields.Count; i++) row[schema.Fields[i].Column] = r.IsDBNull(i) ? null : r.GetValue(i);
+                rows.Add(row);
+            }
+            return rows;
+        }
+
+        public void Dispose() => cmd.Dispose();
     }
 
     /// <summary>
@@ -1119,18 +1188,27 @@ public sealed class WorldDb : IDisposable
         var problems = values.Select(v => schema.Field(v.Key).Validate(v.Value)).OfType<string>().ToList();
         if (problems.Count > 0) throw new ArgumentException(string.Join("; ", problems));
         var row = schema.Fields.ToDictionary(f => f.Column, f => values.TryGetValue(f.Column, out var v) ? v : f.Empty);
-        var cols = row.Keys.ToList();
-        if (schema == Schemas.Player)
+        if (schema == Schemas.Player) row["level"] = PlayerLevel.Of(c => Convert.ToInt64(row[c] ?? 0, CultureInfo.InvariantCulture));
+        // the same statement every time — a record's every field, in the schema's order — so it is
+        // compiled once and kept: a summer's intake makes thousands of players of a hundred columns
+        // each, and building and compiling the statement again cost more than the writing
+        if (!_inserts.TryGetValue(schema, out var cmd))
         {
-            row["level"] = PlayerLevel.Of(c => Convert.ToInt64(row[c] ?? 0, CultureInfo.InvariantCulture));
-            cols.Add("level");
+            var cols = row.Keys.ToList();
+            cmd = _conn.CreateCommand();
+            cmd.CommandText =
+                $"INSERT INTO {schema.Table} ({string.Join(", ", cols)}) VALUES ({string.Join(", ", cols.Select((_, i) => "@p" + i))}) RETURNING id";
+            for (var i = 0; i < cols.Count; i++) cmd.Parameters.Add(new SqliteParameter("@p" + i, null));
+            _inserts[schema] = cmd;
         }
-        var args = new DynamicParameters();
-        for (var i = 0; i < cols.Count; i++) args.Add("p" + i, row[cols[i]] is bool b ? (b ? 1L : 0L) : row[cols[i]]);
-        return _conn.ExecuteScalar<long>(
-            $"INSERT INTO {schema.Table} ({string.Join(", ", cols)}) VALUES ({string.Join(", ", cols.Select((_, i) => "@p" + i))}); SELECT last_insert_rowid()",
-            args, tx);
+        cmd.Transaction = tx;
+        var at = 0;
+        foreach (var value in row.Values)
+            cmd.Parameters[at++].Value = value switch { null => DBNull.Value, bool b => b ? 1L : 0L, _ => value };
+        return Convert.ToInt64(cmd.ExecuteScalar(), CultureInfo.InvariantCulture);
     }
+
+    readonly Dictionary<EntitySchema, SqliteCommand> _inserts = [];
 
     // ---- snapshots ----
 

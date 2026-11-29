@@ -41,15 +41,42 @@ public sealed partial class CareerGame
             var floors = _conn.Rows<(long Club, long Base, long Typical)>("SELECT club_id, base, typical FROM career_pay_floor")
                 .ToDictionary(x => x.Club, x => (x.Base, x.Typical));
             var caps = LeagueWageCaps();
+            var leasts = LeagueLeasts();
             _payScales = _conn.Rows<(long Club, long Competition, double Scale)>("""
                     SELECT c.id, c.competition_id, s.scale FROM club c JOIN career_pay_scale s ON s.competition_id = c.competition_id
                     """).ToDictionary(x => x.Club, x =>
                     {
                         var cap = caps.GetValueOrDefault(x.Competition);
-                        return floors.TryGetValue(x.Club, out var f) ? new Pay(x.Scale, f.Base, f.Typical, cap) : new Pay(x.Scale, Cap: cap);
+                        // never under the least a professional is paid (Pay.AffordableLeast), whatever
+                        // has brought the floor down since it was worked out: a country's money, an old save
+                        var least = Economy.Round(leasts.GetValueOrDefault(x.Competition));
+                        return floors.TryGetValue(x.Club, out var f)
+                            ? new Pay(x.Scale, Math.Max(f.Base, least), f.Typical, cap)
+                            : new Pay(x.Scale, least, 0, cap);
                     });
         }
         return _payScales.GetValueOrDefault(club, Pay.Full);
+    }
+
+    /// <summary>
+    /// The least each league pays a senior man's base (Pay.AffordableLeast), from this season's
+    /// books: the full amount where its clubs can afford it, less where they cannot.
+    /// </summary>
+    Dictionary<long, double> LeagueLeasts()
+    {
+        var tiers = LeagueTiers();
+        var income = _conn.Rows<(long Competition, double Income)>("""
+                SELECT c.competition_id, sum(k.gate_match * @home + k.tv_income + k.commercial_income)
+                FROM career_club k JOIN club c ON c.id = k.club_id WHERE c.competition_id IS NOT NULL GROUP BY c.competition_id
+                """, new { home = ClubFinance.HomeMatches })
+            .ToDictionary(x => x.Competition, x => x.Income);
+        var seniors = _conn.Rows<(long Competition, long Men)>("""
+                SELECT c.competition_id, count(*) FROM player p JOIN club c ON c.id = p.club_id
+                WHERE c.competition_id IS NOT NULL AND p.youth = 0 GROUP BY c.competition_id
+                """)
+            .ToDictionary(x => x.Competition, x => x.Men);
+        return income.ToDictionary(x => x.Key, x => Pay.AffordableLeast(tiers.GetValueOrDefault(x.Key, 1),
+            WageTarget * x.Value / 52, seniors.GetValueOrDefault(x.Key)));
     }
 
     /// <summary>
@@ -75,11 +102,13 @@ public sealed partial class CareerGame
     /// once a save. They were never what the league could pay: a league's scale handed its few
     /// far better men nearly the world's going rate. The clubs' wage bills come down with them.
     /// </summary>
+    const string WageCapsKey = "wage_caps", WageCapsVersion = "1";
+
     internal void CapContracts()
     {
-        const string key = "wage_caps", version = "1";
+        const string key = WageCapsKey, version = WageCapsVersion;
         if (db.GetMeta(key) == version) return;
-        _payScales = null;
+        _payScales = null; _marketScales = null;
         // a man of star level keeps what he has, at any age: an old star's value has fallen with
         // his years, but not what he was signed for (Pay.Capped)
         var over = _conn.Rows<(long Player, long Club, long Wage, long Level)>("""
@@ -105,6 +134,64 @@ public sealed partial class CareerGame
                 + string.Join(", ", yours.OrderByDescending(k => k.Wage).Select(k => $"{names.GetValueOrDefault(k.Player, "?")} (€{Money(k.Wage)} → €{Money(k.Cap)})"))
                 + $". Your wage bill is €{Money(yours.Sum(k => k.Wage - k.Cap))} a week lighter.");
         }
+    }
+
+    const string WageFloorsKey = "wage_floors", WageFloorsVersion = "1";
+
+    /// <summary>
+    /// A save from before the floor had its least (Pay.LeastBase) has its senior contracts under
+    /// it raised, once, and the clubs' wage bills with them.
+    /// </summary>
+    internal void FloorContractsOnce()
+    {
+        if (db.GetMeta(WageFloorsKey) == WageFloorsVersion) return;
+        var raised = BelowFloors(Require().Date);
+        using var tx = _conn.BeginTransaction();
+        RaiseToFloors(raised, tx);
+        foreach (var k in raised) AddToWageBill(k.Club, k.Floor - k.Wage, tx);
+        db.SetMeta(WageFloorsKey, WageFloorsVersion, tx);
+        tx.Commit();
+        TellAboutRaises(raised);
+    }
+
+    /// <summary>
+    /// Every senior player paid under his club's floor is raised to it. A floor applies to what a
+    /// club offers, but a contract signed before — a youth deal that runs on after a boy has come
+    /// into the squad, a wage a country's money brought down — stayed where it was until it ran out:
+    /// Dinamo Batumi's young men were on €3 to €18 a week until 2030. Run on 30 June, once the
+    /// season's floors are set, and once on an old save. Not the academy's boys, who have no floor.
+    /// </summary>
+    /// <returns>Who is under, at what and with what floor.</returns>
+    List<(long Player, long Club, long Wage, long Floor)> BelowFloors(DateOnly d)
+    {
+        _payScales = null;
+        return _conn.Rows<(long Player, long Club, long Wage, long Level, string BirthDate)>("""
+                SELECT k.player_id, k.club_id, k.wage, p.level, p.birth_date FROM contract k JOIN player p ON p.id = k.player_id
+                WHERE p.youth = 0
+                """)
+            .Select(k => (k.Player, k.Club, k.Wage,
+                Floor: PayScale(k.Club).Floor(Economy.Value((int)k.Level, PlayerItem.AgeAt(k.BirthDate, d)))))
+            .Where(k => k.Floor > k.Wage).ToList();
+    }
+
+    void RaiseToFloors(List<(long Player, long Club, long Wage, long Floor)> raised, SqliteTransaction tx)
+    {
+        foreach (var k in raised)
+            _conn.Execute("UPDATE contract SET wage = @floor WHERE player_id = @player", new { floor = k.Floor, player = k.Player }, tx);
+    }
+
+    /// <summary>Your own players among those raised to the floor, in the inbox.</summary>
+    void TellAboutRaises(List<(long Player, long Club, long Wage, long Floor)> raised)
+    {
+        // nothing to tell while a career is still being set up: its contracts are written at the floor
+        if (raised.Count == 0 || Current is not { } c || MyClub(c) is not { } mine
+            || raised.Where(k => k.Club == mine).ToList() is not { Count: > 0 } yours) return;
+        var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM player WHERE id IN @ids",
+            new { ids = yours.Select(k => k.Player).ToList() }).ToDictionary(x => x.Id, x => x.Name);
+        Send(c.Date, "finance", "Wages raised to the league's least",
+            $"Nobody in your squad may be paid under the least your league pays a professional, and these contracts were below it: "
+            + string.Join(", ", yours.OrderBy(k => k.Wage).Select(k => $"{names.GetValueOrDefault(k.Player, "?")} (€{Money(k.Wage)} → €{Money(k.Floor)})"))
+            + $". Your wage bill is €{Money(yours.Sum(k => k.Floor - k.Wage))} a week heavier.");
     }
 
     /// <summary>
@@ -135,8 +222,9 @@ public sealed partial class CareerGame
                 if (earned.GetValueOrDefault(club) is > 0 and var had) income += had;
                 else
                 {
-                    var football = ClubFinance.Of(worth[club], tier, pull > 0 ? pull : worth[club]);
-                    income += football.Total + football.Tv * ClubFinance.PrizeOfTv + backing;
+                    var money = MoneyOf(club);
+                    var football = ClubFinance.Of(worth[club], tier, pull > 0 ? pull : worth[club]).Scaled(money);
+                    income += football.Total + football.Tv * ClubFinance.PrizeOfTv + backing * Math.Min(1, money);
                 }
                 bill += natural.TryGetValue(club, out var squad) ? squad.Sum(m => m.Wage) : 0;
             }
@@ -157,8 +245,11 @@ public sealed partial class CareerGame
             // than out of the bank. And a league that could not pay even its floors from what it may
             // spend on wages has its floors cut to half of that, so the going rate keeps the rest.
             var afford = WageTarget * income / 52;
+            // and never under the least a professional is paid (Pay.LeastBase), which the league
+            // pays before anything above it — as far as it can (Pay.AffordableLeast)
+            var least = Pay.AffordableLeast(tier, afford, men.Values.Sum(m => m.Count));
             double Bill(double s, double cut) => men.Sum(c => c.Value.Sum(m =>
-                Math.Max(m.Wage * s, bases[c.Key] * cut * Pay.Spread(m.Value, typical))));
+                Math.Max(m.Wage * s, Math.Max(bases[c.Key] * cut, least) * Pay.Spread(m.Value, typical))));
             var floorBill = Bill(0, 1);
             var cut = income <= 0 || floorBill <= 0.5 * afford ? 1.0 : 0.5 * afford / floorBill;
             var scale = 1.0;
@@ -174,7 +265,7 @@ public sealed partial class CareerGame
             }
             scales.Add(new { competition, scale });
             foreach (var (club, b) in bases)
-                if (b * cut >= 1) floors.Add(new { club, @base = Economy.Round(b * cut), typical });
+                floors.Add(new { club, @base = Economy.Round(Math.Max(b * cut, least)), typical });
         }
         using (var tx = _conn.BeginTransaction())
         {
@@ -184,7 +275,7 @@ public sealed partial class CareerGame
             _conn.Execute("INSERT INTO career_pay_floor (club_id, base, typical) VALUES (@club, @base, @typical)", floors, tx);
             tx.Commit();
         }
-        _payScales = null;
+        _payScales = null; _marketScales = null;
     }
 
     /// <summary>

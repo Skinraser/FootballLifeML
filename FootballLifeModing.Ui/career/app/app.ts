@@ -1,15 +1,16 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Notify } from '@ui/core/notify';
 import { Pad } from '@ui/core/pad';
 import { Crest } from '@ui/shared/crest';
 import { Page } from '@ui/core/page';
-import { CAREER_NAV, CLUB_SECTIONS, NavSection, RailItem } from './app.routes';
+import { CAREER_NAV, CLUB_SECTIONS, NATION_TEAM_PAGES, NavSection, RailItem, SHARED_TEAM_PAGES } from './app.routes';
 import { CareerApi } from './core/career-api';
-import { CareerState } from './core/career-state';
+import { CareerState, Side } from './core/career-state';
+import { MyCompetition, WorldCompetition } from './core/models';
 import { day, money, ordinal } from './core/format';
 
 /** "A Open · LT / RT Tabs" → [{ button: 'A', cls: 'a', text: 'Open' }, …]. */
@@ -35,13 +36,24 @@ function parseHints(hints: string) {
   template: `
     @if (info()?.started) {
       <header class="top">
-        <a class="club" routerLink="/club">
-          <fl-crest kind="clubs" [id]="info()?.clubId" [name]="info()?.club ?? ''" style="--crest-size: 46px" />
-          <span>
-            <b>{{ info()?.managing === false ? 'Between jobs' : info()?.club }}</b>
-            <small>{{ info()?.arrives ? 'Taking over at ' + info()?.club + ' on ' + info()?.arrives : info()?.managing === false ? 'Last at ' + info()?.club : info()?.competition }} · Season {{ info()?.season }}</small>
-          </span>
-        </a>
+        @if (state.side() === 'nation') {
+          <!-- the country on show: the bar names the team the screens below are about -->
+          <a class="club" routerLink="/squad">
+            <fl-crest kind="clubs" [id]="info()?.nationTeamId" [name]="info()?.nationTeam ?? ''" style="--crest-size: 46px" />
+            <span>
+              <b>{{ info()?.nationTeam }}</b>
+              <small>National team · Season {{ info()?.season }}</small>
+            </span>
+          </a>
+        } @else {
+          <a class="club" routerLink="/club">
+            <fl-crest kind="clubs" [id]="info()?.clubId" [name]="info()?.club ?? ''" style="--crest-size: 46px" />
+            <span>
+              <b>{{ info()?.managing === false ? 'Between jobs' : info()?.club }}</b>
+              <small>{{ info()?.arrives ? 'Taking over at ' + info()?.club + ' on ' + info()?.arrives : info()?.managing === false ? 'Last at ' + info()?.club : info()?.competition }} · Season {{ info()?.season }}</small>
+            </span>
+          </a>
+        }
 
         @if (standing(); as st) {
           <span class="standing">
@@ -86,12 +98,33 @@ function parseHints(hints: string) {
       </header>
 
       <nav class="pages" [attr.aria-label]="(section()?.title ?? '') + ' pages'">
+        @if (showSwitch()) {
+          <!-- the club or the country: the Team and Season tabs show whichever is picked -->
+          <span class="side-switch" role="radiogroup" aria-label="Team on show">
+            <button role="radio" [class.on]="state.side() === 'club'" [attr.aria-checked]="state.side() === 'club'" (click)="switchTo('club')">
+              <fl-crest kind="clubs" [id]="info()?.clubId" [name]="info()?.club ?? ''" style="--crest-size: 18px" />{{ info()?.club }}
+            </button>
+            <button role="radio" [class.on]="state.side() === 'nation'" [attr.aria-checked]="state.side() === 'nation'" (click)="switchTo('nation')">
+              <fl-crest kind="clubs" [id]="info()?.nationTeamId" [name]="info()?.nationTeam ?? ''" style="--crest-size: 18px" />{{ info()?.nationTeam }}
+            </button>
+          </span>
+        }
         @for (p of pages(); track p.path) {
           <a [routerLink]="p.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: exact(p) }"
              [style.--tone]="section()?.colour">
             {{ p.title }}
             @if (p.path === '/inbox' && (info()?.unread ?? 0) > 0) { <span class="count">{{ info()?.unread }}</span> }
           </a>
+        }
+        @if (onCompetition() && yourComps().length) {
+          <!-- every competition of the team on show, its continental ones among them -->
+          <span class="your-comps" aria-label="Your competitions">
+            @for (c of yourComps(); track c.id) {
+              <a [routerLink]="c.path" [queryParams]="c.query" [class.on]="c.on" [title]="c.name">
+                <fl-crest [kind]="c.badgeKind" [id]="c.badgeId" [name]="c.name" style="--crest-size: 18px" />{{ c.name }}
+              </a>
+            }
+          </span>
         }
         <span class="grow"></span>
         @if (nextMatch(); as n) {
@@ -135,6 +168,7 @@ export class App {
   private readonly notify = inject(Notify);
   private readonly page = inject(Page);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly dialog = inject(MatDialog);
 
   protected readonly info = this.state.info;
@@ -152,10 +186,66 @@ export class App {
    * left with nothing in it goes with them.
    */
   protected readonly sections = computed<NavSection[]>(() => {
-    if (this.info()?.managing !== false) return CAREER_NAV;
+    const nation = this.state.side() === 'nation';
+    const between = this.info()?.managing === false;
     return CAREER_NAV
-      .map(s => ({ ...s, pages: s.pages.filter(p => !CLUB_SECTIONS.has(p.path)) }))
+      .map(s => between ? { ...s, pages: s.pages.filter(p => !CLUB_SECTIONS.has(p.path)) } : s)
+      // the country on show: the Team tab is the national team's, whatever the club's is
+      .map(s => s.id === 'team' && nation ? { ...s, pages: NATION_TEAM_PAGES } : s)
       .filter(s => s.pages.length > 0);
+  });
+
+  /** The switch shows where it changes something: the Team and Season tabs, holding both jobs. */
+  protected readonly showSwitch = computed(() =>
+    this.state.canSwitch() && (this.section()?.id === 'team' || this.section()?.id === 'season'));
+
+  /**
+   * Shows the other team. A screen only the club has (tactics, the academy) has no country's
+   * version, so it gives way to the national team screen, and that one to the club's squad.
+   */
+  protected switchTo(side: Side) {
+    if (side === this.state.side()) return;
+    this.state.setSide(side);
+    const url = this.current();
+    // the squad and the tactics are both teams' screens: the switch leaves you where you are
+    if (side === 'nation' && CLUB_SECTIONS.has(url) && !SHARED_TEAM_PAGES.has(url)) void this.router.navigateByUrl('/squad');
+    else if (side === 'club' && url === '/country') void this.router.navigateByUrl('/squad');
+    else if (url === '/competition') void this.router.navigateByUrl('/competition');
+  }
+
+  // ---- the competitions of the team on show, for the Competition screen ----
+
+  protected readonly onCompetition = computed(() => this.current() === '/competition');
+  private readonly comps = signal<{ mine: MyCompetition[]; world: WorldCompetition[]; side: Side } | null>(null);
+
+  /**
+   * Each competition of the team on show, with where it opens: a league or a domestic cup on the
+   * country screen, a continental one on the confederation's — both inside the Season section.
+   */
+  protected readonly yourComps = computed(() => {
+    const loaded = this.comps();
+    if (!loaded || loaded.side !== this.state.side()) return [];
+    const full = this.url();
+    const query = new URLSearchParams(full.split('?')[1] ?? '');
+    const asked = query.get('competition') ?? '';
+    const onBody = full.startsWith('/competition/continental');
+    return loaded.mine.map((c, i) => {
+      let path = '/competition';
+      let params: Record<string, string> = {};
+      if (c.kind === 'continental') {
+        path = '/competition/continental';
+        params = { id: c.id.split('/')[0], competition: c.id };
+      } else {
+        const found = c.kind === 'league'
+          ? loaded.world.find(w => w.kind === 'league' && w.competitionId === c.badgeId)
+          : loaded.world.find(w => w.id === c.id);
+        if (found) params = { scope: found.scopeId, competition: found.id };
+      }
+      const on = c.kind === 'continental'
+        ? onBody && asked === c.id
+        : !onBody && (asked ? asked === params['competition'] : i === 0);
+      return { id: c.id, name: c.name, badgeKind: c.badgeKind, badgeId: c.badgeId, path, query: params, on };
+    });
   });
 
   /** The section the screen you are on belongs to, and its pages, for the row under the bar. */
@@ -171,7 +261,7 @@ export class App {
   /** Where you stand in your league, as the bar says it: "7th · 16 pts". */
   protected readonly standing = computed(() => {
     const place = this.info()?.position;
-    if (!place || this.info()?.managing === false) return null;
+    if (!place || this.info()?.managing === false || this.state.side() === 'nation') return null;
     return { place: ordinal(place), points: this.points() ?? 0 };
   });
 
@@ -217,7 +307,23 @@ export class App {
     effect(() => {
       this.state.version();
       this.state.started();
+      this.state.side();
       untracked(() => void this.loadBar());
+    });
+    // the competitions are read when the Competition screen is opened, and again as the career
+    // moves on or the other team is put on show
+    effect(() => {
+      this.state.version();
+      const side = this.state.side();
+      if (!this.onCompetition()) return;
+      untracked(() => void this.loadComps(side));
+    });
+    // the country's Competition screen has no country page of its own to open on: it opens on
+    // the first competition the country is in
+    effect(() => {
+      const first = this.yourComps()[0];
+      if (!first || this.state.side() !== 'nation' || this.url() !== '/competition') return;
+      untracked(() => void this.router.navigate([first.path], { queryParams: first.query, replaceUrl: true }));
     });
     void this.open();
   }
@@ -235,8 +341,28 @@ export class App {
    * game folder from the link. None of the three is worth a request of its own, and all three
    * are stale as soon as the career moves on, so the bar reloads with it.
    */
+  private async loadComps(side: Side) {
+    try {
+      const team = side === 'nation' ? this.info()?.nationTeamId ?? undefined : undefined;
+      const [mine, world] = await Promise.all([this.api.myCompetitions(undefined, team), this.api.world()]);
+      if (side === this.state.side()) this.comps.set({ mine, world: world.competitions, side });
+    } catch { this.comps.set(null); }
+  }
+
   private async loadBar() {
     if (!this.info()?.started) return;
+    if (this.state.side() === 'nation') {
+      // the country's next match, from its own list: the home screen's is the club's
+      try {
+        const team = this.info()?.nationTeamId;
+        const next = (await this.api.fixtures({ side: 'nation' })).find(f => f.homeGoals === null);
+        this.nextUp.set(next ? { text: `${next.homeId === team ? 'Home' : 'Away'} · ${next.homeId === team ? next.away : next.home}`,
+                                 home: next.homeId === team } : null);
+        this.purse.set(null);
+        this.pts.set(null);
+      } catch { /* decoration, as below */ }
+      return;
+    }
     try {
       const h = await this.api.home();
       const n = h.next;

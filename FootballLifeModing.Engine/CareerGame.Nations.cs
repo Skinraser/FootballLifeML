@@ -116,8 +116,18 @@ public sealed partial class CareerGame
     // ---- who is picked ----
 
     /// <param name="Unavailable">Why he cannot be taken, when he cannot: hurt, or banned.</param>
+    /// <param name="MinutesShare">His share of his club's minutes this season, 0-100; null with no club or no matches.</param>
+    /// <param name="LastCalled">The last window he was in the squad for, before this one.</param>
+    /// <param name="BestSlot">Where he would play in your XI: the place he is best at.</param>
+    /// <param name="Occupant">Who has that place in your XI now, and how good he is there.</param>
+    /// <param name="ClubPlaysInWindow">His club has a match during the window.</param>
     public sealed record NationalPlayerView(long Id, string Name, string Position, string Line, string Club, int Level, int Age,
-                                            bool Available, string? Unavailable = null);
+                                            bool Available, string? Unavailable = null,
+                                            long ClubId = 0, string? League = null, int Caps = 0, int IntlGoals = 0,
+                                            double Form = 6.5, int Fitness = 100, int? MinutesShare = null, int SeasonApps = 0,
+                                            int SeasonGoals = 0, string? LastCalled = null, bool InXi = false, string? BestSlot = null,
+                                            int? LevelThere = null, string? Occupant = null, int? OccupantLevel = null,
+                                            bool ClubPlaysInWindow = false);
 
     /// <summary>
     /// A country's squad. Inside an international window it is the side picked for that window,

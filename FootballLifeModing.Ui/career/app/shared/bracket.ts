@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { Crest } from '@ui/shared/crest';
 import { day, wentToPens } from '../core/format';
 import { CupRound, CupTie } from '../core/models';
+import { TeamLink } from './team-link';
 
 /** One side of a tie as the bracket draws it. */
 export interface BracketSide {
@@ -123,7 +124,7 @@ const STEP = 140;
 @Component({
   selector: 'fl-bracket',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Crest],
+  imports: [Crest, TeamLink],
   template: `
     @if (rounds().length === 0) {
       <p class="empty">{{ emptyText() }}</p>
@@ -157,12 +158,12 @@ const STEP = 140;
               <div class="tie-row" [class.ours]="t.ours && !only()" [class.waiting]="!t.played && !!t.away">
                 <span class="side home" [class.through]="t.home.through" [class.out]="t.played && !t.home.through">
                   <b>{{ t.home.name }}</b>
-                  <fl-crest kind="clubs" [id]="t.home.clubId" [name]="t.home.name" style="--crest-size: 22px" />
+                  <fl-crest kind="clubs" [id]="t.home.clubId" [flTeam]="t.home.clubId" [name]="t.home.name" style="--crest-size: 22px" />
                 </span>
                 <span class="n mid" [class.todo]="!t.played">{{ t.played ? t.score : t.away ? 'v' : 'bye' }}</span>
                 <span class="side away" [class.through]="!!t.away?.through" [class.out]="t.played && !t.away?.through">
                   @if (t.away; as away) {
-                    <fl-crest kind="clubs" [id]="away.clubId" [name]="away.name" style="--crest-size: 22px" />
+                    <fl-crest kind="clubs" [id]="away.clubId" [flTeam]="away.clubId" [name]="away.name" style="--crest-size: 22px" />
                     <b>{{ away.name }}</b>
                   } @else { <b class="bye">no opponent</b> }
                 </span>
@@ -189,7 +190,7 @@ const STEP = 140;
                    [style.left.px]="b.x" [style.top.px]="b.y" [style.width.px]="b.w" [title]="b.title">
                 <span class="row" [class.out]="b.home.faded" [class.tbd]="tbd(b.home.name)">
                   @if (!tbd(b.home.name)) {
-                    <fl-crest kind="clubs" [id]="b.home.clubId" [name]="b.home.name" style="--crest-size: 14px" />
+                    <fl-crest kind="clubs" [id]="b.home.clubId" [flTeam]="b.home.clubId" [name]="b.home.name" style="--crest-size: 14px" />
                   } @else { <i class="slot"></i> }
                   <span class="nm">{{ b.home.name }}</span>
                   <span class="n sc">{{ b.home.score }}</span>
@@ -198,7 +199,7 @@ const STEP = 140;
                 @if (b.away; as away) {
                   <span class="row" [class.out]="away.faded" [class.tbd]="tbd(away.name)">
                     @if (!tbd(away.name)) {
-                      <fl-crest kind="clubs" [id]="away.clubId" [name]="away.name" style="--crest-size: 14px" />
+                      <fl-crest kind="clubs" [id]="away.clubId" [flTeam]="away.clubId" [name]="away.name" style="--crest-size: 14px" />
                     } @else { <i class="slot"></i> }
                     <span class="nm">{{ away.name }}</span>
                     <span class="n sc">{{ away.score }}</span>

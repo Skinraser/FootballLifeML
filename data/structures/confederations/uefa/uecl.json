@@ -1849,5 +1849,59 @@
    "edition": 2025,
    "club": "Crystal Palace"
   }
- ]
+ ],
+ "prizes": {
+  "reach": {
+   "uecl-q1": 175000,
+   "uecl-q2-cp": 175000,
+   "uecl-q2-mp": 175000,
+   "uecl-q3-cp": 175000,
+   "uecl-q3-mp": 175000,
+   "uecl-po-cp": 175000,
+   "uecl-po-mp": 175000,
+   "uecl-lp": 3170000,
+   "uecl-kpo": 200000,
+   "uecl-r16": 800000,
+   "uecl-qf": 1300000,
+   "uecl-sf": 2500000,
+   "uecl-final": 4000000
+  },
+  "out": {
+   "uecl-q1": 150000,
+   "uecl-q2-cp": 350000,
+   "uecl-q2-mp": 350000,
+   "uecl-q3-cp": 550000,
+   "uecl-q3-mp": 550000,
+   "uecl-po-cp": 750000,
+   "uecl-po-mp": 750000
+  },
+  "win": 400000,
+  "draw": 133000,
+  "table": {
+   "share": 28000,
+   "bands": [
+    {
+     "places": [
+      1,
+      8
+     ],
+     "amount": 400000
+    },
+    {
+     "places": [
+      9,
+      16
+     ],
+     "amount": 200000
+    }
+   ]
+  },
+  "value": 86000,
+  "winner": 3000000,
+  "notes": [
+   "UEFA circular 48/2026: distribution to clubs, 2024-27 cycle, 2026/27 season",
+   "Qualifying rounds pay EUR 175k a round played, and the clubs knocked out EUR 150k (Q1) to EUR 750k (play-offs)",
+   "value: one share of the European (EUR 63k) and non-European (EUR 23k) parts together"
+  ]
+ }
 }

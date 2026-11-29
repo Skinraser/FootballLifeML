@@ -10,6 +10,7 @@ import { money, status, reason } from '../core/format';
 import { PlayerCard } from '../core/models';
 import { confirm, firstValue, openCareerDialog } from './dialogs';
 import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
+import { TeamLink } from './team-link';
 
 /**
  * One player: who he is, his abilities, positions and skills, his worth, and what you can do:
@@ -17,7 +18,7 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
  */
 @Component({
   selector: 'fl-player-card',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, TeamLink],
   template: `
     @if (card(); as p) {
       <div class="head">
@@ -27,7 +28,7 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
         <div>
           <h2 class="title">{{ p.name }}</h2>
           <div class="muted">{{ p.position }} · {{ p.age }} years · {{ p.nation ?? 'No nationality' }} · {{ p.height }} cm · {{ p.foot }} foot</div>
-          <div class="muted">{{ p.retired ? 'Retired' : p.club ?? 'Free agent' }}</div>
+          <div class="muted">@if (p.retired) { Retired } @else if (p.club) { <span [flTeam]="p.clubId">{{ p.club }}</span> } @else { Free agent }</div>
         </div>
       </div>
       @if (p.unavailable) { <p class="note out">{{ reason(p.unavailable) }}</p> }
@@ -41,8 +42,15 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
       }
       <div class="tiles">
         <div class="tile"><span>Level</span><b>{{ p.levelRead || p.reckon || p.level }}</b></div>
-        <div class="tile"><span>Value</span><b>{{ money(p.value) }}</b></div>
-        <div class="tile"><span>Wage / week</span><b>{{ money(p.wage) }}</b></div>
+        <div class="tile"><span>Value</span><b>{{ money(p.valueRead || p.value) }}</b></div>
+        <!-- what he earns where he is now; what he would ask from you is the line under the buttons -->
+        @if (p.yours) {
+          <div class="tile"><span>Wage / week</span><b>{{ money(p.wage) }}</b></div>
+        } @else if (p.clubId) {
+          <div class="tile"><span>Earns at his club</span><b>{{ money(p.wage) }}<small> /wk</small></b></div>
+        } @else {
+          <div class="tile"><span>Earns</span><b>Nothing</b></div>
+        }
         <div class="tile"><span>Apps · rating</span><b>{{ p.apps }} · {{ p.rating?.toFixed(2) ?? '–' }}</b></div>
         <div class="tile"><span>Goals / assists</span><b>{{ p.goals }} / {{ p.assists }}</b></div>
         <div class="tile"><span>Fitness · form</span><b>{{ p.fitness }}% · {{ p.form.toFixed(1) }}</b></div>

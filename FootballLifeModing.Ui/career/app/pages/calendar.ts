@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
+import { dayBefore } from '../core/career-state';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 
@@ -104,7 +105,7 @@ function windowsAround(year: number) {
                 @else if (c.messages) { <span class="dot">{{ c.messages }}</span> }
               </span>
               @for (m of c.matches; track m.id) {
-                <span class="ev" [class]="'ev ' + (outcome(m) || 'next')" [style.--comp]="compColour(m)" [title]="title(m)">
+                <span class="ev" [class]="'ev ' + (outcome(m) || 'next') + (national(m) ? ' nat' : '')" [style.--comp]="compColour(m)" [title]="title(m)">
                   <span class="comp">
                     <fl-crest class="cbadge" [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" />
                     <span class="cn">{{ m.competition ?? 'League' }}</span>
@@ -112,7 +113,7 @@ function windowsAround(year: number) {
                   <span class="vs">
                     <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
                     <span class="t">{{ opponent(m) }}</span>
-                    <span class="s">{{ m.homeGoals === null ? (m.homeId === clubId() ? 'H' : 'A') : yourScore(m) }}</span>
+                    <span class="s">{{ m.homeGoals === null ? (home(m) ? 'H' : 'A') : yourScore(m) }}</span>
                   </span>
                 </span>
               }
@@ -136,9 +137,9 @@ function windowsAround(year: number) {
             @if (canRunTo(d.cell.iso)) {
               <div class="run-to">
                 <button matButton="filled" [disabled]="state.busy()" (click)="state.simulateTo(d.cell.iso)">
-                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate to this day' }}
+                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day' }}
                 </button>
-                <span class="muted small">Your matches on the way are played for you. It stops early for anything that needs you.</span>
+                <span class="muted small">Your matches before it are played for you; this day itself is left to play. It stops early for anything that needs you.</span>
               </div>
             }
 
@@ -148,7 +149,8 @@ function windowsAround(year: number) {
                 <div class="body">
                   <div class="kind comp-line">
                     <fl-crest [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" style="--crest-size: 18px" />
-                    <b>{{ m.competition ?? 'League' }}</b><span>· {{ kindName(m) }} · {{ m.homeId === clubId() ? 'home' : 'away' }}</span>
+                    @if (teamName(m); as team) { <b>{{ team }}</b><span>·</span> }
+                    <b>{{ m.competition ?? 'League' }}</b><span>· {{ kindName(m) }} · {{ home(m) ? 'home' : 'away' }}</span>
                   </div>
                   <div class="title">{{ m.home }} {{ m.homeGoals === null ? 'v' : score(m) }} {{ m.away }}</div>
                   <div class="sub">{{ where(m) }}@if (m.playedBy) { <span> · {{ m.playedBy === 'sim' ? 'simulated' : 'played in FL26' }}</span> }</div>
@@ -268,6 +270,8 @@ function windowsAround(year: number) {
     .ev.W { background: rgba(61, 217, 193, .13); color: #6FE6D3; }
     .ev.D { background: rgba(255, 255, 255, .07); color: var(--text); }
     .ev.L { background: rgba(255, 107, 122, .13); color: #FF8C97; }
+    /* the country's matches carry a dotted edge, the club's a solid one */
+    .ev.nat { border-left-style: dotted; box-shadow: inset 0 0 0 1px rgba(127, 209, 139, .35); }
     .ev.key { background: rgba(139, 124, 255, .14); color: #B3A8FF; flex-direction: row; align-items: center; gap: 4px; border-left: 0; }
     .ev.key .kl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ev.key.window { background: var(--accent-soft); color: var(--accent); }
@@ -328,7 +332,7 @@ export class CalendarPage extends CareerPage {
   protected readonly day = day;
   protected readonly score = score;
   protected readonly legend = [
-    { k: 'League', c: '#5AA9FF' }, { k: 'Cup', c: '#F5B83D' }, { k: 'Continental', c: '#B07CFF' },
+    { k: 'League', c: '#5AA9FF' }, { k: 'Cup', c: '#F5B83D' }, { k: 'Continental', c: '#B07CFF' }, { k: 'Friendly', c: '#7FD18B' },
     { k: 'The season turns', c: '#8B7CFF' }, { k: 'Won / lost', c: '#3DD9C1' },
   ];
 
@@ -340,7 +344,14 @@ export class CalendarPage extends CareerPage {
   /** The first of the month shown. */
   protected readonly month = signal(new Date(2026, 6, 1));
   protected readonly selected = signal<string>('');
-  protected readonly clubId = computed(() => this.state.info()?.clubId ?? null);
+  /**
+   * The calendar is the manager's, not one team's: your club's matches and the country's you manage
+   * beside it sit in one grid, whichever side the other screens are on.
+   */
+  private readonly clubTeam = computed(() => this.state.info()?.clubId ?? null);
+  private readonly nationTeam = computed(() => this.state.info()?.nationTeamId ?? null);
+  /** Both teams at once: the matches then say which of yours plays. */
+  protected readonly both = computed(() => this.clubTeam() != null && this.nationTeam() != null);
   private readonly today = computed(() => this.state.info()?.date ?? '');
 
   private readonly toPlay = computed(() => this.mine().filter(f => f.homeGoals === null));
@@ -423,7 +434,7 @@ export class CalendarPage extends CareerPage {
         id: f.id, d: d.getDate(), m: d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase(),
         crestId: this.opponentId(f),
         badgeKind: f.badgeKind ?? 'competitions', badgeId: f.badgeId, comp: f.competition ?? 'League',
-        t: `${this.opponent(f)} (${f.homeId === this.clubId() ? 'H' : 'A'})`,
+        t: `${this.national(f) ? this.teamName(f) + ' v ' : ''}${this.opponent(f)} (${this.home(f) ? 'H' : 'A'})`,
         s: this.where(f), tag: t ? this.daysTo(f.date) : '',
         c: this.compColour(f),
       };
@@ -455,7 +466,7 @@ export class CalendarPage extends CareerPage {
       const matches = byDate.get(key) ?? [];
       return {
         iso: key, day: d.getDate(), inMonth: d.getMonth() === first.getMonth(), today: key === today, past: key < today,
-        pending: !!heading && key > today && key <= heading, target: key === heading,
+        pending: !!heading && key > today && key < heading, target: key === heading,
         window: inWindow(d), matches, league: league.get(key) ?? 0,
         messages: inbox.get(key) ?? 0,
         keys: [...keyDates(d, calendarYear), ...(pencilled.get(key) ?? [])],
@@ -486,20 +497,21 @@ export class CalendarPage extends CareerPage {
   });
 
   /**
-   * Whether the career can be run on to a day: any day still to come. A season ending is no
+   * Whether the career can be run on until a day: any day after tomorrow. A season ending is no
    * longer a wall — the run begins the next one and carries on.
    */
   protected canRunTo(iso: string) {
     const info = this.state.info();
     const t = this.today();
-    return !!info?.started && !!t && iso > t;
+    // the run stops on the day before the one picked, so tomorrow is already where it would end
+    return !!info?.started && !!t && dayBefore(iso) > t;
   }
 
   /** How far a run has got, for its button: "12 Oct · 9 days to go". */
   protected readonly progress = computed(() => {
     const t = this.today(), to = this.state.simulatingTo();
     if (!t || !to) return '';
-    const left = Math.round((Date.parse(to) - Date.parse(t)) / 86400000);
+    const left = Math.round((Date.parse(dayBefore(to)) - Date.parse(t)) / 86400000);
     const now = new Date(t + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     return `${now} · ${left} day${left === 1 ? '' : 's'} to go`;
   });
@@ -513,11 +525,44 @@ export class CalendarPage extends CareerPage {
     if (t.slice(0, 7) > shown) this.month.set(new Date(Number(t.slice(0, 4)), Number(t.slice(5, 7)) - 1, 1));
   });
 
+  /**
+   * While time moves on, each day done reloads your own matches — a short list — so a result shows
+   * on its day as soon as it is played. The rest of the page (the league's matches, the inbox) is
+   * loaded once the run stops, as before: loading it every day cost more than the football.
+   */
+  private readonly daily = effect(() => {
+    const n = this.state.dayDone();
+    if (n === 0) return;
+    // an answer that comes back after a later day's is older than what is shown, and dropped
+    untracked(() => void this.mineNow().then(f => { if (n >= this.shownDay) { this.shownDay = n; this.mine.set(f); } })
+      .catch(() => undefined));
+  });
+
+  private shownDay = 0;
   private opened = false;
 
+  /** Which of your teams plays a match: the club, or the country (set as the lists load). */
+  private readonly teamOf = new WeakMap<Fixture, number>();
+
+  /** Your matches: the club's season and the country's qualifiers, tournaments and friendlies, together. */
+  private async mineNow() {
+    const club = this.clubTeam(), nation = this.nationTeam();
+    const [clubs, nations] = await Promise.all([
+      club != null ? this.api.fixtures() : Promise.resolve([]),
+      nation != null ? this.api.fixtures({ side: 'nation' }) : Promise.resolve([]),
+    ]);
+    for (const f of clubs) this.teamOf.set(f, club!);
+    for (const f of nations) this.teamOf.set(f, nation!);
+    const seen = new Set(clubs.map(f => f.id));
+    return [...clubs, ...nations.filter(f => !seen.has(f.id))].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   protected async load() {
+    // the league going on around you and the cup rounds to pencil in are the club's; a country has neither
+    const club = this.clubTeam() != null;
     const [mine, all, messages, cups] = await Promise.all([
-      this.api.fixtures(), this.api.fixtures({ all: true }), this.api.inbox(), this.api.cupDates(),
+      this.mineNow(), club ? this.api.fixtures({ all: true }) : Promise.resolve([]), this.api.inbox(),
+      club ? this.api.cupDates() : Promise.resolve([]),
     ]);
     this.mine.set(mine);
     this.all.set(all);
@@ -557,25 +602,47 @@ export class CalendarPage extends CareerPage {
     return true;
   }
 
+  /** Your team in a match: the club, or the country you manage. */
+  protected ours(f: Fixture) {
+    return this.teamOf.get(f) ?? this.clubTeam() ?? this.nationTeam();
+  }
+
+  protected home(f: Fixture) {
+    return f.homeId === this.ours(f);
+  }
+
+  /** Which of your teams plays, said only when you manage two. */
+  protected teamName(f: Fixture) {
+    if (!this.both()) return '';
+    const info = this.state.info();
+    return (this.ours(f) === this.nationTeam() ? info?.nationTeam : info?.club) ?? '';
+  }
+
+  /** A match of the country you manage, marked apart from the club's in the grid. */
+  protected national(f: Fixture) {
+    return this.both() && this.ours(f) === this.nationTeam();
+  }
+
   protected opponent(f: Fixture) {
-    return f.homeId === this.clubId() ? f.away : f.home;
+    return this.home(f) ? f.away : f.home;
   }
 
   protected opponentId(f: Fixture) {
-    return f.homeId === this.clubId() ? f.awayId : f.homeId;
+    return this.home(f) ? f.awayId : f.homeId;
   }
 
   /** How your match went, or nothing while it is still to play. */
   protected outcome(f: Fixture) {
-    return outcome(f, this.clubId());
+    return outcome(f, this.ours(f));
   }
 
   /** The colour the competition is drawn in: the league blue, a cup gold, a continental night violet. */
   protected compColour(f: Fixture) {
-    return f.kind === 'league' ? '#5AA9FF' : f.kind === 'continental' ? '#B07CFF' : '#F5B83D';
+    return f.kind === 'league' ? '#5AA9FF' : f.kind === 'continental' ? '#B07CFF' : f.kind === 'international' ? '#7FD18B' : '#F5B83D';
   }
 
   protected kindName(f: Fixture) {
+    if (f.kind === 'international') return 'friendly';
     return f.kind === 'league' ? `round ${f.round}` : f.stage ?? (f.kind === 'continental' ? 'continental' : 'cup');
   }
 
@@ -590,11 +657,12 @@ export class CalendarPage extends CareerPage {
   }
 
   protected title(f: Fixture) {
-    return `${this.where(f)}: ${f.home} v ${f.away}`;
+    const team = this.teamName(f);
+    return `${team ? team + ' · ' : ''}${this.where(f)}: ${f.home} v ${f.away}`;
   }
 
   protected yourScore(f: Fixture) {
-    const home = f.homeId === this.clubId();
+    const home = this.home(f);
     return `${home ? f.homeGoals : f.awayGoals}–${home ? f.awayGoals : f.homeGoals}`;
   }
 
@@ -607,6 +675,8 @@ export class CalendarPage extends CareerPage {
 
   /** A match already played opens its report; one still to come opens on Fixtures. */
   protected openMatch(f: Fixture) {
+    // a friendly is not a row of the fixture list: it is read and played from Fixtures
+    if (f.id < -2_000_000_000) { this.router.navigate(['/fixtures'], { queryParams: { fixture: f.id } }); return; }
     const where = f.homeGoals === null ? '/matchday' : '/match/report';
     this.router.navigate([where], { queryParams: { fixture: f.id } });
   }

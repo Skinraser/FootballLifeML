@@ -153,7 +153,14 @@ public static class ClubFinance
     /// leagues, from the Premier League's €92k to Georgia's €258. Each point of strength is about
     /// half as much again. Used where a country's file gives no figure of its own.
     /// </summary>
-    public static double TargetWage(double strength) => Math.Exp(WageFitA + WageFitB * strength);
+    public static double TargetWage(double strength) => Math.Max(LeastWage, Math.Exp(WageFitA + WageFitB * strength));
+
+    /// <summary>
+    /// The least a top division pays on average, however weak: the fit is of leagues from 67 to 82,
+    /// and run on below them it would have a league of 55 paying its men two euros a week. The
+    /// poorest professional top flights pay something like this.
+    /// </summary>
+    public const double LeastWage = 150;
 
     const double WageFitA = -20.558, WageFitB = 0.385;
 
@@ -162,6 +169,13 @@ public static class ClubFinance
     /// down: the big leagues sit within this of the real figures, and they are left as they were.
     /// </summary>
     public const double WageTolerance = 1.25;
+
+    /// <summary>
+    /// From this strength up (the Premier League, LaLiga, Serie A, the Bundesliga, Ligue 1, the
+    /// Süper Lig, Portugal, Brazil, the MLS) a league's money is the reckoning's: it was fitted to
+    /// what those clubs really turn over, and it is not measured against wages.
+    /// </summary>
+    public const double CalibratedStrength = 77.0;
 
     /// <summary>
     /// What a cup's winner earns over its whole run, as a share of a season of television for the

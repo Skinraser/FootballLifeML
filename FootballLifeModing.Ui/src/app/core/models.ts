@@ -284,6 +284,8 @@ export interface CupRoundPreview { round: string; name: string; entering: number
 export interface CountryStructure {
   country: number;
   name: string;
+  /** What a top-flight player really earns a week, in euros, where known. */
+  averageWage?: number | null;
   season: { starts: string; ends: string; windows: TransferWindow[]; verify: string[] };
   leagues: LeagueStructure[];
   groups: LeagueGroup[];

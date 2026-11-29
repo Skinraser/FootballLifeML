@@ -2,7 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { JobOffer, JobsView, Vacancy } from '../core/models';
+import { JobOffer, JobsView, Spell, Vacancy } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
 
@@ -20,20 +20,31 @@ import { PageHead } from '../shared/page-head';
         <fl-page-head eyebrow="Manager market" heading="Jobs"
                       [text]="j.vacancies.length + ' job' + (j.vacancies.length === 1 ? '' : 's') + ' open around the world, and what the papers are saying.'">
           <span class="chip">Your reputation · {{ j.reputation }}</span>
-          <span class="chip">Clubs up to {{ j.ceiling }} will look at you</span>
+          <span class="chip">{{ kind() === 'nation' ? 'Countries' : 'Clubs' }} up to {{ j.ceiling }} will look at you</span>
           <label class="only"><input type="checkbox" [checked]="onlyMine()" (change)="setOnlyMine($any($event.target).checked)" />
             Only jobs I can get</label>
         </fl-page-head>
 
         <div class="filter-bar">
+          <!-- club jobs and national jobs are two markets: each has its own openings, talks and spells -->
+          <div class="segments kinds" role="tablist" aria-label="Kind of job">
+            @for (k of kinds; track k.id) {
+              <button role="tab" [class.on]="kind() === k.id" [attr.aria-selected]="kind() === k.id" (click)="setKind(k.id)">
+                {{ k.label }}<small>{{ openOf(j, k.id) }}</small></button>
+            }
+          </div>
           <div class="segments plain">
             @for (t of tabs; track t; let i = $index) {
               <button [class.on]="tab() === i" (click)="selectTab(i)">{{ t }}<small>{{ counts(j)[i] }}</small></button>
             }
           </div>
           <span class="spacer"></span>
-          <span class="chip" [class.good]="j.managing" [class.warn]="!j.managing">
-            {{ j.managing ? 'Manager of ' + j.club : 'Between jobs since ' + day(j.unemployedSince) }}</span>
+          @if (kind() === 'nation') {
+            <span class="chip" [class.good]="!!j.country">{{ j.country ? 'Manager of ' + j.country : 'No country' }}</span>
+          } @else {
+            <span class="chip" [class.good]="j.managing" [class.warn]="!j.managing">
+              {{ j.managing ? 'Manager of ' + j.club : 'Between jobs since ' + day(j.unemployedSince) }}</span>
+          }
         </div>
 
         <div class="jobs-split">
@@ -59,7 +70,9 @@ import { PageHead } from '../shared/page-head';
                   </div>
                 </button>
               } @empty {
-                <p class="empty-state">No jobs are open just now. One falls open when a club's season goes badly wrong.</p>
+                <p class="empty-state">{{ kind() === 'nation'
+                  ? 'No country is looking for a manager. One falls open when it keeps losing to sides it should beat.'
+                  : 'No jobs are open just now. One falls open when a club\'s season goes badly wrong.' }}</p>
               }
             }
           </section>
@@ -71,7 +84,7 @@ import { PageHead } from '../shared/page-head';
             <div class="scroller">
               @switch (tab()) {
                 @case (1) {
-                  @for (o of j.talking; track o.id) {
+                  @for (o of talkingOf(j); track o.id) {
                     <button class="job" [class.on]="o.id === pickedOffer()" (click)="pickedOffer.set(o.id)">
                       <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" style="--crest-size: 30px" />
                       <span class="body"><b>{{ o.club }}</b><small>{{ o.competition }}</small></span>
@@ -83,7 +96,7 @@ import { PageHead } from '../shared/page-head';
                   <table class="plain">
                     <thead><tr><th>Club</th><th>From</th><th>To</th><th class="num">P</th><th class="num">W–D–L</th><th>How it ended</th></tr></thead>
                     <tbody>
-                      @for (s of j.spells; track s.started + s.club) {
+                      @for (s of spellsOf(j); track s.started + s.club) {
                         <tr>
                           <td>{{ s.club }}</td><td>{{ day(s.started) }}</td><td>{{ s.ended ? day(s.ended) : '–' }}</td>
                           <td class="num">{{ s.record.played }}</td>
@@ -170,6 +183,22 @@ import { PageHead } from '../shared/page-head';
                 } @else { <p class="empty-state">Pick one to read it.</p> }
               }
               @case (2) {
+                @if (kind() === 'nation') {
+                  <div class="panel-head"><h2 class="title">Leave your country</h2></div>
+                  @if (j.country) {
+                    <p class="muted">Resigning hands {{ j.country }} back to its association. Your club job is not touched.</p>
+                    <div class="actions">
+                      @if (confirm()) {
+                        <button matButton="filled" class="danger-button" (click)="resign()">Press again to resign</button>
+                        <button matButton="outlined" (click)="confirm.set(false)">Stay</button>
+                      } @else {
+                        <button matButton="outlined" class="danger-button" (click)="confirm.set(true)">Resign</button>
+                      }
+                    </div>
+                  } @else {
+                    <p class="muted">You manage no country.</p>
+                  }
+                } @else {
                 <div class="panel-head"><h2 class="title">Leave your club</h2></div>
                 @if (j.managing) {
                   <p class="muted">Resigning leaves you out of work. The world plays on without you, {{ j.club }} look for somebody
@@ -185,6 +214,7 @@ import { PageHead } from '../shared/page-head';
                 } @else {
                   <p class="muted">You have no club to leave.</p>
                 }
+                }
               }
             }
           </section>
@@ -194,8 +224,8 @@ import { PageHead } from '../shared/page-head';
             <h2 class="masthead">In brief</h2>
             <span class="strap">What's been said about the job market</span>
             <hr />
-            <h3 class="rumours">Rumours & links <i>{{ j.vacancies.length }}</i></h3>
-            @for (v of j.vacancies.slice(0, 6); track v.clubId) {
+            <h3 class="rumours">Rumours & links <i>{{ vacancies(j).length }}</i></h3>
+            @for (v of vacancies(j).slice(0, 6); track v.clubId) {
               <article class="story">
                 <span class="source">{{ v.competition ?? 'The wire' }}<em>{{ day(v.closes) }}</em></span>
                 <h4>{{ headline(v, j) }}</h4>
@@ -209,6 +239,7 @@ import { PageHead } from '../shared/page-head';
     }
   `,
   styles: `
+    .segments.kinds { margin-right: 14px; }
     /* ----------------------------------------- the job market, as the canvas lays it out */
     .jobs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
       grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; min-height: 0; }
@@ -316,15 +347,43 @@ export class JobsPage extends CareerPage {
   protected readonly onlyMine = signal(false);
   protected readonly day = day;
 
-  protected readonly vacancy = computed(() => this.jobs()?.vacancies.find(v => v.clubId === this.picked()) ?? null);
-  protected readonly offer = computed(() => this.jobs()?.talking.find(o => o.id === this.pickedOffer()) ?? null);
+  /** Club jobs or national jobs: the screen shows one market at a time. */
+  protected readonly kind = signal<'club' | 'nation'>('club');
+  protected readonly kinds = [{ id: 'club' as const, label: 'Club jobs' }, { id: 'nation' as const, label: 'National jobs' }];
+
+  protected readonly vacancy = computed(() => this.jobs()?.vacancies.find(v => v.clubId === this.picked() && v.kind === this.kind()) ?? null);
+  protected readonly offer = computed(() => this.jobs()?.talking.find(o => o.id === this.pickedOffer() && o.job === this.kind()) ?? null);
 
   protected counts(j: JobsView): number[] {
-    return [this.vacancies(j).length, j.talking.length, j.spells.length];
+    return [this.vacancies(j).length, this.talkingOf(j).length, this.spellsOf(j).length];
   }
 
   protected vacancies(j: JobsView): Vacancy[] {
-    return this.onlyMine() ? j.vacancies.filter(v => v.within) : j.vacancies;
+    const mine = j.vacancies.filter(v => v.kind === this.kind());
+    return this.onlyMine() ? mine.filter(v => v.within) : mine;
+  }
+
+  protected talkingOf(j: JobsView): JobOffer[] {
+    return j.talking.filter(o => o.job === this.kind());
+  }
+
+  protected spellsOf(j: JobsView): Spell[] {
+    return j.spells.filter(s => (s.kind ?? 'club') === this.kind());
+  }
+
+  /** How many jobs of a kind are open, for its tab. */
+  protected openOf(j: JobsView, kind: 'club' | 'nation'): number {
+    return j.vacancies.filter(v => v.kind === kind && (!this.onlyMine() || v.within)).length;
+  }
+
+  /** Another market: what you were reading moves to the first of its own. */
+  protected setKind(kind: 'club' | 'nation') {
+    this.kind.set(kind);
+    this.confirm.set(false);
+    const j = this.jobs();
+    if (!j) return;
+    this.picked.set(this.vacancies(j)[0]?.clubId ?? null);
+    this.pickedOffer.set(this.talkingOf(j)[0]?.id ?? null);
   }
 
   /** How likely they are to have you: your reputation against what the job wants. */
@@ -421,7 +480,8 @@ export class JobsPage extends CareerPage {
     this.confirm.set(false);
     const shown = this.vacancies(j);
     if (!shown.some(v => v.clubId === this.picked())) this.picked.set(shown[0]?.clubId ?? null);
-    if (!j.talking.some(o => o.id === this.pickedOffer())) this.pickedOffer.set(j.talking[0]?.id ?? null);
+    const talks = this.talkingOf(j);
+    if (!talks.some(o => o.id === this.pickedOffer())) this.pickedOffer.set(talks[0]?.id ?? null);
   }
 
   /** X applies for the job you are reading, or takes the offer you are reading. */
@@ -445,7 +505,7 @@ export class JobsPage extends CareerPage {
   }
 
   protected async resign() {
-    await this.act(() => this.api.resign());
+    await this.act(() => this.api.resign(this.kind()));
   }
 
   private async act(call: () => Promise<{ message: string }>) {
