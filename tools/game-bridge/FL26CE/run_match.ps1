@@ -1,0 +1,269 @@
+# ONE-CLICK MATCH FOR THE EXTERNAL APP (FL27).  See README_run_match.md.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File run_match.ps1 [-Status <status.json>] [-Out <match.json>]
+#        [-SquadSpec <lua file>] [-SkipSquads] [-NoCollect] [-MatchTimeoutMin 60] [-NoElevate]
+# Precondition: FL27 running (elevated, via Mod Studio), at the MAIN MENU (after the title screen), Cheat Engine running with
+# fl26_ce_bridge.lua loaded (needed only for the squad write).  Steps (state names in status.json):
+#   starting -> to_team_selection -> writing_squads -> selecting_teams -> kickoff -> waiting_match -> collecting -> done | failed
+# The squads are written BEFORE the teams are selected (the game copies player data at selection).  The match itself is played by
+# the user (or skipped/simulated in game); the script waits for the Sider result file, then runs collect_match_stats.ps1.
+# Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 not at main menu / menu navigation failed | 4 squad write failed
+#             5 team selection failed | 6 timeout waiting for the match | 7 result ok but stats collection failed | 9 unexpected
+param([string]$Status = 'C:\Games\spfl26\FL26CE\run_match_status.json', [string]$Out = 'C:\Games\spfl26\FL26CE\run_match_result.json',
+      [string]$SquadSpec = 'C:\Games\spfl26\FL26CE\two_clubs_spec_app.lua', [switch]$SkipSquads, [switch]$NoCollect,
+      [int]$MatchTimeoutMin = 60, [switch]$NoElevate, [switch]$AttachToFinished, [switch]$AtMatchMenu, [switch]$AtLeagueScreen,
+      [int]$ExpectHomeId = 71581, [int]$ExpectAwayId = 71582,     # team ids of the selected clubs (App Test Clubs 01/02); 0 = do not check
+      # which clubs to pick: regexes matched (case-insensitive) against the OCR text of the highlighted league / club.
+      # Defaults = the permanent "App Test Clubs 01/02" of the _FL26AppWorld world.  League: ru+en OCR; club: en OCR.
+      [string]$HomeLeague = '\u0415\u0432\u0440', [string]$HomeClub = 'App Test Clubs 01',
+      [string]$AwayLeague = '\u0415\u0432\u0440', [string]$AwayClub = 'App Test Clubs 02',
+      [string]$HomeName = 'App Test Clubs 01', [string]$AwayName = 'App Test Clubs 02',
+      # squad file from the app (see README_run_match.md): replaces -SquadSpec; names in the result are cleaned against it
+      [string]$SquadJson = '', [switch]$NoReturnToMenu,
+      [switch]$MatchRunning,    # the match was started by hand: only wait for full time and collect (with -SquadJson -SkipSquads names are cleaned)
+      [switch]$NativeWrite)     # write the squads with native_squad.ps1 (no Cheat Engine); needs -SquadJson; UNTESTED against a running game
+$ErrorActionPreference = 'Stop'
+$here = 'C:\Games\spfl26\FL26CE'
+$bridge = 'C:\Games\SP Football Life 2027\SiderAddons\bridge'
+$started = Get-Date
+
+function Write-Json($path, $obj) { $tmp = $path + '.tmp'; ($obj | ConvertTo-Json -Depth 12) | Set-Content -Path $tmp -Encoding UTF8; Move-Item -Force $tmp $path }
+function Set-State($s, $m) {
+  Write-Json $Status ([ordered]@{ state = $s; message = $m; updated_at = (Get-Date).ToString('o'); started_at = $started.ToString('o') })
+}
+function Finish($code, $err, $extra) {
+  $o = [ordered]@{ schema_version = 1; ok = ($code -eq 0); exit_code = $code; error = $err; started_at = $started.ToString('o'); finished_at = (Get-Date).ToString('o')
+                   home_club = $HomeName; away_club = $AwayName; result = $null; stats = $null; collector = $null }
+  if ($extra) { foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] } }
+  Write-Json $Out $o
+  if ($code -eq 0) { Set-State 'done' 'match finished, data collected' } else { Set-State 'failed' $err }
+  exit $code
+}
+
+$isAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+  if ($NoElevate) { Finish 2 'not elevated: the game runs as administrator, input would be blocked' $null }
+  $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Status', "`"$Status`"", '-Out', "`"$Out`"", '-SquadSpec', "`"$SquadSpec`"", '-MatchTimeoutMin', $MatchTimeoutMin)
+  if ($SkipSquads) { $a += '-SkipSquads' }
+  if ($NoCollect) { $a += '-NoCollect' }
+  if ($AttachToFinished) { $a += '-AttachToFinished' }
+  if ($AtMatchMenu) { $a += '-AtMatchMenu' }
+  if ($AtLeagueScreen) { $a += '-AtLeagueScreen' }
+  $a += @('-ExpectHomeId', $ExpectHomeId, '-ExpectAwayId', $ExpectAwayId)
+  if ($SquadJson) { $a += @('-SquadJson', "`"$SquadJson`"") }
+  if ($NoReturnToMenu) { $a += '-NoReturnToMenu' }
+  if ($NativeWrite) { $a += '-NativeWrite' }
+  if ($MatchRunning) { $a += '-MatchRunning' }
+  if ($SkipSquads -and $SquadJson) { }
+  $a += @('-HomeLeague', "`"$HomeLeague`"", '-HomeClub', "`"$HomeClub`"", '-AwayLeague', "`"$AwayLeague`"", '-AwayClub', "`"$AwayClub`"", '-HomeName', "`"$HomeName`"", '-AwayName', "`"$AwayName`"")
+  $p = Start-Process powershell -Verb RunAs -Wait -PassThru -ArgumentList $a
+  exit $p.ExitCode
+}
+
+try { . "$here\..\FL26Reader\ocr_lib.ps1" } catch { Finish 9 ('cannot load OCR helpers: ' + $_.Exception.Message) $null }
+try { . "$here\names_lib.ps1" } catch { Finish 9 ('cannot load names_lib.ps1: ' + $_.Exception.Message) $null }
+
+# ---- squad json from the app -> Lua spec for two_clubs.lua (placeholder ids: home 186535..186564, away 186565..186594)
+$expectedHome = $null; $expectedAway = $null
+function Lua-Str([string]$s) { '"' + ($s -replace '\\', '\\' -replace '"', '\"' -replace "[\r\n]", ' ') + '"' }
+function Lua-Players($side) {
+  $rows = @()
+  foreach ($p in @($side.players | Select-Object -First 30)) {
+    $abil = @($p.abil); if ($abil.Count -ne 25) { throw "player '$($p.name)': abil must have 25 values (has $($abil.Count))" }
+    $short = $p.short; if (-not $short) { $short = ([string]$p.name).ToUpperInvariant() }
+    $rows += ('    {{ name = {0}, short = {1}, pos = {2}, abil = {{ {3} }} }}' -f (Lua-Str $p.name), (Lua-Str $short), [int]$p.pos, (($abil | ForEach-Object { [int]$_ }) -join ','))
+  }
+  $rows -join ",`n"
+}
+if ($SquadJson) {
+  try {
+    $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+    if (-not $sq.home -or -not $sq.away) { throw 'squad json needs "home" and "away"' }
+    $idsA = (0..29 | ForEach-Object { 186535 + $_ }) -join ','; $idsB = (0..29 | ForEach-Object { 186565 + $_ }) -join ','
+    $lua = "return {`n  A = { ids = { $idsA },`n  players = {`n$(Lua-Players $sq.home)`n  } },`n  B = { ids = { $idsB },`n  players = {`n$(Lua-Players $sq.away)`n  } },`n}`n"
+    $SquadSpec = "$here\squad_from_json.lua"
+    [IO.File]::WriteAllText($SquadSpec, $lua, (New-Object Text.UTF8Encoding($false)))
+    $expectedHome = Expected-From-Squad $sq.home; $expectedAway = Expected-From-Squad $sq.away
+    if ($sq.home.name) { $HomeName = [string]$sq.home.name }; if ($sq.away.name) { $AwayName = [string]$sq.away.name }
+  } catch { Finish 4 ('squad json invalid: ' + $_.Exception.Message) $null }
+}
+
+$shotDir = "$here\shots\run_match"; New-Item -ItemType Directory -Force $shotDir | Out-Null
+$script:n = 0
+# send keys (comma separated, e.g. "Enter,Down") to the game and return the path of the screenshot taken afterwards
+function Send-Keys([string]$keys, [int]$delay = 1500) {
+  $script:n++; $shot = ("$shotDir\step_{0:000}.png" -f $script:n)
+  $t = Get-Date
+  if ($keys -eq '') { $keys = '""' }
+  for ($try = 0; $try -lt 6; $try++) {            # the game can lose the foreground for a moment (notifications): retry
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null
+    if ((Test-Path $shot) -and (Get-Item $shot).LastWriteTime -ge $t) { return $shot }
+    Start-Sleep 3
+  }
+  throw "keys '$keys' not sent (game not in front?)"
+}
+# OCR a region given in 1600x900 screenshot coordinates; returns the text
+function Read-Region([string]$shot, [int]$x, [int]$y, [int]$w, [int]$h, [bool]$lightText, [string]$lang = 'en-US') {
+  $bmp = New-Object System.Drawing.Bitmap($shot)
+  try {
+    $s = 1280.0 / $bmp.Width
+    $words = Get-Words $bmp ([int]($x * $s)) ([int]($y * $s)) ([int]($w * $s)) ([int]($h * $s)) $lang 3 150 $lightText
+    (($words | ForEach-Object { $_.Text }) -join ' ')
+  } finally { $bmp.Dispose() }
+}
+# true when the text names the club "App Test Clubs <nn>" (OCR may read 0 as O and 1 as l/I)
+function Is-Club([string]$text, [string]$nn) {
+  if ($text -match '(?i)c[l1I|]ubs\s*([0-9OoIl|]{1,2})\s*$') {
+    $tail = ($Matches[1] -replace '[Oo]', '0' -replace '[lI|]', '1')
+    return $tail -eq $nn
+  }
+  return $false
+}
+
+function Select-League([string]$side, [string]$rx) {
+  $x = if ($side -eq 'home') { 150 } else { 870 }
+  $shot = Send-Keys '' 100
+  foreach ($dir in @(@('Down', 40), @('Up', 80))) {
+    for ($i = 0; $i -lt $dir[1]; $i++) {
+      $txt = (Read-Region $shot $x 318 580 56 $false 'ru') + ' | ' + (Read-Region $shot $x 318 580 56 $false 'en-US')
+      if ($txt -match "(?i)$rx") { return $true }       # default: "Drugie ligi (Evropa)" = Other leagues (Europe)
+      $shot = Send-Keys $dir[0] 900
+    }
+  }
+  return $false
+}
+
+function Select-Club([string]$side, [string]$rx) {
+  $x = if ($side -eq 'home') { 150 } else { 870 }
+  $shot = Send-Keys '' 100
+  foreach ($dir in @(@('Up', 70), @('Down', 70))) {      # the club list remembers the last cursor position and does not wrap at the top
+    for ($i = 0; $i -lt $dir[1]; $i++) {
+      $txt = Read-Region $shot $x 318 580 56 $false
+      if ($rx -match '^App Test Clubs (\d\d)$') { if (Is-Club $txt $Matches[1]) { return $true } }
+      elseif ($txt -match "(?i)$rx") { return $true }
+      $shot = Send-Keys $dir[0] 900
+    }
+  }
+  return $false
+}
+
+try {
+  if (-not (Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue)) { Finish 1 'FL_2027 is not running' $null }
+
+  $matchStart = Get-Date
+  if ($AttachToFinished) { $matchStart = (Get-Date).AddHours(-12); Set-State 'waiting_match' 'attached to an already finished match' }
+  elseif ($MatchRunning) { Set-State 'waiting_match' 'match already running: waiting for full time'; $matchStart = Get-Date }
+  elseif ($AtMatchMenu) { Set-State 'kickoff' 'starting the match from the match menu'; $matchStart = Get-Date; $null = Send-Keys 'Enter' 1500; Set-State 'waiting_match' 'match running: play it (or skip) to full time' }
+  else {
+  # ---- 1. main menu -> Kick Off league selection
+  Set-State 'to_team_selection' 'opening Kick Off'
+  if (-not $AtLeagueScreen) {
+    $shot = Send-Keys 'Enter,Enter,Enter' 2000
+    $txt = Read-Region $shot 150 150 590 160 $false
+    if ($txt.Length -lt 6) { Finish 3 "league selection screen not reached (game not at the main menu?); OCR: '$txt'" $null }
+  }
+
+  # ---- 2. write squads (before the teams are selected)
+  if (-not $SkipSquads -and $NativeWrite) {
+    if (-not $SquadJson) { Finish 4 '-NativeWrite needs -SquadJson' $null }
+    Set-State 'writing_squads' 'writing both squads with the native writer'
+    $nout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson
+    if ($LASTEXITCODE -ne 0) { Finish 4 ("native squad write failed (exit $LASTEXITCODE): " + ($nout -join ' | ')) $null }
+  }
+  elseif (-not $SkipSquads) {
+    Set-State 'writing_squads' 'writing both squads through Cheat Engine'
+    $alive = Get-Item "$here\alive.txt" -ErrorAction SilentlyContinue
+    if (-not $alive -or ((Get-Date) - $alive.LastWriteTime).TotalSeconds -gt 15) { Finish 4 'Cheat Engine bridge is not running (alive.txt is stale): start Cheat Engine and load fl26_ce_bridge.lua' $null }
+    $before = 0
+    if (Test-Path "$here\out.txt") { $before = (Get-Item "$here\out.txt").Length }
+    $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
+    $lua = "local gp = getProcessIDFromProcessName('FL_2027.exe')`nif gp and getOpenedProcessID() ~= gp then openProcess(gp) end`nlocal T = dofile([[$here\two_clubs.lua]])`nlocal spec = dofile([[$SquadSpec]])`nlocal ok = T.apply_ids(spec, 'WRITE')`nout('RUNMATCH_DONE $id ok=' .. tostring(ok))"
+    [IO.File]::WriteAllText("$here\cmd.tmp", $lua); Move-Item -Force "$here\cmd.tmp" "$here\cmd.lua"
+    $log = ''; $deadline = (Get-Date).AddSeconds(90)
+    while ((Get-Date) -lt $deadline) {
+      Start-Sleep 1
+      if (Test-Path "$here\out.txt") {
+        $fs = [IO.File]::Open("$here\out.txt", 'Open', 'Read', 'ReadWrite')
+        try { [void]$fs.Seek($before, 'Begin'); $log = (New-Object IO.StreamReader($fs)).ReadToEnd() } finally { $fs.Dispose() }
+      }
+      if ($log -match "RUNMATCH_DONE $id") { break }
+    }
+    if ($log -notmatch "RUNMATCH_DONE $id ok=true") { Finish 4 "squad write failed or timed out: $log" $null }
+    if (@([regex]::Matches($log, 'wrote \d+ players')).Count -lt 2) { Finish 4 "squad write incomplete: $log" $null }
+  }
+
+  # ---- 3. select the teams
+  Set-State 'selecting_teams' "selecting $HomeName (home) and $AwayName (away)"
+  if (-not (Select-League 'home' $HomeLeague)) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
+  $null = Send-Keys 'Enter' 1500                       # enter the home league
+  if (-not (Select-Club 'home' $HomeClub)) { Finish 5 "home club /$HomeClub/ not found in the list" $null }
+  $null = Send-Keys 'Enter' 1800                       # lock home team -> away league list
+  if (-not (Select-League 'away' $AwayLeague)) { Finish 5 "league /$AwayLeague/ not found (away column)" $null }
+  $null = Send-Keys 'Enter' 1500                       # enter the away league
+  if (-not (Select-Club 'away' $AwayClub)) { Finish 5 "away club /$AwayClub/ not found in the list" $null }
+  $null = Send-Keys 'Enter' 2500                       # lock away team -> match menu (loads for a few seconds)
+  # match menu reached when the club names header (OCR) is readable; for the default clubs wait for "clubs"
+  $hdrRx = if ($HomeClub -match '^App Test') { '(?i)clubs' } else { '(?i)' + $HomeClub }
+  $txt = ''
+  for ($w = 0; $w -lt 10 -and $txt -notmatch $hdrRx; $w++) {
+    $shot = Send-Keys '' 1000
+    $txt = Read-Region $shot 400 300 800 60 $true
+  }
+  if ($txt -notmatch $hdrRx) { Finish 5 "match menu not reached after team selection; OCR: '$txt'" $null }
+
+  # ---- 4. kick off
+  Set-State 'kickoff' 'starting the match'
+  $matchStart = Get-Date
+  $null = Send-Keys 'Enter' 1500
+  Set-State 'waiting_match' 'match running: play it (or skip) to full time; waiting for the Sider result file'
+
+  }
+
+  # ---- 5. wait for the result written at full time
+  $deadline = (Get-Date).AddMinutes($MatchTimeoutMin); $res = $null
+  while ((Get-Date) -lt $deadline) {
+    Start-Sleep 2
+    $f = Get-Item "$bridge\result.json" -ErrorAction SilentlyContinue
+    if ($f -and $f.LastWriteTime -gt $matchStart) {
+      $j = Get-Content "$bridge\result.json" -Raw | ConvertFrom-Json
+      # ignore a different match played meanwhile: when the context ids are known they must be the clubs we selected
+      $okCtx = $true
+      if (-not $AttachToFinished -and $ExpectHomeId -gt 0 -and $j.context -and $j.context.home -and $j.context.away) {
+        $okCtx = ($j.context.home -eq $ExpectHomeId -and $j.context.away -eq $ExpectAwayId)
+      }
+      if ($j.reason -eq 'MatchEnd' -and $okCtx) { $res = $j; break }
+    }
+  }
+  if (-not $res) { Finish 6 "no full-time result within $MatchTimeoutMin min" $null }
+
+  # ---- 6. per-player stats
+  if ($NoCollect) { Finish 0 $null @{ result = $res } }
+  Set-State 'collecting' 'reading per-player stats from the post-match screen'
+  Start-Sleep 4
+  $cj = "$here\run_match_collector.json"; $col = $null; $deadline = (Get-Date).AddSeconds(90)
+  while ((Get-Date) -lt $deadline) {
+    if (Test-Path $cj) { Remove-Item $cj -Force }
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\collect_match_stats.ps1" -OutJson $cj -NoElevate | Out-Null
+    $code = $LASTEXITCODE
+    if (Test-Path $cj) { $col = Get-Content $cj -Raw | ConvertFrom-Json }
+    if ($code -ne 3) { break }
+    Start-Sleep 3
+  }
+  if (-not $col -or -not $col.ok) {
+    $why = 'no output'; if ($col) { $why = $col.error }
+    Finish 7 ("stats collection failed: " + $why) @{ result = $res; collector = $col }
+  }
+  $teams = @($col.teams)
+  if ($expectedHome -and $teams.Count -ge 2) {
+    try {
+      $teams[0].players = @(Fix-TeamNames $teams[0].players $expectedHome)
+      $teams[1].players = @(Fix-TeamNames $teams[1].players $expectedAway)
+    } catch { $null = $_ }     # name cleanup is best effort: keep the raw names
+  }
+  # leave the game on the main menu so the next run can start at once (post-match menu: last tile = main menu)
+  if (-not $NoReturnToMenu) {
+    try { $null = Send-Keys 'Right,Right,Right,Enter' 2500; Start-Sleep 12 } catch { $null = $_ }
+  }
+  Finish 0 $null @{ result = $res; stats = $teams; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
+} catch {
+  Finish 9 ('unexpected error: ' + $_.Exception.Message) $null
+}

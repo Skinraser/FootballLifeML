@@ -1,0 +1,136 @@
+# NATIVE squad writer (no Cheat Engine): reads/writes the FL27 player table through ReadProcessMemory / WriteProcessMemory.
+# Same layout and field logic as two_clubs.lua (verified there); THIS SCRIPT IS NOT TESTED AGAINST A RUNNING GAME YET (written 2026-11-24,
+# the game was not running).  First use: run with -ReadOnly and compare with two_clubs.lua / the in-game names.
+#
+#   powershell -NoProfile -ExecutionPolicy Bypass -File native_squad.ps1 -SquadJson squad.json [-ReadOnly] [-Log native_squad.log]
+#   (needs an ELEVATED process: the game runs as administrator)
+#
+# squad.json format: see APP_INTEGRATION_CONTRACT.md.  Home -> player ids 186535..186564, away -> 186565..186594 (App Test Clubs 01/02).
+# Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 player table not found | 4 write/verify failed | 5 bad json
+param([string]$SquadJson = '', [switch]$ReadOnly, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186535, [int]$AwayBaseId = 186565)
+$ErrorActionPreference = 'Stop'
+function L($m) { $line = "$(Get-Date -f HH:mm:ss) $m"; Add-Content -Path $Log -Value $line -Encoding UTF8; Write-Output $line }
+
+$isAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) { L 'not elevated'; exit 2 }
+
+$nsCode = @'
+using System; using System.Collections.Generic; using System.Runtime.InteropServices; using System.Text;
+public class NativeSquad {
+  [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(uint acc, bool inh, int pid);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern bool CloseHandle(IntPtr h);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern bool ReadProcessMemory(IntPtr h, IntPtr a, byte[] buf, int n, out IntPtr rd);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern bool WriteProcessMemory(IntPtr h, IntPtr a, byte[] buf, int n, out IntPtr wr);
+  [StructLayout(LayoutKind.Sequential)] struct MBI { public IntPtr Base, AllocBase; public uint AllocProt; public IntPtr Size; public uint State, Prot, Type; }
+  [DllImport("kernel32.dll")] static extern IntPtr VirtualQueryEx(IntPtr h, IntPtr a, out MBI m, IntPtr len);
+
+  const int STRIDE = 380;
+  static readonly int[][] ABIL = new int[][]{ new[]{3,0},new[]{4,0},new[]{4,7},new[]{4,14},new[]{4,21},new[]{8,0},new[]{8,7},new[]{8,14},new[]{8,21},new[]{12,0},new[]{12,7},new[]{12,14},new[]{12,21},new[]{16,0},new[]{16,7},new[]{16,14},new[]{16,21},new[]{20,0},new[]{20,7},new[]{20,14},new[]{20,21},new[]{24,0},new[]{24,7},new[]{24,14},new[]{24,21} };
+  IntPtr h; public long TableLo, TableHi; public string Info = "";
+
+  public bool Open(int pid) { h = OpenProcess(0x0010 | 0x0020 | 0x0008 | 0x0400, false, pid); return h != IntPtr.Zero; }  // VM_READ|VM_WRITE|VM_OPERATION|QUERY_INFORMATION
+  public void Close() { if (h != IntPtr.Zero) CloseHandle(h); h = IntPtr.Zero; }
+  public byte[] Read(long addr, int n) { byte[] b = new byte[n]; IntPtr rd; if (!ReadProcessMemory(h, (IntPtr)addr, b, n, out rd) || (int)rd != n) return null; return b; }
+  public bool Write(long addr, byte[] b) { IntPtr wr; return WriteProcessMemory(h, (IntPtr)addr, b, b.Length, out wr) && (int)wr == b.Length; }
+  uint U32(long a) { var b = Read(a, 4); return b == null ? 0xFFFFFFFF : BitConverter.ToUInt32(b, 0); }
+
+  static bool Printable(byte[] b) { int n = 0; foreach (var c in b) { if (c == 0) break; if (c < 32) return false; n++; } return n >= 2; }
+  public uint RecId(long rec) { uint a = U32(rec + 0x10), b = U32(rec + 0x14); return (a == b && a > 0 && a < 0x1000000) ? a : 0; }
+  public string Str(long addr, int max) { var b = Read(addr, max); if (b == null) return null; int n = 0; while (n < max && b[n] != 0) n++; return Encoding.UTF8.GetString(b, 0, n); }
+  bool RecOk(long rec) { if (RecId(rec) == 0) return false; var nm = Read(rec + 0x18, 0x3D); return nm != null && Printable(nm); }
+
+  // scan writable committed regions for the pair (id,id); validate as a player record
+  public long FindSeed(uint id) {
+    byte[] pat = new byte[8]; BitConverter.GetBytes(id).CopyTo(pat, 0); BitConverter.GetBytes(id).CopyTo(pat, 4);
+    long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + 8];
+    while (VirtualQueryEx(h, (IntPtr)addr, out m, (IntPtr)Marshal.SizeOf(typeof(MBI))) != IntPtr.Zero) {
+      long b0 = (long)m.Base, sz = (long)m.Size; addr = b0 + sz; if (sz <= 0) break;
+      bool writable = (m.Prot & 0x04) != 0 || (m.Prot & 0x08) != 0 || (m.Prot & 0x40) != 0 || (m.Prot & 0x80) != 0;
+      if (m.State != 0x1000 || !writable || (m.Prot & 0x100) != 0) continue;
+      for (long off = 0; off < sz; off += chunk) {
+        int n = (int)Math.Min(chunk + 8, sz - off); IntPtr rd;
+        if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < 8) continue;
+        int lim = (int)rd - 8;
+        unsafe { fixed (byte* p = buf) { for (int i = 0; i <= lim; i += 4) { if (*(uint*)(p + i) == id && *(uint*)(p + i + 4) == id) { long rec = b0 + off + i - 0x10; if (RecOk(rec)) return rec; } } } }
+      }
+    }
+    return 0;
+  }
+
+  // bounds of the id-sorted run of records around seed
+  public bool Bounds(long seed) {
+    long lo = seed, hi = seed; uint prev = RecId(seed);
+    while (true) { long r = lo - STRIDE; if (!RecOk(r)) break; uint id = RecId(r); if (id >= prev) break; lo = r; prev = id; }
+    prev = RecId(seed);
+    while (true) { long r = hi + STRIDE; if (!RecOk(r)) break; uint id = RecId(r); if (id <= prev) break; hi = r; prev = id; }
+    TableLo = lo; TableHi = hi; return true;
+  }
+  public long FindRec(uint id) {
+    long a = 0, b = (TableHi - TableLo) / STRIDE;
+    while (a <= b) { long mid = (a + b) / 2; long rec = TableLo + mid * STRIDE; uint v = RecId(rec); if (v == id) return rec; if (v == 0) return 0; if (v < id) a = mid + 1; else b = mid - 1; }
+    return 0;
+  }
+  public bool Locate(uint knownId) { long s = FindSeed(knownId); if (s == 0) return false; Bounds(s); return true; }
+
+  public string Describe(long rec) { return RecId(rec) + " '" + Str(rec + 0x18, 0x3D) + "' / '" + Str(rec + 0x55, 0x3D) + "' pos " + Pos(rec); }
+  public int Pos(long rec) { return (int)((U32(rec - 0x20 + 4) >> 28) & 0xF); }
+
+  static byte[] Padded(string s, int n) { byte[] r = new byte[n]; var b = Encoding.UTF8.GetBytes(s); int k = Math.Min(b.Length, n - 1); Array.Copy(b, r, k); return r; }
+  // write one player: name/short (UTF-8), position nibble, 25 abilities (7 bits each)
+  public bool WritePlayer(long rec, string name, string shortName, int pos, int[] abil) {
+    bool ok = true;
+    ok &= Write(rec + 0x18, Padded(name, 0x3D));
+    ok &= Write(rec + 0x55, Padded(shortName, 0x3D));
+    ok &= Write(rec + 0x92, Padded(shortName, 0x3D));
+    long D = rec - 0x20;
+    if (abil != null && abil.Length == 25) {
+      for (int i = 0; i < 25; i++) {
+        uint val = (uint)Math.Max(0, Math.Min(127, abil[i]));
+        if (i == 0) { var cur = Read(D + 3, 1); byte nb = (byte)(((cur == null ? 0 : cur[0]) & 0x80) | (int)val); ok &= Write(D + 3, new byte[] { nb }); }
+        else { uint old = U32(D + ABIL[i][0]); uint mask = 0x7Fu << ABIL[i][1]; uint nv = (old & ~mask) | (val << ABIL[i][1]); ok &= Write(D + ABIL[i][0], BitConverter.GetBytes(nv)); }
+      }
+    }
+    uint w = U32(D + 4); w = (w & 0x0FFFFFFF) | ((uint)(pos & 0xF) << 28); ok &= Write(D + 4, BitConverter.GetBytes(w));
+    return ok;
+  }
+  public int[] ReadAbil(long rec) {
+    long D = rec - 0x20; int[] v = new int[25];
+    for (int i = 0; i < 25; i++) { if (i == 0) { var b = Read(D + 3, 1); v[i] = b == null ? -1 : (b[0] & 0x7F); } else { uint w = U32(D + ABIL[i][0]); v[i] = (int)((w >> ABIL[i][1]) & 0x7F); } }
+    return v;
+  }
+}
+'@
+$cp = New-Object System.CodeDom.Compiler.CompilerParameters; $cp.CompilerOptions = '/unsafe'; Add-Type -TypeDefinition $nsCode -CompilerParameters $cp
+
+$g = Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $g) { L 'game not running'; exit 1 }
+$ns = New-Object NativeSquad
+if (-not $ns.Open($g.Id)) { L "OpenProcess failed (pid $($g.Id))"; exit 1 }
+try {
+  $t0 = Get-Date
+  if (-not $ns.Locate([uint32]$HomeBaseId)) { L "player table not found through id $HomeBaseId"; exit 3 }
+  $n = ($ns.TableHi - $ns.TableLo) / 380 + 1
+  L ("player table 0x{0:X}..0x{1:X} ({2} records) found in {3:N1} s" -f $ns.TableLo, $ns.TableHi, $n, ((Get-Date) - $t0).TotalSeconds)
+  $rec = $ns.FindRec([uint32]$HomeBaseId); L ("placeholder 1 before: " + $ns.Describe($rec))
+  if ($ReadOnly -or -not $SquadJson) { L 'read-only: nothing written'; exit 0 }
+
+  $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+  if (-not $sq.home -or -not $sq.away) { L 'squad json needs home and away'; exit 5 }
+  foreach ($side in @(@($sq.home, $HomeBaseId, 'home'), @($sq.away, $AwayBaseId, 'away'))) {
+    $players = @($side[0].players | Select-Object -First 30); $base = $side[1]; $wrote = 0
+    for ($i = 0; $i -lt $players.Count; $i++) {
+      $p = $players[$i]; $abil = [int[]]@($p.abil)
+      if ($abil.Count -ne 25) { L "player $($p.name): abil must have 25 values"; exit 5 }
+      $short = $p.short; if (-not $short) { $short = ([string]$p.name).ToUpperInvariant() }
+      $r = $ns.FindRec([uint32]($base + $i))
+      if ($r -eq 0) { L "placeholder id $($base + $i) not in the table"; exit 4 }
+      if (-not $ns.WritePlayer($r, [string]$p.name, [string]$short, [int]$p.pos, $abil)) { L "write failed for id $($base + $i)"; exit 4 }
+      # verify by reading back
+      $back = $ns.Str($r + 0x18, 0x3D); $ba = $ns.ReadAbil($r)
+      if ($back -ne [string]$p.name -or (($ba -join ',') -ne (($abil | ForEach-Object { [Math]::Min(127, [Math]::Max(0, $_)) }) -join ','))) { L "verify failed for id $($base + $i): '$back'"; exit 4 }
+      $wrote++
+    }
+    L "$($side[2]): wrote and verified $wrote players"
+  }
+  exit 0
+} finally { $ns.Close() }

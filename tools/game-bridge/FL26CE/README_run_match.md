@@ -1,0 +1,35 @@
+﻿# run_match.ps1 - one action for the external app (FL27)
+
+**Full contract (input squad json, output json, exit codes, preconditions): `APP_INTEGRATION_CONTRACT.md`.** This file is the short version.
+
+Call (the script elevates itself with one UAC prompt, or start the app as administrator; start it detached):
+    powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1 [-SquadJson <file>] [-Status <file>] [-Out <file>]
+        [-SquadSpec <lua>] [-SkipSquads] [-NoCollect] [-MatchTimeoutMin 60] [-NoReturnToMenu]
+        [-HomeLeague <regex> -HomeClub <regex> -AwayLeague <regex> -AwayClub <regex> -HomeName <text> -AwayName <text> -ExpectHomeId <id> -ExpectAwayId <id>]
+        [-AtLeagueScreen] [-AtMatchMenu] [-AttachToFinished]
+
+Preconditions: FL27 running (elevated) at the MAIN MENU; Cheat Engine running with fl26_ce_bridge.lua loaded (only for the squad write);
+Sider module fl27result.lua loaded (it is in sider.ini). Do NOT launch it from inside Cheat Engine's os.execute (that blocks CE's bridge;
+use `start "" powershell ...`).
+
+Sequence: Kick Off menu -> write both squads (before team selection) -> select the clubs by reading the highlighted name with OCR
+(default "App Test Clubs 01/02", team ids 71581/71582; any club works with -HomeClub/-AwayClub, then use -SkipSquads and set -Expect*Id)
+-> kick off -> wait for Sider bridge\result.json (reason MatchEnd, newer than kick-off, team ids equal -ExpectHomeId/-ExpectAwayId when known)
+-> collect_match_stats.ps1 (retries while the post-match screen is not ready) -> clean the names against the squad -> back to the main
+menu -> write -Out.
+
+Status file (-Status, default run_match_status.json): {state, message, updated_at, started_at}; states: starting, to_team_selection,
+writing_squads, selecting_teams, kickoff, waiting_match, collecting, done, failed.
+Result file (-Out, default run_match_result.json): see the contract.
+Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 not at main menu | 4 squad write / squad json failed | 5 team selection failed |
+6 no result within the timeout | 7 stats collection failed | 9 unexpected.
+
+New (2026-11-24, untested in game): -NativeWrite (squads without Cheat Engine, native_squad.ps1); set_kits.ps1 (real kits through the Kit Server map).
+Tested offline only: squad json -> Lua spec conversion, name cleanup (names_lib.ps1, 25/26 names matched on the last real result), set_kits logic on a copy.
+
+Test helpers (not for production): -AtLeagueScreen / -AtMatchMenu start from a later screen; -AttachToFinished only runs the collector on a
+match that has already ended; halftime_watch.ps1 presses Enter twice at half time (the user wants no half-time handling in production).
+Squad sources: squad json (app) -> squad_from_json.lua (generated); or -SquadSpec two_clubs_spec_app.lua (generated players Alpha/Beta) or
+two_clubs_spec_real.lua (real Chornomorets/Polissia squads from real_squads.lua; player ids 186535-186564 = club 01, 186565-186594 = club 02).
+Known gaps: avg speed / dribble distance are often unreadable at 1600x900 (reported as 0 with low_confidence_fields); result context ids
+are only filled when the Sider module was loaded before team selection (normal start); kits are borrowed; see the contract section 6.
