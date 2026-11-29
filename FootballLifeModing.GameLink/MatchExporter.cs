@@ -87,6 +87,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
 
         Directory.CreateDirectory(config.ExchangeDir);
         File.WriteAllText(config.NextMatchFile, NextMatchLua(fixtureId, config, plan), new UTF8Encoding(false));
+        RunnerSquad.Write(fixtureId, config, plan);
         using (var tx = db.Connection.BeginTransaction())
         {
             db.Connection.Execute("DELETE FROM game_link_player", transaction: tx);

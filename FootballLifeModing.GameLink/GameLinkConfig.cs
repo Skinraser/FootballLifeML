@@ -13,11 +13,12 @@ public sealed record GameLinkConfig(string GameDir, string SiderDir, string Root
     const string MetaKey = "game_link";
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    /// <summary>Where the career and the Sider module swap files: next_match.lua, and results\.</summary>
+    /// <summary>Where the career, the Sider module and the match runner swap files: next_match.lua, squad.json, and results\.</summary>
     public string ExchangeDir => Path.Combine(SiderDir, "career");
     public string ResultsDir => Path.Combine(ExchangeDir, "results");
     public string ImportedDir => Path.Combine(ResultsDir, "imported");
     public string NextMatchFile => Path.Combine(ExchangeDir, "next_match.lua");
+    public string SquadFile => Path.Combine(ExchangeDir, "squad.json");
     public string TablesDir => Path.Combine(SiderDir, "livecpk", Root, "common", "etc", "pesdb");
 
     public static GameLinkConfig? Load(WorldDb db) =>

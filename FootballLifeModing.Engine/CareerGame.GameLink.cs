@@ -6,7 +6,7 @@ namespace FootballLifeModing.Engine;
 
 /// <summary>A player as the game link exports him: his place in the squad order and his shirt.</summary>
 /// <param name="Role">xi, bench or reserve.</param>
-public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role);
+public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role, int Level);
 
 public sealed record MatchSquad(long ClubId, string Club, string ShortName, IReadOnlyList<MatchSquadPlayer> Players);
 
@@ -47,7 +47,7 @@ public sealed partial class CareerGame
         var ordered = xi.Select(x => (x.Player, Position: x.Slot.Position, Role: "xi"))
             .Concat(side.Bench.Select(b => (Player: b, b.Position, Role: "bench")))
             .Concat(rest.Select(p => (Player: p, p.Position, Role: "reserve")))
-            .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role)).ToList();
+            .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role, x.Player.Level)).ToList();
         var names = _conn.QuerySingle<(string Name, string? Short)>("SELECT name, short_name FROM club WHERE id = @clubId", new { clubId });
         var shortName = string.IsNullOrWhiteSpace(names.Short) ? new string(names.Name.Where(char.IsLetter).Take(3).ToArray()) : names.Short!;
         return new MatchSquad(clubId, names.Name, shortName.ToUpperInvariant(), ordered);
