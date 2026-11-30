@@ -4,7 +4,8 @@
 
 ## A career match (the app)
 
-The app's export writes `<FL folder>\SiderAddons\career\squad.json`. Then:
+In the app: on **FL26** give the game folder and press **Use the match runner** (no game files are changed), then on match day press
+**Play match**. By hand: the app's export writes `<FL folder>\SiderAddons\career\squad.json`. Then:
 
     powershell -NoProfile -ExecutionPolicy Bypass -File play_career_match.ps1 -Squad <FL folder>\SiderAddons\career\squad.json
 

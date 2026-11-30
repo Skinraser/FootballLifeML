@@ -8,7 +8,7 @@ using FootballLifeModing.GameLink;
 
 namespace FootballLifeModing.Tests;
 
-public class CareerTests
+public partial class CareerTests
 {
     static readonly int[] SquadPositions = [0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 10, 9, 12, 12, 11];
 

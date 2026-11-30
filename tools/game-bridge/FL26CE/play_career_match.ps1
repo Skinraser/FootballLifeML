@@ -7,14 +7,21 @@ $ErrorActionPreference = 'Stop'
 
 $Squad = (Resolve-Path $Squad).Path
 $out = Join-Path (Split-Path $Squad) 'run_result.json'
-if (Test-Path $out) { Remove-Item $out }
+$status = Join-Path (Split-Path $Squad) 'run_status.json'    # the app reads this while the match is on
+foreach ($f in $out, $status) { if (Test-Path $f) { Remove-Item $f } }
 
-$a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RunnerDir 'run_match.ps1'), '-SquadJson', $Squad, '-Out', $out, '-MatchTimeoutMin', $MatchTimeoutMin)
+$a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RunnerDir 'run_match.ps1'), '-SquadJson', $Squad, '-Out', $out, '-Status', $status,
+       '-MatchTimeoutMin', $MatchTimeoutMin)
 if ($NativeWrite) { $a += '-NativeWrite' }
 & powershell $a
 $code = $LASTEXITCODE
 
 # 7 = full time reached but the stats were not read: the score is still delivered
-if (($code -ne 0 -and $code -ne 7) -or -not (Test-Path $out)) { "the match run failed (exit $code); nothing delivered"; if ($code) { exit $code }; exit 1 }
+if (($code -ne 0 -and $code -ne 7) -or -not (Test-Path $out)) {
+  $why = 'it wrote no result (was the administrator prompt declined?)'
+  if (Test-Path $out) { $why = (Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json).error }
+  "the match run failed (exit $code): $why; nothing delivered"
+  if ($code) { exit $code }; exit 1
+}
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deliver_result.ps1') -Result $out -Squad $Squad
 exit $LASTEXITCODE

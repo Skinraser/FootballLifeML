@@ -15,7 +15,7 @@ static class GameLinkEndpoints
     {
         var g = api.MapGroup("/career/gamelink");
 
-        g.MapGet("", (World w, ResultWatcher watcher) => w.Read(db => Status(db, watcher)));
+        g.MapGet("", (World w, ResultWatcher watcher, MatchRunner runner) => w.Read(db => Status(db, watcher, runner)));
 
         g.MapPost("/install", async (World w, InstallRequest r) =>
         {
@@ -29,14 +29,38 @@ static class GameLinkEndpoints
             catch (BuildException e) { throw new InvalidOperationException(e.Message); }
         });
 
+        g.MapPost("/install-runner", async (World w, MatchRunner runner, RunnerInstallRequest r) =>
+        {
+            if (string.IsNullOrWhiteSpace(r.GameDir)) throw new ArgumentException("give the game folder (the one with SiderAddons)");
+            runner.EnsureIdle();
+            var report = await w.Run(db => RunnerInstaller.Install(db, r.GameDir.Trim(), r.RunnerDir, r.Script));
+            return new { log = report.Log, warnings = report.Warnings };
+        });
+
         g.MapPost("/forget", (World w) => w.Run(db => { GameLinkConfig.Forget(db); return true; }));
 
-        g.MapPost("/export/{fixtureId:long}", (World w, long fixtureId) => w.Run(db => new MatchExporter(db).Export(fixtureId)));
+        // an export while a match is on would change which players its result stands for
+        g.MapPost("/export/{fixtureId:long}", (World w, MatchRunner runner, long fixtureId) => w.Run(db =>
+        {
+            runner.EnsureIdle();
+            return new MatchExporter(db).Export(fixtureId);
+        }));
+
+        // exports the match and has the runner play it; the result comes in like any other
+        g.MapPost("/play/{fixtureId:long}", (World w, MatchRunner runner, long fixtureId) => w.Run(db =>
+        {
+            runner.EnsureIdle();
+            var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
+            if (config.Runner == null) throw new InvalidOperationException("the link isn't set up for the match runner");
+            var report = new MatchExporter(db).Export(fixtureId);
+            runner.Start(config, fixtureId);
+            return report;
+        }));
 
         g.MapPost("/import", async (World w, ResultWatcher watcher) => await watcher.Scan(force: true));
     }
 
-    static object Status(WorldDb db, ResultWatcher watcher)
+    static object Status(WorldDb db, ResultWatcher watcher, MatchRunner runner)
     {
         var config = GameLinkConfig.Load(db);
         var last = db.GetMeta("game_link_last_export")?.Split('|');
@@ -48,8 +72,9 @@ static class GameLinkEndpoints
             config = config == null ? null : new
             {
                 config.GameDir, config.SiderDir, config.TablesDir, config.ExchangeDir, config.ResultsDir, config.HomeTeam, config.AwayTeam,
-                slotSize = config.HomePlayers.Count, config.InstalledAt,
+                slotSize = config.HomePlayers.Count, config.InstalledAt, runnerDir = config.Runner?.RunnerDir,
             },
+            play = runner.Current(),
             lastExport = last is [var fixture, var at] ? new { fixtureId = long.Parse(fixture), at, players = exported } : null,
             waiting,
             recent = watcher.Recent,
@@ -112,3 +137,4 @@ public sealed class ResultWatcher(World world) : BackgroundService
 }
 
 public sealed record InstallRequest(string GameDir, string TablesDir);
+public sealed record RunnerInstallRequest(string GameDir, string? RunnerDir, string? Script);

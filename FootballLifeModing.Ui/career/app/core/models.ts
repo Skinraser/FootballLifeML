@@ -207,10 +207,24 @@ export interface GameLinkStatus {
   config: {
     gameDir: string; siderDir: string; tablesDir: string; exchangeDir: string; resultsDir: string;
     homeTeam: number; awayTeam: number; slotSize: number; installedAt: string;
+    /** Set when matches are played through the match runner. */
+    runnerDir: string | null;
   } | null;
   lastExport: { fixtureId: number; at: string; players: number } | null;
   waiting: string[];
   recent: ImportOutcome[];
+  play: PlayState;
+}
+
+/** The match the runner is playing, or the last one it played. */
+export interface PlayState {
+  running: boolean;
+  fixtureId: number | null;
+  stage: string | null;
+  message: string | null;
+  exitCode: number | null;
+  startedAt: string | null;
+  output: string[];
 }
 
 export interface ImportOutcome { file: string; imported: boolean; message: string; fixtureId: number | null }

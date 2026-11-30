@@ -50,6 +50,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
         var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
         var game = new CareerGame(db);
         var plan = game.MatchSquads(fixtureId);
+        if (config.Runner != null) return ForRunner(fixtureId, config, plan);
         var teams = PesDb.Load(config.TablesDir, "Team");
         var players = PesDb.Load(config.TablesDir, "Player");
         var warnings = new List<string>();
@@ -88,6 +89,35 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
         Directory.CreateDirectory(config.ExchangeDir);
         File.WriteAllText(config.NextMatchFile, NextMatchLua(fixtureId, config, plan), new UTF8Encoding(false));
         RunnerSquad.Write(fixtureId, config, plan);
+        Remember(fixtureId, map);
+        return new Report(fixtureId, home, away, config.NextMatchFile, warnings);
+    }
+
+    /// <summary>The match runner's export: the squad file alone, and nothing into the game's files.</summary>
+    Report ForRunner(long fixtureId, GameLinkConfig config, MatchPlan plan)
+    {
+        var warnings = new List<string> { "Abilities are a stand-in from each player's level, and the game picks its own starting eleven" };
+        var map = new List<(uint Game, long Player, long Club)>();
+        Side Fill(MatchSquad squad, uint gameTeam, List<uint> slots)
+        {
+            var shown = squad.Players.Take(Math.Min(RunnerSquad.SideSize, slots.Count)).ToList();
+            if (squad.Players.Count > shown.Count) warnings.Add($"{squad.Club}: {squad.Players.Count - shown.Count} players left out (the runner takes {shown.Count})");
+            if (shown.Count(p => p.Position == "GK") < 2) warnings.Add($"{squad.Club}: fewer than two goalkeepers");
+            map.AddRange(shown.Select((p, i) => (slots[i], p.PlayerId, squad.ClubId)));
+            return new Side(squad.Club, gameTeam, shown.Count, shown.Take(11).Select(p => p.Name).ToList());
+        }
+
+        var home = Fill(plan.Home, config.HomeTeam, config.HomePlayers);
+        var away = Fill(plan.Away, config.AwayTeam, config.AwayPlayers);
+        Directory.CreateDirectory(config.ExchangeDir);
+        var file = RunnerSquad.Write(fixtureId, config, plan);
+        Remember(fixtureId, map);
+        return new Report(fixtureId, home, away, file, warnings);
+    }
+
+    /// <summary>Which of our players each game id stands for, so the result can be read back.</summary>
+    void Remember(long fixtureId, List<(uint Game, long Player, long Club)> map)
+    {
         using (var tx = db.Connection.BeginTransaction())
         {
             db.Connection.Execute("DELETE FROM game_link_player", transaction: tx);
@@ -96,7 +126,6 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
             tx.Commit();
         }
         db.SetMeta("game_link_last_export", $"{fixtureId}|{DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-        return new Report(fixtureId, home, away, config.NextMatchFile, warnings);
     }
 
     /// <summary>The Lua table the Sider module loads with dofile (see fl26career.lua).</summary>

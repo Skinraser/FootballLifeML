@@ -1,0 +1,84 @@
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
+using FootballLifeModing.GameLink;
+
+namespace FootballLifeModing.Tests;
+
+public partial class CareerTests
+{
+    // stands in for run_match.ps1: no game, but the same files in and out. A fail.txt beside it makes the run fail.
+    const string StubRunMatch = """
+        param([string]$SquadJson, [string]$Out, [string]$Status, [int]$MatchTimeoutMin, [switch]$NativeWrite)
+        if (Test-Path "$PSScriptRoot\fail.txt") { exit 5 }
+        $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+        '{"state":"done","message":"match finished"}' | Set-Content $Status -Encoding UTF8
+        $sides = foreach ($side in $sq.home, $sq.away) {
+            @{ name = $side.name; players = @(@{ player_id = $side.players[0].id; is_substitute = $false; minutes = 90; goals = 0; assists = 0 },
+                                              @{ player_id = $side.players[10].id; is_substitute = $false; minutes = 90; goals = 1; assists = 0 }) }
+        }
+        @{ ok = $true; exit_code = 0; error = $null; finished_at = (Get-Date).ToString('o'); home_club = $sq.home.name; away_club = $sq.away.name
+           result = @{ stats = @{ home_score = 1; away_score = 1; clock_minutes = 90; period = 3; pk_home_score = 0; pk_away_score = 0 } }
+           stats = @($sides) } | ConvertTo-Json -Depth 8 | Set-Content $Out -Encoding UTF8
+        exit 0
+        """;
+
+    static async Task<MatchRunner.State> Ended(MatchRunner runner)
+    {
+        for (var i = 0; i < 600 && runner.Running; i++) await Task.Delay(100);
+        Assert.False(runner.Running, "the runner script didn't end");
+        return runner.Current();
+    }
+
+    [Fact]
+    public async Task The_match_runner_plays_an_export_and_its_result_comes_back()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        var (tmp, db, clubs) = League();
+        using (tmp)
+        using (db)
+        {
+            var (gameDir, tables) = FakeGame(tmp);
+            var runnerDir = Path.Combine(gameDir, "runner");
+            Directory.CreateDirectory(runnerDir);
+            File.WriteAllText(Path.Combine(runnerDir, "run_match.ps1"), StubRunMatch);
+            var teams = File.ReadAllBytes(Directory.GetFiles(tables, "Team.bin")[0]);
+            var ini = File.ReadAllText(Path.Combine(gameDir, "SiderAddons", "sider.ini"));
+
+            var config = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
+            Assert.Equal((71581u, 71582u), (config.HomeTeam, config.AwayTeam));
+            Assert.Equal((186535u, 186565u, 30), (config.HomePlayers[0], config.AwayPlayers[0], config.AwayPlayers.Count));
+            Assert.Equal(config.Runner, GameLinkConfig.Load(db)!.Runner);
+
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[2], season: 2026, seed: 5);
+            for (var i = 0; i < 60 && game.Continue().Stopped != "match"; i++) { }
+            var fixture = game.Fixtures(clubs[2]).First(f => f.HomeGoals == null);
+            var export = new MatchExporter(db).Export(fixture.Id);
+            Assert.Equal(config.SquadFile, export.NextMatchFile);
+            Assert.False(File.Exists(config.NextMatchFile));
+            Assert.Equal(teams, File.ReadAllBytes(Directory.GetFiles(tables, "Team.bin")[0]));
+            Assert.Equal(ini, File.ReadAllText(Path.Combine(gameDir, "SiderAddons", "sider.ini")));
+
+            var runner = new MatchRunner();
+            File.WriteAllText(Path.Combine(runnerDir, "fail.txt"), "");
+            runner.Start(config, fixture.Id);
+            var failed = await Ended(runner);
+            Assert.Equal(5, failed.ExitCode);
+            Assert.Contains(failed.Output, l => l.Contains("nothing delivered"));
+            Assert.Empty(Directory.GetFiles(config.ResultsDir, "*.json"));
+
+            File.Delete(Path.Combine(runnerDir, "fail.txt"));
+            runner.Start(config, fixture.Id);
+            Assert.Throws<InvalidOperationException>(() => runner.Start(config, fixture.Id));
+            var done = await Ended(runner);
+            Assert.True(done.ExitCode == 0, string.Join('\n', done.Output));
+            Assert.Equal("done", done.Stage);
+
+            var outcome = Assert.Single(new ResultImporter(db).ImportAll());
+            Assert.True(outcome.Imported, outcome.Message);
+            var match = game.Match(fixture.Id);
+            Assert.Equal((1, 1, "fl26-detail"), (match.Fixture.HomeGoals!.Value, match.Fixture.AwayGoals!.Value, match.Fixture.PlayedBy!));
+            Assert.Equal((4, 2), (match.Players.Count, match.Players.Sum(p => p.Goals)));
+        }
+    }
+}

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
@@ -13,6 +13,13 @@ const STEPS = [
   { k: 'Play', sub: 'play it in the game, or here' },
   { k: 'Result', sub: 'the score comes back' },
 ];
+
+/** The match runner's steps, in words. */
+const STAGES: Record<string, string> = {
+  starting: 'Starting', to_team_selection: 'Opening Kick Off', writing_squads: 'Writing the squads', selecting_teams: 'Selecting the teams',
+  kickoff: 'Kicking off', waiting_match: 'Play your match', collecting: 'Reading the stats', done: 'Handing the result over',
+  failed: 'The run failed',
+};
 
 /**
  * Match day: the one screen for a match of yours that has not been played — the side you are
@@ -112,8 +119,13 @@ const STEPS = [
                     <div class="box"><span class="k tiny">Slot B · away</span><b>{{ m.fixture.away }}</b>
                       <small class="mono">team {{ link()?.config?.awayTeam }}</small></div>
                   </div>
-                  <p class="muted">Both squads are written into the two slot clubs the app keeps in the game. The game's own files
-                    are not touched — it is all in the app's livecpk root.</p>
+                  @if (runner()) {
+                    <p class="muted">Both squads go to the match runner, which writes them into the game's two test clubs when the
+                      match starts. <b>Play match</b> on the next step exports them too.</p>
+                  } @else {
+                    <p class="muted">Both squads are written into the two slot clubs the app keeps in the game. The game's own files
+                      are not touched — it is all in the app's livecpk root.</p>
+                  }
                   <div class="acts">
                     <button class="primary" (click)="exportMatch(m)" [disabled]="busy()">Export to FL26</button>
                     <button class="ghost" (click)="step.set(2)">Already exported</button>
@@ -140,13 +152,24 @@ const STEPS = [
               @case (2) {
                 <h2 class="h big">Play it</h2>
                 <div class="ways">
-                  <div class="box way">
-                    <span class="k tiny">In FL26</span>
-                    <b>Career Home v Career Away</b>
-                    <small>Start the game and play the two slot clubs in Kick Off. The result comes back by itself when the
-                      Sider module writes it.</small>
-                    <button class="ghost" (click)="checkResult()" [disabled]="busy() || !link()?.installed">Check for the result</button>
-                  </div>
+                  @if (runner()) {
+                    <div class="box way">
+                      <span class="k tiny">In FL26</span>
+                      <b>Play match</b>
+                      <small>Have the game at its main menu and Cheat Engine running, say Yes to the administrator prompt, and
+                        leave the keyboard alone until kick-off and after full time.</small>
+                      <button class="primary" (click)="play(m)" [disabled]="busy() || !today() || link()?.play?.running">
+                        {{ link()?.play?.running ? 'Match in progress' : today() ? 'Play match' : 'Only on match day' }}</button>
+                    </div>
+                  } @else {
+                    <div class="box way">
+                      <span class="k tiny">In FL26</span>
+                      <b>Career Home v Career Away</b>
+                      <small>Start the game and play the two slot clubs in Kick Off. The result comes back by itself when the
+                        Sider module writes it.</small>
+                      <button class="ghost" (click)="checkResult()" [disabled]="busy() || !link()?.installed">Check for the result</button>
+                    </div>
+                  }
                   <div class="box way">
                     <span class="k tiny">Here</span>
                     <b>The match engine</b>
@@ -155,6 +178,14 @@ const STEPS = [
                             [disabled]="!today()">{{ today() ? 'Watch it here' : 'Only on match day' }}</button>
                   </div>
                 </div>
+                @if (playing(m); as p) {
+                  <div class="box" [class.done-box]="p.exitCode === 0">
+                    <b>{{ p.running ? stageName(p.stage) : p.exitCode === 0 ? 'The result was delivered' : 'The match run did not finish' }}</b>
+                    @if (p.message) { <small>{{ p.message }}</small> }
+                    @for (line of p.output; track $index) { <small class="mono">{{ line }}</small> }
+                    @if (!p.running) { <button class="ghost" (click)="checkResult()" [disabled]="busy()">Check for the result</button> }
+                  </div>
+                }
                 <div class="acts"><button class="ghost" (click)="step.set(3)">Enter the score instead</button></div>
                 @if (waiting().length) {
                   <div class="box done-box"><b>Waiting in the results folder</b><small>{{ waiting().join(', ') }}</small></div>
@@ -298,8 +329,10 @@ const STEPS = [
     @media (max-width: 1500px) { .row { grid-template-columns: minmax(0, 1fr) 420px; } }
   `,
 })
-export class MatchDayPage extends CareerPage {
+export class MatchDayPage extends CareerPage implements OnDestroy {
   private readonly router = inject(Router);
+  private watching: ReturnType<typeof setTimeout> | null = null;
+  private closed = false;
   protected override readonly hints = 'X Export · B Fixtures';
   protected readonly steps = STEPS;
 
@@ -327,6 +360,40 @@ export class MatchDayPage extends CareerPage {
     // the step opens where the match actually is
     if (match.fixture.homeGoals !== null) this.step.set(3);
     else if (link.lastExport?.fixtureId === id) this.step.set(2);
+    if (link.play.running) this.watch();
+  }
+
+  override ngOnDestroy() {
+    if (this.watching !== null) clearTimeout(this.watching);
+    this.watching = null;
+    this.closed = true;
+    super.ngOnDestroy();
+  }
+
+  /** Reads how the match is going while the runner plays it, and takes the result in when it ends. */
+  private watch() {
+    if (this.watching !== null) clearTimeout(this.watching);
+    this.watching = setTimeout(() => void this.notify.guard(async () => {
+      const link = await this.api.gameLink();
+      if (this.closed) return;
+      this.link.set(link);
+      if (link.play.running) return this.watch();
+      if (link.play.exitCode !== 0) return;
+      // the app may have read the file in by itself already: either way the match is looked at again
+      await this.api.importResults();
+      await this.state.changed();
+      await this.load();
+    }), 2000);
+  }
+
+  protected async play(m: MatchView) {
+    this.busy.set(true);
+    await this.notify.guard(async () => {
+      this.exported.set(await this.api.playMatch(m.fixture.id));
+      this.link.set(await this.api.gameLink());
+      this.watch();
+    });
+    this.busy.set(false);
   }
 
   protected where(m: MatchView): string {
@@ -354,6 +421,19 @@ export class MatchDayPage extends CareerPage {
   });
 
   protected readonly waiting = computed(() => this.link()?.waiting ?? []);
+
+  /** Whether your matches are played through the match runner. */
+  protected readonly runner = computed(() => !!this.link()?.config?.runnerDir);
+
+  /** The runner's progress on this match, if it has been asked to play it. */
+  protected playing(m: MatchView) {
+    const p = this.link()?.play;
+    return p && p.fixtureId === m.fixture.id ? p : null;
+  }
+
+  protected stageName(stage: string | null) {
+    return STAGES[stage ?? ''] ?? 'Starting the match runner';
+  }
 
   /** Your bench, as the tactics screen has it named. */
   protected readonly bench = computed(() =>
