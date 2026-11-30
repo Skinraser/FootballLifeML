@@ -28,10 +28,14 @@ public static class RunnerSquad
         object Side(MatchSquad squad, List<uint> slots) => new
         {
             name = squad.Club,
-            players = squad.Players.Take(Math.Min(SideSize, slots.Count)).Select((p, i) =>
+            // a slot left unwritten keeps whoever the game had in it, so a short squad is filled
+            // out with men too weak to be picked
+            players = Enumerable.Range(0, Math.Min(SideSize, slots.Count)).Select(i =>
             {
-                var position = Array.IndexOf(Positions.Names, p.Position);
-                return new { id = slots[i], name = p.Name, @short = ShortName(p.Name), pos = position, abil = Abilities(position, p.Level) };
+                var p = i < squad.Players.Count ? squad.Players[i] : null;
+                var name = p?.Name ?? "Reserve";
+                var position = p == null ? Positions.CMF : Array.IndexOf(Positions.Names, p.Position);
+                return new { id = slots[i], name, @short = ShortName(name), pos = position, abil = Abilities(position, p?.Level ?? Unused) };
             }).ToList(),
         };
 

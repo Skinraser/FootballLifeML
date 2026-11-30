@@ -672,7 +672,8 @@ public partial class CareerTests
                 Assert.Equal(config.ResultsDir, root.GetProperty("results_dir").GetString());
                 Assert.Equal(101u, root.GetProperty("home_team").GetUInt32());
                 var home = root.GetProperty("home").GetProperty("players").EnumerateArray().ToList();
-                Assert.InRange(home.Count, 11, RunnerSquad.SideSize);
+                // every slot is written, whatever the size of the squad
+                Assert.Equal(RunnerSquad.SideSize, home.Count);
                 Assert.Equal(config.HomePlayers[0], home[0].GetProperty("id").GetUInt32());
                 Assert.Equal(0, home[0].GetProperty("pos").GetInt32());
                 Assert.All(home, p => Assert.Equal(25, p.GetProperty("abil").GetArrayLength()));
