@@ -96,14 +96,15 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
     /// <summary>The match runner's export: the squad file alone, and nothing into the game's files.</summary>
     Report ForRunner(long fixtureId, GameLinkConfig config, MatchPlan plan)
     {
-        var warnings = new List<string> { "Abilities are a stand-in from each player's level, and the game picks its own starting eleven" };
+        var warnings = new List<string> { "Abilities are a stand-in from each player's level, and your eleven play in the game's own 3-5-2" };
         var map = new List<(uint Game, long Player, long Club)>();
         Side Fill(MatchSquad squad, uint gameTeam, List<uint> slots)
         {
             var shown = squad.Players.Take(Math.Min(RunnerSquad.SideSize, slots.Count)).ToList();
             if (squad.Players.Count > shown.Count) warnings.Add($"{squad.Club}: {squad.Players.Count - shown.Count} players left out (the runner takes {shown.Count})");
             if (shown.Count(p => p.Position == "GK") < 2) warnings.Add($"{squad.Club}: fewer than two goalkeepers");
-            map.AddRange(shown.Select((p, i) => (slots[i], p.PlayerId, squad.ClubId)));
+            map.AddRange(RunnerSquad.Arrange(squad, Math.Min(RunnerSquad.SideSize, slots.Count))
+                .Select((p, i) => (Slot: i, Man: p)).Where(x => x.Man != null).Select(x => (slots[x.Slot], x.Man!.PlayerId, squad.ClubId)));
             return new Side(squad.Club, gameTeam, shown.Count, shown.Take(11).Select(p => p.Name).ToList());
         }
 

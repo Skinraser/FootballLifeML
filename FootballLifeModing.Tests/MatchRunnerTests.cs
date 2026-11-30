@@ -1,5 +1,7 @@
+using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Engine;
+using FootballLifeModing.Engine.Sim;
 using FootballLifeModing.GameLink;
 
 namespace FootballLifeModing.Tests;
@@ -58,6 +60,27 @@ public partial class CareerTests
             Assert.False(File.Exists(config.NextMatchFile));
             Assert.Equal(teams, File.ReadAllBytes(Directory.GetFiles(tables, "Team.bin")[0]));
             Assert.Equal(ini, File.ReadAllText(Path.Combine(gameDir, "SiderAddons", "sider.ini")));
+
+            // our eleven are in the slots the game starts, the keeper in its keeper's, and each id stands for the man in its slot
+            var plan = game.MatchSquads(fixture.Id);
+            using (var squad = System.Text.Json.JsonDocument.Parse(File.ReadAllText(config.SquadFile)))
+            {
+                var home = squad.RootElement.GetProperty("home").GetProperty("players").EnumerateArray().ToList();
+                string Name(int slot) => home[slot].GetProperty("name").GetString()!;
+                int[] starting = [0, 13, 5, 10, 23, 19, 9, 24, 27, 14, 11];
+                Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
+                Assert.Equal(plan.Home.Players[0].Name, Name(0));
+                foreach (var slot in starting)
+                {
+                    var id = home[slot].GetProperty("id").GetUInt32();
+                    Assert.Equal(config.HomePlayers[slot], id);
+                    var ours = db.Connection.ExecuteScalar<long>("SELECT player_id FROM game_link_player WHERE game_player_id = @id", new { id = (long)id });
+                    Assert.Equal(plan.Home.Players.Single(p => p.Name == Name(slot)).PlayerId, ours);
+                }
+                // the nearest places: nobody up front is moved into the back three while a defender plays further on
+                var back = new[] { 13, 5, 10 }.Select(s => home[s].GetProperty("pos").GetInt32()).ToList();
+                Assert.All(back, p => Assert.InRange(p, Positions.CB, Positions.RB));
+            }
 
             var runner = new MatchRunner();
             File.WriteAllText(Path.Combine(runnerDir, "fail.txt"), "");

@@ -18,7 +18,8 @@ main menu already, with Cheat Engine running.
 It then runs `run_match.ps1` (`-RunnerDir`, the game folder's copy) with that file and `deliver_result.ps1` writes
 `career\results\<fixture>.json`, which the app imports by itself. Player ids are the app's slot ids all the way through. If the stats
 can't be read, the score alone is delivered. Not delivered: cards, injuries, ratings, goal minutes; substitution minutes are estimated.
-The app's match length, extra time and penalty rules aren't applied by the runner, and the game picks its own starting XI.
+The app's match length, extra time and penalty rules aren't applied by the runner. The game starts fixed slots of the test clubs in
+its own 3-5-2, so the export puts your eleven into those slots (`RunnerSquad.Arrange`; not yet seen in a match).
 Run once in the game (2026-11-30, by hand, not from the app): start to full time worked and the score was delivered; reading the
 player stats failed part way (the highlighted row was lost). Crests have not been tried in the game.
 

@@ -36,7 +36,7 @@ public static class RunnerInstaller
         config.Save(db);
         return new Report(config,
             [$"Matches are played by {config.Runner!.Script} with {runnerDir}", $"Results come back to {config.ResultsDir}", "No game files were changed"],
-            ["Abilities are a stand-in from each player's level, and the game picks its own starting eleven",
+            ["Abilities are a stand-in from each player's level, and your eleven play in the game's own 3-5-2",
              "The competition's match length, extra time and penalties aren't set in the game"]);
     }
 
