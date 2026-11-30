@@ -42,7 +42,8 @@ public sealed class MatchRunner
         {
             UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
         };
-        foreach (var a in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", runner.Script, "-Squad", config.SquadFile, "-RunnerDir", runner.RunnerDir })
+        foreach (var a in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", runner.Script, "-Squad", config.SquadFile, "-RunnerDir", runner.RunnerDir,
+                     "-GameDir", config.GameDir })
             info.ArgumentList.Add(a);
 
         lock (_lock)

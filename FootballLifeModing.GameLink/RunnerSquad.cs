@@ -23,11 +23,13 @@ public static class RunnerSquad
 
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
-    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan)
+    /// <param name="crestOf">A club's crest picture (a png), when there is one, for the runner to put on its slot.</param>
+    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan, Func<long, string?>? crestOf = null)
     {
         object Side(MatchSquad squad, List<uint> slots) => new
         {
             name = squad.Club,
+            crest = crestOf?.Invoke(squad.ClubId),
             // a slot left unwritten keeps whoever the game had in it, so a short squad is filled
             // out with men too weak to be picked
             players = Enumerable.Range(0, Math.Min(SideSize, slots.Count)).Select(i =>

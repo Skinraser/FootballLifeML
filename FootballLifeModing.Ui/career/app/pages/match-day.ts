@@ -16,7 +16,7 @@ const STEPS = [
 
 /** The match runner's steps, in words. */
 const STAGES: Record<string, string> = {
-  starting: 'Starting', to_team_selection: 'Opening Kick Off', writing_squads: 'Writing the squads', selecting_teams: 'Selecting the teams',
+  launching: 'Starting the game', opening_menu: 'Getting to Kick Off', starting: 'Starting', to_team_selection: 'Opening Kick Off', writing_squads: 'Writing the squads', selecting_teams: 'Selecting the teams',
   kickoff: 'Kicking off', waiting_match: 'Play your match', collecting: 'Reading the stats', done: 'Handing the result over',
   failed: 'The run failed',
 };
@@ -156,8 +156,8 @@ const STAGES: Record<string, string> = {
                     <div class="box way">
                       <span class="k tiny">In FL26</span>
                       <b>Play match</b>
-                      <small>Have the game at its main menu and Cheat Engine running, say Yes to the administrator prompt, and
-                        leave the keyboard alone until kick-off and after full time.</small>
+                      <small>Starts the game if it is closed and sets the match up. Say Yes to the administrator prompt, then leave
+                        the keyboard and pad alone until kick-off, and again after full time.</small>
                       <button class="primary" (click)="play(m)" [disabled]="busy() || !today() || link()?.play?.running">
                         {{ link()?.play?.running ? 'Match in progress' : today() ? 'Play match' : 'Only on match day' }}</button>
                     </div>

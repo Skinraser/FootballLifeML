@@ -4,16 +4,23 @@
 
 ## A career match (the app)
 
-In the app: on **FL26** give the game folder and press **Use the match runner** (no game files are changed), then on match day press
-**Play match**. By hand: the app's export writes `<FL folder>\SiderAddons\career\squad.json`. Then:
+In the app: on **FL26** give the game folder and press **Use the match runner**, then on match day press **Play match**. By hand:
+the app's export writes `<FL folder>\SiderAddons\career\squad.json`. Then:
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File play_career_match.ps1 -Squad <FL folder>\SiderAddons\career\squad.json
+    powershell -NoProfile -ExecutionPolicy Bypass -File play_career_match.ps1 -Squad <FL folder>\SiderAddons\career\squad.json -GameDir <FL folder>
 
-It runs `run_match.ps1` (`-RunnerDir`, the game folder's copy) with that file and `deliver_result.ps1` writes
+With `-GameDir` (the app passes it) and one administrator prompt, `launch_game.ps1` first checks that the world `_FL26AppWorld` is
+active, gives the slot clubs the crests and kits of the two clubs when the game is closed (the crest pngs go into that world's files,
+the kits into the Kit Server's `map.txt`), starts Sider and the game, and presses through to team selection. The squads are written
+through Cheat Engine if its bridge is running, otherwise directly (`native_squad.ps1`). Without `-GameDir` the game must be at its
+main menu already, with Cheat Engine running.
+
+It then runs `run_match.ps1` (`-RunnerDir`, the game folder's copy) with that file and `deliver_result.ps1` writes
 `career\results\<fixture>.json`, which the app imports by itself. Player ids are the app's slot ids all the way through. If the stats
 can't be read, the score alone is delivered. Not delivered: cards, injuries, ratings, goal minutes; substitution minutes are estimated.
 The app's match length, extra time and penalty rules aren't applied by the runner, and the game picks its own starting XI.
-Tested offline only (no match played through it yet).
+Run once in the game (2026-11-30, by hand, not from the app): start to full time worked and the score was delivered; reading the
+player stats failed part way (the highlighted row was lost). Crests have not been tried in the game.
 
 Call (the script elevates itself with one UAC prompt, or start the app as administrator; start it detached):
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1 [-SquadJson <file>] [-Status <file>] [-Out <file>]

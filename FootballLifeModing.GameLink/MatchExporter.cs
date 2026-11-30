@@ -38,7 +38,7 @@ public sealed class NamesOnlyWriter : IPlayerRecordWriter
 /// in order: the XI first, then the bench, then the rest), the next-match file the Sider module
 /// reads, and the map from slot player ids back to ours for the result.
 /// </summary>
-public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null)
+public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null, Func<long, string?>? crestOf = null)
 {
     readonly IPlayerRecordWriter _writer = writer ?? new NamesOnlyWriter();
 
@@ -88,7 +88,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
 
         Directory.CreateDirectory(config.ExchangeDir);
         File.WriteAllText(config.NextMatchFile, NextMatchLua(fixtureId, config, plan), new UTF8Encoding(false));
-        RunnerSquad.Write(fixtureId, config, plan);
+        RunnerSquad.Write(fixtureId, config, plan, crestOf);
         Remember(fixtureId, map);
         return new Report(fixtureId, home, away, config.NextMatchFile, warnings);
     }
@@ -110,7 +110,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
         var home = Fill(plan.Home, config.HomeTeam, config.HomePlayers);
         var away = Fill(plan.Away, config.AwayTeam, config.AwayPlayers);
         Directory.CreateDirectory(config.ExchangeDir);
-        var file = RunnerSquad.Write(fixtureId, config, plan);
+        var file = RunnerSquad.Write(fixtureId, config, plan, crestOf);
         Remember(fixtureId, map);
         return new Report(fixtureId, home, away, file, warnings);
     }

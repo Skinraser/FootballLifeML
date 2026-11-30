@@ -1,0 +1,138 @@
+# Brings FL27 from closed (or its title screen, or its main menu) to Kick Off's team selection, for run_match.ps1 -AtLeagueScreen.
+#   powershell -NoProfile -ExecutionPolicy Bypass -File launch_game.ps1 -GameDir <FL27 folder> [-Squad squad.json] [-Status status.json]
+# Needs an elevated process (the game runs as administrator), except with -CheckOnly. With the game closed, the two slot clubs
+# are first given the crests and kits of the squad file's clubs. UI: 1600x900, Russian.
+# Exit codes: 0 at team selection | 1 the game didn't start | 2 not elevated | 3 team selection not reached | 4 the app's world is not active
+param([Parameter(Mandatory)][string]$GameDir, [string]$Squad = '', [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [string]$Status = '',
+      [string]$OcrLib = '', [int]$LoadTimeoutSec = 300, [int]$PauseMs = 2000,
+      [switch]$CheckOnly,
+      [switch]$NavigateOnly)    # only the screens, for a game already in front of you (and for tests)
+$ErrorActionPreference = 'Stop'
+$world = '_FL26AppWorld'
+$process = 'FL_2027'
+if (-not $OcrLib) { $OcrLib = "$RunnerDir\..\FL26Reader\ocr_lib.ps1" }
+
+function Set-State($s, $m) {
+  if ($Status) { ([ordered]@{ state = $s; message = $m; updated_at = (Get-Date).ToString('o') } | ConvertTo-Json) | Set-Content $Status -Encoding UTF8 }
+}
+function Fail($code, $why) { Set-State 'failed' $why; $why; exit $code }
+
+if (-not $NavigateOnly) {
+  $ini = Join-Path $GameDir 'SiderAddons\sider.ini'
+  if (-not (Test-Path $ini)) { Fail 1 "$ini is missing" }
+  if (-not (Select-String -Path $ini -Pattern ('^\s*cpk\.root\s*=\s*"[^"]*\\' + $world + '"') -Quiet)) {
+    Fail 4 "the game world $world is not active: close the game and activate it in FL26 Mod Studio"
+  }
+  if ($CheckOnly) { exit 0 }
+  $isAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+  if (-not $isAdmin) { Fail 2 'not elevated: the game runs as administrator, input would be blocked' }
+}
+
+# ---- the slot clubs' crests and kits, read by the game as it starts. A problem here never stops the match.
+function Set-Looks($sq) {
+  $flags = Join-Path $GameDir "SiderAddons\livecpk\$world\common\render\symbol\flag"
+  Add-Type -AssemblyName System.Drawing
+  foreach ($i in 0, 1) {
+    $side = @($sq.home, $sq.away)[$i]; $team = @($sq.home_team, $sq.away_team)[$i]
+    if (-not $side.crest -or -not (Test-Path $side.crest)) { "no crest for $($side.name): the slot keeps the one it has"; continue }
+    try {
+      $source = [System.Drawing.Image]::FromFile($side.crest)
+      try {
+        New-Item -ItemType Directory -Force $flags | Out-Null
+        foreach ($size in @(@('_r', 128), @('_r_l', 256), @('_r_ll', 512))) {
+          $file = Join-Path $flags ('e_{0:000000}{1}.png' -f [int]$team, $size[0])
+          if ((Test-Path $file) -and -not (Test-Path "$file.original")) { Copy-Item $file "$file.original" }
+          # centred, in its own proportions
+          $px = $size[1]; $k = [math]::Min($px / $source.Width, $px / $source.Height); $w = [int]($source.Width * $k); $h = [int]($source.Height * $k)
+          $bmp = New-Object System.Drawing.Bitmap $px, $px
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $g.DrawImage($source, [int](($px - $w) / 2), [int](($px - $h) / 2), $w, $h); $g.Dispose()
+          $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+        }
+      } finally { $source.Dispose() }
+      "crest set for $($side.name)"
+    } catch { "crest for $($side.name) not set: $($_.Exception.Message)" }
+  }
+  # kits: the kit library's folders are named after their clubs
+  $library = Join-Path $GameDir 'SiderAddons\content\kits\_FL26Megapack'
+  $kits = foreach ($side in $sq.home, $sq.away) {
+    $hit = Get-ChildItem $library -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Directory } |
+           Where-Object { $_.Name -eq $side.name -and (Test-Path (Join-Path $_.FullName 'p1\config.txt')) } | Select-Object -First 1
+    if ($hit) { "$($hit.Parent.Name)\$($hit.Name)" } else { '' }
+  }
+  if ($kits[0] -and $kits[1]) {
+    $o = & powershell -NoProfile -ExecutionPolicy Bypass -File "$RunnerDir\set_kits.ps1" -HomeKit $kits[0] -AwayKit $kits[1] -HomeId $sq.home_team -AwayId $sq.away_team
+    if ($LASTEXITCODE -eq 0) { "kits set: $($kits[0]) / $($kits[1])" } else { "kits not set: $($o -join ' | ')" }
+  } else { 'no kits found for both clubs: the slots keep the ones they have' }
+}
+
+# ---- the screen
+try { . $OcrLib } catch { Fail 3 ('cannot load the screen reader: ' + $_.Exception.Message) }
+$shotDir = Join-Path $env:TEMP 'fl26-launch'; New-Item -ItemType Directory -Force $shotDir | Out-Null
+$script:n = 0
+# brings the game to the front, sends the keys (none when empty) and returns the screenshot taken afterwards, or $null
+function Send-Keys([string]$keys) {
+  $script:n++; $shot = ("$shotDir\screen_{0:000}.png" -f $script:n)
+  if (Test-Path $shot) { Remove-Item $shot }
+  if ($keys -eq '') { $keys = '""' }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$RunnerDir\probe_keys.ps1" -Keys $keys -DelayMs $PauseMs -Shot $shot | Out-Null
+  if (Test-Path $shot) { $shot }
+}
+# OCR a region given in 1600x900 screenshot coordinates
+function Read-Region([string]$shot, [int]$x, [int]$y, [int]$w, [int]$h, [string]$lang = 'en-US') {
+  $bmp = New-Object System.Drawing.Bitmap($shot)
+  try {
+    $s = 1280.0 / $bmp.Width
+    (@(Get-Words $bmp ([int]($x * $s)) ([int]($y * $s)) ([int]($w * $s)) ([int]($h * $s)) $lang 3 150 $true) | ForEach-Object { $_.Text }) -join ' '
+  } finally { $bmp.Dispose() }
+}
+function Screen-Of([string]$shot) {
+  if (-not $shot) { return 'none' }
+  # the title screen names the versions at the bottom left
+  if ((Read-Region $shot 60 815 340 55) -match '(?i)edit\s*file|exe\s*2\d') { return 'title' }
+  # team selection is headed "Doma" and "V gostyakh" (home, away)
+  if ((Read-Region $shot 150 45 580 60 'ru') -match '\u0414\u043e\u043c\u0430' -and (Read-Region $shot 870 45 580 60 'ru') -match '\u0433\u043e\u0441\u0442') { return 'teams' }
+  'other'
+}
+
+$started = $false
+if (-not $NavigateOnly -and -not (Get-Process -Name $process -ErrorAction SilentlyContinue)) {
+  if ($Squad) {
+    Set-State 'launching' 'setting the crests and kits'
+    try { Set-Looks (Get-Content $Squad -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { "crests and kits not set: $($_.Exception.Message)" }
+  }
+  Set-State 'launching' 'starting the game'
+  $sider = Join-Path $GameDir 'SiderAddons\sider.exe'
+  if (-not (Get-Process -Name 'sider' -ErrorAction SilentlyContinue)) { Start-Process $sider -WorkingDirectory (Split-Path $sider); Start-Sleep 2 }
+  Start-Process (Join-Path $GameDir 'FL 2027 start.exe') -WorkingDirectory $GameDir
+  $started = $true
+}
+
+# ---- wait for a screen to read, then press Enter until team selection shows
+$deadline = (Get-Date).AddSeconds($LoadTimeoutSec)
+if ($started) {
+  while (-not (Get-Process -Name $process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) {
+    if ((Get-Date) -gt $deadline) { Fail 1 'the game did not start' }
+    Start-Sleep 2
+  }
+}
+Set-State 'opening_menu' 'waiting for the game'
+$screen = Screen-Of (Send-Keys '')
+# a game being started is not ready until its title screen shows
+while (($started -and $screen -ne 'title') -or $screen -eq 'none') {
+  if ((Get-Date) -gt $deadline) { Fail 3 "the title screen did not show in $LoadTimeoutSec s" }
+  Start-Sleep -Milliseconds $PauseMs
+  $screen = Screen-Of (Send-Keys '')
+}
+# from the title screen there are menus and notices to pass; from the main menu three presses lead to team selection
+$presses = 3; if ($screen -eq 'title') { $presses = 10 }
+Set-State 'opening_menu' 'opening Kick Off'
+for ($i = 0; $i -lt $presses -and $screen -ne 'teams'; $i++) {
+  $screen = Screen-Of (Send-Keys 'Enter')
+  # a screen still loading is looked at again before another press, which would land on whatever it becomes
+  for ($look = 0; $look -lt 2 -and $screen -ne 'teams'; $look++) { Start-Sleep -Milliseconds $PauseMs; $screen = Screen-Of (Send-Keys '') }
+}
+if ($screen -ne 'teams') { Fail 3 "team selection was not reached (last screen: $screen; screenshots in $shotDir)" }
+'at team selection'
+exit 0

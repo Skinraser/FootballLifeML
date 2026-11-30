@@ -40,25 +40,28 @@ static class GameLinkEndpoints
         g.MapPost("/forget", (World w) => w.Run(db => { GameLinkConfig.Forget(db); return true; }));
 
         // an export while a match is on would change which players its result stands for
-        g.MapPost("/export/{fixtureId:long}", (World w, MatchRunner runner, long fixtureId) => w.Run(db =>
+        g.MapPost("/export/{fixtureId:long}", (World w, MatchRunner runner, BadgeStore badges, long fixtureId) => w.Run(db =>
         {
             runner.EnsureIdle();
-            return new MatchExporter(db).Export(fixtureId);
+            return Exporter(db, badges).Export(fixtureId);
         }));
 
         // exports the match and has the runner play it; the result comes in like any other
-        g.MapPost("/play/{fixtureId:long}", (World w, MatchRunner runner, long fixtureId) => w.Run(db =>
+        g.MapPost("/play/{fixtureId:long}", (World w, MatchRunner runner, BadgeStore badges, long fixtureId) => w.Run(db =>
         {
             runner.EnsureIdle();
             var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
             if (config.Runner == null) throw new InvalidOperationException("the link isn't set up for the match runner");
-            var report = new MatchExporter(db).Export(fixtureId);
+            var report = Exporter(db, badges).Export(fixtureId);
             runner.Start(config, fixtureId);
             return report;
         }));
 
         g.MapPost("/import", async (World w, ResultWatcher watcher) => await watcher.Scan(force: true));
     }
+
+    static MatchExporter Exporter(WorldDb db, BadgeStore badges) =>
+        new(db, crestOf: club => badges.Has("clubs", club) ? badges.FileOf("clubs", club) : null);
 
     static object Status(WorldDb db, ResultWatcher watcher, MatchRunner runner)
     {
