@@ -257,6 +257,21 @@ try {
 
   # ---- 3. select the teams
   Set-State 'selecting_teams' "selecting $HomeName (home) and $AwayName (away)"
+  # The clubs get their real names BEFORE they are picked, so the lists, the line-up screen and the scoreboard all show them. The league's
+  # eight clubs are then sorted by name: six fillers ("App Test League 03" .. "08") and our two, so each one's place in the list is known.
+  $script:namesDone = $false
+  if (-not $SkipSquads -and $NativeWrite -and $SquadJson -and $HomeName -and $AwayName) {
+    Set-State 'writing_squads' 'writing the club names'
+    $cout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -Names
+    if ($LASTEXITCODE -eq 0) {
+      $script:namesDone = $true
+      $HomeClub = [regex]::Escape($HomeName); $AwayClub = [regex]::Escape($AwayName)
+      $others = @(3..8 | ForEach-Object { 'App Test League 0' + $_ }) + @($HomeName, $AwayName)
+      $script:steps['homeClub'] = @($others | Where-Object { $_ -ne $HomeName -and [string]::Compare($_, $HomeName, $true) -lt 0 }).Count
+      $script:steps['awayClub'] = @($others | Where-Object { $_ -ne $AwayName -and [string]::Compare($_, $AwayName, $true) -lt 0 }).Count
+      Set-State 'selecting_teams' "selecting $HomeName (home, row $($script:steps['homeClub'])) and $AwayName (away, row $($script:steps['awayClub']))"
+    } else { Set-State 'writing_squads' ('club names not written before selection (exit ' + $LASTEXITCODE + '): ' + ($cout -join ' | ')) }
+  }
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
   # which was checked by OCR before that Enter went out
   if (-not (Select-League 'home' $HomeLeague @())) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
@@ -267,7 +282,7 @@ try {
   $script:picked['away'] = [string]$script:lastClubText
   $null = Send-Keys 'Enter' 2500                       # lock away team -> match menu (loads for a few seconds)
   # match menu reached when the club names header (OCR) is readable; for the default clubs wait for "clubs"
-  $hdrRx = if ($HomeClub -match '^App Test') { '(?i)app\s*test|clubs|league' } else { '(?i)' + $HomeClub }
+  $hdrRx = if ($HomeClub -match '^App Test') { '(?i)app\s*test|clubs|league' } else { '(?i)' + [regex]::Escape(($HomeName -split '\s+')[0]) }
   $txt = ''
   for ($w = 0; $w -lt 10 -and $txt -notmatch $hdrRx; $w++) {
     $shot = Send-Keys '' 1000
@@ -276,7 +291,7 @@ try {
   if ($txt -notmatch $hdrRx) { Finish 5 "match menu not reached after team selection; OCR: '$txt'" $null }
 
   # ---- 3b. the clubs' real names and 3-letter codes, now that they are selected (the game's lists are sorted by name, so not before)
-  if (-not $SkipSquads -and $NativeWrite -and $SquadJson) {
+  if (-not $script:namesDone -and -not $SkipSquads -and $NativeWrite -and $SquadJson) {
     Set-State 'writing_squads' 'writing the club names'
     # the clubs' names as the game showed them in the list (read by OCR) are searched for too: the placeholder names of the new league aren't known
     $cout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -Names -ExtraNames ($script:picked['home'] + '|' + $script:picked['away'])
