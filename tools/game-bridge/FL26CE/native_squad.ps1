@@ -7,7 +7,7 @@
 #
 # squad.json format: see APP_INTEGRATION_CONTRACT.md.  Home -> player ids 186535..186564, away -> 186565..186594 (App Test Clubs 01/02).
 # Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 player table not found | 4 write/verify failed | 5 bad json
-param([string]$SquadJson = '', [switch]$ReadOnly, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186535, [int]$AwayBaseId = 186565)
+param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186535, [int]$AwayBaseId = 186565)
 $ErrorActionPreference = 'Stop'
 function L($m) { $line = "$(Get-Date -f HH:mm:ss) $m"; Add-Content -Path $Log -Value $line -Encoding UTF8; Write-Output $line }
 
@@ -93,6 +93,44 @@ public class NativeSquad {
     uint w = U32(D + 4); w = (w & 0x0FFFFFFF) | ((uint)(pos & 0xF) << 28); ok &= Write(D + 4, BitConverter.GetBytes(w));
     return ok;
   }
+  // ---- club records (FL27 layout, 2026-11-13: squad list of 30 x {marker, player id} 0x548 bytes BEFORE the name, 3-letter code at name+0x46)
+  public List<long> FindString(string s) {
+    var res = new List<long>(); byte[] pat = new byte[Encoding.UTF8.GetByteCount(s) + 1]; Encoding.UTF8.GetBytes(s, 0, s.Length, pat, 0);
+    long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + pat.Length];
+    while (VirtualQueryEx(h, (IntPtr)addr, out m, (IntPtr)Marshal.SizeOf(typeof(MBI))) != IntPtr.Zero) {
+      long b0 = (long)m.Base, sz = (long)m.Size; addr = b0 + sz; if (sz <= 0) break;
+      bool writable = (m.Prot & 0x04) != 0 || (m.Prot & 0x08) != 0 || (m.Prot & 0x40) != 0 || (m.Prot & 0x80) != 0;
+      if (m.State != 0x1000 || !writable || (m.Prot & 0x100) != 0) continue;
+      for (long off = 0; off < sz; off += chunk) {
+        int n = (int)Math.Min(chunk + pat.Length, sz - off); IntPtr rd;
+        if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < pat.Length) continue;
+        int lim = (int)rd - pat.Length;
+        for (int i = 0; i <= lim; i++) {
+          if (buf[i] != pat[0]) continue;
+          int k = 1; while (k < pat.Length && buf[i + k] == pat[k]) k++;
+          if (k == pat.Length) res.Add(b0 + off + i);
+        }
+      }
+    }
+    return res;
+  }
+  // how many of the 30 squad entries before this name are (the same marker, a player id from firstId..firstId+29)
+  public int ClubEntries(long nameAddr, uint firstId) {
+    long list = nameAddr - 0x548; uint m0 = U32(list); if (m0 == 0 || m0 == 0xFFFFFFFF || (m0 & 0xFFFF) != 0) return 0;
+    int valid = 0;
+    for (int i = 0; i < 30; i++) { uint d0 = U32(list + i * 8), d1 = U32(list + i * 8 + 4); if (d0 == m0 && d1 >= firstId && d1 < firstId + 30) valid++; }
+    return valid;
+  }
+  public string Code(long nameAddr) { var b = Read(nameAddr + 0x46, 3); return b == null ? null : Encoding.ASCII.GetString(b); }
+  public bool WriteClub(long nameAddr, string name, string code, out string note) {
+    note = ""; byte[] nb = Encoding.UTF8.GetBytes(name); int k = Math.Min(nb.Length, 30); byte[] w = new byte[k + 1]; Array.Copy(nb, w, k);
+    bool ok = Write(nameAddr, w);
+    var cur = Read(nameAddr + 0x46, 3);
+    bool codeOk = cur != null; if (codeOk) foreach (var c in cur) if (!((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) codeOk = false;
+    if (codeOk && !string.IsNullOrEmpty(code)) ok &= Write(nameAddr + 0x46, Encoding.ASCII.GetBytes(code.PadRight(3, 'X').Substring(0, 3)));
+    else note = "code field not written (it did not look like a 3-letter code)";
+    return ok;
+  }
   public int[] ReadAbil(long rec) {
     long D = rec - 0x20; int[] v = new int[25];
     for (int i = 0; i < 25; i++) { if (i == 0) { var b = Read(D + 3, 1); v[i] = b == null ? -1 : (b[0] & 0x7F); } else { uint w = U32(D + ABIL[i][0]); v[i] = (int)((w >> ABIL[i][1]) & 0x7F); } }
@@ -107,6 +145,34 @@ if (-not $g) { L 'game not running'; exit 1 }
 $ns = New-Object NativeSquad
 if (-not $ns.Open($g.Id)) { L "OpenProcess failed (pid $($g.Id))"; exit 1 }
 try {
+  if ($Names) {
+    # -Names: only the two clubs' names and 3-letter codes (run AFTER the clubs are selected: the lists are sorted by name).
+    # Each club record is found by its current name (the placeholder, or the name written last time) and checked by its squad list.
+    if (-not $SquadJson) { L 'club names need -SquadJson'; exit 5 }
+    $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test Clubs 01', 'home'), @($sq.away, $AwayBaseId, 'App Test Clubs 02', 'away'))) {
+      $name = [string]$side[0].name; $code = [string]$side[0].code
+      if (-not $name) { L "$($side[3]): no club name in the squad json; skipped"; continue }
+      $copies = @(); $t0 = Get-Date
+      foreach ($old in @($side[2], $name)) {
+        foreach ($a in $ns.FindString($old)) { if ($ns.ClubEntries($a, [uint32]$side[1]) -ge 10) { $copies += $a } }
+        if ($copies.Count -gt 0) { break }
+      }
+      if ($copies.Count -eq 0) { L "$($side[3]): no club record found for '$($side[2])' or '$name'"; exit 4 }
+      foreach ($a in $copies) {
+        $before = $ns.Str($a, 0x3D) + ' / ' + $ns.Code($a)
+        $note = ''
+        $hex = '0x{0:X}' -f $a
+        if (-not $ns.WriteClub($a, $name, $code, [ref]$note)) { L "$($side[3]): write failed at $hex"; exit 4 }
+        $after = $ns.Str($a, 0x3D) + ' / ' + $ns.Code($a)
+        $extra = ''; if ($note) { $extra = " ($note)" }
+        L "$($side[3]): club record $hex '$before' -> '$after'$extra"
+      }
+      $secs = '{0:N1}' -f ((Get-Date) - $t0).TotalSeconds
+      L "$($side[3]): $($copies.Count) club record(s) renamed in $secs s"
+    }
+    exit 0
+  }
   $t0 = Get-Date
   if (-not $ns.Locate([uint32]$HomeBaseId)) { L "player table not found through id $HomeBaseId"; exit 3 }
   $n = ($ns.TableHi - $ns.TableLo) / 380 + 1

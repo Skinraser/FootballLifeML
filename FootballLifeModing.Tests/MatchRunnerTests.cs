@@ -32,6 +32,23 @@ public partial class CareerTests
     }
 
     [Fact]
+    public void The_runners_ability_slots_carry_our_abilities_in_the_games_order()
+    {
+        var a = PlayerAbilities.From(Enumerable.Range(0, 25).Select(i => 50 + i).ToArray());
+        var slots = RunnerSquad.Abilities(Positions.CMF, 60, a);
+        Assert.Equal(25, slots.Length);
+        Assert.Equal([a.OffensiveAwareness, a.DefensiveAwareness, a.GkAwareness], slots.Take(3));
+        Assert.Equal((a.Finishing, a.Heading, a.BallWinning, a.Aggression, a.Stamina), (slots[6], slots[9], slots[10], slots[11], slots[24]));
+        Assert.Equal(a.ToArray().Order(), slots.Order());          // none lost, none doubled
+
+        // a player whose abilities aren't known shows what his position usually does
+        var striker = RunnerSquad.Abilities(Positions.CF, 70, null);
+        var keeper = RunnerSquad.Abilities(Positions.GK, 70, null);
+        Assert.True(striker[6] > striker[10] + 10, "a striker finishes better than he wins the ball");
+        Assert.True(keeper[2] > striker[2] + 20 && keeper[16] > striker[16] + 20, "a keeper has the goalkeeping slots");
+    }
+
+    [Fact]
     public async Task The_match_runner_plays_an_export_and_its_result_comes_back()
     {
         if (!OperatingSystem.IsWindows()) return;
@@ -67,6 +84,8 @@ public partial class CareerTests
             {
                 var home = squad.RootElement.GetProperty("home").GetProperty("players").EnumerateArray().ToList();
                 string Name(int slot) => home[slot].GetProperty("name").GetString()!;
+                var code = squad.RootElement.GetProperty("home").GetProperty("code").GetString()!;
+                Assert.Matches("^[A-Z0-9]{3}$", code);
                 int[] starting = [0, 13, 5, 10, 23, 19, 9, 24, 27, 14, 11];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));

@@ -97,9 +97,21 @@ public static class RunnerSquad
         return result;
     }
 
-    // of the game's 25 ability slots, the ones only a goalkeeper is good at, and where the physical ones start
-    static readonly int[] KeeperSlots = [2, 14, 15, 16, 17];
-    const int FirstPhysicalSlot = 18;
+    /// <summary>
+    /// Which of our abilities (the order of Schemas.Abilities) each of the game's 25 memory slots
+    /// holds. Read off the slots of the 60 real players of two clubs, by how each one varies
+    /// with the position: slots 0 offensive and 1 defensive awareness, 2 and 14-17 the
+    /// goalkeeping five, 6 finishing, 9 heading, 10 ball winning, 18-24 the physical ones.
+    /// Pairs the numbers can't tell apart (speed and acceleration, jump and physical contact,
+    /// the keepers' catching, clearing, reflexes and reach, place kicking and curl) are a
+    /// best guess: check one player of each kind in the game once.
+    /// </summary>
+    public static readonly int[] OurAbilityInSlot =
+    [
+        0, 17, 20, 2, 1, 3, 6, 4, 5, 7, 18, 19, 8, 9,   // 0-13: offensive and defensive awareness, goalkeeping awareness, the ball skills
+        21, 22, 23, 24,                                  // 14-17: the other four goalkeeping abilities
+        10, 14, 15, 12, 11, 13, 16,                      // 18-24: speed, physical contact, balance, kicking power, acceleration, jump, stamina
+    ];
     const int AbilitySlots = 25, Unused = 40;
 
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -116,6 +128,7 @@ public static class RunnerSquad
             return new
             {
                 name = squad.Club,
+                code = Code(squad.ShortName),
                 crest = crestOf?.Invoke(squad.ClubId),
                 // a slot left unwritten keeps whoever the game had in it, so a short squad is
                 // filled out with stand-ins
@@ -123,7 +136,7 @@ public static class RunnerSquad
                 {
                     var name = p?.Name ?? "Reserve";
                     var position = p == null ? Positions.CMF : Array.IndexOf(Positions.Names, p.Position);
-                    return new { id = slots[i], name, @short = ShortName(name), pos = position, abil = Abilities(position, p?.Level ?? Unused) };
+                    return new { id = slots[i], name, @short = ShortName(name), pos = position, abil = Abilities(position, p?.Level ?? Unused, p?.Abilities) };
                 }).ToList(),
             };
         }
@@ -145,15 +158,20 @@ public static class RunnerSquad
 
     static string ShortName(string name) => name.Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.ToUpperInvariant() ?? name;
 
-    /// <summary>
-    /// A stand-in until the game's ability slots are mapped to ours: the player's level in every
-    /// slot his job uses, and a low value in the rest.
-    /// </summary>
-    static int[] Abilities(int position, int level)
+    /// <summary>The three letters the scoreboard shows for a club.</summary>
+    static string Code(string shortName)
     {
-        var keeper = position == Positions.GK;
-        var value = Math.Clamp(level, Unused, 99);
-        return Enumerable.Range(0, AbilitySlots)
-            .Select(i => i >= FirstPhysicalSlot || KeeperSlots.Contains(i) == keeper ? value : Unused).ToArray();
+        var letters = new string(shortName.Where(char.IsLetterOrDigit).Take(3).ToArray()).ToUpperInvariant();
+        return letters.Length == 3 ? letters : letters.PadRight(3, 'X');
+    }
+
+    /// <summary>
+    /// The 25 values for the game's slots: the player's own abilities where the career has them,
+    /// otherwise what a player of his position and level usually has.
+    /// </summary>
+    public static int[] Abilities(int position, int level, PlayerAbilities? known)
+    {
+        var ours = (known ?? PlayerAbilities.Typical(position, Math.Clamp(level, Unused, 99))).ToArray();
+        return OurAbilityInSlot.Select(a => Math.Clamp(ours[a], Unused, 99)).ToArray();
     }
 }

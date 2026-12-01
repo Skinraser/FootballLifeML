@@ -96,7 +96,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
     /// <summary>The match runner's export: the squad file alone, and nothing into the game's files.</summary>
     Report ForRunner(long fixtureId, GameLinkConfig config, MatchPlan plan)
     {
-        var warnings = new List<string> { "Abilities are a stand-in from each player's level, and your eleven play in the game's own 3-5-2" };
+        var warnings = new List<string> { "Abilities go into the game's slots as the career has them (typical for the position where it has none; the slot order is inferred), and your eleven play in the game's own 3-5-2" };
         var map = new List<(uint Game, long Player, long Club)>();
         Side Fill(MatchSquad squad, uint gameTeam, List<uint> slots)
         {

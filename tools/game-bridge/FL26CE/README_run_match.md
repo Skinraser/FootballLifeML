@@ -21,7 +21,15 @@ can't be read, the score alone is delivered. Not delivered: cards, injuries, rat
 The app's match length, extra time and penalty rules aren't applied by the runner. The game starts fixed slots of the test clubs in
 its own 3-5-2, so the export puts your eleven into those slots (`RunnerSquad.Arrange`; not yet seen in a match).
 Run once in the game (2026-11-30, by hand, not from the app): start to full time worked and the score was delivered; reading the
-player stats failed part way (the highlighted row was lost). Crests have not been tried in the game.
+player stats failed part way (the highlighted row was lost). Crests showed in the game on the second try.
+
+Team selection (2026-12-01): the lists are sorted by name, so the runner selects the placeholder clubs ("App Test Clubs 01/02") first,
+pressing the remembered number of Down keys in one call (`selection_cache.json`, defaults league 18, home club 1, away club 2) and
+checking once by OCR; it scans row by row only when that misses. Then `native_squad.ps1 -Names` writes the real club names and 3-letter
+codes into the club records (found by the placeholder name and checked by their squad list; the code only if the field holds a
+3-letter code). Not yet seen in the game: whether the scoreboard and line-up screens then show the new names.
+Abilities: `RunnerSquad.OurAbilityInSlot` maps our 25 abilities into the game's memory slots, read off 60 real players by how each
+slot varies with the position. Speed/acceleration, jump/physical contact, the keepers' four and place kicking/curl are best guesses.
 
 Call (the script elevates itself with one UAC prompt, or start the app as administrator; start it detached):
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1 [-SquadJson <file>] [-Status <file>] [-Out <file>]
