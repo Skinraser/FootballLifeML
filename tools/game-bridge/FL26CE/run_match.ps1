@@ -49,7 +49,7 @@ if (-not $isAdmin) {
   if ($AttachToFinished) { $a += '-AttachToFinished' }
   if ($AtMatchMenu) { $a += '-AtMatchMenu' }
   if ($AtLeagueScreen) { $a += '-AtLeagueScreen' }
-  $a += @('-ExpectHomeId', $ExpectHomeId, '-ExpectAwayId', $ExpectAwayId)
+  if ($PSBoundParameters.ContainsKey('ExpectHomeId')) { $a += @('-ExpectHomeId', $ExpectHomeId, '-ExpectAwayId', $ExpectAwayId) }     # otherwise the squad file's team ids are used
   if ($SquadJson) { $a += @('-SquadJson', "`"$SquadJson`"") }
   if ($NoReturnToMenu) { $a += '-NoReturnToMenu' }
   if ($NativeWrite) { $a += '-NativeWrite' }
@@ -84,6 +84,7 @@ if ($SquadJson) {
     $SquadSpec = "$here\squad_from_json.lua"
     [IO.File]::WriteAllText($SquadSpec, $lua, (New-Object Text.UTF8Encoding($false)))
     $expectedHome = Expected-From-Squad $sq.home; $expectedAway = Expected-From-Squad $sq.away
+    if ($sq.home_team -and -not $PSBoundParameters.ContainsKey('ExpectHomeId')) { $ExpectHomeId = [int]$sq.home_team; $ExpectAwayId = [int]$sq.away_team }     # the team ids the app built the squad file for
     if ($sq.home.name) { $HomeName = [string]$sq.home.name }; if ($sq.away.name) { $AwayName = [string]$sq.away.name }
   } catch { Finish 4 ('squad json invalid: ' + $_.Exception.Message) $null }
 }
@@ -95,7 +96,7 @@ function Send-Keys([string]$keys, [int]$delay = 1500) {
   $script:n++; $shot = ("$shotDir\step_{0:000}.png" -f $script:n)
   $t = Get-Date
   if ($keys -eq '') { $keys = '""' }
-  for ($try = 0; $try -lt 6; $try++) {            # the game can lose the foreground for a moment (notifications): retry
+  for ($try = 0; $try -lt 12; $try++) {           # the game can lose the foreground for a moment (notifications, a window in front): retry for about a minute
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null
     if ((Test-Path $shot) -and (Get-Item $shot).LastWriteTime -ge $t) { return $shot }
     Start-Sleep 3
@@ -123,11 +124,11 @@ function Is-Club([string]$text, [string]$nn) {
 # How many Down presses reached each list entry last time (from the first entry), so the next run presses them in ONE call and
 # checks once, instead of one key and one screenshot per row (about 4 s each). Verified by OCR every time; a miss falls back to scanning.
 $cacheFile = "$here\selection_cache.json"
-$script:steps = @{ homeLeague = 1; homeClub = 0; awayLeague = 1; awayClub = 1 }       # a guess for "App Test League" (first in the UEFA group, one below its header; its clubs sorted first); the first run learns them
+$script:steps = @{ homeLeagueKeys = ''; homeClub = 0; awayLeagueKeys = ''; awayClub = 1 }       # the league's keys are learned on the first run; its clubs sort first (App Test League 01, 02)
 if (Test-Path $cacheFile) {
-  try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { $script:steps[$k] = [int]$j.$k } } } catch { $null = $_ }
+  try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { if ($script:steps[$k] -is [string]) { $script:steps[$k] = [string]$j.$k } else { $script:steps[$k] = [int]$j.$k } } } } catch { $null = $_ }
 }
-function Remember-Steps([string]$key, [int]$n) {
+function Remember-Steps([string]$key, $n) {
   $script:steps[$key] = $n
   try { ([pscustomobject]$script:steps) | ConvertTo-Json | Set-Content $cacheFile -Encoding UTF8 } catch { $null = $_ }
 }
@@ -149,36 +150,50 @@ function Is-Wanted([string]$shot, [string]$x, [string]$rx) {
 function Press-Seq([string[]]$keys) { Send-Keys ($keys -join ',') 100 }
 function Rep([string]$key, [int]$n) { if ($n -le 0) { @() } else { 1..$n | ForEach-Object { $key } } }
 
-function Select-League([string]$side, [string]$rx, [string[]]$prefix = @(), [switch]$Expand) {
-  $x = if ($side -eq 'home') { 150 } else { 870 }; $key = $side + 'League'
-  $k = $script:steps[$key]
-  # the leagues are grouped by confederation ("+ UEFA (19)", "+ CONMEBOL (6)" ...): the list opens on the first group, Enter opens it
-  $open = if ($Expand) { @('Enter', 'Wait') } else { @() }
-  $shot = Press-Seq (@($prefix) + $open + (Rep 'Down' $k))   # the remembered position, from where the list opens: ONE call
-  if (Is-League $shot $x $rx) { return $true }
-  if ($k -gt 0) {
-    $shot = Send-Keys '' 700                            # the list may still be scrolling: look again once it has settled
+function League-Text([string]$shot, [string]$x) {
+  (Read-Region $shot $x 318 580 56 $false 'ru') + ' | ' + (Read-Region $shot $x 318 580 56 $false 'en-US')
+}
+
+# Where a league sits in the list is not known in advance: the game groups them (confederation > country > league) and
+# Mod Studio can put a league in place of one of the game's own entries. So the first run LOOKS for it with the highlighted
+# card read by OCR: Down one row at a time, pressing Enter on a closed group ("+ ...") whose name could hold the league, and the
+# keys that led there are kept (selection_cache.json, "<side>LeagueKeys") and sent in ONE call on the next runs.
+$script:openRx = '(?<![a-z])caf(?![a-z])|afric|app\s*test|andorra|algeria'          # groups worth opening on the way
+function Learn-League([string]$side, [string]$rx, [string[]]$prefix) {
+  $x = if ($side -eq 'home') { 150 } else { 870 }
+  $shot = Press-Seq @($prefix)
+  $path = New-Object System.Collections.Generic.List[string]
+  $last = ''; $same = 0
+  for ($i = 0; $i -lt 100; $i++) {
+    $t = League-Text $shot $x
+    if ($t -match "(?i)$rx") { return @($path) }
+    if ($t -match '\+' -and $t -match "(?i)$($script:openRx)") { $keys = @('Enter', 'Wait') } else { $keys = @('Down') }
+    foreach ($k in $keys) { $path.Add($k) }
+    if ($t -eq $last) { $same++ } else { $same = 0 }
+    if ($same -ge 4) { return $null }                    # the list ends here
+    $last = $t
+    $shot = Send-Keys ($keys -join ',') 700
+  }
+  return $null
+}
+
+function Select-League([string]$side, [string]$rx, [string[]]$prefix = @()) {
+  $x = if ($side -eq 'home') { 150 } else { 870 }; $key = $side + 'LeagueKeys'
+  $known = [string]$script:steps[$key]
+  if ($known) {
+    $shot = Press-Seq (@($prefix) + @($known -split ','))        # the keys that worked last time: ONE call
     if (Is-League $shot $x $rx) { return $true }
-    # one or two rows off (the away list has one entry fewer than the home one): look next to it before scanning the whole list
-    $up = [Math]::Min(3, $k)                            # not above the top of the list
-    for ($j = 1; $j -le $up; $j++) {
-      $shot = Send-Keys 'Up' 600
-      if (Is-League $shot $x $rx) { Remember-Steps $key ($k - $j); return $true }
-    }
-    $null = Press-Many 'Down' $up
-    for ($j = 1; $j -le 4; $j++) {
-      $shot = Send-Keys 'Down' 600
-      if (Is-League $shot $x $rx) { Remember-Steps $key ($k + $j); return $true }
-    }
-    $shot = Send-Keys '' 100
+    $shot = Send-Keys '' 700                                      # the list may still be scrolling
+    if (Is-League $shot $x $rx) { return $true }
+    # not there: back to the top of the list, and look again
+    $shot = Press-Many 'Up' 60
+    $path = Learn-League $side $rx @()
+  } else {
+    $path = Learn-League $side $rx $prefix
   }
-  foreach ($dir in @(@('Down', 40), @('Up', 80))) {      # not where it was: look for it
-    for ($i = 0; $i -lt $dir[1]; $i++) {
-      if (Is-League $shot $x $rx) { if ($dir[0] -eq 'Down') { Remember-Steps $key ($(if ($k -gt 0) { $k + 4 } else { 0 }) + $i) }; return $true }
-      $shot = Send-Keys $dir[0] 600
-    }
-  }
-  return $false
+  if ($null -eq $path) { return $false }
+  Remember-Steps $key ($path -join ',')
+  return $true
 }
 
 function Select-Club([string]$side, [string]$rx, [string[]]$prefix = @()) {
@@ -243,10 +258,10 @@ try {
   Set-State 'selecting_teams' "selecting $HomeName (home) and $AwayName (away)"
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
   # which was checked by OCR before that Enter went out
-  if (-not (Select-League 'home' $HomeLeague @() -Expand)) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
+  if (-not (Select-League 'home' $HomeLeague @())) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
   if (-not (Select-Club 'home' $HomeClub @('Enter', 'Wait'))) { Finish 5 "home club /$HomeClub/ not found in the list" $null }      # enter the home league
   $script:picked['home'] = [string]$script:lastClubText
-  if (-not (Select-League 'away' $AwayLeague @('Enter', 'Wait', 'Wait') -Expand)) { Finish 5 "league /$AwayLeague/ not found (away column)" $null }   # lock home team -> away league list
+  if (-not (Select-League 'away' $AwayLeague @('Enter', 'Wait', 'Wait'))) { Finish 5 "league /$AwayLeague/ not found (away column)" $null }   # lock home team -> away league list
   if (-not (Select-Club 'away' $AwayClub @('Enter', 'Wait'))) { Finish 5 "away club /$AwayClub/ not found in the list" $null }      # enter the away league
   $script:picked['away'] = [string]$script:lastClubText
   $null = Send-Keys 'Enter' 2500                       # lock away team -> match menu (loads for a few seconds)

@@ -49,6 +49,32 @@ public partial class CareerTests
     }
 
     [Fact]
+    public void The_runner_takes_the_ids_the_world_was_built_with()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        var (tmp, db, _) = League();
+        using (tmp)
+        using (db)
+        {
+            var (gameDir, _) = FakeGame(tmp);
+            var runnerDir = Path.Combine(gameDir, "runner");
+            Directory.CreateDirectory(runnerDir);
+            File.WriteAllText(Path.Combine(runnerDir, "run_match.ps1"), StubRunMatch);
+            var world = Path.Combine(gameDir, "SiderAddons", "livecpk", "_FL26AppWorld");
+            Directory.CreateDirectory(world);
+            File.WriteAllText(Path.Combine(world, "leaguebuilder-plan.json"), """{"leagues":[{"name":"Test League","teams":[80001,80002,80003]}]}""");
+            File.WriteAllText(Path.Combine(world, "fl26playerids.json"), """{"clubs":{"Test League/0":{"0":900101,"1":900100},"Test League/1":{"0":900200,"1":900201}}}""");
+            var config = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
+            Assert.Equal((80001u, 80002u, 900100u, 900200u), (config.HomeTeam, config.AwayTeam, config.HomePlayers[0], config.AwayPlayers[0]));
+
+            // a world that can't be read leaves the ids the runner was written for
+            File.WriteAllText(Path.Combine(world, "fl26playerids.json"), "not json");
+            var fallback = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
+            Assert.Equal(71583u, fallback.HomeTeam);
+        }
+    }
+
+    [Fact]
     public async Task The_match_runner_plays_an_export_and_its_result_comes_back()
     {
         if (!OperatingSystem.IsWindows()) return;

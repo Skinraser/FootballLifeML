@@ -211,6 +211,14 @@ try {
     }
     exit 0
   }
+  # the player ids are the ones in the squad file (the app takes them from the world as it was built), not the parameters' defaults
+  if ($SquadJson -and (Test-Path $SquadJson)) {
+    try {
+      $sqIds = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+      if ($sqIds.home.players[0].id) { $HomeBaseId = [int]$sqIds.home.players[0].id }
+      if ($sqIds.away.players[0].id) { $AwayBaseId = [int]$sqIds.away.players[0].id }
+    } catch { $null = $_ }
+  }
   $t0 = Get-Date
   # the table sat at the same addresses in every run so far: try the last run's before the 40 s scan
   $cached = $false
@@ -233,12 +241,13 @@ try {
       $p = $players[$i]; $abil = [int[]]@($p.abil)
       if ($abil.Count -ne 25) { L "player $($p.name): abil must have 25 values"; exit 5 }
       $short = $p.short; if (-not $short) { $short = ([string]$p.name).ToUpperInvariant() }
-      $r = $ns.FindRec([uint32]($base + $i))
-      if ($r -eq 0) { L "placeholder id $($base + $i) not in the table"; exit 4 }
-      if (-not $ns.WritePlayer($r, [string]$p.name, [string]$short, [int]$p.pos, $abil)) { L "write failed for id $($base + $i)"; exit 4 }
+      $gid = if ($p.id) { [uint32]$p.id } else { [uint32]($base + $i) }
+      $r = $ns.FindRec($gid)
+      if ($r -eq 0) { L "placeholder id $gid not in the table"; exit 4 }
+      if (-not $ns.WritePlayer($r, [string]$p.name, [string]$short, [int]$p.pos, $abil)) { L "write failed for id $gid"; exit 4 }
       # verify by reading back
       $back = $ns.Str($r + 0x18, 0x3D); $ba = $ns.ReadAbil($r)
-      if ($back -ne [string]$p.name -or (($ba -join ',') -ne (($abil | ForEach-Object { [Math]::Min(127, [Math]::Max(0, $_)) }) -join ','))) { L "verify failed for id $($base + $i): '$back'"; exit 4 }
+      if ($back -ne [string]$p.name -or (($ba -join ',') -ne (($abil | ForEach-Object { [Math]::Min(127, [Math]::Max(0, $_)) }) -join ','))) { L "verify failed for id ${gid}: '$back'"; exit 4 }
       $wrote++
     }
     L "$($side[2]): wrote and verified $wrote players"
