@@ -122,7 +122,7 @@ function Is-Club([string]$text, [string]$nn) {
 # How many Down presses reached each list entry last time (from the first entry), so the next run presses them in ONE call and
 # checks once, instead of one key and one screenshot per row (about 4 s each). Verified by OCR every time; a miss falls back to scanning.
 $cacheFile = "$here\selection_cache.json"
-$script:steps = @{ homeLeague = 18; homeClub = 1; awayLeague = 18; awayClub = 2 }       # what the first run saw
+$script:steps = @{ homeLeague = 18; homeClub = 1; awayLeague = 17; awayClub = 2 }       # what the runs saw (the away league list has one entry fewer)
 if (Test-Path $cacheFile) {
   try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { $script:steps[$k] = [int]$j.$k } } } catch { $null = $_ }
 }
@@ -147,13 +147,25 @@ function Select-League([string]$side, [string]$rx) {
   $shot = Send-Keys '' 100
   if (Is-League $shot $x $rx) { return $true }
   if ($script:steps[$key] -gt 0) {                      # the remembered position, from where the list opens
-    $shot = Press-Many 'Down' $script:steps[$key]
+    $k = $script:steps[$key]
+    $null = Press-Many 'Down' $k
+    $shot = Send-Keys '' 700                            # the list scrolls: look again once it has settled
     if (Is-League $shot $x $rx) { return $true }
+    # one or two rows off (the away list has one entry fewer than the home one): look next to it before scanning the whole list
+    for ($j = 1; $j -le 3; $j++) {
+      $shot = Send-Keys 'Up' 600
+      if (Is-League $shot $x $rx) { Remember-Steps $key ($k - $j); return $true }
+    }
+    $null = Press-Many 'Down' 3
+    for ($j = 1; $j -le 4; $j++) {
+      $shot = Send-Keys 'Down' 600
+      if (Is-League $shot $x $rx) { Remember-Steps $key ($k + $j); return $true }
+    }
     $shot = Send-Keys '' 100
   }
   foreach ($dir in @(@('Down', 40), @('Up', 80))) {      # not where it was: look for it
     for ($i = 0; $i -lt $dir[1]; $i++) {
-      if (Is-League $shot $x $rx) { if ($dir[0] -eq 'Down') { Remember-Steps $key ($script:steps[$key] + $i) }; return $true }
+      if (Is-League $shot $x $rx) { if ($dir[0] -eq 'Down' -and $k) { Remember-Steps $key ($k + 4 + $i) }; return $true }
       $shot = Send-Keys $dir[0] 600
     }
   }

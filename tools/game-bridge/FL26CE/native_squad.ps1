@@ -94,33 +94,36 @@ public class NativeSquad {
     return ok;
   }
   // ---- club records (FL27 layout, 2026-11-13: squad list of 30 x {marker, player id} 0x548 bytes BEFORE the name, 3-letter code at name+0x46)
-  public List<long> FindString(string s) {
-    var res = new List<long>(); byte[] pat = new byte[Encoding.UTF8.GetByteCount(s) + 1]; Encoding.UTF8.GetBytes(s, 0, s.Length, pat, 0);
-    long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + pat.Length];
+  // ONE pass over the game's writable memory for several zero-terminated strings (a pass costs about 40 s, mostly reading the memory)
+  public Dictionary<string, List<long>> FindStrings(string[] strs) {
+    var pats = new List<byte[]>(); var res = new Dictionary<string, List<long>>(); bool[] first = new bool[256]; int maxLen = 1;
+    foreach (var s in strs) { var b = Encoding.UTF8.GetBytes(s + "\0"); pats.Add(b); res[s] = new List<long>(); first[b[0]] = true; if (b.Length > maxLen) maxLen = b.Length; }
+    long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + maxLen];
     while (VirtualQueryEx(h, (IntPtr)addr, out m, (IntPtr)Marshal.SizeOf(typeof(MBI))) != IntPtr.Zero) {
       long b0 = (long)m.Base, sz = (long)m.Size; addr = b0 + sz; if (sz <= 0) break;
       bool writable = (m.Prot & 0x04) != 0 || (m.Prot & 0x08) != 0 || (m.Prot & 0x40) != 0 || (m.Prot & 0x80) != 0;
       if (m.State != 0x1000 || !writable || (m.Prot & 0x100) != 0) continue;
       for (long off = 0; off < sz; off += chunk) {
-        int n = (int)Math.Min(chunk + pat.Length, sz - off); IntPtr rd;
-        if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < pat.Length) continue;
-        int lim = (int)rd - pat.Length;
-        for (int i = 0; i <= lim; i++) {
-          if (buf[i] != pat[0]) continue;
-          int k = 1; while (k < pat.Length && buf[i + k] == pat[k]) k++;
-          if (k == pat.Length) res.Add(b0 + off + i);
-        }
+        int n = (int)Math.Min(chunk + maxLen, sz - off); IntPtr rd;
+        if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < maxLen) continue;
+        int lim = (int)rd - maxLen;
+        unsafe { fixed (byte* p = buf) { for (int i = 0; i <= lim; i++) {
+          if (!first[p[i]]) continue;
+          for (int j = 0; j < pats.Count; j++) { var pat = pats[j]; if (p[i] != pat[0]) continue; int k = 1; while (k < pat.Length && p[i + k] == pat[k]) k++; if (k == pat.Length) res[strs[j]].Add(b0 + off + i); }
+        } } }
       }
     }
     return res;
   }
-  // how many of the 30 squad entries before this name are (the same marker, a player id from firstId..firstId+29)
-  public int ClubEntries(long nameAddr, uint firstId) {
+  // how many of the 30 squad entries 0x548 bytes before a club name are {one marker (non-zero, low 16 bits zero), a player id}: the
+  // rule two_clubs.lua used on FL27 (the ids are the club's own, whatever they are); a real club record has 10 or more
+  public int ClubEntries(long nameAddr) {
     long list = nameAddr - 0x548; uint m0 = U32(list); if (m0 == 0 || m0 == 0xFFFFFFFF || (m0 & 0xFFFF) != 0) return 0;
     int valid = 0;
-    for (int i = 0; i < 30; i++) { uint d0 = U32(list + i * 8), d1 = U32(list + i * 8 + 4); if (d0 == m0 && d1 >= firstId && d1 < firstId + 30) valid++; }
+    for (int i = 0; i < 30; i++) { uint d0 = U32(list + i * 8), d1 = U32(list + i * 8 + 4); if (d0 == m0 && d1 > 0 && d1 < 0x1000000) valid++; }
     return valid;
   }
+  public string FirstIds(long nameAddr) { var s = new StringBuilder(); for (int i = 0; i < 3; i++) s.Append(U32(nameAddr - 0x548 + i * 8).ToString("X")).Append('/').Append(U32(nameAddr - 0x548 + i * 8 + 4)).Append(' '); return s.ToString(); }
   public string Code(long nameAddr) { var b = Read(nameAddr + 0x46, 3); return b == null ? null : Encoding.ASCII.GetString(b); }
   public bool WriteClub(long nameAddr, string name, string code, out string note) {
     note = ""; byte[] nb = Encoding.UTF8.GetBytes(name); int k = Math.Min(nb.Length, 30); byte[] w = new byte[k + 1]; Array.Copy(nb, w, k);
@@ -150,12 +153,21 @@ try {
     # Each club record is found by its current name (the placeholder, or the name written last time) and checked by its squad list.
     if (-not $SquadJson) { L 'club names need -SquadJson'; exit 5 }
     $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+    $t0 = Get-Date
+    $want = @('App Test Clubs 01', 'App Test Clubs 02', [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
+    $hits = $ns.FindStrings([string[]]$want)
+    L ("one memory pass for: " + ($want -join ' | ') + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
     foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test Clubs 01', 'home'), @($sq.away, $AwayBaseId, 'App Test Clubs 02', 'away'))) {
       $name = [string]$side[0].name; $code = [string]$side[0].code
       if (-not $name) { L "$($side[3]): no club name in the squad json; skipped"; continue }
       $copies = @(); $t0 = Get-Date
       foreach ($old in @($side[2], $name)) {
-        foreach ($a in $ns.FindString($old)) { if ($ns.ClubEntries($a, [uint32]$side[1]) -ge 10) { $copies += $a } }
+        if (-not $hits.ContainsKey($old)) { continue }
+        foreach ($a in $hits[$old]) {
+          $n = $ns.ClubEntries($a)
+          L ("$($side[3]): '$old' at 0x{0:X}: {1} squad entries, list starts {2}" -f $a, $n, $ns.FirstIds($a))
+          if ($n -ge 10) { $copies += $a }
+        }
         if ($copies.Count -gt 0) { break }
       }
       if ($copies.Count -eq 0) { L "$($side[3]): no club record found for '$($side[2])' or '$name'"; exit 4 }

@@ -91,8 +91,12 @@ function Screen-Of([string]$shot) {
   if (-not $shot) { return 'none' }
   # the title screen names the versions at the bottom left
   if ((Read-Region $shot 60 815 340 55) -match '(?i)edit\s*file|exe\s*2\d') { return 'title' }
-  # team selection is headed "Doma" and "V gostyakh" (home, away)
-  if ((Read-Region $shot 150 45 580 60 'ru') -match '\u0414\u043e\u043c\u0430' -and (Read-Region $shot 870 45 580 60 'ru') -match '\u0433\u043e\u0441\u0442') { return 'teams' }
+  # team selection is headed "Doma" and "V gostyakh" (home, away), and so is the controller selection before it, which has the
+  # user's name ("Polzovatel 1") under the home header: that one needs its own Enter
+  if ((Read-Region $shot 150 45 580 60 'ru') -match '\u0414\u043e\u043c\u0430' -and (Read-Region $shot 870 45 580 60 'ru') -match '\u0433\u043e\u0441\u0442') {
+    if ((Read-Region $shot 300 105 330 50 'ru') -match '\u041f\u043e\u043b\u044c\u0437\u043e\u0432') { return 'controllers' }
+    return 'teams'
+  }
   'other'
 }
 
@@ -126,7 +130,7 @@ while (($started -and $screen -ne 'title') -or $screen -eq 'none') {
   $screen = Screen-Of (Send-Keys '')
 }
 # from the title screen there are menus and notices to pass; from the main menu three presses lead to team selection
-$presses = 3; if ($screen -eq 'title') { $presses = 10 }
+$presses = 4; if ($screen -eq 'title') { $presses = 12 }
 Set-State 'opening_menu' 'opening Kick Off'
 for ($i = 0; $i -lt $presses -and $screen -ne 'teams'; $i++) {
   $screen = Screen-Of (Send-Keys 'Enter')
