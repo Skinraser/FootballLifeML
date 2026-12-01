@@ -124,7 +124,8 @@ function Is-Club([string]$text, [string]$nn) {
 # How many Down presses reached each list entry last time (from the first entry), so the next run presses them in ONE call and
 # checks once, instead of one key and one screenshot per row (about 4 s each). Verified by OCR every time; a miss falls back to scanning.
 $cacheFile = "$here\selection_cache.json"
-$script:steps = @{ homeLeagueKeys = ''; homeClub = 0; awayLeagueKeys = ''; awayClub = 1 }       # the league's keys are learned on the first run; its clubs sort first (App Test League 01, 02)
+$script:steps = @{ homeLeagueKeys = 'Down,Down,Down,Down,Enter,Wait'; homeClub = 0; awayLeagueKeys = 'Down,Down,Down,Down,Enter,Wait'; awayClub = 1 }
+# the league is the 5th and last group on the list (confgroups: Select Team slot 75 -> group 4, after UEFA, CONMEBOL, CONCACAF, AFC): four Down, then Enter opens it with the cursor on its one league. Checked by OCR; if it isn't there the run looks for it and keeps what it finds. Its clubs sort first (App Test League 01, 02).
 if (Test-Path $cacheFile) {
   try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { if ($script:steps[$k] -is [string]) { $script:steps[$k] = [string]$j.$k } else { $script:steps[$k] = [int]$j.$k } } } } catch { $null = $_ }
 }
@@ -172,7 +173,7 @@ function Learn-League([string]$side, [string]$rx, [string[]]$prefix) {
     if ($t -eq $last) { $same++ } else { $same = 0 }
     if ($same -ge 4) { return $null }                    # the list ends here
     $last = $t
-    $shot = Send-Keys ($keys -join ',') 700
+    $shot = Send-Keys ($keys -join ',') 400
   }
   return $null
 }
