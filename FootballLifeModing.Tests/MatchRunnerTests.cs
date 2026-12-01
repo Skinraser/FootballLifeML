@@ -65,7 +65,7 @@ public partial class CareerTests
 
             var config = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
             Assert.Equal((71583u, 71584u), (config.HomeTeam, config.AwayTeam));
-            Assert.Equal((186535u, 186565u, 30), (config.HomePlayers[0], config.AwayPlayers[0], config.AwayPlayers.Count));
+            Assert.Equal((186775u, 186805u, 30), (config.HomePlayers[0], config.AwayPlayers[0], config.AwayPlayers.Count));
             Assert.Equal(config.Runner, GameLinkConfig.Load(db)!.Runner);
 
             var game = new CareerGame(db);

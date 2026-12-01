@@ -79,7 +79,7 @@ if ($SquadJson) {
   try {
     $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
     if (-not $sq.home -or -not $sq.away) { throw 'squad json needs "home" and "away"' }
-    $idsA = (0..29 | ForEach-Object { 186535 + $_ }) -join ','; $idsB = (0..29 | ForEach-Object { 186565 + $_ }) -join ','
+    $idsA = (0..29 | ForEach-Object { 186775 + $_ }) -join ','; $idsB = (0..29 | ForEach-Object { 186805 + $_ }) -join ','
     $lua = "return {`n  A = { ids = { $idsA },`n  players = {`n$(Lua-Players $sq.home)`n  } },`n  B = { ids = { $idsB },`n  players = {`n$(Lua-Players $sq.away)`n  } },`n}`n"
     $SquadSpec = "$here\squad_from_json.lua"
     [IO.File]::WriteAllText($SquadSpec, $lua, (New-Object Text.UTF8Encoding($false)))
@@ -123,7 +123,7 @@ function Is-Club([string]$text, [string]$nn) {
 # How many Down presses reached each list entry last time (from the first entry), so the next run presses them in ONE call and
 # checks once, instead of one key and one screenshot per row (about 4 s each). Verified by OCR every time; a miss falls back to scanning.
 $cacheFile = "$here\selection_cache.json"
-$script:steps = @{ homeLeague = 0; homeClub = 0; awayLeague = 0; awayClub = 1 }       # a guess for "App Test League" (listed first, its clubs sorted first); the first run learns them
+$script:steps = @{ homeLeague = 1; homeClub = 0; awayLeague = 1; awayClub = 1 }       # a guess for "App Test League" (first in the UEFA group, one below its header; its clubs sorted first); the first run learns them
 if (Test-Path $cacheFile) {
   try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { $script:steps[$k] = [int]$j.$k } } } catch { $null = $_ }
 }
@@ -137,8 +137,10 @@ function Is-League([string]$shot, [string]$x, [string]$rx) {
   $txt = (Read-Region $shot $x 318 580 56 $false 'ru') + ' | ' + (Read-Region $shot $x 318 580 56 $false 'en-US')
   return ($txt -match "(?i)$rx")                       # default: "Drugie ligi (Evropa)" = Other leagues (Europe)
 }
+$script:picked = @{}
 function Is-Wanted([string]$shot, [string]$x, [string]$rx) {
   $txt = Read-Region $shot $x 318 580 56 $false
+  $script:lastClubText = $txt
   if ($rx -match '^App Test \w+ (\d\d)$') { return (Is-Club $txt $Matches[1]) }
   return ($txt -match "(?i)$rx")
 }
@@ -147,20 +149,23 @@ function Is-Wanted([string]$shot, [string]$x, [string]$rx) {
 function Press-Seq([string[]]$keys) { Send-Keys ($keys -join ',') 100 }
 function Rep([string]$key, [int]$n) { if ($n -le 0) { @() } else { 1..$n | ForEach-Object { $key } } }
 
-function Select-League([string]$side, [string]$rx, [string[]]$prefix = @()) {
+function Select-League([string]$side, [string]$rx, [string[]]$prefix = @(), [switch]$Expand) {
   $x = if ($side -eq 'home') { 150 } else { 870 }; $key = $side + 'League'
   $k = $script:steps[$key]
-  $shot = Press-Seq (@($prefix) + (Rep 'Down' $k))       # the remembered position, from where the list opens: ONE call
+  # the leagues are grouped by confederation ("+ UEFA (19)", "+ CONMEBOL (6)" ...): the list opens on the first group, Enter opens it
+  $open = if ($Expand) { @('Enter', 'Wait') } else { @() }
+  $shot = Press-Seq (@($prefix) + $open + (Rep 'Down' $k))   # the remembered position, from where the list opens: ONE call
   if (Is-League $shot $x $rx) { return $true }
   if ($k -gt 0) {
     $shot = Send-Keys '' 700                            # the list may still be scrolling: look again once it has settled
     if (Is-League $shot $x $rx) { return $true }
     # one or two rows off (the away list has one entry fewer than the home one): look next to it before scanning the whole list
-    for ($j = 1; $j -le 3; $j++) {
+    $up = [Math]::Min(3, $k)                            # not above the top of the list
+    for ($j = 1; $j -le $up; $j++) {
       $shot = Send-Keys 'Up' 600
       if (Is-League $shot $x $rx) { Remember-Steps $key ($k - $j); return $true }
     }
-    $null = Press-Many 'Down' 3
+    $null = Press-Many 'Down' $up
     for ($j = 1; $j -le 4; $j++) {
       $shot = Send-Keys 'Down' 600
       if (Is-League $shot $x $rx) { Remember-Steps $key ($k + $j); return $true }
@@ -238,10 +243,12 @@ try {
   Set-State 'selecting_teams' "selecting $HomeName (home) and $AwayName (away)"
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
   # which was checked by OCR before that Enter went out
-  if (-not (Select-League 'home' $HomeLeague)) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
+  if (-not (Select-League 'home' $HomeLeague @() -Expand)) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
   if (-not (Select-Club 'home' $HomeClub @('Enter', 'Wait'))) { Finish 5 "home club /$HomeClub/ not found in the list" $null }      # enter the home league
-  if (-not (Select-League 'away' $AwayLeague @('Enter', 'Wait', 'Wait'))) { Finish 5 "league /$AwayLeague/ not found (away column)" $null }   # lock home team -> away league list
+  $script:picked['home'] = [string]$script:lastClubText
+  if (-not (Select-League 'away' $AwayLeague @('Enter', 'Wait', 'Wait') -Expand)) { Finish 5 "league /$AwayLeague/ not found (away column)" $null }   # lock home team -> away league list
   if (-not (Select-Club 'away' $AwayClub @('Enter', 'Wait'))) { Finish 5 "away club /$AwayClub/ not found in the list" $null }      # enter the away league
+  $script:picked['away'] = [string]$script:lastClubText
   $null = Send-Keys 'Enter' 2500                       # lock away team -> match menu (loads for a few seconds)
   # match menu reached when the club names header (OCR) is readable; for the default clubs wait for "clubs"
   $hdrRx = if ($HomeClub -match '^App Test') { '(?i)app\s*test|clubs|league' } else { '(?i)' + $HomeClub }
@@ -255,7 +262,8 @@ try {
   # ---- 3b. the clubs' real names and 3-letter codes, now that they are selected (the game's lists are sorted by name, so not before)
   if (-not $SkipSquads -and $NativeWrite -and $SquadJson) {
     Set-State 'writing_squads' 'writing the club names'
-    $cout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -Names
+    # the clubs' names as the game showed them in the list (read by OCR) are searched for too: the placeholder names of the new league aren't known
+    $cout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -Names -ExtraNames ($script:picked['home'] + '|' + $script:picked['away'])
     if ($LASTEXITCODE -ne 0) { Set-State 'writing_squads' ('club names not written (exit ' + $LASTEXITCODE + '): ' + ($cout -join ' | ')) }
   }
 

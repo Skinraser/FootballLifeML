@@ -17,7 +17,8 @@ public static class RunnerInstaller
 
     // run_match.ps1's two clubs (the first two of "App Test League", built 2026-12-02; before that App Test Clubs 01 and 02,
     // team ids 71581 and 71582) and the player ids it writes the squads into
-    const uint HomeTeam = 71583, AwayTeam = 71584, HomeFirstPlayer = 186535, AwayFirstPlayer = 186565;
+    // (the world's fl26playerids.json: "App Test League/0" is 186775-186804 and "/1" 186805-186834; the builder numbers the clubs' players backwards)
+    const uint HomeTeam = 71583, AwayTeam = 71584, HomeFirstPlayer = 186775, AwayFirstPlayer = 186805;
 
     public sealed record Report(GameLinkConfig Config, List<string> Log, List<string> Warnings);
 

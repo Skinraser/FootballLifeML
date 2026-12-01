@@ -7,7 +7,7 @@
 #
 # squad.json format: see APP_INTEGRATION_CONTRACT.md.  Home -> player ids 186535..186564, away -> 186565..186594 (App Test Clubs 01/02).
 # Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 player table not found | 4 write/verify failed | 5 bad json
-param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186535, [int]$AwayBaseId = 186565)
+param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$ExtraNames = '', [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186775, [int]$AwayBaseId = 186805)     # the first two clubs of "App Test League" (before 2026-12-02: 186535 / 186565)
 $ErrorActionPreference = 'Stop'
 function L($m) { $line = "$(Get-Date -f HH:mm:ss) $m"; Add-Content -Path $Log -Value $line -Encoding UTF8; Write-Output $line }
 # where the player table and the two club records were found last time (native_cache.json beside the log); every use is checked by reading
@@ -169,7 +169,9 @@ try {
     if (-not $SquadJson) { L 'club names need -SquadJson'; exit 5 }
     $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
     $t0 = Get-Date
-    $want = @('App Test League 01', 'App Test League 02', 'App Test Clubs 01', 'App Test Clubs 02', [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
+    # -ExtraNames "home|away": the two names as the runner read them off the club list (OCR; the placeholder names of a new league)
+    $extra = @($ExtraNames -split '\|' | ForEach-Object { $_.Trim() }); while ($extra.Count -lt 2) { $extra += '' }
+    $want = @('App Test League 01', 'App Test League 02', 'App Test Clubs 01', 'App Test Clubs 02', $extra[0], $extra[1], [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
     # the clubs' records sat at the same addresses in earlier runs: a cached address counts if it still holds one of the names and a squad list
     $hits = @{}; foreach ($w in $want) { $hits[$w] = New-Object System.Collections.Generic.List[long] }
     $fromCache = 0
@@ -180,12 +182,12 @@ try {
     }
     if ($fromCache -lt 2) { $hits = $ns.FindStrings([string[]]$want); $fromCache = 0 }
     L ("club records " + $(if ($fromCache -ge 2) { 'from the last run' } else { 'scanned in one memory pass' }) + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
-    foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test League 01', 'home', 'App Test Clubs 01'), @($sq.away, $AwayBaseId, 'App Test League 02', 'away', 'App Test Clubs 02'))) {
+    foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test League 01', 'home', 'App Test Clubs 01', $extra[0]), @($sq.away, $AwayBaseId, 'App Test League 02', 'away', 'App Test Clubs 02', $extra[1]))) {
       $name = [string]$side[0].name; $code = [string]$side[0].code
       if (-not $name) { L "$($side[3]): no club name in the squad json; skipped"; continue }
       $copies = @(); $t0 = Get-Date
-      foreach ($old in @($side[2], $side[4], $name)) {
-        if (-not $hits.ContainsKey($old)) { continue }
+      foreach ($old in @($side[5], $side[2], $side[4], $name)) {
+        if (-not $old -or -not $hits.ContainsKey($old)) { continue }
         foreach ($a in $hits[$old]) {
           $n = $ns.ClubEntries($a)
           L ("$($side[3]): '$old' at 0x{0:X}: {1} squad entries, list starts {2}" -f $a, $n, $ns.FirstIds($a))
