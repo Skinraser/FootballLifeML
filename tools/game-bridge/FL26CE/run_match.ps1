@@ -179,7 +179,7 @@ function Select-League([string]$side, [string]$rx, [string[]]$prefix = @()) {
 function Select-Club([string]$side, [string]$rx, [string[]]$prefix = @()) {
   $x = if ($side -eq 'home') { 150 } else { 870 }; $key = $side + 'Club'
   # the club list remembers the last cursor position and does not wrap at the top: up to the top, then down to the remembered row, in ONE call
-  $shot = Press-Seq (@($prefix) + (Rep 'Up' 40) + (Rep 'Down' $script:steps[$key]))
+  $shot = Press-Seq (@($prefix) + (Rep 'Up' 12) + (Rep 'Down' $script:steps[$key]))     # the league has 8 clubs; Up 12 reaches the top
   if (Is-Wanted $shot $x $rx) { return $true }
   if ($script:steps[$key] -gt 0) { $shot = Press-Many 'Up' 60 }
   for ($i = 0; $i -lt 120; $i++) {                       # not where it was: look down the list from the top

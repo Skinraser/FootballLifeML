@@ -10,6 +10,15 @@
 param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186535, [int]$AwayBaseId = 186565)
 $ErrorActionPreference = 'Stop'
 function L($m) { $line = "$(Get-Date -f HH:mm:ss) $m"; Add-Content -Path $Log -Value $line -Encoding UTF8; Write-Output $line }
+# where the player table and the two club records were found last time (native_cache.json beside the log); every use is checked by reading
+$cacheFile = Join-Path (Split-Path $Log -Parent) 'native_cache.json'
+$cache = $null; if (Test-Path $cacheFile) { try { $cache = Get-Content $cacheFile -Raw | ConvertFrom-Json } catch { $cache = $null } }
+function Save-Cache([hashtable]$more) {
+  $o = [ordered]@{}; if ($script:cache) { foreach ($p in $script:cache.PSObject.Properties) { $o[$p.Name] = $p.Value } }
+  foreach ($k in $more.Keys) { $o[$k] = $more[$k] }
+  $script:cache = [pscustomobject]$o
+  try { $script:cache | ConvertTo-Json -Depth 4 | Set-Content $cacheFile -Encoding UTF8 } catch { $null = $_ }
+}
 
 $isAdmin = (New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) { L 'not elevated'; exit 2 }
@@ -71,6 +80,12 @@ public class NativeSquad {
     return 0;
   }
   public bool Locate(uint knownId) { long s = FindSeed(knownId); if (s == 0) return false; Bounds(s); return true; }
+  // a table found by an earlier run: trusted only if both ends and the record of knownId still read as player records (id,id)
+  public bool UseTable(long lo, long hi, uint knownId) {
+    if (lo <= 0 || hi <= lo || (hi - lo) % STRIDE != 0) return false;
+    if (!RecOk(lo) || !RecOk(hi)) return false;
+    TableLo = lo; TableHi = hi; long r = FindRec(knownId); return r != 0 && RecOk(r);
+  }
 
   public string Describe(long rec) { return RecId(rec) + " '" + Str(rec + 0x18, 0x3D) + "' / '" + Str(rec + 0x55, 0x3D) + "' pos " + Pos(rec); }
   public int Pos(long rec) { return (int)((U32(rec - 0x20 + 4) >> 28) & 0xF); }
@@ -155,8 +170,16 @@ try {
     $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
     $t0 = Get-Date
     $want = @('App Test League 01', 'App Test League 02', 'App Test Clubs 01', 'App Test Clubs 02', [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
-    $hits = $ns.FindStrings([string[]]$want)
-    L ("one memory pass for: " + ($want -join ' | ') + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
+    # the clubs' records sat at the same addresses in earlier runs: a cached address counts if it still holds one of the names and a squad list
+    $hits = @{}; foreach ($w in $want) { $hits[$w] = New-Object System.Collections.Generic.List[long] }
+    $fromCache = 0
+    foreach ($a in @($cache.homeClub) + @($cache.awayClub)) {
+      if (-not $a) { continue }
+      $cur = $ns.Str([int64]$a, 0x3D)
+      if ($cur -and $hits.ContainsKey($cur) -and $ns.ClubEntries([int64]$a) -ge 10) { $hits[$cur].Add([int64]$a); $fromCache++ }
+    }
+    if ($fromCache -lt 2) { $hits = $ns.FindStrings([string[]]$want); $fromCache = 0 }
+    L ("club records " + $(if ($fromCache -ge 2) { 'from the last run' } else { 'scanned in one memory pass' }) + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
     foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test League 01', 'home', 'App Test Clubs 01'), @($sq.away, $AwayBaseId, 'App Test League 02', 'away', 'App Test Clubs 02'))) {
       $name = [string]$side[0].name; $code = [string]$side[0].code
       if (-not $name) { L "$($side[3]): no club name in the squad json; skipped"; continue }
@@ -182,13 +205,21 @@ try {
       }
       $secs = '{0:N1}' -f ((Get-Date) - $t0).TotalSeconds
       L "$($side[3]): $($copies.Count) club record(s) renamed in $secs s"
+      Save-Cache @{ ($side[3] + 'Club') = [long[]]@($copies) }
     }
     exit 0
   }
   $t0 = Get-Date
-  if (-not $ns.Locate([uint32]$HomeBaseId)) { L "player table not found through id $HomeBaseId"; exit 3 }
+  # the table sat at the same addresses in every run so far: try the last run's before the 40 s scan
+  $cached = $false
+  if ($cache -and $cache.tableLo -and $cache.tableHi) { $cached = $ns.UseTable([int64]$cache.tableLo, [int64]$cache.tableHi, [uint32]$HomeBaseId) }
+  if (-not $cached) {
+    if (-not $ns.Locate([uint32]$HomeBaseId)) { L "player table not found through id $HomeBaseId"; exit 3 }
+    Save-Cache @{ tableLo = $ns.TableLo; tableHi = $ns.TableHi }
+  }
   $n = ($ns.TableHi - $ns.TableLo) / 380 + 1
-  L ("player table 0x{0:X}..0x{1:X} ({2} records) found in {3:N1} s" -f $ns.TableLo, $ns.TableHi, $n, ((Get-Date) - $t0).TotalSeconds)
+  $how = if ($cached) { 'from the last run' } else { 'scanned' }
+  L ("player table 0x{0:X}..0x{1:X} ({2} records) {3} in {4:N1} s" -f $ns.TableLo, $ns.TableHi, $n, $how, ((Get-Date) - $t0).TotalSeconds)
   $rec = $ns.FindRec([uint32]$HomeBaseId); L ("placeholder 1 before: " + $ns.Describe($rec))
   if ($ReadOnly -or -not $SquadJson) { L 'read-only: nothing written'; exit 0 }
 
