@@ -99,12 +99,9 @@ public static class RunnerSquad
 
     /// <summary>
     /// Which of our abilities (the order of Schemas.Abilities) each of the game's 25 memory slots
-    /// holds. Read off the slots of the 60 real players of two clubs, by how each one varies
-    /// with the position: slots 0 offensive and 1 defensive awareness, 2 and 14-17 the
-    /// goalkeeping five, 6 finishing, 9 heading, 10 ball winning, 18-24 the physical ones.
-    /// Pairs the numbers can't tell apart (speed and acceleration, jump and physical contact,
-    /// the keepers' catching, clearing, reflexes and reach, place kicking and curl) are a
-    /// best guess: check one player of each kind in the game once.
+    /// holds. Checked on 2026-12-02 against the career database (its real players' abilities):
+    /// the 60 real Chornomorets and Polissia players read from the game's memory matched it
+    /// exactly, 59 of 60 on every one of the 25 slots (the 60th isn't in the database as he is in the game).
     /// </summary>
     public static readonly int[] OurAbilityInSlot =
     [

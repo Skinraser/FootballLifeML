@@ -36,7 +36,7 @@ public static class RunnerInstaller
         config.Save(db);
         return new Report(config,
             [$"Matches are played by {config.Runner!.Script} with {runnerDir}", $"Results come back to {config.ResultsDir}", "No game files were changed"],
-            ["Abilities go into the game's slots as the career has them (typical for the position where it has none; the slot order is inferred), and your eleven play in the game's own 3-5-2",
+            ["Abilities go into the game's slots as the career has them (typical for the position where it has none), and your eleven play in the game's own 3-5-2",
              "The competition's match length, extra time and penalties aren't set in the game"]);
     }
 

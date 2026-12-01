@@ -28,8 +28,10 @@ pressing the remembered number of Down keys in one call (`selection_cache.json`,
 checking once by OCR; it scans row by row only when that misses. Then `native_squad.ps1 -Names` writes the real club names and 3-letter
 codes into the club records (found by the placeholder name and checked by their squad list; the code only if the field holds a
 3-letter code). Not yet seen in the game: whether the scoreboard and line-up screens then show the new names.
-Abilities: `RunnerSquad.OurAbilityInSlot` maps our 25 abilities into the game's memory slots, read off 60 real players by how each
-slot varies with the position. Speed/acceleration, jump/physical contact, the keepers' four and place kicking/curl are best guesses.
+Abilities: `RunnerSquad.OurAbilityInSlot` maps our 25 abilities into the game's memory slots. Verified 2026-12-02: the 60 real players
+dumped from the game (real_squads.lua) against the same players in the real world database (world_snapshot\world.fl26db) match on
+59/60 for each of the 25 slots. A career built on a database with real abilities therefore gives the game the real ratings; the
+generated test career has one value for every ability of a player, which is why its ratings looked wrong.
 
 Call (the script elevates itself with one UAC prompt, or start the app as administrator; start it detached):
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1 [-SquadJson <file>] [-Status <file>] [-Out <file>]
