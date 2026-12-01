@@ -34,7 +34,9 @@ $tries = 0; while (-not (Front) -and $tries -lt 30) { [PK]::Focus($g.MainWindowH
 if (-not (Front)) { Log "$($g.ProcessName): could not bring to front; nothing sent"; exit 1 }
 Log "game $($g.ProcessName) in front; keys: '$Keys'"
 foreach ($k in ($Keys -split ',' | Where-Object { $_.Trim() })) {
-  $name = $k.Trim(); if (-not $map.ContainsKey($name)) { Log "unknown key $name; skipped"; continue }
+  $name = $k.Trim()
+  if ($name -eq 'Wait') { Start-Sleep -Milliseconds 900; continue }          # a pause (a screen changing), no key
+  if (-not $map.ContainsKey($name)) { Log "unknown key $name; skipped"; continue }
   if (-not (Front)) { Log 'lost focus; stopping'; exit 1 }
   $m = $map[$name]; $f = 0; if ($m[2]) { $f = 1 }
   [PK]::Tap($m[0], $m[1], $f, 50); Log "sent $name"; Start-Sleep -Milliseconds $DelayMs

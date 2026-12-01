@@ -64,7 +64,7 @@ public partial class CareerTests
             var ini = File.ReadAllText(Path.Combine(gameDir, "SiderAddons", "sider.ini"));
 
             var config = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
-            Assert.Equal((71581u, 71582u), (config.HomeTeam, config.AwayTeam));
+            Assert.Equal((71583u, 71584u), (config.HomeTeam, config.AwayTeam));
             Assert.Equal((186535u, 186565u, 30), (config.HomePlayers[0], config.AwayPlayers[0], config.AwayPlayers.Count));
             Assert.Equal(config.Runner, GameLinkConfig.Load(db)!.Runner);
 

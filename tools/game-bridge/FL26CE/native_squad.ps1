@@ -154,14 +154,14 @@ try {
     if (-not $SquadJson) { L 'club names need -SquadJson'; exit 5 }
     $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
     $t0 = Get-Date
-    $want = @('App Test Clubs 01', 'App Test Clubs 02', [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
+    $want = @('App Test League 01', 'App Test League 02', 'App Test Clubs 01', 'App Test Clubs 02', [string]$sq.home.name, [string]$sq.away.name) | Where-Object { $_ } | Select-Object -Unique
     $hits = $ns.FindStrings([string[]]$want)
     L ("one memory pass for: " + ($want -join ' | ') + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
-    foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test Clubs 01', 'home'), @($sq.away, $AwayBaseId, 'App Test Clubs 02', 'away'))) {
+    foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test League 01', 'home', 'App Test Clubs 01'), @($sq.away, $AwayBaseId, 'App Test League 02', 'away', 'App Test Clubs 02'))) {
       $name = [string]$side[0].name; $code = [string]$side[0].code
       if (-not $name) { L "$($side[3]): no club name in the squad json; skipped"; continue }
       $copies = @(); $t0 = Get-Date
-      foreach ($old in @($side[2], $name)) {
+      foreach ($old in @($side[2], $side[4], $name)) {
         if (-not $hits.ContainsKey($old)) { continue }
         foreach ($a in $hits[$old]) {
           $n = $ns.ClubEntries($a)

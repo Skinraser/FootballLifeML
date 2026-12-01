@@ -15,8 +15,9 @@ public static class RunnerInstaller
     public const string DefaultRunnerDir = @"C:\Games\spfl26\FL26CE";
     public const string ScriptName = "play_career_match.ps1";
 
-    // run_match.ps1's two clubs (App Test Clubs 01 and 02) and the player ids it writes the squads into
-    const uint HomeTeam = 71581, AwayTeam = 71582, HomeFirstPlayer = 186535, AwayFirstPlayer = 186565;
+    // run_match.ps1's two clubs (the first two of "App Test League", built 2026-12-02; before that App Test Clubs 01 and 02,
+    // team ids 71581 and 71582) and the player ids it writes the squads into
+    const uint HomeTeam = 71583, AwayTeam = 71584, HomeFirstPlayer = 186535, AwayFirstPlayer = 186565;
 
     public sealed record Report(GameLinkConfig Config, List<string> Log, List<string> Warnings);
 

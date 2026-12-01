@@ -5,7 +5,7 @@
 # "0" in game, see modules\common\kits.lua RELOAD_MAP_VKEY) to read the changed map.  UNTESTED in game (written 2026-11-24, game not running).
 # Not elevated: the files are in the user's game folder.  Backup of the map goes to FL26CE\backups.
 param([string]$HomeKit = 'Ukrainian Premier League\Chornomorets Odesa', [string]$AwayKit = 'Ukrainian Premier League\Polissia Zhytomyr',
-      [int]$HomeId = 71581, [int]$AwayId = 71582, [string]$Restore = '')
+      [int]$HomeId = 71583, [int]$AwayId = 71584, [string]$Restore = '')
 $ErrorActionPreference = 'Stop'
 $kits = 'C:\Games\SP Football Life 2027\SiderAddons\content\kits'
 $map = "$kits\map.txt"
