@@ -144,6 +144,7 @@ public static class RunnerSquad
             fixture = fixtureId.ToString(CultureInfo.InvariantCulture),
             home_team = config.HomeTeam,
             away_team = config.AwayTeam,
+            user_side = plan.UserIsHome ? "home" : "away",      // the side the pad is given to at the controller screen
             results_dir = config.ResultsDir,
             written_at = DateTimeOffset.Now.ToString("o", CultureInfo.InvariantCulture),
             home = Side(plan.Home, config.HomePlayers),

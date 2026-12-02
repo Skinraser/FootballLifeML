@@ -112,6 +112,7 @@ public partial class CareerTests
                 string Name(int slot) => home[slot].GetProperty("name").GetString()!;
                 var code = squad.RootElement.GetProperty("home").GetProperty("code").GetString()!;
                 Assert.Matches("^[A-Z0-9]{3}$", code);
+                Assert.Equal(plan.UserIsHome ? "home" : "away", squad.RootElement.GetProperty("user_side").GetString());
                 int[] starting = [0, 13, 5, 10, 23, 19, 9, 24, 27, 14, 11];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));

@@ -12,7 +12,8 @@ public sealed record MatchSquadPlayer(long PlayerId, string Name, string Positio
 public sealed record MatchSquad(long ClubId, string Club, string ShortName, IReadOnlyList<MatchSquadPlayer> Players);
 
 /// <summary>What FL26 needs for one of your matches: both squads in order, and the competition's rules.</summary>
-public sealed record MatchPlan(long FixtureId, MatchSquad Home, MatchSquad Away, int MatchMinutes, bool ExtraTime, bool Penalties);
+/// <param name="UserIsHome">Whether the user's own club is the home side (it is the away side in an away match, and the pad has to be given to it).</param>
+public sealed record MatchPlan(long FixtureId, MatchSquad Home, MatchSquad Away, int MatchMinutes, bool ExtraTime, bool Penalties, bool UserIsHome = true);
 
 // What the game link (FootballLifeModing.GameLink) asks of the career.
 public sealed partial class CareerGame
@@ -34,7 +35,7 @@ public sealed partial class CareerGame
         // a league match is over at ninety minutes; a knockout tie that has to have a winner
         // today is played to a finish, so the game is told to allow extra time and penalties
         var rules = RulesFor(fixtureId);
-        return new MatchPlan(fixtureId, SquadFor(f.Home), SquadFor(f.Away), rules.Minutes, rules.ExtraTime, rules.Penalties);
+        return new MatchPlan(fixtureId, SquadFor(f.Home), SquadFor(f.Away), rules.Minutes, rules.ExtraTime, rules.Penalties, f.Home == mine);
     }
 
     MatchSquad SquadFor(long clubId)

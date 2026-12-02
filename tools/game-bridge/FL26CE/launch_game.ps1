@@ -94,7 +94,7 @@ function Screen-Of([string]$shot) {
   # team selection is headed "Doma" and "V gostyakh" (home, away), and so is the controller selection before it, which has the
   # user's name ("Polzovatel 1") under the home header: that one needs its own Enter
   if ((Read-Region $shot 150 45 580 60 'ru') -match '\u0414\u043e\u043c\u0430' -and (Read-Region $shot 870 45 580 60 'ru') -match '\u0433\u043e\u0441\u0442') {
-    if ((Read-Region $shot 300 105 330 50 'ru') -match '\u041f\u043e\u043b\u044c\u0437\u043e\u0432') { return 'controllers' }
+    if (((Read-Region $shot 300 105 330 50 'ru') -match '\u041f\u043e\u043b\u044c\u0437\u043e\u0432') -or ((Read-Region $shot 1000 105 400 50 'ru') -match '\u041f\u043e\u043b\u044c\u0437\u043e\u0432')) { return 'controllers' }     # his pad under Home, or moved to Away
     return 'teams'
   }
   'other'
@@ -132,7 +132,24 @@ while (($started -and $screen -ne 'title') -or $screen -eq 'none') {
 # from the title screen there are menus and notices to pass; from the main menu three presses lead to team selection
 $presses = 4; if ($screen -eq 'title') { $presses = 12 }
 Set-State 'opening_menu' 'opening Kick Off'
+# away fixtures: the pad is given to the user's own side on the controller screen (it starts under "Home"; Right moves it across)
+$userAway = $false
+if ($Squad -and (Test-Path $Squad)) { try { $userAway = ((Get-Content $Squad -Raw -Encoding UTF8 | ConvertFrom-Json).user_side -eq 'away') } catch { $null = $_ } }
+$gaveAway = $false
+$padRx = '\u041f\u043e\u043b\u044c\u0437\u043e\u0432'     # "Polzov(atel 1)": the user's name above his pad
 for ($i = 0; $i -lt $presses -and $screen -ne 'teams'; $i++) {
+  if ($screen -eq 'controllers' -and $userAway -and -not $gaveAway) {
+    $gaveAway = $true; $onAway = $false
+    for ($m = 0; $m -lt 3 -and -not $onAway; $m++) {
+      $shot = Send-Keys 'Right'
+      if ($shot -and (Read-Region $shot 1000 105 400 50 'ru') -match $padRx) { $onAway = $true }
+    }
+    if ($onAway) { 'the pad is on the away side' }
+    else {
+      for ($m = 0; $m -lt 3; $m++) { $shot = Send-Keys 'Left'; if ($shot -and (Read-Region $shot 300 105 330 50 'ru') -match $padRx) { break } }
+      'the pad could not be moved to the away side: it stays under Home'
+    }
+  }
   $screen = Screen-Of (Send-Keys 'Enter')
   # a screen still loading is looked at again before another press, which would land on whatever it becomes
   for ($look = 0; $look -lt 2 -and $screen -ne 'teams'; $look++) { Start-Sleep -Milliseconds $PauseMs; $screen = Screen-Of (Send-Keys '') }
