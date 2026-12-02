@@ -18,10 +18,11 @@ public partial class CareerTests
             @{ name = $side.name; players = @(@{ player_id = $side.players[0].id; is_substitute = $false; minutes = 90; goals = 0; assists = 0 },
                                               @{ player_id = $side.players[10].id; is_substitute = $false; minutes = 90; goals = 1; assists = 0 }) }
         }
-        @{ ok = $true; exit_code = 0; error = $null; finished_at = (Get-Date).ToString('o'); home_club = $sq.home.name; away_club = $sq.away.name
+        $lag = Test-Path "$PSScriptRoot\lag.txt"
+        @{ ok = (-not $lag); exit_code = $(if ($lag) { 7 } else { 0 }); error = $(if ($lag) { 'could not reach the first row of the list' } else { $null }); finished_at = (Get-Date).ToString('o'); home_club = $sq.home.name; away_club = $sq.away.name
            result = @{ stats = @{ home_score = 1; away_score = 1; clock_minutes = 90; period = 3; pk_home_score = 0; pk_away_score = 0 } }
-           stats = @($sides) } | ConvertTo-Json -Depth 8 | Set-Content $Out -Encoding UTF8
-        exit 0
+           stats = $(if ($lag) { @() } else { @($sides) }) } | ConvertTo-Json -Depth 8 | Set-Content $Out -Encoding UTF8
+        exit $(if ($lag) { 7 } else { 0 })
         """;
 
     static async Task<MatchRunner.State> Ended(MatchRunner runner)
@@ -74,6 +75,51 @@ public partial class CareerTests
         }
     }
 
+    [Fact]
+    public async Task A_score_kept_alone_takes_the_games_lines_when_they_come_later()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        var (tmp, db, clubs) = League();
+        using (tmp)
+        using (db)
+        {
+            var (gameDir, _) = FakeGame(tmp);
+            var runnerDir = Path.Combine(gameDir, "runner");
+            Directory.CreateDirectory(runnerDir);
+            File.WriteAllText(Path.Combine(runnerDir, "run_match.ps1"), StubRunMatch);
+            var config = RunnerInstaller.Install(db, gameDir, runnerDir).Config;
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[2], season: 2026, seed: 5);
+            for (var i = 0; i < 60 && game.Continue().Stopped != "match"; i++) { }
+            var fixture = game.Fixtures(clubs[2]).First(f => f.HomeGoals == null);
+            new MatchExporter(db).Export(fixture.Id);
+
+            // the stats could not be read (the game lagged): the score alone is delivered and kept, the sim filling in the rest
+            File.WriteAllText(Path.Combine(runnerDir, "lag.txt"), "");
+            var runner = new MatchRunner();
+            runner.Start(config, fixture.Id);
+            var first = await Ended(runner);
+            Assert.True(first.ExitCode == 0, string.Join('\n', first.Output));
+            long Apps() => db.Connection.ExecuteScalar<long>("SELECT coalesce(sum(apps), 0) FROM player_season");
+            var before = Apps();
+            Assert.True(new ResultImporter(db).ImportAll().Single().Imported);
+            Assert.Equal("fl26", game.Match(fixture.Id).Fixture.PlayedBy);
+            Assert.True(Apps() > before + 11, "the sim's lines are in the seasons");
+
+            // the stats read on a second try: the game's lines take the place of the sim's, and nothing is counted twice
+            File.Delete(Path.Combine(runnerDir, "lag.txt"));
+            runner.Start(config, fixture.Id);
+            var second = await Ended(runner);
+            Assert.True(second.ExitCode == 0, string.Join('\n', second.Output));
+            var again = Assert.Single(new ResultImporter(db).ImportAll());
+            Assert.True(again.Imported, again.Message);
+            Assert.Contains("players' stats", again.Message);
+            var match = game.Match(fixture.Id);
+            Assert.Equal((1, 1, "fl26-detail"), (match.Fixture.HomeGoals!.Value, match.Fixture.AwayGoals!.Value, match.Fixture.PlayedBy!));
+            Assert.Equal((4, 2), (match.Players.Count, match.Players.Sum(p => p.Goals)));
+            Assert.Equal(before + 4, Apps());     // the sim's lines left the seasons, the game's four came in
+        }
+    }
     [Fact]
     public async Task The_match_runner_plays_an_export_and_its_result_comes_back()
     {

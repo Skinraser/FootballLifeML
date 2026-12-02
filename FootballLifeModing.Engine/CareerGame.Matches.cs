@@ -343,6 +343,64 @@ public sealed partial class CareerGame
         return Finish(c, fixtureId, f, result, game.Players is { Count: > 0 } ? "fl26-detail" : "fl26", squads);
     }
 
+    /// <summary>
+    /// Whether FL26's lines can still be added to a match of yours: it was kept with the score alone ("fl26": the sim made up
+    /// who played and scored) and the game's score is the same one.
+    /// </summary>
+    public bool CanAddGameDetail(long fixtureId, int homeGoals, int awayGoals) =>
+        _conn.Rows<(long? H, long? A, string? By)>("SELECT home_goals, away_goals, played_by FROM fixture WHERE id = @fixtureId", new { fixtureId })
+            .FirstOrDefault() is { H: not null } m && m.By == "fl26" && m.H == homeGoals && m.A == awayGoals;
+
+    /// <summary>
+    /// The game's own lines for a match already kept as a score: they take the place of the sim's lines (goals, minutes, events and
+    /// every player's season), and nothing else is done again — the board, the fans and the players' fitness were settled when the
+    /// score came in, and the injuries and bans the sim gave stay.
+    /// </summary>
+    public MatchView AddGameDetail(long fixtureId, GameResult game)
+    {
+        if (game.Players is not { Count: > 0 }) throw new ArgumentException("the game's result has no player lines");
+        if (!CanAddGameDetail(fixtureId, game.HomeGoals, game.AwayGoals)) throw new InvalidOperationException("that match has been played");
+        var (c, f, squads) = YourMatch(fixtureId, allowPlayed: true);
+        var rng = RngFor(fixtureId);
+        var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
+            rng, (game.HomeGoals, game.AwayGoals), RulesFor(fixtureId));
+        var result = FromGame(game, f, squads, rng, fitted);
+        var season = _conn.ExecuteScalar<long>("SELECT season FROM fixture WHERE id = @fixtureId", new { fixtureId });
+        using var tx = _conn.BeginTransaction();
+        // what the sim's lines added to the seasons comes out first, then the game's go in
+        _conn.Execute("""
+            UPDATE player_season SET
+                apps = apps - 1, starts = starts - @starts, minutes = minutes - @minutes, goals = goals - @goals, assists = assists - @assists,
+                yellow = yellow - @yellow, red = red - @red, rating_sum = rating_sum - @rating, rated = rated - 1
+            WHERE player_id = @player AND season = @season AND club_id = @club
+            """, _conn.Rows<(long Player, long Club, long Started, long On, long Off, long Goals, long Assists, long Yellow, long Red, double Rating)>(
+                "SELECT player_id, club_id, started, minute_on, minute_off, goals, assists, yellow, red, coalesce(rating, 0) FROM player_match WHERE fixture_id = @fixtureId",
+                new { fixtureId }, tx).Select(r => new { player = r.Player, club = r.Club, season, starts = r.Started, minutes = r.Off - r.On, goals = r.Goals,
+                assists = r.Assists, yellow = r.Yellow, red = r.Red, rating = r.Rating }), tx);
+        foreach (var table in new[] { "fixture_goal", "player_match", "match_event" })
+            _conn.Execute($"DELETE FROM {table} WHERE fixture_id = @fixtureId", new { fixtureId }, tx);
+        _conn.Execute("INSERT INTO fixture_goal (fixture_id, minute, club_id, player_id, assist_id) VALUES (@fixtureId, @Minute, @club, @Scorer, @Assist)",
+            result.Goals.Select(g => new { fixtureId, g.Minute, club = g.Home ? f.Home : f.Away, g.Scorer, g.Assist }), tx);
+        _conn.Execute("""
+            INSERT INTO player_match (fixture_id, player_id, club_id, position, started, minute_on, minute_off, goals, assists, yellow, red, injured, rating)
+            VALUES (@fixtureId, @PlayerId, @club, @Position, @Started, @MinuteOn, @MinuteOff, @Goals, @Assists, @Yellow, @Red, @injured, @Rating)
+            """, result.Players.Select(p => new { fixtureId, p.PlayerId, club = p.Home ? f.Home : f.Away, p.Position, p.Started, p.MinuteOn, p.MinuteOff,
+                p.Goals, p.Assists, p.Yellow, p.Red, injured = p.InjuryDays > 0, p.Rating }), tx);
+        _conn.Execute("""
+            INSERT INTO player_season (player_id, season, club_id, apps, starts, minutes, goals, assists, yellow, red, rating_sum, rated)
+            VALUES (@PlayerId, @season, @club, 1, @starts, @minutes, @Goals, @Assists, @Yellow, @Red, @ratingSum, 1)
+            ON CONFLICT (player_id, season, club_id) DO UPDATE SET
+                apps = apps + 1, starts = starts + excluded.starts, minutes = minutes + excluded.minutes,
+                goals = goals + excluded.goals, assists = assists + excluded.assists, yellow = yellow + excluded.yellow,
+                red = red + excluded.red, rating_sum = rating_sum + excluded.rating_sum, rated = rated + 1
+            """, result.Players.Where(p => p.PlayerId > 0).Select(p => new { p.PlayerId, season, club = p.Home ? f.Home : f.Away, starts = p.Started ? 1 : 0,
+                minutes = p.MinuteOff - p.MinuteOn, p.Goals, p.Assists, p.Yellow, p.Red, ratingSum = p.Rating }), tx);
+        _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
+            result.Events.Select(e => new { fixtureId, e.Minute, e.Kind, club = e.Home ? f.Home : f.Away, e.PlayerId, e.OtherId }), tx);
+        _conn.Execute("UPDATE fixture SET played_by = 'fl26-detail' WHERE id = @fixtureId", new { fixtureId }, tx);
+        tx.Commit();
+        return Match(fixtureId);
+    }
     MatchView Finish(Row c, long fixtureId, (long Home, long Away) f, SimResult result, string playedBy, Dictionary<long, List<SquadPlayer>> squads)
     {
         Save(fixtureId, f.Home, f.Away, result, playedBy, squads, c.Date, c.Seed);
@@ -383,7 +441,7 @@ public sealed partial class CareerGame
                              HomePens: fitted.HomePens, AwayPens: fitted.AwayPens);
     }
 
-    (Row Career, (long Home, long Away) Fixture, Dictionary<long, List<SquadPlayer>> Squads) YourMatch(long fixtureId)
+    (Row Career, (long Home, long Away) Fixture, Dictionary<long, List<SquadPlayer>> Squads) YourMatch(long fixtureId, bool allowPlayed = false)
     {
         var c = Require();
         var f = _conn.Rows<(long Home, long Away, string Date, long? Goals)>(
@@ -391,7 +449,7 @@ public sealed partial class CareerGame
         if (f.Date == null) throw new KeyNotFoundException($"no fixture {fixtureId}");
         var mine = new[] { MyClub(c) ?? 0, c.NationClubId ?? 0 };
         if (!mine.Contains(f.Home) && !mine.Contains(f.Away)) throw new InvalidOperationException("that isn't your match");
-        if (f.Goals != null) throw new InvalidOperationException("that match has been played");
+        if (f.Goals != null && !allowPlayed) throw new InvalidOperationException("that match has been played");
         if (string.CompareOrdinal(f.Date, c.GameDate) > 0) throw new InvalidOperationException($"that match is on {f.Date}; continue until then");
         var squads = Squads(c.CompetitionId, c.Date);
         // a cup tie brings a club from another division, which your league's squads don't hold;

@@ -37,15 +37,20 @@ public sealed class ResultImporter(WorldDb db)
                 return new Outcome(name, false, $"the last export was for another match ({map.Values.First().Fixture}); export this one and play it again", fixtureId);
 
             var game = new CareerGame(db);
-            var plan = game.MatchSquads(fixtureId);
-            long Club(uint team) => team == config.HomeTeam ? plan.Home.ClubId : plan.Away.ClubId;
+            // the fixture's own two clubs (not its squads: the match may already be kept as a score)
+            var clubs = db.Connection.Rows<(long Home, long Away)>("SELECT home_club_id, away_club_id FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
+            if (clubs.Home == 0) return new Outcome(name, false, $"no fixture {fixtureId}", fixtureId);
+            long Club(uint team) => team == config.HomeTeam ? clubs.Home : clubs.Away;
             long? Ours(uint? gid) => gid is { } g && map.TryGetValue(g, out var m) ? m.Player : null;
             var players = file.Players?.Where(p => map.ContainsKey(p.Player))
                 .Select(p => new GamePlayerLine(map[p.Player].Player, Club(p.Team), p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red,
                     p.Injured, p.Rating)).ToList();
             var events = file.Events?.Select(e => new GameEvent(e.Minute, e.Type, Club(e.Team), Ours(e.Player), Ours(e.Assist), Ours(e.PlayerOff), Ours(e.PlayerOn)))
                 .ToList();
-            var view = game.ApplyResult(fixtureId, new GameResult(file.HomeScore, file.AwayScore, file.PkHome, file.PkAway, players, events));
+            var result = new GameResult(file.HomeScore, file.AwayScore, file.PkHome, file.PkAway, players, events);
+            // a match already kept as a score gets the game's lines when they come later (a first read of the stats that failed)
+            var addsDetail = players is { Count: > 0 } && game.CanAddGameDetail(fixtureId, file.HomeScore, file.AwayScore);
+            var view = addsDetail ? game.AddGameDetail(fixtureId, result) : game.ApplyResult(fixtureId, result);
 
             Directory.CreateDirectory(config.ImportedDir);
             File.Move(path, Path.Combine(config.ImportedDir, $"{Path.GetFileNameWithoutExtension(path)}-{DateTime.Now:yyyyMMdd-HHmmss}.json"), overwrite: true);
