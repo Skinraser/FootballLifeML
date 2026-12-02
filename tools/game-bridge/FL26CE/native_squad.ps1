@@ -248,6 +248,8 @@ try {
   $how = if ($cached) { 'from the last run' } else { 'scanned' }
   L ("player table 0x{0:X}..0x{1:X} ({2} records) {3} in {4:N1} s" -f $ns.TableLo, $ns.TableHi, $n, $how, ((Get-Date) - $t0).TotalSeconds)
   $rec = $ns.FindRec([uint32]$HomeBaseId); L ("placeholder 1 before: " + $ns.Describe($rec))
+  # what each placeholder of the first club was before it is written over (its registered position): the game's own lineup follows its slots
+  try { L ('original positions by offset (home club): ' + ((0..29 | ForEach-Object { $r0 = $ns.FindRec([uint32]($HomeBaseId + $_)); if ($r0) { '' + $_ + '=' + $ns.Pos($r0) } else { '' + $_ + '=?' } }) -join ' ')) } catch { $null = $_ }
   if ($ReadOnly -or -not $SquadJson) { L 'read-only: nothing written'; exit 0 }
 
   $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json

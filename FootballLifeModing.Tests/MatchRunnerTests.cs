@@ -113,7 +113,7 @@ public partial class CareerTests
                 var code = squad.RootElement.GetProperty("home").GetProperty("code").GetString()!;
                 Assert.Matches("^[A-Z0-9]{3}$", code);
                 Assert.Equal(plan.UserIsHome ? "home" : "away", squad.RootElement.GetProperty("user_side").GetString());
-                int[] starting = [0, 13, 5, 10, 23, 19, 9, 24, 27, 14, 11];
+                int[] starting = [0, 8, 10, 16, 23, 19, 22, 6, 24, 14, 27];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));
                 foreach (var slot in starting)
@@ -124,7 +124,7 @@ public partial class CareerTests
                     Assert.Equal(plan.Home.Players.Single(p => p.Name == Name(slot)).PlayerId, ours);
                 }
                 // the nearest places: nobody up front is moved into the back three while a defender plays further on
-                var back = new[] { 13, 5, 10 }.Select(s => home[s].GetProperty("pos").GetInt32()).ToList();
+                var back = new[] { 8, 10, 16 }.Select(s => home[s].GetProperty("pos").GetInt32()).ToList();
                 Assert.All(back, p => Assert.InRange(p, Positions.CB, Positions.RB));
             }
 

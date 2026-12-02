@@ -16,16 +16,19 @@ public static class RunnerSquad
     /// <summary>The runner writes this many players a side.</summary>
     public const int SideSize = 30;
 
-    // The game puts the same slots of a test club on the pitch whoever is in them, in its own
-    // 3-5-2 (seen in two matches): the keeper's slot first, then the ten outfield ones, and the
-    // slots its substitutes came from
+    // The game puts the same slots of a test club on the pitch whoever is in them, in its own 3-5-2: the keeper's slot first,
+    // then the ten outfield ones, and the slots its substitutes came from. WHICH slots depends on the world the league was built
+    // in: these are the ones the game started in App Test League (built 2026-12-02), read from the minutes of the two matches
+    // played in it (fixtures 5 and 14: the same eleven slots in both clubs, one of them a keeper's, 22, that had been given a
+    // goalkeeper as a "bench" man and so played in midfield) and from the order the match menu and the stats screen list
+    // them in: the keeper, three defenders, five midfielders, two forwards. The midfielders' sides are a guess.
     static readonly (int Slot, int Position)[] Lineup =
     [
-        (0, Positions.GK), (13, Positions.CB), (5, Positions.CB), (10, Positions.CB), (23, Positions.DMF), (19, Positions.CMF),
-        (9, Positions.CMF), (24, Positions.LMF), (27, Positions.RMF), (14, Positions.CF), (11, Positions.CF),
+        (0, Positions.GK), (8, Positions.CB), (10, Positions.CB), (16, Positions.CB), (23, Positions.DMF), (19, Positions.CMF),
+        (22, Positions.CMF), (6, Positions.LMF), (24, Positions.RMF), (14, Positions.CF), (27, Positions.CF),
     ];
-    static readonly int[] BenchSlots = [22, 16, 6, 15];
-
+    // slots the game's substitutes were taken from in those matches, first: the second keeper goes in the first
+    static readonly int[] BenchSlots = [3, 9, 15, 17];
     // where each position stands (x across, y up the pitch), by position number: how far a man is moved
     static readonly (int X, int Y)[] Spots =
         [(50, 6), (50, 24), (14, 28), (86, 28), (50, 44), (50, 54), (16, 60), (84, 60), (50, 66), (16, 78), (84, 78), (50, 76), (50, 84)];
