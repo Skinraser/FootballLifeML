@@ -282,7 +282,8 @@ try {
   $script:picked['away'] = [string]$script:lastClubText
   $null = Send-Keys 'Enter' 2500                       # lock away team -> match menu (loads for a few seconds)
   # match menu reached when the club names header (OCR) is readable; for the default clubs wait for "clubs"
-  $hdrRx = if ($HomeClub -match '^App Test') { '(?i)app\s*test|clubs|league' } else { '(?i)' + [regex]::Escape(($HomeName -split '\s+')[0]) }
+  $hdrWords = @(($HomeName + ' ' + $AwayName) -split '\s+' | Where-Object { $_.Length -ge 4 } | ForEach-Object { [regex]::Escape($_) })     # any word of either name: the OCR drops letters ("horndmorets Odesa")
+  $hdrRx = if ($HomeClub -match '^App Test' -or $hdrWords.Count -eq 0) { '(?i)app\s*test|clubs|league' } else { '(?i)(' + ($hdrWords -join '|') + ')' }
   $txt = ''
   for ($w = 0; $w -lt 10 -and $txt -notmatch $hdrRx; $w++) {
     $shot = Send-Keys '' 1000
