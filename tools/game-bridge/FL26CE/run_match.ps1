@@ -124,7 +124,8 @@ function Is-Club([string]$text, [string]$nn) {
 # How many Down presses reached each list entry last time (from the first entry), so the next run presses them in ONE call and
 # checks once, instead of one key and one screenshot per row (about 4 s each). Verified by OCR every time; a miss falls back to scanning.
 $cacheFile = "$here\selection_cache.json"
-$script:steps = @{ homeLeagueKeys = 'Down,Down,Down,Down,Enter,Wait'; homeClub = 0; awayLeagueKeys = 'Down,Down,Down,Down,Enter,Wait'; awayClub = 1 }
+$script:steps = @{ homeLeagueKeys = 'Down,Down,Down,Down,Enter,Wait,Enter,Wait'; homeClub = 0; awayLeagueKeys = 'Down,Down,Down,Down,Enter,Wait,Enter,Wait'; awayClub = 1 }
+# Select Team groups the leagues (UEFA, CONMEBOL, CONCACAF, AFC, CAF) and opening one REPLACES the list with its contents (the cursor on its first entry): four Down to CAF, Enter; Enter again on its one country, Algeria, and the cursor is on our one league. Checked by OCR; if it isn't there the run looks for it. The clubs sort by name (the squad's two and six App Test League fillers).
 # the league is the 5th and last group on the list (confgroups: Select Team slot 75 -> group 4, after UEFA, CONMEBOL, CONCACAF, AFC): four Down, then Enter opens it with the cursor on its one league. Checked by OCR; if it isn't there the run looks for it and keeps what it finds. Its clubs sort first (App Test League 01, 02).
 if (Test-Path $cacheFile) {
   try { $j = Get-Content $cacheFile -Raw | ConvertFrom-Json; foreach ($k in @($script:steps.Keys)) { if ($null -ne $j.$k) { if ($script:steps[$k] -is [string]) { $script:steps[$k] = [string]$j.$k } else { $script:steps[$k] = [int]$j.$k } } } } catch { $null = $_ }
@@ -193,7 +194,7 @@ function Select-League([string]$side, [string]$rx, [string[]]$prefix = @()) {
     $path = Learn-League $side $rx $prefix
   }
   if ($null -eq $path) { return $false }
-  Remember-Steps $key ($path -join ',')
+  if (-not $known) { Remember-Steps $key ($path -join ',') }     # only a path found from the top of the list is kept
   return $true
 }
 

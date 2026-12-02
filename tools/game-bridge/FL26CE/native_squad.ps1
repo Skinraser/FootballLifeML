@@ -110,15 +110,20 @@ public class NativeSquad {
   }
   // ---- club records (FL27 layout, 2026-11-13: squad list of 30 x {marker, player id} 0x548 bytes BEFORE the name, 3-letter code at name+0x46)
   // ONE pass over the game's writable memory for several zero-terminated strings (a pass costs about 40 s, mostly reading the memory)
-  public Dictionary<string, List<long>> FindStrings(string[] strs) {
+  public Dictionary<string, List<long>> FindStrings(string[] strs) { return FindStrings(strs, 0, long.MaxValue); }
+  // the same, only in the part of memory between lo and hi (the club records moved by a few MB between two runs: a window round
+  // the last run's addresses takes a second or two, the whole memory 40 s)
+  public Dictionary<string, List<long>> FindStrings(string[] strs, long lo, long hi) {
     var pats = new List<byte[]>(); var res = new Dictionary<string, List<long>>(); bool[] first = new bool[256]; int maxLen = 1;
     foreach (var s in strs) { var b = Encoding.UTF8.GetBytes(s + "\0"); pats.Add(b); res[s] = new List<long>(); first[b[0]] = true; if (b.Length > maxLen) maxLen = b.Length; }
     long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + maxLen];
     while (VirtualQueryEx(h, (IntPtr)addr, out m, (IntPtr)Marshal.SizeOf(typeof(MBI))) != IntPtr.Zero) {
       long b0 = (long)m.Base, sz = (long)m.Size; addr = b0 + sz; if (sz <= 0) break;
+      if (addr <= lo) continue; if (b0 >= hi) break;
       bool writable = (m.Prot & 0x04) != 0 || (m.Prot & 0x08) != 0 || (m.Prot & 0x40) != 0 || (m.Prot & 0x80) != 0;
       if (m.State != 0x1000 || !writable || (m.Prot & 0x100) != 0) continue;
       for (long off = 0; off < sz; off += chunk) {
+        if (b0 + off + chunk <= lo || b0 + off >= hi) continue;
         int n = (int)Math.Min(chunk + maxLen, sz - off); IntPtr rd;
         if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < maxLen) continue;
         int lim = (int)rd - maxLen;
@@ -180,7 +185,19 @@ try {
       $cur = $ns.Str([int64]$a, 0x3D)
       if ($cur -and $hits.ContainsKey($cur) -and $ns.ClubEntries([int64]$a) -ge 10) { $hits[$cur].Add([int64]$a); $fromCache++ }
     }
-    if ($fromCache -lt 2) { $hits = $ns.FindStrings([string[]]$want); $fromCache = 0 }
+    if ($fromCache -lt 2) {
+      # moved since the last run (a few MB): look in a window round where they were before the whole memory
+      $old = @(@($cache.homeClub) + @($cache.awayClub) | Where-Object { $_ })
+      $hits = $null
+      if ($old.Count -gt 0) {
+        $lo = [int64]($old | Measure-Object -Minimum).Minimum - 0x10000000; $hi = [int64]($old | Measure-Object -Maximum).Maximum + 0x10000000
+        $hits = $ns.FindStrings([string[]]$want, $lo, $hi)
+        $good = 0; foreach ($k in @($hits.Keys)) { foreach ($a in $hits[$k]) { if ($ns.ClubEntries($a) -ge 10) { $good++ } } }
+        if ($good -lt 2) { $hits = $null }
+      }
+      if (-not $hits) { $hits = $ns.FindStrings([string[]]$want) }
+      $fromCache = 0
+    }
     L ("club records " + $(if ($fromCache -ge 2) { 'from the last run' } else { 'scanned in one memory pass' }) + (" in {0:N1} s" -f ((Get-Date) - $t0).TotalSeconds))
     foreach ($side in @(@($sq.home, $HomeBaseId, 'App Test League 01', 'home', 'App Test Clubs 01', $extra[0]), @($sq.away, $AwayBaseId, 'App Test League 02', 'away', 'App Test Clubs 02', $extra[1]))) {
       $name = [string]$side[0].name; $code = [string]$side[0].code
