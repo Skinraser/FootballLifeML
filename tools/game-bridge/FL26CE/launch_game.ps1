@@ -4,7 +4,7 @@
 # are first given the crests and kits of the squad file's clubs. UI: 1600x900, Russian.
 # Exit codes: 0 at team selection | 1 the game didn't start | 2 not elevated | 3 team selection not reached | 4 the app's world is not active
 param([Parameter(Mandatory)][string]$GameDir, [string]$Squad = '', [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [string]$Status = '',
-      [string]$OcrLib = '', [int]$LoadTimeoutSec = 300, [int]$PauseMs = 2000,
+      [string]$OcrLib = '', [int]$LoadTimeoutSec = 300, [int]$PauseMs = 1200,
       [switch]$CheckOnly,
       [switch]$NavigateOnly)    # only the screens, for a game already in front of you (and for tests)
 $ErrorActionPreference = 'Stop'

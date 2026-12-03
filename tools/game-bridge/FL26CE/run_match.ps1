@@ -267,10 +267,7 @@ try {
     if ($LASTEXITCODE -eq 0) {
       $script:namesDone = $true
       $HomeClub = [regex]::Escape($HomeName); $AwayClub = [regex]::Escape($AwayName)
-      $others = @(3..8 | ForEach-Object { 'App Test League 0' + $_ }) + @($HomeName, $AwayName)
-      $script:steps['homeClub'] = @($others | Where-Object { $_ -ne $HomeName -and [string]::Compare($_, $HomeName, $true) -lt 0 }).Count
-      $script:steps['awayClub'] = @($others | Where-Object { $_ -ne $AwayName -and [string]::Compare($_, $AwayName, $true) -lt 0 }).Count
-      Set-State 'selecting_teams' "selecting $HomeName (home, row $($script:steps['homeClub'])) and $AwayName (away, row $($script:steps['awayClub']))"
+      # the league's clubs are listed in the order of their team ids, not by name: the home slot club first, the away slot club second
     } else { Set-State 'writing_squads' ('club names not written before selection (exit ' + $LASTEXITCODE + '): ' + ($cout -join ' | ')) }
   }
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
