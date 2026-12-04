@@ -270,6 +270,20 @@ try {
       # the league's clubs are listed in the order of their team ids, not by name: the home slot club first, the away slot club second
     } else { Set-State 'writing_squads' ('club names not written before selection (exit ' + $LASTEXITCODE + '): ' + ($cout -join ' | ')) }
   }
+  if ($SquadJson) {
+    # The app's matches: nothing here varies, so ALL the keys go in one call, with no screenshot or OCR between them. Home column
+    # first: CAF (4th group down), Algeria, our league, row 1 (the home slot club: the lists are in team id order, and the home
+    # slot always holds the fixture's home side, whoever the pad belongs to). Then the away column the same way, one row down.
+    # Then the pause for the match menu, and kick-off.
+    $league = 'Down,Down,Down,Down,Enter,Wait,Enter,Wait'
+    $seq = "$league,Enter,Wait,Up,Up,Enter,Wait,Wait,$league,Enter,Wait,Up,Up,Down,Enter,Wait,Wait,Wait,Wait,Wait,Wait,Enter"
+    Set-State 'kickoff' "picking $HomeName and $AwayName and starting the match"
+    $matchStart = Get-Date
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $seq -DelayMs 150 -Shot "$shotDir\kickoff.png" | Out-Null
+    # never sent twice (half of it would land on other screens): if the game lost the foreground, the rest is the user's, and the
+    # result is still waited for and collected
+    $keysStopped = ($LASTEXITCODE -ne 0)
+  } else {
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
   # which was checked by OCR before that Enter went out
   if (-not (Select-League 'home' $HomeLeague @())) { Finish 5 "league /$HomeLeague/ not found (home column)" $null }
@@ -301,7 +315,8 @@ try {
   Set-State 'kickoff' 'starting the match'
   $matchStart = Get-Date
   $null = Send-Keys 'Enter' 1500
-  Set-State 'waiting_match' 'match running: play it (or skip) to full time; waiting for the Sider result file'
+  }
+  Set-State 'waiting_match' $(if ($keysStopped) { 'the keys stopped (the game lost the foreground): pick the clubs and kick off by hand, the result is still collected' } else { 'match running: play it (or skip) to full time; waiting for the Sider result file' })
 
   }
 
