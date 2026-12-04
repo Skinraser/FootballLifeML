@@ -11,13 +11,16 @@ $kits = 'C:\Games\SP Football Life 2027\SiderAddons\content\kits'
 $map = "$kits\map.txt"
 $u8 = New-Object Text.UTF8Encoding($false)
 if ($Restore) { Copy-Item $Restore $map -Force; "restored $map from $Restore"; exit 0 }
-foreach ($k in @($HomeKit, $AwayKit)) { if (-not (Test-Path "$kits\_FL26Megapack\$k\p1\config.txt")) { "kit folder not found or incomplete: $k"; exit 1 } }
+# an empty kit takes the slot's line out (the world's own kit), so a slot never keeps the last match's club
+foreach ($k in @($HomeKit, $AwayKit)) { if ($k -and -not (Test-Path "$kits\_FL26Megapack\$k\p1\config.txt")) { "kit folder not found or incomplete: $k"; exit 1 } }
 $bk = "C:\Games\spfl26\FL26CE\backups\kits_map_$(Get-Date -f yyyyMMdd_HHmmss).txt"
 New-Item -ItemType Directory -Force (Split-Path $bk) | Out-Null
 Copy-Item $map $bk -Force; "backup: $bk"
 $lines = [IO.File]::ReadAllLines($map, $u8)
 $keep = @($lines | Where-Object { $_ -notmatch "^\s*($HomeId|$AwayId)\s*," })
-$new = @("$HomeId, `"_FL26Megapack\$HomeKit`"   # run_match: placeholder home kit", "$AwayId, `"_FL26Megapack\$AwayKit`"   # run_match: placeholder away kit")
+$new = @()
+if ($HomeKit) { $new += "$HomeId, `"_FL26Megapack\$HomeKit`"   # run_match: placeholder home kit" }
+if ($AwayKit) { $new += "$AwayId, `"_FL26Megapack\$AwayKit`"   # run_match: placeholder away kit" }
 # insert before the closing "# end of map" line when present, else append
 $idx = [Array]::FindLastIndex($keep, [Predicate[string]] { param($l) $l -match '^\s*#\s*end of map' })
 if ($idx -ge 0) { $out = @($keep[0..($idx - 1)]) + $new + @($keep[$idx..($keep.Count - 1)]) } else { $out = $keep + $new }

@@ -56,15 +56,24 @@ function Set-Looks($sq) {
   }
   # kits: the kit library's folders are named after their clubs
   $library = Join-Path $GameDir 'SiderAddons\content\kits\_FL26Megapack'
-  $kits = foreach ($side in $sq.home, $sq.away) {
-    $hit = Get-ChildItem $library -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Directory } |
-           Where-Object { $_.Name -eq $side.name -and (Test-Path (Join-Path $_.FullName 'p1\config.txt')) } | Select-Object -First 1
+  # each club on its own: the library writes some with a prefix ("NC Veres Rivne" for Veres Rivne)
+  $folders = @(Get-ChildItem $library -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Directory } |
+               Where-Object { Test-Path (Join-Path $_.FullName 'p1\config.txt') })
+  $plain = { param($n) ($n.ToLowerInvariant() -replace '\b(fc|fk|nc|sc|cf)\b', '' -replace '\s+', ' ').Trim() }
+  $kits = @(foreach ($side in $sq.home, $sq.away) {
+    $hit = $folders | Where-Object { $_.Name -eq $side.name } | Select-Object -First 1
+    if (-not $hit) { $want = & $plain $side.name; $hit = $folders | Where-Object { (& $plain $_.Name) -eq $want } | Select-Object -First 1 }
     if ($hit) { "$($hit.Parent.Name)\$($hit.Name)" } else { '' }
+  })
+  # called even with a club missing: its slot loses the previous match's line, so it never wears another club's kit
+  $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$RunnerDir\set_kits.ps1`"", '-HomeId', $sq.home_team, '-AwayId', $sq.away_team,
+         '-HomeKit', "`"$($kits[0])`"", '-AwayKit', "`"$($kits[1])`"")
+  $p = Start-Process powershell -NoNewWindow -Wait -PassThru -ArgumentList $a
+  if ($p.ExitCode -ne 0) { 'kits not set' }
+  foreach ($i in 0, 1) {
+    $name = @($sq.home, $sq.away)[$i].name
+    if ($kits[$i]) { "kit for ${name}: $($kits[$i])" } else { "no kit for $name in the kit library: it wears the world's placeholder kit" }
   }
-  if ($kits[0] -and $kits[1]) {
-    $o = & powershell -NoProfile -ExecutionPolicy Bypass -File "$RunnerDir\set_kits.ps1" -HomeKit $kits[0] -AwayKit $kits[1] -HomeId $sq.home_team -AwayId $sq.away_team
-    if ($LASTEXITCODE -eq 0) { "kits set: $($kits[0]) / $($kits[1])" } else { "kits not set: $($o -join ' | ')" }
-  } else { 'no kits found for both clubs: the slots keep the ones they have' }
 }
 
 # ---- the screen
