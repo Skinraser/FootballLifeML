@@ -171,6 +171,15 @@ public partial class CareerTests
                 Assert.Equal(plan.MatchMinutes, rules.GetProperty("minutes").GetInt32());
                 Assert.Equal(plan.Leg, rules.GetProperty("leg").GetInt32());
                 Assert.Equal(plan.Carry, rules.GetProperty("aggregate_carry").GetInt32());
+                // the formation the runner sets in the game's menu: the career's for the side with the pad, the game's own 4-3-3 for the other
+                foreach (var (side, squadOf) in new[] { ("home", plan.Home), ("away", plan.Away) })
+                {
+                    var wanted = side == squad.RootElement.GetProperty("user_side").GetString() ? RunnerSquad.GameFormationFor(squadOf.Formation) : RunnerSquad.GameFormations[0];
+                    var shown = squad.RootElement.GetProperty(side).GetProperty("formation");
+                    Assert.Equal(wanted.Row, shown.GetProperty("row").GetInt32());
+                    Assert.Equal(wanted.Name, shown.GetProperty("name").GetString());
+                    Assert.Equal(squadOf.Formation, shown.GetProperty("career").GetString());
+                }
                 int[] starting = [0, 16, 8, 10, 6, 22, 23, 19, 24, 27, 14];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));

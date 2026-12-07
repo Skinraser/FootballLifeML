@@ -284,6 +284,11 @@ try {
     $league = 'Down,Down,Down,Down,Enter,Pause,Enter,Pause'
     $seq = "$league,Enter,Pause,Up,Up,Enter,Wait,Pause,$league,Enter,Pause,Up,Up,Down,Enter,Wait,Wait,Wait,Wait,Wait,Wait,Enter"
     Set-State 'kickoff' "writing the squads, picking $HomeName and $AwayName and starting the match (keyboard and mouse locked)"
+    # the career's formation: when the game's own 4-3-3 is not what the user's club plays, the burst stops at the match menu (without the kick-off key) and the formation is set in the game's menus first
+    $fm = $null; $fmSide = ''
+    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation } catch { $null = $_ }
+    $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
+    if ($pickFormation) { $seq = $seq -replace ',Enter$', '' }
     $matchStart = Get-Date
     # the controllers stay muted inside the game until the kick-off key has gone out
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
@@ -291,6 +296,14 @@ try {
     if ($writeWithKeys) { $burst += @('-WriteSquad', $SquadJson) }
     $bout = & powershell $burst
     $bcode = $LASTEXITCODE
+    if ($pickFormation -and $bcode -eq 0) {
+      Set-State 'formation' ("setting the game's formation to $($fm.name) (the career plays $($fm.career))")
+      . "$here\select_formation.ps1"
+      $why = Select-GameFormation -Side $fmSide -Index ([int]$fm.row) -Name ([string]$fm.name)
+      if ($why) { Set-State 'formation' ("formation not set, the game plays its own: $why") }
+      $matchStart = Get-Date
+      $null = Send-Keys 'Enter' 1500                      # the kick-off key the burst left out
+    }
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null
     # a helper, compiled and waiting, mutes the pad the moment the match ends (starting one then took 2 s)
     $script:muteDaemon = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$here\pad_mute.ps1`"", '-Daemon', '-Since', "`"$($matchStart.ToString('o'))`""
