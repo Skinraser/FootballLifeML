@@ -8,7 +8,7 @@ using FootballLifeModing.GameLink;
 
 namespace FootballLifeModing.Tests;
 
-public class CareerTests
+public partial class CareerTests
 {
     static readonly int[] SquadPositions = [0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 10, 9, 12, 12, 11];
 
@@ -663,6 +663,22 @@ public class CareerTests
             var slotNames = PesDb.Load(config.TablesDir, "Player");
             var first = slotNames.Record(40);
             Assert.Equal(game.MatchSquads(fixture.Id).Home.Players[0].Name, Bin.CStr(first.Slice(PlayerRec.Name, PlayerRec.NameLen)));
+
+            // the match runner's squad file: the slot ids, in squad order, with what the game needs of each player
+            using (var squad = System.Text.Json.JsonDocument.Parse(File.ReadAllText(config.SquadFile)))
+            {
+                var root = squad.RootElement;
+                Assert.Equal(fixture.Id.ToString(), root.GetProperty("fixture").GetString());
+                Assert.Equal(config.ResultsDir, root.GetProperty("results_dir").GetString());
+                Assert.Equal(101u, root.GetProperty("home_team").GetUInt32());
+                var home = root.GetProperty("home").GetProperty("players").EnumerateArray().ToList();
+                // every slot is written, whatever the size of the squad
+                Assert.Equal(RunnerSquad.SideSize, home.Count);
+                Assert.Equal(config.HomePlayers[0], home[0].GetProperty("id").GetUInt32());
+                Assert.Equal(0, home[0].GetProperty("pos").GetInt32());
+                Assert.All(home, p => Assert.Equal(25, p.GetProperty("abil").GetArrayLength()));
+                Assert.All(home, p => Assert.InRange(p.GetProperty("pos").GetInt32(), 0, 12));
+            }
 
             // the module's file: the home XI's first player scored twice, in the game's ids
             var scorer = config.HomePlayers[10];

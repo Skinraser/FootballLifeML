@@ -211,7 +211,9 @@ export class CareerApi {
 
   gameLink = () => this.get<GameLinkStatus>('/gamelink');
   installGameLink = (gameDir: string, tablesDir: string) => this.post<{ log: string[]; warnings: string[] }>('/gamelink/install', { gameDir, tablesDir });
+  installRunnerLink = (gameDir: string, runnerDir: string) => this.post<{ log: string[]; warnings: string[] }>('/gamelink/install-runner', { gameDir, runnerDir });
   forgetGameLink = () => this.post<boolean>('/gamelink/forget');
+  playMatch = (fixtureId: number) => this.post<ExportReport>(`/gamelink/play/${fixtureId}`);
   exportMatch = (fixtureId: number) => this.post<ExportReport>(`/gamelink/export/${fixtureId}`);
   importResults = () => this.post<ImportOutcome[]>('/gamelink/import');
 
