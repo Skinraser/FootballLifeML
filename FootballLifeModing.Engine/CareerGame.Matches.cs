@@ -340,6 +340,7 @@ public sealed partial class CareerGame
         // the game's own shoot-out, if it took one, stands over the one the sim took
         if (game.PkHome is { } pkHome && game.PkAway is { } pkAway && pkHome != pkAway)
             result = result with { HomePens = pkHome, AwayPens = pkAway };
+        if (game.Stats != null && result.Stats == null) result = result with { Stats = StatsOf(game, fitted) };
         return Finish(c, fixtureId, f, result, game.Players is { Count: > 0 } ? "fl26-detail" : "fl26", squads);
     }
 
@@ -397,6 +398,18 @@ public sealed partial class CareerGame
                 minutes = p.MinuteOff - p.MinuteOn, p.Goals, p.Assists, p.Yellow, p.Red, ratingSum = p.Rating }), tx);
         _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
             result.Events.Select(e => new { fixtureId, e.Minute, e.Kind, club = e.Home ? f.Home : f.Away, e.PlayerId, e.OtherId }), tx);
+        if (result.Stats is { } gs)
+            _conn.Execute("""
+                INSERT INTO match_stats (fixture_id, home_possession, home_shots, away_shots, home_on_target, away_on_target,
+                                         home_corners, away_corners, home_fouls, away_fouls, home_xg, away_xg)
+                VALUES (@fixtureId, @HomePossession, @HomeShots, @AwayShots, @HomeOnTarget, @AwayOnTarget, @HomeCorners, @AwayCorners,
+                        @HomeFouls, @AwayFouls, @HomeXg, @AwayXg)
+                ON CONFLICT(fixture_id) DO UPDATE SET home_possession = excluded.home_possession, home_shots = excluded.home_shots,
+                    away_shots = excluded.away_shots, home_on_target = excluded.home_on_target, away_on_target = excluded.away_on_target,
+                    home_corners = excluded.home_corners, away_corners = excluded.away_corners, home_fouls = excluded.home_fouls,
+                    away_fouls = excluded.away_fouls, home_xg = excluded.home_xg, away_xg = excluded.away_xg
+                """, new { fixtureId, gs.HomePossession, gs.HomeShots, gs.AwayShots, gs.HomeOnTarget, gs.AwayOnTarget, gs.HomeCorners, gs.AwayCorners,
+                    gs.HomeFouls, gs.AwayFouls, gs.HomeXg, gs.AwayXg }, tx);
         _conn.Execute("UPDATE fixture SET played_by = 'fl26-detail' WHERE id = @fixtureId", new { fixtureId }, tx);
         tx.Commit();
         return Match(fixtureId);
@@ -438,8 +451,14 @@ public sealed partial class CareerGame
             .Where(e => e.PlayerId != 0).ToList();
         // the shoot-out the fitted sim took (or the game's own, put in by the caller) isn't in the game's lines
         return new SimResult(game.HomeGoals, game.AwayGoals, goals, players, simEvents,
-                             HomePens: fitted.HomePens, AwayPens: fitted.AwayPens);
+                             Stats: StatsOf(game, fitted), HomePens: fitted.HomePens, AwayPens: fitted.AwayPens);
     }
+
+    /// <summary>The game's own team statistics (its xG is the sim's, which the game doesn't report), or null when the game gave none.</summary>
+    static MatchStats? StatsOf(GameResult game, SimResult fitted) => game.Stats is { } s
+        ? new MatchStats(s.HomePossession, s.HomeShots, s.AwayShots, s.HomeOnTarget, s.AwayOnTarget, s.HomeCorners, s.AwayCorners, s.HomeFouls, s.AwayFouls,
+                         fitted.Stats?.HomeXg ?? 0, fitted.Stats?.AwayXg ?? 0)
+        : null;
 
     (Row Career, (long Home, long Away) Fixture, Dictionary<long, List<SquadPlayer>> Squads) YourMatch(long fixtureId, bool allowPlayed = false)
     {

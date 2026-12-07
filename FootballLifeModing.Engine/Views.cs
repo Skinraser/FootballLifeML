@@ -96,7 +96,12 @@ public sealed record AwardView(string Season, string Award, long PlayerId, strin
 /// link could read (none, until the reader of the game's match data exists).
 /// </summary>
 public sealed record GameResult(int HomeGoals, int AwayGoals, int? PkHome = null, int? PkAway = null,
-                                IReadOnlyList<GamePlayerLine>? Players = null, IReadOnlyList<GameEvent>? Events = null);
+                                IReadOnlyList<GamePlayerLine>? Players = null, IReadOnlyList<GameEvent>? Events = null,
+                                GameTeamStats? Stats = null);
+
+/// <summary>The two sides' team statistics as the game's post-match screen shows them (what match_stats keeps).</summary>
+public sealed record GameTeamStats(double HomePossession, int HomeShots, int AwayShots, int HomeOnTarget, int AwayOnTarget,
+                                   int HomeCorners, int AwayCorners, int HomeFouls, int AwayFouls);
 
 public sealed record GamePlayerLine(long PlayerId, long ClubId, bool Started, int MinuteOn, int MinuteOff, int Goals, int Assists, int Yellow, int Red,
                                    bool Injured, double? Rating);

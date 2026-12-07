@@ -47,7 +47,7 @@ public sealed class ResultImporter(WorldDb db)
                     p.Injured, p.Rating)).ToList();
             var events = file.Events?.Select(e => new GameEvent(e.Minute, e.Type, Club(e.Team), Ours(e.Player), Ours(e.Assist), Ours(e.PlayerOff), Ours(e.PlayerOn)))
                 .ToList();
-            var result = new GameResult(file.HomeScore, file.AwayScore, file.PkHome, file.PkAway, players, events);
+            var result = new GameResult(file.HomeScore, file.AwayScore, file.PkHome, file.PkAway, players, events, file.TeamStats?.ToGame());
             // a match already kept as a score gets the game's lines when they come later (a first read of the stats that failed)
             var addsDetail = players is { Count: > 0 } && game.CanAddGameDetail(fixtureId, file.HomeScore, file.AwayScore);
             var view = addsDetail ? game.AddGameDetail(fixtureId, result) : game.ApplyResult(fixtureId, result);

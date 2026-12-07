@@ -416,12 +416,15 @@ try {
       } else { $teams[0].players = $a0; $teams[1].players = $a1 }
     } catch { $null = $_ }     # name cleanup is best effort: keep the raw names
   }
+  # the post-match menu's side panels: the team statistics and the timeline (cards, substitutions, goals); best effort
+  $summary = $null
+  try { . "$here\collect_summary.ps1"; $summary = Get-MatchSummary } catch { $summary = [ordered]@{ team_stats = $null; timeline = @(); warnings = @("summary failed: $($_.Exception.Message)") } }
   # leave the game on the main menu so the next run can start at once (post-match menu: last tile = main menu)
   if (-not $NoReturnToMenu) {
     # no wait for the menu to load afterwards: the result goes to the app at once, and the next run reads the screen anyway
     try { $null = Send-Keys 'Right,Right,Right,Enter' 700 } catch { $null = $_ }
   }
-  Finish 0 $null @{ result = $res; stats = $teams; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
+  Finish 0 $null @{ result = $res; stats = $teams; summary = $summary; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
 } catch {
   Finish 9 ('unexpected error: ' + $_.Exception.Message) $null
 }

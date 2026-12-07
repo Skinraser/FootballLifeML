@@ -1,0 +1,178 @@
+﻿# Reads the post-match menu's side panels: "Статистика команды" (team statistics) and "Хронология матча" (the timeline).
+# Dot-sourced by run_match.ps1 (which has Send-Keys; ocr_lib.ps1 loaded); the game has to be at the post-match MENU, and is still there
+# afterwards. E steps through the panels (timeline, attack zones, tackle zones, team statistics, round again).
+#   $s = Get-MatchSummary    # @{ team_stats = @{ home = @{...}; away = @{...} }; timeline = @(...); warnings = @(...) }
+# Left side of the panel is the home side's column; icons in the timeline are told by colour (green up = on, red down = off,
+# yellow/red square = card, anything else is kept as 'other' with its colour, so a new icon can be mapped from the saved frames).
+# Frames are saved under shots\run_match by Send-Keys; the raw lines of the timeline go into the result for later mapping.
+
+function Read-PanelHeading([string]$shot) { Read-Region $shot 320 252 300 34 $true 'ru' }
+
+function Get-Numbers([string]$text) { @([regex]::Matches(($text -replace '[Oo]', '0'), '\d+') | ForEach-Object { [int]$_.Value }) }
+
+# the panel in front, found by its heading; E until it shows. Returns the screenshot or $null.
+function Open-Panel([string]$rx, [string]$shot) {
+  for ($i = 0; $i -lt 6; $i++) {
+    if ((Read-PanelHeading $shot) -match $rx) { return $shot }
+    $shot = Send-Keys 'E' 1200
+  }
+  if ((Read-PanelHeading $shot) -match $rx) { return $shot }
+  $null
+}
+
+# Windows OCR is unreliable on these small white digits (a lone "0" is never read, "54%" comes back as "540/0"), so the table is read
+# with the game's own glyphs: each cell is cut into glyphs and matched against templates taught from a known screen
+# (stats_glyphs.json next to this script; teach with learn_stats_glyphs.ps1 when a character is missing, e.g. 7).
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Imaging; using System.Runtime.InteropServices; using System.Text;
+public class GlyphCut {
+  public const int W = 12, H = 18;
+  // glyph masks (W x H, '1' = ink) of a cell, left to right; px coordinates of the real screenshot
+  public static List<string> Cut(Bitmap b, int x, int y, int w, int h, int thr) {
+    var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+    byte[] p = new byte[d.Stride * d.Height]; Marshal.Copy(d.Scan0, p, 0, p.Length); int st = d.Stride; b.UnlockBits(d);
+    bool[,] ink = new bool[w, h];
+    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { int xx = x + i, yy = y + j; if (xx < 0 || yy < 0 || xx >= b.Width || yy >= b.Height) continue; int k = yy * st + xx * 4; int l = (p[k + 2] * 77 + p[k + 1] * 150 + p[k] * 29) >> 8; ink[i, j] = l >= thr; }
+    var res = new List<string>(); int c = 0;
+    while (c < w) {
+      bool any = false; for (int j = 0; j < h; j++) if (ink[c, j]) { any = true; break; }
+      if (!any) { c++; continue; }
+      int c0 = c; while (c < w) { bool a2 = false; for (int j = 0; j < h; j++) if (ink[c, j]) { a2 = true; break; } if (!a2) break; c++; }
+      int c1 = c - 1; int r0 = h, r1 = -1;
+      for (int i = c0; i <= c1; i++) for (int j = 0; j < h; j++) if (ink[i, j]) { if (j < r0) r0 = j; if (j > r1) r1 = j; }
+      if (c1 - c0 < 1 && r1 - r0 < 3) continue;                 // specks
+      var sb = new StringBuilder(); int gw = c1 - c0 + 1, gh = r1 - r0 + 1;
+      for (int v = 0; v < H; v++) for (int u = 0; u < W; u++) {
+        int sx = c0 + u * gw / W, sy = r0 + v * gh / H; sb.Append(ink[sx, sy] ? '1' : '0'); }
+      // keep the box shape too (parentheses are tall and thin, a dot is small): "wxh|mask"
+      res.Add(gw + "x" + gh + "|" + sb.ToString());
+    }
+    return res;
+  }
+}
+'@
+
+$script:glyphFile = Join-Path $PSScriptRoot 'stats_glyphs.json'
+function Get-GlyphDistance([string]$a, [string]$b) {
+  $pa = $a.Split('|'); $pb = $b.Split('|'); $d = 0
+  for ($i = 0; $i -lt $pa[1].Length; $i++) { if ($pa[1][$i] -ne $pb[1][$i]) { $d++ } }
+  $wa, $ha = $pa[0].Split('x'); $wb, $hb = $pb[0].Split('x')
+  $d + 3 * ([math]::Abs([int]$wa - [int]$wb) + [math]::Abs([int]$ha - [int]$hb))
+}
+function Read-GlyphCell([System.Drawing.Bitmap]$bmp, [int]$x, [int]$y, [int]$w, [int]$h, $templates, [bool]$minutes = $false, [int]$thr = 170) {
+  $out = ''; $bad = 0
+  foreach ($g in [GlyphCut]::Cut($bmp, $x, $y, $w, $h, $thr)) {
+    $best = $null; $bd = 1e9
+    foreach ($tp in ($templates.PSObject.Properties | Where-Object { ($_.Name.StartsWith('m')) -eq $minutes })) { foreach ($m in @($tp.Value)) { $d = Get-GlyphDistance $g $m; if ($d -lt $bd) { $bd = $d; $best = $tp.Name } } }
+    if ($bd -gt 40) { $bad++; $out += '?' } else { $out += $best.TrimStart('m') }
+  }
+  @{ text = $out; unknown = $bad }
+}
+# the 10 rows of the table: the cells' pixel boxes on the 1600x900 screen
+function Read-StatsRows([System.Drawing.Bitmap]$bmp, $guessed) {
+  $res = @{ home = @{}; away = @{} }
+  if (-not (Test-Path $script:glyphFile)) { [void]$guessed.Add('no glyph templates (stats_glyphs.json)'); return $res }
+  $tpl = Get-Content $script:glyphFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  $k = $bmp.Width / 1600.0
+  for ($i = 0; $i -lt 10; $i++) {
+    $y = [int]((322 + 32.4 * $i - 15) * $k)
+    foreach ($side in @(@{ n = 'home'; x = 100 }, @{ n = 'away'; x = 715 })) {
+      $c = Read-GlyphCell $bmp ([int]($side.x * $k)) $y ([int](180 * $k)) ([int](30 * $k)) $tpl
+      if ($c.unknown -gt 0 -or $c.text -eq '') { [void]$guessed.Add("$($side.n) row ${i}: unreadable glyph ('$($c.text)')"); continue }
+      $res[$side.n][$i] = @(Get-Numbers $c.text)
+    }
+  }
+  $res
+}
+function Read-TeamStats([string]$shot) {
+  $names = 'possession', 'shots', 'fouls', 'corners', 'free_kicks', 'passes', 'crosses', 'interceptions', 'tackles', 'saves'
+  $bmp = New-Object System.Drawing.Bitmap($shot)
+  $script:statsGuessed = New-Object System.Collections.ArrayList; try { $rows = Read-StatsRows $bmp $script:statsGuessed } finally { $bmp.Dispose() }
+  $out = @{ home = [ordered]@{}; away = [ordered]@{} }
+  foreach ($side in 'home', 'away') {
+    for ($i = 0; $i -lt 10; $i++) {
+      $n = @($rows[$side][$i]); $k = $names[$i]
+      if ($n.Count -eq 0 -or $null -eq $n[0]) { if ($k -eq 'shots') { $out[$side]['shots'] = $null; $out[$side]['shots_on_target'] = $null } elseif ($k -eq 'fouls') { $out[$side]['fouls'] = $null; $out[$side]['offsides'] = $null } elseif ($k -eq 'passes') { $out[$side]['passes'] = $null; $out[$side]['passes_completed'] = $null } else { $out[$side][$k] = $null }; continue }
+      switch ($k) {
+        'shots'  { $out[$side]['shots'] = $n[0]; $out[$side]['shots_on_target'] = $(if ($n.Count -gt 1) { $n[1] } else { $null }) }
+        'fouls'  { $out[$side]['fouls'] = $n[0]; $out[$side]['offsides'] = $(if ($n.Count -gt 1) { $n[1] } else { $null }) }
+        'passes' { $out[$side]['passes'] = $n[0]; $out[$side]['passes_completed'] = $(if ($n.Count -gt 1) { $n[1] } else { $null }) }
+        default  { $out[$side][$k] = $n[0] }
+      }
+    }
+  }
+  $out
+}
+# the icon beside a timeline line, by colour: samples the 24x24 block at its left (1600x900 px: x 575..599)
+function Get-IconKind([System.Drawing.Bitmap]$bmp, [double]$yRef) {
+  $sx = $bmp.Width / 1280.0; $sy = $bmp.Height / 720.0
+  $cx = [int](593 * $bmp.Width / 1600.0); $cy = [int]($yRef * $sy)
+  $r = 0; $g = 0; $b = 0; $n = 0
+  for ($dy = -9; $dy -le 9; $dy++) { for ($dx = -9; $dx -le 9; $dx++) {
+    $x = $cx + $dx; $y = $cy + $dy; if ($x -lt 0 -or $y -lt 0 -or $x -ge $bmp.Width -or $y -ge $bmp.Height) { continue }
+    $c = $bmp.GetPixel($x, $y); if ($c.R + $c.G + $c.B -lt 150) { continue }
+    $r += $c.R; $g += $c.G; $b += $c.B; $n++ } }
+  if ($n -lt 25) { return @{ kind = 'none'; rgb = '' } }
+  $R = $r / $n; $G = $g / $n; $B = $b / $n; $rgb = '{0},{1},{2}' -f [int]$R, [int]$G, [int]$B
+  $kind = 'other'
+  if ($G -gt 140 -and $R -lt 120 -and $B -lt 150) { $kind = 'on' }
+  elseif ($R -gt 190 -and $G -lt 110 -and $B -lt 110) { $kind = 'off' }
+  elseif ($R -gt 200 -and $G -gt 170 -and $B -lt 110) { $kind = 'yellow' }
+  elseif ($R -gt 230 -and $G -gt 230 -and $B -gt 230) { $kind = 'ball' }
+  @{ kind = $kind; rgb = $rgb }
+}
+
+# the events of the timeline panel now showing: @{ minute; names (one line each); kinds; y }. The lines of one event sit close together
+# (about 30 px apart on the 1600x900 screen, 50 px between events); the minute is in the circle at the middle of the event, read by glyph.
+function Read-TimelineFrame([string]$shot) {
+  $bmp = New-Object System.Drawing.Bitmap($shot)
+  try {
+    $k = $bmp.Width / 1600.0; $tpl = $null
+    if (Test-Path $script:glyphFile) { $tpl = Get-Content $script:glyphFile -Raw -Encoding UTF8 | ConvertFrom-Json }
+    $words = @(Get-Words $bmp 440 228 340 300 'en-US' 3 150 $true)
+    $lines = @()
+    foreach ($w in ($words | Sort-Object Y)) {
+      $l = $lines | Where-Object { [math]::Abs($_.y - $w.Y) -le 6 } | Select-Object -First 1
+      if ($l) { $l.words += $w } else { $lines += [pscustomobject]@{ y = [double]$w.Y; words = @($w); text = '' } }
+    }
+    foreach ($l in $lines) { $l.text = (@($l.words | Sort-Object X | ForEach-Object { $_.Text }) -join ' ') }
+    $lines = @($lines | Where-Object { $_.text -match '[A-Za-z]{2}' } | Sort-Object y)
+    $events = @(); $cur = $null
+    foreach ($l in $lines) {
+      if ($cur -and ($l.y - $cur.last) -le 32) { $cur.lines += $l; $cur.last = $l.y } else { $cur = @{ lines = @($l); last = $l.y }; $events += , $cur }
+    }
+    $out = @()
+    foreach ($e in $events) {
+      $yc = ($e.lines | Measure-Object -Property y -Average).Average
+      $m = $null
+      if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ([int]($yc * 1.25 * $k - 13 * $k)) ([int](36 * $k)) ([int](26 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
+      $out += [pscustomobject]@{ minute = $m; y = [int]$yc
+        lines = @($e.lines | ForEach-Object { $ic = Get-IconKind $bmp $_.y; [pscustomobject]@{ name = $_.text.Trim(); kind = $ic.kind; rgb = $ic.rgb } }) }
+    }
+    $out
+  } finally { $bmp.Dispose() }
+}
+function Get-MatchSummary {
+  $warn = @(); $stats = $null; $timeline = @(); $raw = @()
+  try {
+    $shot = Send-Keys '' 500
+    $p = Open-Panel 'Статистика|команды' $shot
+    if ($p) { $stats = Read-TeamStats $p } else { $warn += 'the team statistics panel was not found' }
+    $shot = Send-Keys 'E' 1200
+    $p = Open-Panel 'Хронология|матча' $shot
+    if ($p) {
+      $seen = @{}; $same = 0
+      for ($page = 0; $page -lt 10; $page++) {
+        $fr = @(Read-TimelineFrame $p); $new = 0
+        foreach ($ev in $fr) {
+          $key = "$($ev.minute)|" + (($ev.lines | ForEach-Object { $_.name }) -join '/')
+          if (-not $seen.ContainsKey($key)) { $seen[$key] = $true; $timeline += $ev; $new++ }
+        }
+        $raw += , @($fr | ForEach-Object { "$($_.minute)' " + (($_.lines | ForEach-Object { "$($_.kind)($($_.rgb)) $($_.name)" }) -join ' + ') })
+        if ($new -eq 0) { $same++ } else { $same = 0 }
+        if ($same -ge 2) { break }
+        $p = Send-Keys 'Down' 900
+      }    } else { $warn += 'the timeline panel was not found' }
+  } catch { $warn += "summary failed: $($_.Exception.Message)" }
+  [ordered]@{ team_stats = $stats; timeline = @($timeline); frames_raw = $raw; warnings = $warn }
+}
