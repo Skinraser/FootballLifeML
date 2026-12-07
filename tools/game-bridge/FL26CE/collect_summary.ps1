@@ -103,53 +103,69 @@ function Read-TeamStats([string]$shot) {
   }
   $out
 }
-# the icon beside a timeline line, by colour: samples the 24x24 block at its left (1600x900 px: x 575..599)
-function Get-IconKind([System.Drawing.Bitmap]$bmp, [double]$yRef) {
-  $sx = $bmp.Width / 1280.0; $sy = $bmp.Height / 720.0
-  $cx = [int](593 * $bmp.Width / 1600.0); $cy = [int]($yRef * $sy)
-  $r = 0; $g = 0; $b = 0; $n = 0
-  for ($dy = -9; $dy -le 9; $dy++) { for ($dx = -9; $dx -le 9; $dx++) {
-    $x = $cx + $dx; $y = $cy + $dy; if ($x -lt 0 -or $y -lt 0 -or $x -ge $bmp.Width -or $y -ge $bmp.Height) { continue }
-    $c = $bmp.GetPixel($x, $y); if ($c.R + $c.G + $c.B -lt 150) { continue }
-    $r += $c.R; $g += $c.G; $b += $c.B; $n++ } }
-  if ($n -lt 25) { return @{ kind = 'none'; rgb = '' } }
+# the icon beside a timeline line, by its shape (the colours follow the club colours of the screen's theme, so they can't be used):
+# a white round icon is the ball (a goal), an upward triangle is a player on (or an assist), a downward one a player off, a yellow
+# square a yellow card, any other square a red card. xPx/yPx: the icon's centre on the 1600x900 screen.
+function Get-IconKind([System.Drawing.Bitmap]$bmp, [double]$xPx, [double]$yPx) {
+  $k = $bmp.Width / 1600.0; $cx = [int]($xPx * $k); $cy = [int]($yPx * $k); $h = [int](13 * $k)
+  $rows = @(); $r = 0; $g = 0; $b = 0; $n = 0
+  for ($dy = -$h; $dy -le $h; $dy++) {
+    $w = 0
+    for ($dx = -$h; $dx -le $h; $dx++) {
+      $x = $cx + $dx; $y = $cy + $dy; if ($x -lt 0 -or $y -lt 0 -or $x -ge $bmp.Width -or $y -ge $bmp.Height) { continue }
+      $c = $bmp.GetPixel($x, $y); if ($c.R + $c.G + $c.B -lt 200) { continue }
+      $w++; $r += $c.R; $g += $c.G; $b += $c.B; $n++
+    }
+    $rows += $w
+  }
+  if ($n -lt 20) { return @{ kind = 'none'; rgb = '' } }
   $R = $r / $n; $G = $g / $n; $B = $b / $n; $rgb = '{0},{1},{2}' -f [int]$R, [int]$G, [int]$B
+  $ink = @($rows | ForEach-Object { $_ }); $first = 0; while ($first -lt $ink.Count -and $ink[$first] -eq 0) { $first++ }
+  $last = $ink.Count - 1; while ($last -gt $first -and $ink[$last] -eq 0) { $last-- }
+  $span = $last - $first + 1; if ($span -lt 6) { return @{ kind = 'other'; rgb = $rgb } }
+  $third = [math]::Max(1, [int]($span / 3))
+  $top = ($ink[$first..($first + $third - 1)] | Measure-Object -Average).Average
+  $bottom = ($ink[($last - $third + 1)..$last] | Measure-Object -Average).Average
   $kind = 'other'
-  if ($G -gt 140 -and $R -lt 120 -and $B -lt 150) { $kind = 'on' }
-  elseif ($R -gt 190 -and $G -lt 110 -and $B -lt 110) { $kind = 'off' }
-  elseif ($R -gt 200 -and $G -gt 170 -and $B -lt 110) { $kind = 'yellow' }
-  elseif ($R -gt 230 -and $G -gt 230 -and $B -gt 230) { $kind = 'ball' }
+  if ($R -gt 150 -and [math]::Max([math]::Max($R, $G), $B) - [math]::Min([math]::Min($R, $G), $B) -lt 30) { $kind = 'ball' }
+  elseif ($bottom -gt 1.6 * $top) { $kind = 'up' }
+  elseif ($top -gt 1.6 * $bottom) { $kind = 'down' }
+  elseif ($R -gt 190 -and $G -gt 150 -and $B -lt 120) { $kind = 'yellow' }
+  elseif ($R -gt $G + 60 -and $R -gt $B + 60) { $kind = 'redcard' }
   @{ kind = $kind; rgb = $rgb }
 }
 
-# the events of the timeline panel now showing: @{ minute; names (one line each); kinds; y }. The lines of one event sit close together
-# (about 30 px apart on the 1600x900 screen, 50 px between events); the minute is in the circle at the middle of the event, read by glyph.
+# the events of the timeline panel now showing: @{ minute; side; lines }. Home events stand left of the minute circle, away events
+# right of it; the lines of one event sit close together (about 30 px apart, 50 px between events) and the minute is in the circle
+# at the middle of the event, read by glyph. The labels on the axis (kick-off, half time, full time) are skipped by position.
 function Read-TimelineFrame([string]$shot) {
   $bmp = New-Object System.Drawing.Bitmap($shot)
   try {
     $k = $bmp.Width / 1600.0; $tpl = $null
     if (Test-Path $script:glyphFile) { $tpl = Get-Content $script:glyphFile -Raw -Encoding UTF8 | ConvertFrom-Json }
-    $words = @(Get-Words $bmp 440 228 340 300 'en-US' 3 150 $true)
-    $lines = @()
-    foreach ($w in ($words | Sort-Object Y)) {
-      $l = $lines | Where-Object { [math]::Abs($_.y - $w.Y) -le 6 } | Select-Object -First 1
-      if ($l) { $l.words += $w } else { $lines += [pscustomobject]@{ y = [double]$w.Y; words = @($w); text = '' } }
-    }
-    foreach ($l in $lines) { $l.text = (@($l.words | Sort-Object X | ForEach-Object { $_.Text }) -join ' ') }
-    $lines = @($lines | Where-Object { $_.text -match '[A-Za-z]{2}' } | Sort-Object y)
-    $events = @(); $cur = $null
-    foreach ($l in $lines) {
-      if ($cur -and ($l.y - $cur.last) -le 32) { $cur.lines += $l; $cur.last = $l.y } else { $cur = @{ lines = @($l); last = $l.y }; $events += , $cur }
-    }
     $out = @()
-    foreach ($e in $events) {
-      $yc = ($e.lines | Measure-Object -Property y -Average).Average
-      $m = $null
-      if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ([int]($yc * 1.25 * $k - 13 * $k)) ([int](36 * $k)) ([int](26 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
-      $out += [pscustomobject]@{ minute = $m; y = [int]$yc
-        lines = @($e.lines | ForEach-Object { $ic = Get-IconKind $bmp $_.y; [pscustomobject]@{ name = $_.text.Trim(); kind = $ic.kind; rgb = $ic.rgb } }) }
+    foreach ($side in @(@{ n = 'home'; x0 = 150; w = 190; ix = 415 }, @{ n = 'away'; x0 = 440; w = 330; ix = 587 })) {
+      $words = @(Get-Words $bmp $side.x0 228 $side.w 300 'en-US' 3 150 $true)
+      $lines = @()
+      foreach ($w in ($words | Sort-Object Y)) {
+        $l = $lines | Where-Object { [math]::Abs($_.y - $w.Y) -le 6 } | Select-Object -First 1
+        if ($l) { $l.words += $w } else { $lines += [pscustomobject]@{ y = [double]$w.Y; words = @($w); text = '' } }
+      }
+      foreach ($l in $lines) { $l.text = (@($l.words | Sort-Object X | ForEach-Object { $_.Text }) -join ' ') }
+      $lines = @($lines | Where-Object { $_.text -match '[A-Za-z]{2}' } | Sort-Object y)
+      $events = @(); $cur = $null
+      foreach ($l in $lines) {
+        if ($cur -and ($l.y - $cur.last) -le 32) { $cur.lines += $l; $cur.last = $l.y } else { $cur = @{ lines = @($l); last = $l.y }; $events += , $cur }
+      }
+      foreach ($e in $events) {
+        $yc = ($e.lines | Measure-Object -Property y -Average).Average
+        $m = $null
+        if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ([int]($yc * 1.25 * $k - 13 * $k)) ([int](36 * $k)) ([int](26 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
+        $out += [pscustomobject]@{ minute = $m; side = $side.n; y = [int]$yc
+          lines = @($e.lines | ForEach-Object { $ic = Get-IconKind $bmp $side.ix ($_.y * 1.25); [pscustomobject]@{ name = (($_.text -replace "[^\p{L}\s\.\-']", '').Trim() -replace '\s+', ' '); kind = $ic.kind; rgb = $ic.rgb } }) }
+      }
     }
-    $out
+    @($out | Sort-Object y)
   } finally { $bmp.Dispose() }
 }
 function Get-MatchSummary {
@@ -165,10 +181,10 @@ function Get-MatchSummary {
       for ($page = 0; $page -lt 10; $page++) {
         $fr = @(Read-TimelineFrame $p); $new = 0
         foreach ($ev in $fr) {
-          $key = "$($ev.minute)|" + (($ev.lines | ForEach-Object { $_.name }) -join '/')
+          $key = "$($ev.minute)|$($ev.side)|" + (($ev.lines | ForEach-Object { $_.name }) -join '/')
           if (-not $seen.ContainsKey($key)) { $seen[$key] = $true; $timeline += $ev; $new++ }
         }
-        $raw += , @($fr | ForEach-Object { "$($_.minute)' " + (($_.lines | ForEach-Object { "$($_.kind)($($_.rgb)) $($_.name)" }) -join ' + ') })
+        $raw += , @($fr | ForEach-Object { "$($_.minute)' $($_.side) " + (($_.lines | ForEach-Object { "$($_.kind)($($_.rgb)) $($_.name)" }) -join ' + ') })
         if ($new -eq 0) { $same++ } else { $same = 0 }
         if ($same -ge 2) { break }
         $p = Send-Keys 'Down' 900

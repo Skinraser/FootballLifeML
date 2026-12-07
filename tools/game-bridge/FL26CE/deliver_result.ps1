@@ -60,38 +60,39 @@ try {
   if ($sum -and $sum.team_stats) { $teamStats = [ordered]@{ home = $sum.team_stats.home; away = $sum.team_stats.away } }
   if ($sum -and @($sum.timeline).Count -gt 0) {
     function Norm([string]$n) { ($n.ToLowerInvariant() -replace '[^\p{L}]', '') }
-    $byName = @{}
-    foreach ($i in 0, 1) { $team = @($sq.home_team, $sq.away_team)[$i]; foreach ($pl in @($sq.home, $sq.away)[$i].players) { $byName[(Norm $pl.name)] = @{ id = [long]$pl.id; team = $team } } }
-    function Find-Man([string]$n) {
-      $k = Norm $n; if ($byName.ContainsKey($k)) { return $byName[$k] }
-      $hit = @($byName.Keys | Where-Object { $k.Length -ge 4 -and ($_.Contains($k) -or $k.Contains($_)) }); if ($hit.Count -eq 1) { return $byName[$hit[0]] }
+    # a side's names, so a name on the home (left) side of the timeline can only be one of the home squad's
+    $byName = @{ home = @{}; away = @{} }
+    foreach ($i in 0, 1) { $sd = @('home', 'away')[$i]; $team = @($sq.home_team, $sq.away_team)[$i]; foreach ($pl in @($sq.home, $sq.away)[$i].players) { $byName[$sd][(Norm $pl.name)] = @{ id = [long]$pl.id; team = $team } } }
+    function Find-Man([string]$n, [string]$side) {
+      $k = Norm $n; $d = $byName[$side]; if ($d.ContainsKey($k)) { return $d[$k] }
+      $hit = @($d.Keys | Where-Object { $k.Length -ge 4 -and ($_.Contains($k) -or $k.Contains($_)) }); if ($hit.Count -eq 1) { return $d[$hit[0]] }
       $null
     }
     function Line-Of($p, $id) { @($p | Where-Object { [long]$_.player -eq $id })[0] }
     $tlSubs = @(); $tlCards = @(); $tlGoals = @(); $unmatched = 0
     foreach ($ev in @($sum.timeline)) {
       if ($null -eq $ev.minute) { $unmatched++; continue }
-      $m = [int]$ev.minute; $ls = @($ev.lines)
-      $on = @($ls | Where-Object { $_.kind -eq 'on' })[0]; $off = @($ls | Where-Object { $_.kind -eq 'off' })[0]
-      if ($on -and $off) {
-        $a = Find-Man $on.name; $b = Find-Man $off.name
+      $m = [int]$ev.minute; $ls = @($ev.lines); $sd = [string]$ev.side
+      $up = @($ls | Where-Object { $_.kind -eq 'up' })[0]; $down = @($ls | Where-Object { $_.kind -eq 'down' })[0]; $ball = @($ls | Where-Object { $_.kind -eq 'ball' })[0]
+      if ($ball) {
+        $man = Find-Man $ball.name $sd
+        if (-not $man) { $unmatched++; continue }
+        $assist = $null; if ($up) { $am = Find-Man $up.name $sd; if ($am) { $assist = $am.id } }
+        $tlGoals += [ordered]@{ minute = $m; type = 'goal'; team = $man.team; player = $man.id; assist = $assist; player_off = $null; player_on = $null }
+        continue
+      }
+      if ($up -and $down) {
+        $a = Find-Man $up.name $sd; $b = Find-Man $down.name $sd
         if ($a -and $b) { $tlSubs += [ordered]@{ minute = $m; type = 'sub'; team = $a.team; player = $null; assist = $null; player_off = $b.id; player_on = $a.id } } else { $unmatched++ }
         continue
       }
       foreach ($l in $ls) {
-        $man = Find-Man $l.name
+        if ($l.kind -notin 'yellow', 'redcard') { continue }
+        $man = Find-Man $l.name $sd
         if (-not $man) { $unmatched++; continue }
-        switch ($l.kind) {
-          'yellow' { $tlCards += [ordered]@{ minute = $m; type = 'yellow'; team = $man.team; player = $man.id; assist = $null; player_off = $null; player_on = $null } }
-          'off'    { $tlCards += [ordered]@{ minute = $m; type = 'red'; team = $man.team; player = $man.id; assist = $null; player_off = $null; player_on = $null } }   # a lone red mark: sent off
-          { $_ -in 'ball', 'other' } {
-            $assist = $null; $second = @($ls | Where-Object { $_ -ne $l })[0]; if ($second) { $am = Find-Man $second.name; if ($am -and $am.team -eq $man.team) { $assist = $am.id } }
-            $tlGoals += [ordered]@{ minute = $m; type = 'goal'; team = $man.team; player = $man.id; assist = $assist; player_off = $null; player_on = $null }
-          }
-        }
+        $tlCards += [ordered]@{ minute = $m; type = $(if ($l.kind -eq 'yellow') { 'yellow' } else { 'red' }); team = $man.team; player = $man.id; assist = $null; player_off = $null; player_on = $null }
       }
-    }
-    if ($tlSubs.Count -gt 0) {
+    }    if ($tlSubs.Count -gt 0) {
       $events = @($events | Where-Object { $_.type -ne 'sub' }) + $tlSubs
       foreach ($e in $tlSubs) {
         $lo = Line-Of $players $e.player_on; if ($lo) { $len = $lo.minute_off - $lo.minute_on; $lo.minute_on = $e.minute; $lo.minute_off = [math]::Max($e.minute, $lo.minute_on + $len) }
@@ -102,8 +103,7 @@ try {
     if ($tlGoals.Count -gt 0) {
       if ($tlGoals.Count -eq ($s.home_score + $s.away_score)) {
         $events = @($events | Where-Object { $_.type -ne 'goal' }) + $tlGoals
-        $tlGoals | ForEach-Object { $_ } | Out-Null
-      } else { $tlNote = "the timeline showed $($tlGoals.Count) goals for a score of $($s.home_score)-$($s.away_score); the goal log's minutes were kept" }
+              } else { $tlNote = "the timeline showed $($tlGoals.Count) goals for a score of $($s.home_score)-$($s.away_score); the goal log's minutes were kept" }
     }
     if ($unmatched) { $tlNote = (($tlNote, "$unmatched timeline lines could not be matched to a player") -join '; ').Trim('; ') }
   }
