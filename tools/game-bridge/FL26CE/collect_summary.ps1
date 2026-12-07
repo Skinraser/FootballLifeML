@@ -172,6 +172,8 @@ function Get-MatchSummary {
   $warn = @(); $stats = $null; $timeline = @(); $raw = @()
   try {
     $shot = Send-Keys '' 500
+    # the collector leaves the "Личные игровые записи" page with Esc; when that did not take (an away match once stayed on it), Esc again
+    for ($i = 0; $i -lt 3 -and ((Read-Region $shot 590 55 470 45 $true 'ru') -match 'записи|игровые'); $i++) { $shot = Send-Keys 'Esc' 2500 }
     $p = Open-Panel 'Статистика|команды' $shot
     if ($p) { $stats = Read-TeamStats $p } else { $warn += 'the team statistics panel was not found' }
     $shot = Send-Keys 'E' 1200
