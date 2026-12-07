@@ -74,7 +74,8 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
                     <td><span class="pos" [style.--line]="lineColour(r.position)">{{ r.position }}</span></td>
                     <td class="name">{{ r.name }}@if (r.loan) { <small class="muted"> · {{ r.loan }}</small> }@if (r.unavailable) { <small class="out"> · out</small> }</td>
                     <td class="num">{{ r.age }}</td>
-                    <td class="num"><span [class]="rating(r.level)">{{ r.level }}</span></td>
+                    <!-- another club's men as your scouts read them: '?' for one nobody has watched -->
+                    <td class="num"><span [class]="r.level ? rating(r.level) : 'rating unseen'" [title]="r.levelRead ?? ''">{{ r.levelRead ?? r.level }}</span></td>
                     @if (full()) { <td class="num">{{ r.apps }}</td> }
                     <td class="num">{{ r.goals }}</td>
                     <td class="num">{{ r.assists }}</td>

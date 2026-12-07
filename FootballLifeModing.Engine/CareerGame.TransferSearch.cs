@@ -137,7 +137,9 @@ public sealed partial class CareerGame
             if (q.Knowledge == "partly" && (!looked || known >= 70)) continue;
             if (q.Knowledge == "unknown" && looked) continue;
             var reckon = Reckon(level, id, known);
-            if (q.MinLevel is { } want && reckon < want) continue;
+            // a level you have no reading of cannot pass a level filter: only the men your scouts
+            // have watched are known to be that good
+            if (q.MinLevel is { } want && (!looked || reckon < want)) continue;
 
             // what he could become, only once your staff have watched enough of him to say
             string? potential = null;
@@ -193,14 +195,16 @@ public sealed partial class CareerGame
                 .Where(x => x.i != position && L(r[Schemas.PositionColumn(x.p)]) == 2).Select(x => x.p).Take(2);
             var status = isListed ? Availability.Listed : clubId == null ? Availability.Free
                 : ends != null && string.CompareOrdinal(ends, Iso(d.AddMonths(ExpiringMonths))) <= 0 ? Availability.Expiring : null;
-            var row = new SearchRow(id, (string)r["name"]!, Schemas.Positions[position], string.Join(", ", alt), age, reckon,
+            // an unwatched man has no level to sort or rank by: 0, and his value orders him among the rest
+            var row = new SearchRow(id, (string)r["name"]!, Schemas.Positions[position], string.Join(", ", alt), age, looked ? reckon : 0,
                 ReadLevel(level, id, known), known, WordOf(id, known), potential, clubId, r["club"] as string, r["league"] as string,
                 r["nation"] as string, ends, wants, value, fee, isListed ? asking : null, status, join, join == Joins.Keen ? null : why,
                 shortlist.Contains(id), L(r["injured"]) > 0, affordable);
 
             // how much he would be to you: the gap to the man he would replace, whether he would
             // come, whether you can pay for him, and for a young man the room he has to grow
-            var gap = reckon - (starters.TryGetValue(position, out var s) ? s.Level : reckon - 6);
+            // — a gap there is only once a scout has watched him; until then his level adds nothing either way
+            var gap = !looked ? 0 : reckon - (starters.TryGetValue(position, out var s) ? s.Level : reckon - 6);
             // and his age: a man past thirty is worth less to you every season he is signed for
             var fit = gap + (join == Joins.Keen ? 2 : join == Joins.Open ? 0 : -10) - (affordable ? 0 : 10)
                       - Math.Max(0, age - 29) * 1.5 + (age <= 23 && high > reckon ? (high - reckon) * 0.2 : 0);
@@ -209,13 +213,14 @@ public sealed partial class CareerGame
 
         IEnumerable<(SearchRow Row, double Fit, int PotentialHigh, long WageSort, string ContractSort)> sorted = q.Sort switch
         {
-            SearchSorts.Level => rows.OrderByDescending(x => x.Row.Level).ThenBy(x => x.Row.Age),
-            SearchSorts.Potential => rows.OrderByDescending(x => x.PotentialHigh).ThenByDescending(x => x.Row.Level),
-            SearchSorts.Value => rows.OrderBy(x => x.Row.Fee).ThenByDescending(x => x.Row.Level),
-            SearchSorts.Wage => rows.OrderBy(x => x.WageSort).ThenByDescending(x => x.Row.Level),
-            SearchSorts.Age => rows.OrderBy(x => x.Row.Age).ThenByDescending(x => x.Row.Level),
-            SearchSorts.Contract => rows.OrderBy(x => x.ContractSort, StringComparer.Ordinal).ThenByDescending(x => x.Row.Level),
-            _ => rows.OrderByDescending(x => x.Fit).ThenByDescending(x => x.Row.Level),
+            // the watched by your read of them, then the rest by what the market makes of them
+            SearchSorts.Level => rows.OrderByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value).ThenBy(x => x.Row.Age),
+            SearchSorts.Potential => rows.OrderByDescending(x => x.PotentialHigh).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
+            SearchSorts.Value => rows.OrderBy(x => x.Row.Fee).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
+            SearchSorts.Wage => rows.OrderBy(x => x.WageSort).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
+            SearchSorts.Age => rows.OrderBy(x => x.Row.Age).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
+            SearchSorts.Contract => rows.OrderBy(x => x.ContractSort, StringComparer.Ordinal).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
+            _ => rows.OrderByDescending(x => x.Fit).ThenByDescending(x => x.Row.Level).ThenByDescending(x => x.Row.Value),
         };
         var size = Math.Clamp(q.PageSize, 10, 200);
         var page = Math.Max(0, q.Page);

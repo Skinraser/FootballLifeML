@@ -135,7 +135,13 @@ public sealed record SquadRow(long Id, string Name, string Position, string Line
                               /// <summary>"On loan from Example FC", or "At Example FC until …" for one of yours who is out.</summary>
                               string? Loan = null,
                               /// <summary>A national squad's: the club he plays for, and that club's id (0 for none).</summary>
-                              string? Club = null, long? ClubId = null);
+                              string? Club = null, long? ClubId = null,
+                              /// <summary>
+                              /// How his level reads to you, for a team that is not yours: "?" for a man no scout of
+                              /// yours has watched, a range for one who has been (CareerGame.SquadAsSeen). Null for
+                              /// your own players, whose Level is the truth.
+                              /// </summary>
+                              string? LevelRead = null);
 
 public sealed record ContractView(long Wage, string Starts, string Ends, long? ReleaseClause, string Status);
 

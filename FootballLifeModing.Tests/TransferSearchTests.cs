@@ -91,7 +91,8 @@ public class TransferSearchTests
             var byLevel = game.Find(new SearchQuery(Sort: CareerGame.SearchSorts.Level, PageSize: 100)).Rows;
             Assert.Equal(byLevel.Select(r => r.Level).OrderDescending(), byLevel.Select(r => r.Level));
             var byValue = game.Find(new SearchQuery(Sort: CareerGame.SearchSorts.Value, PageSize: 100)).Rows;
-            Assert.Equal(byValue.Select(r => r.Value).Order(), byValue.Select(r => r.Value));
+            // "Fee, lowest first": what his club would ask, not your read of him
+            Assert.Equal(byValue.Select(r => r.Fee).Order(), byValue.Select(r => r.Fee));
         }
     }
 

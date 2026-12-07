@@ -422,6 +422,8 @@ export interface SquadRow {
   /** A national squad's: the club he plays for, and its id. */
   club?: string | null;
   clubId?: number | null;
+  /** Another team's man as your scouts read him: "?" unwatched, a range once watched; absent for your own. */
+  levelRead?: string | null;
 }
 
 export interface ContractView { wage: number; starts: string; ends: string; releaseClause: number | null; status: string }

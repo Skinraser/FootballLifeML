@@ -173,6 +173,63 @@ public class ScoutingTests
         }
     }
 
+    [Fact]
+    public void Another_clubs_squad_reads_through_your_scouting_and_yours_does_not()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 3);
+
+        // yours: the truth, nothing to read through
+        Assert.All(game.SquadAsSeen(clubs[0]), r => Assert.Null(r.LevelRead));
+        Assert.All(game.SquadAsSeen(), r => Assert.Null(r.LevelRead));
+
+        // theirs, nobody watched: no level, no ceiling, no season's progress
+        var theirs = game.SquadAsSeen(clubs[1]);
+        Assert.NotEmpty(theirs);
+        Assert.All(theirs, r =>
+        {
+            Assert.Equal(Scouting.Unseen, r.LevelRead);
+            Assert.Equal(0, r.Level);
+            Assert.Null(r.Potential);
+            Assert.Equal(0, r.LevelChange);
+        });
+
+        // one of them watched: a reading of him, and still not his level for certain
+        var watched = theirs[0].Id;
+        db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@watched, 40, '2026-07-01')", new { watched });
+        game.ForgetKnowledge();
+        var him = game.SquadAsSeen(clubs[1]).Single(r => r.Id == watched);
+        Assert.Contains('–', him.LevelRead!);
+        Assert.True(him.Level > 0);
+        // and the engine's own list keeps the truth
+        Assert.All(game.SquadList(clubs[1]), r => Assert.Null(r.LevelRead));
+    }
+
+    [Fact]
+    public void Unwatched_players_are_ordered_by_value_and_pass_no_level_filter()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 3);
+
+        var byLevel = game.Find(new SearchQuery(Sort: CareerGame.SearchSorts.Level, PageSize: 200)).Rows;
+        Assert.All(byLevel, r => Assert.Equal(0, r.Level));
+        Assert.Equal(byLevel.Select(r => r.Value).OrderDescending(), byLevel.Select(r => r.Value));
+        Assert.Empty(game.Find(new SearchQuery(MinLevel: 40, PageSize: 200)).Rows);
+
+        // a watched man comes first, and passes the filter on your read of him
+        var watched = byLevel[^1].Id;
+        db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@watched, 60, '2026-07-01')", new { watched });
+        game.ForgetKnowledge();
+        Assert.Equal(watched, game.Find(new SearchQuery(Sort: CareerGame.SearchSorts.Level, PageSize: 200)).Rows[0].Id);
+        Assert.Contains(game.Find(new SearchQuery(MinLevel: 40, PageSize: 200)).Rows, r => r.Id == watched);
+    }
+
     // ---- sending somebody ----
 
     /// <summary>A career with a scout on the staff, whatever the club's standing would have given it.</summary>

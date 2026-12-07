@@ -30,6 +30,34 @@ public sealed partial class CareerGame
             .Select(p => SquadRowOf(p, x, slots.GetValueOrDefault(p.Id))).ToList();
     }
 
+    /// <summary>
+    /// A squad as your screens show it. Your own club and the country you manage are yours to know;
+    /// anybody else's players are read through your scouting, as the transfer screens read them: a
+    /// man nobody has watched has no level (0, read "?"), a watched one your guess at it, and each is
+    /// worth what you make of him. The engine's own sums go on reading <see cref="SquadList"/>.
+    /// </summary>
+    public List<SquadRow> SquadAsSeen(long? clubId = null)
+    {
+        var c = Require();
+        var rows = SquadList(clubId);
+        if (clubId is not { } club || club == MyClub(c) || club == c.NationClubId) return rows;
+        return rows.Select(r =>
+        {
+            var known = KnowledgeOf(r.Id);
+            var seen = Seen(r.Id, known);
+            var reckon = Reckon(r.Level, r.Id, known);
+            return r with
+            {
+                Level = seen ? reckon : 0,
+                LevelRead = ReadLevel(r.Level, r.Id, known),
+                Value = ValueAsRead(r.Id, r.Level, reckon, r.Age, r.ClubId ?? club, 0),
+                // how he has come on this season would give the level away as surely as the level
+                LevelChange = 0,
+                Potential = null,
+            };
+        }).ToList();
+    }
+
     /// <summary>What a club's squad rows need besides the players: season stats, contracts, and (for yours) growth.</summary>
     sealed record RowContext(Dictionary<long, SeasonLine> Stats, Dictionary<long, ContractRow> Contracts,
                              Dictionary<long, (long Potential, long Start)> Growth, Dictionary<long, StateRow> State, string Today, bool Yours,

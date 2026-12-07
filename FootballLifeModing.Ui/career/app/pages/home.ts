@@ -127,7 +127,7 @@ interface Tape {
                 <span class="label">Key battle</span>
                 @for (p of battle(); track p.id) {
                   <div class="man">
-                    <span class="rating" [class]="ratingClass(p.level)">{{ p.level }}</span>
+                    <span class="rating" [class]="p.level ? ratingClass(p.level) : 'rating unseen'">{{ p.levelRead ?? p.level }}</span>
                     <div>
                       <b>{{ p.name }}</b>
                       <small>{{ p.position }} · {{ p.goals }} goals in {{ p.apps }}</small>

@@ -1,4 +1,6 @@
+import { Location } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
 import { ordinal, reason } from '../core/format';
@@ -168,7 +170,7 @@ const SET_PIECES: [string, string][] = [
             </div>
             <div class="buttons">
               <button class="btn-g" (click)="auto()">Auto-pick</button>
-              <button class="btn-p" (click)="state.continue()" [disabled]="state.busy()">Confirm XI</button>
+              <button class="btn-p" (click)="confirm()" [disabled]="state.busy()">Confirm XI</button>
             </div>
           </section>
         </aside>
@@ -299,6 +301,8 @@ export class TacticsPage extends CareerPage {
   protected readonly ordinal = ordinal;
   protected readonly phases = PHASES;
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   /** The other dugout, read from the next match, and their squad for what to watch out for. */
   private readonly dug = signal<Dugout | null>(null);
@@ -390,7 +394,12 @@ export class TacticsPage extends CareerPage {
     const scorer = [...them].sort((a, b) => b.goals - a.goals)[0];
     const quick = [...them].sort((a, b) => b.form - a.form)[0];
     const out: { title: string; sub: string; colour: string }[] = [];
-    if (best) out.push({ title: `${best.name} is their best`, sub: `${best.position} · level ${best.level}`, colour: '#FF6B7A' });
+    // their best as your scouts read him; with nobody of theirs watched, only what they cost says who it is
+    if (best && best.level > 0) out.push({ title: `${best.name} is their best`, sub: `${best.position} · level ${best.levelRead ?? best.level}`, colour: '#FF6B7A' });
+    else if (best) {
+      const dear = [...them].sort((a, b) => b.value - a.value)[0];
+      out.push({ title: `${dear.name} is their most valuable`, sub: `${dear.position} · not scouted`, colour: '#FF6B7A' });
+    }
     if (scorer && scorer.goals > 0 && scorer.id !== best?.id) {
       out.push({ title: `${scorer.name} has ${scorer.goals} goals`, sub: `in ${scorer.apps} games this season`, colour: '#F5B83D' });
     }
@@ -543,6 +552,22 @@ export class TacticsPage extends CareerPage {
 
   protected override primary() {
     void this.auto();
+  }
+
+  /**
+   * Every pick is saved as it is made, so confirming is only a check that the sheet is full and a
+   * way back to where you came from (the match day, usually). It must not move the career on:
+   * that is Continue's job, and a man still choosing his team is not asking for the day to pass.
+   */
+  protected confirm() {
+    const named = this.ids().filter(id => id !== null).length;
+    if (named < 11) {
+      this.notify.info(`Only ${named} of 11 named`);
+      return;
+    }
+    this.notify.info('XI confirmed');
+    if (this.router.lastSuccessfulNavigation()?.previousNavigation) this.location.back();
+    else void this.router.navigateByUrl('/');
   }
 
   /** A place: choose it, or swap it with the place already chosen. */

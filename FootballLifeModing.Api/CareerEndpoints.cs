@@ -94,7 +94,7 @@ static class CareerEndpoints
 
         // side=nation: the country you manage, its call-ups as a squad (CareerGame.NationTactics)
         g.MapGet("/squad", (World w, long? clubId, string? side) =>
-            Get(w, c => side == "nation" ? c.NationSquadList() : c.SquadList(clubId)));
+            Get(w, c => side == "nation" ? c.NationSquadList() : c.SquadAsSeen(clubId)));
         // any club of the world: its name, league place, squad and money (CareerGame.Team)
         g.MapGet("/teams/{id:long}", (World w, long id) => Get(w, c => c.Team(id)));
         g.MapGet("/players/{id:long}", (World w, long id) => Get(w, c => c.Player(id)));
