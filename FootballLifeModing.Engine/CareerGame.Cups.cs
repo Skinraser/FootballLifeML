@@ -321,6 +321,8 @@ public sealed partial class CareerGame
     int DrawRound(CupStructure cup, int index, DateOnly day, int season, DateOnly? secondDay)
     {
         var round = cup.Rounds[index];
+        // a tie of yours that was played but never decided would keep both clubs in the draw
+        HealCupTies(season, cup.Id);
         // everybody who has entered by now and has not lost a tie. Taken this way rather than from
         // the round before, because a round where nobody can be paired up is simply not played: the
         // database stops part-way down some pyramids, so the early rounds of a big cup are thin.
@@ -527,6 +529,20 @@ public sealed partial class CareerGame
                                       extra_home_goals = @eh, extra_away_goals = @ea
             WHERE id = @tie
             """, new { tie, winner, decided, ph = pens.Home, pa = pens.Away, eh = extra.Home, ea = extra.Away });
+    }
+
+    /// <summary>
+    /// Ties of yours whose matches have all been played and that still have no winner are decided now, from the
+    /// matches they were played in, so a round is never drawn with the loser of one still in the pool.
+    /// </summary>
+    void HealCupTies(int season, string cup)
+    {
+        var played = _conn.Rows<long>("""
+            SELECT f.id FROM fixture f JOIN career_cup_tie t ON t.id = f.cup_tie_id
+            WHERE t.season = @season AND t.cup = @cup AND t.winner_club_id IS NULL AND f.home_goals IS NOT NULL
+            ORDER BY f.cup_tie_id, f.leg
+            """, new { season, cup });
+        foreach (var id in played) SettleCupTie(id);
     }
 
     static long HashOf(string s) => s.Aggregate(17L, (h, ch) => h * 31 + ch) & 0x7fffffff;
