@@ -205,6 +205,13 @@ try {
       $tr0 = Get-Date; Down
       $s = StableState
       $ny = $s.y; Log ("  row step {0} ms (timeouts so far {1})" -f [int]((Get-Date) - $tr0).TotalMilliseconds, $script:timeouts)
+      if ($ny -lt 0) {
+        # the red name is not found for a moment (a banner or an animation over the list): look again for a few seconds
+        # before giving up, so one bad frame does not throw away the whole page and start the run over
+        $s.bmp.Save((Join-Path $work ("lost_p{0}_r{1:00}.png" -f $page, $row)), [System.Drawing.Imaging.ImageFormat]::Png)
+        for ($k = 0; $k -lt 6 -and $ny -lt 0; $k++) { $s.bmp.Dispose(); Start-Sleep -Milliseconds 500; $s = StableState; $ny = $s.y }
+        if ($ny -ge 0) { [void]$warnings.Add("page $page : selection not found after row $row, found again"); Log "selection found again at y=$ny" }
+      }
       if ($ny -lt 0) { $s.bmp.Dispose(); Log "lost the selection (y=-1) at row $row"; $exit = 7; throw 'stop' }
       if ($ny -le $lastY - 20) { $s.bmp.Dispose(); Log "page $page : end of list after $row rows (wrapped to y=$ny)"; break }
       $nrow = RowOf $ny
@@ -289,6 +296,19 @@ function Read-Rating([System.Drawing.Bitmap]$src, [int]$rowIndex) {
     $t = ''; try { $t = ((Invoke-OcrResult $b 'en-US').Text -replace '\s', '') } catch { $null = $_ }
     $b.Dispose()
     if ($t -match '^(\d{1,2})\.(\d)$') { $v = [double]::Parse($t, [Globalization.CultureInfo]::InvariantCulture); if ($v -ge 1 -and $v -le 10) { return $v } }
+    # the dot lost in the OCR ("44", "60"): the game's ratings run 1.0-9.9 with one decimal
+    if ($t -match '^([1-9])(\d)$') { return [double]::Parse("$($Matches[1]).$($Matches[2])", [Globalization.CultureInfo]::InvariantCulture) }
+  }
+  $null
+}
+# the list does not move between frames, only the highlighted row does, so a cell that one frame does not give is read from the others
+function Read-RatingFrames($frameFiles, [int]$rowIndex) {
+  $order = @(0, 1, 2, 3) + @($rowIndex) | Select-Object -Unique
+  foreach ($k in $order) {
+    if ($k -ge $frameFiles.Count) { continue }
+    $bm = [System.Drawing.Bitmap]::FromFile($frameFiles[$k])
+    try { $v = Read-Rating $bm $rowIndex } finally { $bm.Dispose() }
+    if ($null -ne $v) { return $v }
   }
   $null
 }
@@ -298,7 +318,7 @@ foreach ($page in 1..2) {
   if ($pf.Count -eq 0) { continue }
   $first = [System.Drawing.Bitmap]::FromFile($pf[0].file)
   $teamName = Read-Team $first; $names = @(Read-Names $first)
-  $ratings = @(); if ($ratingsOk) { for ($ri = 0; $ri -lt $pf.Count; $ri++) { $ratings += , (Read-Rating $first $ri) } }
+  $ratings = @(); if ($ratingsOk) { for ($ri = 0; $ri -lt $pf.Count; $ri++) { $ratings += , (Read-RatingFrames @($pf | ForEach-Object { $_.file }) $ri) } }
   $first.Dispose()
   $players = @()
   foreach ($f in $pf) {
