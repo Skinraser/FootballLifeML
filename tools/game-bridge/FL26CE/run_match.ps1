@@ -379,6 +379,11 @@ try {
   }
   if (-not $res) { Finish 6 "no full-time result within $MatchTimeoutMin min" $null }
 
+  # does the game still hold the abilities the app sent? (read-only, a second or two: the player table's address is cached)
+  if ($SquadJson) {
+    try { $ab = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -ReadOnly; $ab | Select-Object -Last 3 | ForEach-Object { Write-Host "abilities at full time: $_" } } catch { $null = $_ }
+  }
+
   # ---- 6. per-player stats
   if ($NoCollect) { Finish 0 $null @{ result = $res } }
   # the controllers are muted inside the game from full time until the stats are read and the game is back at the menu, so the
