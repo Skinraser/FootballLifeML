@@ -99,6 +99,8 @@ try {
         $lf = Line-Of $players $e.player_off; if ($lf) { $lf.minute_off = $e.minute }
       }
     }
+    # one card is one line, however many times the panel was read
+    $tlCards = @($tlCards | Group-Object { "$($_.minute)|$($_.player)|$($_.type)" } | ForEach-Object { $_.Group[0] })
     foreach ($e in $tlCards) { $events += $e; $lc = Line-Of $players $e.player; if ($lc) { if ($e.type -eq 'yellow') { $lc.yellow++ } else { $lc.red++ } } }
     if ($tlGoals.Count -gt 0) {
       if ($tlGoals.Count -eq ($s.home_score + $s.away_score)) {
