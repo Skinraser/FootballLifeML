@@ -8,7 +8,7 @@
 #             first row | 5 page switch failed or reader produced too few players | 7 too much interference
 # Keyboard recipe (found by testing): SendInput wVk+wScan+EXTENDEDKEY for arrows (Down 0x28/0x50, Up 0x26/0x48), E 0x45/0x12 =
 # other team, Esc 0x1B/0x01 = back, Enter 0x0D/0x1C = confirm. NEVER send B (toggles the "change view" overlay).
-param([string]$OutJson = 'C:\Games\spfl26\FL26CE\player_stats_last.json', [switch]$NoBlock, [switch]$NoBanner)
+param([string]$OutJson = 'C:\Games\spfl26\FL26CE\player_stats_last.json', [switch]$NoBlock, [switch]$NoBanner, [bool]$TeamPage = $false)
 $ErrorActionPreference = 'Stop'
 $t0 = Get-Date
 $work = 'C:\Games\spfl26\FL26CE\shots\auto_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
@@ -159,6 +159,21 @@ try {
     }
     $bm = Grab; $first = [AC]::TileRange($bm); $bm.Dispose()
     if ($first[0] -lt 0 -or $first[0] -ge 150) { Log 'could not confirm the first tile; not pressing Enter'; $exit = 3; throw 'stop' }
+    # the first tile's page (the two teams' numbers) is photographed on the way: Enter, a frame, Esc back to the menu. If the menu
+    # does not come back, nothing more is pressed here and the run goes on as before only when the first tile shows again.
+    if ($TeamPage) {
+      Enter; Start-Sleep -Milliseconds 2200
+      $tp = Grab; $tp.Save((Join-Path $work 'team_page.png'), [System.Drawing.Imaging.ImageFormat]::Png); $tp.Dispose()
+      Log 'team page photographed'
+      Esc
+      $back = @(-1, -1)
+      for ($w = 0; $w -lt 12; $w++) {              # up to ~4 s for the menu to come back; no second Esc (it could leave the menu)
+        Start-Sleep -Milliseconds 350
+        $bm = Grab; $back = [AC]::TileRange($bm); $bm.Dispose()
+        if ($back[0] -ge 0 -and $back[0] -lt 150) { break }
+      }
+      if ($back[0] -lt 0 -or $back[0] -ge 150) { Log 'menu did not come back after the team page'; $exit = 3; throw 'stop' }
+    }
     Right; Start-Sleep -Milliseconds 450
     $bm = Grab; $second = [AC]::TileRange($bm); $bm.Dispose(); $dx = $second[0] - $first[0]
     # guard: the highlighted tile must be exactly the next one (one tile pitch to the right of the first tile); never confirm anything else
@@ -258,12 +273,33 @@ if ($exit -ne 0) { exit $exit }
 Log "captured $($frames.Count) frames in $([math]::Round((Elapsed),1)) s; reading..."
 . 'C:\Games\spfl26\FL26Reader\fl26_reader.ps1'
 Import-GlyphTemplates
+# the game's own rating of each player is the number at the right of the list's row (5.5, 6.0 ...), read by Windows OCR from the
+# enlarged cell; a few crop sizes are tried because the cell's background changes from row to row. A cell that can't be read is null.
+$ratingsOk = $false
+try { . 'C:\Games\spfl26\FL26Reader\ocr_lib.ps1'; $ratingsOk = $true } catch { Log "ratings not read: $($_.Exception.Message)" }
+function Read-Rating([System.Drawing.Bitmap]$src, [int]$rowIndex) {
+  $yc = 167 + 35 * $rowIndex
+  foreach ($cfg in @(@(456, 60, 34, 4, 30), @(440, 90, 34, 3, 30), @(430, 120, 40, 4, 40))) {
+    $x, $w, $h, $sc, $pad = $cfg
+    $b = New-Object System.Drawing.Bitmap(($w * $sc + 2 * $pad), ($h * $sc + 2 * $pad))
+    $g = [System.Drawing.Graphics]::FromImage($b); $g.Clear([System.Drawing.Color]::White)
+    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $g.DrawImage($src, [System.Drawing.Rectangle]::new($pad, $pad, $w * $sc, $h * $sc), [System.Drawing.Rectangle]::new($x, [int]($yc - $h / 2), $w, $h), [System.Drawing.GraphicsUnit]::Pixel)
+    $g.Dispose()
+    $t = ''; try { $t = ((Invoke-OcrResult $b 'en-US').Text -replace '\s', '') } catch { $null = $_ }
+    $b.Dispose()
+    if ($t -match '^(\d{1,2})\.(\d)$') { $v = [double]::Parse($t, [Globalization.CultureInfo]::InvariantCulture); if ($v -ge 1 -and $v -le 10) { return $v } }
+  }
+  $null
+}
 $teams = @()
 foreach ($page in 1..2) {
   $pf = @($frames | Where-Object { $_.page -eq $page } | Sort-Object { $_.row })
   if ($pf.Count -eq 0) { continue }
   $first = [System.Drawing.Bitmap]::FromFile($pf[0].file)
-  $teamName = Read-Team $first; $names = @(Read-Names $first); $first.Dispose()
+  $teamName = Read-Team $first; $names = @(Read-Names $first)
+  $ratings = @(); if ($ratingsOk) { for ($ri = 0; $ri -lt $pf.Count; $ri++) { $ratings += , (Read-Rating $first $ri) } }
+  $first.Dispose()
   $players = @()
   foreach ($f in $pf) {
     $bmp = [System.Drawing.Bitmap]::FromFile($f.file)
@@ -278,7 +314,8 @@ foreach ($page in 1..2) {
     $gk['shots_on_target_against'] = ConvertTo-StatValue $ca.Text; $gk['saves'] = ConvertTo-StatValue $cb.Text
     $bmp.Dispose()
     $nm = ''; if ($f.row -lt $names.Count) { $nm = $names[$f.row] }
-    $players += [pscustomobject][ordered]@{ row = [int]$f.row; name = $nm; stats = $stats; goalkeeper = $gk; low_confidence = $conf }
+    $rt = $null; if ($f.row -lt $ratings.Count) { $rt = $ratings[$f.row] }
+    $players += [pscustomobject][ordered]@{ row = [int]$f.row; name = $nm; rating = $rt; stats = $stats; goalkeeper = $gk; low_confidence = $conf }
   }
   $teams += [pscustomobject][ordered]@{ team = $teamName; players = $players }
 }

@@ -13,7 +13,14 @@ public sealed record MatchSquad(long ClubId, string Club, string ShortName, IRea
 
 /// <summary>What FL26 needs for one of your matches: both squads in order, and the competition's rules.</summary>
 /// <param name="UserIsHome">Whether the user's own club is the home side (it is the away side in an away match, and the pad has to be given to it).</param>
-public sealed record MatchPlan(long FixtureId, MatchSquad Home, MatchSquad Away, int MatchMinutes, bool ExtraTime, bool Penalties, bool UserIsHome = true);
+public sealed record MatchPlan(long FixtureId, MatchSquad Home, MatchSquad Away, int MatchMinutes, bool ExtraTime, bool Penalties, bool UserIsHome = true,
+                               MatchCompetition? Competition = null, int Leg = 1, int Carry = 0);
+
+/// <summary>The competition a match belongs to, as the runner needs it to dress the game for it (its name and logo, scoreboard, ball).</summary>
+/// <param name="Kind">league, cup or continental.</param>
+/// <param name="Id">The league's competition id; null for a cup or a European competition.</param>
+/// <param name="Code">The cup's or European competition's code (eng-fa, ucl); null for a league.</param>
+public sealed record MatchCompetition(string Kind, long? Id, string? Code, string Name);
 
 // What the game link (FootballLifeModing.GameLink) asks of the career.
 public sealed partial class CareerGame
@@ -35,7 +42,25 @@ public sealed partial class CareerGame
         // a league match is over at ninety minutes; a knockout tie that has to have a winner
         // today is played to a finish, so the game is told to allow extra time and penalties
         var rules = RulesFor(fixtureId);
-        return new MatchPlan(fixtureId, SquadFor(f.Home), SquadFor(f.Away), rules.Minutes, rules.ExtraTime, rules.Penalties, f.Home == mine);
+        var leg = (int)(_conn.ExecuteScalar<long?>("SELECT leg FROM fixture WHERE id = @fixtureId", new { fixtureId }) ?? 1);
+        return new MatchPlan(fixtureId, SquadFor(f.Home), SquadFor(f.Away), rules.Minutes, rules.ExtraTime, rules.Penalties, f.Home == mine,
+                             CompetitionOf(fixtureId), leg, rules.Carry);
+    }
+
+    /// <summary>What a fixture is a match of: its league, or the cup or European competition its <c>cup</c> column names.</summary>
+    MatchCompetition? CompetitionOf(long fixtureId)
+    {
+        var f = _conn.Rows<(long? CompetitionId, string? Cup, string? Name)>("""
+            SELECT f.competition_id, f.cup, comp.name FROM fixture f LEFT JOIN competition comp ON comp.id = f.competition_id WHERE f.id = @fixtureId
+            """, new { fixtureId }).FirstOrDefault();
+        if (f.Cup is { } cupId)
+        {
+            if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup) return new MatchCompetition("cup", null, cupId, cup.Name);
+            var european = ContinentalCompetitions().Concat(NationalCompetitions()).FirstOrDefault(x => x.Competition.Id == cupId).Competition;
+            // a cup the structures don't name still has its code, which is what the runner looks it up by
+            return european == null ? new MatchCompetition("cup", null, cupId, cupId) : new MatchCompetition("continental", null, cupId, european.Name);
+        }
+        return f.CompetitionId is { } id && f.Name != null ? new MatchCompetition("league", id, null, f.Name) : null;
     }
 
     MatchSquad SquadFor(long clubId)

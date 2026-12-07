@@ -12,10 +12,50 @@ local m = {}
 local last, ctxinfo, ticks = nil, {}, 0
 local outdir
 
+-- read-only exploration for the scorer and team numbers: what do Sider's `match` functions and match.stats() hold? The answer
+-- goes to bridge\probe_<n>.txt at each goal and at full time (nothing is written to the game)
+local probes = 0
+local function dump(v, depth, out, indent)
+  if type(v) == "table" then
+    if depth <= 0 then out[#out + 1] = indent .. "{...}"; return end
+    local n = 0
+    for k, x in pairs(v) do
+      n = n + 1; if n > 80 then out[#out + 1] = indent .. "..."; break end
+      if type(x) == "table" then out[#out + 1] = indent .. tostring(k) .. ":"; dump(x, depth - 1, out, indent .. "  ")
+      else out[#out + 1] = indent .. tostring(k) .. " = " .. tostring(x) end
+    end
+  else out[#out + 1] = indent .. tostring(v) end
+end
+local function probe(why)
+  if probes >= 12 or not outdir then return end
+  probes = probes + 1
+  local out = { "why: " .. why, "clock: " .. tostring(os.clock()), "-- match functions:" }
+  if type(match) == "table" then for k, v in pairs(match) do out[#out + 1] = "  match." .. tostring(k) .. " (" .. type(v) .. ")" end end
+  out[#out + 1] = "-- match.stats():"
+  dump(match.stats(), 4, out, "  ")
+  local f = io.open(string.format("%sprobe_%02d.txt", outdir, probes), "w")
+  if f then f:write(table.concat(out, "\n"), "\n"); f:close() end
+end
+
+-- goals as the score moves: {team = "home"|"away", minute, second, period}; the clock is what the match shows
+local goals, prevh, preva = {}, nil, nil
+
 local function sample()
   -- no pcall in Sider's Lua sandbox; Sider logs any error from here itself
   local s = match.stats()
-  if type(s) == "table" then last = s end
+  if type(s) == "table" then
+    last = s
+    local h, a = s.home_score, s.away_score
+    if type(h) == "number" and type(a) == "number" then
+      if prevh and (h < prevh or a < preva) then goals = {} end          -- a new match started
+      if prevh and #goals < 40 then
+        for _ = 1, h - prevh do goals[#goals + 1] = { team = "home", minute = s.clock_minutes or 0, second = s.clock_seconds or 0, period = s.period or 0 } end
+        for _ = 1, a - preva do goals[#goals + 1] = { team = "away", minute = s.clock_minutes or 0, second = s.clock_seconds or 0, period = s.period or 0 } end
+      end
+      if prevh and (h > prevh or a > preva) then probe(string.format("goal %d:%d at %d:%02d", h, a, s.clock_minutes or 0, s.clock_seconds or 0)) end
+      prevh, preva = h, a
+    end
+  end
 end
 
 local function num(v) if type(v) == "number" then return tostring(v) end return "null" end
@@ -37,7 +77,10 @@ end
 
 local function write_result(reason)
   sample()
-  local body = string.format('{"reason":%q,"context":%s,"stats":%s,"team_records":null}\n', reason, context_json(), stats_json())
+  if reason ~= "Live" then probe("full time (" .. reason .. ")") end
+  local gl = {}
+  for _, g in ipairs(goals) do gl[#gl + 1] = string.format('{"team":"%s","minute":%d,"second":%d,"period":%d}', g.team, g.minute, g.second, g.period) end
+  local body = string.format('{"reason":%q,"context":%s,"stats":%s,"team_records":null,"goals":[%s]}\n', reason, context_json(), stats_json(), table.concat(gl, ","))
   local names = { outdir .. "result.json",
                   string.format("%sresult_%s_%02d%02d.json", outdir, reason,
                                 last and last.clock_minutes or 0, last and last.clock_seconds or 0) }

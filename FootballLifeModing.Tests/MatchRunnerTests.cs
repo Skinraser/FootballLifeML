@@ -159,6 +159,18 @@ public partial class CareerTests
                 var code = squad.RootElement.GetProperty("home").GetProperty("code").GetString()!;
                 Assert.Matches("^[A-Z0-9]{3}$", code);
                 Assert.Equal(plan.UserIsHome ? "home" : "away", squad.RootElement.GetProperty("user_side").GetString());
+                // the competition the match belongs to, for the runner to dress the game with (a league match: its id and name)
+                var comp = squad.RootElement.GetProperty("competition");
+                Assert.Equal("league", comp.GetProperty("kind").GetString());
+                Assert.Equal(plan.Competition!.Id, comp.GetProperty("id").GetInt64());
+                Assert.Equal(plan.Competition.Name, comp.GetProperty("name").GetString());
+                // what a level match does (a league match: nothing; the leg and the first leg's carry are named)
+                var rules = squad.RootElement.GetProperty("rules");
+                Assert.Equal(plan.ExtraTime, rules.GetProperty("extra_time").GetBoolean());
+                Assert.Equal(plan.Penalties, rules.GetProperty("penalties").GetBoolean());
+                Assert.Equal(plan.MatchMinutes, rules.GetProperty("minutes").GetInt32());
+                Assert.Equal(plan.Leg, rules.GetProperty("leg").GetInt32());
+                Assert.Equal(plan.Carry, rules.GetProperty("aggregate_carry").GetInt32());
                 int[] starting = [0, 16, 8, 10, 6, 22, 23, 19, 24, 27, 14];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));

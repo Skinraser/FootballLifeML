@@ -47,6 +47,12 @@ try {
   $console = Join-Path $here 'auto_collect_console.txt'
   & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $here 'auto_collect_stats.ps1') -OutJson $raw *> $console
   $code = $LASTEXITCODE
+  # a keystroke lost or doubled on the page (7) is tried once more: the game is still on the stats page, and the reader finds it there
+  if ($code -eq 7) {
+    Copy-Item $console (Join-Path $here 'auto_collect_console_try1.txt') -Force
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $here 'auto_collect_stats.ps1') -OutJson $raw *> $console
+    $code = $LASTEXITCODE
+  }
   $frames = (Get-ChildItem (Join-Path $here 'shots') -Directory -Filter 'auto_*' | Sort-Object Name | Select-Object -Last 1).FullName
   if ($code -ne 0) {
     $msg = switch ($code) { 1 { 'game not running or could not be brought to the front' } 3 { 'neither the stats page nor the post-match menu was found, or the menu tile could not be confirmed (nothing was pressed)' } 4 { 'could not reach the first row of the list' } 5 { 'switching to the other team page failed' } 7 { 'too much interference (keys not registering or the list kept moving); no data returned' } 8 { 'the player list scrolls (more players than visible rows): not supported yet; diagnostic frames were saved, no data returned' } default { "collector failed with exit code $code" } }
@@ -66,7 +72,7 @@ try {
       }
       $lc = @(); if ($p.low_confidence) { $lc = @($p.low_confidence.PSObject.Properties.Name | Where-Object { $_ }) }
       $players += [ordered]@{
-        row = [int]$p.row; name = $p.name; is_substitute = ([int]$p.row -ge 11)
+        row = [int]$p.row; name = $p.name; is_substitute = ([int]$p.row -ge 11); rating = $p.rating
         minutes = [int]$s.minutes; goals = [int]$s.goals; penalty_goals = [int]$s.penalty_goals; setpiece_goals = [int]$s.setpiece_goals; assists = [int]$s.assists
         shots = [int]$s.shots.value; shots_on_target = [int]$s.shots.ok
         passes = [int]$s.passes.value; passes_completed = [int]$s.passes.ok

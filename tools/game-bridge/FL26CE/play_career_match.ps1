@@ -28,8 +28,10 @@ if ($wholeRun -and -not $Log) {
     $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Squad', "`"$Squad`"", '-RunnerDir', "`"$RunnerDir`"",
            '-MatchTimeoutMin', $MatchTimeoutMin, '-GameDir', "`"$GameDir`"", '-Log', "`"$Log`"")
     if ($NativeWrite) { $a += '-NativeWrite' }
-    try { $p = Start-Process powershell -Verb RunAs -Wait -PassThru -WindowStyle Hidden -ArgumentList $a }
+    # not -Wait: that waits for everything the elevated run started too (the pad daemon outlives it), and the app's "a match is being played" lock stayed on
+    try { $p = Start-Process powershell -Verb RunAs -PassThru -WindowStyle Hidden -ArgumentList $a }
     catch { "the administrator prompt was declined; nothing delivered"; exit 2 }
+    $p.WaitForExit()
     if (Test-Path $Log) { Get-Content $Log -Encoding UTF8 }
     exit $p.ExitCode
   }
@@ -39,6 +41,19 @@ if ($wholeRun -and -not $Log) {
 
 $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RunnerDir 'run_match.ps1'), '-SquadJson', $Squad, '-Out', $out, '-Status', $status,
        '-MatchTimeoutMin', $MatchTimeoutMin)
+# the game is dressed for the match's competition (its name and logo, scoreboard, ball, referee kit, stadium) before it starts,
+# because it reads those at its start: world_link\apply_match_link.ps1 takes the squad file's "competition". Never stops the match.
+$link = Join-Path $RunnerDir 'world_link\apply_match_link.ps1'
+if ($wholeRun -and (Test-Path $link)) {
+  try {
+    $comp = (Get-Content $Squad -Raw -Encoding UTF8 | ConvertFrom-Json).competition
+    if ($comp) {
+      "league data: $($comp.kind) $($comp.name)" | Say
+      & powershell -NoProfile -ExecutionPolicy Bypass -File $link -SquadJson $Squad | Say
+      if ($LASTEXITCODE -ne 0) { "league data: the switch returned $LASTEXITCODE; the match goes on with the game's data as it is" | Say }
+    } else { 'league data: the squad file names no competition; left as it is' | Say }
+  } catch { "league data: not switched ($($_.Exception.Message)); the match goes on" | Say }
+}
 if ($wholeRun) {
   & powershell -NoProfile -ExecutionPolicy Bypass -File $launcher -GameDir $GameDir -Squad $Squad -RunnerDir $RunnerDir -Status $status | Say
   if ($LASTEXITCODE -ne 0) { $code = $LASTEXITCODE; "the game could not be got ready (exit $code); nothing delivered" | Say; exit $code }

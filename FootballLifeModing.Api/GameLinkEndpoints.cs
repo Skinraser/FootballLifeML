@@ -1,6 +1,7 @@
 using Dapper;
 using FootballLifeModing.Core.Pes;
 using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
 using FootballLifeModing.GameLink;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
@@ -43,7 +44,7 @@ static class GameLinkEndpoints
         g.MapPost("/export/{fixtureId:long}", (World w, MatchRunner runner, BadgeStore badges, long fixtureId) => w.Run(db =>
         {
             runner.EnsureIdle();
-            return Exporter(db, badges).Export(fixtureId);
+            return Exporter(db, badges, w).Export(fixtureId);
         }));
 
         // exports the match and has the runner play it; the result comes in like any other
@@ -52,7 +53,7 @@ static class GameLinkEndpoints
             runner.EnsureIdle();
             var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
             if (config.Runner == null) throw new InvalidOperationException("the link isn't set up for the match runner");
-            var report = Exporter(db, badges).Export(fixtureId);
+            var report = Exporter(db, badges, w).Export(fixtureId);
             runner.Start(config, fixtureId);
             return report;
         }));
@@ -60,8 +61,10 @@ static class GameLinkEndpoints
         g.MapPost("/import", async (World w, ResultWatcher watcher) => await watcher.Scan(force: true));
     }
 
-    static MatchExporter Exporter(WorldDb db, BadgeStore badges) =>
-        new(db, crestOf: club => badges.Has("clubs", club) ? badges.FileOf("clubs", club) : null);
+    static MatchExporter Exporter(WorldDb db, BadgeStore badges, World w) =>
+        new(db, crestOf: club => badges.Has("clubs", club) ? badges.FileOf("clubs", club) : null,
+            // the career as the rest of the app reads it, with the structures its cups come from (a cup's name and kind)
+            gameFor: d => new CareerGame(d, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template));
 
     static object Status(WorldDb db, ResultWatcher watcher, MatchRunner runner)
     {

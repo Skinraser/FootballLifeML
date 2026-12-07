@@ -25,8 +25,11 @@ public static class RunnerSquad
     static readonly (int Slot, int Position)[] Lineup =
     [
         (0, Positions.GK), (16, Positions.LB), (8, Positions.CB), (10, Positions.CB), (6, Positions.RB), (22, Positions.CMF),
-        (23, Positions.CMF), (19, Positions.AMF), (24, Positions.SS), (27, Positions.LWF), (14, Positions.CF),
+        (19, Positions.CMF), (23, Positions.DMF), (24, Positions.LWF), (27, Positions.CF), (14, Positions.RWF),
     ];
+    // 2026-12-07: the game's tactics screen for the fixed clubs (Epitsentr, Chornomorets) shows 4-3-3 and puts these same eleven slots
+    // in these places (read off the screen, the slots from the placeholder names FL P000nn): 0 GK, 16 LB, 8+10 CB, 6 RB, 22+19 CMF,
+    // 23 DMF, 24 LWF, 27 CF, 14 RWF. Another formation picked by hand in the game moves the slots to other places.
     // the slots the game's substitutes came from, first: the second keeper goes in the first
     static readonly int[] BenchSlots = [3, 9, 15, 17];
     // where each position stands (x across, y up the pitch), by position number: how far a man is moved
@@ -127,6 +130,7 @@ public static class RunnerSquad
                 : Enumerable.Range(0, size).Select(i => i < squad.Players.Count ? squad.Players[i] : null).ToArray();
             return new
             {
+                club_id = squad.ClubId,         // the app's club id (the runner's stadium lookup for the home side)
                 name = squad.Club,
                 code = Code(squad.ShortName),
                 crest = crestOf?.Invoke(squad.ClubId),
@@ -149,6 +153,13 @@ public static class RunnerSquad
             away_team = config.AwayTeam,
             user_side = plan.UserIsHome ? "home" : "away",      // the side the pad is given to at the controller screen
             results_dir = config.ResultsDir,
+            // what the match is a match of, so the runner can dress the game for it (name, logo, scoreboard); absent when unknown
+            competition = plan.Competition == null ? null
+                : new { id = plan.Competition.Id, name = plan.Competition.Name, kind = plan.Competition.Kind, code = plan.Competition.Code },
+            // what a level match does here: the runner sets the game's match settings from it. A first leg, a league or group match
+            // never goes on (extra_time and penalties false); a second leg counts the first leg in (aggregate_carry = the home side's
+            // first-leg deficit: the tie is level when home goals + carry = away goals)
+            rules = new { minutes = plan.MatchMinutes, extra_time = plan.ExtraTime, penalties = plan.Penalties, leg = plan.Leg, aggregate_carry = plan.Carry },
             written_at = DateTimeOffset.Now.ToString("o", CultureInfo.InvariantCulture),
             home = Side(plan.Home, config.HomePlayers),
             away = Side(plan.Away, config.AwayPlayers),

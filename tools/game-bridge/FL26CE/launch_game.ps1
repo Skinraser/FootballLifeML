@@ -15,7 +15,9 @@ if (-not $OcrLib) { $OcrLib = "$RunnerDir\..\FL26Reader\ocr_lib.ps1" }
 function Set-State($s, $m) {
   if ($Status) { ([ordered]@{ state = $s; message = $m; updated_at = (Get-Date).ToString('o') } | ConvertTo-Json) | Set-Content $Status -Encoding UTF8 }
 }
-function Fail($code, $why) { Set-State 'failed' $why; $why; exit $code }
+# the controllers are muted inside the game (pad_mute.ps1) from its start until run_match.ps1 has kicked off
+function Set-PadMute($state) { if (-not $NavigateOnly -and -not $CheckOnly -and (Test-Path "$RunnerDir\pad_mute.ps1")) { & powershell -NoProfile -ExecutionPolicy Bypass -File "$RunnerDir\pad_mute.ps1" $state | Out-Null } }
+function Fail($code, $why) { if (Test-Path "$RunnerDir\pad_mute.json") { Set-PadMute '-Off' }; Set-State 'failed' $why; $why; exit $code }
 
 if (-not $NavigateOnly) {
   $ini = Join-Path $GameDir 'SiderAddons\sider.ini'
@@ -63,6 +65,13 @@ function Set-Looks($sq) {
   $kits = @(foreach ($side in $sq.home, $sq.away) {
     $hit = $folders | Where-Object { $_.Name -eq $side.name } | Select-Object -First 1
     if (-not $hit) { $want = & $plain $side.name; $hit = $folders | Where-Object { (& $plain $_.Name) -eq $want } | Select-Object -First 1 }
+    # spelling differs ("Epitsentr Kamianets-Podilskyi" is "Epicentr"): letters only, ts as c, and the folder's name may be the start of the club's
+    if (-not $hit) {
+      $letters = { param($n) ((& $plain $n) -replace 'ts', 'c' -replace '[^a-z0-9]', '') }
+      $want = & $letters $side.name
+      $hit = $folders | Where-Object { $k = & $letters $_.Name; $k.Length -ge 5 -and $want.StartsWith($k) } |
+             Sort-Object { (& $letters $_.Name).Length } -Descending | Select-Object -First 1
+    }
     if ($hit) { "$($hit.Parent.Name)\$($hit.Name)" } else { '' }
   })
   # called even with a club missing: its slot loses the previous match's line, so it never wears another club's kit
@@ -131,6 +140,7 @@ if ($started) {
   }
 }
 Set-State 'opening_menu' 'waiting for the game'
+Set-PadMute '-On'
 $screen = Screen-Of (Send-Keys '')
 # a game being started is not ready until its title screen shows
 while (($started -and $screen -ne 'title') -or $screen -eq 'none') {
@@ -140,6 +150,13 @@ while (($started -and $screen -ne 'title') -or $screen -eq 'none') {
 }
 # from the title screen there are menus and notices to pass; from the main menu three presses lead to team selection
 $presses = 4; if ($screen -eq 'title') { $presses = 12 }
+Set-PadMute '-On'          # again: some input libraries are loaded only by now
+# the squad writer has to find the player table in a freshly started game (about 30 s): done now, read-only, while the menus are
+# passed, so the write at team selection finds it at once (a failure here only means the write searches for it itself)
+$scan = $null
+if (-not $NavigateOnly -and $Squad -and (Test-Path "$RunnerDir\native_squad.ps1")) {
+  $scan = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$RunnerDir\native_squad.ps1`"", '-SquadJson', "`"$Squad`"", '-ReadOnly'
+}
 Set-State 'opening_menu' 'opening Kick Off'
 # away fixtures: the pad is given to the user's own side on the controller screen (it starts under "Home"; Right moves it across)
 $userAway = $false
@@ -164,5 +181,6 @@ for ($i = 0; $i -lt $presses -and $screen -ne 'teams'; $i++) {
   for ($look = 0; $look -lt 2 -and $screen -ne 'teams'; $look++) { Start-Sleep -Milliseconds $PauseMs; $screen = Screen-Of (Send-Keys '') }
 }
 if ($screen -ne 'teams') { Fail 3 "team selection was not reached (last screen: $screen; screenshots in $shotDir)" }
+if ($scan) { $null = $scan.WaitForExit(60000) }          # two searches at once would only slow each other
 'at team selection'
 exit 0

@@ -7,7 +7,7 @@
 #
 # squad.json format: see APP_INTEGRATION_CONTRACT.md.  Home -> player ids 186535..186564, away -> 186565..186594 (App Test Clubs 01/02).
 # Exit codes: 0 ok | 1 game not running | 2 not elevated | 3 player table not found | 4 write/verify failed | 5 bad json
-param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$ExtraNames = '', [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186775, [int]$AwayBaseId = 186805)     # the first two clubs of "App Test League" (before 2026-12-02: 186535 / 186565)
+param([string]$SquadJson = '', [switch]$ReadOnly, [switch]$Names, [string]$ExtraNames = '', [switch]$AndNames, [string]$Log = 'C:\Games\spfl26\FL26CE\native_squad.log', [int]$HomeBaseId = 186775, [int]$AwayBaseId = 186805)     # the first two clubs of "App Test League" (before 2026-12-02: 186535 / 186565)
 $ErrorActionPreference = 'Stop'
 function L($m) { $line = "$(Get-Date -f HH:mm:ss) $m"; Add-Content -Path $Log -Value $line -Encoding UTF8; Write-Output $line }
 # where the player table and the two club records were found last time (native_cache.json beside the log); every use is checked by reading
@@ -107,6 +107,19 @@ public class NativeSquad {
     }
     uint w = U32(D + 4); w = (w & 0x0FFFFFFF) | ((uint)(pos & 0xF) << 28); ok &= Write(D + 4, BitConverter.GetBytes(w));
     return ok;
+  }
+  // a whole side in compiled code (PowerShell calling in for every player took about 7 s a side): each player is written and
+  // read back; returns null, or what went wrong.  abil holds 25 values a player, one player after another.
+  public string WriteSide(uint[] ids, string[] names, string[] shorts, int[] pos, int[] abil) {
+    for (int p = 0; p < ids.Length; p++) {
+      long rec = FindRec(ids[p]); if (rec == 0) return "placeholder id " + ids[p] + " not in the table";
+      int[] a = new int[25]; Array.Copy(abil, p * 25, a, 0, 25);
+      if (!WritePlayer(rec, names[p], shorts[p], pos[p], a)) return "write failed for id " + ids[p];
+      string back = Str(rec + 0x18, 0x3D); int[] got = ReadAbil(rec);
+      if (back != Encoding.UTF8.GetString(Padded(names[p], 0x3D)).TrimEnd('\0')) return "verify failed for id " + ids[p] + ": '" + back + "'";
+      for (int i = 0; i < 25; i++) if (got[i] != Math.Max(0, Math.Min(127, a[i]))) return "verify failed for id " + ids[p] + ": ability " + i;
+    }
+    return null;
   }
   // ---- club records (FL27 layout, 2026-11-13: squad list of 30 x {marker, player id} 0x548 bytes BEFORE the name, 3-letter code at name+0x46)
   // ONE pass over the game's writable memory for several zero-terminated strings (a pass costs about 40 s, mostly reading the memory)
@@ -255,21 +268,23 @@ try {
   $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
   if (-not $sq.home -or -not $sq.away) { L 'squad json needs home and away'; exit 5 }
   foreach ($side in @(@($sq.home, $HomeBaseId, 'home'), @($sq.away, $AwayBaseId, 'away'))) {
-    $players = @($side[0].players | Select-Object -First 30); $base = $side[1]; $wrote = 0
-    for ($i = 0; $i -lt $players.Count; $i++) {
+    $players = @($side[0].players | Select-Object -First 30); $base = $side[1]; $wrote = $players.Count
+    $ids = New-Object uint32[] $wrote; $fullNames = New-Object string[] $wrote; $shorts = New-Object string[] $wrote; $positions = New-Object int[] $wrote; $flat = New-Object int[] ($wrote * 25)
+    for ($i = 0; $i -lt $wrote; $i++) {
       $p = $players[$i]; $abil = [int[]]@($p.abil)
       if ($abil.Count -ne 25) { L "player $($p.name): abil must have 25 values"; exit 5 }
-      $short = $p.short; if (-not $short) { $short = ([string]$p.name).ToUpperInvariant() }
-      $gid = if ($p.id) { [uint32]$p.id } else { [uint32]($base + $i) }
-      $r = $ns.FindRec($gid)
-      if ($r -eq 0) { L "placeholder id $gid not in the table"; exit 4 }
-      if (-not $ns.WritePlayer($r, [string]$p.name, [string]$short, [int]$p.pos, $abil)) { L "write failed for id $gid"; exit 4 }
-      # verify by reading back
-      $back = $ns.Str($r + 0x18, 0x3D); $ba = $ns.ReadAbil($r)
-      if ($back -ne [string]$p.name -or (($ba -join ',') -ne (($abil | ForEach-Object { [Math]::Min(127, [Math]::Max(0, $_)) }) -join ','))) { L "verify failed for id ${gid}: '$back'"; exit 4 }
-      $wrote++
+      $ids[$i] = if ($p.id) { [uint32]$p.id } else { [uint32]($base + $i) }
+      $fullNames[$i] = [string]$p.name; $shorts[$i] = if ($p.short) { [string]$p.short } else { ([string]$p.name).ToUpperInvariant() }
+      $positions[$i] = [int]$p.pos; [Array]::Copy($abil, 0, $flat, $i * 25, 25)
     }
+    $bad = $ns.WriteSide($ids, $fullNames, $shorts, $positions, $flat)
+    if ($bad) { L $bad; exit 4 }
     L "$($side[2]): wrote and verified $wrote players"
+  }
+  # -AndNames: the club names in this same process (a second one would compile and open everything again)
+  if ($AndNames) {
+    try { & $PSCommandPath -SquadJson $SquadJson -Names -Log $Log; if ($LASTEXITCODE -ne 0) { L "club names not written (exit $LASTEXITCODE)" } }
+    catch { L "club names not written: $($_.Exception.Message)" }          # the squads are in: the match goes on
   }
   exit 0
 } finally { $ns.Close() }

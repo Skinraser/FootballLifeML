@@ -1,4 +1,4 @@
-﻿# run_match.ps1 - one action for the external app (FL27)
+# run_match.ps1 - one action for the external app (FL27)
 
 **Full contract (input squad json, output json, exit codes, preconditions): `APP_INTEGRATION_CONTRACT.md`.** This file is the short version.
 
@@ -28,6 +28,11 @@ pressing the remembered number of Down keys in one call (`selection_cache.json`,
 checking once by OCR; it scans row by row only when that misses. Then `native_squad.ps1 -Names` writes the real club names and 3-letter
 codes into the club records (found by the placeholder name and checked by their squad list; the code only if the field holds a
 3-letter code). Not yet seen in the game: whether the scoreboard and line-up screens then show the new names.
+Input lock (2026-12-04, not yet run in a match): `probe_keys.ps1` locks the keyboard and mouse while it sends keys; for the app's
+matches the squad write and the whole selection are one locked call (`-WriteSquad`). `pad_mute.ps1` makes the controllers read as
+idle inside the game's memory from its start until kick-off, and again from full time until the stats are read (no files or devices change; watchdog 420 s; `-Off` or closing the
+game undoes it). Never switch gamepad devices off instead: a handheld's built-in pad can't be switched back on without a reboot.
+
 Abilities: `RunnerSquad.OurAbilityInSlot` maps our 25 abilities into the game's memory slots. Verified 2026-12-02: the 60 real players
 dumped from the game (real_squads.lua) against the same players in the real world database (world_snapshot\world.fl26db) match on
 59/60 for each of the 25 slots. A career built on a database with real abilities therefore gives the game the real ratings; the
@@ -64,3 +69,22 @@ Squad sources: squad json (app) -> squad_from_json.lua (generated); or -SquadSpe
 two_clubs_spec_real.lua (real Chornomorets/Polissia squads from real_squads.lua; player ids 186535-186564 = club 01, 186565-186594 = club 02).
 Known gaps: avg speed / dribble distance are often unreadable at 1600x900 (reported as 0 with low_confidence_fields); result context ids
 are only filled when the Sider module was loaded before team selection (normal start); kits are borrowed; see the contract section 6.
+
+## League data switch (per match)
+The app's squad file carries competition (id, 
+ame, kind league|cup|continental, code). Before the game is started,
+play_career_match.ps1 calls <runner>\world_link\apply_match_link.ps1 -SquadJson <squad.json>, which writes the scoreboard, referee,
+ball, sleeve badge and stadium lines for that competition and, while the game is closed, patches its name and logo
+(set_league_name.ps1). A missing script or squad field only logs a line; the match goes on with the game's data as it is.
+With the game already running the name is not changed (the game reads it at its start).
+## Match rules, ratings and run end (2026-12-07)
+- The squad file has `rules` (minutes, extra_time, penalties, leg, aggregate_carry) from the app. `modules\matchset.lua` (Sider's
+  `set_match_settings`) reads it for Kick Off matches (tournament 65535) when the export is under 3 hours old and sets the game's
+  extra time and penalties from it; what it set is in `bridge\matchset.log`. `set_match_time` exists too (not used: cups are 90).
+  Untested in a real match. The second leg's starting score and the formation (positions) are NOT done: Sider has no formation
+  event, and the formation field in the game's memory is not found yet.
+- Ratings: `auto_collect_stats.ps1` reads the game's rating (the number at the right of each row of the list) with Windows OCR on the
+  enlarged cell and puts it in each player (`rating`); `deliver_result.ps1` passes it on, the importer uses it instead of the sim's.
+- `run_match.ps1` ends the run when the game process (FL_2027) is gone for ~10 s before full time, so the app is not left "in progress".
+- The stats page opens on the user's own team: `run_match.ps1` matches each page to the squad it fits best (home/away swapped when needed).
+- `collect_match_stats.ps1` tries the page read once more after exit 7 (keys lost or doubled).

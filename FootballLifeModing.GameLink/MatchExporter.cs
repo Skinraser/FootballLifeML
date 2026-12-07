@@ -38,7 +38,8 @@ public sealed class NamesOnlyWriter : IPlayerRecordWriter
 /// in order: the XI first, then the bench, then the rest), the next-match file the Sider module
 /// reads, and the map from slot player ids back to ours for the result.
 /// </summary>
-public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null, Func<long, string?>? crestOf = null)
+/// <param name="gameFor">The career as the app reads it (with the structures its cups come from); a bare one when not given.</param>
+public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null, Func<long, string?>? crestOf = null, Func<WorldDb, CareerGame>? gameFor = null)
 {
     readonly IPlayerRecordWriter _writer = writer ?? new NamesOnlyWriter();
 
@@ -48,7 +49,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
     public Report Export(long fixtureId)
     {
         var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
-        var game = new CareerGame(db);
+        var game = gameFor?.Invoke(db) ?? new CareerGame(db);
         var plan = game.MatchSquads(fixtureId);
         if (config.Runner != null) return ForRunner(fixtureId, config, plan);
         var teams = PesDb.Load(config.TablesDir, "Team");

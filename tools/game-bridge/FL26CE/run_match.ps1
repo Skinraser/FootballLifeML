@@ -36,6 +36,8 @@ function Finish($code, $err, $extra) {
                    home_club = $HomeName; away_club = $AwayName; result = $null; stats = $null; collector = $null }
   if ($extra) { foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] } }
   Write-Json $Out $o
+  if ($script:muteDaemon -and -not $script:muteDaemon.HasExited) { Stop-Process -Id $script:muteDaemon.Id -Force -ErrorAction SilentlyContinue }     # a helper still waiting must not mute later
+  if (Test-Path "$here\pad_mute.json") { & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null }   # never leave the pad muted
   if ($code -eq 0) { Set-State 'done' 'match finished, data collected' } else { Set-State 'failed' $err }
   exit $code
 }
@@ -227,8 +229,11 @@ try {
     if ($txt.Length -lt 6) { Finish 3 "league selection screen not reached (game not at the main menu?); OCR: '$txt'" $null }
   }
 
-  # ---- 2. write squads (before the teams are selected)
-  if (-not $SkipSquads -and $NativeWrite) {
+  # ---- 2. write squads (before the teams are selected). With the native writer and a squad file this is done by the same call
+  # that sends the selection keys (step 3), so the keyboard and mouse stay locked from here to kick-off.
+  $writeWithKeys = $SquadJson -and $NativeWrite -and -not $SkipSquads
+  if ($writeWithKeys) { }
+  elseif (-not $SkipSquads -and $NativeWrite) {
     if (-not $SquadJson) { Finish 4 '-NativeWrite needs -SquadJson' $null }
     Set-State 'writing_squads' 'writing both squads with the native writer'
     $nout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson
@@ -261,7 +266,7 @@ try {
   # The clubs get their real names BEFORE they are picked, so the lists, the line-up screen and the scoreboard all show them. The league's
   # eight clubs are then sorted by name: six fillers ("App Test League 03" .. "08") and our two, so each one's place in the list is known.
   $script:namesDone = $false
-  if (-not $SkipSquads -and $NativeWrite -and $SquadJson -and $HomeName -and $AwayName) {
+  if (-not $writeWithKeys -and -not $SkipSquads -and $NativeWrite -and $SquadJson -and $HomeName -and $AwayName) {
     Set-State 'writing_squads' 'writing the club names'
     $cout = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -Names
     if ($LASTEXITCODE -eq 0) {
@@ -275,14 +280,24 @@ try {
     # first: CAF (4th group down), Algeria, our league, row 1 (the home slot club: the lists are in team id order, and the home
     # slot always holds the fixture's home side, whoever the pad belongs to). Then the away column the same way, one row down.
     # Then the pause for the match menu, and kick-off.
-    $league = 'Down,Down,Down,Down,Enter,Wait,Enter,Wait'
-    $seq = "$league,Enter,Wait,Up,Up,Enter,Wait,Wait,$league,Enter,Wait,Up,Up,Down,Enter,Wait,Wait,Wait,Wait,Wait,Wait,Enter"
-    Set-State 'kickoff' "picking $HomeName and $AwayName and starting the match"
+    # lists open within half a second ("Pause"); the long waits left are for the match menu loading before kick-off
+    $league = 'Down,Down,Down,Down,Enter,Pause,Enter,Pause'
+    $seq = "$league,Enter,Pause,Up,Up,Enter,Wait,Pause,$league,Enter,Pause,Up,Up,Down,Enter,Wait,Wait,Wait,Wait,Wait,Wait,Enter"
+    Set-State 'kickoff' "writing the squads, picking $HomeName and $AwayName and starting the match (keyboard and mouse locked)"
     $matchStart = Get-Date
-    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $seq -DelayMs 150 -Shot "$shotDir\kickoff.png" | Out-Null
+    # the controllers stay muted inside the game until the kick-off key has gone out
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
+    $burst = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$here\probe_keys.ps1", '-Keys', $seq, '-DelayMs', 150, '-Shot', "$shotDir\kickoff.png")
+    if ($writeWithKeys) { $burst += @('-WriteSquad', $SquadJson) }
+    $bout = & powershell $burst
+    $bcode = $LASTEXITCODE
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null
+    # a helper, compiled and waiting, mutes the pad the moment the match ends (starting one then took 2 s)
+    $script:muteDaemon = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$here\pad_mute.ps1`"", '-Daemon', '-Since', "`"$($matchStart.ToString('o'))`""
+    if ($bcode -eq 4) { Finish 4 ('native squad write failed: ' + ($bout -join ' | ')) $null }
     # never sent twice (half of it would land on other screens): if the game lost the foreground, the rest is the user's, and the
     # result is still waited for and collected
-    $keysStopped = ($LASTEXITCODE -ne 0)
+    $keysStopped = ($bcode -ne 0)
   } else {
   # one call a list: each list's keys are sent together with the Enter (and the pause) that leads into it from the list before,
   # which was checked by OCR before that Enter went out
@@ -302,6 +317,12 @@ try {
     $txt = Read-Region $shot 400 300 800 60 $true
   }
   if ($txt -notmatch $hdrRx) { Finish 5 "match menu not reached after team selection; OCR: '$txt'" $null }
+  # the match menu is where the game's match settings are: a picture of it is kept, and what the app says a level match does is noted
+  try {
+    if ($shot -and (Test-Path $shot)) { Copy-Item $shot "$shotDir\match_menu.png" -Force }
+    $rules = (Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json).rules
+    if ($rules) { $script:tieRules = $rules; Set-State 'match_menu' ("match rules: extra time $($rules.extra_time), penalties $($rules.penalties), leg $($rules.leg), carry $($rules.aggregate_carry)") }
+  } catch { $null = $_ }
 
   # ---- 3b. the clubs' real names and 3-letter codes, now that they are selected (the game's lists are sorted by name, so not before)
   if (-not $script:namesDone -and -not $SkipSquads -and $NativeWrite -and $SquadJson) {
@@ -322,11 +343,19 @@ try {
 
   # ---- 5. wait for the result written at full time
   $deadline = (Get-Date).AddMinutes($MatchTimeoutMin); $res = $null
+  $gone = 0
   while ((Get-Date) -lt $deadline) {
-    Start-Sleep 2
+    Start-Sleep -Milliseconds 500
+    # the game was closed (or crashed) before full time: nothing more will come, so the run ends here and the app is free again
+    if (Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue) { $gone = 0 } else { $gone++ }
+    if ($gone -ge 20 -and -not (Get-Item "$bridge\result.json" -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $matchStart })) {
+      Finish 6 'the game was closed before full time; nothing delivered' $null
+    }
     $f = Get-Item "$bridge\result.json" -ErrorAction SilentlyContinue
     if ($f -and $f.LastWriteTime -gt $matchStart) {
-      $j = Get-Content "$bridge\result.json" -Raw | ConvertFrom-Json
+      # read again on the next poll if Sider is still writing the file
+      try { $j = Get-Content "$bridge\result.json" -Raw | ConvertFrom-Json } catch { continue }
+      if (-not $j) { continue }
       # ignore a different match played meanwhile: when the context ids are known they must be the clubs we selected
       $okCtx = $true
       if (-not $AttachToFinished -and $ExpectHomeId -gt 0 -and $j.context -and $j.context.home -and $j.context.away) {
@@ -339,15 +368,20 @@ try {
 
   # ---- 6. per-player stats
   if ($NoCollect) { Finish 0 $null @{ result = $res } }
-  Set-State 'collecting' 'reading per-player stats from the post-match screen'
-  Start-Sleep 4
-  $cj = "$here\run_match_collector.json"; $col = $null; $deadline = (Get-Date).AddSeconds(90)
+  # the controllers are muted inside the game from full time until the stats are read and the game is back at the menu, so the
+  # screen with the player stats cannot be skipped (Finish takes the mute off)
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
+  Set-State 'collecting' 'reading per-player stats from the post-match screen (controllers off in the game)'
+  # no pause first: the collector exits 3 without pressing anything while the full-time menu is not up, and is retried
+  $cj ="$here\run_match_collector.json"; $col = $null; $deadline = (Get-Date).AddSeconds(90); $unmuteAt = (Get-Date).AddSeconds(30)
   while ((Get-Date) -lt $deadline) {
     if (Test-Path $cj) { Remove-Item $cj -Force }
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\collect_match_stats.ps1" -OutJson $cj -NoElevate | Out-Null
     $code = $LASTEXITCODE
     if (Test-Path $cj) { $col = Get-Content $cj -Raw | ConvertFrom-Json }
     if ($code -ne 3) { break }
+    # still no full-time menu: a screen may be waiting for a button, so the controller is given back (the collector keeps trying)
+    if ((Get-Date) -gt $unmuteAt -and (Test-Path "$here\pad_mute.json")) { & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null }
     Start-Sleep 3
   }
   if (-not $col -or -not $col.ok) {
@@ -357,13 +391,22 @@ try {
   $teams = @($col.teams)
   if ($expectedHome -and $teams.Count -ge 2) {
     try {
-      $teams[0].players = @(Fix-TeamNames $teams[0].players $expectedHome)
-      $teams[1].players = @(Fix-TeamNames $teams[1].players $expectedAway)
+      # the stats page opens on the user's own team, so its first page is the away side when the pad is on it: each page goes with
+      # the squad it matches best (the more players it finds), home first
+      $pageA = @($teams[0].players); $pageB = @($teams[1].players)
+      $a0 = @(Fix-TeamNames $pageA $expectedHome); $a1 = @(Fix-TeamNames $pageB $expectedAway)
+      $b0 = @(Fix-TeamNames $pageB $expectedHome); $b1 = @(Fix-TeamNames $pageA $expectedAway)
+      $count = { param($x) @($x | Where-Object { $null -ne $_.player_id }).Count }
+      if (((& $count $b0) + (& $count $b1)) -gt ((& $count $a0) + (& $count $a1))) {
+        $first = $teams[0]; $teams[0] = $teams[1]; $teams[1] = $first
+        $teams[0].players = $b0; $teams[1].players = $b1
+      } else { $teams[0].players = $a0; $teams[1].players = $a1 }
     } catch { $null = $_ }     # name cleanup is best effort: keep the raw names
   }
   # leave the game on the main menu so the next run can start at once (post-match menu: last tile = main menu)
   if (-not $NoReturnToMenu) {
-    try { $null = Send-Keys 'Right,Right,Right,Enter' 2500; Start-Sleep 12 } catch { $null = $_ }
+    # no wait for the menu to load afterwards: the result goes to the app at once, and the next run reads the screen anyway
+    try { $null = Send-Keys 'Right,Right,Right,Enter' 700 } catch { $null = $_ }
   }
   Finish 0 $null @{ result = $res; stats = $teams; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
 } catch {
