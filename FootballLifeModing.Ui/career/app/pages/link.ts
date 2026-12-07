@@ -124,8 +124,13 @@ import { CareerPage } from '../shared/career-page';
               <input matInput [(ngModel)]="gameDir" /></mat-form-field>
             <mat-form-field subscriptSizing="dynamic"><mat-label>Unpacked tables (Team.bin, Player.bin, PlayerAssignment.bin)</mat-label>
               <input matInput [(ngModel)]="tablesDir" /></mat-form-field>
+            <p class="muted">Or play through the match runner: the app starts each match itself, in the game's two test clubs, and
+              changes none of the game's files. It needs only the game folder above and the runner's.</p>
+            <mat-form-field subscriptSizing="dynamic"><mat-label>Match runner folder (blank for the usual one)</mat-label>
+              <input matInput [(ngModel)]="runnerDir" /></mat-form-field>
             <div class="acts">
               <button class="primary" (click)="install()" [disabled]="busy()">{{ status()?.installed ? 'Set it up again' : 'Set up the link' }}</button>
+              <button class="ghost gold" (click)="installRunner()" [disabled]="busy()">Use the match runner</button>
               @if (status()?.installed) { <button class="ghost danger" (click)="forget()">Forget it</button> }
             </div>
             @for (w of warnings(); track $index) { <p class="note warn-note">{{ w }}</p> }
@@ -250,6 +255,7 @@ export class LinkPage extends CareerPage implements OnDestroy {
   protected readonly busy = signal(false);
   protected gameDir = '';
   protected tablesDir = '';
+  protected runnerDir = '';
 
 
   /** What the app has pictures for, as the rings read it. */
@@ -273,7 +279,7 @@ export class LinkPage extends CareerPage implements OnDestroy {
     return [
       { k: 'Game folder', v: c.gameDir },
       { k: 'Sider', v: c.siderDir },
-      { k: 'Slot tables', v: c.tablesDir },
+      c.runnerDir ? { k: 'Match runner', v: c.runnerDir } : { k: 'Slot tables', v: c.tablesDir },
       { k: 'Next match file', v: c.exchangeDir },
       { k: 'Results', v: c.resultsDir },
     ];
@@ -318,6 +324,7 @@ export class LinkPage extends CareerPage implements OnDestroy {
     const s = await this.api.gameLink();
     this.status.set(s);
     if (s.config && !this.gameDir) this.gameDir = s.config.gameDir;
+    if (s.config?.runnerDir && !this.runnerDir) this.runnerDir = s.config.runnerDir;
     await this.badges();
   }
 
@@ -356,6 +363,18 @@ export class LinkPage extends CareerPage implements OnDestroy {
       this.log.set(r.log);
       this.warnings.set(r.warnings);
       this.notify.info('The game link is set up');
+      await this.load();
+    });
+    this.busy.set(false);
+  }
+
+  protected async installRunner() {
+    this.busy.set(true);
+    await this.notify.guard(async () => {
+      const r = await this.api.installRunnerLink(this.gameDir, this.runnerDir);
+      this.log.set(r.log);
+      this.warnings.set(r.warnings);
+      this.notify.info('Matches will be played through the match runner');
       await this.load();
     });
     this.busy.set(false);

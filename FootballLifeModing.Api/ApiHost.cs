@@ -63,6 +63,7 @@ public static class ApiHost
         builder.Services.AddHttpClient();
         if (options.App == ApiApp.Career)
         {
+            builder.Services.AddSingleton<FootballLifeModing.GameLink.MatchRunner>();
             builder.Services.AddSingleton<ResultWatcher>();
             builder.Services.AddHostedService(sp => sp.GetRequiredService<ResultWatcher>());
         }

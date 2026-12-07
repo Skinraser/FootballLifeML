@@ -15,6 +15,14 @@ public sealed record PlayerAbilities(
         v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13], v[14], v[15], v[16],
         v[17], v[18], v[19], v[20], v[21], v[22], v[23], v[24]);
 
+    /// <summary>The 25 values in the order of Schemas.Abilities (the inverse of <see cref="From"/>).</summary>
+    public int[] ToArray() =>
+    [
+        OffensiveAwareness, BallControl, Dribbling, TightPossession, LowPass, LoftedPass, Finishing, Heading, PlaceKicking, Curl,
+        Speed, Acceleration, KickingPower, Jump, PhysicalContact, Balance, Stamina, DefensiveAwareness, BallWinning, Aggression,
+        GkAwareness, GkCatching, GkClearing, GkReflexes, GkReach,
+    ];
+
     /// <summary>
     /// What a player of this position and level usually looks like, for a player whose abilities
     /// aren't known: strong where his position needs it, weaker elsewhere. The offsets from his
