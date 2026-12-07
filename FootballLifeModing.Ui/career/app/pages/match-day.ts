@@ -96,7 +96,8 @@ const STEPS = [
                     </div>
                   }
                 </div>
-                @if (m.fixture.yours) { <fl-team-talk [fixtureId]="m.fixture.id" /> }
+                <!-- a talk is to your club's dressing room; a country's squad meets only for its window -->
+                @if (m.fixture.yours && !nationPlays(m)) { <fl-team-talk [fixtureId]="m.fixture.id" /> }
                 <div class="acts">
                   <button class="primary" (click)="step.set(1)">Continue to the export</button>
                   <span class="muted small">The XI can still be changed until you export.</span>
@@ -319,7 +320,9 @@ export class MatchDayPage extends CareerPage {
   protected override async load() {
     const id = Number(this.fixture());
     if (!id) return;
-    const [match, tactics, link] = await Promise.all([this.api.match(id), this.api.tactics(), this.api.gameLink()]);
+    const [match, link] = await Promise.all([this.api.match(id), this.api.gameLink()]);
+    // a match of the country you manage is played with the country's side, not your club's
+    const tactics = await this.api.tactics(this.nationPlays(match) ? 'nation' : 'club');
     this.match.set(match);
     this.tactics.set(tactics);
     this.link.set(link);
@@ -338,9 +341,18 @@ export class MatchDayPage extends CareerPage {
     return parts.filter(x => x).join(' · ');
   }
 
-  /** Whether the club on that side of the scoreboard is yours. */
+  /** Whether the match is the country's you manage rather than your club's. */
+  protected nationPlays(m: MatchView) {
+    const info = this.state.info();
+    const nation = info?.nationTeamId ?? null;
+    return nation !== null && (m.fixture.homeId === nation || m.fixture.awayId === nation)
+      && m.fixture.homeId !== info?.clubId && m.fixture.awayId !== info?.clubId;
+  }
+
+  /** Whether the team on that side of the scoreboard is yours: your club, or the country you manage. */
   protected yourSide(m: MatchView, home: boolean) {
-    const mine = this.state.info()?.clubId ?? null;
+    const info = this.state.info();
+    const mine = this.nationPlays(m) ? info?.nationTeamId ?? null : info?.clubId ?? null;
     return mine !== null && (home ? m.fixture.homeId : m.fixture.awayId) === mine;
   }
 

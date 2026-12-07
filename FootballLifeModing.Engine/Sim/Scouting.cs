@@ -72,6 +72,13 @@ public static class Scouting
     /// <summary>Over this you are told a number instead of a range: close enough is close enough.</summary>
     public const int Sure = 92;
 
+    /// <summary>
+    /// How a level reads for a man no scout of yours has watched: nothing. You can only judge him
+    /// from what the market makes of him — his value, his fee, his wage — which is how a manager
+    /// without a report on a player actually judges him.
+    /// </summary>
+    public const string Unseen = "?";
+
     /// <summary>Under this you are not told what he might become at all.</summary>
     public const int EnoughForPotential = 50;
 

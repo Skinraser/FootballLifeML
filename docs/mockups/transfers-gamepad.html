@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfers on a pad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060c; --screen: #070a12; --bar: #0a0e19; --panel: #131a2a; --panel-2: #0e1422;
+  --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --fill: rgba(255,255,255,.04);
+  --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+  --accent: #f5b83d; --accent-ink: #1a1205; --accent-soft: rgba(245,184,61,.15); --accent-line: rgba(245,184,61,.55);
+  --good: #3dd9c1; --good-soft: rgba(61,217,193,.14); --info: #5aa9ff; --info-soft: rgba(90,169,255,.15);
+  --purple: #8b7cff; --purple-soft: rgba(139,124,255,.16); --danger: #ff5c6c; --danger-soft: rgba(255,92,108,.15);
+  --heading: 'Barlow Semi Condensed', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --card: linear-gradient(180deg, #131a2a 0%, #0e1422 100%);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--body); }
+.page { max-width: 1340px; margin: 0 auto; padding: 36px 30px 80px; }
+.page > h1 { font: 800 38px/1 var(--heading); margin: 0 0 8px; }
+.page > p.lede { color: var(--muted); max-width: 900px; margin: 0 0 14px; font-size: 15px; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 40px; }
+.rules div { background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+.rules b { display: block; color: var(--text); font: 700 16px var(--heading); margin-bottom: 3px; }
+
+.step-label { display: flex; align-items: baseline; gap: 12px; margin: 46px 0 10px; }
+.step-label .no { font: 800 15px var(--heading); color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 2px 9px; }
+.step-label h2 { margin: 0; font: 700 24px var(--heading); }
+.step-label span { color: var(--faint); }
+.why { color: var(--muted); margin: 0 0 12px; max-width: 980px; }
+
+/* ------------------------------------------------ a TV frame: 1280 x 720 */
+.tv { width: 1280px; height: 720px; background: var(--screen); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.top { height: 58px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 26px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; align-items: center; gap: 10px; font: 600 15px var(--heading); color: var(--faint); letter-spacing: .02em; }
+.crumbs b { color: var(--text); font-size: 20px; }
+.crumbs i { font-style: normal; opacity: .5; }
+.money { margin-left: auto; display: flex; gap: 22px; }
+.money div { display: flex; flex-direction: column; align-items: flex-end; }
+.money small { font: 600 9.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.money b { font: 700 19px/1 var(--heading); }
+.money .gold { color: var(--accent); } .money .blue { color: var(--info); }
+.window { padding: 5px 11px; border-radius: 999px; background: var(--good-soft); color: var(--good); font: 600 12px var(--body); }
+
+.body { flex: 1; min-height: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.hints { height: 50px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 26px; border-top: 1px solid var(--line); background: var(--bar); color: var(--muted); font-size: 13.5px; }
+.hints .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; margin-right: 8px; border-radius: 50%;
+  font: 800 13px var(--body); color: #0b0f18; }
+.btn.a { background: #3ddc84; } .btn.b { background: #ff5c6c; } .btn.x { background: #5aa9ff; } .btn.y { background: #f5c63d; }
+.btn.sh { border-radius: 7px; background: #2a3247; color: var(--text); font-size: 11px; min-width: 34px; }
+
+.focus { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 7px rgba(245,184,61,.14), 0 14px 30px rgba(0,0,0,.4) !important; }
+.k { font: 600 10.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.n { font-family: var(--heading); font-variant-numeric: tabular-nums; }
+.muted { color: var(--faint); }
+
+/* ------------------------------------------------ 1 · home */
+.home { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; flex: 1; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.tile h3 { margin: 0; font: 800 30px/1 var(--heading); }
+.tile p { margin: 0; color: var(--muted); font-size: 14px; }
+.tile .big { margin-top: auto; font: 800 54px/1 var(--heading); }
+.tile .big small { font: 600 14px var(--body); color: var(--faint); margin-left: 6px; }
+.tile.search { grid-row: span 2; background: linear-gradient(160deg, rgba(139,124,255,.22), rgba(19,26,42,1) 55%); }
+.tile.search .big { color: var(--purple); }
+.badge { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border-radius: 999px; font: 700 12px var(--body); }
+.badge.hot { background: var(--accent); color: var(--accent-ink); }
+.badge.info { background: var(--info-soft); color: var(--info); }
+.short { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.short div { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 11px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 13.5px; }
+.pos { display: inline-flex; justify-content: center; min-width: 40px; padding: 2px 6px; border-radius: 5px; background: #222b40; font: 700 11px var(--body); letter-spacing: .05em; color: var(--muted); }
+
+/* ------------------------------------------------ 2 · start points */
+.ask { font: 800 34px/1 var(--heading); margin: 4px 0 2px; }
+.starts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.start { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 128px; }
+.start b { font: 700 21px/1.1 var(--heading); }
+.start p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.start .meta { margin-top: auto; display: flex; gap: 8px; align-items: center; color: var(--faint); font-size: 12.5px; }
+.start.need { border-color: rgba(245,184,61,.3); }
+.group-k { margin-top: 6px; }
+
+/* ------------------------------------------------ 3 · filters */
+.filters { display: grid; grid-template-columns: 1fr 420px; gap: 18px; flex: 1; min-height: 0; }
+.flist { display: flex; flex-direction: column; gap: 8px; }
+.frow { display: flex; align-items: center; gap: 14px; padding: 0 20px; height: 58px; border-radius: 13px; background: var(--card); border: 1px solid var(--line); }
+.frow b { font: 700 19px var(--heading); width: 190px; }
+.frow span { color: var(--muted); flex: 1; }
+.frow span.set { color: var(--accent); font-weight: 600; }
+.frow em { font-style: normal; color: var(--faint); font-size: 20px; }
+.sheet { background: #10172a; border: 1px solid var(--accent-line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+.sheet h3 { margin: 0; font: 800 26px var(--heading); }
+.stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid var(--line); }
+.stepper .lbl { color: var(--muted); }
+.stepper .val { display: flex; align-items: center; gap: 14px; font: 700 26px var(--heading); }
+.stepper .val i { font-style: normal; color: var(--faint); font-size: 18px; }
+.count-card { margin-top: auto; padding: 16px 18px; border-radius: 14px; background: var(--purple-soft); display: flex; align-items: center; gap: 14px; }
+.count-card b { font: 800 40px/1 var(--heading); color: var(--purple); }
+
+/* ------------------------------------------------ 4 · results */
+.results { display: grid; grid-template-columns: 1fr 380px; gap: 18px; flex: 1; min-height: 0; }
+.resbar { display: flex; align-items: center; gap: 12px; }
+.chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 13px var(--body); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: 600 10.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 8px 12px; }
+td { padding: 0 12px; height: 54px; border-top: 1px solid var(--line); font-size: 15px; }
+td.num, th.num { text-align: right; }
+tr.focus td { background: rgba(245,184,61,.1); }
+tr.focus { outline: none; box-shadow: none !important; }
+tr.focus td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+td b { font-weight: 600; }
+.lvl { display: inline-block; min-width: 64px; text-align: center; padding: 3px 8px; border-radius: 7px; background: var(--info-soft); color: var(--info); font: 700 15px var(--heading); }
+.join { padding: 3px 9px; border-radius: 999px; font: 600 12px var(--body); }
+.join.yes { background: var(--good-soft); color: var(--good); } .join.maybe { background: var(--accent-soft); color: var(--accent); } .join.no { background: var(--danger-soft); color: var(--danger); }
+.preview { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.preview h3 { margin: 0; font: 800 28px/1 var(--heading); }
+.verdict { padding: 12px 14px; border-radius: 12px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.three div { padding: 10px 12px; border-radius: 11px; background: rgba(0,0,0,.25); }
+.three b { display: block; font: 700 22px var(--heading); }
+.pager { margin-top: auto; display: flex; align-items: center; gap: 10px; color: var(--faint); }
+
+/* ------------------------------------------------ 5 · player */
+.ptop { display: flex; align-items: center; gap: 18px; }
+.face { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #3a4560, #1a2133); border: 2px solid var(--line-strong); }
+.ptop h3 { margin: 0; font: 800 38px/1 var(--heading); }
+.ptop p { margin: 4px 0 0; color: var(--muted); }
+.ptop .lvlbig { margin-left: auto; text-align: right; }
+.ptop .lvlbig b { font: 800 46px/1 var(--heading); color: var(--info); }
+.tabs { display: flex; gap: 6px; align-items: center; }
+.tabs span { padding: 8px 18px; border-radius: 999px; color: var(--faint); font: 600 14px var(--body); border: 1px solid transparent; }
+.tabs span.on { background: var(--fill); color: var(--text); border-color: var(--line-strong); }
+.overview { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.card h4 { margin: 0; font: 700 20px var(--heading); }
+.vs { display: grid; grid-template-columns: 110px 1fr 80px; align-items: center; gap: 12px; font-size: 14px; }
+.vs .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); position: relative; }
+.vs .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
+.vs .bar u { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--info); }
+.vs .r { text-align: right; font: 700 15px var(--heading); }
+.vs .r.dn { color: var(--danger); } .vs .r.up { color: var(--good); }
+.lines { display: flex; flex-direction: column; gap: 9px; }
+.lines div { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.lines b { font: 700 18px var(--heading); }
+
+/* ------------------------------------------------ 6 · offer */
+.wizard { display: flex; gap: 8px; align-items: center; }
+.wizard span { display: flex; align-items: center; gap: 8px; color: var(--faint); font: 600 14px var(--body); }
+.wizard span i { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; background: var(--fill); border: 1px solid var(--line-strong); font-size: 12px; }
+.wizard span.on { color: var(--text); } .wizard span.on i { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.wizard span.done i { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.wizard em { width: 40px; height: 1px; background: var(--line-strong); }
+.offer { display: grid; grid-template-columns: 1fr 400px; gap: 18px; flex: 1; min-height: 0; }
+.dial { background: var(--card); border: 1px solid var(--accent-line); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.dial .q { font: 700 22px var(--heading); color: var(--muted); }
+.dial .amt { display: flex; align-items: center; gap: 34px; }
+.dial .amt i { font-style: normal; font: 700 40px var(--heading); color: var(--faint); width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--fill); }
+.dial .amt b { font: 800 88px/1 var(--heading); color: var(--accent); }
+.dial .scale { width: 70%; height: 10px; border-radius: 5px; position: relative; background: linear-gradient(90deg, var(--danger) 0 30%, var(--accent) 30% 62%, var(--good) 62%); opacity: .8; }
+.dial .scale u { position: absolute; top: -6px; left: 54%; width: 4px; height: 22px; border-radius: 2px; background: #fff; }
+.dial .legend { width: 70%; display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
+.dial .step { color: var(--faint); font-size: 13px; }
+
+/* ------------------------------------------------ 7 · bids */
+.bidwrap { flex: 1; display: grid; grid-template-columns: 1fr 360px; gap: 18px; min-height: 0; }
+.bigbid { background: linear-gradient(160deg, rgba(245,184,61,.16), rgba(19,26,42,1) 60%); border: 1px solid var(--accent-line); border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+.bigbid .who { font: 700 20px var(--heading); color: var(--muted); }
+.bigbid h3 { margin: 0; font: 800 64px/1 var(--heading); color: var(--accent); }
+.bigbid .for { font: 700 26px var(--heading); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.facts div { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); }
+.facts b { display: block; font: 700 22px var(--heading); }
+.choices { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.choice { height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 19px var(--heading); background: var(--fill); border: 1px solid var(--line-strong); }
+.choice.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.queue { display: flex; flex-direction: column; gap: 10px; }
+.qi { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.qi.on { border-color: var(--accent-line); background: rgba(245,184,61,.08); }
+.qi b { font: 700 18px var(--heading); }
+
+/* ------------------------------------------------ 8 · selling */
+.sell { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+.squadpick { display: flex; flex-direction: column; gap: 7px; }
+.sp-row { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.sp-row b { flex: 1; font-weight: 600; }
+.sp-row .listed { color: var(--good); font-size: 12.5px; font-weight: 600; }
+
+/* ------------------------------------------------ 9 · loans */
+.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.lane { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.lane h4 { margin: 0 0 4px; font: 800 24px var(--heading); display: flex; align-items: center; gap: 10px; }
+.li { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.li b { font: 700 17px var(--heading); }
+.li small { color: var(--faint); }
+
+.map { margin-top: 18px; background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: var(--muted); }
+.map code { color: var(--accent); font-family: var(--heading); font-size: 16px; }
+.map ol { margin: 8px 0 0; padding-left: 20px; } .map li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Transfers, made for the pad</h1>
+  <p class="lede">The current screen puts the tabs, the money, the squad's gaps, about 40 filters, a 10-column list, the fit, and the whole player card on one 640px screen. Even with a mouse that's a lot to take in, and with a pad it means dozens of presses just to cross it. This version splits it into steps. Each screen asks one thing, has one list to move through, and shows the buttons at the bottom.</p>
+  <div class="rules">
+    <div><b>One focus per screen</b>One list or one set of cards. The D-pad never has to jump between panels.</div>
+    <div><b>A goes deeper, B goes back</b>Home › Search › Results › Player › Offer. B always returns to the step before, keeping your place.</div>
+    <div><b>Same buttons everywhere</b>X does the main action (Offer, Accept, List), Y the second one (Filters, Shortlist). LT/RT switch tabs.</div>
+    <div><b>Money always visible</b>The budget and wage room sit in the top bar on every step, so the Home tiles don't need to show them.</div>
+  </div>
+
+  <!-- =========================================================== 1 -->
+  <div class="step-label"><span class="no">1</span><h2>Transfers home</h2><span>where every visit starts</span></div>
+  <p class="why">Five tiles in place of five tabs plus a toolbar. Each tile shows its count and what needs attention, such as a bid with three days left. The squad's gaps go on the Search tile, since that's where you act on them.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs"><b>Transfers</b></div>
+      <span class="window">Summer window · 41 days left</span>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="home">
+        <div class="tile search focus">
+          <span class="k">Find players</span>
+          <h3>Search the world</h3>
+          <p>454,902 players. Start from a gap in your squad or build your own search.</p>
+          <div class="short">
+            <span class="k" style="margin-bottom:2px">Where you're short</span>
+            <div><span class="pos">GK</span>No back-up keeper</div>
+            <div><span class="pos">CMF</span>No cover at CMF</div>
+            <div><span class="pos">DMF</span>No cover at DMF</div>
+          </div>
+        </div>
+        <div class="tile"><span class="badge info">2 new reports</span><span class="k">Shortlist</span><h3>Your targets</h3><p>Players you are watching</p><div class="big">7<small>players</small></div></div>
+        <div class="tile"><span class="badge hot">1 ends in 3 days</span><span class="k">Bids</span><h3>Offers for yours</h3><p>Clubs who want your players</p><div class="big">3<small>open</small></div></div>
+        <div class="tile"><span class="k">Selling</span><h3>Up for sale</h3><p>Name a price and let clubs come</p><div class="big">2<small>listed</small></div></div>
+        <div class="tile"><span class="badge hot">1 request</span><span class="k">Loans</span><h3>In and out</h3><p>Requests, players out, players in</p><div class="big">2<small>out</small></div></div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Open</span><span><span class="btn sh">LB RB</span>Club sections</span><span class="sp"></span><span><span class="btn sh">Start</span>Continue</span></div>
+  </div>
+
+  <!-- =========================================================== 2 -->
+  <div class="step-label"><span class="no">2</span><h2>Search · where to start</h2><span>A on “Search the world”</span></div>
+  <p class="why">Three ways in. A gap in your squad fills in the position, age and level for you. A saved search reloads its filters. “Build your own” starts from nothing. Every option shows how many players match before you press A.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> <b>Search</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="ask">Who are you looking for?</div>
+      <span class="k group-k">Gaps in your squad</span>
+      <div class="starts">
+        <div class="start need focus"><b><span class="pos">GK</span> A back-up keeper</b><p>Petersen (72) plays every game and nobody is behind him.</p><div class="meta">GK · up to 30 · level 60+ · affordable <span style="margin-left:auto;color:var(--purple);font-weight:700">412 players</span></div></div>
+        <div class="start need"><b><span class="pos">CMF</span> Cover at CMF</b><p>Altunashvili (76) and Sazonov (65) play every game.</p><div class="meta">CMF · level 65+ · affordable <span style="margin-left:auto;color:var(--purple);font-weight:700">1,208</span></div></div>
+        <div class="start need"><b><span class="pos">DMF</span> Cover at DMF</b><p>Mylchenko (74) plays every game.</p><div class="meta">DMF · level 65+ · affordable <span style="margin-left:auto;color:var(--purple);font-weight:700">936</span></div></div>
+      </div>
+      <span class="k group-k">Or</span>
+      <div class="starts">
+        <div class="start"><b>Build your own search</b><p>Position, age, money, where he plays: one question at a time.</p><div class="meta">All filters off <span style="margin-left:auto">5,000+</span></div></div>
+        <div class="start"><b>“Young wingers, Georgia”</b><p>Your saved search</p><div class="meta">LWF RWF · ≤ 21 · Georgia <span style="margin-left:auto">38</span></div></div>
+        <div class="start"><b>Free agents</b><p>No fee: only a wage and a signing bonus.</p><div class="meta">Free, level 55+ <span style="margin-left:auto">644</span></div></div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Start here</span><span><span class="btn y">Y</span>Search by name</span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== 3 -->
+  <div class="step-label"><span class="no">3</span><h2>Search · refine</h2><span>one group at a time</span></div>
+  <p class="why">The 40 filters become seven rows. Each row shows what it's set to, and A opens just that group. Numbers are steppers changed with ←/→ instead of typed, and multiple choices are toggles. The count updates as you change things, and X goes to the results.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> Search <i>›</i> <b>A back-up keeper</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="filters">
+        <div class="flist">
+          <div class="frow"><b>Position</b><span class="set">GK</span><em>›</em></div>
+          <div class="frow focus"><b>Age and ability</b><span class="set">up to 30 · level 60+</span><em>›</em></div>
+          <div class="frow"><b>Money</b><span class="set">affordable now</span><em>›</em></div>
+          <div class="frow"><b>Availability</b><span>anyone</span><em>›</em></div>
+          <div class="frow"><b>Where</b><span>the whole world</span><em>›</em></div>
+          <div class="frow"><b>Profile</b><span>any foot, height, personality</span><em>›</em></div>
+          <div class="frow"><b>Scouting</b><span>known or not</span><em>›</em></div>
+        </div>
+        <div class="sheet">
+          <h3>Age and ability</h3>
+          <div class="stepper focus"><span class="lbl">Age from</span><span class="val"><i>◀</i>Any<i>▶</i></span></div>
+          <div class="stepper"><span class="lbl">Age up to</span><span class="val"><i>◀</i>30<i>▶</i></span></div>
+          <div class="stepper"><span class="lbl">Level at least</span><span class="val"><i>◀</i>60<i>▶</i></span></div>
+          <div class="stepper"><span class="lbl">Potential at least</span><span class="val"><i>◀</i>Any<i>▶</i></span></div>
+          <div class="count-card"><b>412</b><span>players match.<br><span class="muted">Press X to see them</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Open group</span><span><span class="btn sh">◀ ▶</span>Change value</span><span><span class="btn x">X</span>See 412 players</span><span><span class="btn y">Y</span>Save search</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== 4 -->
+  <div class="step-label"><span class="no">4</span><h2>Results</h2><span>X on refine</span></div>
+  <p class="why">Seven columns at a size you can read from the sofa: position, name, age, level, club, value, and whether he'd join. Contract and wage move to the preview on the right, which shows the one thing that decides it: where he'd play for you. Y goes back to the filters, and LT/RT change the sort.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> Search <i>›</i> <b>412 players</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="results">
+        <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+          <div class="resbar"><span class="chip">GK</span><span class="chip">up to 30</span><span class="chip">level 60+</span><span class="chip">affordable</span><span style="margin-left:auto" class="muted">Sort: <b style="color:var(--text)">Best fit for us</b></span></div>
+          <table>
+            <thead><tr><th>Pos</th><th>Player</th><th class="num">Age</th><th>Level</th><th>Club</th><th class="num">Value</th><th>Join?</th></tr></thead>
+            <tbody>
+              <tr class="focus"><td><span class="pos">GK</span></td><td><b>Luka Gugeshashvili</b></td><td class="num">26</td><td><span class="lvl">68–74</span></td><td class="muted">Dila Gori</td><td class="num">€1.1m</td><td><span class="join yes">Keen</span></td></tr>
+              <tr><td><span class="pos">GK</span></td><td><b>Mateo Pavlović</b></td><td class="num">24</td><td><span class="lvl">66–72</span></td><td class="muted">Osijek</td><td class="num">€1.6m</td><td><span class="join maybe">Maybe</span></td></tr>
+              <tr><td><span class="pos">GK</span></td><td><b>Ilia Zviadauri</b></td><td class="num">29</td><td><span class="lvl">70</span></td><td class="muted">Free agent</td><td class="num">—</td><td><span class="join yes">Keen</span></td></tr>
+              <tr><td><span class="pos">GK</span></td><td><b>Jonas Krautberg</b></td><td class="num">27</td><td><span class="lvl">64–70</span></td><td class="muted">Wolfsberg</td><td class="num">€900k</td><td><span class="join maybe">Maybe</span></td></tr>
+              <tr><td><span class="pos">GK</span></td><td><b>Oleh Marchuk</b></td><td class="num">22</td><td><span class="lvl">61–69</span></td><td class="muted">Karpaty</td><td class="num">€650k</td><td><span class="join no">Not now</span></td></tr>
+              <tr><td><span class="pos">GK</span></td><td><b>Bruno Seixas</b></td><td class="num">30</td><td><span class="lvl">67</span></td><td class="muted">Arouca</td><td class="num">€700k</td><td><span class="join yes">Keen</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span class="btn sh">PgUp</span>1–100 of 412<span class="btn sh" style="margin-left:6px">PgDn</span></div>
+        </div>
+        <div class="preview">
+          <span class="k">Dila Gori · Erovnuli Liga</span>
+          <h3>Luka Gugeshashvili</h3>
+          <div class="verdict">Would be your No. 2 behind Petersen (72), and push him.</div>
+          <div class="three"><div><span class="k">Fee</span><b>€1.1m</b></div><div><span class="k">Wage</span><b>€4k</b></div><div><span class="k">Contract</span><b>2028</b></div></div>
+          <div class="lines">
+            <div><span>Your scouts</span><b>seen twice</b></div>
+            <div><span>Would he come?</span><b style="color:var(--good)">Keen: more football</b></div>
+          </div>
+          <div class="pager" style="margin-top:auto"><span class="btn a">A</span>Full profile</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Profile</span><span><span class="btn x">X</span>Shortlist ★</span><span><span class="btn y">Y</span>Filters</span><span><span class="btn sh">LT RT</span>Sort</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== 5 -->
+  <div class="step-label"><span class="no">5</span><h2>Player</h2><span>A on a row: the full profile on its own screen</span></div>
+  <p class="why">The player card that was squeezed into a third of the screen now gets the whole screen, split into four tabs you switch with LT/RT. The first tab answers “should I sign him”: who he'd replace, how they compare, and what it would cost. X starts an offer from any tab.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Search <i>›</i> 412 players <i>›</i> <b>Luka Gugeshashvili</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="ptop">
+        <div class="face"></div>
+        <div><h3>Luka Gugeshashvili</h3><p>GK · 26 · Georgia · Dila Gori · contract to June 2028</p></div>
+        <div class="lvlbig"><span class="k">Level, as your scouts read it</span><br><b>68–74</b></div>
+      </div>
+      <div class="tabs"><span class="btn sh">LT</span><span class="on">For us</span><span>Abilities</span><span>Cost and contract</span><span>Scouting</span><span class="btn sh">RT</span></div>
+      <div class="overview">
+        <div class="card">
+          <h4>Against Petersen, your keeper</h4>
+          <div class="vs"><span>Reflexes</span><span class="bar"><i style="width:74%"></i><u style="left:72%"></u></span><span class="r up">74 / 72</span></div>
+          <div class="vs"><span>Handling</span><span class="bar"><i style="width:69%"></i><u style="left:73%"></u></span><span class="r dn">69 / 73</span></div>
+          <div class="vs"><span>Positioning</span><span class="bar"><i style="width:71%"></i><u style="left:70%"></u></span><span class="r up">71 / 70</span></div>
+          <div class="vs"><span>Kicking</span><span class="bar"><i style="width:66%"></i><u style="left:61%"></u></span><span class="r up">66 / 61</span></div>
+          <div class="vs"><span>Physical</span><span class="bar"><i style="width:72%"></i><u style="left:68%"></u></span><span class="r up">72 / 68</span></div>
+          <p class="muted" style="margin:auto 0 0">Seen twice: the numbers are a guess within ±3.</p>
+        </div>
+        <div class="card">
+          <h4>What it would take</h4>
+          <div class="lines">
+            <div><span>Fee his club would want</span><b style="color:var(--accent)">€1.1m</b></div>
+            <div><span>Wage he would ask</span><b>€4,200 /wk</b></div>
+            <div><span>Left of your budget after</span><b>€3.2m</b></div>
+            <div><span>Would he come?</span><b style="color:var(--good)">Keen</b></div>
+            <div><span>Why</span><b style="font:500 14px var(--body);color:var(--muted)">sits on Dila's bench, wants games</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn x">X</span>Make an offer</span><span><span class="btn y">Y</span>Shortlist ★</span><span><span class="btn sh">LT RT</span>Tabs</span><span><span class="btn sh">◀ ▶</span>Previous / next player</span><span class="sp"></span><span><span class="btn b">B</span>Back to results</span></div>
+  </div>
+
+  <!-- =========================================================== 6 -->
+  <div class="step-label"><span class="no">6</span><h2>Make an offer</h2><span>one number per step</span></div>
+  <p class="why">The offer is a short wizard: fee, then his wage, then contract length, then a review screen. Each step is one big number you change with ←/→ (↑/↓ for bigger jumps). A bar shows where your number sits between “they'll laugh” and “they'll take it”, judged from what your scouts know.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Luka Gugeshashvili <i>›</i> <b>Offer to Dila Gori</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="wizard"><span class="on"><i>1</i>Fee</span><em></em><span><i>2</i>His wage</span><em></em><span><i>3</i>Years</span><em></em><span><i>4</i>Send</span></div>
+      <div class="offer">
+        <div class="dial">
+          <span class="q">What will you pay Dila Gori?</span>
+          <div class="amt"><i>◀</i><b>€950k</b><i>▶</i></div>
+          <div class="scale"><u></u></div>
+          <div class="legend"><span>they'll laugh</span><span>they'll think about it</span><span>they'll take it</span></div>
+          <span class="step">◀ ▶ €50k  ·  ▲ ▼ €250k</span>
+        </div>
+        <div class="card">
+          <h4>So far</h4>
+          <div class="lines">
+            <div><span>Fee</span><b style="color:var(--accent)">€950k</b></div>
+            <div><span>Valued at</span><b>€1.1m</b></div>
+            <div><span>Budget after</span><b>€3.35m</b></div>
+            <div><span>His wage</span><b class="muted">next step</b></div>
+            <div><span>Years</span><b class="muted">—</b></div>
+          </div>
+          <p class="muted" style="margin:auto 0 0">Dila sold their last keeper for 85% of his value. Their board needs the money.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Next: his wage</span><span><span class="btn sh">◀ ▶ ▲ ▼</span>Change</span><span class="sp"></span><span><span class="btn b">B</span>Back a step</span></div>
+  </div>
+
+  <!-- =========================================================== 7 -->
+  <div class="step-label"><span class="no">7</span><h2>Bids for your players</h2><span>one at a time</span></div>
+  <p class="why">Each bid fills the screen with three answers as big buttons. The queue on the right is sorted by deadline, so the most urgent bid comes first. After you answer, the next bid comes up automatically.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> <b>Bids</b> <span class="muted" style="font-size:14px">1 of 3</span></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="bidwrap">
+        <div class="bigbid">
+          <span class="who">Torpedo Kutaisi offer</span>
+          <h3>€2.4m</h3>
+          <span class="for">for Giorgi Altunashvili, CMF, 27, level 76</span>
+          <div class="facts"><div><span class="k">Valued at</span><b>€2.1m</b></div><div><span class="k">Over value</span><b style="color:var(--good)">+€300k</b></div><div><span class="k">Open until</span><b style="color:var(--accent)">3 days</b></div></div>
+          <p class="muted" style="margin:0">He starts every game for you. Selling him leaves CMF with only Sazonov (65).</p>
+          <div class="choices">
+            <div class="choice primary focus">Accept €2.4m</div>
+            <div class="choice">Ask for more…</div>
+            <div class="choice" style="color:var(--danger)">Turn it down</div>
+          </div>
+        </div>
+        <div class="queue">
+          <span class="k">Next</span>
+          <div class="qi on"><b>Altunashvili · €2.4m</b><span class="muted">Torpedo Kutaisi · 3 days</span></div>
+          <div class="qi"><b>Mahmutović · €400k</b><span class="muted">Samtredia · 9 days</span></div>
+          <div class="qi"><b>Sazonov · €350k</b><span class="muted">Spaeri · 12 days</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Choose</span><span><span class="btn sh">LT RT</span>Previous / next bid</span><span><span class="btn y">Y</span>His profile</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== 8 -->
+  <div class="step-label"><span class="no">8</span><h2>Selling</h2><span>pick from your squad, then name a price</span></div>
+  <p class="why">No more drop-down of 30 names. Your squad is the list, grouped by position, with listed players marked. A on a player opens the price step, which uses the same dial as the offer screen with the price a club would ask marked on it.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> <b>Selling</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="sell">
+        <div class="squadpick">
+          <span class="k">Your squad · defenders</span>
+          <div class="sp-row"><span class="pos">CB</span><b>Mahmutović</b><span class="muted">32 · 76 · €600k</span><span class="listed">listed €700k · 1 bid</span></div>
+          <div class="sp-row focus"><span class="pos">CB</span><b>Kvekveskiri</b><span class="muted">24 · 70 · €900k</span></div>
+          <div class="sp-row"><span class="pos">RB</span><b>Turitsov</b><span class="muted">29 · 73 · €1.0m</span></div>
+          <div class="sp-row"><span class="pos">LB</span><b>Beridze</b><span class="muted">21 · 66 · €750k</span><span class="listed">listed €800k</span></div>
+          <div class="sp-row"><span class="pos">LB</span><b>Mchedlidze</b><span class="muted">30 · 64 · €300k</span></div>
+        </div>
+        <div class="dial" style="border-color:var(--line-strong)">
+          <span class="q">Kvekveskiri: what do you want for him?</span>
+          <div class="amt"><i>◀</i><b style="font-size:72px">€1.0m</b><i>▶</i></div>
+          <div class="scale" style="background:linear-gradient(90deg,var(--good) 0 45%,var(--accent) 45% 72%,var(--danger) 72%)"><u style="left:48%"></u></div>
+          <div class="legend"><span>clubs will queue</span><span>a club would ask €900k</span><span>steep</span></div>
+          <span class="step">A to list him · B to cancel</span>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Name a price</span><span><span class="btn x">X</span>Take off the list</span><span><span class="btn y">Y</span>His profile</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== 9 -->
+  <div class="step-label"><span class="no">9</span><h2>Loans</h2><span>three lanes, side by side</span></div>
+  <p class="why">Requests, players out and players in become three columns you move across with ←/→. A on a request gives the same three choices as a bid. “Let someone go on loan” opens the same squad list as Selling.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Transfers <i>›</i> <b>Loans</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="lanes">
+        <div class="lane"><h4>Asking <span class="badge hot" style="position:static">1</span></h4>
+          <div class="li focus"><b>Beridze · LB · 21</b><small>Spaeri want him to the end of the season, paying 60% of his wage · until 12 June</small></div>
+          <div class="li" style="border-style:dashed;color:var(--faint)">+ Let someone go on loan</div>
+        </div>
+        <div class="lane"><h4>Out on loan</h4>
+          <div class="li"><b>Lomidze · ST · 19</b><small>Merani Tbilisi · 14 apps, 5 goals · back in June</small></div>
+          <div class="li"><b>Abuladze · CMF · 20</b><small>Gareji · 9 apps · back in June</small></div>
+        </div>
+        <div class="lane"><h4>In on loan</h4>
+          <div class="li" style="border-style:dashed;color:var(--faint)">Nobody. Find a young player in Search and choose “Loan” at the offer step.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Answer / open</span><span><span class="btn x">X</span>Recall</span><span><span class="btn y">Y</span>His profile</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <div class="map">
+    <b style="color:var(--text);font:700 18px var(--heading)">What changes and what stays</b>
+    <ol>
+      <li><code>/transfers</code> becomes the home (1). Search, Results, Player and Offer are child routes (<code>/transfers/search</code>, <code>/transfers/results</code>, <code>/transfers/player/:id</code>), so B is just “back” and you keep your place in a list.</li>
+      <li>The engine stays as it is. The search query, the needs, the fit, the player card's data and the negotiation all already exist. Only the screens are split.</li>
+      <li>The search filters keep the same fields. Typed number inputs become steppers, and Countries/League become pickable lists instead of drop-downs.</li>
+      <li>The offer wizard sits on top of the existing negotiation (fee, then wage, then years). The club's counter-offer comes back as its own step.</li>
+      <li>The mouse still works everywhere. Rows and tiles are clickable, and the button bar doubles as clickable buttons.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

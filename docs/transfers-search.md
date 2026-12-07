@@ -61,3 +61,34 @@ the budget the fee is, whether the wage fits, whether he would come and, once kn
 
 Playing styles have no names in the data, so there is no style filter. Other clubs do not list men for
 loan, so there is no loan-listed filter. Nationality limits on foreigners are not applied anywhere.
+
+## The screens (made for the pad)
+
+Transfers is a run of screens rather than one crowded one (docs/mockups/transfers-gamepad.html,
+`FootballLifeModing.Ui/career/app/pages/transfers/`). Each asks one thing; A goes a step deeper, B
+comes back a step (keeping the row you were on), X is the step's main action, Y its second, and the
+budget and wage room stand in the bar over all of them.
+
+| Route | Screen | Buttons |
+|---|---|---|
+| `/transfers` | Home: Search, Shortlist, Bids, Selling, Loans tiles; the squad's gaps on the Search tile | A open |
+| `/transfers/search` | Where to start: a gap (fills the filters), a saved search, free agents, listed, expiring, or build your own; each with its count | A start · Y name |
+| `/transfers/refine` | The filters as seven rows; A opens one group beside them; numbers are steppers (◀ ▶) | X see the players · Y save |
+| `/transfers/results` | Seven columns and a preview of where he would play for you | A profile · X shortlist · Y filters · LT/RT page |
+| `/transfers/player/:id` | The player on his own screen, four tabs: For us, Abilities, Cost and contract, Scouting | X offer · Y shortlist · LT/RT tabs |
+| `/transfers/offer/:id` | The offer one figure at a time: fee, wage, seasons, send; their answer sends you back to the step it is about. `?kind=loan` is one step, the wage share | A next · B back a step |
+| `/transfers/bids` | One bid at a time, soonest deadline first, three answers | LT/RT next bid |
+| `/transfers/selling` | Your squad by line; A names a price on a stepper | X take off |
+| `/transfers/loans` | Asking / Out / In lanes; letting a player go starts from the squad | — |
+
+The old links still land: `/transfers?player=12` opens his profile, `/transfers?tab=offers` the bids.
+
+## The fee is the club's, the value is yours
+
+A row's **Fee** is what his club would ask (`AskingFor`): his *true* value for the time left on his
+deal, a tenth on top or half again for one of its three best, or its listing price when it has listed
+him. The profile, an offer and the list all use this one rule, so they never disagree; the Affordable
+and Fee-up-to filters and the "Fee, lowest first" sort read it too. A row's **value** is your scouts'
+read (`ValueAsRead`), priced off the middle of their range: for a man nobody has watched it can be
+several times out (an 81 read as 80–88 priced at €90m against the €38m his club asks), which is why
+the list no longer shows it. It stays on the profile as "Worth, as you see him".

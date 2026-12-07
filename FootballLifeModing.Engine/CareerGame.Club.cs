@@ -17,6 +17,10 @@ public sealed partial class CareerGame
         // your own squad is the one you are managing: between jobs there is none to list, and the
         // players of the club you were last at are no more yours than any other club's
         if ((clubId ?? MyClub(c)) is not { } club) return [];
+        // a country has no players of its own: its squad is the men it calls up (CareerGame.Nations)
+        if (clubId != null && NationsAmong([club]).Count > 0)
+            return NationRows(club, NationalSquadOn(club, c.Date).OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level).ToList(),
+                new Dictionary<long, string>());
         var squad = Squad(club, c.Date);
         var x = ContextFor(club, squad.Select(p => p.Id).ToList());
         var slots = new Dictionary<long, string>();
@@ -185,8 +189,10 @@ public sealed partial class CareerGame
         // the full lookup, so the card and the search agree: passing no competition here made a man
         // in your own league read as a man in your own country, and the two are not the same floor
         var known = KnowledgeOf(id);
+        // a man nobody has watched has no numbers to show: 0 reads as unknown on the screen
+        var seen = Seen(id, known);
         var abilities = Schemas.Abilities
-            .Select((a, i) => new LabelValue(a, Scouting.Reckon(Convert.ToInt32(row[Schemas.ColumnOf(a)]), c.Seed, id, known, i + 1)))
+            .Select((a, i) => new LabelValue(a, seen ? Scouting.Reckon(Convert.ToInt32(row[Schemas.ColumnOf(a)]), c.Seed, id, known, i + 1) : 0))
             .ToList();
         var positions = Schemas.Positions.Select(p => new LabelValue(p, Convert.ToInt32(row[Schemas.PositionColumn(p)]))).ToList();
         var skills = Schemas.Skills.Where(s => Convert.ToInt64(row[Schemas.SkillColumn(s)]) != 0).ToList();
@@ -207,7 +213,7 @@ public sealed partial class CareerGame
         var paid = k?.Wage ?? (clubId is { } his ? Uncontracted(id, his, c.Date) : Economy.Wage(value));
 
         long? asking = null;
-        if (clubId is { } other && other != mine) asking = TransferRules.Answer(0, FeeValue(value, k?.Ends, c.Date), KeyPlayer(other, id, c.Date)).Asking;
+        if (clubId is { } other && other != mine) asking = AskingFor(id, level, age, other, k?.Ends, c.Date, KeyPlayer(other, id, c.Date));
         else if (clubId == null) asking = 0;
         TermsView? terms = null;
         if (growth.Retired == 0)
@@ -236,7 +242,7 @@ public sealed partial class CareerGame
             // any amount of watching. It is a pure function of the seed and his id (as People.cs
             // writes it), so it can simply be worked out for a man nobody has grown yet, and the
             // number is the one he will be given the day he does get a row.
-            yours || known >= Scouting.EnoughForPotential
+            yours || (seen && known >= Scouting.EnoughForPotential)
                 ? Growth.Range(
                     growth.Potential > 0
                         ? (int)growth.Potential
@@ -246,7 +252,7 @@ public sealed partial class CareerGame
                 : null,
             growth.Potential > 0 ? level - (int)growth.Start : 0, growth.Retired != 0, stats.Apps, stats.Minutes, stats.Rating,
             (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate),
-            ReadLevel(level, id, known), reckon, known, Scouting.Word(known), valueRead);
+            ReadLevel(level, id, known), reckon, known, WordOf(id, known), valueRead);
     }
 
     /// <summary>
@@ -260,6 +266,29 @@ public sealed partial class CareerGame
     {
         var potential = grownPotential > 0 ? grownPotential : PotentialOf(id, level, age, clubId);
         return Economy.Value(reckon, age, potential + reckon - level);
+    }
+
+    /// <summary>
+    /// What a club asks for one of its players before anybody has bid: his true value — the club
+    /// knows the man it has, whatever your scouts make of him — for the time left on his deal, with
+    /// a tenth on top, or half again for one of its three best (TransferRules.Answer). The profile,
+    /// the search and an offer all ask this, so the three never name different prices.
+    /// </summary>
+    long AskingFor(long id, int level, int age, long clubId, string? ends, DateOnly at, bool keyPlayer) =>
+        TransferRules.Answer(0, FeeValue(Economy.Value(level, age, PotentialOf(id, level, age, clubId)), ends, at), keyPlayer).Asking;
+
+    /// <summary>Each of these clubs' three best senior players, read at once (KeyPlayer, for a list).</summary>
+    HashSet<long> KeyPlayersAt(IEnumerable<long> clubs)
+    {
+        var ids = clubs.ToList();
+        if (ids.Count == 0) return [];
+        // ties go the way KeyPlayer breaks them: the squad's own order, which is the table's
+        return _conn.Rows<long>("""
+            SELECT id FROM (
+                SELECT p.id, row_number() OVER (PARTITION BY p.club_id ORDER BY p.level DESC, p.rowid) AS n
+                FROM player p JOIN club c ON c.id = p.club_id WHERE p.youth = 0 AND p.club_id IN @ids)
+            WHERE n <= 3
+            """, new { ids }).ToHashSet();
     }
 
     /// <summary>One of the club's three best players.</summary>
@@ -298,7 +327,7 @@ public sealed partial class CareerGame
                 var think = Reckon((int)p.Level, p.Id, known);
                 return new TransferTarget(p.Id, p.Name, Schemas.Positions[(int)p.Position], age, think, p.ClubId, p.Club, p.Nation,
                     ValueAsRead(p.Id, (int)p.Level, think, age, p.ClubId, (int)p.Potential), shortlist.Contains(p.Id),
-                    ReadLevel((int)p.Level, p.Id, known), known, Scouting.Word(known));
+                    ReadLevel((int)p.Level, p.Id, known), known, WordOf(p.Id, known));
             })
             .Where(t => (maxAge == null || t.Age <= maxAge) && (maxValue == null || t.Value <= maxValue)
                      && (minLevel == null || t.Level >= minLevel))

@@ -53,7 +53,8 @@ interface Line {
 
     <mat-dialog-content>
       <div class="who">
-        <span class="rating big" [class]="rating(p.level)">{{ p.level }}</span>
+        <!-- your own man by his level; anybody else as your scouts read him, and '?' unwatched -->
+        <span class="rating big" [class]="p.yours ? rating(p.level) : p.levelRead === '?' ? 'rating big unseen' : rating(p.reckon || p.level)">{{ p.yours ? p.level : p.levelRead === '?' ? '?' : p.reckon || p.level }}</span>
         <div class="name">
           <b>{{ p.name }}</b>
           <span class="muted">{{ p.position }} · {{ p.age }} years · {{ p.nation ?? 'No nationality' }}</span>

@@ -70,7 +70,7 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
                 </div>
                 <div class="who">
                   <div class="name">{{ d.player }}</div>
-                  <div class="meta"><span class="pos {{ d.line }}">{{ d.position }}</span>{{ d.age }} yrs{{ d.nation ? ' · ' + d.nation : '' }} · level {{ d.level }}</div>
+                  <div class="meta"><span class="pos {{ d.line }}">{{ d.position }}</span>{{ d.age }} yrs{{ d.nation ? ' · ' + d.nation : '' }} · {{ d.level === '?' ? 'not scouted' : 'level ' + d.level }}</div>
                 </div>
                 <div class="route">
                   @if (d.from; as f) {

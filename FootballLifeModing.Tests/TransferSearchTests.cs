@@ -103,6 +103,13 @@ public class TransferSearchTests
         using (db)
         {
             var target = game.Find(new SearchQuery(PageSize: 50)).Rows.First(r => r.ClubId != null);
+            // nobody has watched him: there is no comparing him, only his price
+            var blind = game.TransferFit(target.Id)!;
+            Assert.Empty(blind.Compare);
+            Assert.Contains("scouts haven't watched him", blind.Fit);
+            // once a scout has, he is measured against your man
+            db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@id, 60, '2026-07-01')", new { id = target.Id });
+            game.ForgetKnowledge();
             var fit = game.TransferFit(target.Id)!;
             Assert.False(string.IsNullOrWhiteSpace(fit.Fit));
             Assert.Equal(6, fit.Compare.Count);

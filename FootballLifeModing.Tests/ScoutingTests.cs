@@ -127,7 +127,14 @@ public class ScoutingTests
             Assert.InRange(t.Known, 0, 100);
         });
 
-        // somebody in the list is not the player the database says he is, which is the whole point
+        // nobody has been watched yet: not one level is shown, only what the market makes of them
+        Assert.All(found, t => Assert.Equal(Scouting.Unseen, t.LevelRead));
+
+        // watched, they read as ranges — somebody in the list is not the player the database says he is
+        foreach (var t in found.Take(80))
+            db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@id, 40, '2026-07-01')", new { id = t.Id });
+        game.ForgetKnowledge();
+        found = game.Search(null, null, null, null, null, limit: 200);
         var wrong = found.Count(t => t.LevelRead.Contains('–', StringComparison.Ordinal));
         Assert.True(wrong > 0, "every single player was read off exactly, so nothing is hidden");
 
@@ -148,6 +155,15 @@ public class ScoutingTests
         // the list priced your guess and the card priced the truth, so a man your scouts had
         // misread showed €540K in one and €9M in the other — and the card gave his real level away
         var found = game.Search(null, null, null, null, null, limit: 200);
+        // his card gives nothing away before a scout has been: no level, no abilities, no ceiling
+        var blind = game.Player(found[0].Id);
+        Assert.Equal(Scouting.Unseen, blind.LevelRead);
+        Assert.All(blind.Abilities, a => Assert.Equal(0, a.Value));
+        Assert.Null(blind.Potential);
+        foreach (var t in found.Take(60))
+            db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@id, 40, '2026-07-01')", new { id = t.Id });
+        game.ForgetKnowledge();
+        found = game.Search(null, null, null, null, null, limit: 200);
         Assert.Contains(found, t => t.LevelRead.Contains('–', StringComparison.Ordinal));
         foreach (var t in found.Take(60))
         {

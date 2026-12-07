@@ -1,3 +1,4 @@
+using FootballLifeModing.Engine.Sim;
 using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Schema;
@@ -194,7 +195,7 @@ public class TransferCentreTests
     }
 
     [Fact]
-    public void A_player_you_have_not_watched_reads_as_a_range_and_yours_as_his_level()
+    public void A_player_you_have_not_watched_has_no_level_a_watched_one_a_range_and_yours_his_level()
     {
         var (tmp, db, clubs, farA, _, game) = World();
         using (tmp)
@@ -210,8 +211,13 @@ public class TransferCentreTests
             var level = db.Connection.ExecuteScalar<long>("SELECT level FROM player WHERE id = @signing", new { signing });
 
             var rows = game.TransferCentre(new TransferCentreQuery()).Rows.ToDictionary(d => d.PlayerId);
-            Assert.Contains("–", rows[stranger].Level);
+            Assert.Equal(Scouting.Unseen, rows[stranger].Level);
             Assert.Equal(level.ToString(), rows[signing].Level);
+
+            // a scout has had a look at him: a range, still not his level
+            db.Connection.Execute("INSERT INTO career_knowledge (player_id, known, seen) VALUES (@stranger, 40, '2026-07-05')", new { stranger });
+            game.ForgetKnowledge();
+            Assert.Contains("–", game.TransferCentre(new TransferCentreQuery()).Rows.First(d => d.PlayerId == stranger).Level);
         }
     }
 

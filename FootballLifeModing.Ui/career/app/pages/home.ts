@@ -65,8 +65,9 @@ interface Tape {
                 <div>
                   <div class="club">{{ n.home }}</div>
                   <div class="under">
-                    <span class="n">{{ ordinal(rowOf(n.homeId)?.position) }}</span>
-                    <span>{{ rowOf(n.homeId)?.points ?? 0 }} pts · home</span>
+                    @if (rowOf(n.homeId); as r) {
+                      <span class="n">{{ ordinal(r.position) }}</span><span>{{ r.points }} pts · home</span>
+                    } @else { <span>home</span> }
                   </div>
                 </div>
               </div>
@@ -92,8 +93,9 @@ interface Tape {
                 <div>
                   <div class="club">{{ n.away }}</div>
                   <div class="under">
-                    <span>{{ rowOf(n.awayId)?.points ?? 0 }} pts · away</span>
-                    <span class="n">{{ ordinal(rowOf(n.awayId)?.position) }}</span>
+                    @if (rowOf(n.awayId); as r) {
+                      <span>{{ r.points }} pts · away</span><span class="n">{{ ordinal(r.position) }}</span>
+                    } @else { <span>away</span> }
                   </div>
                 </div>
                 <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 96px" />
@@ -475,6 +477,8 @@ export class HomePage extends CareerPage {
   private readonly offers = signal<OfferView[]>([]);
   private readonly squad = signal<SquadRow[]>([]);
   private readonly theirSquad = signal<SquadRow[]>([]);
+  /** Your side in the next match: the club's squad, or the country's on its match day. */
+  private readonly ourSquad = signal<SquadRow[] | null>(null);
   private readonly room = signal<DressingRoomView | null>(null);
   private readonly fixtures = signal<Fixture[]>([]);
   private readonly places = signal<PlaceMark[]>([]);
@@ -482,7 +486,16 @@ export class HomePage extends CareerPage {
 
   /** Your own row in the table, which most of this screen is measured against. */
   protected readonly mine = computed(() => this.home()?.table.find(r => r.yours) ?? null);
-  protected readonly atHome = computed(() => this.home()?.next?.homeId === this.home()?.career.clubId);
+  /**
+   * Which of your teams plays the next match: your club, or the country you manage beside it,
+   * whose qualifiers and tournaments come up on Home as your club's matches do.
+   */
+  protected readonly ours = computed(() => {
+    const h = this.home(), n = h?.next;
+    const nation = h?.career.nationTeamId ?? null;
+    return n && nation !== null && (n.homeId === nation || n.awayId === nation) ? nation : h?.career.clubId ?? null;
+  });
+  protected readonly atHome = computed(() => this.home()?.next?.homeId === this.ours());
 
   protected rowOf(clubId: number): StandingRow | undefined {
     return this.home()?.table.find(r => r.clubId === clubId);
@@ -560,7 +573,7 @@ export class HomePage extends CareerPage {
   /** The man each side leads the line with: the top scorer of each squad. */
   protected readonly battle = computed(() => {
     const top = (list: SquadRow[]) => [...list].sort((x, y) => y.goals - x.goals || y.level - x.level)[0] ?? null;
-    const mine = top(this.squad());
+    const mine = top(this.ourSquad() ?? this.squad());
     const theirs = top(this.theirSquad());
     const most = Math.max(mine?.goals ?? 0, theirs?.goals ?? 0, 1);
     return [mine, theirs].filter((p): p is SquadRow => p != null)
@@ -815,13 +828,17 @@ export class HomePage extends CareerPage {
     // the match itself: the two XIs' strengths, and the other club's squad for the key battle
     const next = home.next;
     if (!next) { this.preview.set(null); this.theirSquad.set([]); return; }
-    const oppId = next.homeId === home.career.clubId ? next.awayId : next.homeId;
-    const [match, theirs] = await Promise.all([
+    const ours = this.ours();
+    const country = ours !== null && ours === home.career.nationTeamId;
+    const oppId = next.homeId === ours ? next.awayId : next.homeId;
+    const [match, theirs, mine] = await Promise.all([
       this.api.match(next.id).catch(() => null),
       this.api.squad(oppId).catch(() => []),
+      country ? this.api.squad(undefined, 'nation').catch(() => null) : Promise.resolve(null),
     ]);
     this.preview.set(match);
     this.theirSquad.set(theirs);
+    this.ourSquad.set(mine);
   }
 
   protected shortDay(iso: string | null | undefined): string {

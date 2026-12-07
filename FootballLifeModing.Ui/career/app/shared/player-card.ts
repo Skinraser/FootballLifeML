@@ -24,7 +24,8 @@ import { TeamLink } from './team-link';
       <div class="head">
         <!-- your guess, never the truth: the record carries his real level because the engine
              reads it, and a badge that drew it would hand you the one thing scouting hides -->
-        <span class="rating big" [class]="rating(p.reckon || p.level)">{{ p.reckon || p.level }}</span>
+        <!-- and a man no scout has watched has no number at all: '?' (Scouting.Unseen) -->
+        <span class="rating big" [class]="p.levelRead === '?' ? 'rating big unseen' : rating(p.reckon || p.level)">{{ p.levelRead === '?' ? '?' : p.reckon || p.level }}</span>
         <div>
           <h2 class="title">{{ p.name }}</h2>
           <div class="muted">{{ p.position }} · {{ p.age }} years · {{ p.nation ?? 'No nationality' }} · {{ p.height }} cm · {{ p.foot }} foot</div>
@@ -34,7 +35,12 @@ import { TeamLink } from './team-link';
       @if (p.unavailable) { <p class="note out">{{ reason(p.unavailable) }}</p> }
       <!-- what you know of him, which is the first thing to say about a man you have never
            watched: everything under it is read through this (docs/scouting.md) -->
-      @if (p.known < 92) {
+      @if (p.levelRead === '?') {
+        <p class="note guess">
+          No scout of yours has watched him, so his level is unknown: his value is all you have to
+          go on. Send a scout from <b>Scouting</b> to get a reading.
+        </p>
+      } @else if (p.known < 92) {
         <p class="note guess">
           <b>{{ p.levelRead }}</b> is a guess — he is {{ p.word }}. Send a scout from
           <b>Scouting</b> and it narrows.
@@ -97,7 +103,7 @@ import { TeamLink } from './team-link';
       <h3 class="section">Abilities</h3>
       <div class="abilities">
         @for (a of p.abilities; track a.label) {
-          <div class="ability"><span>{{ a.label }}</span><span class="rating" [class]="rating(a.value)">{{ a.value }}</span></div>
+          <div class="ability"><span>{{ a.label }}</span><span class="rating" [class]="a.value ? rating(a.value) : 'rating unseen'">{{ a.value || '?' }}</span></div>
         }
       </div>
       <h3 class="section">Positions</h3>

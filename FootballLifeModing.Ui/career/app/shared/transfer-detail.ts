@@ -51,7 +51,7 @@ export function openTransferDetail(dialog: MatDialog, view: TransferView, period
                   }
                 </div>
                 <h2>{{ d.player }}</h2>
-                <div class="meta"><span class="pos {{ d.line }}">{{ d.position }}</span>{{ d.age }} yrs{{ d.nation ? ' · ' + d.nation : '' }} · level {{ d.level }}</div>
+                <div class="meta"><span class="pos {{ d.line }}">{{ d.position }}</span>{{ d.age }} yrs{{ d.nation ? ' · ' + d.nation : '' }} · {{ d.level === '?' ? 'not scouted' : 'level ' + d.level }}</div>
               </div>
               <div class="fee">
                 <b>{{ d.type === 'Transfer' ? big(d.fee) : d.type === 'Loan' ? 'Loan' : 'Free' }}</b>

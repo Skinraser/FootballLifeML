@@ -108,6 +108,7 @@ public sealed partial class CareerGame
             .ToDictionary(k => k.Player, k => (k.Wage, k.Ends));
         var listed = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed")
             .ToDictionary(l => l.Player, l => l.Asking);
+        var keyMen = KeyPlayersAt(fetched.Select(r => r["club_id"]).OfType<long>().Distinct());
         var letGo = _conn.Rows<long>("SELECT player_id FROM career_world_request WHERE granted = 1").ToHashSet();
         letGo.UnionWith(listed.Keys);
         var strengths = _conn.Rows<(long Club, double Strength)>("SELECT club_id, strength FROM career_strength")
@@ -129,16 +130,20 @@ public sealed partial class CareerGame
             var age = PlayerItem.AgeAt((string)r["birth_date"]!, d);
             long? clubId = r["club_id"] is long cid ? cid : null;
             var known = KnowledgeOf(id, clubId, r["competition_id"] as long?, r["nation_id"] as long?, r["confederation"] as long?, level);
-            if (q.Knowledge == "well" && known < 70) continue;
-            if (q.Knowledge == "partly" && (known < 20 || known >= 70)) continue;
-            if (q.Knowledge == "unknown" && known >= 20) continue;
+            // how well known goes by who has actually been watched: a man nobody has seen is unknown,
+            // whatever his league or his name tells you
+            var looked = Seen(id, known);
+            if (q.Knowledge == "well" && (!looked || known < 70)) continue;
+            if (q.Knowledge == "partly" && (!looked || known >= 70)) continue;
+            if (q.Knowledge == "unknown" && looked) continue;
             var reckon = Reckon(level, id, known);
             if (q.MinLevel is { } want && reckon < want) continue;
 
             // what he could become, only once your staff have watched enough of him to say
             string? potential = null;
             var high = 0;
-            if (known >= Scouting.EnoughForPotential)
+            var seen = Seen(id, known);
+            if (seen && known >= Scouting.EnoughForPotential)
             {
                 var pot = L(r["potential"]) > 0 ? (int)L(r["potential"]) : PotentialOf(id, level, age, clubId);
                 var spread = potentialSpread + Scouting.Spread(known);
@@ -147,7 +152,7 @@ public sealed partial class CareerGame
             }
             if (q.MinPotential is { } wantPot && high < wantPot) continue;
             if (q.Personality is { Length: > 0 } wantMind
-                && (known < Scouting.EnoughForPotential || Personality.Of(c.Seed, id).Read() != wantMind)) continue;
+                && (!seen || known < Scouting.EnoughForPotential || Personality.Of(c.Seed, id).Read() != wantMind)) continue;
 
             var position = (int)L(r["registered_position"]);
             var has = contracts.TryGetValue(id, out var k);
@@ -155,7 +160,12 @@ public sealed partial class CareerGame
             var wage = has ? k.Wage : clubId is { } at ? wages.GetValueOrDefault(id) : 0;
             var value = ValueAsRead(id, level, reckon, age, clubId, (int)L(r["potential"]));
             var isListed = listed.TryGetValue(id, out var asking);
-            var fee = clubId == null ? 0 : isListed ? asking : FeeValue(value, ends, d);
+            // the fee is his club's, not your guess: a club prices the man it has, and asks the same
+            // here as it does when you open his profile or make an offer. Your read of him (value)
+            // stays a read: priced off the middle of a scout's range, a barely watched 81 read as
+            // an 84 and listed at €90m against the €38m his club wanted
+            var fee = clubId is not { } seller ? 0 : isListed ? asking
+                : AskingFor(id, level, age, seller, ends, d, keyMen.Contains(id));
             if (q.MaxFee is { } most && fee > most) continue;
             if (q.MaxWage is { } dearest && wage > dearest) continue;
             // a free agent is paid nothing now, and would ask what a man of his standing in your squad is paid
@@ -184,7 +194,7 @@ public sealed partial class CareerGame
             var status = isListed ? Availability.Listed : clubId == null ? Availability.Free
                 : ends != null && string.CompareOrdinal(ends, Iso(d.AddMonths(ExpiringMonths))) <= 0 ? Availability.Expiring : null;
             var row = new SearchRow(id, (string)r["name"]!, Schemas.Positions[position], string.Join(", ", alt), age, reckon,
-                ReadLevel(level, id, known), known, Scouting.Word(known), potential, clubId, r["club"] as string, r["league"] as string,
+                ReadLevel(level, id, known), known, WordOf(id, known), potential, clubId, r["club"] as string, r["league"] as string,
                 r["nation"] as string, ends, wants, value, fee, isListed ? asking : null, status, join, join == Joins.Keen ? null : why,
                 shortlist.Contains(id), L(r["injured"]) > 0, affordable);
 
@@ -201,7 +211,7 @@ public sealed partial class CareerGame
         {
             SearchSorts.Level => rows.OrderByDescending(x => x.Row.Level).ThenBy(x => x.Row.Age),
             SearchSorts.Potential => rows.OrderByDescending(x => x.PotentialHigh).ThenByDescending(x => x.Row.Level),
-            SearchSorts.Value => rows.OrderBy(x => x.Row.Value).ThenByDescending(x => x.Row.Level),
+            SearchSorts.Value => rows.OrderBy(x => x.Row.Fee).ThenByDescending(x => x.Row.Level),
             SearchSorts.Wage => rows.OrderBy(x => x.WageSort).ThenByDescending(x => x.Row.Level),
             SearchSorts.Age => rows.OrderBy(x => x.Row.Age).ThenByDescending(x => x.Row.Level),
             SearchSorts.Contract => rows.OrderBy(x => x.ContractSort, StringComparer.Ordinal).ThenByDescending(x => x.Row.Level),
@@ -361,13 +371,16 @@ public sealed partial class CareerGame
         }
         var where = at == pos ? p.Position : $"{Schemas.Positions[at]}, which he plays as well as {p.Position}";
         var reckon = p.Reckon;
+        // nobody has watched him: there is nothing to measure against your man but his price
+        var seen = p.LevelRead != Scouting.Unseen;
         string fit;
         if (against == null) fit = $"Your formation has no place for a {p.Position}: he would play out of position.";
+        else if (!seen) fit = $"Your scouts haven't watched him, so how he compares with {Surname(against.Name)} ({against.Level}) at {where} is anybody's guess: send one.";
         else if (reckon >= against.Level + 2) fit = $"Would start at {where}, ahead of {Surname(against.Name)} ({against.Level}).";
         else if (reckon >= against.Level - 1) fit = $"On a par with {Surname(against.Name)} ({against.Level}) at {where}: competition for the place, not an upgrade.";
         else fit = $"Behind {Surname(against.Name)} ({against.Level}) at {where}: cover rather than a starter"
                    + (p.Age <= 21 && p.Potential != null ? ", and one for later." : ".");
-        if (p.Known < 45) fit += " Your scouts have barely seen him, so the level is a guess.";
+        if (seen && p.Known < 45) fit += " Your scouts have barely seen him, so the level is a guess.";
 
         var his = p.Abilities.ToDictionary(a => a.Label, a => a.Value);
         Dictionary<string, int>? ours = null;
@@ -377,7 +390,7 @@ public sealed partial class CareerGame
             ours = Schemas.Abilities.ToDictionary(a => a, a => Convert.ToInt32(row[Schemas.ColumnOf(a)]));
         }
         var groups = pos == Positions.GK ? KeeperGroups : OutfieldGroups;
-        var compare = groups.Select(g => new CompareView(g.Label,
+        var compare = !seen ? [] : groups.Select(g => new CompareView(g.Label,
             (int)Math.Round(g.Abilities.Average(a => his.GetValueOrDefault(a))),
             ours == null ? 0 : (int)Math.Round(g.Abilities.Average(a => ours.GetValueOrDefault(a))))).ToList();
 
@@ -395,7 +408,7 @@ public sealed partial class CareerGame
         var join = score >= 1 ? Joins.Keen : score >= 0 ? Joins.Open : Joins.Unlikely;
         return new TransferFitView(id, fit, against?.Name, against?.Level, compare, fee, wage, p.Contract?.Ends, share, wageNote,
             fee <= money.TransferBudget && wage <= room, join, join == Joins.Keen ? null : why,
-            p.Known >= Scouting.EnoughForPotential ? Personality.Of(c.Seed, id).Read() : null);
+            seen && p.Known >= Scouting.EnoughForPotential ? Personality.Of(c.Seed, id).Read() : null);
     }
 
     // ---- saved searches ----

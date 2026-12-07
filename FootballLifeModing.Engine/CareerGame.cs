@@ -419,9 +419,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var mine = MyClub(c);
         // a club's matches are its league's and the cup ties and European nights it plays itself:
         // a European qualifier in July comes before the league begins, and is the next match
-        var fixtures = mine is { } at
-            ? Fixtures(at).Concat(YourCupFixtures(at)).OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList()
-            : [];
+        // and the country you manage beside it plays its qualifiers and tournaments on your fixture
+        // list too: on its match day the next match is the country's. Only its rows of the fixture
+        // list — the matches you play — count here; a friendly is played from the national team's
+        // screen, and the matches it played before it was yours are only results.
+        var clubs = mine is { } at ? Fixtures(at).Concat(YourCupFixtures(at)) : [];
+        var country = c.NationClubId != null ? NationFixtures().Where(f => f.Id > 0) : [];
+        var fixtures = clubs.Concat(country).GroupBy(f => f.Id).Select(g => g.First())
+            .OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList();
         var next = fixtures.FirstOrDefault(f => f.HomeGoals == null);
         var lastPlayed = fixtures.LastOrDefault(f => f.HomeGoals != null);
         var table = Table();

@@ -55,7 +55,7 @@ public sealed partial class CareerGame
         _knowledge ??= _conn.Rows<(long Player, long Known)>("SELECT player_id, known FROM career_knowledge")
             .ToDictionary(r => r.Player, r => (int)r.Known);
 
-    void ForgetKnowledge() => _knowledge = null;
+    internal void ForgetKnowledge() => _knowledge = null;
 
     /// <summary>Where you work, which is what decides who you have seen without trying.</summary>
     (long? League, long? Nation, long? Continent) WhereYouWork()
@@ -109,9 +109,20 @@ public sealed partial class CareerGame
     internal int Reckon(int level, long playerId, int known) =>
         Scouting.Reckon(level, Require().Seed, playerId, known);
 
-    /// <summary>How his level reads: a number for a man you know, a range for one you do not.</summary>
+    /// <summary>
+    /// Whether you have any reading of him at all: he is yours, or a scout of yours has watched
+    /// him, on his own or in a sweep of his competition. Knowing the league he plays in, or his
+    /// name, makes your guess less wrong once you look, but it is not a look: a man nobody has
+    /// watched has no level on your screens, only a value.
+    /// </summary>
+    internal bool Seen(long playerId, int known) => known >= Scouting.Yours || Watched().ContainsKey(playerId);
+
+    /// <summary>What the staff would say about how well they know him: nothing, until somebody has been.</summary>
+    internal string WordOf(long playerId, int known) => Seen(playerId, known) ? Scouting.Word(known) : "not scouted";
+
+    /// <summary>How his level reads: a number for a man you know, a range for one you do not, nothing for one nobody has watched.</summary>
     internal string ReadLevel(int level, long playerId, int known, int of = 0) =>
-        Scouting.Read(level, Require().Seed, playerId, known, of);
+        Seen(playerId, known) ? Scouting.Read(level, Require().Seed, playerId, known, of) : Scouting.Unseen;
 
     // ---- the scouts ----
 

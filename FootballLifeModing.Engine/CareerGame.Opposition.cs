@@ -55,18 +55,21 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c == null || MyClub(c) is not { } mine) return null;
-        var id = fixtureId ?? NextToPlay(mine);
+        var id = fixtureId ?? NextToPlay(c.NationClubId is { } nation ? [mine, nation] : [mine]);
         if (id is not { } fid) return null;
 
         var f = _conn.Rows<(long Id, string Date, long Home, long Away, long? Competition, long? Goals)>("""
             SELECT f.id, f.date, f.home_club_id, f.away_club_id, f.competition_id, f.home_goals
             FROM fixture f WHERE f.id = @fid
             """, new { fid }).FirstOrDefault();
+        // a match of the country you manage is read the same way, your club's staff doing the looking
+        if (f.Id != 0 && f.Home != mine && f.Away != mine && c.NationClubId is { } country && (f.Home == country || f.Away == country))
+            mine = country;
         if (f.Id == 0 || (f.Home != mine && f.Away != mine)) return null;
         var them = f.Home == mine ? f.Away : f.Home;
         var atHome = f.Home == mine;
 
-        var staff = StaffAt(mine);
+        var staff = StaffAt(MyClub(c)!.Value);
         var depth = Sim.Opposition.DepthOf(staff.With(StaffRole.Scout));
         var style = StyleOf(them);
 
@@ -77,7 +80,8 @@ public sealed partial class CareerGame
         var numbers = depth == Depth.Thin ? null : SeasonNumbers(them, YourSeason(c));
 
         // ---- who hurts you, and who is likely to play ----
-        var squad = Squad(them, c.Date);
+        // a country has no players of its own: its side is the men it calls up
+        var squad = NationsAmong([them]).Any() ? NationalSquadOn(them, c.Date) : Squad(them, c.Date);
         var danger = depth == Depth.Thin ? [] : DangerMen(them, YourSeason(c), squad);
         var xi = depth == Depth.Full ? LikelyEleven(them, squad) : [];
 
