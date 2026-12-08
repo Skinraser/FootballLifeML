@@ -1,10 +1,14 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { day, money, ordinal } from '../core/format';
 import { ClubView, FinanceOutlook, SeasonBooks, SeasonFinance, SponsorsView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { ClubHero } from '../shared/club-hero';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { ListPickData, ListPickDialog } from '../shared/list-pick-dialog';
+import { padFocus, sectionStep } from '../shared/pad-list';
 
 /** The money: what comes in, what goes out, who pays to be here, and what it leaves in the bank. */
 @Component({
@@ -27,8 +31,8 @@ import { ClubHero } from '../shared/club-hero';
             <span class="spacer"></span>
             @if (books().length > 1) {
               <label class="season-pick">
-                <span class="muted">Season</span>
-                <select [value]="'' + (year() ?? books()[0].year)" (change)="pick($any($event.target).value)" aria-label="Season">
+                <span class="muted">Season (View)</span>
+                <select tabindex="-1" [value]="'' + (year() ?? books()[0].year)" (change)="pick($any($event.target).value)" aria-label="Season">
                   @for (b of books(); track b.year) {
                     <option [value]="'' + b.year">{{ b.figures.season }}{{ b.current ? ' · now' : '' }}</option>
                   }
@@ -36,14 +40,14 @@ import { ClubHero } from '../shared/club-hero';
               </label>
             }
             <div class="periods" role="group" aria-label="Balance chart">
-              <button type="button" [class.on]="period() === 'season'" (click)="period.set('season')">Months</button>
-              <button type="button" [class.on]="period() === 'years'" (click)="period.set('years')">Seasons</button>
+              <button type="button" tabindex="-1" [class.on]="period() === 'season'" (click)="period.set('season')">Months</button>
+              <button type="button" tabindex="-1" [class.on]="period() === 'years'" (click)="period.set('years')">Seasons</button>
             </div>
           </div>
 
           <div class="kpis">
             @for (k of kpis(c); track k.key) {
-              <div class="kpi" [style.--c]="k.colour">
+              <div class="kpi" tabindex="0" data-read [style.--c]="k.colour">
                 <span class="label">{{ k.key }}</span>
                 <b class="n">{{ k.value }}@if (k.unit) { <small> {{ k.unit }}</small> }</b>
                 @if (k.meter !== null) { <div class="meter"><i [style.width.%]="k.meter"></i></div> }
@@ -53,7 +57,7 @@ import { ClubHero } from '../shared/club-hero';
           </div>
 
           @if (chart(); as ch) {
-            <section class="panel chart-panel">
+            <section tabindex="0" data-read class="panel chart-panel">
               <div class="panel-top">
                 <div><span class="label">Bank balance</span><h3 class="h">{{ ch.title }}</h3></div>
                 <div class="legend">
@@ -90,7 +94,7 @@ import { ClubHero } from '../shared/club-hero';
 
           <div class="pair">
             @if (bars(); as bs) {
-              <section class="panel">
+              <section tabindex="0" data-read class="panel">
                 <span class="label">Income and spending by season</span>
                 <h3 class="h">Money in above the line, money out below</h3>
                 <div class="legend wrap">
@@ -115,7 +119,7 @@ import { ClubHero } from '../shared/club-hero';
               </section>
             }
             @if (waterfall(); as wf) {
-              <section class="panel">
+              <section tabindex="0" data-read class="panel">
                 <span class="label">How {{ wf.season }} {{ wf.open ? 'is going' : 'went' }}</span>
                 <h3 class="h">{{ wf.title }}</h3>
                 <svg viewBox="0 0 600 272" role="img" [attr.aria-label]="wf.aria" class="wf">
@@ -134,7 +138,7 @@ import { ClubHero } from '../shared/club-hero';
           </div>
 
           <div class="pair">
-            <section class="panel">
+            <section tabindex="0" data-read class="panel">
               <span class="label">Key figures · {{ f.season }}</span>
               <div class="facts">
                 @for (k of facts(c); track k.key) {
@@ -142,7 +146,7 @@ import { ClubHero } from '../shared/club-hero';
                 }
               </div>
             </section>
-            <section class="panel">
+            <section tabindex="0" data-read class="panel">
               @for (sp of splits(c); track sp.title) {
                 <span class="label" [class.second]="!$first">{{ sp.title }} · {{ f.season }}</span>
                 <div class="split-bar">@for (r of sp.rows; track r.key) { <i [style.flex-grow]="r.share" [style.background]="r.colour" [title]="r.key"></i> }</div>
@@ -155,7 +159,7 @@ import { ClubHero } from '../shared/club-hero';
 
           <!-- what each competition earned: the gate at its home matches and the prize money it paid -->
           @if (picked(); as b) {
-            <section class="panel earned">
+            <section tabindex="0" data-read class="panel earned">
               <div class="panel-top">
                 <div><span class="label">Earned in competitions · {{ b.figures.season }}</span>
                   <h3 class="h">{{ money(earnedTotal(b)) }} from the league, the cups{{ b.continental.length ? ' and Europe' : '' }}</h3></div>
@@ -184,7 +188,7 @@ import { ClubHero } from '../shared/club-hero';
 
           <div class="two">
             <!-- the money -->
-            <section class="panel rule-info">
+            <section tabindex="0" data-read class="panel rule-info">
               <div class="panel-head"><h2 class="title">Club finances<span class="sub">{{ f.season }}</span></h2></div>
               <b class="budget">{{ money(c.finances.transferBudget) }} <em>transfer budget</em></b>
               <p class="muted small">{{ open() ? 'This season' : f.season }}: <span class="in">+{{ money(f.transfersIn) }}</span> in,
@@ -212,7 +216,7 @@ import { ClubHero } from '../shared/club-hero';
             </section>
 
             <!-- the standing figures -->
-            <section class="panel rule-good">
+            <section tabindex="0" data-read class="panel rule-good">
               <div class="panel-head"><h2 class="title">The club in detail</h2></div>
               <div class="tiles">
                 <div class="tile" [class.bad]="c.finances.balance < 0"><span>Balance</span><b>{{ money(c.finances.balance) }}</b></div>
@@ -229,7 +233,7 @@ import { ClubHero } from '../shared/club-hero';
           <!-- who pays to have their name on the club. The money is the sum of these, so an empty
                slot is money the club is not taking (docs/sponsorship.md) -->
           @if (sponsors(); as sp) {
-            <section class="panel rule-cyan sponsors">
+            <section tabindex="0" data-read class="panel rule-cyan sponsors">
               <div class="panel-head">
                 <h2 class="title">Who pays to be here</h2>
                 <span class="chip">{{ money(sp.total) }} a season</span>
@@ -280,7 +284,7 @@ import { ClubHero } from '../shared/club-hero';
             </section>
           }
 
-          <section class="panel">
+          <section tabindex="0" data-read class="panel">
             <div class="panel-head"><h2 class="title">Seasons</h2></div>
             @if (history().length) {
               <table class="plain">
@@ -439,7 +443,33 @@ import { ClubHero } from '../shared/club-hero';
   `,
 })
 export class ClubFinancesPage extends CareerPage {
-  protected override readonly hints = '';
+  protected override readonly hints = '✥ Figures and charts · LT / RT Sections · View Season · Y Months or seasons';
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+
+  /** LT / RT: the headline figures, the balance, in and out, the key figures, what was earned, the sponsors. */
+  protected override tabStep(step: number) {
+    return sectionStep('.board-screen .scroll-all > :not(.fin-head)', step);
+  }
+
+  /** Y: the balance chart by months or by seasons. */
+  protected override secondary() {
+    this.period.set(this.period() === 'season' ? 'years' : 'season');
+  }
+
+  /** View: which season's books, from a popup list. */
+  protected override async third() {
+    const list = this.books();
+    if (list.length < 2) return;
+    const ref = openCareerDialog<ListPickDialog<number>, ListPickData<number>, number[] | undefined>(this.dialog, ListPickDialog, {
+      title: 'Season', sub: 'Whose books to read', multi: false, anyLabel: 'This season',
+      picked: this.year() !== null ? [this.year()!] : [], options: list.map(b => ({ key: b.year, label: b.figures.season + (b.current ? ' · now' : '') })),
+    }, { width: 'min(640px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    if (r !== undefined) this.year.set(r[0] ?? list[0].year);
+    padFocus('.kpis [data-read]', { take: true });
+  }
   protected readonly club = signal<ClubView | null>(null);
   protected readonly history = signal<SeasonFinance[]>([]);
   protected readonly sponsors = signal<SponsorsView | null>(null);
@@ -722,6 +752,7 @@ export class ClubFinancesPage extends CareerPage {
     this.history.set(history);
     this.books.set(books);
     this.sponsors.set(sponsors);
+    padFocus('.kpis [data-read]');
   }
 
   /** Takes one of the proposals: the others go, and the club's commercial money moves at once. */

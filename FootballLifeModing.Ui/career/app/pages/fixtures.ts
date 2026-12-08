@@ -1,9 +1,9 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day, outcome, score } from '../core/format';
@@ -11,6 +11,7 @@ import { ExportReport, Fixture, GameLinkStatus, MatchStats, MatchView, PlayerLin
 import { CareerPage } from '../shared/career-page';
 import { TeamTalk } from '../shared/team-talk';
 import { TeamLink } from '../shared/team-link';
+import { listKey, padFocus } from '../shared/pad-list';
 
 const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: '🟥', injury: '✚', sub: '⇄' };
 
@@ -33,18 +34,19 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
           </div>
           <div class="comps" role="group" aria-label="Competition">
             @for (c of comps(); track c.id) {
-              <button [class.on]="comp() === c.id" [attr.aria-pressed]="comp() === c.id" (click)="comp.set(c.id)">{{ c.label }}</button>
+              <button tabindex="-1" [class.on]="comp() === c.id" [attr.aria-pressed]="comp() === c.id" (click)="comp.set(c.id)">{{ c.label }}</button>
             }
           </div>
           <span class="chip" [class.good]="link()?.installed" [class.warn]="!link()?.installed">
             {{ link()?.installed ? 'FL26 linked' : 'FL26 not linked' }}</span>
         </div>
-        <div class="months">
+        <div class="months" data-pad-list>
           @for (r of months(); track r.key) {
             @if (r.head) {
               <div class="month"><span class="label">{{ r.head }}</span><i></i><span class="muted">{{ r.sum }}</span></div>
             } @else if (r.fixture; as f) {
-              <button class="fx" [class.next]="f.id === matchDay()?.id" [class.on]="f.id === selected()" (click)="choose(f)">
+              <button class="fx" data-pad-row [attr.data-fx]="f.id" [class.next]="f.id === matchDay()?.id" [class.on]="f.id === selected()"
+                      (keydown)="listKey($event)" (keydown.enter)="openFx(f); $event.preventDefault()" (focus)="choose(f)" (click)="choose(f)">
                 <span class="n when">{{ shortDate(f.date) }}</span>
                 <span class="comp"><i [style.background]="compColour(f)"></i>{{ f.competition ?? state.info()?.competition }}</span>
                 <span class="ha">{{ f.homeId === state.teamId() ? 'HOME' : 'AWAY' }}</span>
@@ -430,7 +432,9 @@ export class FixturesPage extends CareerPage {
   /** ?fixture=12 opens that match (from the calendar). */
   readonly fixture = input<string | undefined>();
 
-  protected override readonly hints = 'A Open · X Save the score · Y Export to FL26';
+  protected override readonly hints = 'A Open · ▲ ▼ Matches · LT / RT Competition · X Save the score · Y Export to FL26';
+  protected readonly listKey = listKey;
+  private readonly router = inject(Router);
   protected readonly fixtures = signal<Fixture[]>([]);
   protected readonly selected = signal<number | null>(null);
   protected readonly match = signal<MatchView | null>(null);
@@ -656,10 +660,31 @@ export class FixturesPage extends CareerPage {
     // a cup tie has no match report behind it, so the screen opens on a league match
     const league = list.filter(f => f.id > 0);
     const current = league.find(f => f.id === (this.selected() ?? asked)) ?? list.find(f => f.id === asked) ?? league.find(f => f.homeGoals === null) ?? league[league.length - 1];
-    if (current) await this.choose(current);
+    if (current) await this.choose(current, true);
+    const at = this.selected();
+    padFocus([`.season-list [data-fx="${at}"]`, '.season-list [data-pad-row]']);
   }
 
-  protected async choose(f: Fixture) {
+  /** LT / RT: the competition the list shows, All first. */
+  protected override tabStep(step: number) {
+    const list = this.comps();
+    if (list.length < 2) return false;
+    const i = list.findIndex(c => c.id === this.comp());
+    this.comp.set(list[(i + step + list.length) % list.length].id);
+    requestAnimationFrame(() => padFocus([`.season-list [data-fx="${this.selected()}"]`, '.season-list [data-pad-row]'], { take: true }));
+    return true;
+  }
+
+  /** A on a row: the report of a played match, match day for the one due, else just the match. */
+  protected openFx(f: Fixture) {
+    if (f.id > 0 && f.homeGoals !== null) void this.router.navigate(['/match/report'], { queryParams: { fixture: f.id } });
+    else if (f.id > 0 && f.id === this.matchDay()?.id) void this.router.navigate(['/matchday'], { queryParams: { fixture: f.id } });
+    else void this.choose(f);
+  }
+
+  protected async choose(f: Fixture, force = false) {
+    // the row takes the focus as the pad walks the list: the same match is not loaded again
+    if (!force && f.id === this.selected() && (f.id < 0 || this.match()?.fixture.id === f.id)) return;
     if (f.id !== this.selected()) this.exported.set(null);
     this.selected.set(f.id);
     this.home = 0;

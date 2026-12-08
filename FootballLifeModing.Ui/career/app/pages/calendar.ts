@@ -1,10 +1,13 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { confirm } from '../shared/dialogs';
+import { padFocus } from '../shared/pad-list';
 
 interface KeyDate {
   label: string;
@@ -82,10 +85,10 @@ function windowsAround(year: number) {
     <div class="calendar-screen">
       <section class="panel month">
         <div class="month-head">
-          <button class="ib" (click)="step(-1)" [disabled]="!canStep(-1)" aria-label="Previous month">‹</button>
+          <button class="ib" tabindex="-1" (click)="step(-1)" [disabled]="!canStep(-1)" aria-label="Previous month">‹</button>
           <h1 class="month-name">{{ monthName() }}</h1>
-          <button class="ib" (click)="step(1)" [disabled]="!canStep(1)" aria-label="Next month">›</button>
-          <button class="today-btn" (click)="goToday()">Today</button>
+          <button class="ib" tabindex="-1" (click)="step(1)" [disabled]="!canStep(1)" aria-label="Next month">›</button>
+          <button class="today-btn" tabindex="-1" (click)="goToday()">Today (Y)</button>
           <span class="spacer"></span>
           <span class="muted summary">{{ summary() }}</span>
           @for (l of legend; track l.k) {
@@ -97,7 +100,8 @@ function windowsAround(year: number) {
           @for (c of cells(); track c.iso) {
             <button class="day" [class.out]="!c.inMonth" [class.today]="c.today" [class.past]="c.past" [class.pending]="c.pending"
                     [class.target]="c.target" [class.window]="c.window" [class.selected]="c.iso === selected()"
-                    (click)="selected.set(c.iso)" [attr.aria-pressed]="c.iso === selected()" [attr.aria-label]="c.iso">
+                    (focus)="selected.set(c.iso)" (click)="selected.set(c.iso)" (keydown.enter)="openDay(c); $event.preventDefault()"
+                    [attr.data-day]="c.iso" [attr.aria-pressed]="c.iso === selected()" [attr.aria-label]="c.iso">
               <span class="day-top">
                 <span class="num">{{ c.day }}</span>
                 @if (c.today) { <span class="today-chip">TODAY</span> }
@@ -135,8 +139,8 @@ function windowsAround(year: number) {
 
             @if (canRunTo(d.cell.iso)) {
               <div class="run-to">
-                <button matButton="filled" [disabled]="state.busy()" (click)="state.simulateTo(d.cell.iso)">
-                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day' }}
+                <button matButton="filled" [disabled]="state.busy()" (click)="runTo(d.cell.iso)">
+                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day (X)' }}
                 </button>
                 <span class="muted small">Your matches before it are played for you; it stops on this day, with your match on it left to play. It stops early for anything that needs you.</span>
               </div>
@@ -326,7 +330,58 @@ function windowsAround(year: number) {
 })
 export class CalendarPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open the day · LT / RT Month';
+  protected override readonly hints = 'A Open the match · X Simulate until this day · Y Today · ✥ Days · LT / RT Month';
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hasSecondary = true;
+
+  /** Y: back to today, the focus with it. */
+  protected override secondary() {
+    this.goToday();
+    this.focusSelected();
+  }
+
+  /** X: run on to the focused day, after saying what it will play for you. */
+  protected override primary() {
+    const iso = this.selected();
+    if (iso && this.canRunTo(iso)) void this.runTo(iso);
+  }
+
+  /** A on a day: its first match of yours, played or to come. */
+  protected openDay(c: { matches: Fixture[] }) {
+    const m = c.matches.find(f => f.id > 0 || f.id < -2_000_000_000);
+    if (m) this.openMatch(m);
+  }
+
+  /**
+   * Running on is not undone, so it asks first: how far, your matches on the way that are played
+   * for you, and the one it stops on, left for you to play.
+   */
+  protected async runTo(iso: string) {
+    if (this.state.busy() || !this.canRunTo(iso)) return;
+    const t = this.today();
+    const on = this.toPlay().filter(f => f.date > t && f.date < iso);
+    const stop = this.toPlay().find(f => f.date === iso);
+    const days = Math.round((Date.parse(iso) - Date.parse(t)) / 86_400_000);
+    const what = (f: Fixture) => `${this.short(f.date)} ${this.opponent(f)} (${this.home(f) ? 'home' : 'away'})`;
+    const text = [
+      `${days} day${days === 1 ? '' : 's'}.`,
+      on.length ? `Played for you on the way: ${on.map(what).join(', ')}.` : 'None of your matches is on the way.',
+      stop ? `It stops on the day, with ${this.opponent(stop)} left for you to play.` : '',
+      'It stops early for anything that needs you.',
+    ].filter(x => x).join(' ');
+    const label = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (await confirm(this.dialog, { title: `Simulate until ${label}?`, text, confirm: 'Simulate', cancel: 'Not now' })) {
+      await this.state.simulateTo(iso);
+    }
+  }
+
+  private short(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+  }
+
+  private focusSelected(take = true) {
+    requestAnimationFrame(() => padFocus([`.grid [data-day="${this.selected()}"]`, '.grid .day:not(.out)'], { take }));
+  }
   protected readonly weekdays = WEEKDAYS;
   protected readonly day = day;
   protected readonly score = score;
@@ -570,6 +625,7 @@ export class CalendarPage extends CareerPage {
     if (!this.opened) {
       this.opened = true;
       this.goToday();
+      this.focusSelected(false);
     }
   }
 
@@ -593,6 +649,7 @@ export class CalendarPage extends CareerPage {
     this.month.set(new Date(m.getFullYear(), m.getMonth() + n, 1));
     const first = this.cells().find(c => c.inMonth && c.matches.length) ?? this.cells().find(c => c.inMonth);
     if (first) this.selected.set(first.iso);
+    this.focusSelected();
   }
 
   /** LT / RT step through the months. */

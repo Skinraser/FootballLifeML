@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { HonourEntry, HonourRow, TrophiesView, TrophyView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { padFocus, sectionStep } from '../shared/pad-list';
 import { PageHead } from '../shared/page-head';
 import { openCareerDialog } from '../shared/dialogs';
 import { SeasonDetailData, SeasonDetailDialog } from '../shared/season-detail-dialog';
@@ -79,11 +80,11 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
 
           <!-- the cabinet, confederation by confederation and country by country: what you have won,
                and, with the tick, every trophy there is still to win -->
-          <section class="panel">
+          <section class="panel" tabindex="0" data-read>
             <div class="cab-head">
               <span class="label">Trophy cabinet</span>
-              <label class="tick"><input type="checkbox" [checked]="showAll()" (change)="setShowAll($any($event.target).checked)" />
-                Show trophies not yet won</label>
+              <label class="tick"><input type="checkbox" tabindex="-1" [checked]="showAll()" (change)="setShowAll($any($event.target).checked)" />
+                Show trophies not yet won (Y)</label>
             </div>
             @for (g of shelves(); track g.confederation) {
               <details class="conf" open>
@@ -263,6 +264,18 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
 })
 export class TrophiesPage extends CareerPage {
   protected readonly t = signal<TrophiesView | null>(null);
+  protected override readonly hints = 'A Open the season · ✥ Seasons · LT / RT Sections · Y Trophies not yet won';
+  protected override readonly hasSecondary = true;
+
+  /** Y: the cabinet with every trophy still to win, or only what was won. */
+  protected override secondary() {
+    this.setShowAll(!this.showAll());
+  }
+
+  /** LT / RT: the totals, the cabinet, the season-by-season grid. */
+  protected override tabStep(step: number) {
+    return sectionStep('.trophies .scroll-all > *', step);
+  }
 
   private readonly dialog = inject(MatDialog);
 
@@ -414,5 +427,6 @@ export class TrophiesPage extends CareerPage {
 
   protected async load() {
     this.t.set(await this.api.trophies());
+    padFocus(['.grid-panel button.c', '.trophies [data-read]']);
   }
 }

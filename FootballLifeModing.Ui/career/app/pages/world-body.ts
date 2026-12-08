@@ -7,6 +7,10 @@ import { ContMatch, ContStage, CupRound, NationRankRow, WorldCompetition } from 
 import { BracketRound, BracketTie, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
+import { MatDialog } from '@angular/material/dialog';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { ListPickData, ListPickDialog } from '../shared/list-pick-dialog';
+import { listKey, padFocus } from '../shared/pad-list';
 import { TeamLink } from '../shared/team-link';
 
 /** What UEFA calls each way through its qualifying rounds. */
@@ -53,11 +57,12 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
           <div class="rank"><div class="k tiny">Competitions</div><div class="n val">{{ comps().length }}</div></div>
         </section>
 
-        <section class="panel runs">
+        <section class="panel runs" data-pad-list>
           <div class="head-row"><span class="k">Club competitions</span><span class="muted">{{ clubComps().length }}</span></div>
           <div class="tiers">
             @for (c of clubComps(); track c.id) {
-              <button class="tier" [class.on]="picked() === c.id" [attr.aria-pressed]="picked() === c.id" (click)="pick(c.id)">
+              <button class="tier" data-pad-row [attr.data-pick]="c.id" (keydown)="listKey($event)" (focus)="pickOnFocus(c.id)"
+                      [class.on]="picked() === c.id" [attr.aria-pressed]="picked() === c.id" (click)="pick(c.id)">
                 <fl-crest [kind]="c.badgeKind" [id]="c.badgeId" [name]="c.name" style="--crest-size: 26px" />
                 <span class="what"><b>{{ c.name }}</b><small>{{ where(c) }}</small></span>
                 <span class="n state" [class]="'n state ' + c.state"></span>
@@ -69,7 +74,8 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
             <div class="head-row gap"><span class="k">National teams</span><span class="muted">{{ nationComps().length }}</span></div>
             <div class="tiers">
               @for (c of nationComps(); track c.id) {
-                <button class="tier" [class.on]="picked() === c.id" [attr.aria-pressed]="picked() === c.id" (click)="pick(c.id)">
+                <button class="tier" data-pad-row [attr.data-pick]="c.id" (keydown)="listKey($event)" (focus)="pickOnFocus(c.id)"
+                      [class.on]="picked() === c.id" [attr.aria-pressed]="picked() === c.id" (click)="pick(c.id)">
                   <fl-crest [kind]="c.badgeKind" [id]="c.badgeId" [name]="c.name" style="--crest-size: 26px" />
                   <span class="what"><b>{{ c.name }}</b><small>{{ where(c) }}</small></span>
                   <span class="n state" [class]="'n state ' + c.state"></span>
@@ -93,13 +99,13 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
           <span class="spacer"></span>
           <div class="segs" role="tablist" aria-label="View">
             @for (v of views(); track v) {
-              <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
+              <button class="seg" role="tab" tabindex="-1" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
             }
           </div>
           <div class="picks">
             @if (editions().length) {
-              <label class="pick">Edition
-                <select class="filter" [value]="year() ?? ''" (change)="pickYear($any($event.target).value)"
+              <label class="pick">Edition (View)
+                <select class="filter" tabindex="-1" [value]="year() ?? ''" (change)="pickYear($any($event.target).value)"
                         [disabled]="editions().length === 1" aria-label="Which edition">
                   @for (e of editions(); track e.year) {
                     <option [value]="e.year" [selected]="e.year === year()">{{ e.label }}</option>
@@ -108,8 +114,8 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
               </label>
             }
             @if (countries().length > 1) {
-              <label class="pick">Country
-                <select class="filter" [value]="country() ?? ''" (change)="pickCountry($any($event.target).value)"
+              <label class="pick">Country (Y)
+                <select class="filter" tabindex="-1" [value]="country() ?? ''" (change)="pickCountry($any($event.target).value)"
                         aria-label="Clubs from one country">
                   <option value="">every country</option>
                   @for (c of countries(); track c.nationId) {
@@ -170,7 +176,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
               <div class="segs rounds" role="tablist" aria-label="Stage">
                 @for (r of phases(); track r.id) {
                   <button class="seg" role="tab" [class.on]="shownPhase()?.id === r.id" [attr.aria-selected]="shownPhase()?.id === r.id"
-                          (click)="phase.set(r.id)">{{ r.name }}</button>
+                          (focus)="phase.set(r.id)" (click)="phase.set(r.id)">{{ r.name }}</button>
                 }
               </div>
             }
@@ -399,7 +405,43 @@ export class WorldBodyPage extends CareerPage {
   /** ?competition=uefa/ucl — which of its competitions to open on. */
   readonly competition = input<string | undefined>();
 
-  protected override readonly hints = 'A Open · B World';
+  protected override readonly hints = 'A Open · ▲ ▼ Competitions · ◀ ▶ Stage · LT / RT View · Y Country · View Edition · B World';
+  protected readonly listKey = listKey;
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hasThird = true;
+
+  /** LT / RT: Tables, Results, Countries. */
+  protected override tabStep(step: number) {
+    const views = this.views();
+    if (views.length < 2) return false;
+    const i = Math.max(0, views.indexOf(this.viewOf()));
+    this.view.set(views[(i + step + views.length) % views.length]);
+    return true;
+  }
+
+  /** The list on the left is the pad's: the middle follows the competition the focus is on. */
+  protected pickOnFocus(id: string) {
+    if (id !== this.picked()) void this.pick(id);
+  }
+
+  private async choose<T>(data: ListPickData<T>): Promise<T[] | undefined> {
+    const ref = openCareerDialog<ListPickDialog<T>, ListPickData<T>, T[] | undefined>(this.dialog, ListPickDialog, data,
+      { width: 'min(760px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    padFocus([`.runs [data-pick="${this.picked()}"]`, '.runs [data-pad-row]'], { take: true });
+    return r;
+  }
+
+  /** View: which edition, from a popup list. */
+  protected override async third() {
+    const list = this.editions();
+    if (list.length < 2) return;
+    const r = await this.choose<number>({ title: 'Edition', sub: this.current()?.name, multi: false, anyLabel: 'The latest',
+      picked: this.year() !== null ? [this.year()!] : [], options: list.map(e => ({ key: e.year, label: e.label })) });
+    if (r === undefined) return;
+    const year = r[0] ?? list[0]?.year;
+    if (year !== undefined && year !== this.year()) await this.pickYear(String(year));
+  }
 
   protected readonly comps = signal<WorldCompetition[]>([]);
   protected readonly picked = signal('');
@@ -814,6 +856,7 @@ export class WorldBodyPage extends CareerPage {
     const asked = this.competition() || this.picked();
     const open = this.comps().find(c => c.id === asked) ?? this.clubComps()[0] ?? this.comps()[0];
     if (open) await this.pick(open.id);
+    padFocus([`.runs [data-pick="${this.picked()}"]`, '.runs [data-pad-row]']);
   }
 
   /** Reads whichever competition was picked: its stages, its countries and who won it. */
@@ -833,6 +876,7 @@ export class WorldBodyPage extends CareerPage {
     await this.notify.guard(async () => {
       if (comp && (comp.kind === 'cup' || comp.kind === 'super_cup')) {
         const cup = await this.api.worldCup(id, of);
+        if (this.picked() !== id) return;
         this.rounds.set(cup?.rounds ?? []);
         this.winner.set(cup?.winner ?? null);
         this.countries.set([]);
@@ -841,6 +885,7 @@ export class WorldBodyPage extends CareerPage {
         return;
       }
       const cont = await this.api.worldContinental(id, of);
+      if (this.picked() !== id) return;
       this.stages.set(cont?.stages ?? []);
       this.countries.set(cont?.countries ?? []);
       if (!this.countries().some(c => c.nationId === this.country())) this.country.set(null);
@@ -863,8 +908,13 @@ export class WorldBodyPage extends CareerPage {
     if (c) void this.pick(c.id);
   }
 
-  protected override secondary() {
-    this.back();
+  /** Y: the clubs of one country, from a popup list; with one country only, back to the world. */
+  protected override async secondary() {
+    const list = this.countries();
+    if (list.length < 2) { this.back(); return; }
+    const r = await this.choose<number>({ title: 'Clubs from one country', sub: this.current()?.name, multi: false, anyLabel: 'Every country',
+      picked: this.country() !== null ? [this.country()!] : [], options: list.map(c => ({ key: c.nationId, label: `${c.name} (${c.clubs.length})` })) });
+    if (r !== undefined) this.country.set(r[0] ?? null);
   }
 
   protected back() {

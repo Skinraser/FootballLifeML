@@ -13,6 +13,7 @@ import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionO
 type Row<T> = T & { key: number };
 import { CareerPage } from '../shared/career-page';
 import { TeamLink } from '../shared/team-link';
+import { listKey, padFocus } from '../shared/pad-list';
 
 /** 2026-11-04 → 4 Nov 2026: the lists carry two dates a row, so they leave the weekday out. */
 function shortDay(iso: string | null | undefined): string {
@@ -48,7 +49,7 @@ const KINDS: Record<string, string> = {
           <span class="spacer"></span>
           <div class="segs" role="group" aria-label="World view">
             @for (t of tabs; track t; let i = $index) {
-              <button class="seg" [class.on]="tab() === i" [attr.aria-pressed]="tab() === i" (click)="selectTab(i)">{{ t }}</button>
+              <button class="seg" tabindex="-1" [class.on]="tab() === i" [attr.aria-pressed]="tab() === i" (click)="selectTab(i)">{{ t }}</button>
             }
           </div>
         </div>
@@ -114,7 +115,7 @@ const KINDS: Record<string, string> = {
           <div class="list-bar">
             <div class="segs small">
               @for (r of regions; track r.id) {
-                <button class="seg" [class.on]="region() === r.id" (click)="region.set(r.id)">{{ r.k }}</button>
+                <button class="seg" tabindex="-1" [class.on]="region() === r.id" (click)="region.set(r.id)">{{ r.k }}</button>
               }
             </div>
             <input class="search wide" type="search" placeholder="Country or league" [value]="query()"
@@ -123,9 +124,10 @@ const KINDS: Record<string, string> = {
             <span class="muted">{{ leagueRows().length }} leagues · strongest first</span>
           </div>
           <div class="table-head"><span>Country</span><span>League</span><span class="c">Tier</span><span class="c">Clubs</span><span>Scouted</span><span>Leader</span><span></span></div>
-          <div class="rows">
+          <div class="rows" data-pad-list>
             @for (r of leagueRows(); track r.id) {
-              <div class="lrow" [class.mine]="r.yours">
+              <div class="lrow" [class.mine]="r.yours" tabindex="0" data-pad-row (keydown)="listKey($event)"
+                   (keydown.enter)="openLeague(r); $event.preventDefault()">
                 <span class="country">
                   @if (r.nationId) { <fl-crest kind="nations" [id]="r.nationId" [name]="r.country" style="--crest-size: 17px" /> }
                   <b>{{ r.country }}</b>
@@ -152,9 +154,10 @@ const KINDS: Record<string, string> = {
 
         @if (tab() === COUNTRIES) {
           <div class="country-split">
-            <div class="country-list">
+            <div class="country-list" data-pad-list>
               @for (c of countryList(); track c.id) {
-                <button class="crow" [class.on]="c.id === selCountry()?.id" (click)="sel.set(c.code || c.id)">
+                <button class="crow" data-pad-row [class.on]="c.id === selCountry()?.id" (keydown)="listKey($event)" (focus)="sel.set(c.code || c.id)"
+                        (keydown.enter)="openCountry(c.id); $event.preventDefault()" (click)="sel.set(c.code || c.id)">
                   @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 22px" /> }
                   <span class="who"><b>{{ c.name }}</b><small>{{ c.top }}</small></span>
                   <span class="count">{{ c.leagues.length }}</span>
@@ -193,9 +196,9 @@ const KINDS: Record<string, string> = {
         @if (tab() === BODIES) {
           <div class="filter-bar bodies">
             <div class="segments">
-              <button [class.on]="body() === ''" (click)="body.set('')">All<small>{{ nationCount() }}</small></button>
+              <button tabindex="-1" [class.on]="body() === ''" (click)="body.set('')">All<small>{{ nationCount() }}</small></button>
               @for (b of nationBodies(); track b.id) {
-                <button [class.on]="body() === b.id" (click)="body.set(b.id)">{{ b.name }}<small>{{ b.count }}</small></button>
+                <button tabindex="-1" [class.on]="body() === b.id" (click)="body.set(b.id)">{{ b.name }}<small>{{ b.count }}</small></button>
               }
             </div>
             <span class="spacer"></span>
@@ -232,9 +235,9 @@ const KINDS: Record<string, string> = {
         @if (tab() === RANKINGS) {
           <div class="list-bar">
             @for (r of rankings(); track key(r)) {
-              <button class="seg" [class.on]="!fifaOn() && shownRanking() === r" (click)="pickRanking(r)">{{ r.bodyName }}{{ r.region ? ' ' + r.region : '' }}</button>
+              <button class="seg" tabindex="-1" [class.on]="!fifaOn() && shownRanking() === r" (click)="pickRanking(r)">{{ r.bodyName }}{{ r.region ? ' ' + r.region : '' }}</button>
             }
-            <button class="seg" [class.on]="fifaOn()" (click)="pickFifa()">FIFA world ranking</button>
+            <button class="seg" tabindex="-1" [class.on]="fifaOn()" (click)="pickFifa()">FIFA world ranking</button>
           </div>
           @if (fifaOn()) {
             <div class="list-bar">
@@ -428,6 +431,7 @@ const KINDS: Record<string, string> = {
     .table-head .c, .lrow .c { text-align: center; }
     .rows { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
     .lrow { min-height: 42px; border-radius: 9px; font-size: 13px; }
+    .lrow:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: rgba(245, 184, 61, .08); }
     .lrow:nth-child(even) { background: rgba(255, 255, 255, .018); }
     .lrow.mine { background: var(--accent-soft); }
     .lrow .country, .lrow .leader { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -872,7 +876,34 @@ export class WorldPage extends CareerPage {
   protected openScouting() {
     void this.router.navigate(['/scouting']);
   }
-  protected override readonly hints = 'A Open';
+  protected override readonly hints = 'A Open · ▲ ▼ List · LT / RT View · View Region, confederation or ranking';
+  protected readonly listKey = listKey;
+  protected override readonly hasThird = true;
+
+  /** View: the tab's own filter, one step on: the region, the confederation or the ranking. */
+  protected override third() {
+    const t = this.tab();
+    if (t === this.LEAGUES) {
+      const i = this.regions.findIndex(r => r.id === this.region());
+      this.region.set(this.regions[(i + 1) % this.regions.length].id);
+    } else if (t === this.BODIES) {
+      const ids = ['', ...this.nationBodies().map(b => b.id)];
+      this.body.set(ids[(ids.indexOf(this.body()) + 1) % ids.length]);
+    } else if (t === this.RANKINGS) {
+      const all = this.rankings();
+      const at = this.fifaOn() ? all.length : all.findIndex(r => r === this.shownRanking());
+      const next = (at + 1) % (all.length + 1);
+      if (next === all.length) void this.pickFifa(); else this.pickRanking(all[next]);
+    } else return;
+    this.focusTab();
+  }
+
+  /** The tab's list takes the focus when the tab or its filter changes. */
+  private focusTab() {
+    requestAnimationFrame(() => padFocus([
+      '.rows [data-pad-row]', '.country-list [data-pad-row]', '.countries .comp', '.map-card [data-list] [tabindex="0"]', '.map-card .pin',
+    ], { take: true }));
+  }
   protected readonly day = day;
 
   private readonly all = signal<Row<WorldCompetition>[]>([]);
@@ -1033,6 +1064,7 @@ export class WorldPage extends CareerPage {
   protected override selectTab(i: number) {
     super.selectTab(i);
     this.picked.set(null);
+    this.focusTab();
     if (i === this.RANKINGS && this.rankings().length === 0) void this.load();
   }
 

@@ -1,9 +1,13 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { day, money } from '../core/format';
 import { ClubView, Message } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { ClubHero, confidenceColour } from '../shared/club-hero';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { ObjectiveData, ObjectiveDialog } from '../shared/objective-dialog';
+import { padFocus, sectionStep } from '../shared/pad-list';
 
 /** The board: what it asked of you, how far each ask has got, and what it has written to you. */
 @Component({
@@ -27,11 +31,11 @@ import { ClubHero, confidenceColour } from '../shared/club-hero';
               </div>
               <div class="asks-list">
                 @for (o of objectiveCards(); track o.id) {
-                  <div class="ask-card">
+                  <button type="button" class="ask-card" data-pad-row [attr.data-obj]="o.id" (click)="why(o.id)">
                     <div class="line"><b>{{ o.title }}</b><span class="pri" [style.background]="o.priorityBg" [style.color]="o.priorityFg">{{ o.priority }}</span></div>
                     <div class="line sub"><span class="muted">{{ o.detail }}</span><span [style.color]="o.colour">{{ o.status }}</span></div>
                     <div class="bar"><i [style.width.%]="o.progress" [style.background]="o.colour"></i></div>
-                  </div>
+                  </button>
                 }
                 @if (objectiveCards().length === 0) { <p class="empty-state">The board has asked for nothing yet.</p> }
               </div>
@@ -107,7 +111,9 @@ import { ClubHero, confidenceColour } from '../shared/club-hero';
     .board-row .muted { color: var(--faint); font-size: 12px; }
 
     .asks-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-    .ask-card { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .ask-card { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
+      display: block; width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+    .ask-card:hover, .ask-card:focus-visible { border-color: var(--accent); background: rgba(245, 184, 61, .07); outline: none; }
     .ask-card .line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .ask-card .line b { font-weight: 600; font-size: 14px; }
     .ask-card .line.sub { margin-top: 6px; font-size: 12px; }
@@ -153,7 +159,24 @@ import { ClubHero, confidenceColour } from '../shared/club-hero';
   `,
 })
 export class ClubPage extends CareerPage {
-  protected override readonly hints = '';
+  protected override readonly hints = 'A Why they asked · ✥ Objectives · LT / RT Sections';
+  private readonly dialog = inject(MatDialog);
+
+  /** A on an objective: the board's words for it in full, in a popup. */
+  protected async why(id: number) {
+    const list = this.asked();
+    const at = list.findIndex(o => o.id === id);
+    if (at < 0) return;
+    const ref = openCareerDialog<ObjectiveDialog, ObjectiveData, void>(this.dialog, ObjectiveDialog,
+      { objectives: list, at, season: this.season() }, { width: 'min(760px, 92vw)', autoFocus: '[data-close]' });
+    await firstValue(ref.afterClosed());
+    padFocus(`.asks-list [data-obj="${id}"]`, { take: true });
+  }
+
+  /** LT / RT: the objectives and the letters, then what the board asked for in full. */
+  protected override tabStep(step: number) {
+    return sectionStep('.board-screen fl-club-hero, .board-screen .board-row, .board-screen .objectives', step);
+  }
   protected readonly club = signal<ClubView | null>(null);
   protected readonly inbox = signal<Message[]>([]);
   protected readonly money = money;
@@ -203,5 +226,6 @@ export class ClubPage extends CareerPage {
     const [club, inbox] = await Promise.all([this.api.club(), this.api.inbox()]);
     this.club.set(club);
     this.inbox.set(inbox);
+    padFocus('.asks-list [data-pad-row]');
   }
 }

@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
@@ -14,6 +15,9 @@ import { CareerPage } from '../shared/career-page';
 import { Standings } from '../shared/standings';
 import { AwardBoard } from '../shared/award-board';
 import { TeamLink } from '../shared/team-link';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { ListPickData, ListPickDialog } from '../shared/list-pick-dialog';
+import { listKey, padFocus } from '../shared/pad-list';
 
 /** The parts of a division's season, in the order they read. */
 const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
@@ -47,11 +51,11 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
           }
         </section>
 
-        <section class="panel pyramid">
+        <section class="panel pyramid" data-pad-list>
           <div class="head-row"><span class="k">League pyramid</span><span class="muted">{{ label(season()) }}</span></div>
           <div class="tiers">
             @for (d of pyramid(); track d.competitionId) {
-              <button class="tier" [class.on]="picked() === d.leagueId" [style.width.%]="100 - (d.level - 1) * 7"
+              <button class="tier" data-pad-row [attr.data-pick]="d.leagueId" (keydown)="listKey($event)" (focus)="pickOnFocus(d.leagueId)" [class.on]="picked() === d.leagueId" [style.width.%]="100 - (d.level - 1) * 7"
                       [attr.aria-pressed]="picked() === d.leagueId" (click)="pick(d.leagueId)">
                 <span class="n lvl" [style.color]="tierColour(d.level)">{{ d.level }}</span>
                 <span class="what"><b>{{ d.name }}</b><small>{{ subOf(d) }}</small></span>
@@ -62,7 +66,7 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
           @if (cups().length) {
             <div class="cups">
               @for (c of cups(); track c.id) {
-                <button class="cup" [class.on]="picked() === c.id" (click)="pick(c.id)">
+                <button class="cup" data-pad-row [attr.data-pick]="c.id" (keydown)="listKey($event)" (focus)="pickOnFocus(c.id)" [class.on]="picked() === c.id" (click)="pick(c.id)">
                   <span class="k tiny">{{ c.kind === 'super_cup' ? 'Super cup' : c.kind === 'playoff' ? 'Play-off' : 'Cup' }}</span>
                   <b>{{ c.name }}</b>
                   <small>{{ c.stage ?? c.nextStage ?? 'not under way' }}@if (c.nextDate) { <span> · {{ shortDay(c.nextDate) }}</span> }</small>
@@ -83,14 +87,14 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
           @if (views().length > 1) {
             <div class="segs" role="tablist" aria-label="View">
               @for (v of views(); track v) {
-                <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
+                <button class="seg" role="tab" tabindex="-1" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
               }
             </div>
           }
           @if (seasons().length > 1) {
             <div class="segs seasons">
               @for (y of seasons(); track y.year) {
-                <button class="seg" [class.on]="y.year === season()" (click)="pickSeason(y.year)">{{ y.label }}</button>
+                <button class="seg" tabindex="-1" [class.on]="y.year === season()" (click)="pickSeason(y.year)">{{ y.label }}</button>
               }
             </div>
           }
@@ -344,7 +348,40 @@ export class WorldCountryPage extends CareerPage {
   /** ?competition=ukr-1 — which of its competitions to open on; its top division otherwise. */
   readonly competition = input<string | undefined>();
 
-  protected override readonly hints = 'A Open · B World';
+  protected override readonly hints = 'A Open · ▲ ▼ Competitions · ▶ Into the table · LT / RT View · View Season · B World';
+  protected readonly listKey = listKey;
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hasThird = true;
+
+  /** LT / RT: the picked competition's views (Table, Results, Statistics, Awards or Bracket). */
+  protected override tabStep(step: number) {
+    const views = this.views();
+    if (views.length < 2) return false;
+    const i = Math.max(0, views.indexOf(this.viewOf()));
+    this.view.set(views[(i + step + views.length) % views.length]);
+    if (this.view() === 'Results') requestAnimationFrame(() => document.querySelector('.rounds .round.now')?.scrollIntoView({ block: 'start' }));
+    return true;
+  }
+
+  /** View: which season, from a popup list. */
+  protected override async third() {
+    const years = this.seasons();
+    if (years.length < 2) return;
+    const ref = openCareerDialog<ListPickDialog<number>, ListPickData<number>, number[] | undefined>(this.dialog, ListPickDialog, {
+      title: 'Season', sub: this.name(), multi: false, picked: this.season() !== null ? [this.season()!] : [],
+      options: years.map(y => ({ key: y.year, label: y.label })), anyLabel: 'This season',
+    }, { width: 'min(640px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    if (r === undefined) return;
+    const year = r[0] ?? this.country()?.season ?? null;
+    if (year !== null && year !== this.season()) await this.pickSeason(year);
+    padFocus([`.pyramid [data-pick="${this.picked()}"]`, '.pyramid [data-pad-row]'], { take: true });
+  }
+
+  /** The pyramid and the cups are the pad's list: the middle follows the one the focus is on. */
+  protected pickOnFocus(id: string) {
+    if (id !== this.picked()) void this.pick(id);
+  }
   protected readonly day = day;
 
   protected readonly country = signal<CountrySeason | null>(null);
@@ -518,6 +555,7 @@ export class WorldCountryPage extends CareerPage {
     } else {
       await this.pick(this.picked());
     }
+    padFocus([`.pyramid [data-pick="${this.picked()}"]`, '.pyramid [data-pad-row]']);
   }
 
   /**
@@ -553,16 +591,19 @@ export class WorldCountryPage extends CareerPage {
     await this.notify.guard(async () => {
       if (isLeague) {
         const view = await this.api.worldTable(id, undefined, this.season() ?? undefined);
+        // the focus walked on while this was on its way: the later pick draws the middle
+        if (this.picked() !== id) return;
         this.table.set(view.table);
         this.marks.set(view.places ?? []);
         this.tournaments.set(view.league?.tournaments ?? []);
         // the rounds are read beside the table rather than only when the tab is opened: it is one
         // call, and the tab is then there to be switched to without a wait
         void this.api.worldLeagueFixtures(id, undefined, this.season() ?? undefined)
-          .then(f => this.fixtures.set(f.fixtures)).catch(() => undefined);
+          .then(f => { if (this.picked() === id) this.fixtures.set(f.fixtures); }).catch(() => undefined);
         return;
       }
       const cup = await this.api.worldCup(id, this.season() ?? undefined);
+      if (this.picked() !== id) return;
       this.bracketRounds.set(cupBracket(cup?.rounds ?? [], this.state.info()?.clubId ?? null));
     });
     void this.readYours();

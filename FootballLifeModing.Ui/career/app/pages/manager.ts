@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { day, ordinal, outcome, score } from '../core/format';
 import { Fixture, ManagerView, TrophiesView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { padFocus, sectionStep } from '../shared/pad-list';
 
 /** The five steps a reputation climbs, and where each begins. */
 const STANDING = [
@@ -22,7 +23,7 @@ const STANDING = [
           <!-- who you are, as the canvas lays the career out: you, your record, your cabinet -->
           <div class="mgr-row">
             <div class="mgr-col">
-              <section class="panel profile">
+              <section tabindex="0" data-read class="panel profile">
                 <div class="ring" role="img" [attr.aria-label]="'Reputation ' + m.reputation + ' of 100'"
                      [style.background]="'conic-gradient(var(--accent) 0 ' + m.reputation + '%, rgba(255,255,255,.07) ' + m.reputation + '%)'">
                   <span class="plate">{{ initials(m.name) }}</span>
@@ -41,7 +42,7 @@ const STANDING = [
                 </div>
               </section>
 
-              <section class="panel grow">
+              <section tabindex="0" data-read class="panel grow">
                 <span class="label">What your reputation is made of</span>
                 <div class="moves">
                   @for (r of (m.history ?? []).slice(0, 8); track r.day + r.reason) {
@@ -60,7 +61,7 @@ const STANDING = [
             </div>
 
             <div class="mgr-col">
-              <section class="panel">
+              <section tabindex="0" data-read class="panel">
                 <span class="label">Career record</span>
                 <div class="six">
                   <div class="tile"><span class="label">Games</span><b class="n">{{ m.played }}</b></div>
@@ -82,7 +83,7 @@ const STANDING = [
                 </div>
               </section>
 
-              <section class="panel grow">
+              <section tabindex="0" data-read class="panel grow">
                 <span class="label">Career path</span>
                 <div class="path">
                   @for (p of path(m); track p.key) {
@@ -102,7 +103,7 @@ const STANDING = [
             </div>
 
             <div class="mgr-col">
-              <section class="panel">
+              <section tabindex="0" data-read class="panel">
                 <div class="cab-head"><span class="label">Trophy cabinet</span><a routerLink="/manager/trophies">All trophies →</a></div>
                 <div class="cabinet">
                   @for (t of cabinet(m); track t.key) {
@@ -120,7 +121,7 @@ const STANDING = [
                 </div>
               </section>
 
-              <section class="panel">
+              <section tabindex="0" data-read class="panel">
                 <span class="label">Your job{{ m.managing ? ' · ' + m.club : '' }}</span>
                 <div class="two-tiles">
                   <div class="tile"><span class="label">In the job since</span><b class="n">{{ m.managing ? dayMonth(m.since) : '—' }}</b></div>
@@ -131,7 +132,7 @@ const STANDING = [
                   : 'Nobody has you under contract. Apply from the Jobs screen.' }}</p>
               </section>
 
-              <section class="panel grow">
+              <section tabindex="0" data-read class="panel grow">
                 <span class="label">Seasons behind you</span>
                 <div class="seasons">
                   @for (s of [...m.seasons].reverse(); track s.season + s.club) {
@@ -178,7 +179,7 @@ const STANDING = [
             </article>
 
             <div class="stack">
-              <section class="panel rule-loss end">
+              <section tabindex="0" data-read class="panel rule-loss end">
                 <div class="panel-head"><h2 class="title">End career</h2></div>
                 <p class="muted">Retire {{ m.name }}. This save is closed for good. The world keeps the transfers you made, and a
                   snapshot of the database is taken first. Other saves are not affected.</p>
@@ -333,7 +334,18 @@ const STANDING = [
 })
 export class ManagerPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = '';
+  protected override readonly hints = '✥ Panels · LT / RT Sections · Y All trophies';
+  protected override readonly hasSecondary = true;
+
+  /** Y: the whole trophy cabinet, season by season. */
+  protected override secondary() {
+    void this.router.navigate(['/manager/trophies']);
+  }
+
+  /** LT / RT: the profile, the record, the path, the cabinet, the job, the seasons behind you. */
+  protected override tabStep(step: number) {
+    return sectionStep('.manager section.panel', step);
+  }
   protected readonly m = signal<ManagerView | null>(null);
 
   /** A share of the whole, rounded, for the win–draw–loss bar. */
@@ -439,6 +451,7 @@ export class ManagerPage extends CareerPage {
     this.honours.set(honours);
     // `all` widens the answer to the whole competition, so the diary picks its own club back out
     this.played.set(club === null ? fixtures : fixtures.filter(f => f.homeId === club || f.awayId === club));
+    padFocus('.manager [data-read]');
   }
 
   protected async end() {

@@ -45,3 +45,33 @@ export function padFocus(selector: string | string[], opts: { take?: boolean; ro
   };
   go();
 }
+
+/**
+ * LT / RT on a screen that is read top to bottom (Board, Finances, Manager, Trophies): the
+ * previous or next of its sections, scrolled to the top, with the focus moved onto its first
+ * control when it has one, so the D-pad carries on from there.
+ */
+export function sectionStep(selector: string, step: number): boolean {
+  // in the order they are seen, top to bottom, one a row: panels side by side are one stop
+  const all: HTMLElement[] = [];
+  for (const e of Array.from(document.querySelectorAll<HTMLElement>(selector))
+    .filter(x => x.getClientRects().length > 0)
+    .sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top)) {
+    const last = all[all.length - 1];
+    if (!last || Math.abs(e.getBoundingClientRect().top - last.getBoundingClientRect().top) > 8) all.push(e);
+  }
+  if (all.length < 2) return false;
+  let box: HTMLElement | null = all[0].parentElement;
+  while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+  const top = box ? box.getBoundingClientRect().top : 0;
+  let at = 0;
+  all.forEach((e, i) => { if (e.getBoundingClientRect().top - top <= 24) at = i; });
+  const atEnd = !!box && box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+  // at the bottom the last sections never reach the top: going back starts from the last one shown
+  if (atEnd && step < 0) at = all.findIndex(e => e.getBoundingClientRect().top - top > 24) === -1 ? all.length - 1 : all.findIndex(e => e.getBoundingClientRect().top - top > 24);
+  const next = all[Math.max(0, Math.min(all.length - 1, at + step))];
+  next.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const first = next.querySelector<HTMLElement>('[data-pad-row], button:not([tabindex="-1"]), [tabindex="0"]');
+  first?.focus({ preventScroll: true });
+  return true;
+}
