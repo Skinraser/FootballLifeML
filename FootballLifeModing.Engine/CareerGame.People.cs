@@ -356,9 +356,12 @@ public sealed partial class CareerGame
                 // a young man who is not playing is not standing still, he is losing the years he
                 // had to climb in; what he could have reached comes down to meet him (Growth.Wasted)
                 var lost = Growth.Wasted(p.Level, (int)g.Potential, p.Age, minutes);
-                if (lost >= 0.5)
+                var was = g.Potential;
+                if (lost >= 0.5) g.Potential = Math.Max(p.Level, g.Potential - (long)Math.Round(lost));
+                // and nobody could become more than his age still allows (Growth.Reachable)
+                g.Potential = Math.Min(g.Potential, Growth.Reachable((int)g.Potential, p.Level, p.Age));
+                if (g.Potential != was)
                 {
-                    g.Potential = Math.Max(p.Level, g.Potential - (long)Math.Round(lost));
                     _conn.Execute("UPDATE player_growth SET potential = @potential WHERE player_id = @id",
                         new { potential = g.Potential, id = p.Id }, tx);
                 }

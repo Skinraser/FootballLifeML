@@ -96,7 +96,7 @@ export class Pad {
       case 'RT': if (!this.page.actions().tab?.(1)) this.key('PageDown'); break;
       case 'PageUp': this.key('PageUp'); break;
       case 'PageDown': this.key('PageDown'); break;
-      case 'View': this.focus('.sections a.active') || this.focus('.sections a'); break;
+      case 'View': if (this.page.actions().view) this.page.actions().view!(); else this.focus('.sections a.active') || this.focus('.sections a'); break;
     }
   }
 

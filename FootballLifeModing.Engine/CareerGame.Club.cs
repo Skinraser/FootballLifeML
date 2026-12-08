@@ -118,7 +118,7 @@ public sealed partial class CareerGame
         var st = x.State.GetValueOrDefault(p.Id);
         return new SquadRow(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position), p.Age, p.Level, value,
             k?.Wage ?? x.Unwritten(p.Level, p.Age), s.Goals, s.Assists, slot, k?.Ends, k?.Status,
-            x.Yours && hasGrowth ? Growth.Range((int)g.Potential, p.Level, x.Spread) : null, hasGrowth ? p.Level - (int)g.Start : 0,
+            x.Yours && hasGrowth ? Growth.Range(Growth.Reachable((int)g.Potential, p.Level, p.Age), p.Level, x.Spread) : null, hasGrowth ? p.Level - (int)g.Start : 0,
             s.Apps, s.Minutes, s.Rating, s.Yellow, s.Red, (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(x.Today),
             x.Loans.GetValueOrDefault(p.Id));
     }
@@ -142,7 +142,8 @@ public sealed partial class CareerGame
         var slots = lineup.Formation.Slots.Select((s, i) =>
         {
             var p = lineup.Players[i];
-            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : SquadRowOf(p, x, s.Name), p?.LevelAt(s.Position));
+            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : SquadRowOf(p, x, s.Name), p?.LevelAt(s.Position),
+                squad.ToDictionary(m => m.Id, m => m.LevelAt(s.Position)));
         }).ToList();
         var inXi = lineup.Filled.Select(f => f.Player.Id).ToHashSet();
         var bench = squad.Where(p => !inXi.Contains(p.Id)).OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
@@ -273,7 +274,7 @@ public sealed partial class CareerGame
             yours || (seen && known >= Scouting.EnoughForPotential)
                 ? Growth.Range(
                     growth.Potential > 0
-                        ? (int)growth.Potential
+                        ? Growth.Reachable((int)growth.Potential, level, age)
                         : PotentialOf(id, level, age, clubId),
                     level,
                     TrainingRules.PotentialSpread(mine is { } myClub ? StaffAt(myClub) : Coaching.None) + (yours ? 0 : Scouting.Spread(known)))
@@ -292,7 +293,7 @@ public sealed partial class CareerGame
     /// </summary>
     long ValueAsRead(long id, int level, int reckon, int age, long? clubId, int grownPotential)
     {
-        var potential = grownPotential > 0 ? grownPotential : PotentialOf(id, level, age, clubId);
+        var potential = grownPotential > 0 ? Growth.Reachable(grownPotential, level, age) : PotentialOf(id, level, age, clubId);
         return Economy.Value(reckon, age, potential + reckon - level);
     }
 
@@ -589,10 +590,14 @@ public sealed partial class CareerGame
     public ManagerView Manager()
     {
         var c = Require();
-        var seasons = _conn.Rows<(long Season, long CompetitionId, string Club, string Competition, long Position, long Points, long Confidence)>("""
-            SELECT s.season, s.competition_id, cl.name, co.name, s.position, s.points, s.board_confidence FROM career_season s
-            JOIN club cl ON cl.id = s.club_id JOIN competition co ON co.id = s.competition_id ORDER BY s.season DESC
-            """).Select(s => new SeasonRow(LeagueSeasonLabel(s.CompetitionId, (int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points, (int)s.Confidence)).ToList();
+        // a season shared by two clubs has a row for each, the one you left first
+        var seasons = _conn.Rows<(long Season, long CompetitionId, string Club, string Competition, long Position, long Points, long Confidence,
+                string? Left, string? Why, long? Played)>("""
+            SELECT s.season, s.competition_id, cl.name, co.name, s.position, s.points, s.board_confidence, s.left_on, s.why, s.played
+            FROM career_season s JOIN club cl ON cl.id = s.club_id JOIN competition co ON co.id = s.competition_id
+            ORDER BY s.season DESC, coalesce(s.left_on, '9999') DESC
+            """).Select(s => new SeasonRow(LeagueSeasonLabel(s.CompetitionId, (int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points,
+                (int)s.Confidence, s.Left, s.Why, (int?)s.Played)).ToList();
         // a manager's record is his spells', not his clubs': the matches a club played before he
         // came, or after he left, are not his
         var spells = Jobs().Spells;

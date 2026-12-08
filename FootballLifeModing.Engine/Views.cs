@@ -177,7 +177,9 @@ public sealed record PlayerCard(long Id, string Name, string Position, int Age, 
                                 /// <summary>What he is worth as you see him, which is what a screen shows; <see cref="Value"/> is the truth.</summary>
                                 long ValueRead = 0);
 
-public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere);
+/// <param name="Levels">What each man of the squad would be worth in this place, by id: who plays here, best first.</param>
+public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere,
+                              IReadOnlyDictionary<long, int>? Levels = null);
 
 public sealed record FormationView(string Name, IReadOnlyList<SlotView> Slots);
 
@@ -320,7 +322,11 @@ public sealed record BoardView(int Confidence, string Mood, string Expectation, 
 
 public sealed record ClubView(long Id, string Name, string? Nation, string? Competition, FinanceView Finances, BoardView Board, int Squad);
 
-public sealed record SeasonRow(string Season, string Club, string Competition, int Position, int Points, int Confidence);
+/// <param name="Left">The day you left the club during the season, when you did: the row is then where it stood that day, not where it finished.</param>
+/// <param name="Why">Why you left: sacked, resigned, or "left for" the next club.</param>
+/// <param name="Played">The league matches the club had played by the day you left.</param>
+public sealed record SeasonRow(string Season, string Club, string Competition, int Position, int Points, int Confidence,
+                               string? Left = null, string? Why = null, int? Played = null);
 
 /// <param name="Reputation">How big a manager you are, 0-100, on the same scale as a club's.</param>
 /// <param name="Within">Whether the job is within your reach, so you may apply for it.</param>

@@ -10,6 +10,10 @@ export interface PageActions {
   tab?: (step: number) => boolean;
   /** The button hints the page adds to the hint bar. */
   hints?: string;
+  /** View (the pad's small left button): the page's third action, when it has one; otherwise View goes to the sections. */
+  view?: () => void;
+  /** What the hint bar says while a popup of the page's is open, in place of "A Choose · B Close". */
+  dialogHints?: string;
 }
 
 @Injectable({ providedIn: 'root' })

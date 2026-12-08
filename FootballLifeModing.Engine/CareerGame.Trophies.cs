@@ -33,6 +33,7 @@ public sealed partial class CareerGame
         foreach (var s in _conn.Rows<(long Season, long Club, long Competition, string League, long Position, string? Closed, string? Nation, long? Conf)>("""
                      SELECT s.season, s.club_id, s.competition_id, co.name, s.position, s.closed_on, n.name, n.confederation
                      FROM career_season s JOIN competition co ON co.id = s.competition_id LEFT JOIN nation n ON n.id = co.nation_id
+                     WHERE s.left_on IS NULL
                      """))
         {
             var clubs = _conn.ExecuteScalar<long>(

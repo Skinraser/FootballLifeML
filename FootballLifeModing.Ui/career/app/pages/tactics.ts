@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
@@ -34,6 +34,11 @@ const SET_PIECES: [string, string][] = [
  * The side, as the design canvas draws it: what you are playing and who you are playing against
  * down the left, the pitch in the middle, and the instructions, the set-piece takers and the
  * bench down the right. Choose a place, then a player from the bench or another place to swap.
+ *
+ * On a pad (docs/mockups/team-gamepad.html, screens 5–7) the pitch is the one thing that takes the
+ * focus: the D-pad moves between the places the way you press, A on one turns the squad column
+ * into the men for that place, best there first, and A on one of them puts him in. X confirms the
+ * XI, Y opens the plan, View auto-picks, LT / RT switch the phase. Everything else stays on show.
  */
 @Component({
   selector: 'fl-tactics',
@@ -97,11 +102,13 @@ const SET_PIECES: [string, string][] = [
         <!-- ----------------------------------------------------- the pitch -->
         <section class="panel pitch-card">
           <div class="pitch-head">
+            <span class="kb">LT</span>
             <div class="phases" role="group" aria-label="Phase">
               @for (p of phases; track p.id) {
-                <button [class.on]="phase() === p.id" [attr.aria-pressed]="phase() === p.id" (click)="phase.set(p.id)">{{ p.label }}</button>
+                <button tabindex="-1" [class.on]="phase() === p.id" [attr.aria-pressed]="phase() === p.id" (click)="selectTab($index)">{{ p.label }}</button>
               }
             </div>
+            <span class="kb">RT</span>
             <span class="spacer"></span>
             @if (state.side() === 'nation') {
               <!-- a country is measured by the world ranking, not against a league -->
@@ -109,7 +116,7 @@ const SET_PIECES: [string, string][] = [
             } @else {
               <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span>
             }
-            <button class="plan-btn" (click)="plan()">{{ t.formation }} · the plan</button>
+            <button class="plan-btn" tabindex="-1" (click)="plan()"><span class="kb y">Y</span> {{ t.formation }} · the plan</button>
           </div>
 
           <div class="pitch" aria-label="Pitch">
@@ -123,7 +130,8 @@ const SET_PIECES: [string, string][] = [
 
             @for (s of placed(); track s.index) {
               <div class="spot" [style.left.%]="s.x" [style.top.%]="s.y">
-                <button class="disc" [class.on]="slot() === s.index" [class.empty]="!s.player"
+                <button class="disc" [class.on]="slot() === s.index" [class.empty]="!s.player" [attr.data-slot]="s.index"
+                        [attr.tabindex]="slot() === null ? 0 : -1" (keydown)="discKey($event, s.index)" (focus)="here.set(s.index)"
                         [style.background]="ringFor(s)" (click)="pickSlot(s.index)"
                         [attr.aria-label]="s.player ? s.player.name + ', ' + s.position : 'Empty place, ' + s.position">
                   <span class="inner">
@@ -143,12 +151,44 @@ const SET_PIECES: [string, string][] = [
             <span><i style="background: var(--pink)"></i> under 70</span>
             <span class="spacer"></span>
             <span [class.good]="complete()">{{ complete() ? 'Eleven named' : 'Places empty' }}</span>
-            <span>{{ slot() === null ? 'Click a place, then a man on the right' : 'Now choose who goes there' }}</span>
+            <span>{{ slot() === null ? 'A on a place to choose who plays there' : 'Now choose who goes there · B to go back' }}</span>
           </div>
         </section>
 
         <!-- ----------------------------------------------------- the right -->
         <aside class="col squad-col">
+          @if (picking(); as pk) {
+          <section class="panel squad picking">
+            <div class="head">
+              <span class="label hot">Who plays {{ pk.position }}</span>
+              <span class="muted">best there first</span>
+            </div>
+            <div class="squad-list">
+              @for (c of candidates(); track c.id; let ci = $index) {
+                <button class="man cand" [class.out]="c.unavailable" [class.playing]="c.at !== null" [attr.data-cand]="ci"
+                        (keydown)="candKey($event, ci)" (focus)="candOn.set(ci)" (click)="choose(c)">
+                  <span class="pos" [style.color]="lineColour(c.line)">{{ c.position }}</span>
+                  <span class="nm">{{ c.name }}@if (c.at !== null) { <small class="xi"> · XI {{ slotName(c.at) }}</small> }@if (c.unavailable) { <small> · {{ reason(c.unavailable) }}</small> }</span>
+                  <span class="fit"><i [style.width.%]="c.fitness" [style.background]="fitColour(c.fitness)"></i></span>
+                  <span class="ovr n" [class]="band(c.there)" [title]="'Level ' + c.level + ' in his own place'">{{ c.there }}</span>
+                </button>
+              }
+            </div>
+            @if (compare(); as cmp) {
+              <div class="compare">
+                <div class="cmp-head"><span class="k">{{ cmp.now ? 'Against ' + surname(cmp.now.name) : 'The place is empty' }}</span></div>
+                @for (l of cmp.lines; track l.key) {
+                  <div class="cmp-line">
+                    <span class="muted">{{ l.key }}</span>
+                    <b [class.better]="l.better === 1" [class.worse]="l.better === -1">{{ l.them }}</b>
+                    <span class="muted vs">{{ l.now }}</span>
+                  </div>
+                }
+              </div>
+            }
+            <div class="buttons"><span class="muted">A Put him in · B Back to the pitch</span></div>
+          </section>
+          } @else {
           <section class="panel squad">
             <div class="head">
               <span class="label">Your squad</span>
@@ -159,7 +199,7 @@ const SET_PIECES: [string, string][] = [
                 <div class="group">{{ g.key }}</div>
                 @for (p of g.men; track p.id) {
                   <button class="man" [class.out]="p.unavailable" [class.on]="p.at !== null && p.at === slot()"
-                          [class.playing]="p.at !== null" (click)="choose(p)" [disabled]="!!p.unavailable && p.at === null">
+                          [class.playing]="p.at !== null" tabindex="-1" (click)="choose(p)" [disabled]="!!p.unavailable && p.at === null">
                     <span class="pos" [style.color]="lineColour(p.line)">{{ p.position }}</span>
                     <span class="nm">{{ p.name }}@if (p.unavailable) { <small> · {{ reason(p.unavailable) }}</small> }</span>
                     <span class="fit"><i [style.width.%]="p.fitness" [style.background]="fitColour(p.fitness)"></i></span>
@@ -169,10 +209,11 @@ const SET_PIECES: [string, string][] = [
               }
             </div>
             <div class="buttons">
-              <button class="btn-g" (click)="auto()">Auto-pick</button>
-              <button class="btn-p" (click)="confirm()" [disabled]="state.busy()">Confirm XI</button>
+              <button class="btn-g" tabindex="-1" (click)="auto()"><span class="kb">View</span> Auto-pick</button>
+              <button class="btn-p" tabindex="-1" (click)="confirm()" [disabled]="state.busy()"><span class="kb x">X</span> Confirm XI</button>
             </div>
           </section>
+          }
         </aside>
       </div>
     }
@@ -287,6 +328,23 @@ const SET_PIECES: [string, string][] = [
       box-shadow: 0 8px 20px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45); }
     .btn-p:disabled { opacity: .6; cursor: default; }
 
+    .kb { font: 800 10px var(--body-font); padding: 3px 6px; border-radius: 5px; background: var(--fill); color: var(--faint); margin: 0 2px; }
+    .kb.y { background: #f5b83d; color: #1a1300; border-radius: 50%; padding: 2px 6px; }
+    .kb.x { background: rgba(0, 0, 0, .25); color: inherit; border-radius: 50%; padding: 2px 6px; }
+    .label.hot { color: var(--accent); }
+    .spot .disc:focus { outline: 3px solid var(--accent) !important; outline-offset: 3px; box-shadow: 0 0 0 9px rgba(245, 184, 61, .25) !important; }
+    .spot .disc.on { outline: 3px dashed var(--accent); outline-offset: 4px; }
+    .man .xi { color: #6fe6d3; }
+    .man.cand:focus { outline: 2px solid var(--accent) !important; outline-offset: -2px; background: rgba(245, 184, 61, .1); box-shadow: none !important; }
+    .compare { flex: none; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 6px; }
+    .compare .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .cmp-line { display: grid; grid-template-columns: 1fr 60px 60px; gap: 8px; align-items: baseline; font-size: 13px; }
+    .cmp-line b { text-align: right; font: 700 16px var(--heading); }
+    .cmp-line b.better { color: var(--good); } .cmp-line b.worse { color: var(--pink); }
+    .cmp-line .vs { text-align: right; }
+    .ovr.b50 { background: rgba(255, 92, 108, .14); color: var(--pink); }
+
     @media (max-width: 1500px) {
       .tactics { grid-template-columns: 260px minmax(0, 1fr) 300px; }
     }
@@ -294,7 +352,14 @@ const SET_PIECES: [string, string][] = [
 })
 export class TacticsPage extends CareerPage {
   protected readonly reason = reason;
-  protected override readonly hints = 'A Choose · X Best XI';
+  protected override readonly hints = 'A Who plays here · X Confirm XI · Y The plan · View Auto-pick · LT / RT Phase';
+  protected override readonly tabs = PHASES.map(p => p.label);
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  /** The place the pad is on, so the focus comes back to it. */
+  protected readonly here = signal(0);
+  /** The candidate the pad is on, for the comparison under the list. */
+  protected readonly candOn = signal(0);
   protected readonly t = signal<Tactics | null>(null);
   protected readonly slot = signal<number | null>(null);
   protected readonly phase = signal<'ko' | 'in' | 'out'>('ko');
@@ -313,7 +378,7 @@ export class TacticsPage extends CareerPage {
   protected readonly dugout = this.dug.asReadonly();
   protected readonly opponent = this.their.asReadonly();
 
-  protected readonly band = (v: number) => (v >= 76 ? 'b80' : v >= 70 ? 'b70' : 'b60');
+  protected readonly band = (v: number) => (v >= 76 ? 'b80' : v >= 70 ? 'b70' : v >= 60 ? 'b60' : 'b50');
 
   /**
    * The whole squad down the right: the eleven in the order they stand on the pitch, then
@@ -490,6 +555,8 @@ export class TacticsPage extends CareerPage {
     // the team on show: your club's side, or the country's (CareerState.side)
     const t = await this.api.tactics(this.state.side());
     this.t.set(t);
+    if (!document.querySelector('.cdk-overlay-pane') && this.slot() === null
+        && !(document.activeElement as HTMLElement | null)?.closest('fl-tactics')) this.focusSlot(this.here());
     void this.loadScout();
     void this.loadCards();
   }
@@ -550,8 +617,130 @@ export class TacticsPage extends CareerPage {
     void this.loadCards();
   }
 
+  /** X: the XI is right. */
   protected override primary() {
-    void this.auto();
+    if (this.slot() !== null) return;
+    this.confirm();
+  }
+
+  /** Y: the plan. */
+  protected override secondary() {
+    this.plan();
+  }
+
+  /** View: the staff pick the best XI for the shape. */
+  protected override third() {
+    void this.auto().then(() => this.focusSlot(this.here()));
+  }
+
+  /** LT / RT: the phase the pitch shows. */
+  protected override selectTab(i: number) {
+    this.tab.set(i);
+    this.phase.set(PHASES[i].id);
+  }
+
+  // ------------------------------------------------------------------ the pad
+
+  /** The place being filled, while the squad column is the men for it. */
+  protected readonly picking = computed(() => {
+    const i = this.slot();
+    return i === null ? null : this.t()?.slots[i] ?? null;
+  });
+
+  /** Everybody but the man there now, by what he would be worth in the place; the unavailable last. */
+  protected readonly candidates = computed(() => {
+    const s = this.picking();
+    if (!s) return [];
+    const men = this.groups().flatMap(g => g.men).filter(m => m.at !== s.index);
+    const levels = s.levels ?? {};
+    return men
+      .map(m => ({ ...m, there: levels[m.id] ?? m.level }))
+      .sort((a, b) => Number(!!a.unavailable) - Number(!!b.unavailable) || b.there - a.there || b.fitness - a.fitness);
+  });
+
+  /** The man the pad is on against the one in the place now. */
+  protected readonly compare = computed(() => {
+    const s = this.picking();
+    const c = this.candidates()[this.candOn()];
+    if (!s || !c) return null;
+    const now = s.player;
+    const nowThere = s.levelThere ?? now?.level ?? 0;
+    const line = (key: string, them: number, mine: number | null, fmt: (v: number) => string) =>
+      ({ key, them: fmt(them), now: mine === null ? '—' : fmt(mine), better: mine === null ? 1 : Math.sign(them - mine) });
+    return {
+      now,
+      lines: [
+        line('Level there', c.there, now ? nowThere : null, v => String(v)),
+        line('Fitness', c.fitness, now?.fitness ?? null, v => `${v}%`),
+        line('Form', c.form, now?.form ?? null, v => v.toFixed(1)),
+      ],
+    };
+  });
+
+  protected slotName(i: number): string {
+    return this.t()?.slots[i]?.position ?? '';
+  }
+
+  protected discKey(e: KeyboardEvent, i: number) {
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.key === 'Enter') { e.preventDefault(); this.openSlot(i); return; }
+    if (!dir) return;
+    // the pitch keeps the focus: the nearest place the way you pressed, or stay put at the edge
+    e.preventDefault();
+    const spots = this.placed();
+    const from = spots.find(p => p.index === i);
+    if (!from) return;
+    let best: number | null = null, bestScore = Infinity;
+    for (const p of spots) {
+      if (p.index === i) continue;
+      const dx = p.x - from.x, dy = (p.y - from.y) * 0.6;
+      const along = dx * dir[0] + dy * dir[1];
+      if (along <= 1) continue;
+      const side = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
+      const score = along + side * 2;
+      if (score < bestScore) { bestScore = score; best = p.index; }
+    }
+    if (best !== null) this.focusSlot(best);
+  }
+
+  /** A on a place: the squad column becomes the men for it, the best there first. */
+  private openSlot(i: number) {
+    this.slot.set(i);
+    this.candOn.set(0);
+    setTimeout(() => document.querySelector<HTMLElement>('fl-tactics .cand[data-cand="0"]')?.focus(), 30);
+  }
+
+  protected candKey(e: KeyboardEvent, i: number) {
+    const n = this.candidates().length;
+    const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'PageDown' ? i + 8 : e.key === 'PageUp' ? i - 8 : null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); return; }
+    if (to === null) return;
+    e.preventDefault();
+    const el = document.querySelector<HTMLElement>(`fl-tactics .cand[data-cand="${Math.max(0, Math.min(n - 1, to))}"]`);
+    el?.focus();
+    el?.scrollIntoView({ block: 'nearest' });
+  }
+
+  protected focusSlot(i: number) {
+    this.here.set(i);
+    const go = () => {
+      const el = document.querySelector<HTMLElement>(`fl-tactics .disc[data-slot="${i}"]`);
+      el?.focus();
+      return !!el && document.activeElement === el;
+    };
+    // a disc that is not focusable yet (the list was just closed) takes the focus once it is drawn
+    if (!go()) setTimeout(go, 30);
+  }
+
+  /** B while choosing: back to the pitch, on the place you were filling. */
+  @HostListener('document:keydown.escape', ['$event'])
+  protected escape(e: Event) {
+    if (document.querySelector('.cdk-overlay-pane')) return;
+    const i = this.slot();
+    if (i === null) return;
+    e.preventDefault();
+    this.slot.set(null);
+    this.focusSlot(i);
   }
 
   /**
@@ -587,18 +776,21 @@ export class TacticsPage extends CareerPage {
    * place swaps the two; one who is not playing goes into the place you have chosen.
    */
   protected async choose(p: Man) {
-    if (p.at !== null) {
+    const chosen = this.slot();
+    if (p.at !== null && (chosen === null || chosen === p.at)) {
       await this.pickSlot(p.at);
       return;
     }
-    const chosen = this.slot();
     if (chosen === null) {
       this.notify.info('Choose a place on the pitch first');
       return;
     }
     const ids = this.ids();
-    ids[chosen] = p.id;
+    // one already playing elsewhere swaps places with the man he replaces
+    if (p.at !== null) [ids[chosen], ids[p.at]] = [ids[p.at], ids[chosen]];
+    else ids[chosen] = p.id;
     await this.save(this.t()!.formation, ids);
+    this.focusSlot(chosen);
   }
 
   /** The shape and the instructions, in a room of their own. */
@@ -606,7 +798,7 @@ export class TacticsPage extends CareerPage {
     const t = this.t();
     if (!t) return;
     const ref = openCareerDialog<TacticsPlanDialog, TacticsPlanData, Tactics>(
-      this.dialog, TacticsPlanDialog, { tactics: t, side: this.state.side() });
-    ref.afterClosed().subscribe(() => void this.load());
+      this.dialog, TacticsPlanDialog, { tactics: t, side: this.state.side() }, { width: 'min(980px, 94vw)', autoFocus: false });
+    ref.afterClosed().subscribe(() => void this.load().then(() => this.focusSlot(this.here())));
   }
 }

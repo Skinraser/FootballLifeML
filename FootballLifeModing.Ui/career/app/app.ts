@@ -294,7 +294,7 @@ export class App {
   private readonly dialogs = signal(0);
   protected readonly dialogOpen = computed(() => this.dialogs() > 0);
   protected readonly hints = computed(() =>
-    parseHints(this.dialogOpen() ? 'A Choose · B Close' : this.page.actions().hints ?? ''));
+    parseHints(this.dialogOpen() ? this.page.actions().dialogHints ?? 'A Choose · B Close' : this.page.actions().hints ?? ''));
 
   constructor() {
     this.pad.start();

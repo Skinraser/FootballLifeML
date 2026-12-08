@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
-import { dayBefore } from '../core/career-state';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 
@@ -139,7 +138,7 @@ function windowsAround(year: number) {
                 <button matButton="filled" [disabled]="state.busy()" (click)="state.simulateTo(d.cell.iso)">
                   {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day' }}
                 </button>
-                <span class="muted small">Your matches before it are played for you; this day itself is left to play. It stops early for anything that needs you.</span>
+                <span class="muted small">Your matches before it are played for you; it stops on this day, with your match on it left to play. It stops early for anything that needs you.</span>
               </div>
             }
 
@@ -503,15 +502,15 @@ export class CalendarPage extends CareerPage {
   protected canRunTo(iso: string) {
     const info = this.state.info();
     const t = this.today();
-    // the run stops on the day before the one picked, so tomorrow is already where it would end
-    return !!info?.started && !!t && dayBefore(iso) > t;
+    // the run stops on the day picked, so any day after today can be run to
+    return !!info?.started && !!t && iso > t;
   }
 
   /** How far a run has got, for its button: "12 Oct · 9 days to go". */
   protected readonly progress = computed(() => {
     const t = this.today(), to = this.state.simulatingTo();
     if (!t || !to) return '';
-    const left = Math.round((Date.parse(dayBefore(to)) - Date.parse(t)) / 86400000);
+    const left = Math.round((Date.parse(to) - Date.parse(t)) / 86400000);
     const now = new Date(t + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     return `${now} · ${left} day${left === 1 ? '' : 's'} to go`;
   });

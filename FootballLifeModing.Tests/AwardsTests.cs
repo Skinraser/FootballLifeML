@@ -17,7 +17,9 @@ public class AwardsTests
         using var _t = tmp;
         using var _d = db;
         var game = new CareerGame(db, structures);
-        game.Start("Manager", top[0]);
+        // a fixed seed: with some the board sacks you mid-season, and between jobs there is no
+        // season of yours to write up, nor its awards
+        game.Start("Manager", top[0], seed: 7);
         SharedPhaseTests.PlayOut(game, top[0]);
 
         var awards = game.Awards();

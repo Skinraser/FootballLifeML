@@ -365,6 +365,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         RepairCareerLeague();
         // and a country taken after its stage was drawn gets the matches it was left to the world
         SyncCountryNights();
+        SyncCountryFriendlies();
         // and two matches one team was drawn on the same day, by a build before draws looked at each other's days
         SpreadDrawnClashes();
         c = Require();
@@ -402,7 +403,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     bool YearOver(Row c) =>
         c.Date >= SeasonCalendar.End(c.SeasonYear) && YearClosed(c)
         // a save from before the year was marked closed on its own: its season's row says so
-        || _conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @s AND closed_on IS NOT NULL",
+        || _conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @s AND closed_on IS NOT NULL AND left_on IS NULL",
             new { s = c.Season }) > 0 && !OnCountryYear(c)
         || !Managing(c) && c.Date >= SeasonCalendar.End(c.SeasonYear) && !OnCountryYear(c);
 
@@ -420,15 +421,16 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // a club's matches are its league's and the cup ties and European nights it plays itself:
         // a European qualifier in July comes before the league begins, and is the next match
         // and the country you manage beside it plays its qualifiers and tournaments on your fixture
-        // list too: on its match day the next match is the country's. Only its rows of the fixture
-        // list — the matches you play — count here; a friendly is played from the national team's
-        // screen, and the matches it played before it was yours are only results.
+        // list too: on its match day the next match is the country's — a friendly as much as a
+        // qualifier, though a friendly is played from the national team's screen. The matches it
+        // played before it was yours are only results, and not yours.
         var clubs = mine is { } at ? Fixtures(at).Concat(YourCupFixtures(at)) : [];
-        var country = c.NationClubId != null ? NationFixtures().Where(f => f.Id > 0) : [];
+        var country = c.NationClubId != null ? NationFixtures().Where(f => f.Id > 0 || f.Id <= -FriendlyIds) : [];
         var fixtures = clubs.Concat(country).GroupBy(f => f.Id).Select(g => g.First())
             .OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList();
         var next = fixtures.FirstOrDefault(f => f.HomeGoals == null);
-        var lastPlayed = fixtures.LastOrDefault(f => f.HomeGoals != null);
+        // the last match read whole is a fixture's: a friendly keeps only its score
+        var lastPlayed = fixtures.LastOrDefault(f => f.HomeGoals != null && f.Id > 0);
         var table = Table();
         var you = table.FindIndex(r => r.Yours);
         // the table around you: the top three, and you with your neighbours
@@ -613,7 +615,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     /// </summary>
     /// <param name="budget">How long one call may work before it answers; a short one lets the
     /// calendar show each day done as it is done. Ten seconds when none is given.</param>
-    public ContinueResult SimulateTo(string date, TimeSpan? budget = null)
+    /// <param name="leaveTheDay">Stop on the day itself with a match of yours on it still to play —
+    /// the world's others that day played — rather than simulating it too. The calendar's "until
+    /// this day" asks for this: the day you pick is the match you want to play.</param>
+    public ContinueResult SimulateTo(string date, TimeSpan? budget = null, bool leaveTheDay = false)
     {
         var c = Require();
         var to = DateOnly.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
@@ -630,6 +635,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             var r = Continue(budget, to);
             played += r.Simulated;
             last = r;
+            // asked to leave the day: a match of yours on it is left for you to play (or simulate)
+            // from its own screen, the world's others that day already played
+            if (leaveTheDay && r.Stopped is "match" or "international" && r.Date == Iso(to))
+                return r with { Simulated = played };
             // your match is the thing you asked to be simulated, so it is, and time goes on
             if (r.Stopped == "match")
             {
@@ -885,8 +894,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var ys = of ?? YourSeason(c);
         // between jobs there is no season of yours to write up, whatever your old league did
         if (!Managing(c)) return "";
+        // the season of the club you are at: a club you left during it has a row of its own
         var had = _conn.ExecuteScalar<string?>(
-            "SELECT summary FROM career_season WHERE season = @s", new { s = ys });
+            "SELECT summary FROM career_season WHERE season = @s AND club_id = @club AND left_on IS NULL", new { s = ys, club = c.ClubId });
         if (had != null) return had;
         // the league you PLAYED that season, which is not always the one you are in now: a club
         // promoted in June belongs to its new division before its old season has been written up
@@ -943,6 +953,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         _conn.Execute("""
             INSERT INTO career_season (season, club_id, competition_id, position, points, board_confidence, summary)
             VALUES (@s, @club, @competition, @position, @points, @confidence, @summary)
+            ON CONFLICT (season, club_id) DO UPDATE SET competition_id = excluded.competition_id, position = excluded.position,
+                points = excluded.points, board_confidence = excluded.board_confidence, summary = excluded.summary,
+                left_on = NULL, why = NULL, played = NULL
             """, new { s = ys, club = c.ClubId, competition = played, position = place, points = mine.Points, confidence, summary });
         _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
         SeasonAwards(c);
@@ -979,7 +992,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // a year with no club of your own still happened, and the game moves on without you
         ReputationIdle(c, c.Date, c.SeasonYear);
         RecordSeasonResults(c.SeasonYear);
-        _conn.Execute("UPDATE career_season SET closed_on = @day WHERE season = @s", new { day = Iso(c.Date), s = c.Season });
+        _conn.Execute("UPDATE career_season SET closed_on = @day WHERE season = @s AND left_on IS NULL", new { day = Iso(c.Date), s = c.Season });
         CloseYear(c);
         return summary;
     }

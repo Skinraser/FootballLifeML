@@ -45,6 +45,7 @@ public sealed partial class CareerGame
             SELECT f.competition_id, f.cup, f.cup_round, f.leg, co.name
             FROM fixture f LEFT JOIN competition co ON co.id = f.competition_id WHERE f.id = @fixtureId
             """, new { fixtureId }).FirstOrDefault();
+        if (f.Cup == Friendly) return ("Friendly", null);
         if (f.Cup is { } cupId)
         {
             if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup)

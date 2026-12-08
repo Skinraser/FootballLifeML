@@ -376,6 +376,7 @@ public sealed partial class CareerGame
         EnsurePeople(squads, c.SeasonYear, day);
         EnsureFinances(squads, day);
 
+        if (Managing(c)) WriteSeasonLeft(c, day, "left for " + to);
         using (var tx = _conn.BeginTransaction())
         {
             if (Managing(c))
@@ -445,6 +446,7 @@ public sealed partial class CareerGame
         if (c.NationClubId is { } left) OpenVacancyAt(left, day, $"{from} are looking for a manager", "nation");
         // the stages already drawn are yours from today: the old country's go back to the world
         SyncCountryNights();
+        SyncCountryFriendlies();
         Send(day, "board", $"You are the manager of {to}",
              $"The association has appointed {c.ManagerName} manager of {to}. Your squad is yours to pick when the next window opens.",
              data: JobCard("appointed", o.ClubId, "nation"));
@@ -509,6 +511,7 @@ public sealed partial class CareerGame
     void LeaveJob(Row c, DateOnly day, string why, string kind)
     {
         var leaving = kind == "nation" ? c.NationClubId!.Value : c.ClubId;
+        if (kind == "club") WriteSeasonLeft(c, day, why);
         using (var tx = _conn.BeginTransaction())
         {
             _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = @kind",
@@ -711,5 +714,38 @@ public sealed partial class CareerGame
               AND date > @from AND (@to IS NULL OR date <= @to)
             """, new { club, from, to }).First();
         return ((int)(r.Won + r.Drawn + r.Lost), (int)r.Won, (int)r.Drawn, (int)r.Lost);
+    }
+
+    /// <summary>
+    /// The season of the club you are leaving, as it stood the day you went: its league, its place
+    /// and points, and how many matches it had played. A season you leave is still a season you
+    /// managed, so it has its row beside the one of the club you finish it at. Nothing is written
+    /// when the season was already written up (its league over before you left) or the club had
+    /// played no league match of it yet.
+    /// </summary>
+    void WriteSeasonLeft(Row c, DateOnly day, string why)
+    {
+        var club = c.ClubId;
+        var ys = YourSeason(c);
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @ys AND club_id = @club", new { ys, club }) > 0) return;
+        var played = _conn.ExecuteScalar<long?>("""
+            SELECT competition_id FROM fixture
+            WHERE season = @ys AND competition_id IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+            GROUP BY competition_id ORDER BY count(*) DESC LIMIT 1
+            """, new { ys, club });
+        if (played is not { } competition) return;
+        var table = Table(competition, season: ys);
+        var mine = table.FirstOrDefault(r => r.ClubId == club);
+        if (mine == null || mine.Played == 0) return;
+        var group = mine.Group is { Length: > 0 } ? table.Where(r => r.Group == mine.Group).ToList() : table;
+        var place = group.FindIndex(r => r.ClubId == club) + 1;
+        var where = mine.Group is { Length: > 0 } g ? $" of the {g}" : "";
+        var how = why == "sacked" ? "Sacked" : why == "resigned" ? "Resigned" : char.ToUpperInvariant(why[0]) + why[1..];
+        var summary = $"{how} on {day.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)} with {ClubName(club)} {Ordinal(place)}{where} on {mine.Points} points after {mine.Played} matches.";
+        _conn.Execute("""
+            INSERT INTO career_season (season, club_id, competition_id, position, points, board_confidence, summary, left_on, why, played)
+            VALUES (@ys, @club, @competition, @place, @points, @confidence, @summary, @left, @why, @played)
+            """, new { ys, club, competition, place, points = mine.Points, confidence = c.BoardConfidence, summary,
+                       left = Iso(day), why, played = mine.Played });
     }
 }

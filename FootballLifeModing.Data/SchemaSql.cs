@@ -80,6 +80,21 @@ static class SchemaSql
         "out_wages", "out_running", "out_transfers",
     ];
 
+    /// <summary>The season rows' table, under the name given (a migration builds it under another and renames it).</summary>
+    internal static string SeasonTable(string name) => $"""
+        CREATE TABLE IF NOT EXISTS {name} (season INTEGER NOT NULL, club_id INTEGER NOT NULL, competition_id INTEGER NOT NULL,
+                                           position INTEGER NOT NULL, points INTEGER NOT NULL, board_confidence INTEGER NOT NULL,
+                                           -- what the board was told, written when your league settled
+                                           summary TEXT,
+                                           -- the day the career's own year closed, which is later: your league
+                                           -- can be over while your cup run and your European nights are not
+                                           closed_on TEXT,
+                                           -- a season you left before its end: the day, why (sacked, resigned, left
+                                           -- for another club) and the league matches the club had played by then
+                                           left_on TEXT, why TEXT, played INTEGER,
+                                           PRIMARY KEY (season, club_id))
+        """;
+
     public static IEnumerable<string> Career()
     {
         yield return """
@@ -161,6 +176,8 @@ static class SchemaSql
                                                 away_club_id INTEGER NOT NULL, home_goals INTEGER, away_goals INTEGER, played_by TEXT,
                                                 phase TEXT, cup TEXT, cup_round TEXT, cup_tie_id INTEGER, leg INTEGER,
                                                 cont_match_id INTEGER,
+                                                -- a friendly of the country you manage: the international it stands for
+                                                international_id INTEGER,
                                                 -- a shoot-out, when the tie came to one (the goals are the score after extra time)
                                                 pens_home INTEGER, pens_away INTEGER)
             """;
@@ -294,16 +311,9 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS game_link_player (game_player_id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL,
                                                          club_id INTEGER NOT NULL, fixture_id INTEGER NOT NULL)
             """;
-        // how each finished season went for the manager
-        yield return """
-            CREATE TABLE IF NOT EXISTS career_season (season INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, competition_id INTEGER NOT NULL,
-                                                      position INTEGER NOT NULL, points INTEGER NOT NULL, board_confidence INTEGER NOT NULL,
-                                                      -- what the board was told, written when your league settled
-                                                      summary TEXT,
-                                                      -- the day the career's own year closed, which is later: your league
-                                                      -- can be over while your cup run and your European nights are not
-                                                      closed_on TEXT)
-            """;
+        // how each season went for the manager, a row for every club he managed in it: the one he
+        // finished it at, and any he left during it (with where it stood the day he went)
+        yield return SeasonTable("career_season");
         // schema 8: the manager's instructions, one row, next to the formation in career
         yield return """
             CREATE TABLE IF NOT EXISTS career_tactics (id INTEGER PRIMARY KEY CHECK (id = 1), mentality INTEGER NOT NULL DEFAULT 2,

@@ -59,6 +59,7 @@ public sealed partial class CareerGame
     /// </summary>
     TalkRoom RoomFor(Row c, long club, long them, bool home)
     {
+        if (club == c.NationClubId) return CountryRoomFor(c, club, them, home);
         var squad = Squad(club, c.Date);
         var underdog = BestXi(club, squad).Strength < BestXi(them, Squad(them, c.Date)).Strength;
         var last = _conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
@@ -84,7 +85,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Form as the screen says it: "WWDLW", newest first, or nothing at all before a ball is kicked.</summary>
-    string FormLine(Row c, long club) => string.Concat(_conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
+    string FormLine(Row c, long club) => club == c.NationClubId ? CountryForm(club) : string.Concat(_conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
         SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture
         WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
         ORDER BY date DESC, id DESC LIMIT @n
@@ -104,7 +105,8 @@ public sealed partial class CareerGame
     /// </summary>
     internal List<SquadPlayer> MatchdaySquad(long club, DateOnly at)
     {
-        var squad = Squad(club, at);
+        // a country's room is the players its window called up
+        var squad = NationsAmong([club]).Any() ? NationalSquadOn(club, at) : Squad(club, at);
         if (squad.Count == 0) return [];
         var side = SideOf(club, squad);
         return [.. side.Lineup.Filled.Select(f => f.Player), .. side.Bench];
@@ -117,7 +119,8 @@ public sealed partial class CareerGame
     /// room, which is a free win and so not a choice at all.
     /// </summary>
     Dictionary<long, double> SharesForTalk(long club, long season, IReadOnlyCollection<long> players) =>
-        MatchesPlayed(club, season) < MatchesBeforeItCounts
+        Current?.NationClubId == club ? CountryShares(club, players)
+        : MatchesPlayed(club, season) < MatchesBeforeItCounts
             ? players.ToDictionary(id => id, _ => 1.0)
             : PlayingShares(club, season, players);
 
@@ -133,11 +136,11 @@ public sealed partial class CareerGame
     public TalkOptionsView TalkOptions(long fixtureId)
     {
         var c = Require();
-        var club = AtWork(c);
+        var club = TalkingTo(c, fixtureId);
         var (them, home) = YourFixture(c, club, fixtureId);
         var room = RoomFor(c, club, them, home);
         var squad = MatchdaySquad(club, c.Date);
-        var moods = MoraleAt(club);
+        var moods = MoraleOf(squad);
         var shares = SharesForTalk(club, YourSeason(c), squad.Select(p => p.Id).ToList());
 
         var options = Talks.All.Select(tone =>
@@ -163,7 +166,7 @@ public sealed partial class CareerGame
     public TalkView TeamTalk(long fixtureId, string tone)
     {
         var c = Require();
-        var club = AtWork(c);
+        var club = TalkingTo(c, fixtureId);
         if (!Talks.All.Contains(tone)) throw new ArgumentException($"'{tone}' isn't something to say to them");
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_talk WHERE fixture_id = @fixtureId", new { fixtureId }) > 0)
             throw new InvalidOperationException("you have already spoken to them about this match");
@@ -171,7 +174,7 @@ public sealed partial class CareerGame
         var room = RoomFor(c, club, them, home);
 
         var squad = MatchdaySquad(club, c.Date);
-        var now = MoraleAt(club);
+        var now = MoraleOf(squad);
         var shares = SharesForTalk(club, YourSeason(c), squad.Select(p => p.Id).ToList());
         var next = new Dictionary<long, double>();
         var reactions = new List<TalkReaction>();
@@ -188,5 +191,101 @@ public sealed partial class CareerGame
             new { fixtureId, tone, said = Iso(c.Date) });
         return new TalkView(fixtureId, tone, Talks.Title(tone),
             reactions.OrderBy(r => r.Took == "lifted" ? 0 : r.Took == "stung" ? 1 : 2).ThenBy(r => r.Player).ToList());
+    }
+
+    // ---- the country's dressing room ----
+
+    /// <summary>
+    /// Whose dressing room a match is: the country's for one of its matches — a qualifier, a
+    /// tournament game, a friendly — and otherwise your club's.
+    /// </summary>
+    long TalkingTo(Row c, long fixtureId)
+    {
+        if (c.NationClubId is { } team && _conn.ExecuteScalar<long>(
+                "SELECT count(*) FROM fixture WHERE id = @fixtureId AND (home_club_id = @team OR away_club_id = @team)",
+                new { fixtureId, team }) > 0)
+            return team;
+        return AtWork(c);
+    }
+
+    /// <summary>What each man in the room feels now. A mood is the man's own, so a word in the country's camp goes back to his club with him.</summary>
+    Dictionary<long, double> MoraleOf(IReadOnlyCollection<SquadPlayer> squad)
+    {
+        if (squad.Count == 0) return [];
+        return _conn.Rows<(long Id, double Morale)>("SELECT player_id, morale FROM player_state WHERE player_id IN @ids",
+                new { ids = squad.Select(p => p.Id).ToList() })
+            .ToDictionary(r => r.Id, r => r.Morale);
+    }
+
+    /// <summary>
+    /// The country's room: whether the other side is stronger, whether it is at home, how its last
+    /// five went (qualifiers, tournaments and friendlies alike) and how far below its squad the
+    /// ranking has it. A country ranked well under what its players are worth has it coming, as a
+    /// club sitting below where its squad belongs in the table does.
+    /// </summary>
+    TalkRoom CountryRoomFor(Row c, long team, long them, bool home)
+    {
+        var underdog = BestXi(team, NationalSquadOn(team, c.Date)).Strength < BestXi(them, NationalSquadOn(them, c.Date)).Strength;
+        var last = CountryResults(team).Take(FormMatches).ToList();
+        var form = last.Count == 0 ? 0 : last.Average(r => r switch { 'W' => 1.0, 'D' => 0.0, _ => -1.0 });
+        return new TalkRoom(underdog, home, form, CountryBehind(team));
+    }
+
+    /// <summary>The country's results, newest first: W, D or L.</summary>
+    IEnumerable<char> CountryResults(long team) => NationFixtures()
+        .Where(f => f.HomeGoals != null && f.AwayGoals != null)
+        .OrderByDescending(f => f.Date, StringComparer.Ordinal).ThenByDescending(f => f.Id)
+        .Select(f =>
+        {
+            var (ours, theirs) = f.HomeId == team ? (f.HomeGoals!.Value, f.AwayGoals!.Value) : (f.AwayGoals!.Value, f.HomeGoals!.Value);
+            return ours > theirs ? 'W' : ours == theirs ? 'D' : 'L';
+        });
+
+    /// <summary>The country's form as the screen says it, newest first.</summary>
+    string CountryForm(long team) => string.Concat(CountryResults(team).Take(FormMatches));
+
+    /// <summary>
+    /// How many places below its squad the ranking puts the country, among its own confederation
+    /// and scaled to a league of twenty, so "three places too low" means what it means for a club.
+    /// The squad is read the way the ratings were first seeded: the average of its best eleven.
+    /// </summary>
+    int CountryBehind(long team)
+    {
+        var rows = _conn.Rows<(long Team, double Points, double Level)>("""
+            SELECT r.club_id, r.points, coalesce(s.level, 0) FROM career_nation_rating r
+            JOIN club c ON c.id = r.club_id JOIN nation n ON n.id = c.nation_id
+            LEFT JOIN (
+                SELECT team, avg(level) AS level FROM (
+                    SELECT c2.id AS team, p.level, row_number() OVER (PARTITION BY c2.id ORDER BY p.level DESC) AS rn
+                    FROM club c2 JOIN player p ON p.nation_id = c2.nation_id
+                    LEFT JOIN player_growth g ON g.player_id = p.id
+                    WHERE c2.kind = @kind AND coalesce(g.retired, 0) = 0
+                      AND c2.nation_id IN (SELECT id FROM nation WHERE confederation = (
+                          SELECT n2.confederation FROM club c3 JOIN nation n2 ON n2.id = c3.nation_id WHERE c3.id = @team))
+                ) WHERE rn <= 11 GROUP BY team
+            ) s ON s.team = r.club_id
+            WHERE n.confederation = (SELECT n2.confederation FROM club c3 JOIN nation n2 ON n2.id = c3.nation_id WHERE c3.id = @team)
+            """, new { team, kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation });
+        if (rows.Count < 2 || rows.All(r => r.Team != team)) return 0;
+        var ranked = rows.OrderByDescending(r => r.Points).Select(r => r.Team).ToList().IndexOf(team);
+        var deserved = rows.OrderByDescending(r => r.Level).Select(r => r.Team).ToList().IndexOf(team);
+        return (int)Math.Round((ranked - deserved) * 20.0 / rows.Count);
+    }
+
+    /// <summary>
+    /// How much each man has played for the country lately: his minutes in its last few matches
+    /// against all there were. Before it has played a few, nobody has been left out of anything.
+    /// </summary>
+    Dictionary<long, double> CountryShares(long team, IReadOnlyCollection<long> players)
+    {
+        var dates = _conn.Rows<string>(
+            "SELECT DISTINCT date FROM career_national_cap WHERE club_id = @team ORDER BY date DESC LIMIT @n",
+            new { team, n = RecentMatches }).ToList();
+        if (dates.Count < MatchesBeforeItCounts) return players.ToDictionary(id => id, _ => 1.0);
+        var minutes = _conn.Rows<(long Player, long Minutes)>("""
+            SELECT player_id, sum(minutes) FROM career_national_cap
+            WHERE club_id = @team AND date IN @dates AND player_id IN @players GROUP BY player_id
+            """, new { team, dates, players = players.ToList() }).ToDictionary(r => r.Player, r => r.Minutes);
+        return players.ToDictionary(id => id, id => Math.Min(1.0, minutes.GetValueOrDefault(id) / (90.0 * dates.Count)));
     }
 }

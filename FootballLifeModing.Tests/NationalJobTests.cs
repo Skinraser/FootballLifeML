@@ -108,6 +108,111 @@ public class NationalJobTests
     }
 
     [Fact]
+    public void A_friendly_of_your_countrys_is_a_match_day_of_yours_and_the_next_match_on_home()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        // the day before the club's first match
+        var first = game.Home().Next!;
+        var day = DateOnly.Parse(first.Date).AddDays(-1).ToString("yyyy-MM-dd");
+        var match = ArrangeMatch(db, mine, other, day);
+
+        // on the fixture list like a qualifier, so match day, the talk and FL26 all have it
+        var next = game.Home().Next!;
+        Assert.Equal(day, next.Date);
+        Assert.Equal("Friendly", next.Competition);
+        Assert.Equal("international", next.Kind);
+        Assert.True(next.Id > 0);
+        Assert.Contains(game.NationFixtures(), f => f.Id == next.Id);
+        Assert.DoesNotContain(game.NationFixtures(), f => f.Id < 0 && f.Date == day);
+
+        // the career stops on it as on any match of yours, and it is played like one
+        ContinueResult r;
+        do r = game.Continue(); while (r.Stopped != "match");
+        Assert.Equal(next.Id, r.Fixture);
+        game.Simulate(next.Id);
+        Assert.NotNull(db.Connection.ExecuteScalar<long?>(
+            "SELECT home_goals FROM career_international WHERE id = @match", new { match }));
+        Assert.True(db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_national_cap WHERE kind = 'friendly'") > 0);
+
+        // and once played it is a result, and the club's match is next again
+        var home = game.Home();
+        Assert.Equal(first.Id, home.Next!.Id);
+        Assert.Contains(home.Recent, f => f.Date == day);
+    }
+
+    [Fact]
+    public void A_country_match_goes_to_fl26_with_the_two_countries_squads()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        ArrangeMatch(db, other, mine, game.Info().Date!);
+        var fixture = game.Home().Next!.Id;
+
+        var plan = game.MatchSquads(fixture);
+        Assert.Equal(other, plan.Home.ClubId);
+        Assert.Equal(mine, plan.Away.ClubId);
+        // you are the away side, so the pad goes to them
+        Assert.False(plan.UserIsHome);
+        Assert.Equal("friendly", plan.Competition!.Kind);
+        // the countries' own players, not a club's
+        var nationOf = db.Connection.Query<(long Id, long Nation)>("SELECT id, nation_id FROM player").ToDictionary(x => x.Id, x => x.Nation);
+        var otherland = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @other", new { other });
+        Assert.NotEmpty(plan.Home.Players);
+        Assert.All(plan.Home.Players, p => Assert.Equal(otherland, nationOf[p.PlayerId]));
+        Assert.NotEmpty(plan.Away.Players);
+        Assert.DoesNotContain(plan.Away.Players, p => nationOf[p.PlayerId] == otherland);
+    }
+
+    [Fact]
+    public void A_team_talk_before_a_country_match_is_to_the_countrys_call_ups()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        ArrangeMatch(db, mine, other, game.Info().Date!);
+        var fixture = game.Home().Next!.Id;
+        var testland = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @mine", new { mine });
+
+        var options = game.TalkOptions(fixture);
+        Assert.Equal("Otherland", options.Opponent);
+        Assert.True(options.InTheRoom > 0);
+
+        var said = game.TeamTalk(fixture, options.Options[0].Tone);
+        Assert.NotEmpty(said.Reactions);
+        // the country's men, wherever their clubs are, and their mood is their own
+        var nations = db.Connection.Query<(long Id, long Nation)>("SELECT id, nation_id FROM player").ToDictionary(x => x.Id, x => x.Nation);
+        Assert.All(said.Reactions, r => Assert.Equal(testland, nations[r.PlayerId]));
+        Assert.Throws<InvalidOperationException>(() => game.TeamTalk(fixture, options.Options[0].Tone));
+    }
+
+    [Fact]
+    public void A_friendly_simulated_from_the_country_screen_is_kept_as_its_fixture()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        var match = ArrangeMatch(db, mine, other, game.Info().Date!);
+        var fixture = game.Home().Next!.Id;
+
+        game.SimulateInternational(match);
+        Assert.NotNull(db.Connection.ExecuteScalar<long?>("SELECT home_goals FROM fixture WHERE id = @fixture", new { fixture }));
+        Assert.NotNull(db.Connection.ExecuteScalar<long?>(
+            "SELECT home_goals FROM career_international WHERE id = @match", new { match }));
+    }
+
+    [Fact]
     public void The_career_stops_on_your_countrys_match()
     {
         var (tmp, db, game, clubs) = World();

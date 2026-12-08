@@ -135,7 +135,7 @@ public sealed partial class CareerGame
             }
             case PledgeKinds.Finish:
             {
-                var place = _conn.ExecuteScalar<long?>("SELECT position FROM career_season WHERE season = @season AND club_id = @club",
+                var place = _conn.ExecuteScalar<long?>("SELECT position FROM career_season WHERE season = @season AND club_id = @club AND left_on IS NULL",
                     new { season = p.Season, club = p.ClubId });
                 if (place is { } at) return at <= p.Target;
                 return d > due ? (TablePlace(p.ClubId) is { } now ? now <= p.Target : false) : null;

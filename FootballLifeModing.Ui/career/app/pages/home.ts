@@ -832,7 +832,7 @@ export class HomePage extends CareerPage {
     const country = ours !== null && ours === home.career.nationTeamId;
     const oppId = next.homeId === ours ? next.awayId : next.homeId;
     const [match, theirs, mine] = await Promise.all([
-      this.api.match(next.id).catch(() => null),
+      next.id > 0 ? this.api.match(next.id).catch(() => null) : Promise.resolve(null),
       this.api.squad(oppId).catch(() => []),
       country ? this.api.squad(undefined, 'nation').catch(() => null) : Promise.resolve(null),
     ]);

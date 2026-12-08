@@ -482,7 +482,11 @@ export interface PlayerCard {
   valueRead: number;
 }
 
-export interface SlotView { index: number; position: string; x: number; y: number; player: SquadRow | null; levelThere: number | null }
+export interface SlotView {
+  index: number; position: string; x: number; y: number; player: SquadRow | null; levelThere: number | null;
+  /** What each man of the squad would be worth in this place, by id. */
+  levels?: Record<number, number> | null;
+}
 
 export interface Tactics {
   formation: string;
@@ -721,6 +725,9 @@ export interface PledgeView { id: number; to: 'fans' | 'board'; detail: string; 
 export interface ConversationsView { open: ConversationView[]; recent: ConversationView[]; pledges: PledgeView[] }
 
 export interface SellingView { listed: Listed[] }
+
+/** Where the sale popup starts (CareerGame.QuoteSale). */
+export interface SaleQuote { playerId: number; suggested: number; worth: number; ceiling: number; asking: number | null }
 
 // ---- scouting (docs/scouting.md) ----
 
@@ -1100,7 +1107,15 @@ export interface SponsorsView {
   signed: number;
 }
 
-export interface SeasonRow { season: string; club: string; competition: string; position: number; points: number; confidence: number }
+export interface SeasonRow {
+  season: string; club: string; competition: string; position: number; points: number; confidence: number;
+  /** The day you left the club during the season, when you did; then the position and points are where it stood that day. */
+  left?: string | null;
+  /** sacked, resigned, or "left for" the next club. */
+  why?: string | null;
+  /** League matches the club had played by the day you left. */
+  played?: number | null;
+}
 
 /** One move a reputation has made, and the working behind it (docs/reputation.md). */
 export interface ReputationChange {

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad and Tactics on a pad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060c; --screen: #070a12; --bar: #0a0e19; --panel: #131a2a; --panel-2: #0e1422;
+  --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --fill: rgba(255,255,255,.04);
+  --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+  --accent: #f5b83d; --accent-ink: #1a1205; --accent-soft: rgba(245,184,61,.15); --accent-line: rgba(245,184,61,.55);
+  --good: #3dd9c1; --good-soft: rgba(61,217,193,.14); --info: #5aa9ff; --info-soft: rgba(90,169,255,.15);
+  --purple: #8b7cff; --purple-soft: rgba(139,124,255,.16); --danger: #ff5c6c; --danger-soft: rgba(255,92,108,.15);
+  --heading: 'Barlow Semi Condensed', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --card: linear-gradient(180deg, #131a2a 0%, #0e1422 100%);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--body); }
+.page { max-width: 1340px; margin: 0 auto; padding: 36px 30px 80px; }
+.page > h1 { font: 800 38px/1 var(--heading); margin: 0 0 8px; }
+.page > p.lede { color: var(--muted); max-width: 900px; margin: 0 0 14px; font-size: 15px; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 40px; }
+.rules div { background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+.rules b { display: block; color: var(--text); font: 700 16px var(--heading); margin-bottom: 3px; }
+
+.step-label { display: flex; align-items: baseline; gap: 12px; margin: 46px 0 10px; }
+.step-label .no { font: 800 15px var(--heading); color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 2px 9px; }
+.step-label h2 { margin: 0; font: 700 24px var(--heading); }
+.step-label span { color: var(--faint); }
+.why { color: var(--muted); margin: 0 0 12px; max-width: 980px; }
+
+/* ------------------------------------------------ a TV frame: 1280 x 720 */
+.tv { width: 1280px; height: 720px; background: var(--screen); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.top { height: 58px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 26px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; align-items: center; gap: 10px; font: 600 15px var(--heading); color: var(--faint); letter-spacing: .02em; }
+.crumbs b { color: var(--text); font-size: 20px; }
+.crumbs i { font-style: normal; opacity: .5; }
+.money { margin-left: auto; display: flex; gap: 22px; }
+.money div { display: flex; flex-direction: column; align-items: flex-end; }
+.money small { font: 600 9.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.money b { font: 700 19px/1 var(--heading); }
+.money .gold { color: var(--accent); } .money .blue { color: var(--info); }
+.window { padding: 5px 11px; border-radius: 999px; background: var(--good-soft); color: var(--good); font: 600 12px var(--body); }
+
+.body { flex: 1; min-height: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.hints { height: 50px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 26px; border-top: 1px solid var(--line); background: var(--bar); color: var(--muted); font-size: 13.5px; }
+.hints .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; margin-right: 8px; border-radius: 50%;
+  font: 800 13px var(--body); color: #0b0f18; }
+.btn.a { background: #3ddc84; } .btn.b { background: #ff5c6c; } .btn.x { background: #5aa9ff; } .btn.y { background: #f5c63d; }
+.btn.sh { border-radius: 7px; background: #2a3247; color: var(--text); font-size: 11px; min-width: 34px; }
+
+.focus { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 7px rgba(245,184,61,.14), 0 14px 30px rgba(0,0,0,.4) !important; }
+.k { font: 600 10.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.n { font-family: var(--heading); font-variant-numeric: tabular-nums; }
+.muted { color: var(--faint); }
+
+/* ------------------------------------------------ 1 · home */
+.home { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; flex: 1; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.tile h3 { margin: 0; font: 800 30px/1 var(--heading); }
+.tile p { margin: 0; color: var(--muted); font-size: 14px; }
+.tile .big { margin-top: auto; font: 800 54px/1 var(--heading); }
+.tile .big small { font: 600 14px var(--body); color: var(--faint); margin-left: 6px; }
+.tile.search { grid-row: span 2; background: linear-gradient(160deg, rgba(139,124,255,.22), rgba(19,26,42,1) 55%); }
+.tile.search .big { color: var(--purple); }
+.badge { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border-radius: 999px; font: 700 12px var(--body); }
+.badge.hot { background: var(--accent); color: var(--accent-ink); }
+.badge.info { background: var(--info-soft); color: var(--info); }
+.short { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.short div { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 11px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 13.5px; }
+.pos { display: inline-flex; justify-content: center; min-width: 40px; padding: 2px 6px; border-radius: 5px; background: #222b40; font: 700 11px var(--body); letter-spacing: .05em; color: var(--muted); }
+
+/* ------------------------------------------------ 2 · start points */
+.ask { font: 800 34px/1 var(--heading); margin: 4px 0 2px; }
+.starts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.start { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 128px; }
+.start b { font: 700 21px/1.1 var(--heading); }
+.start p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.start .meta { margin-top: auto; display: flex; gap: 8px; align-items: center; color: var(--faint); font-size: 12.5px; }
+.start.need { border-color: rgba(245,184,61,.3); }
+.group-k { margin-top: 6px; }
+
+/* ------------------------------------------------ 3 · filters */
+.filters { display: grid; grid-template-columns: 1fr 420px; gap: 18px; flex: 1; min-height: 0; }
+.flist { display: flex; flex-direction: column; gap: 8px; }
+.frow { display: flex; align-items: center; gap: 14px; padding: 0 20px; height: 58px; border-radius: 13px; background: var(--card); border: 1px solid var(--line); }
+.frow b { font: 700 19px var(--heading); width: 190px; }
+.frow span { color: var(--muted); flex: 1; }
+.frow span.set { color: var(--accent); font-weight: 600; }
+.frow em { font-style: normal; color: var(--faint); font-size: 20px; }
+.sheet { background: #10172a; border: 1px solid var(--accent-line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+.sheet h3 { margin: 0; font: 800 26px var(--heading); }
+.stepper { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid var(--line); }
+.stepper .lbl { color: var(--muted); }
+.stepper .val { display: flex; align-items: center; gap: 14px; font: 700 26px var(--heading); }
+.stepper .val i { font-style: normal; color: var(--faint); font-size: 18px; }
+.count-card { margin-top: auto; padding: 16px 18px; border-radius: 14px; background: var(--purple-soft); display: flex; align-items: center; gap: 14px; }
+.count-card b { font: 800 40px/1 var(--heading); color: var(--purple); }
+
+/* ------------------------------------------------ 4 · results */
+.results { display: grid; grid-template-columns: 1fr 380px; gap: 18px; flex: 1; min-height: 0; }
+.resbar { display: flex; align-items: center; gap: 12px; }
+.chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 13px var(--body); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: 600 10.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 8px 12px; }
+td { padding: 0 12px; height: 54px; border-top: 1px solid var(--line); font-size: 15px; }
+td.num, th.num { text-align: right; }
+tr.focus td { background: rgba(245,184,61,.1); }
+tr.focus { outline: none; box-shadow: none !important; }
+tr.focus td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+td b { font-weight: 600; }
+.lvl { display: inline-block; min-width: 64px; text-align: center; padding: 3px 8px; border-radius: 7px; background: var(--info-soft); color: var(--info); font: 700 15px var(--heading); }
+.join { padding: 3px 9px; border-radius: 999px; font: 600 12px var(--body); }
+.join.yes { background: var(--good-soft); color: var(--good); } .join.maybe { background: var(--accent-soft); color: var(--accent); } .join.no { background: var(--danger-soft); color: var(--danger); }
+.preview { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.preview h3 { margin: 0; font: 800 28px/1 var(--heading); }
+.verdict { padding: 12px 14px; border-radius: 12px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.three div { padding: 10px 12px; border-radius: 11px; background: rgba(0,0,0,.25); }
+.three b { display: block; font: 700 22px var(--heading); }
+.pager { margin-top: auto; display: flex; align-items: center; gap: 10px; color: var(--faint); }
+
+/* ------------------------------------------------ 5 · player */
+.ptop { display: flex; align-items: center; gap: 18px; }
+.face { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #3a4560, #1a2133); border: 2px solid var(--line-strong); }
+.ptop h3 { margin: 0; font: 800 38px/1 var(--heading); }
+.ptop p { margin: 4px 0 0; color: var(--muted); }
+.ptop .lvlbig { margin-left: auto; text-align: right; }
+.ptop .lvlbig b { font: 800 46px/1 var(--heading); color: var(--info); }
+.tabs { display: flex; gap: 6px; align-items: center; }
+.tabs span { padding: 8px 18px; border-radius: 999px; color: var(--faint); font: 600 14px var(--body); border: 1px solid transparent; }
+.tabs span.on { background: var(--fill); color: var(--text); border-color: var(--line-strong); }
+.overview { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.card h4 { margin: 0; font: 700 20px var(--heading); }
+.vs { display: grid; grid-template-columns: 110px 1fr 80px; align-items: center; gap: 12px; font-size: 14px; }
+.vs .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); position: relative; }
+.vs .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
+.vs .bar u { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--info); }
+.vs .r { text-align: right; font: 700 15px var(--heading); }
+.vs .r.dn { color: var(--danger); } .vs .r.up { color: var(--good); }
+.lines { display: flex; flex-direction: column; gap: 9px; }
+.lines div { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.lines b { font: 700 18px var(--heading); }
+
+/* ------------------------------------------------ 6 · offer */
+.wizard { display: flex; gap: 8px; align-items: center; }
+.wizard span { display: flex; align-items: center; gap: 8px; color: var(--faint); font: 600 14px var(--body); }
+.wizard span i { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; background: var(--fill); border: 1px solid var(--line-strong); font-size: 12px; }
+.wizard span.on { color: var(--text); } .wizard span.on i { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.wizard span.done i { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.wizard em { width: 40px; height: 1px; background: var(--line-strong); }
+.offer { display: grid; grid-template-columns: 1fr 400px; gap: 18px; flex: 1; min-height: 0; }
+.dial { background: var(--card); border: 1px solid var(--accent-line); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.dial .q { font: 700 22px var(--heading); color: var(--muted); }
+.dial .amt { display: flex; align-items: center; gap: 34px; }
+.dial .amt i { font-style: normal; font: 700 40px var(--heading); color: var(--faint); width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--fill); }
+.dial .amt b { font: 800 88px/1 var(--heading); color: var(--accent); }
+.dial .scale { width: 70%; height: 10px; border-radius: 5px; position: relative; background: linear-gradient(90deg, var(--danger) 0 30%, var(--accent) 30% 62%, var(--good) 62%); opacity: .8; }
+.dial .scale u { position: absolute; top: -6px; left: 54%; width: 4px; height: 22px; border-radius: 2px; background: #fff; }
+.dial .legend { width: 70%; display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
+.dial .step { color: var(--faint); font-size: 13px; }
+
+/* ------------------------------------------------ 7 · bids */
+.bidwrap { flex: 1; display: grid; grid-template-columns: 1fr 360px; gap: 18px; min-height: 0; }
+.bigbid { background: linear-gradient(160deg, rgba(245,184,61,.16), rgba(19,26,42,1) 60%); border: 1px solid var(--accent-line); border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+.bigbid .who { font: 700 20px var(--heading); color: var(--muted); }
+.bigbid h3 { margin: 0; font: 800 64px/1 var(--heading); color: var(--accent); }
+.bigbid .for { font: 700 26px var(--heading); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.facts div { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); }
+.facts b { display: block; font: 700 22px var(--heading); }
+.choices { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.choice { height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 19px var(--heading); background: var(--fill); border: 1px solid var(--line-strong); }
+.choice.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.queue { display: flex; flex-direction: column; gap: 10px; }
+.qi { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.qi.on { border-color: var(--accent-line); background: rgba(245,184,61,.08); }
+.qi b { font: 700 18px var(--heading); }
+
+/* ------------------------------------------------ 8 · selling */
+.sell { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+.squadpick { display: flex; flex-direction: column; gap: 7px; }
+.sp-row { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.sp-row b { flex: 1; font-weight: 600; }
+.sp-row .listed { color: var(--good); font-size: 12.5px; font-weight: 600; }
+
+/* ------------------------------------------------ 9 · loans */
+.lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.lane { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.lane h4 { margin: 0 0 4px; font: 800 24px var(--heading); display: flex; align-items: center; gap: 10px; }
+.li { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.li b { font: 700 17px var(--heading); }
+.li small { color: var(--faint); }
+
+.map { margin-top: 18px; background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: var(--muted); }
+.map code { color: var(--accent); font-family: var(--heading); font-size: 16px; }
+.map ol { margin: 8px 0 0; padding-left: 20px; } .map li { margin: 4px 0; }
+
+/* ================================================ Team section additions */
+.tabs .pad { padding: 3px 7px; border-radius: 6px; background: #2a3247; font: 700 11px var(--body); color: var(--muted); }
+.tabs span.alert { color: var(--accent); }
+.tabs span.alert.on { background: var(--accent-soft); border-color: var(--accent-line); }
+.flag { margin-left: 8px; padding: 2px 7px; border-radius: 6px; font: 700 10.5px var(--body); letter-spacing: .05em; }
+.flag.inj { background: var(--danger-soft); color: var(--danger); }
+.flag.ends { background: var(--accent-soft); color: var(--accent); }
+.flag.sad { background: var(--purple-soft); color: var(--purple); }
+.flag.xi { background: var(--good-soft); color: var(--good); }
+.fit { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); position: relative; vertical-align: middle; margin-right: 8px; }
+.fit i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--good); }
+.fit i.mid { background: var(--accent); } .fit i.low { background: var(--danger); }
+.up { color: var(--good); } .dn { color: var(--danger); }
+.colset { display: flex; gap: 6px; margin-left: auto; }
+.colset span { padding: 4px 11px; border-radius: 999px; font: 600 12px var(--body); color: var(--faint); border: 1px solid var(--line); }
+.colset span.on { color: var(--text); border-color: var(--line-strong); background: var(--fill); }
+
+.sq { display: grid; grid-template-columns: 1fr 340px; gap: 18px; flex: 1; min-height: 0; }
+.listcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 8px; overflow: hidden; }
+.peek { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.peek h3 { margin: 0; font: 800 30px/1 var(--heading); }
+.peek .note { padding: 11px 13px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.peek .note.calm { background: var(--good-soft); color: var(--good); }
+
+/* the player's own page */
+.pl { display: grid; grid-template-columns: 1fr 360px; gap: 18px; flex: 1; min-height: 0; }
+.pl-left { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.acts { display: flex; flex-direction: column; gap: 10px; }
+.acts .k { margin-bottom: 2px; }
+.act { display: flex; flex-direction: column; gap: 3px; padding: 15px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.act b { font: 700 20px var(--heading); display: flex; align-items: center; gap: 10px; }
+.act small { color: var(--faint); font-size: 13px; }
+.act.danger b { color: var(--danger); }
+.act em { margin-left: auto; font-style: normal; color: var(--faint); }
+.mini-attrs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 26px; }
+.mini-attrs div { display: grid; grid-template-columns: 110px 1fr 34px; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.mini-attrs .bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); position: relative; }
+.mini-attrs .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--info); }
+.mini-attrs b { text-align: right; font: 700 16px var(--heading); color: var(--text); }
+.yearbar { position: relative; height: 12px; border-radius: 6px; background: rgba(255,255,255,.07); }
+.yearbar i { position: absolute; inset: 0 30% 0 0; border-radius: 6px; background: var(--info-soft); border: 1px solid rgba(90,169,255,.4); }
+.yearbar u { position: absolute; top: -5px; left: 52%; width: 3px; height: 22px; border-radius: 2px; background: #fff; }
+.yearscale { display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
+
+/* sale and release */
+.consequence { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.consequence h4 { margin: 0; font: 700 20px var(--heading); }
+.release { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 0; }
+.cost { background: linear-gradient(160deg, rgba(255,92,108,.16), rgba(19,26,42,1) 60%); border: 1px solid rgba(255,92,108,.45); border-radius: 20px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+.cost h3 { margin: 0; font: 800 64px/1 var(--heading); color: var(--danger); }
+.choice.danger { background: var(--danger); color: #1a0508; border-color: var(--danger); }
+
+/* tactics */
+.tac-home { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; flex: 1; }
+.tile.lineup { grid-row: span 2; background: linear-gradient(160deg, rgba(61,217,193,.16), rgba(19,26,42,1) 55%); }
+.tile .sub { color: var(--muted); font-size: 14px; }
+.rate { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.rate .bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); position: relative; }
+.rate .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--good); }
+.rate b { text-align: right; font: 700 16px var(--heading); color: var(--text); }
+
+.pitch { position: relative; border-radius: 16px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, #12301f 0 8.33%, #143622 8.33% 16.66%); border: 1px solid rgba(61,217,193,.25); }
+.pitch .ln { position: absolute; border: 2px solid rgba(255,255,255,.16); }
+.pitch .half { left: 50%; top: 0; bottom: 0; width: 0; border-width: 0 0 0 2px; }
+.pitch .circ { left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; }
+.pitch .boxl { left: 0; top: 25%; width: 13%; height: 50%; border-left: 0; }
+.pitch .boxr { right: 0; top: 25%; width: 13%; height: 50%; border-right: 0; }
+.spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 3px; width: 110px; }
+.disc { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #0b1220;
+  border: 3px solid var(--good); font: 800 19px var(--heading); }
+.disc.mid { border-color: var(--accent); } .disc.low { border-color: var(--danger); }
+.spot .nm { font: 700 14px var(--heading); text-shadow: 0 1px 3px #000; white-space: nowrap; }
+.spot .ps { font: 600 11px var(--body); color: var(--muted); letter-spacing: .05em; }
+.spot.focus { outline: none; box-shadow: none !important; }
+.spot.focus .disc { outline: 3px solid var(--accent); outline-offset: 3px; box-shadow: 0 0 0 9px rgba(245,184,61,.18); }
+.mini .spot { width: 70px; } .mini .disc { width: 30px; height: 30px; font-size: 12px; border-width: 2px; } .mini .spot .nm { font-size: 11px; } .mini .spot .ps { display: none; }
+.lu { display: grid; grid-template-columns: 1fr 310px; gap: 18px; flex: 1; min-height: 0; }
+.lu .pitch { height: 100%; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.placecard { background: var(--card); border: 1px solid var(--accent-line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.placecard h4 { margin: 0; font: 800 26px/1 var(--heading); }
+.setp { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; gap: 7px; }
+.setp div { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); }
+.setp b { color: var(--text); }
+
+.pick { display: grid; grid-template-columns: 1fr 360px; gap: 18px; flex: 1; min-height: 0; }
+.cmp { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.cmp .who { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); }
+.cmp .who b { display: block; font: 700 19px var(--heading); }
+.cmp .who.new { border: 1px solid var(--accent-line); }
+.cmp i { font-style: normal; color: var(--faint); font-size: 22px; }
+.lvlthere { font: 800 22px var(--heading); color: var(--info); }
+
+.shape { display: grid; grid-template-columns: 1fr 420px; gap: 18px; flex: 1; min-height: 0; }
+.shape .flist { gap: 7px; }
+.shape .frow { height: 54px; }
+.shape .frow b { width: 170px; }
+.shape .frow .val { display: flex; align-items: center; gap: 16px; margin-left: auto; font: 700 20px var(--heading); color: var(--accent); }
+.shape .frow .val i { font-style: normal; color: var(--faint); font-size: 15px; }
+.shape .frow .dots { display: flex; gap: 5px; }
+.shape .frow .dots u { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.12); }
+.shape .frow .dots u.on { background: var(--accent); }
+.shape .frow.toggle .val { color: var(--good); }
+.preview-pitch { height: 270px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Squad and Tactics, made for the pad</h1>
+  <p class="lede">These follow the same rules as Transfers. Today, <b>Squad</b> puts the squad charts, the warnings, a 16-column table and the whole player card with five action buttons on one screen. <b>Tactics</b> has three columns, with the pitch in the middle and the bench on the right, so picking a side means jumping back and forth between them. Here both are split into steps. Each step has one thing to move through and shows the buttons at the bottom.</p>
+  <div class="rules">
+    <div><b>One focus per screen</b>A list, a set of tiles, or the pitch. The D-pad never has to cross a panel.</div>
+    <div><b>A deeper, B back</b>Squad › Player › Sell. Tactics › Line-up › Who plays here. B always returns to where you were.</div>
+    <div><b>LT / RT are tabs</b>Position groups on the squad list, tabs on a player page, phases on the pitch.</div>
+    <div><b>No drop-downs</b>Formation and instructions are rows you change with ◀ ▶. The plan dialog goes away.</div>
+  </div>
+
+  <!-- =========================================================== SQUAD 1 -->
+  <div class="step-label"><span class="no">1</span><h2>Squad</h2><span>the list, by position group</span></div>
+  <p class="why">One list. LT/RT moves through the position groups, and the first tab, <b>Needs attention</b>, replaces the warnings panel: it lists the injured, the players whose contracts are ending and the unhappy ones. The averages charts are gone; their numbers sit in the top bar. X cycles through three sets of columns (Form, Contract, Season) instead of showing all 16 at once. The panel on the right follows the focused row. It's only a preview and never takes focus.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Team <i>›</i> <b>Squad</b></div>
+      <div class="money"><div><small>Players</small><b>26</b></div><div><small>Avg level</small><b>68</b></div><div><small>Avg age</small><b>25.4</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="resbar">
+        <div class="tabs">
+          <span class="pad">LT</span>
+          <span class="alert">Needs attention · 3</span>
+          <span class="on">All · 26</span><span>Goalkeepers · 3</span><span>Defenders · 9</span><span>Midfield · 8</span><span>Attack · 6</span>
+          <span class="pad">RT</span>
+        </div>
+        <div class="colset"><span class="on">Form</span><span>Contract</span><span>Season</span></div>
+      </div>
+      <div class="sq">
+        <div class="listcard">
+          <table>
+            <tr><th>Pos</th><th>Player</th><th class="num">Age</th><th class="num">Level</th><th>Fitness</th><th class="num">Form</th><th class="num">Rating</th><th>Role</th></tr>
+            <tr><td><span class="pos">GK</span></td><td><b>K. Petersen</b><span class="flag xi">XI</span></td><td class="num">31</td><td class="num"><span class="lvl">72</span></td><td><span class="fit"><i style="width:94%"></i></span>94%</td><td class="num n">7.1</td><td class="num n">7.02</td><td>Key player</td></tr>
+            <tr><td><span class="pos">CB</span></td><td><b>G. Kvilitaia</b><span class="flag xi">XI</span></td><td class="num">27</td><td class="num"><span class="lvl">74</span></td><td><span class="fit"><i style="width:88%"></i></span>88%</td><td class="num n">6.9</td><td class="num n">6.88</td><td>Key player</td></tr>
+            <tr class="focus"><td><span class="pos">CB</span></td><td><b>L. Shengelia</b><span class="flag ends">ENDS JUN</span></td><td class="num">29</td><td class="num"><span class="lvl">70</span></td><td><span class="fit"><i style="width:91%"></i></span>91%</td><td class="num n">6.4</td><td class="num n">6.51</td><td>Rotation</td></tr>
+            <tr><td><span class="pos">LB</span></td><td><b>N. Beridze</b><span class="flag xi">XI</span></td><td class="num">21</td><td class="num"><span class="lvl">66</span></td><td><span class="fit"><i class="mid" style="width:72%"></i></span>72%</td><td class="num n">7.3</td><td class="num n">7.10</td><td>Prospect</td></tr>
+            <tr><td><span class="pos">RB</span></td><td><b>D. Mamuchashvili</b><span class="flag inj">INJ 3W</span></td><td class="num">25</td><td class="num"><span class="lvl">68</span></td><td><span class="fit"><i class="low" style="width:30%"></i></span>30%</td><td class="num n">6.2</td><td class="num n">6.40</td><td>First team</td></tr>
+            <tr><td><span class="pos">DMF</span></td><td><b>I. Mylchenko</b><span class="flag xi">XI</span></td><td class="num">28</td><td class="num"><span class="lvl">74</span></td><td><span class="fit"><i style="width:85%"></i></span>85%</td><td class="num n">7.0</td><td class="num n">6.95</td><td>Key player</td></tr>
+            <tr><td><span class="pos">CMF</span></td><td><b>S. Sazonov</b><span class="flag sad">UNHAPPY</span></td><td class="num">30</td><td class="num"><span class="lvl">65</span></td><td><span class="fit"><i style="width:96%"></i></span>96%</td><td class="num n">6.1</td><td class="num n">6.20</td><td>Rotation</td></tr>
+            <tr><td><span class="pos">CMF</span></td><td><b>T. Altunashvili</b><span class="flag xi">XI</span></td><td class="num">26</td><td class="num"><span class="lvl">76</span></td><td><span class="fit"><i style="width:90%"></i></span>90%</td><td class="num n">7.6</td><td class="num n">7.41</td><td>Star</td></tr>
+          </table>
+        </div>
+        <div class="peek">
+          <span class="k">CB · 29 · Georgia</span>
+          <h3>Luka Shengelia</h3>
+          <div class="three"><div><span class="muted">Level</span><b>70</b></div><div><span class="muted">Apps</span><b>14</b></div><div><span class="muted">Wage</span><b>€9k</b></div></div>
+          <div class="note">Contract ends 30 June. He'll talk about a new one now, but from January he can agree terms with other clubs.</div>
+          <div class="lines">
+            <div><span class="muted">Value</span><b>€650k</b></div>
+            <div><span class="muted">Morale</span><b style="color:var(--good)">Content</b></div>
+          </div>
+          <div class="pager"><span class="btn a">A</span>Open his page</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>His page</span><span><span class="btn x">X</span>Columns: Form</span><span><span class="btn y">Y</span>Sort: Position</span><span><span class="btn sh">LT RT</span>Groups</span><span class="sp"></span><span><span class="btn sh">LB RB</span>Team sections</span></div>
+  </div>
+
+  <!-- =========================================================== SQUAD 2 -->
+  <div class="step-label"><span class="no">2</span><h2>A player's page</h2><span>A on a row</span></div>
+  <p class="why">The card that took up a third of the squad screen now gets a screen of its own. The left side is for reading, with four tabs on LT/RT. The right side is the only thing focus moves through: a column of actions, each saying what it will lead to. ◀ ▶ steps to the previous or next player in the list you came from, so you can go through the squad without backing out each time. For the national team the actions column is replaced by club, caps and goals, since a country has no contracts.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Team <i>›</i> Squad <i>›</i> <b>Luka Shengelia</b></div>
+      <div class="money"><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="ptop">
+        <div class="face"></div>
+        <div><h3>Luka Shengelia</h3><p><span class="pos">CB</span> &nbsp;29 · Georgia · right foot · 188 cm · Rotation</p></div>
+        <div class="lvlbig"><span class="k">Level</span><br><b>70</b></div>
+      </div>
+      <div class="tabs"><span class="pad">LT</span><span class="on">Overview</span><span>Abilities</span><span>Contract</span><span>Season</span><span class="pad">RT</span></div>
+      <div class="pl">
+        <div class="pl-left">
+          <div class="overview" style="grid-template-columns:1fr 1fr">
+            <div class="card">
+              <h4>What he's good at</h4>
+              <div class="mini-attrs">
+                <div>Marking<span class="bar"><i style="width:78%"></i></span><b>78</b></div>
+                <div>Heading<span class="bar"><i style="width:76%"></i></span><b>76</b></div>
+                <div>Tackling<span class="bar"><i style="width:74%"></i></span><b>74</b></div>
+                <div>Strength<span class="bar"><i style="width:73%"></i></span><b>73</b></div>
+                <div>Positioning<span class="bar"><i style="width:71%"></i></span><b>71</b></div>
+                <div>Pace<span class="bar"><i style="width:58%"></i></span><b>58</b></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Contract</h4>
+              <div class="lines"><div><span class="muted">Wage</span><b>€9k / week</b></div><div><span class="muted">Value</span><b>€650k</b></div></div>
+              <div class="yearbar"><i></i><u></u></div>
+              <div class="yearscale"><span>2024 signed</span><span>today</span><span>2027 ends</span></div>
+              <div class="lines"><div><span class="muted">Form · last five</span><b>6.4</b></div><div><span class="muted">Fitness · morale</span><b>91% · Content</b></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="acts">
+          <span class="k">What to do</span>
+          <div class="act focus"><b>Offer a new contract <em>›</em></b><small>Ends in 7 months. Opens the talk with him and his agent.</small></div>
+          <div class="act"><b>Put up for sale <em>›</em></b><small>Name an asking price and let clubs bid.</small></div>
+          <div class="act"><b>Loan out <em>›</em></b><small>Find him games elsewhere this season.</small></div>
+          <div class="act danger"><b>Release <em>›</em></b><small>Pay up the rest of his contract.</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Choose</span><span><span class="btn sh">◀ ▶</span>Previous / next player</span><span><span class="btn sh">LT RT</span>Tabs</span><span class="sp"></span><span><span class="btn b">B</span>Back to the squad</span></div>
+  </div>
+
+  <!-- =========================================================== SQUAD 3 -->
+  <div class="step-label"><span class="no">3</span><h2>Put up for sale</h2><span>A on “Put up for sale”</span></div>
+  <p class="why">The asking price is one big stepper, the same one the Transfers offer uses. Its steps grow with the amount (€25k, then €50k, then €250k). The scale underneath shows where the price sits against his value, and the right side spells out what listing him means. X lists him. Offering him on loan instead is its own action on his page, not a second form on this one.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Squad <i>›</i> Luka Shengelia <i>›</i> <b>Put up for sale</b></div>
+      <span class="window">Winter window · 22 days left</span>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div></div>
+    </div>
+    <div class="body">
+      <div class="offer">
+        <div class="dial">
+          <div class="q">What are you asking for him?</div>
+          <div class="amt"><i>◀</i><b>€750k</b><i>▶</i></div>
+          <div class="scale"><u style="left:58%"></u></div>
+          <div class="legend"><span>Below value · quick sale</span><span>Around value €650k</span><span>Few will pay</span></div>
+          <div class="step">◀ ▶ €25k at a time · ▲ ▼ €250k</div>
+        </div>
+        <div class="consequence">
+          <h4>If you list him</h4>
+          <div class="lines">
+            <div><span class="muted">Clubs likely to bid</span><b>3–5</b></div>
+            <div><span class="muted">Wage you'd free</span><b class="up">€9k / week</b></div>
+            <div><span class="muted">Into your budget</span><b class="gold" style="color:var(--accent)">€750k</b></div>
+          </div>
+          <div class="verdict" style="background:var(--accent-soft);color:var(--accent)">He'll hear about it. A rotation player who's put up for sale loses some morale, and the rest of the squad notices.</div>
+          <div class="muted" style="margin-top:auto">Bids come in under Transfers › Bids, and the inbox tells you.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn x">X</span>List him at €750k</span><span><span class="btn sh">◀ ▶</span>Price</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== SQUAD 4 -->
+  <div class="step-label"><span class="no">4</span><h2>Release</h2><span>A on “Release”</span></div>
+  <p class="why">A release can't be undone, so it gets a screen that shows what it costs and asks one question. It works like a bid in Transfers: two big choices, and B is always the safe way out. <b>Offer a new contract</b> and <b>Loan out</b> open the conversation they open today. That conversation is already a choice of one answer at a time, so it only gets the pad hints.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Squad <i>›</i> Luka Shengelia <i>›</i> <b>Release</b></div>
+      <div class="money"><div><small>Budget</small><b class="gold">€4.3m</b></div><div><small>Wage room</small><b class="blue">€81k/wk</b></div></div>
+    </div>
+    <div class="body">
+      <div class="release">
+        <div class="cost">
+          <span class="k">Releasing him costs</span>
+          <h3>€271k</h3>
+          <div class="for">The rest of his contract, paid up now.</div>
+          <div class="facts">
+            <div><span class="muted">Months left</span><b>7</b></div>
+            <div><span class="muted">Wage saved</span><b class="up">€9k/wk</b></div>
+            <div><span class="muted">Squad after</span><b>25</b></div>
+          </div>
+          <div class="choices" style="grid-template-columns:1fr 1fr">
+            <div class="choice danger focus">Release him</div>
+            <div class="choice">Keep him</div>
+          </div>
+        </div>
+        <div class="consequence">
+          <h4>What else happens</h4>
+          <div class="lines">
+            <div><span class="muted">Centre-backs left</span><b>3 (1 injured)</b></div>
+            <div><span class="muted">Could you sell him?</span><b style="color:var(--good)">Yes · value €650k</b></div>
+          </div>
+          <div class="verdict" style="background:var(--danger-soft);color:var(--danger)">A sale would bring money in instead of costing it. Release is only worth it when nobody will buy him.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Choose</span><span class="sp"></span><span><span class="btn b">B</span>Keep him</span></div>
+  </div>
+
+  <!-- =========================================================== TACTICS 5 -->
+  <div class="step-label"><span class="no">5</span><h2>Tactics home</h2><span>where every visit starts</span></div>
+  <p class="why">Three tiles in place of three columns. <b>Line-up</b> is the biggest and shows the eleven as they stand. <b>Shape and style</b> holds what the plan dialog had. <b>Next opponent</b> holds the scouting report, so it's read only when you want it. The team strength and the set-piece takers (picked automatically, as now) stay visible as figures. X Best XI works from here without opening the pitch.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Team <i>›</i> <b>Tactics</b></div>
+      <span class="window" style="background:var(--info-soft);color:var(--info)">Next: Dinamo Tbilisi (H) · Saturday</span>
+      <div class="money"><div><small>Strength</small><b>71</b></div><div><small>In the league</small><b>3rd of 10</b></div></div>
+    </div>
+    <div class="body">
+      <div class="tac-home">
+        <div class="tile lineup focus">
+          <span class="k">Line-up</span>
+          <h3>Who plays</h3>
+          <p class="sub">Eleven named · two of them below 80% fit</p>
+          <div class="pitch mini" style="flex:1;margin-top:10px">
+            <div class="ln half"></div><div class="ln circ"></div><div class="ln boxl"></div><div class="ln boxr"></div>
+            <div class="spot" style="left:6%;top:50%"><div class="disc">72</div><span class="nm">Petersen</span></div>
+            <div class="spot" style="left:25%;top:14%"><div class="disc mid">66</div><span class="nm">Beridze</span></div>
+            <div class="spot" style="left:22%;top:38%"><div class="disc">74</div><span class="nm">Kvilitaia</span></div>
+            <div class="spot" style="left:22%;top:62%"><div class="disc">70</div><span class="nm">Shengelia</span></div>
+            <div class="spot" style="left:25%;top:86%"><div class="disc">64</div><span class="nm">Gogia</span></div>
+            <div class="spot" style="left:42%;top:50%"><div class="disc">74</div><span class="nm">Mylchenko</span></div>
+            <div class="spot" style="left:54%;top:28%"><div class="disc">76</div><span class="nm">Altunashvili</span></div>
+            <div class="spot" style="left:54%;top:72%"><div class="disc mid">67</div><span class="nm">Kiteishvili</span></div>
+            <div class="spot" style="left:76%;top:16%"><div class="disc">71</div><span class="nm">Zivzivadze</span></div>
+            <div class="spot" style="left:82%;top:50%"><div class="disc">73</div><span class="nm">Lomidze</span></div>
+            <div class="spot" style="left:76%;top:84%"><div class="disc">69</div><span class="nm">Tabatadze</span></div>
+          </div>
+        </div>
+        <div class="tile"><span class="k">Shape and style</span><h3>4-3-3</h3><p>Balanced · high press · normal line · short passing</p>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:7px">
+            <div class="rate">Attack<span class="bar"><i style="width:72%"></i></span><b>72</b></div>
+            <div class="rate">Midfield<span class="bar"><i style="width:74%"></i></span><b>74</b></div>
+            <div class="rate">Defence<span class="bar"><i style="width:69%;background:var(--accent)"></i></span><b>69</b></div>
+          </div>
+        </div>
+        <div class="tile"><span class="badge info">Scouted</span><span class="k">Next opponent</span><h3>Dinamo Tbilisi</h3><p>Expect 4-2-3-1, pressing high. Their threat is down the left.</p><div class="big" style="font-size:40px">2nd<small>in the league</small></div></div>
+        <div class="tile" style="grid-column:span 2"><span class="k">Set pieces · picked by what they're best at</span>
+          <div class="three" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
+            <div><span class="muted">Captain</span><b>Kvilitaia</b></div><div><span class="muted">Penalties</span><b>Lomidze</b></div><div><span class="muted">Free kicks</span><b>Altunashvili</b></div><div><span class="muted">Corners</span><b>Zivzivadze</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Open</span><span><span class="btn x">X</span>Best XI</span><span><span class="btn y">Y</span>Confirm XI</span><span class="sp"></span><span><span class="btn sh">Start</span>Continue</span></div>
+  </div>
+
+  <!-- =========================================================== TACTICS 6 -->
+  <div class="step-label"><span class="no">6</span><h2>Line-up</h2><span>the pitch, and nothing else to move through</span></div>
+  <p class="why">The D-pad moves between the eleven places in the direction you press, so ▲ from the left-back goes to the left winger, not to whatever comes next in a list. The panel on the right describes the focused place and never takes focus. A on a place opens the players who could fill it (step 7). LT/RT switches between the three phases, which change how the shape is drawn. Y swaps two places directly: press it on one place, move, and press A on the other.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Tactics <i>›</i> <b>Line-up</b></div>
+      <div class="tabs" style="margin-left:24px"><span class="pad">LT</span><span>Kick-off</span><span class="on">In possession</span><span>Out of possession</span><span class="pad">RT</span></div>
+      <div class="money"><div><small>Strength</small><b>71</b></div></div>
+    </div>
+    <div class="body">
+      <div class="lu">
+        <div class="pitch">
+          <div class="ln half"></div><div class="ln circ"></div><div class="ln boxl"></div><div class="ln boxr"></div>
+          <div class="spot" style="left:6%;top:50%"><div class="disc">72</div><span class="nm">Petersen</span><span class="ps">GK</span></div>
+          <div class="spot" style="left:28%;top:12%"><div class="disc mid">66</div><span class="nm">Beridze</span><span class="ps">LB</span></div>
+          <div class="spot" style="left:22%;top:37%"><div class="disc">74</div><span class="nm">Kvilitaia</span><span class="ps">CB</span></div>
+          <div class="spot focus" style="left:22%;top:63%"><div class="disc">70</div><span class="nm">Shengelia</span><span class="ps">CB · 70</span></div>
+          <div class="spot" style="left:28%;top:88%"><div class="disc">64</div><span class="nm">Gogia</span><span class="ps">RB · 61</span></div>
+          <div class="spot" style="left:42%;top:50%"><div class="disc">74</div><span class="nm">Mylchenko</span><span class="ps">DMF</span></div>
+          <div class="spot" style="left:56%;top:27%"><div class="disc">76</div><span class="nm">Altunashvili</span><span class="ps">CMF</span></div>
+          <div class="spot" style="left:56%;top:73%"><div class="disc mid">67</div><span class="nm">Kiteishvili</span><span class="ps">CMF</span></div>
+          <div class="spot" style="left:78%;top:14%"><div class="disc">71</div><span class="nm">Zivzivadze</span><span class="ps">LWF</span></div>
+          <div class="spot" style="left:85%;top:50%"><div class="disc">73</div><span class="nm">Lomidze</span><span class="ps">CF</span></div>
+          <div class="spot" style="left:78%;top:86%"><div class="disc">69</div><span class="nm">Tabatadze</span><span class="ps">RWF</span></div>
+        </div>
+        <div class="side">
+          <div class="placecard">
+            <span class="k">Right centre-back</span>
+            <h4>Luka Shengelia</h4>
+            <div class="lines">
+              <div><span class="muted">Level here</span><b>70</b></div>
+              <div><span class="muted">Fitness</span><b style="color:var(--good)">91%</b></div>
+              <div><span class="muted">Form</span><b>6.4</b></div>
+            </div>
+            <div class="muted" style="font-size:13px">Best alternative: <b style="color:var(--text)">Chabradze 68</b>, fresh after the bench.</div>
+          </div>
+          <div class="setp">
+            <span class="k">The side</span>
+            <div><span>Eleven named</span><b style="color:var(--good)">Yes</b></div>
+            <div><span>Below 80% fit</span><b style="color:var(--accent)">Beridze, Kiteishvili</b></div>
+            <div><span>Out of position</span><b>Gogia at RB (61)</b></div>
+          </div>
+          <div class="muted" style="margin-top:auto;font-size:12.5px">Ring = fitness: <span style="color:var(--good)">76+</span> · <span style="color:var(--accent)">70–75</span> · <span style="color:var(--danger)">under 70</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Who plays here</span><span><span class="btn y">Y</span>Swap with…</span><span><span class="btn x">X</span>Best XI</span><span><span class="btn sh">LT RT</span>Phase</span><span class="sp"></span><span><span class="btn b">B</span>Back</span></div>
+  </div>
+
+  <!-- =========================================================== TACTICS 7 -->
+  <div class="step-label"><span class="no">7</span><h2>Who plays here</h2><span>A on a place</span></div>
+  <p class="why">This replaces the bench column. It only lists players for this one place, sorted by their level <i>in this position</i>, and shows where each one is now: on the bench, or in another place, in which case the two swap. The comparison on the right shows the man there now next to the one you're on, so the choice is made on one screen. Unavailable players are at the bottom, greyed out, with the reason.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Tactics <i>›</i> Line-up <i>›</i> <b>Right centre-back</b></div>
+      <div class="money"><div><small>Strength</small><b>71 <span style="color:var(--faint);font-size:14px">→ 70</span></b></div></div>
+    </div>
+    <div class="body">
+      <div class="pick">
+        <div class="listcard">
+          <table>
+            <tr><th>Player</th><th>Plays</th><th class="num">Here</th><th>Fitness</th><th class="num">Form</th><th>Now</th></tr>
+            <tr><td><b>L. Shengelia</b></td><td><span class="pos">CB</span></td><td class="num"><span class="lvlthere">70</span></td><td><span class="fit"><i style="width:91%"></i></span>91%</td><td class="num n">6.4</td><td><span class="flag xi" style="margin:0">HERE</span></td></tr>
+            <tr class="focus"><td><b>B. Chabradze</b></td><td><span class="pos">CB</span></td><td class="num"><span class="lvlthere">68</span></td><td><span class="fit"><i style="width:99%"></i></span>99%</td><td class="num n">6.8</td><td class="muted">Bench</td></tr>
+            <tr><td><b>I. Mylchenko</b></td><td><span class="pos">DMF</span></td><td class="num"><span class="lvlthere">66</span></td><td><span class="fit"><i style="width:85%"></i></span>85%</td><td class="num n">7.0</td><td class="muted">At DMF · swaps</td></tr>
+            <tr><td><b>A. Gogia</b></td><td><span class="pos">RB</span></td><td class="num"><span class="lvlthere">61</span></td><td><span class="fit"><i style="width:88%"></i></span>88%</td><td class="num n">6.3</td><td class="muted">At RB · swaps</td></tr>
+            <tr><td><b>G. Tsitaishvili</b></td><td><span class="pos">CB</span></td><td class="num"><span class="lvlthere">59</span></td><td><span class="fit"><i style="width:100%"></i></span>100%</td><td class="num n">—</td><td class="muted">Bench · 18</td></tr>
+            <tr style="opacity:.4"><td><b>D. Mamuchashvili</b></td><td><span class="pos">RB</span></td><td class="num"><span class="lvlthere">63</span></td><td><span class="fit"><i class="low" style="width:30%"></i></span>30%</td><td class="num n">6.2</td><td>Injured · 3 weeks</td></tr>
+          </table>
+        </div>
+        <div class="preview">
+          <span class="k">Right centre-back</span>
+          <div class="cmp">
+            <div class="who"><span class="muted">Now</span><b>Shengelia</b><span class="lvlthere">70</span></div>
+            <i>→</i>
+            <div class="who new"><span class="muted">Instead</span><b>Chabradze</b><span class="lvlthere">68</span></div>
+          </div>
+          <div class="lines">
+            <div><span class="muted">Fitness</span><b>91% → <span class="up">99%</span></b></div>
+            <div><span class="muted">Form</span><b>6.4 → <span class="up">6.8</span></b></div>
+            <div><span class="muted">Team strength</span><b>71 → <span class="dn">70</span></b></div>
+          </div>
+          <div class="verdict" style="background:var(--info-soft);color:var(--info)">Two levels lower, but fresh and in better form. Shengelia has played every minute of the last five.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>Put him here</span><span><span class="btn y">Y</span>His page</span><span class="sp"></span><span><span class="btn b">B</span>Back to the pitch</span></div>
+  </div>
+
+  <!-- =========================================================== TACTICS 8 -->
+  <div class="step-label"><span class="no">8</span><h2>Shape and style</h2><span>A on “Shape and style”</span></div>
+  <p class="why">The plan dialog becomes a column of rows. ▲ ▼ moves between them and ◀ ▶ changes the focused row on the spot, with no drop-down and no dialog. Formation steps through the shapes and redraws the small pitch on the right, which also shows what the plan comes to in words, as the dialog does today. Changes apply as you make them, and B goes back.</p>
+  <div class="tv">
+    <div class="top">
+      <div class="crumbs">Tactics <i>›</i> <b>Shape and style</b></div>
+      <div class="money"><div><small>Strength</small><b>71</b></div></div>
+    </div>
+    <div class="body">
+      <div class="shape">
+        <div class="flist">
+          <div class="frow focus"><b>Formation</b><div class="val"><i>◀</i>4-3-3<i>▶</i></div></div>
+          <div class="frow"><b>Mentality</b><span class="dots"><u></u><u></u><u class="on"></u><u></u><u></u></span><div class="val"><i>◀</i>Balanced<i>▶</i></div></div>
+          <div class="frow"><b>Pressing</b><span class="dots"><u></u><u></u><u class="on"></u></span><div class="val"><i>◀</i>High press<i>▶</i></div></div>
+          <div class="frow"><b>Defensive line</b><span class="dots"><u></u><u class="on"></u><u></u></span><div class="val"><i>◀</i>Normal line<i>▶</i></div></div>
+          <div class="frow"><b>Tempo</b><span class="dots"><u></u><u class="on"></u><u></u></span><div class="val"><i>◀</i>Normal<i>▶</i></div></div>
+          <div class="frow"><b>Width</b><span class="dots"><u></u><u class="on"></u><u></u></span><div class="val"><i>◀</i>Normal<i>▶</i></div></div>
+          <div class="frow"><b>Build-up</b><span class="dots"><u class="on"></u><u></u><u></u></span><div class="val"><i>◀</i>Short passing<i>▶</i></div></div>
+          <div class="frow toggle"><b>Counter-attack</b><div class="val"><i>◀</i>On<i>▶</i></div></div>
+        </div>
+        <div class="preview">
+          <span class="k">4-3-3 · the plan</span>
+          <div class="pitch mini preview-pitch">
+            <div class="ln half"></div><div class="ln circ"></div><div class="ln boxl"></div><div class="ln boxr"></div>
+            <div class="spot" style="left:7%;top:50%"><div class="disc">72</div></div>
+            <div class="spot" style="left:27%;top:13%"><div class="disc mid">66</div></div>
+            <div class="spot" style="left:23%;top:38%"><div class="disc">74</div></div>
+            <div class="spot" style="left:23%;top:62%"><div class="disc">70</div></div>
+            <div class="spot" style="left:27%;top:87%"><div class="disc">64</div></div>
+            <div class="spot" style="left:43%;top:50%"><div class="disc">74</div></div>
+            <div class="spot" style="left:56%;top:28%"><div class="disc">76</div></div>
+            <div class="spot" style="left:56%;top:72%"><div class="disc mid">67</div></div>
+            <div class="spot" style="left:78%;top:16%"><div class="disc">71</div></div>
+            <div class="spot" style="left:85%;top:50%"><div class="disc">73</div></div>
+            <div class="spot" style="left:78%;top:84%"><div class="disc">69</div></div>
+          </div>
+          <div class="verdict" style="background:var(--fill);color:var(--muted)">Four at the back, three ahead of the midfield. Strength 71, 3rd of 10 in the league.</div>
+          <div class="muted" style="font-size:13px">Against Dinamo's high press, a <b style="color:var(--text)">direct</b> build-up gets the ball past it. That's your assistant's read, not a rule.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn sh">▲ ▼</span>Row</span><span><span class="btn sh">◀ ▶</span>Change</span><span class="sp"></span><span><span class="btn b">B</span>Done</span></div>
+  </div>
+
+  <div class="map">
+    <b style="color:var(--text);font:700 18px var(--heading)">What changes and what stays</b>
+    <ol>
+      <li><code>/squad</code> becomes the list (1). <code>/squad/player/:id</code>, <code>/squad/player/:id/sell</code> and <code>/squad/player/:id/release</code> are steps after it, so B keeps your place in the list.</li>
+      <li><code>/tactics</code> becomes the home (5), with <code>/tactics/lineup</code>, <code>/tactics/lineup/:slot</code> and <code>/tactics/shape</code> after it. The plan dialog (<code>shared/tactics-plan.ts</code>) is retired.</li>
+      <li>The engine stays as it is. Squad rows, the player card, contracts, listing, release, the tactics slots, instructions and the scouting report all already exist. Release only needs its pay-off figure shown before you confirm.</li>
+      <li>The national team uses the same screens. The player page shows club, caps and goals instead of the actions, and Tactics drops the league position.</li>
+      <li>The Step base, StepBar and Stepper move from <code>pages/transfers/common.ts</code> to <code>shared/</code> first, so Transfers, Squad and Tactics share one set of pad rules.</li>
+      <li>The mouse still works everywhere: rows, tiles, places on the pitch and the hint bar can all be clicked.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

@@ -18,7 +18,7 @@ import {
   FinanceOutlook,
   ConversationsView,
   ScoutingView,
-  SellingView,
+  SaleQuote, SellingView,
   SponsorsView,
   ContinentalView,
   ContinueResult,
@@ -147,7 +147,8 @@ export class CareerApi {
   /** Continue, one day at a time: `more` says the same Continue goes on. */
   continueStep = () => this.post<ContinueResult>('/continue-step');
   /** One piece of a run to a day; with a short budget it answers about a day at a time. */
-  simulateTo = (date: string, budgetMs?: number) => this.post<ContinueResult>('/simulate-to', { date, budgetMs });
+  simulateTo = (date: string, budgetMs?: number, leaveTheDay = false) =>
+    this.post<ContinueResult>('/simulate-to', { date, budgetMs, leaveTheDay });
 
   inbox = () => this.get<Message[]>('/inbox');
   read = (id: number) => this.post<boolean>(`/inbox/${id}/read`);
@@ -243,6 +244,8 @@ export class CareerApi {
   transferClub = (id: number, period?: string) => this.get<TransferClubDetail>(`/transfer-centre/clubs/${id}`, { period });
   /** The players you have put up for sale, and what you want for them. */
   selling = () => this.get<SellingView>('/selling');
+  /** Where the sale popup starts: the price that sells, his worth, and the price nobody pays. */
+  saleQuote = (playerId: number) => this.get<SaleQuote>(`/selling/${playerId}/quote`);
   listForTransfer = (playerId: number, asking?: number) =>
     this.post<{ message: string }>(`/selling/${playerId}`, { asking: asking ?? null });
   unlist = (playerId: number) => this.post<{ message: string }>(`/selling/${playerId}/unlist`, {});

@@ -643,11 +643,11 @@ export class CountryPage extends CareerPage {
   }
 
   protected async play(m: International) {
-    // a qualifier or a tournament match is a fixture of yours like a league match: it is played
-    // on match day, where the line-up, the team talk and FL26 are
-    if (m.kind !== 'friendly') {
-      const all = await this.api.fixtures({ side: 'nation' });
-      const f = all.find(x => x.id > 0 && x.date === m.date && x.homeId === m.homeId && x.awayId === m.awayId);
+    // a qualifier, a tournament match and a friendly are fixtures of yours like a league match:
+    // they are played on match day, where the line-up, the team talk and FL26 are
+    const all = await this.api.fixtures({ side: 'nation' });
+    const f = all.find(x => x.id > 0 && x.date === m.date && x.homeId === m.homeId && x.awayId === m.awayId);
+    if (f || m.kind !== 'friendly') {
       void this.router.navigate(['/matchday'], { queryParams: f ? { fixture: f.id } : {} });
       return;
     }

@@ -193,6 +193,13 @@ public sealed partial class CareerGame
 
     string PlayInternational(long id, (int Home, int Away)? score)
     {
+        // a friendly on your fixture list is played as the fixture, so it is kept like any match of yours
+        if (FriendlyFixture(id) is { } fixture)
+        {
+            var played = score is { } given ? EnterResult(fixture, given.Home, given.Away) : Simulate(fixture);
+            var fx = played.Fixture;
+            return $"{fx.Home} {fx.HomeGoals} - {fx.AwayGoals} {fx.Away}";
+        }
         var c = Require();
         var m = _conn.Rows<(long Id, string Window, string Date, string Kind, long Home, long Away, long Neutral, long? Goals)>("""
             SELECT id, window, date, kind, home_club_id, away_club_id, neutral, home_goals FROM career_international WHERE id = @id

@@ -406,10 +406,12 @@ public sealed partial class CareerGame
         Save(fixtureId, f.Home, f.Away, result, playedBy, squads, c.Date, c.Seed);
         SettleCupTie(fixtureId);
         SettleContinentalMatch(fixtureId);
+        SettleFriendly(fixtureId);
         // a country's match is kept against its players too: a cap each, and what it took out of
         // them, exactly as the world does for every other country's (CareerGame.Caps)
         if (c.NationClubId is { } team && (f.Home == team || f.Away == team))
-            SaveInternationals([new PlayedInternational(f.Home, f.Away, result, "international", null)], squads, c.Date, c.Seed);
+            SaveInternationals([new PlayedInternational(f.Home, f.Away, result, IsFriendly(fixtureId) ? Friendly : "international", null)],
+                squads, c.Date, c.Seed);
         AfterYourMatch(c, fixtureId, f.Home, f.Away, result, squads);
         // your own last match of the season is the one that finishes your league, and it is
         // played here rather than on a day of the world's: its season ends now
@@ -607,6 +609,8 @@ public sealed partial class CareerGame
     /// </summary>
     FixtureView CupMatch(FixtureView f, string cupId, string? roundId, long? leg)
     {
+        // a friendly of the country you manage, which is on the fixture list to be played on match day
+        if (cupId == Friendly) return f with { Competition = "Friendly", Kind = "international", BadgeKind = null, BadgeId = null };
         if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup)
         {
             var round = cup.Rounds.FirstOrDefault(r => r.Id == roundId);

@@ -103,8 +103,8 @@ const STAGES: Record<string, string> = {
                     </div>
                   }
                 </div>
-                <!-- a talk is to your club's dressing room; a country's squad meets only for its window -->
-                @if (m.fixture.yours && !nationPlays(m)) { <fl-team-talk [fixtureId]="m.fixture.id" /> }
+                <!-- a talk is to the dressing room of whichever side plays: the club, or the country's call-ups -->
+                @if (m.fixture.yours) { <fl-team-talk [fixtureId]="m.fixture.id" /> }
                 <div class="acts">
                   <button class="primary" (click)="step.set(1)">Continue to the export</button>
                   <span class="muted small">The XI can still be changed until you export.</span>

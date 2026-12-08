@@ -34,6 +34,7 @@ export abstract class CareerPage implements OnDestroy {
         tab: step => this.tabStep(step),
         save: () => this.primary(),
         secondary: this.hasSecondary ? () => this.secondary() : undefined,
+        view: this.hasThird ? () => this.third() : undefined,
       };
       this.page.set(this.actions);
     });
@@ -51,6 +52,10 @@ export abstract class CareerPage implements OnDestroy {
   /** Y: the screen's second action; screens that have one say so (otherwise Y searches). */
   protected readonly hasSecondary: boolean = false;
   protected secondary() {}
+
+  /** View: a third action, for the screens that have one (otherwise View goes to the sections). */
+  protected readonly hasThird: boolean = false;
+  protected third() {}
 
   /** LT / RT: the next or previous tab; false when the screen has none (they then page through lists). */
   protected tabStep(step: number): boolean {

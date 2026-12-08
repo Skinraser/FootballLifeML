@@ -107,7 +107,8 @@ public sealed partial class CareerGame
         var slots = lineup.Formation.Slots.Select((s, i) =>
         {
             var p = lineup.Players[i];
-            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : rows.GetValueOrDefault(p.Id), p?.LevelAt(s.Position));
+            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : rows.GetValueOrDefault(p.Id), p?.LevelAt(s.Position),
+                squad.ToDictionary(m => m.Id, m => m.LevelAt(s.Position)));
         }).ToList();
         var bench = squad.Where(p => !inXi.ContainsKey(p.Id)).OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
             .Select(p => rows[p.Id]).ToList();

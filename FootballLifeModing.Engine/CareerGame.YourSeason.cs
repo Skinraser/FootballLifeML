@@ -175,7 +175,8 @@ public sealed partial class CareerGame
     /// </summary>
     internal bool YourSeasonOver(Row c) =>
         Managing(c) && _conn.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_season WHERE season = @s", new { s = YourSeason(c) }) > 0;
+            "SELECT count(*) FROM career_season WHERE season = @s AND club_id = @club AND left_on IS NULL",
+            new { s = YourSeason(c), club = c.ClubId }) > 0;
 
     /// <summary>
     /// Straight on to the first day of your next season, the world playing everything in between
@@ -216,7 +217,7 @@ public sealed partial class CareerGame
     string? SeasonToReport()
     {
         var latest = _conn.QueryFirstOrDefault<(long Season, string Summary)?>(
-            "SELECT season, summary FROM career_season ORDER BY season DESC LIMIT 1");
+            "SELECT season, summary FROM career_season WHERE left_on IS NULL ORDER BY season DESC LIMIT 1");
         if (latest is not { } row) return null;
         var mark = row.Season.ToString(System.Globalization.CultureInfo.InvariantCulture);
         var reported = db.GetMeta(ReportedKey);

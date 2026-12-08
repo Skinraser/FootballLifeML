@@ -135,10 +135,11 @@ const STANDING = [
                 <span class="label">Seasons behind you</span>
                 <div class="seasons">
                   @for (s of [...m.seasons].reverse(); track s.season + s.club) {
-                    <div class="season-row">
+                    <!-- a season you left before its end: where the club stood the day you went -->
+                    <div class="season-row" [class.left]="s.left" [title]="s.left ? 'Where they stood when you left, after ' + s.played + ' matches' : ''">
                       <span class="n yr">{{ s.season }}</span>
-                      <span class="club">{{ s.club }}<small>{{ s.competition }}</small></span>
-                      <span class="n fin" [class.good]="s.position <= 3">{{ ordinal(s.position) }}</span>
+                      <span class="club">{{ s.club }}<small>{{ s.competition }}@if (s.left) { · {{ s.why }} {{ dayMonth(s.left) }}, after {{ s.played }} matches }</small></span>
+                      <span class="n fin" [class.good]="!s.left && s.position <= 3">{{ ordinal(s.position) }}</span>
                       <span class="n pts">{{ s.points }}</span>
                     </div>
                   }
@@ -265,6 +266,7 @@ const STANDING = [
     .season-row .fin { text-align: right; }
     .season-row .fin.good { color: #6fe6d3; }
     .season-row .pts { text-align: right; color: var(--muted); }
+    .season-row.left .fin, .season-row.left .pts { color: var(--faint); font-style: italic; }
 
     @media (max-width: 1500px) { .mgr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
     .manager { min-height: 0; }
@@ -346,7 +348,8 @@ export class ManagerPage extends CareerPage {
   protected path(m: ManagerView) {
     const spells = m.spells ?? [];
     const best = (club: string) => {
-      const finishes = m.seasons.filter(s => s.club === club).map(s => s.position);
+      // where a club finished: a season you left before its end is not a finish
+      const finishes = m.seasons.filter(s => s.club === club && !s.left).map(s => s.position);
       return finishes.length ? ordinal(Math.min(...finishes)) : '—';
     };
     return spells.map((sp, i) => {

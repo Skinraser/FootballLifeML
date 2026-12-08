@@ -421,6 +421,20 @@
       ],
       "port": 5241,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-pad",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/418465784539/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/418465784539/scratchpad/app/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5251",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5251,
+      "autoPort": false
     }
   ]
 }

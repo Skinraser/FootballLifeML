@@ -7,6 +7,8 @@ export const routes: Routes = [
   { path: 'saves', loadComponent: () => import('./pages/saves').then(m => m.SavesPage) },
   { path: 'inbox', loadComponent: () => import('./pages/inbox').then(m => m.InboxPage) },
   { path: 'squad', loadComponent: () => import('./pages/squad').then(m => m.SquadPage) },
+  // one of your players, full page: what you can do with him, the sale and the release as popups over it
+  { path: 'squad/player/:id', loadComponent: () => import('./pages/squad-player').then(m => m.SquadPlayerPage) },
   { path: 'tactics', loadComponent: () => import('./pages/tactics').then(m => m.TacticsPage) },
   { path: 'calendar', loadComponent: () => import('./pages/calendar').then(m => m.CalendarPage) },
   { path: 'fixtures', loadComponent: () => import('./pages/fixtures').then(m => m.FixturesPage) },

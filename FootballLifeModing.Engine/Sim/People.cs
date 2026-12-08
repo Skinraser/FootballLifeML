@@ -211,18 +211,7 @@ public static class Growth
         // game, a centre-back who reads it better every year — but less and less, and not after 32
         // (docs/youth.md). The world file bears it out: its men of 80 and better are most numerous
         // at 29 and 30, not at 26.
-        var ceiling = age switch
-        {
-            <= 16 => 26,
-            <= 18 => 23,
-            <= 20 => 17,
-            <= 23 => 12,
-            <= 26 => 8,
-            <= 29 => 5,
-            <= 31 => 3,
-            <= 32 => 1,
-            _ => 0,
-        };
+        var ceiling = AgeRoom(age);
         if (ceiling == 0) return Math.Min(99, level);
         // two parts. What an ordinary man of this age still has in him, read off the world file's
         // own age curve (its men gain about a point a year from 16 to 23, half that to 27, a little
@@ -365,6 +354,31 @@ public static class Growth
 
     /// <summary>The most of his remaining room a wholly unplayed half-season can take.</summary>
     const double Wastage = 0.18;
+
+    /// <summary>
+    /// The most a man of this age could still add, which nobody reaches (see <see cref="Potential"/>):
+    /// a lot at sixteen, about five points through the late twenties, a point at 32, nothing after.
+    /// </summary>
+    public static int AgeRoom(int age) => age switch
+    {
+        <= 16 => 26,
+        <= 18 => 23,
+        <= 20 => 17,
+        <= 23 => 12,
+        <= 26 => 8,
+        <= 29 => 5,
+        <= 31 => 3,
+        <= 32 => 1,
+        _ => 0,
+    };
+
+    /// <summary>
+    /// What a player could still become, now. A ceiling rolled when he was young stays where it was
+    /// while the years go by and, past his peak, while his level comes down — so a man of 36 who was
+    /// once a 73 and is now a 69 would still read as "could reach 73", which no man of 36 does. What
+    /// he could become is never more than his level and what his age still allows.
+    /// </summary>
+    public static int Reachable(int potential, int level, int age) => Math.Min(potential, level + AgeRoom(age));
 
     /// <summary>
     /// A potential as the staff would put it: a range around the hidden number, as wide as the

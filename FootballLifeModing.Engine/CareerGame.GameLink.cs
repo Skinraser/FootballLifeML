@@ -36,8 +36,9 @@ public sealed partial class CareerGame
         var f = _conn.Rows<(long Home, long Away, long? Goals)>(
             "SELECT home_club_id, away_club_id, home_goals FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
         if (f.Home == 0) throw new KeyNotFoundException($"no fixture {fixtureId}");
-        var mine = AtWork(c);
-        if (f.Home != mine && f.Away != mine) throw new InvalidOperationException("only your own matches are played in FL26");
+        // your club's matches, and the country's you manage: its qualifiers, tournaments and friendlies
+        var mine = new[] { MyClub(c), c.NationClubId }.OfType<long>().FirstOrDefault(side => side == f.Home || side == f.Away);
+        if (mine == 0) throw new InvalidOperationException("only your own matches are played in FL26");
         if (f.Goals != null) throw new InvalidOperationException("that match has been played");
         // a league match is over at ninety minutes; a knockout tie that has to have a winner
         // today is played to a finish, so the game is told to allow extra time and penalties
@@ -53,6 +54,7 @@ public sealed partial class CareerGame
         var f = _conn.Rows<(long? CompetitionId, string? Cup, string? Name)>("""
             SELECT f.competition_id, f.cup, comp.name FROM fixture f LEFT JOIN competition comp ON comp.id = f.competition_id WHERE f.id = @fixtureId
             """, new { fixtureId }).FirstOrDefault();
+        if (f.Cup == Friendly) return new MatchCompetition("friendly", null, null, "Friendly");
         if (f.Cup is { } cupId)
         {
             if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup) return new MatchCompetition("cup", null, cupId, cup.Name);
@@ -66,7 +68,8 @@ public sealed partial class CareerGame
     MatchSquad SquadFor(long clubId)
     {
         var c = Require();
-        var squad = Squad(clubId, c.Date);
+        // a country's side is the players its window called up, not a club's books
+        var squad = NationsAmong([clubId]).Any() ? NationalSquadOn(clubId, c.Date) : Squad(clubId, c.Date);
         var side = SideOf(clubId, squad);
         var xi = side.Lineup.Filled.ToList();
         var used = xi.Select(x => x.Player.Id).Concat(side.Bench.Select(b => b.Id)).ToHashSet();

@@ -259,7 +259,7 @@ public sealed partial class CareerGame
         if (WindowOn(day) is not { } window) return 0;
         EnsureNationalTeamsOnce();
         SeedRatings();
-        if (FriendlyDays(window).Contains(day)) ArrangeFriendliesOn(window, day);
+        if (FriendlyDays(window).Contains(day) && ArrangeFriendliesOn(window, day) > 0) SyncCountryFriendlies();
         TellTheManagerAboutCallUps(window.Id, WindowLabel(window.Id), day);
 
         var c = Require();

@@ -597,7 +597,7 @@ public sealed partial class CareerGame
         // the league: where it finished, and the merit money that left in the season's prize total
         LeaguePrizeView? league = null;
         if (!current && _conn.Rows<(long Competition, long Position, long Points)>("""
-                SELECT competition_id, position, points FROM career_season WHERE season = @season AND club_id = @club
+                SELECT competition_id, position, points FROM career_season WHERE season = @season AND club_id = @club AND left_on IS NULL
                 """, new { season, club }).FirstOrDefault() is { Competition: > 0 } row)
         {
             var of = _conn.ExecuteScalar<long>("""

@@ -59,6 +59,8 @@ public class MidSeasonJobTests
             """, new { club, competition });
     }
 
+    static string Name(WorldDb db, long club) => db.Connection.ExecuteScalar<string>("SELECT name FROM club WHERE id = @club", new { club })!;
+
     static int PlaceOf(CareerGame game, long club) =>
         game.Table().Single(r => r.ClubId == club).Position;
 
@@ -201,5 +203,64 @@ public class MidSeasonJobTests
         Assert.Equal(target, asked.Target);
         Assert.Equal(text, asked.Text);
         Assert.Null(asked.Reason);
+    }
+
+    /// <summary>
+    /// A season split between two clubs is a row for each: the one you left, where it stood the
+    /// day you went, and the one you finished it at.
+    /// </summary>
+    [Fact]
+    public void A_season_shared_by_two_clubs_has_a_row_for_each()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Manager", clubs[1], season: 2026, seed: Seed);
+        PlayOn(game, clubs[1], "2027-01-10");
+        var day = game.Info().Date!;
+        var stood = game.Table().Single(r => r.ClubId == clubs[1]);
+
+        game.AcceptJob(OfferTheJob(db, clubs[7]));
+        PlayOn(game, clubs[7], "2027-07-01");
+
+        var seasons = game.Manager().Seasons;
+        Assert.Equal(2, seasons.Count);
+        // the club you finished at first, as the list is newest first
+        var (finished, left) = (seasons[0], seasons[1]);
+        Assert.Equal(Name(db, clubs[7]), finished.Club);
+        Assert.Null(finished.Left);
+        Assert.Equal(Name(db, clubs[1]), left.Club);
+        Assert.Equal(day, left.Left);
+        Assert.StartsWith("left for ", left.Why);
+        Assert.Equal(stood.Position, left.Position);
+        Assert.Equal(stood.Points, left.Points);
+        Assert.Equal(stood.Played, left.Played);
+        Assert.Equal(finished.Season, left.Season);
+    }
+
+    /// <summary>
+    /// Sacked or gone of your own accord in the middle of a season: the club you left keeps its
+    /// row, and nothing of the end of the season is written for it — no finish, no write-up.
+    /// </summary>
+    [Fact]
+    public void A_season_you_resign_from_is_kept_where_it_stood_and_not_as_a_finish()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Manager", clubs[1], season: 2026, seed: Seed);
+        PlayOn(game, clubs[1], "2027-01-10");
+        var stood = game.Table().Single(r => r.ClubId == clubs[1]);
+
+        game.Resign();
+        var row = Assert.Single(game.Manager().Seasons);
+        Assert.Equal("resigned", row.Why);
+        Assert.Equal(stood.Position, row.Position);
+        Assert.Contains("Resigned on", db.Connection.ExecuteScalar<string>("SELECT summary FROM career_season"));
+        // the season plays out without you, and its end writes nothing more
+        PlayOn(game, clubs[1], "2027-07-01");
+        Assert.Single(game.Manager().Seasons);
     }
 }

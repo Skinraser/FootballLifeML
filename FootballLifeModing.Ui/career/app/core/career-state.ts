@@ -149,6 +149,8 @@ export class CareerState {
       }
       this.tell(r, r.stopped === 'day' ? `${r.date}: ${played} matches played` : r.text);
       if (r.stopped === 'match') this.openMatchDay(r);
+      // a friendly of your country's not on the fixture list is played where its squad is picked
+      else if (r.stopped === 'international') this.router.navigateByUrl('/country');
       // the season's end is a report worth reading rather than a line in a toast: the league's
       // own screen has the final table, who went up and down and what the season was worth
       else if (r.stopped === 'season-end') this.router.navigateByUrl('/competition');
@@ -178,9 +180,9 @@ export class CareerState {
    * shows the days going by. Only the clock, as Continue does: drawing the open screen again
    * after every day cost the calendar a quarter of a second and a hundred kilobytes a day on top
    * of the football. The screen is drawn once, on the day the run stops.
-   * It runs until the day, not through it: the career stops on the evening before, so the day you
-   * picked — and a match of yours on it — is still to be played. It stops earlier for anything that
-   * stops the career — a contract running out, your match when it is not simulated.
+   * It stops on the day you picked, the world's matches of that day played and a match of yours on
+   * it left to you: the match day opens. It stops earlier for anything that stops the career — a
+   * contract running out, news worth reading.
    */
   async simulateTo(date: string) {
     const info = this.info();
@@ -188,14 +190,19 @@ export class CareerState {
     this.busy.set(true);
     this.simulatingTo.set(date);
     try {
-      // the server runs through the day it is given, so it is given the one before yours
-      const eve = dayBefore(date);
       for (let step = 0; step < 2000; step++) {
-        const r = await this.api.simulateTo(eve, 1);
+        const r = await this.api.simulateTo(date, 1, true);
         await this.refresh();
         this.dayDone.update(v => v + 1);
         void this.showAlerts();
-        if (r.date >= eve) {
+        // your match on the day itself: the day is reached, and the match is yours to play
+        if (r.date >= date && (r.stopped === 'match' || r.stopped === 'international')) {
+          this.tell(r, r.text);
+          if (r.stopped === 'match') this.openMatchDay(r);
+          else this.router.navigateByUrl('/country');
+          return;
+        }
+        if (r.date >= date) {
           this.tell(r, `${r.date}: ${r.text}`);
           return;
         }
@@ -216,10 +223,4 @@ export class CareerState {
     }
   }
 
-}
-
-/** The day before a yyyy-MM-dd day, as one. */
-export function dayBefore(day: string) {
-  const [y, m, d] = day.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
 }

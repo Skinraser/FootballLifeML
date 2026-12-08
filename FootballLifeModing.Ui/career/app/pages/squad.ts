@@ -1,18 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { reason, reasonShort, reasonTag, money, status } from '../core/format';
 import { DressingRoomView, PlayerCard, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { confirm, firstValue, openCareerDialog } from '../shared/dialogs';
-import { NegotiationDialog, TalkData, TalkKind } from '../shared/negotiation-dialog';
+import {
+  LINES, SquadFlow, barColour, endingSoon, firstName, fitColour, initials, lastName, lineColour, monthYear, shortName, tier,
+} from './squad-common';
 
-/** The four lines of a squad, the positions each gathers, and the colour it is drawn in. */
-const LINES: { key: string; name: string; colour: string; of: string[] }[] = [
-  { key: 'GK', name: 'Goalkeepers', colour: '#F5B83D', of: ['GK'] },
-  { key: 'DEF', name: 'Defenders', colour: '#5AA9FF', of: ['CB', 'LB', 'RB'] },
-  { key: 'MID', name: 'Midfielders', colour: '#3DD9C1', of: ['DMF', 'CMF', 'LMF', 'RMF', 'AMF'] },
-  { key: 'ATT', name: 'Forwards', colour: '#FF8C97', of: ['LWF', 'RWF', 'SS', 'CF'] },
+/** The groups LT / RT step through: what needs you first, then everybody, then each line. */
+const GROUPS = ['Needs attention', 'All', ...LINES.map(l => l.name)];
+
+/** What Y steps the order through, and what the list header calls each. */
+const SORTS: { key: string; label: string }[] = [
+  { key: 'pos', label: 'Position' }, { key: 'ovr', label: 'Level' }, { key: 'pot', label: 'Potential' }, { key: 'age', label: 'Age' },
+  { key: 'form', label: 'Form' }, { key: 'fit', label: 'Fitness' }, { key: 'apps', label: 'Appearances' }, { key: 'value', label: 'Value' },
+  { key: 'ends', label: 'Contract' },
 ];
 
 /** Keeper first, forwards last, as a squad list reads (CareerGame.Order). */
@@ -76,6 +78,10 @@ const RADAR: [string, string[]][] = [
 /**
  * The squad: the shape of it across the top, one list of every player under that (by position
  * until you sort it by another column), and the player you have picked opened out beside it.
+ *
+ * On a pad (docs/mockups/team-gamepad.html) the list is the one thing that takes the focus: up
+ * and down move the row and the card beside it follows; LT / RT step through the groups, Y the
+ * order, and A opens his page, where the things you can do with him are.
  */
 @Component({
   selector: 'fl-squad',
@@ -120,6 +126,16 @@ const RADAR: [string, string[]][] = [
       <!-- ------------------------------------------------------- the squad list -->
       <div class="body">
         <section class="panel list" aria-label="Squad list">
+          <div class="groups" role="tablist">
+            <span class="lt">LT</span>
+            @for (g of groupNames; track g; let gi = $index) {
+              <button role="tab" tabindex="-1" class="group" [class.on]="tab() === gi" [class.hot]="gi === 0 && attention().length > 0"
+                      [attr.aria-selected]="tab() === gi" (click)="selectTab(gi)">{{ g }} · {{ groupCount(gi) }}</button>
+            }
+            <span class="lt">RT</span>
+            <span class="spacer"></span>
+            <span class="sorted">Sorted by <b>{{ sortLabel() }}</b> <span class="lt">Y</span></span>
+          </div>
           <div class="scroll">
             <table>
               <thead>
@@ -131,7 +147,9 @@ const RADAR: [string, string[]][] = [
               </thead>
               <tbody>
                 @for (p of list(); track p.id; let i = $index) {
-                  <tr [class.on]="p.id === picked()" [class.gap]="newLine(i)" (click)="pick(p.id)" [attr.aria-selected]="p.id === picked()">
+                  <tr [class.on]="p.id === picked()" [class.gap]="newLine(i)" (click)="pick(p.id)" (dblclick)="open(p.id)"
+                      [attr.tabindex]="p.id === picked() ? 0 : -1" [attr.data-row]="p.id" (focus)="focusRow(p.id)"
+                      (keydown)="rowKey($event, i)" [attr.aria-selected]="p.id === picked()">
                     <td><span class="pos" [style.background]="lineColour(p.position) + '22'" [style.color]="lineColour(p.position)">{{ p.position }}</span></td>
                     <td class="name">
                       <span class="nm">{{ p.name }}</span>
@@ -160,7 +178,7 @@ const RADAR: [string, string[]][] = [
                     }
                   </tr>
                 } @empty {
-                  <tr><td class="empty-state" [attr.colspan]="cols().length">Nobody in the squad.</td></tr>
+                  <tr><td class="empty-state" [attr.colspan]="cols().length">{{ tab() === 0 ? 'Nobody needs you today.' : 'Nobody in the squad.' }}</td></tr>
                 }
               </tbody>
             </table>
@@ -248,19 +266,8 @@ const RADAR: [string, string[]][] = [
                 </div>
               }
 
-              @if (!nation()) {
-              <div class="buttons">
-                <button class="btn-g" (click)="talk('renew')">Offer contract</button>
-                @if (listedAt(); as asking) {
-                  <button class="btn-g" (click)="sell()" [attr.title]="'Up for sale at ' + money(asking)">For sale · {{ money(asking) }}</button>
-                  <button class="btn-g" (click)="unlist()">Take off the list</button>
-                } @else {
-                  <button class="btn-g" (click)="sell()">Put up for sale</button>
-                }
-                <button class="btn-g" (click)="talk('loan-out')">Loan out</button>
-                <button class="btn-g danger" (click)="release()">Release</button>
-              </div>
-              }
+              @if (listedAt(); as asking) { <div class="listed">Up for sale at <b>{{ money(asking) }}</b></div> }
+              <button class="btn-g his" (click)="open(p.id)"><span class="kbd">A</span> His page{{ nation() ? '' : ' and what you can do with him' }}</button>
             </div>
           } @else {
             <p class="empty-state">Choose a player from the list.</p>
@@ -401,7 +408,23 @@ const RADAR: [string, string[]][] = [
       background: #f5f7fa; box-shadow: 0 0 0 4px rgba(245, 247, 250, .15); }
     .contract .scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
 
-    .buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+    .groups { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .groups .group { height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; background: none; cursor: pointer;
+      color: var(--muted); font: 600 13.5px var(--body-font); white-space: nowrap; }
+    .groups .group.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    .groups .group.hot:not(.on) { color: var(--pink); }
+    .lt { font: 800 10px var(--body-font); padding: 3px 6px; border-radius: 5px; background: var(--fill); color: var(--faint); }
+    .sorted { font-size: 12.5px; color: var(--faint); display: inline-flex; gap: 6px; align-items: center; }
+    .sorted b { color: var(--text); }
+    .list { display: flex; flex-direction: column; }
+    .list .scroll { flex: 1; min-height: 0; height: auto; }
+    tbody tr:focus { outline: none !important; box-shadow: none !important; }
+    tbody tr:focus td { background: rgba(245, 184, 61, .13); }
+    tbody tr:focus td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+    .listed { padding: 9px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+    .his { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .kbd { font: 800 11px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: #2bb673; color: #fff; }
     .btn-g { height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--fill);
       color: var(--text); font: 600 13px var(--body-font); cursor: pointer; }
     .btn-g:hover { background: rgba(255, 255, 255, .08); }
@@ -415,9 +438,13 @@ const RADAR: [string, string[]][] = [
   `,
 })
 export class SquadPage extends CareerPage {
-  protected override readonly hints = 'A Open · LT / RT Tabs';
-  private readonly dialog = inject(MatDialog);
+  protected override readonly hints = 'A His page · Y Sort · LT / RT Groups';
+  protected override readonly tabs = GROUPS;
+  protected override readonly hasSecondary = true;
+  protected readonly groupNames = GROUPS;
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly flow = inject(SquadFlow);
 
   protected readonly rows = signal<SquadRow[]>([]);
   protected readonly room = signal<DressingRoomView | null>(null);
@@ -492,15 +519,37 @@ export class SquadPage extends CareerPage {
   protected readonly nation = computed(() => this.state.side() === 'nation');
   protected readonly cols = computed(() => this.nation() ? NATION_COLUMNS : COLUMNS);
   /** The column the list is sorted by; by position, keeper first, until you pick another. */
-  protected readonly sort = signal<{ key: string; desc: boolean }>({ key: 'pos', desc: false });
+  protected readonly sort = this.flow.sort;
+  protected override readonly tab = this.flow.tab;
+
+  /** Who needs you: out, out of contract soon, tired, unhappy. */
+  protected readonly attention = computed(() => {
+    const unhappy = new Set((this.room()?.players ?? []).filter(p => p.unhappy || p.asked).map(p => p.id));
+    return this.rows().filter(r => r.unavailable || this.endingSoon(r) || r.fitness < 70 || unhappy.has(r.id));
+  });
+
+  private inGroup(i: number): SquadRow[] {
+    if (i === 0) return this.attention();
+    if (i === 1) return this.rows();
+    const line = LINES[i - 2];
+    return this.rows().filter(r => line.of.includes(r.position));
+  }
+
+  protected groupCount(i: number): number {
+    return this.inGroup(i).length;
+  }
+
+  protected readonly sortLabel = computed(() => SORTS.find(x => x.key === this.sort().key)?.label
+    ?? this.cols().find(c => c.key === this.sort().key)?.title ?? '');
 
   protected readonly list = computed(() => {
+    const rows = this.inGroup(this.tab());
     const { key, desc } = this.sort();
     const byPos = (a: SquadRow, b: SquadRow) => order(a.position) - order(b.position) || b.level - a.level;
     const col = this.cols().find(c => c.key === key);
-    if (!col?.value) return [...this.rows()].sort((a, b) => (desc ? -1 : 1) * byPos(a, b));
+    if (!col?.value) return [...rows].sort((a, b) => (desc ? -1 : 1) * byPos(a, b));
     const get = col.value;
-    return [...this.rows()].sort((a, b) => {
+    return [...rows].sort((a, b) => {
       const x = get(a), y = get(b);
       if (x === y) return byPos(a, b);
       if (x === null) return 1;
@@ -530,38 +579,22 @@ export class SquadPage extends CareerPage {
     return s.key === key ? (s.desc ? ' ▾' : ' ▴') : '';
   }
 
-  /** 2028-06-30 → Jun 2028 */
-  protected ends(iso: string | null): string {
-    if (!iso) return '—';
-    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-  }
-
-  protected lineColour(position: string): string {
-    return LINES.find(l => l.of.includes(position))?.colour ?? '#8A94A8';
-  }
+  protected readonly ends = monthYear;
+  protected readonly lineColour = lineColour;
+  protected readonly tier = tier;
+  protected readonly barColour = barColour;
+  protected readonly fitColour = fitColour;
+  protected readonly initials = initials;
+  protected readonly shortName = shortName;
+  protected readonly firstName = firstName;
+  protected readonly lastName = lastName;
 
   protected glow(p: PlayerCard): string {
     return this.lineColour(p.position) + '33';
   }
 
-  protected tier(level: number): string {
-    return level >= 85 ? 't90' : level >= 75 ? 't80' : level >= 65 ? 't70' : level >= 55 ? 't60' : 't50';
-  }
-
-  protected barColour(value: number): string {
-    return value >= 80 ? '#3DD9C1' : value >= 65 ? '#F5B83D' : value >= 50 ? '#FFA27A' : '#FF8C97';
-  }
-
-  protected fitColour(value: number): string {
-    return value >= 85 ? '#3DD9C1' : value >= 70 ? '#F5B83D' : '#FF8C97';
-  }
-
   protected endingSoon(r: SquadRow): boolean {
-    // the year this season's contracts end in: "2026/27" ends on 30 June 2027, and a
-    // calendar-year league's "2027" on 31 December 2027
-    const season = this.state.info()?.season ?? '';
-    const by = season.includes('/') ? Number(season.slice(0, 4)) + 1 : Number(season);
-    return !!r.contractEnds && Number(r.contractEnds.slice(0, 4)) <= by;
+    return endingSoon(r.contractEnds, this.state.info()?.season ?? '');
   }
 
   // ------------------------------------------------------- the chosen player
@@ -622,71 +655,72 @@ export class SquadPage extends CareerPage {
 
   // ------------------------------------------------------------------ doing
 
+  private picking = 0;
+
   protected async pick(id: number) {
     this.picked.set(id);
+    this.flow.focused.set(id);
+    const ticket = ++this.picking;
     await this.notify.guard(async () => {
-      const [card, selling] = await Promise.all([this.api.player(id), this.api.selling().catch(() => null)]);
+      const [card, selling] = await Promise.all([this.api.player(id), this.nation() ? null : this.api.selling().catch(() => null)]);
+      if (ticket !== this.picking) return;
       this.card.set(card);
       this.listedAt.set(selling?.listed.find(l => l.playerId === id)?.asking ?? null);
     });
   }
 
-  /** Puts him up for sale or changes the price; blank takes what a club would ask, the price that sells. */
-  protected async sell() {
-    const p = this.card();
-    if (!p) return;
-    const now = this.listedAt();
-    const asked = prompt(now !== null
-      ? `What do you want for ${p.name}? He is up for sale at ${money(now)}.`
-      : `What do you want for ${p.name}? Leave it blank for the price a club would ask.`,
-      now !== null ? String(now) : '');
-    if (asked === null) return;
-    const value = asked.trim() === '' ? undefined : Number(asked.replace(/[^0-9]/g, ''));
-    await this.notify.guard(async () => {
-      const r = await this.api.listForTransfer(p.id, value);
-      this.notify.info(r.message);
-      await this.pick(p.id);
-    });
+  /** The row under the pad: the card follows it, a moment after it stops, so running down the list stays quick. */
+  private follow?: ReturnType<typeof setTimeout>;
+  protected focusRow(id: number) {
+    if (id === this.picked()) return;
+    this.picked.set(id);
+    this.flow.focused.set(id);
+    clearTimeout(this.follow);
+    this.follow = setTimeout(() => void this.pick(id), 140);
   }
 
-  protected async unlist() {
-    const p = this.card();
-    if (!p) return;
-    await this.notify.guard(async () => {
-      const r = await this.api.unlist(p.id);
-      this.notify.info(r.message);
-      await this.pick(p.id);
-    });
+  protected rowKey(e: KeyboardEvent, i: number) {
+    const l = this.list();
+    const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'PageDown' ? i + 10 : e.key === 'PageUp' ? i - 10 : null;
+    if (e.key === 'Enter') { e.preventDefault(); this.open(l[i].id); return; }
+    if (to === null) return;
+    e.preventDefault();
+    this.focusOn(l[Math.max(0, Math.min(l.length - 1, to))]?.id);
   }
 
-  protected async talk(kind: TalkKind) {
-    const p = this.card();
-    if (!p) return;
-    const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(
-      this.dialog, NegotiationDialog, { kind, card: p, yourClub: this.state.info()?.club ?? null });
-    if (await firstValue(ref.afterClosed())) await this.reload();
+  private focusOn(id: number | undefined, pick = true) {
+    if (id === undefined) return;
+    if (pick) this.focusRow(id);
+    // at once when the row is there, so quick presses each move a row; after drawing when it is not yet
+    const go = () => {
+      const el = document.querySelector<HTMLElement>(`fl-squad tr[data-row="${id}"]`);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: 'nearest' });
+      return !!el;
+    };
+    if (!go()) setTimeout(go);
   }
 
-  protected async release() {
-    const p = this.card();
-    if (!p) return;
-    const yes = await confirm(this.dialog, {
-      title: `Release ${p.name}?`,
-      text: `He leaves the club today and becomes a free agent. His wages of ${money(p.wage)} a week come off the bill, `
-        + 'and you get no fee for him.',
-      confirm: 'Release him', cancel: 'Keep him', danger: true,
-    });
-    if (!yes) return;
-    await this.notify.guard(async () => {
-      await this.api.release(p.id);
-      this.notify.info(`${p.name} has left the club`);
-      await this.reload();
-    });
+  /** His page, where the contract, the sale and the release are; ◀ ▶ there walks this list. */
+  protected open(id: number) {
+    this.flow.list.set(this.list().map(r => r.id));
+    this.flow.focused.set(id);
+    void this.router.navigate(['/squad/player', id]);
   }
 
-  private async reload() {
-    await this.load();
-    await this.state.refresh();
+  protected override selectTab(i: number) {
+    this.tab.set(i);
+    const first = this.list()[0];
+    if (first) this.focusOn(this.list().some(r => r.id === this.picked()) ? this.picked()! : first.id);
+  }
+
+  /** Y: the next order; the same order again turns it round. */
+  protected override secondary() {
+    const keys = SORTS.filter(x => this.cols().some(c => c.key === x.key)).map(x => x.key);
+    const at = keys.indexOf(this.sort().key);
+    const key = keys[(at + 1) % keys.length];
+    this.sort.set({ key, desc: !ASCENDING.has(key) });
+    if (this.picked() !== null) this.focusOn(this.picked()!, false);
   }
 
   protected async load() {
@@ -698,32 +732,14 @@ export class SquadPage extends CareerPage {
     this.rows.set(rows);
     this.room.set(room);
     // the one you had; on opening, the man another screen sent you to (?player=, the dressing room)
-    const sent = Number(this.route.snapshot.queryParamMap.get('player'));
+    const sent = Number(this.route.snapshot.queryParamMap.get('player')) || this.flow.focused();
     const keep = rows.find(r => r.id === this.picked())
       ?? (this.picked() === null ? rows.find(r => r.id === sent) : undefined)
       ?? rows.find(r => r.slot) ?? rows[0];
-    if (keep) await this.pick(keep.id);
-  }
-
-  // ------------------------------------------------------------------ names
-
-  protected initials(name: string): string {
-    const parts = name.split(' ').filter(Boolean);
-    return ((parts[0]?.[0] ?? '') + (parts[parts.length - 1]?.[0] ?? '')).toUpperCase();
-  }
-
-  protected shortName(name: string): string {
-    const parts = name.split(' ').filter(Boolean);
-    return parts.length > 1 ? `${parts[0][0]}. ${parts.slice(1).join(' ')}` : name;
-  }
-
-  protected firstName(name: string): string {
-    const parts = name.split(' ').filter(Boolean);
-    return parts.length > 1 ? parts.slice(0, -1).join(' ') : '';
-  }
-
-  protected lastName(name: string): string {
-    const parts = name.split(' ').filter(Boolean);
-    return parts[parts.length - 1] ?? name;
+    if (keep) {
+      if (!this.list().some(r => r.id === keep.id)) this.tab.set(1);
+      this.focusOn(keep.id, false);
+      await this.pick(keep.id);
+    }
   }
 }

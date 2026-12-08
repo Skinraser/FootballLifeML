@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 62;
+    public const int SchemaVersion = 64;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -843,6 +843,35 @@ public sealed class WorldDb : IDisposable
                 GROUP BY m.player_id, f.season, m.club_id
                 """, transaction: tx, commandTimeout: 600);
             SetMeta("schema_version", "62", tx);
+            tx.Commit();
+        }
+        if (version < 63)
+        {
+            // 63: a friendly of the country you manage is a fixture too, played on match day like
+            // its qualifiers, and knows the international it stands for
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('fixture') WHERE name = 'international_id'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE fixture ADD COLUMN international_id INTEGER", transaction: tx);
+            SetMeta("schema_version", "63", tx);
+            tx.Commit();
+        }
+        if (version < 64)
+        {
+            // 64: a season has a row for every club you managed in it, the ones you left during it too
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_season'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_season') WHERE name = 'left_on'", transaction: tx) == 0)
+            {
+                _conn.Execute("DROP TABLE IF EXISTS career_season_new", transaction: tx);
+                _conn.Execute(SchemaSql.SeasonTable("career_season_new"), transaction: tx);
+                _conn.Execute("""
+                    INSERT INTO career_season_new (season, club_id, competition_id, position, points, board_confidence, summary, closed_on)
+                    SELECT season, club_id, competition_id, position, points, board_confidence, summary, closed_on FROM career_season
+                    """, transaction: tx);
+                _conn.Execute("DROP TABLE career_season", transaction: tx);
+                _conn.Execute("ALTER TABLE career_season_new RENAME TO career_season", transaction: tx);
+            }
+            SetMeta("schema_version", "64", tx);
             tx.Commit();
         }
         {

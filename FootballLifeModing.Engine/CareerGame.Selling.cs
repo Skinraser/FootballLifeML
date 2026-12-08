@@ -66,6 +66,24 @@ public sealed partial class CareerGame
     internal long SuggestedAsking(long club, long playerId, int level, int age, DateOnly at) =>
         TransferRules.Answer(0, FeeValue(Economy.Value(level, age), ContractOf(playerId)?.Ends, at), KeyPlayer(club, playerId, at)).Asking;
 
+    /// <param name="Suggested">What a club would ask for him: the price that sells.</param>
+    /// <param name="Worth">What he is worth as a fee, with his contract counted.</param>
+    /// <param name="Ceiling">Over this and nobody comes at all.</param>
+    /// <param name="Asking">What you are asking now, when he is already up for sale.</param>
+    public sealed record SaleQuote(long PlayerId, long Suggested, long Worth, long Ceiling, long? Asking);
+
+    /// <summary>What the sale screen starts from: the price that sells, his worth, and the price nobody pays.</summary>
+    public SaleQuote QuoteSale(long playerId)
+    {
+        var c = Require();
+        var club = AtWork(c);
+        var p = Player(playerId);
+        if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        var worth = FeeValue(Economy.Value(p.Level, p.Age), p.Contract?.Ends, c.Date);
+        var asking = _conn.Rows<long>("SELECT asking FROM career_listed WHERE player_id = @playerId", new { playerId }).Cast<long?>().FirstOrDefault();
+        return new SaleQuote(playerId, SuggestedAsking(club, playerId, p.Level, p.Age, c.Date), worth, (long)(worth * Fanciful), asking);
+    }
+
     /// <summary>Puts a player up for sale at a price. Naming no price takes the one a club would ask.</summary>
     public string ListForTransfer(long playerId, long? asking = null)
     {

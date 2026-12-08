@@ -30,6 +30,7 @@ public sealed partial class CareerGame
         EnsureWorldSeason();
         var c = Require();
         if (c.NationClubId is not { } team) return [];
+        SyncCountryFriendlies();
         var from = Iso(SeasonCalendar.Start(c.SeasonYear));
         var own = YourCupFixtures(team).Select(f => f with { Yours = true }).ToList();
         // the country's competitive matches nobody mirrored: the ones played before you took over
@@ -56,6 +57,7 @@ public sealed partial class CareerGame
                 SELECT m.id, m.date, m.kind, m.home_club_id, h.name, m.away_club_id, a.name, m.home_goals, m.away_goals
                 FROM career_international m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
                 WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.date >= @from
+                  AND m.id NOT IN (SELECT international_id FROM fixture WHERE international_id IS NOT NULL)
                 """, new { team, from })
             .Select(m => new FixtureView(-(FriendlyIds + m.Id), 0, m.Date, m.HomeId, m.Home, m.AwayId, m.Away,
                 (int?)m.HomeGoals, (int?)m.AwayGoals, null, true, null,
@@ -128,7 +130,53 @@ public sealed partial class CareerGame
     void DropCountryNights(long team, SqliteTransaction tx) =>
         _conn.Execute("""
             DELETE FROM fixture
-            WHERE cont_match_id IS NOT NULL AND home_goals IS NULL AND (home_club_id = @team OR away_club_id = @team)
-              AND cont_match_id IN (SELECT id FROM career_cont_match WHERE home_goals IS NULL)
+            WHERE home_goals IS NULL AND (home_club_id = @team OR away_club_id = @team)
+              AND (cont_match_id IN (SELECT id FROM career_cont_match WHERE home_goals IS NULL)
+                   OR international_id IN (SELECT id FROM career_international WHERE home_goals IS NULL))
             """, new { team }, tx);
+
+    /// <summary>
+    /// Puts the friendlies of the country you manage on your fixture list, as its qualifiers are
+    /// (SyncCountryNights): a friendly is played on match day — the line-up, the team talk, FL26 —
+    /// and the international it stands for takes its score afterwards (SettleFriendly). Asked on
+    /// every read and after a window's friendlies are arranged; it writes only when there is one
+    /// to put there.
+    /// </summary>
+    void SyncCountryFriendlies()
+    {
+        var c = Current;
+        if (c?.NationClubId is not { } team) return;
+        const string waiting = """
+            FROM career_international m
+            WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.home_goals IS NULL AND m.date >= @today
+              AND m.id NOT IN (SELECT international_id FROM fixture WHERE international_id IS NOT NULL)
+            """;
+        if (_conn.ExecuteScalar<long>("SELECT count(*) " + waiting, new { team, today = c.GameDate }) == 0) return;
+        _conn.Execute("""
+            INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, international_id)
+            SELECT @season, NULL, 0, m.date, m.home_club_id, m.away_club_id, @friendly, m.id
+            """ + "\n" + waiting, new { season = c.Season, team, today = c.GameDate, friendly = Friendly });
+    }
+
+    /// <summary>
+    /// A friendly of yours once played: the international takes the score, and the country's
+    /// rating moves as it does for anybody's friendly. The caps were kept with the match (Finish).
+    /// </summary>
+    void SettleFriendly(long fixtureId)
+    {
+        var f = _conn.Rows<(long? Match, long Home, long Away, long? Hg, long? Ag)>(
+            "SELECT international_id, home_club_id, away_club_id, home_goals, away_goals FROM fixture WHERE id = @fixtureId",
+            new { fixtureId }).FirstOrDefault();
+        if (f.Match is not { } id || f.Hg is not { } hg || f.Ag is not { } ag) return;
+        _conn.Execute("UPDATE career_international SET home_goals = @hg, away_goals = @ag WHERE id = @id", new { id, hg, ag });
+        RateResult(f.Home, f.Away, (int)hg, (int)ag, MatchImportance.Friendly);
+    }
+
+    /// <summary>The fixture a friendly of yours is played as, when it has one.</summary>
+    internal long? FriendlyFixture(long internationalId) => _conn.ExecuteScalar<long?>(
+        "SELECT id FROM fixture WHERE international_id = @internationalId", new { internationalId });
+
+    /// <summary>Whether a fixture is a friendly of the country you manage.</summary>
+    internal bool IsFriendly(long fixtureId) => _conn.ExecuteScalar<long?>(
+        "SELECT international_id FROM fixture WHERE id = @fixtureId", new { fixtureId }) != null;
 }

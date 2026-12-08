@@ -48,6 +48,8 @@ public sealed partial class CareerGame
             var minutes = academy ? Growth.Enough : playing(p);
             var lost = Growth.Wasted(p.Level, (int)g.Potential, p.Age, minutes);
             if (lost >= 0.5) g.Potential = Math.Max(p.Level, g.Potential - (long)Math.Round(lost));
+            // and nobody could become more than his age still allows (Growth.Reachable)
+            g.Potential = Math.Min(g.Potential, Growth.Reachable((int)g.Potential, p.Level, p.Age));
             var factor = TrainingRules.GrowthFactor(StaffAt(p.ClubId), p.Position == Positions.GK, Emphasis.Balanced, Intensity.Normal, p.Position, p.Age);
             var who = Personality.Of(c.Seed, p.Id);
             var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber),

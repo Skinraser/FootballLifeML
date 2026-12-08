@@ -79,7 +79,7 @@ static class CareerEndpoints
         g.MapPost("/continue", (World w) => Run(w, c => c.Continue()));
         // the same, a day at a time, so the calendar shows each day as it is done
         g.MapPost("/continue-step", (World w) => Run(w, c => c.ContinueStep()));
-        g.MapPost("/simulate-to", (World w, SimulateToRequest r) => Run(w, c => c.SimulateTo(r.Date, r.BudgetMs is > 0 ? TimeSpan.FromMilliseconds(r.BudgetMs.Value) : null)));
+        g.MapPost("/simulate-to", (World w, SimulateToRequest r) => Run(w, c => c.SimulateTo(r.Date, r.BudgetMs is > 0 ? TimeSpan.FromMilliseconds(r.BudgetMs.Value) : null, r.LeaveTheDay)));
         // Continue begins the next season itself when the one being played is over, so nothing in
         // the app presses this; it stays because a season is still a thing that can be begun.
         g.MapPost("/next-season", (World w) => Run(w, c => c.NextSeason()));
@@ -218,6 +218,7 @@ static class CareerEndpoints
         g.MapGet("/transfer-centre/clubs/{id:long}", (World w, long id, string? period) => Get(w, c => c.TransferClub(id, period)));
         // the players you have put up for sale, and what you want for them (docs/selling.md)
         g.MapGet("/selling", (World w) => Get(w, c => c.Selling()));
+        g.MapGet("/selling/{playerId:long}/quote", (World w, long playerId) => Get(w, c => c.QuoteSale(playerId)));
         g.MapPost("/selling/{playerId:long}", (World w, long playerId, ListRequest r) =>
             Run(w, c => new { message = c.ListForTransfer(playerId, r.Asking) }));
         g.MapPost("/selling/{playerId:long}/unlist", (World w, long playerId) =>
@@ -356,4 +357,4 @@ public sealed record SeenRequest(IReadOnlyList<long>? Ids);
 
 /// <param name="Date">The day to run the career on to, yyyy-MM-dd.</param>
 /// <param name="BudgetMs">How long one call may work before it answers; short for a run shown day by day.</param>
-public sealed record SimulateToRequest(string Date, int? BudgetMs = null);
+public sealed record SimulateToRequest(string Date, int? BudgetMs = null, bool LeaveTheDay = false);

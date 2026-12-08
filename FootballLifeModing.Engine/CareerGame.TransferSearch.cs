@@ -147,7 +147,7 @@ public sealed partial class CareerGame
             var seen = Seen(id, known);
             if (seen && known >= Scouting.EnoughForPotential)
             {
-                var pot = L(r["potential"]) > 0 ? (int)L(r["potential"]) : PotentialOf(id, level, age, clubId);
+                var pot = L(r["potential"]) > 0 ? Growth.Reachable((int)L(r["potential"]), level, age) : PotentialOf(id, level, age, clubId);
                 var spread = potentialSpread + Scouting.Spread(known);
                 potential = Growth.Range(pot, level, spread);
                 high = pot <= level + 1 ? level : Math.Min(99, pot + spread);
