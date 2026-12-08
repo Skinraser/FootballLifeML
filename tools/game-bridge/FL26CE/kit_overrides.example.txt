@@ -1,0 +1,4 @@
+﻿# kit_overrides.txt - which kit a club wears in the game, when the automatic choice (the library folder named like the club) is wrong or missing.
+# One line per club:   Club name as the app shows it = League folder\Kit folder     (folders under SiderAddons\content\kits\_FL26Megapack)
+# Lines starting with # are ignored. Example:
+# Dynamo Kyiv = Ukrainian Premier League\Livyi Bereh Kyiv
