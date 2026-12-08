@@ -288,7 +288,9 @@ try {
     $fm = $null; $fmSide = ''
     try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation } catch { $null = $_ }
     $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
-    if ($pickFormation) { $seq = $seq -replace ',Enter$', '' }
+    # diagnostics: while pause_at_menu.flag exists the run stops at the match menu (before the kick-off key) and goes on when it is deleted
+    $pauseFlag = Test-Path "$here\pause_at_menu.flag"
+    if ($pickFormation -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }
     $matchStart = Get-Date
     # the controllers stay muted inside the game until the kick-off key has gone out
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
@@ -302,7 +304,13 @@ try {
       $why = Select-GameFormation -Side $fmSide -Index ([int]$fm.row) -Name ([string]$fm.name)
       if ($why) { Set-State 'formation' ("formation not set, the game plays its own: $why") }
       $matchStart = Get-Date
-      $null = Send-Keys 'Enter' 1500                      # the kick-off key the burst left out
+      if (-not $pauseFlag) { $null = Send-Keys 'Enter' 1500 }                      # the kick-off key the burst left out
+    }
+    if ($pauseFlag -and $bcode -eq 0) {
+      Set-State 'paused' 'stopped at the match menu for a look at the game (diagnostics); delete pause_at_menu.flag to go on'
+      $until = (Get-Date).AddMinutes(30); while ((Test-Path "$here\pause_at_menu.flag") -and (Get-Date) -lt $until) { Start-Sleep 2 }
+      $matchStart = Get-Date
+      $null = Send-Keys 'Enter' 1500
     }
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null
     # a helper, compiled and waiting, mutes the pad the moment the match ends (starting one then took 2 s)

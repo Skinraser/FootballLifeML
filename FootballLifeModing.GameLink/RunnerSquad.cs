@@ -222,6 +222,33 @@ public static class RunnerSquad
     public static int[] Abilities(int position, int level, PlayerAbilities? known)
     {
         var ours = (known ?? PlayerAbilities.Typical(position, Math.Clamp(level, Unused, 99))).ToArray();
-        return OurAbilityInSlot.Select(a => Math.Clamp(ours[a], Unused, 99)).ToArray();
+        var slots = OurAbilityInSlot.Select(a => Math.Clamp(ours[a], Unused, 99)).ToArray();
+        return position == 0 ? slots : CalibratedOutfield(slots, level);
+    }
+
+    /// <summary>
+    /// The game's overall of an outfield player, as it shows on its lineup screen, from his 20 outfield abilities: fitted on the 42 outfield
+    /// players of one match (2026-12-08, game overall against the mean of their outfield slots, rmse 1.4). A player the app rates 70 showed 63-68.
+    /// Goalkeepers needed nothing: the app's level (goalkeeping mean minus 8) and the game's overall agree within a point.
+    /// </summary>
+    public static double GameOverall(IEnumerable<int> outfieldAbilities) => GameIntercept + GameSlope * outfieldAbilities.Average();
+    const double GameSlope = 1.72, GameIntercept = -48.1;
+
+    /// <summary>
+    /// The outfield abilities lifted together until the game's overall for them is the level the career shows, so a 70 in the app is a 70 in
+    /// the game. Capped at 99, so the best players come out a little under their level.
+    /// </summary>
+    static int[] CalibratedOutfield(int[] slots, int level)
+    {
+        var outfield = Enumerable.Range(0, slots.Length).Where(i => OurAbilityInSlot[i] < 20).ToArray();
+        var result = (int[])slots.Clone();
+        var target = Math.Clamp(level, Unused, 99);
+        for (var pass = 0; pass < 4; pass++)
+        {
+            var lift = (int)Math.Round((target - GameOverall(outfield.Select(i => result[i]))) / GameSlope);
+            if (lift <= 0) break;
+            foreach (var i in outfield) result[i] = Math.Min(99, result[i] + lift);
+        }
+        return result;
     }
 }
