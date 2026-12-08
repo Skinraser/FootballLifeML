@@ -120,6 +120,24 @@ public static class KitLibrary
         return null;
     }
 
+    // words that say what sort of club it is, not which: left out when two names are compared
+    static readonly HashSet<string> Generic = new("nk hnk gnk fk ik bk sk sc cd cf fc ac as ss us sv tsv vfl vfb tsg ud sd rc rcd ca afc kks ks if sf ff kf kv ksv rsc fsv spvgg club futbol football fotbal klub kulubu spor sport sportif asociacion deportivo deportiva de da do del la el the".Split(' '));
+
+    /// <summary>The distinctive words of a club's name, accents and club-type words taken off.</summary>
+    static List<string> Core(string name) => Regex.Split(Plain(name), "[^a-z0-9]+").Where(w => w.Length > 0 && !Generic.Contains(w)).ToList();
+
+    static bool SameWord(string a, string b) =>
+        a == b || (Math.Min(a.Length, b.Length) >= 5 && Math.Abs(a.Length - b.Length) <= 3 && (a.StartsWith(b, StringComparison.Ordinal) || b.StartsWith(a, StringComparison.Ordinal)));
+
+    /// <summary>3: the same words; 2: all the words of the shorter name are in the longer (and say something); 0: no.</summary>
+    static int Likeness(List<string> a, List<string> b)
+    {
+        var (small, big) = a.Count <= b.Count ? (a, b) : (b, a);
+        if (!small.All(s => big.Any(x => SameWord(s, x)))) return 0;
+        if (a.Count == b.Count && b.All(s => a.Any(x => SameWord(s, x)))) return 3;
+        return small.Count >= 2 || small[0].Length >= 5 ? 2 : 0;
+    }
+
     /// <summary>
     /// Gives every club that has no kit (or whose folder is gone from the library) the library's folder of that name. A kit chosen by
     /// hand and still in the library is left alone unless <paramref name="overwrite"/>. Each change is in the change log, so it can be undone.
@@ -133,17 +151,78 @@ public static class KitLibrary
             FROM club c LEFT JOIN competition co ON co.id = c.competition_id LEFT JOIN nation n ON n.id = c.nation_id
             WHERE c.kind = 0 ORDER BY c.name
             """).ToList();
-        int assigned = 0, kept = 0, ambiguous = 0, unmatched = 0;
-        List<string> ambiguousSample = [], unmatchedSample = [];
-        using var tx = db.Connection.BeginTransaction();
+        int assigned = 0, kept = 0;
+        var chosenFor = new Dictionary<long, KitFolder>();
+        var tied = new HashSet<long>();
+        var pending = new List<(long Id, string Name, string? League, string? Nation, string? Kit)>();
         foreach (var club in clubs)
         {
             if (!overwrite && club.Kit != null && have.Contains(club.Kit)) { kept++; continue; }
             var chosen = Choose(club.Name, club.League, club.Nation, folders, out var tie);
-            if (chosen == null)
+            if (chosen != null) chosenFor[club.Id] = chosen;
+            else { pending.Add(club); if (tie) tied.Add(club.Id); }
+        }
+
+        // Pass 2: the world's names are often shorter than the library's ("Aalesund" / "Aalesunds FK", "Bjelovar" / "NK Bjelovar").
+        // A library league belongs to the country of the clubs already matched into it; a club is then compared, by the distinctive
+        // words of the names, with the unused folders of its own country's leagues and of leagues not yet placed.
+        var byId = clubs.ToDictionary(c => c.Id);
+        var taken = new HashSet<string>(clubs.Where(c => !chosenFor.ContainsKey(c.Id) && c.Kit != null && have.Contains(c.Kit) && !overwrite).Select(c => c.Kit!)
+            .Concat(chosenFor.Values.Select(f => f.Ref)), StringComparer.OrdinalIgnoreCase);
+        var coreOf = folders.ToDictionary(f => f.Ref, f => Core(f.Club), StringComparer.OrdinalIgnoreCase);
+        for (var round = 0; round < 4 && pending.Count > 0; round++)
+        {
+            var leagueNation = folders.GroupBy(f => f.League).ToDictionary(g => g.Key, g =>
+                clubs.Where(c => c.Nation != null && (chosenFor.TryGetValue(c.Id, out var f) ? f.Ref : (c.Kit != null && !overwrite ? c.Kit : null)) is { } r && g.Any(x => x.Ref == r))
+                    .GroupBy(c => c.Nation!).OrderByDescending(n => n.Count()).Select(n => n.Key).FirstOrDefault());
+            var free = folders.Where(f => !taken.Contains(f.Ref)).ToList();
+            // club -> its single best folder at the best level of likeness (3 the same words, 2 one name inside the other)
+            var wants = new List<(long Club, KitFolder Folder, int Level)>();
+            foreach (var club in pending)
             {
-                if (tie) { ambiguous++; if (ambiguousSample.Count < 40) ambiguousSample.Add($"{club.Name} ({club.League ?? club.Nation})"); }
-                else { unmatched++; if (unmatchedSample.Count < 40) unmatchedSample.Add($"{club.Name} ({club.League ?? club.Nation})"); }
+                var core = Core(club.Name);
+                if (core.Count == 0) continue;
+                var level = 0;
+                var best = new List<KitFolder>();
+                foreach (var f in free)
+                {
+                    if (leagueNation.GetValueOrDefault(f.League) is { } nation && nation != club.Nation) continue;
+                    var l = Likeness(core, coreOf[f.Ref]);
+                    if (l == 0 || l < level) continue;
+                    if (l > level) { level = l; best.Clear(); }
+                    best.Add(f);
+                }
+                if (best.Count > 1)
+                {
+                    var fit = best.Select(f => (Folder: f, Fit: LeagueFit(f.League, club.League, club.Nation))).OrderByDescending(x => x.Fit).ToList();
+                    if (fit[0].Fit > fit[1].Fit) best = [fit[0].Folder];
+                }
+                if (best.Count == 1) wants.Add((club.Id, best[0], level));
+                else if (best.Count > 1) tied.Add(club.Id);
+            }
+            // a folder two clubs want goes to neither, and the better likeness goes first so a club's own name wins over a partial one
+            var progress = false;
+            foreach (var w in wants.GroupBy(x => x.Folder.Ref).Where(g => g.Count() == 1).Select(g => g.Single()).OrderByDescending(x => x.Level))
+            {
+                if (taken.Contains(w.Folder.Ref)) continue;
+                chosenFor[w.Club] = w.Folder; taken.Add(w.Folder.Ref); tied.Remove(w.Club); progress = true;
+            }
+            foreach (var w in wants.GroupBy(x => x.Folder.Ref).Where(g => g.Count() > 1).SelectMany(g => g)) tied.Add(w.Club);
+            pending = pending.Where(c => !chosenFor.ContainsKey(c.Id)).ToList();
+            if (!progress) break;
+        }
+
+        int ambiguous = 0, unmatched = 0;
+        List<string> ambiguousSample = [], unmatchedSample = [];
+        using var tx = db.Connection.BeginTransaction();
+        foreach (var club in clubs)
+        {
+            if (!chosenFor.TryGetValue(club.Id, out var chosen))
+            {
+                if (!overwrite && club.Kit != null && have.Contains(club.Kit)) continue;
+                var label = $"{club.Name} ({club.League ?? club.Nation})";
+                if (tied.Contains(club.Id)) { ambiguous++; if (ambiguousSample.Count < 40) ambiguousSample.Add(label); }
+                else { unmatched++; if (unmatchedSample.Count < 40) unmatchedSample.Add(label); }
                 continue;
             }
             if (chosen.Ref == club.Kit) { kept++; continue; }
