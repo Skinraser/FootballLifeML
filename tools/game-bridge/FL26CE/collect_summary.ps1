@@ -161,7 +161,7 @@ function Read-TimelineFrame([string]$shot) {
       $wpx = ($mx - $mn + 1) / $k; $hpx = ($bot - $top + 1) / $k
       if ($hpx -ge 9 -and $wpx -ge 12 -and $wpx -le 40) {
         $m = $null
-        if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ($top - [int](3 * $k)) ([int](36 * $k)) ($bot - $top + [int](6 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
+        if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ($top - [int](3 * $k)) ([int](36 * $k)) ($bot - $top + [int](6 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})(?:\+(\d{1,2}))?'?$") { $m = [int]$Matches[1]; if ($Matches[2]) { $m += [int]$Matches[2] } } }   # "90+4'" is minute 94
         $circles += [pscustomobject]@{ y = ($top + $bot) / 2.0 / $k; minute = $m }
       }
       $y = $bot + 1
