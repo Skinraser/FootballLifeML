@@ -34,7 +34,6 @@ export const routes: Routes = [
   { path: 'transfers/refine', loadComponent: () => import('./pages/transfers/refine').then(m => m.TransfersRefinePage) },
   { path: 'transfers/results', loadComponent: () => import('./pages/transfers/results').then(m => m.TransfersResultsPage) },
   { path: 'transfers/player/:id', loadComponent: () => import('./pages/transfers/player').then(m => m.TransfersPlayerPage) },
-  { path: 'transfers/offer/:id', loadComponent: () => import('./pages/transfers/offer').then(m => m.TransfersOfferPage) },
   { path: 'transfers/shortlist', loadComponent: () => import('./pages/transfers/shortlist').then(m => m.TransfersShortlistPage) },
   { path: 'transfers/bids', loadComponent: () => import('./pages/transfers/bids').then(m => m.TransfersBidsPage) },
   { path: 'transfers/selling', loadComponent: () => import('./pages/transfers/selling').then(m => m.TransfersSellingPage) },

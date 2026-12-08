@@ -1,8 +1,12 @@
-import { Component, computed, effect, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { debounce } from '@ui/shared/debounce';
 import { money } from '../../core/format';
 import { SearchQuery } from '../../core/models';
 import { AVAILABILITY } from '../../shared/search-filters';
+import { MatDialog } from '@angular/material/dialog';
+import { firstValue, openCareerDialog } from '../../shared/dialogs';
+import { ListPickData, ListPickDialog } from '../../shared/list-pick-dialog';
+import { ChoiceRow } from '../../shared/stepper';
 import { NEW_QUERY, Stepper, TransferStep, TxBar, TX_STYLES, moneyLadder } from './common';
 
 type Group = 'position' | 'age' | 'money' | 'availability' | 'where' | 'profile' | 'scouting';
@@ -25,7 +29,7 @@ const PITCH: { name: string; x: number; y: number }[] = [
  */
 @Component({
   selector: 'fl-transfers-refine',
-  imports: [Stepper, TxBar],
+  imports: [Stepper, ChoiceRow, TxBar],
   template: `
     <div class="tx">
       <fl-tx-bar [crumbs]="['Transfers', 'Search', flow.title()]" />
@@ -53,10 +57,7 @@ const PITCH: { name: string; x: number; y: number }[] = [
                           (click)="togglePosition(p.name)">{{ p.name }}</button>
                 }
               </div>
-              <div class="seg">
-                <button type="button" [class.on]="!q().canPlay" (click)="set({ canPlay: false })">Plays it naturally</button>
-                <button type="button" [class.on]="q().canPlay" (click)="set({ canPlay: true })">Can play there</button>
-              </div>
+              <fl-choice label="Who counts" [options]="canPlay" [value]="!!q().canPlay" (valueChange)="set({ canPlay: !!$event })" />
             }
             @case ('age') {
               <h3>Age and ability</h3>
@@ -75,101 +76,40 @@ const PITCH: { name: string; x: number; y: number }[] = [
             }
             @case ('availability') {
               <h3>Availability</h3>
-              <div class="choices">
-                @for (a of availability; track a.label) {
-                  <button type="button" [class.on]="(q().availability ?? null) === a.key" (click)="set({ availability: a.key })">{{ a.label }}</button>
-                }
-              </div>
+              <fl-choice label="Who" [options]="availability" [value]="q().availability ?? null" (valueChange)="set({ availability: $event ?? null })" />
               <button type="button" class="toggle" [class.on]="q().willing" (click)="set({ willing: !q().willing })"><i></i>Would consider joining you</button>
               <button type="button" class="toggle" [class.on]="q().hideInjured" (click)="set({ hideInjured: !q().hideInjured })"><i></i>Leave out the injured</button>
               <button type="button" class="toggle" [class.on]="q().hideRivals" (click)="set({ hideRivals: !q().hideRivals })"><i></i>Leave out your league's rivals</button>
             }
             @case ('where') {
               <h3>Where he plays</h3>
-              <div class="choices">
-                <button type="button" [class.on]="q().confederation == null" (click)="setConfederation(null)">Anywhere</button>
-                @for (c of options()?.confederations ?? []; track c.id) {
-                  <button type="button" [class.on]="q().confederation === c.id" (click)="setConfederation(c.id)">{{ c.name }}</button>
-                }
-              </div>
-              <div class="choices small">
-                <span class="k">His club, against yours</span>
+              <fl-choice label="Confederation" [options]="confederations()" [value]="q().confederation ?? null" (valueChange)="setConfederation($event ?? null)" />
+              <div class="levels">
+                <span class="lbl">His club, against yours</span>
                 @for (l of clubLevels; track l.key) {
                   <button type="button" [class.on]="hasLevel(l.key)" (click)="toggleLevel(l.key)">{{ l.label }}</button>
                 }
               </div>
-              <div class="lists">
-                <div class="pick">
-                  <span class="k">Countries{{ (q().countries ?? []).length ? ' · ' + (q().countries ?? []).length + ' picked' : '' }}</span>
-                  <div class="scroll">
-                    @for (c of countryChoices(); track c.id) {
-                      <button type="button" [class.on]="(q().countries ?? []).includes(c.id)" (click)="toggleCountry(c.id)">{{ c.name }}</button>
-                    }
-                  </div>
-                </div>
-                <div class="pick">
-                  <span class="k">League</span>
-                  <div class="scroll">
-                    <button type="button" [class.on]="q().league == null" (click)="set({ league: null })">Any league</button>
-                    @for (l of leagueChoices(); track l.id) {
-                      <button type="button" [class.on]="q().league === l.id" (click)="set({ league: l.id })">{{ l.name }}</button>
-                    }
-                  </div>
-                </div>
-                <div class="pick">
-                  <span class="k">His nationality</span>
-                  <div class="scroll">
-                    <button type="button" [class.on]="q().nationality == null" (click)="set({ nationality: null })">Any</button>
-                    @for (c of nationChoices(); track c.id) {
-                      <button type="button" [class.on]="q().nationality === c.id" (click)="set({ nationality: c.id })">{{ c.name }}</button>
-                    }
-                  </div>
-                </div>
-              </div>
+              <button type="button" class="list-row" (click)="pickCountries()"><span>Countries</span><b [class.set]="(q().countries ?? []).length">{{ countriesShown() }}</b><em>A ›</em></button>
+              <button type="button" class="list-row" (click)="pickLeague()"><span>League</span><b [class.set]="q().league != null">{{ leagueShown() }}</b><em>A ›</em></button>
+              <button type="button" class="list-row" (click)="pickNation()"><span>His nationality</span><b [class.set]="q().nationality != null">{{ nationShown() }}</b><em>A ›</em></button>
             }
             @case ('profile') {
               <h3>Profile</h3>
-              <div class="choices">
-                <span class="k">Stronger foot</span>
-                <button type="button" [class.on]="q().foot == null" (click)="set({ foot: null })">Either</button>
-                <button type="button" [class.on]="q().foot === 0" (click)="set({ foot: 0 })">Right</button>
-                <button type="button" [class.on]="q().foot === 1" (click)="set({ foot: 1 })">Left</button>
-              </div>
+              <fl-choice label="Stronger foot" [options]="feet" [value]="q().foot ?? null" (valueChange)="set({ foot: $event ?? null })" />
               <fl-stepper label="Height from (cm)" [start]="180" [min]="150" [max]="210" [value]="q().minHeight ?? null" (valueChange)="set({ minHeight: $event })" />
-              <div class="lists two">
-                <div class="pick">
-                  <span class="k">Skill</span>
-                  <div class="scroll">
-                    <button type="button" [class.on]="!q().skill" (click)="set({ skill: null })">Any</button>
-                    @for (s of options()?.skills ?? []; track s) {
-                      <button type="button" [class.on]="q().skill === s" (click)="set({ skill: s })">{{ s }}</button>
-                    }
-                  </div>
-                </div>
-                <div class="pick">
-                  <span class="k">Personality</span>
-                  <div class="scroll">
-                    <button type="button" [class.on]="!q().personality" (click)="set({ personality: null })">Any</button>
-                    @for (s of options()?.personalities ?? []; track s) {
-                      <button type="button" [class.on]="q().personality === s" (click)="set({ personality: s })">{{ s }}</button>
-                    }
-                  </div>
-                </div>
-              </div>
+              <button type="button" class="list-row" (click)="pickWord('skill')"><span>Skill</span><b [class.set]="!!q().skill">{{ q().skill ?? 'any' }}</b><em>A ›</em></button>
+              <button type="button" class="list-row" (click)="pickWord('personality')"><span>Personality</span><b [class.set]="!!q().personality">{{ q().personality ?? 'any' }}</b><em>A ›</em></button>
             }
             @case ('scouting') {
               <h3>Scouting</h3>
-              <div class="choices">
-                @for (k of knowledge; track k.label) {
-                  <button type="button" [class.on]="(q().knowledge ?? null) === k.key" (click)="set({ knowledge: k.key })">{{ k.label }}</button>
-                }
-              </div>
+              <fl-choice label="How well you know him" [options]="knowledge" [value]="q().knowledge ?? null" (valueChange)="set({ knowledge: $event ?? null })" />
               <button type="button" class="toggle" [class.on]="q().shortlistOnly" (click)="set({ shortlistOnly: !q().shortlistOnly })"><i></i>Only players on my shortlist</button>
             }
           }
           <button type="button" class="match" (click)="see()">
             <b>{{ count() === null ? '…' : count()! >= 5000 ? '5,000+' : count()!.toLocaleString('en-GB') }}</b>
-            <span>players match<small>X or A here to see them</small></span>
+            <span>players match<small>X to see them</small></span>
           </button>
         </section>
       </div>
@@ -219,6 +159,16 @@ const PITCH: { name: string; x: number; y: number }[] = [
     .spot { position: absolute; transform: translate(-50%, -50%); height: 34px; min-width: 54px; padding: 0 8px; border-radius: 9px; border: 0; cursor: pointer;
       font: 700 13px var(--body-font); background: rgba(7, 10, 18, .75); color: #c9d0dc; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
     .spot.on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+    .levels { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); }
+    .levels .lbl { flex: 1; color: var(--muted); font-size: 14px; }
+    .levels button { height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--fill); color: var(--muted); font: 600 14px var(--body-font); cursor: pointer; }
+    .levels button.on { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 45%, transparent); }
+    .list-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line);
+      color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .list-row span { flex: 1; color: var(--muted); font-size: 14px; }
+    .list-row b { font: 700 18px var(--heading); color: var(--faint); max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-row b.set { color: var(--accent); }
+    .list-row em { font-style: normal; color: var(--faint); font-size: 13px; }
     .match { position: sticky; bottom: 0; margin-top: auto; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 14px; border: 1px solid transparent;
       background: color-mix(in srgb, var(--purple) 22%, var(--panel-2)); color: var(--text); text-align: left; cursor: pointer; flex: none; }
     .match b { font: 800 40px/1 var(--heading); color: var(--purple); }
@@ -249,6 +199,20 @@ export class TransfersRefinePage extends TransferStep {
     { key: 'where', label: 'Where', none: 'the whole world' }, { key: 'profile', label: 'Profile', none: 'any' },
     { key: 'scouting', label: 'Scouting', none: 'known or not' },
   ];
+
+  private readonly dialog = inject(MatDialog);
+  protected readonly canPlay = [{ key: false, label: 'Plays it naturally' }, { key: true, label: 'Can play there' }];
+  protected readonly feet: { key: number | null; label: string }[] = [{ key: null, label: 'Either' }, { key: 0, label: 'Right' }, { key: 1, label: 'Left' }];
+  protected readonly confederations = computed(() => [{ key: null as number | null, label: 'Anywhere' },
+    ...(this.options()?.confederations ?? []).map(c => ({ key: c.id as number | null, label: c.name }))]);
+  protected readonly countriesShown = computed(() => {
+    const ids = this.q().countries ?? [];
+    if (!ids.length) return 'any';
+    const names = (this.options()?.countries ?? []).filter(c => ids.includes(c.id)).map(c => c.name);
+    return names.length <= 3 ? names.join(', ') : `${names.length} picked`;
+  });
+  protected readonly leagueShown = computed(() => this.options()?.leagues.find(l => l.id === this.q().league)?.name ?? 'any league');
+  protected readonly nationShown = computed(() => this.options()?.countries.find(c => c.id === this.q().nationality)?.name ?? 'any');
 
   private readonly recount = debounce(() => void this.countNow(), 250);
 
@@ -324,6 +288,50 @@ export class TransfersRefinePage extends TransferStep {
     const now = this.q().countries ?? [];
     this.set({ countries: now.includes(id) ? now.filter(x => x !== id) : [...now, id], league: null });
   }
+  /** A long list in a popup; resolves to what was picked, or undefined when left with B. */
+  private async list<T>(data: ListPickData<T>): Promise<T[] | undefined> {
+    const ref = openCareerDialog<ListPickDialog<T>, ListPickData<T>, T[] | undefined>(this.dialog, ListPickDialog, data,
+      { width: 'min(860px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    return r;
+  }
+
+  private sheetBack(label: string) {
+    setTimeout(() => Array.from(document.querySelectorAll<HTMLElement>('.tx [data-sheet] .list-row'))
+      .find(b => b.querySelector('span')?.textContent === label)?.focus(), 30);
+  }
+
+  protected async pickCountries() {
+    const conf = this.options()?.confederations.find(c => c.id === this.q().confederation)?.name;
+    const r = await this.list<number>({ title: 'Countries', sub: conf ? `in ${conf}` : 'anywhere', multi: true,
+      options: this.countryChoices().map(c => ({ key: c.id, label: c.name })), picked: this.q().countries ?? [] });
+    if (r) this.set({ countries: r.length ? r : null, league: null });
+    this.sheetBack('Countries');
+  }
+
+  protected async pickLeague() {
+    const r = await this.list<number>({ title: 'League', multi: false, anyLabel: 'Any league',
+      options: this.leagueChoices().map(l => ({ key: l.id, label: l.name })), picked: this.q().league != null ? [this.q().league!] : [] });
+    if (r) this.set({ league: r[0] ?? null });
+    this.sheetBack('League');
+  }
+
+  protected async pickNation() {
+    const r = await this.list<number>({ title: 'His nationality', multi: false,
+      options: this.nationChoices().map(c => ({ key: c.id, label: c.name })), picked: this.q().nationality != null ? [this.q().nationality!] : [] });
+    if (r) this.set({ nationality: r[0] ?? null });
+    this.sheetBack('His nationality');
+  }
+
+  protected async pickWord(what: 'skill' | 'personality') {
+    const all = (what === 'skill' ? this.options()?.skills : this.options()?.personalities) ?? [];
+    const now = this.q()[what];
+    const r = await this.list<string>({ title: what === 'skill' ? 'Skill' : 'Personality', multi: false,
+      options: all.map(x => ({ key: x, label: x })), picked: now ? [now] : [] });
+    if (r) this.set({ [what]: r[0] ?? null });
+    this.sheetBack(what === 'skill' ? 'Skill' : 'Personality');
+  }
+
   protected reset() { this.flow.query.set({ ...NEW_QUERY, sort: this.q().sort }); }
 
   /** Opens a group beside its row and puts the pad on its first control. */

@@ -1,172 +1,136 @@
-import { Component, computed, signal } from '@angular/core';
-import { Listed, SquadRow } from '../../core/models';
-import { POSITION_ORDER, Stepper, TransferStep, TxBar, TX_STYLES, stepFor } from './common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { day } from '../../core/format';
+import { Listed, OfferView, SquadRow } from '../../core/models';
+import { firstValue, openCareerDialog } from '../../shared/dialogs';
+import { padFocus } from '../../shared/pad-list';
+import { PickPlayerData, PickPlayerDialog } from '../../shared/pick-player-dialog';
+import { priceHim } from '../../shared/transfer-actions';
+import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES } from './common';
 
 /**
- * Selling: your squad is the list, by position, with whoever is up for sale marked. A on a player
- * opens his price beside the list, stepped like an offer's fee, with what a club would ask marked
- * on the bar; A again lists him. X takes a listed player off.
+ * Your players up for sale (docs/mockups, Transfers on a pad): four tiles, then a card a listed man
+ * with his price against the price that sells and the best bid in for him. A changes the price in
+ * the same popup as his Squad page; the last card (X) picks someone from the squad to put up.
  */
 @Component({
   selector: 'fl-transfers-selling',
-  imports: [Stepper, TxBar],
+  imports: [TxBar],
   template: `
     <div class="tx">
       <fl-tx-bar [crumbs]="['Transfers', 'Selling']" />
-      <div class="sell">
-        <div class="squad" data-squad>
-          @for (g of groups(); track g.line) {
-            <span class="k">{{ g.line }}</span>
-            @for (p of g.players; track p.id; let first = $first) {
-              <button type="button" class="pl" [class.on]="pick()?.id === p.id" [attr.data-player]="p.id" (click)="choose(p)">
-                <span class="pos">{{ p.position }}</span>
-                <b>{{ p.name }}</b>
-                <span class="muted">{{ p.age }} · {{ p.level }} · {{ money(p.value) }}</span>
-                @if (listed(p.id); as l) {
-                  <span class="listed" [class.bid]="l.interest">listed {{ money(l.asking) }}{{ l.interest ? ' · a bid is in' : '' }}</span>
-                }
-              </button>
-            }
+      <div class="sum">
+        <div><span class="k">Up for sale</span><b>{{ listed().length }}</b></div>
+        <div><span class="k">Asking in all</span><b class="gold">{{ money(asking()) }}</b></div>
+        <div><span class="k">Wages they take with them</span><b>{{ money(wages()) }}</b><small>a week</small></div>
+        <div><span class="k">Bids in</span><b class="good">{{ bidsIn() }}</b></div>
+      </div>
+      <div class="scroll">
+        <div class="cards four">
+          @for (l of listed(); track l.playerId; let i = $index) {
+            <button type="button" class="pc" [attr.data-first]="i === 0 ? '' : null" [attr.data-player]="l.playerId" (click)="price(l.playerId)">
+              <div class="hd">
+                <span class="rt">{{ l.level }}</span>
+                <div class="who"><b>{{ l.name }}</b><small>{{ l.position }} · {{ l.age }} · {{ money(l.wage) }} a week</small></div>
+                @if (bid(l); as b) { <span class="pill good">a bid is in</span> }
+                @else if (l.interest) { <span class="pill info">asked about</span> }
+                @else { <span class="pill mute">quiet</span> }
+              </div>
+              <div class="amt">{{ money(l.asking) }}<small>asking</small></div>
+              <div class="vb zones"><u [style.left.%]="mark(l)"></u></div>
+              <div class="lg"><span>sells quickly</span><span>sells at {{ money(l.suggested) }}</span><span>few will pay</span></div>
+              <div class="ft">
+                @if (bid(l); as b) { <span>{{ b.buyer }} offer <b>{{ money(b.fee) }}</b></span> }
+                @else { <span>Listed {{ day(l.listed) }}</span> }
+                <span class="sp"></span><kbd>A</kbd>Price
+              </div>
+            </button>
           }
+          <button type="button" class="pc add" [attr.data-first]="listed().length ? null : ''" data-add (click)="add()">
+            <span class="plus">+</span><b>Put someone up for sale</b><small>Pick from your squad, then name a price</small><kbd>X</kbd>
+          </button>
         </div>
-        <section class="card price">
-          @if (pick(); as p) {
-            <span class="k">{{ p.position }} · {{ p.age }} · level {{ p.level }} · {{ money(p.wage) }} a week</span>
-            <fl-stepper class="dial" [big]="true" [nullable]="false" [label]="p.name + ': what do you want for him?'" data-price
-                        [min]="0" [max]="1e9" [step]="step()" [bigStep]="step() * 5" [format]="fmt" [(value)]="asking" (keydown.enter)="list(p)" />
-            <div class="scale"><div class="zones"></div><u [style.left.%]="mark()"></u></div>
-            <div class="legend"><span>clubs will queue</span><span>a club would ask {{ money(reference()) }}</span><span>steep</span></div>
-            <div class="btns">
-              <button type="button" class="big-btn primary" (click)="list(p)">{{ listed(p.id) ? 'Change the price' : 'Put him up for sale' }}</button>
-              @if (listed(p.id)) { <button type="button" class="big-btn" (click)="unlist(p)">Take him off</button> }
-              <button type="button" class="big-btn" (click)="profile(p)">His profile</button>
-            </div>
-          } @else {
-            <p class="empty">Pick one of your players to name a price. A listed player is asked about far more often than one who is not,
-              and the clubs that want a player of his kind come to you.</p>
-          }
-        </section>
+        <p class="muted note">A listed player is asked about far more often than one who is not, and the clubs that want a player of his kind come to you.</p>
       </div>
     </div>
   `,
-  styles: [TX_STYLES, `
-    .sell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-    .squad { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
-    .squad .k { margin-top: 8px; }
-    .pl { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; border-radius: 12px; text-align: left; flex: none;
-      background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); color: var(--text); cursor: pointer; font-size: 15px; }
-    .pl b { flex: 1; font-weight: 600; }
-    .pl.on { border-color: var(--accent-line); background: var(--accent-soft); }
-    .listed { color: var(--info); font-size: 12.5px; font-weight: 600; }
-    .listed.bid { color: var(--good); }
-    .price { align-items: center; justify-content: center; }
-    .dial { width: 100%; }
-    .scale { position: relative; width: 80%; height: 10px; }
-    .zones { position: absolute; inset: 0; border-radius: 5px; opacity: .85;
-      background: linear-gradient(90deg, var(--good) 0 50%, var(--accent) 50% 68%, var(--danger) 68%); }
-    .scale u { position: absolute; top: -6px; width: 4px; height: 22px; border-radius: 2px; background: #fff; transform: translateX(-2px); transition: left .15s; }
-    .legend { width: 80%; display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
-    .btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  styles: [TX_STYLES, CARD_STYLES, `
+    .cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+    .pc.add { min-height: 0; }
+    .note { margin: 0; font-size: 13px; }
   `],
 })
 export class TransfersSellingPage extends TransferStep {
-  protected override readonly hints = 'A Name a price · X Take off the list · Y His profile · B Back';
+  protected override readonly hints = 'A Change the price · X Put someone up · Y His profile · View Take him off · B Back';
   protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  private readonly dialog = inject(MatDialog);
+  protected readonly day = day;
   protected readonly squad = signal<SquadRow[]>([]);
-  protected readonly selling = signal<Listed[]>([]);
-  protected readonly pick = signal<SquadRow | null>(null);
-  protected readonly asking = signal<number | null>(0);
-  protected readonly fmt = (v: number) => this.money(v);
+  protected readonly listed = signal<Listed[]>([]);
+  protected readonly offers = signal<OfferView[]>([]);
+  protected readonly asking = computed(() => this.listed().reduce((s, l) => s + l.asking, 0));
+  protected readonly wages = computed(() => this.listed().reduce((s, l) => s + l.wage, 0));
+  protected readonly bidsIn = computed(() => this.listed().filter(l => this.bid(l)).length);
   private first = true;
 
-  protected readonly groups = computed(() => {
-    const order = (pos: string) => { const i = POSITION_ORDER.indexOf(pos); return i < 0 ? 99 : i; };
-    const lines = new Map<string, SquadRow[]>();
-    for (const p of [...this.squad()].sort((a, b) => order(a.position) - order(b.position) || b.level - a.level)) {
-      const line = lineName(p.line);
-      lines.set(line, [...(lines.get(line) ?? []), p]);
-    }
-    return [...lines].map(([line, players]) => ({ line, players }));
-  });
-
-  /** What a club would ask for him: the engine's figure once he is listed, his value until then. */
-  protected readonly reference = computed(() => {
-    const p = this.pick();
-    return p ? this.listed(p.id)?.suggested ?? p.value : 0;
-  });
-  protected readonly step = computed(() => stepFor(this.reference() || 100_000));
-  /** The gold band starts at what a club would ask, the red at 35% over it (steep). */
-  protected readonly mark = computed(() => {
-    const ref = this.reference();
-    if (!ref) return 0;
-    return Math.max(0, Math.min(100, (this.asking() ?? 0) / ref / 2 * 100));
-  });
-
-  protected listed(id: number) { return this.selling().find(l => l.playerId === id) ?? null; }
-
   protected async load() {
-    const [squad, selling] = await Promise.all([this.api.squad().catch(() => []), this.api.selling()]);
+    const [squad, selling, offers] = await Promise.all([this.api.squad().catch(() => []), this.api.selling(), this.api.offers().catch(() => [])]);
     this.squad.set(squad);
-    this.selling.set(selling.listed);
-    const p = this.pick();
-    if (p) this.pick.set(squad.find(x => x.id === p.id) ?? null);
-    if (this.first) {
-      this.first = false;
-      setTimeout(() => document.querySelector<HTMLElement>('.tx [data-squad] button')?.focus(), 40);
-    }
+    this.listed.set(selling.listed);
+    this.offers.set(offers);
+    if (this.first) { this.first = false; padFocus('.tx [data-first]'); }
   }
 
-  protected choose(p: SquadRow) {
-    this.pick.set(p);
-    const l = this.listed(p.id);
-    this.asking.set(l?.asking ?? l?.suggested ?? p.value);
-    setTimeout(() => document.querySelector<HTMLElement>('.tx [data-price] button')?.focus(), 30);
+  /** The best bid in for him, if any. */
+  protected bid(l: Listed): OfferView | null {
+    return this.offers().filter(o => o.playerId === l.playerId).sort((a, b) => b.fee - a.fee)[0] ?? null;
   }
 
-  /** B on the price goes back to the player in the list. */
-  protected override backInside(): boolean {
-    const p = this.pick();
-    if (!p || !document.querySelector('.tx .price')?.contains(document.activeElement)) return false;
-    document.querySelector<HTMLElement>(`.tx [data-player="${p.id}"]`)?.focus();
-    return true;
+  /** Where his price sits: the price that sells at 45% of the bar, the red from 70% (half as much again). */
+  protected mark(l: Listed) {
+    const ref = l.suggested || l.value;
+    return ref ? Math.max(1, Math.min(99, l.asking / ref * 45)) : 50;
   }
 
-  protected async list(p: SquadRow) {
-    await this.notify.guard(async () => {
-      const r = await this.api.listForTransfer(p.id, Math.round(this.asking() ?? 0) || undefined);
-      this.notify.info(r.message);
-      await this.load();
-      document.querySelector<HTMLElement>(`.tx [data-player="${p.id}"]`)?.focus();
-    });
+  protected async price(id: number) {
+    const ctx = { dialog: this.dialog, api: this.api, notify: this.notify, state: this.state };
+    if (await priceHim(ctx, id)) await this.load();
+    requestAnimationFrame(() => padFocus([`.tx [data-player="${id}"]`, '.tx [data-first]'], { take: true }));
   }
 
-  protected async unlist(p: SquadRow) {
-    await this.notify.guard(async () => {
-      const r = await this.api.unlist(p.id);
-      this.notify.info(r.message);
-      await this.load();
-    });
+  protected async add() {
+    const order = (pos: string) => { const i = POSITION_ORDER.indexOf(pos); return i < 0 ? 99 : i; };
+    const listed = new Set(this.listed().map(l => l.playerId));
+    const players = this.squad().filter(p => !listed.has(p.id) && !p.loan)
+      .sort((a, b) => order(a.position) - order(b.position) || b.level - a.level);
+    const ref = openCareerDialog<PickPlayerDialog, PickPlayerData, number>(this.dialog, PickPlayerDialog,
+      { what: 'Put up for sale', title: 'Who do you want to sell?', players }, { width: 'min(820px, 92vw)', autoFocus: false });
+    const id = await firstValue(ref.afterClosed());
+    if (id) await this.price(id);
+    else padFocus('.tx [data-add]', { take: true });
   }
 
-  /** The player the pad is on, in the list or on the price. */
-  private current(): SquadRow | null {
+  private current(): number | null {
     const id = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-player'));
-    return this.squad().find(p => p.id === id) ?? this.pick();
+    return id || null;
   }
 
-  protected override primary() {
-    const p = this.current();
-    if (p && this.listed(p.id)) void this.unlist(p);
-  }
+  protected override primary() { void this.add(); }
 
   protected override secondary() {
-    const p = this.current();
-    if (p) this.profile(p);
+    const id = this.current();
+    if (id) void this.router.navigate(['/transfers/player', id]);
   }
 
-  protected profile(p: SquadRow) { void this.router.navigate(['/transfers/player', p.id]); }
-}
-
-function lineName(line: string) {
-  return ({ GK: 'Goalkeepers', DF: 'Defenders', MF: 'Midfielders', FW: 'Forwards' } as Record<string, string>)[line] ?? line;
+  /** View: off the list, for the card the pad is on. */
+  protected override third() {
+    const id = this.current();
+    if (!id) return;
+    void this.notify.guard(async () => {
+      this.notify.info((await this.api.unlist(id)).message);
+      await this.load();
+      padFocus('.tx [data-first]', { take: true });
+    });
+  }
 }

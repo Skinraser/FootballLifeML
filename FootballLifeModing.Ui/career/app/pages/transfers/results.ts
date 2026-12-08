@@ -27,10 +27,10 @@ const SORTS = [
         <section class="list">
           <div class="filterbar">
             @for (c of chips(); track c.label) {
-              <button type="button" class="fchip" (click)="clear(c.clear)" [attr.aria-label]="'Remove ' + c.label">{{ c.label }} ×</button>
+              <span class="fchip">{{ c.label }}</span>
             }
             <span class="sp"></span>
-            <button type="button" class="sort" (click)="nextSort()">Sort: <b>{{ sortLabel() }}</b> ▸</button>
+            <button type="button" class="sort" tabindex="-1" (click)="nextSort()"><kbd>View</kbd>Sort: <b>{{ sortLabel() }}</b></button>
           </div>
           <app-data-list class="rows" [items]="rows()" [columns]="columns" [idOf]="idOf" [selectedId]="flow.focused()"
                          (select)="pick($event)" (open)="openPlayer($event)"
@@ -68,11 +68,13 @@ const SORTS = [
     .results { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; }
     .list { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
     .filterbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .fchip { height: 30px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--accent-soft); color: var(--accent); font: 600 13px var(--body-font); cursor: pointer; }
+    .fchip { height: 30px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--accent-soft); color: var(--accent); font: 600 13px var(--body-font); display: inline-flex; align-items: center; }
     .sp { flex: 1; }
     .sort { height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--inset); color: var(--muted);
       font: 500 13px var(--body-font); cursor: pointer; }
     .sort b { color: var(--text); }
+    .sort { display: inline-flex; align-items: center; gap: 8px; }
+    .sort kbd { font: 800 10px var(--body-font); padding: 3px 6px; border-radius: 6px; background: var(--panel-3); color: var(--muted); }
     .rows { flex: 1; min-height: 0; }
     :host ::ng-deep .rows .row { min-height: 48px; font-size: 15px; }
     .pager { color: var(--muted); font-size: 13px; display: flex; gap: 6px; }
@@ -85,8 +87,9 @@ const SORTS = [
   `],
 })
 export class TransfersResultsPage extends TransferStep {
-  protected override readonly hints = 'A Profile · X Shortlist · Y Filters · LT / RT Page · B Back';
+  protected override readonly hints = 'A Profile · X Shortlist · Y Filters · View Sort · LT / RT Page · B Back';
   protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
   protected override readonly up = '/transfers/search';
   protected readonly joinWord = joinWord;
   protected readonly result = this.flow.result;
@@ -211,6 +214,9 @@ export class TransfersResultsPage extends TransferStep {
   }
 
   protected override secondary() { void this.router.navigateByUrl('/transfers/refine'); }
+
+  /** View: the next sort. */
+  protected override third() { this.nextSort(); }
 
   /** LT / RT: the page before or after. */
   protected override tabStep(step: number): boolean {

@@ -84,7 +84,8 @@ export class TransfersHomePage extends TransferStep {
   /** ?player=12 opens his profile (from a message); ?tab=offers the bids. */
   readonly player = input<string | undefined>();
   readonly tabName = input<string | undefined>(undefined, { alias: 'tab' });
-  protected override readonly hints = 'A Open';
+  protected override readonly hints = 'A Open · X Search · Y Shortlist';
+  protected override readonly hasSecondary = true;
   protected override readonly up = null;
 
   protected readonly shortlist = signal<TransferTarget[]>([]);
@@ -125,6 +126,9 @@ export class TransfersHomePage extends TransferStep {
   }
 
   protected go(path: string) { void this.router.navigateByUrl(path); }
+
+  protected override primary() { this.go('/transfers/search'); }
+  protected override secondary() { this.go('/transfers/shortlist'); }
 
   protected searchFor(n: SquadNeed) {
     this.flow.start(n.title, needQuery(n));

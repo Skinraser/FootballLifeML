@@ -18,6 +18,8 @@ export abstract class PadDialog implements OnDestroy {
   protected abstract main(): void;
   /** Y: its second thing, when it has one. */
   protected second?: () => void;
+  /** LT / RT inside the popup; without one they go to the focused control (PageUp / PageDown), never to the screen's tabs behind. */
+  protected padTab?: (step: number) => boolean;
 
   constructor() {
     queueMicrotask(() => this.claim());
@@ -30,6 +32,7 @@ export abstract class PadDialog implements OnDestroy {
       save: () => this.main(),
       secondary: this.second ? () => this.second!() : undefined,
       view: undefined,
+      tab: step => this.padTab?.(step) ?? false,
       dialogHints: this.padHints(),
     };
     this.page.set(this.mine);

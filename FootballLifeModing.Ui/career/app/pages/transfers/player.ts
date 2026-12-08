@@ -1,8 +1,11 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
 import { status } from '../../core/format';
 import { Finances, PlayerCard, TransferFit } from '../../core/models';
 import { PlayerCardView } from '../../shared/player-card';
+import { firstValue, openCareerDialog } from '../../shared/dialogs';
+import { OfferData, OfferDialog } from '../../shared/offer-dialog';
 import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
 
 /**
@@ -33,9 +36,9 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
           </div>
 
           <div class="acts">
-            <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')">Make an offer<small>X</small></button>
-            <button type="button" class="big-btn" (click)="secondary()">{{ p.shortlisted ? '★ On your shortlist' : 'Shortlist' }}<small>Y</small></button>
-            @if (p.clubId) { <button type="button" class="big-btn" (click)="offer('loan')">Loan him</button> }
+            <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')"><kbd>X</kbd>Make an offer</button>
+            <button type="button" class="big-btn" (click)="secondary()"><kbd>Y</kbd>{{ p.shortlisted ? '★ On your shortlist' : 'Shortlist' }}</button>
+            @if (p.clubId) { <button type="button" class="big-btn" data-loan (click)="offer('loan')">Loan him</button> }
             @if (p.known < 92) { <button type="button" class="big-btn" (click)="scout()">Send a scout</button> }
             <span class="sp"></span>
             @if (neighbours(); as n) {
@@ -177,7 +180,8 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
     .read { margin-left: auto; text-align: right; display: flex; flex-direction: column; }
     .read b { font: 800 44px/1 var(--heading); color: var(--info); }
     .acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .acts .big-btn { height: 50px; font-size: 16px; }
+    .acts .big-btn { height: 50px; font-size: 16px; display: inline-flex; align-items: center; gap: 9px; }
+    .acts kbd { font: 800 11px var(--body-font); width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: rgba(0, 0, 0, .25); }
     .sp { flex: 1; }
     .tabs { display: flex; gap: 6px; align-items: center; }
     .tabs button { padding: 9px 20px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--faint); font: 600 15px var(--body-font); cursor: pointer; }
@@ -214,6 +218,7 @@ export class TransfersPlayerPage extends TransferStep {
   protected readonly fit = signal<TransferFit | null>(null);
   protected readonly purse = signal<Finances | null>(null);
   protected readonly version = signal(0);
+  private readonly dialog = inject(MatDialog);
   private shown: number | null = null;
 
   protected readonly after = computed(() => {
@@ -247,10 +252,16 @@ export class TransfersPlayerPage extends TransferStep {
 
   protected reload() { void this.notify.guard(() => this.load()); }
 
-  protected offer(kind: 'sign' | 'loan') {
+  /** An offer or a loan, as a popup over him; a deal done goes back to Transfers. */
+  protected async offer(kind: 'sign' | 'loan') {
     const p = this.card();
-    if (!p || p.yours) return;
-    void this.router.navigate(['/transfers/offer', p.id], { queryParams: kind === 'loan' ? { kind: 'loan' } : {} });
+    if (!p || p.yours || (kind === 'sign' && p.unavailable)) return;
+    const ref = openCareerDialog<OfferDialog, OfferData, boolean>(this.dialog, OfferDialog,
+      { card: p, kind, budget: this.purse()?.transferBudget ?? null }, { width: 'min(980px, 94vw)', maxHeight: '92vh', autoFocus: false });
+    const agreed = await firstValue(ref.afterClosed());
+    if (agreed) { void this.router.navigateByUrl('/transfers'); return; }
+    this.reload();
+    this.focus(kind === 'loan' ? '[data-loan]' : '[data-first]');
   }
 
   protected scout() {

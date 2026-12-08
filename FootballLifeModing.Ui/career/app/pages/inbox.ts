@@ -8,9 +8,7 @@ import { Message, OfferView, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { MessageCardView, chipOf } from '../shared/message-card';
 import { PageHead } from '../shared/page-head';
-import { firstValue, openCareerDialog } from '../shared/dialogs';
-import { BidAnswer, BidData, BidDialog } from '../shared/inbox-dialogs';
-import { NegotiationDialog, TalkData } from '../shared/negotiation-dialog';
+import { answerBid } from '../shared/transfer-actions';
 import { listKey, padFocus } from '../shared/pad-list';
 
 const KINDS: Record<string, string> = {
@@ -295,36 +293,8 @@ export class InboxPage extends CareerPage {
   }
 
   private async answer(m: Message, o: OfferView) {
-    const him = this.squad().find(p => p.id === o.playerId) ?? null;
-    const ref = openCareerDialog<BidDialog, BidData, BidAnswer>(this.dialog, BidDialog,
-      { offer: o, him, gap: this.gap(him) }, { width: 'min(900px, 92vw)', autoFocus: false });
-    const r = await firstValue(ref.afterClosed());
-    await this.notify.guard(async () => {
-      if (r === 'accept') {
-        this.notify.info((await this.api.acceptOffer(o.id)).message);
-        await this.state.changed();
-      } else if (r === 'reject') {
-        await this.api.rejectOffer(o.id);
-        this.notify.info(`Bid from ${o.buyer} turned down at ${money(o.fee)}`);
-        await this.state.changed();
-      } else if (r === 'more') {
-        const card = await this.api.player(o.playerId);
-        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-          kind: 'sell', card, yourClub: this.state.info()?.club ?? null, offer: o,
-        });
-        if (await firstValue(talk.afterClosed())) await this.state.changed();
-      }
-    });
+    await answerBid({ dialog: this.dialog, api: this.api, notify: this.notify, state: this.state }, o, this.squad());
     padFocus([`.scroller [data-msg="${m.id}"]`, '.scroller [data-pad-row]'], { take: true });
-  }
-
-  /** What selling him would leave behind: the Bids screen's line. */
-  private gap(h: SquadRow | null): string | null {
-    if (!h) return null;
-    const same = this.squad().filter(p => p.id !== h.id && p.position === h.position).sort((a, b) => b.level - a.level);
-    if (!h.slot) return 'He is not in your XI.';
-    return same.length ? `He starts for you. Selling him leaves ${h.position} to ${same[0].name} (${same[0].level}).`
-      : `He starts for you, and nobody else plays ${h.position}.`;
   }
 
   /** LT / RT: the folders; the focus goes to the first message in the new one. */

@@ -115,3 +115,59 @@ export function stepFor(v: number): number {
   return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * mag;
 }
 
+
+/**
+ * One of a few choices, changed in place with ◀ ▶ like a stepper (and A / a click for the next),
+ * so a filter of three or four answers is one row rather than a row of buttons to walk along.
+ */
+@Component({
+  selector: 'fl-choice',
+  template: `
+    <button type="button" class="stepper" [class.set]="value() !== first()" (keydown)="key($event)" (click)="shift(1)">
+      <span class="lbl">{{ label() }}</span>
+      <span class="val">
+        <i (click)="move(-1, $event)" aria-hidden="true">◀</i>
+        <b>{{ shown() }}</b>
+        <i (click)="move(1, $event)" aria-hidden="true">▶</i>
+      </span>
+    </button>
+  `,
+  styles: `
+    :host { display: block; }
+    .stepper { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px;
+      border-radius: 12px; background: var(--inset); border: 1px solid var(--line); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+    .lbl { color: var(--muted); font-size: 14px; }
+    .val { display: flex; align-items: center; gap: 14px; }
+    .val b { min-width: 150px; text-align: center; font: 700 19px/1 var(--heading); color: var(--faint); }
+    .set .val b { color: var(--accent); }
+    .val i { font-style: normal; font-size: 15px; color: var(--faint); padding: 4px; }
+  `,
+})
+export class ChoiceRow<T = unknown> {
+  readonly label = input('');
+  readonly options = input<{ key: T; label: string }[]>([]);
+  readonly value = model<T>();
+
+  protected readonly first = computed(() => this.options()[0]?.key);
+  protected readonly shown = computed(() => this.options().find(o => o.key === this.value())?.label ?? this.options()[0]?.label ?? '');
+
+  protected key(e: KeyboardEvent) {
+    const dir = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    e.stopPropagation();
+    this.shift(dir);
+  }
+
+  protected move(dir: number, e: Event) {
+    e.stopPropagation();
+    this.shift(dir);
+  }
+
+  protected shift(dir: number) {
+    const o = this.options();
+    if (!o.length) return;
+    const at = Math.max(0, o.findIndex(x => x.key === this.value()));
+    this.value.set(o[(at + dir + o.length) % o.length].key);
+  }
+}

@@ -1,182 +1,188 @@
 import { Component, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Crest } from '@ui/shared/crest';
+import { day } from '../../core/format';
 import { LoanAskingView, LoanRequest, LoanView, LoansView, SquadRow } from '../../core/models';
 import { confirm, firstValue, openCareerDialog } from '../../shared/dialogs';
+import { LetGoAnswer, LetGoData, LetGoDialog, LoanAnswer, LoanRequestDialog } from '../../shared/loan-dialogs';
 import { NegotiationDialog, TalkData } from '../../shared/negotiation-dialog';
-import { POSITION_ORDER, TransferStep, TxBar, TX_STYLES } from './common';
+import { padFocus } from '../../shared/pad-list';
+import { PickPlayerData, PickPlayerDialog } from '../../shared/pick-player-dialog';
+import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES, daysLeft } from './common';
 
 /**
- * Loans as three lanes side by side, crossed with left and right: the clubs asking for one of
- * yours, your players out on loan, and the ones you have in. Letting somebody go starts from your
- * squad, the same list Selling uses.
+ * Loans in and out (docs/mockups, Transfers on a pad), as cards in three groups: clubs asking for
+ * one of yours and the men you said can go, then those out on loan, then those in. The share of
+ * his wages paid is the ring on each. A deals with a card in a popup; LT / RT jump between groups.
  */
 @Component({
   selector: 'fl-transfers-loans',
-  imports: [TxBar],
+  imports: [TxBar, Crest],
   template: `
     <div class="tx">
-      <fl-tx-bar [crumbs]="picking() ? ['Transfers', 'Loans', 'Who can go?'] : ['Transfers', 'Loans']" />
-      @if (picking()) {
-        <div class="pickwrap">
-          <p class="muted">Agree a loan now with a club of your choosing, or just tell the clubs he can go and let them come to you.</p>
-          <div class="squad">
-            @for (p of squad(); track p.id; let i = $index) {
-              <div class="pl">
-                <span class="pos">{{ p.position }}</span><b>{{ p.name }}</b><span class="muted">{{ p.age }} · {{ p.level }}</span>
-                <button type="button" class="small-btn" [attr.data-first]="i === 0 ? '' : null" (click)="loanOut(p.id)">Agree a loan</button>
-                @if (offered(p.id)) {
-                  <button type="button" class="small-btn" (click)="keep(p.id)">Keep him after all</button>
-                } @else {
-                  <button type="button" class="small-btn" (click)="canGo(p.id)">Tell clubs he can go</button>
-                }
+      <fl-tx-bar [crumbs]="['Transfers', 'Loans']" />
+      <div class="scroll">
+        <div class="sec" data-sec="0"><h3>Asking</h3><small>clubs who want one of yours, and the men you said can go</small></div>
+        <div class="cards">
+          @for (r of asking().requests; track r.id; let i = $index) {
+            <button type="button" class="pc" data-card [attr.data-first]="i === 0 ? '' : null" [attr.data-req]="r.id" [attr.data-player]="r.playerId" (click)="answer(r)">
+              <div class="hd">
+                <fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" />
+                <div class="who"><b>{{ r.player }}</b><small>{{ r.position }} · {{ r.age }} · level {{ r.level }}</small></div>
+                <span class="pill hot">request</span>
               </div>
-            }
+              <div class="hd">
+                <span class="ring" [style.background]="ring(r.wageShare, 'var(--good)')"><span>{{ r.wageShare }}%</span></span>
+                <div class="who"><b class="small">{{ r.club }} would pay {{ r.wageShare }}%</b><small>of his {{ money(r.wage) }} a week, to the end of the season</small></div>
+              </div>
+              <div class="ft"><span>answer by {{ day(r.expires) }}{{ left(r.expires) }}</span><span class="sp"></span><kbd>A</kbd>Answer</div>
+            </button>
+          }
+          @for (p of asking().offered; track p.id) {
+            <button type="button" class="pc" data-card [attr.data-player]="p.id" (click)="letGo(p, true)">
+              <div class="hd">
+                <span class="rt">{{ p.level }}</span>
+                <div class="who"><b>{{ p.name }}</b><small>{{ p.position }} · {{ p.age }} · {{ p.apps }} games</small></div>
+                <span class="pill mute">can go</span>
+              </div>
+              <p class="wait">You said he can go: waiting for a club to ask.</p>
+              <div class="ft"><span class="sp"></span><kbd>A</kbd>Keep him, or agree it now</div>
+            </button>
+          }
+          <button type="button" class="pc add" data-card data-add [attr.data-first]="asking().requests.length ? null : ''" (click)="pick()">
+            <span class="plus">+</span><b>Let someone go on loan</b><small>Agree it now, or let the clubs ask</small><kbd>X</kbd>
+          </button>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="sec" data-sec="1"><h3>Out on loan</h3><small>{{ loans().out.length || 'nobody' }}</small></div>
+            <div class="cards two">
+              @for (l of loans().out; track l.playerId) {
+                <button type="button" class="pc" data-card [attr.data-player]="l.playerId" (click)="recall(l)">
+                  <div class="hd">
+                    <fl-crest kind="clubs" [id]="null" [name]="l.club" />
+                    <div class="who"><b>{{ l.name }}</b><small>{{ l.position }} · {{ l.age }} · level {{ l.level }} · at {{ l.club }}</small></div>
+                    <span class="ring" [style.background]="ring(l.wageShare, 'var(--good)')"><span>{{ l.wageShare }}%</span></span>
+                  </div>
+                  <div class="ft"><span>they pay {{ l.wageShare }}% of his wages · back {{ day(l.until) }}</span><span class="sp"></span><kbd>A</kbd>Call back</div>
+                </button>
+              } @empty { <p class="muted none">Nobody is out on loan.</p> }
+            </div>
+          </div>
+          <div>
+            <div class="sec" data-sec="2"><h3>In on loan</h3><small>{{ loans().in.length || 'nobody' }}</small></div>
+            <div class="cards one">
+              @for (l of loans().in; track l.playerId) {
+                <button type="button" class="pc" data-card [attr.data-player]="l.playerId" (click)="his(l.playerId)">
+                  <div class="hd">
+                    <fl-crest kind="clubs" [id]="null" [name]="l.club" />
+                    <div class="who"><b>{{ l.name }}</b><small>{{ l.position }} · {{ l.age }} · level {{ l.level }} · from {{ l.club }}</small></div>
+                    <span class="ring" [style.background]="ring(l.wageShare, 'var(--info)')"><span>{{ l.wageShare }}%</span></span>
+                  </div>
+                  <div class="ft"><span>you pay {{ l.wageShare }}% of his wages · goes back {{ day(l.until) }}</span><span class="sp"></span><kbd>A</kbd>His page</div>
+                </button>
+              } @empty { <p class="muted none">Nobody. Find a young player in Search and choose “Loan him” on his profile.</p> }
+            </div>
           </div>
         </div>
-      } @else {
-        <div class="lanes">
-          <section class="lane">
-            <h3>Asking @if (asking().requests.length) { <span class="badge hot">{{ asking().requests.length }}</span> }</h3>
-            @for (r of asking().requests; track r.id; let i = $index) {
-              <div class="li ask">
-                <b>{{ r.player }} · {{ r.position }} · {{ r.age }}</b>
-                <small>{{ r.club }}{{ r.where ? ' (' + r.where + ')' : '' }} want him to the end of the season, paying {{ r.wageShare }}% of his
-                  {{ money(r.wage) }} a week · answer by {{ r.expires }}</small>
-                <div class="btns">
-                  <button type="button" class="small-btn primary" [attr.data-first]="i === 0 ? '' : null" (click)="answer(r, true)">Let him go</button>
-                  <button type="button" class="small-btn" (click)="haggle(r)">Ask for more</button>
-                  <button type="button" class="small-btn danger" (click)="answer(r, false)">Turn down</button>
-                </div>
-              </div>
-            }
-            @for (p of asking().offered; track p.id) {
-              <div class="li waiting">
-                <b>{{ p.name }} · {{ p.position }}</b><small>You said he can go: waiting for a club to ask.</small>
-                <div class="btns"><button type="button" class="small-btn" (click)="keep(p.id)">Keep him</button></div>
-              </div>
-            }
-            <button type="button" class="li add" [attr.data-first]="asking().requests.length ? null : ''" (click)="picking.set(true); focusFirst()">+ Let someone go on loan</button>
-          </section>
-          <section class="lane">
-            <h3>Out on loan</h3>
-            @for (l of loans().out; track l.playerId) {
-              <div class="li">
-                <b>{{ l.name }} · {{ l.position }} · {{ l.age }}</b>
-                <small>at {{ l.club }} until {{ l.until }} · they pay {{ l.wageShare }}% of his wages</small>
-                <div class="btns"><button type="button" class="small-btn" (click)="recall(l)">Call him back</button></div>
-              </div>
-            } @empty { <p class="muted">Nobody is out on loan.</p> }
-          </section>
-          <section class="lane">
-            <h3>In on loan</h3>
-            @for (l of loans().in; track l.playerId) {
-              <div class="li">
-                <b>{{ l.name }} · {{ l.position }} · {{ l.age }}</b>
-                <small>from {{ l.club }} until {{ l.until }} · you pay {{ l.wageShare }}% of his wages</small>
-              </div>
-            } @empty { <p class="muted">Nobody. Find a young player in Search and choose “Loan him” on his profile.</p> }
-          </section>
-        </div>
-      }
+      </div>
     </div>
   `,
-  styles: [TX_STYLES, `
-    .lanes { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .lane { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px;
-      background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); }
-    .lane h3 { margin: 0 0 4px; font: 800 24px var(--heading); display: flex; align-items: center; gap: 10px; }
-    .li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); flex: none; }
-    .li b { font: 700 17px var(--heading); }
-    .li small { color: var(--faint); font-size: 12.5px; line-height: 1.4; }
-    .li.ask { border-color: var(--accent-line); }
-    .li.add { border-style: dashed; color: var(--muted); background: none; text-align: left; font: 600 14px var(--body-font); cursor: pointer; }
-    .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .small-btn { height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--fill); color: var(--text);
-      font: 600 13.5px var(--body-font); cursor: pointer; }
-    .small-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .small-btn.danger { color: var(--danger); }
-    .pickwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
-    .pickwrap > .muted { margin: 0; font-size: 14px; }
-    .squad { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
-    .pl { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 14px; border-radius: 12px; flex: none;
-      background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); font-size: 15px; }
-    .pl b { flex: 1; font-weight: 600; }
+  styles: [TX_STYLES, CARD_STYLES, `
+    .split { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    .split .sec { margin-bottom: 10px; }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards.one { grid-template-columns: minmax(0, 1fr); }
+    .pc.add { min-height: 160px; }
+    .who b.small { font-size: 16px; }
+    .wait { margin: 0; color: var(--muted); font-size: 14px; }
+    .none { margin: 6px 0; font-size: 14px; }
   `],
 })
 export class TransfersLoansPage extends TransferStep {
-  protected override readonly hints = 'A Choose · ◀ ▶ Lanes · B Back';
+  protected override readonly hints = 'A Open · X Let someone go · Y His profile · LT / RT Groups · B Back';
+  protected override readonly hasSecondary = true;
   private readonly dialog = inject(MatDialog);
+  protected readonly day = day;
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
   protected readonly asking = signal<LoanAskingView>({ requests: [], offered: [] });
   protected readonly squad = signal<SquadRow[]>([]);
-  protected readonly picking = signal(false);
   private first = true;
 
   protected async load() {
     const [loans, asking, squad] = await Promise.all([this.api.loans(), this.api.loanAsking(), this.api.squad().catch(() => [])]);
-    const order = (pos: string) => { const i = POSITION_ORDER.indexOf(pos); return i < 0 ? 99 : i; };
     this.loans.set(loans);
     this.asking.set(asking);
-    this.squad.set([...squad].sort((a, b) => order(a.position) - order(b.position) || a.age - b.age));
-    if (this.first) { this.first = false; this.focusFirst(); }
+    this.squad.set(squad);
+    if (this.first) { this.first = false; padFocus('.tx [data-first]'); }
   }
 
-  protected focusFirst() {
-    setTimeout(() => document.querySelector<HTMLElement>('.tx [data-first]')?.focus(), 40);
+  protected ring(pc: number, col: string) {
+    return `conic-gradient(${col} 0 ${pc}%, rgba(255, 255, 255, .08) ${pc}% 100%)`;
   }
 
-  protected offered(id: number) { return this.asking().offered.some(p => p.id === id); }
-
-  /** B out of the squad list goes back to the lanes. */
-  protected override backInside(): boolean {
-    if (!this.picking()) return false;
-    this.picking.set(false);
-    this.focusFirst();
-    return true;
+  protected left(until: string) {
+    const n = daysLeft(this.state.info()?.date, until);
+    return n === null ? '' : n <= 0 ? ' · last day' : ` · ${n} day${n === 1 ? '' : 's'} left`;
   }
 
-  protected async answer(r: LoanRequest, yes: boolean) {
+  /** Back on the card it was about, once the cards are drawn again (else the first). */
+  private again(selector: string) {
+    requestAnimationFrame(() => padFocus([`.tx ${selector}`, '.tx [data-first]'], { take: true }));
+  }
+
+  protected async answer(r: LoanRequest) {
+    const ref = openCareerDialog<LoanRequestDialog, LoanRequest, LoanAnswer>(this.dialog, LoanRequestDialog, r, { width: 'min(860px, 92vw)', autoFocus: false });
+    const a = await firstValue(ref.afterClosed());
     await this.notify.guard(async () => {
-      const res = yes ? await this.api.acceptLoanRequest(r.id) : await this.api.declineLoanRequest(r.id);
-      this.notify.info(res.text);
-      if (yes) await this.state.changed(); else await this.load();
-      this.focusFirst();
+      if (a === 'yes' || a === 'no') {
+        const res = a === 'yes' ? await this.api.acceptLoanRequest(r.id) : await this.api.declineLoanRequest(r.id);
+        this.notify.info(res.text);
+        if (a === 'yes') await this.state.changed(); else await this.load();
+      } else if (a === 'more') {
+        const card = await this.api.player(r.playerId);
+        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
+          kind: 'loan-ask', card, yourClub: this.state.info()?.club ?? null, request: r,
+        });
+        if (await firstValue(talk.afterClosed())) await this.state.changed();
+        else await this.load();
+      }
     });
+    this.again(`[data-req="${r.id}"]`);
   }
 
-  protected async haggle(r: LoanRequest) {
-    await this.notify.guard(async () => {
-      const card = await this.api.player(r.playerId);
-      const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-        kind: 'loan-ask', card, yourClub: this.state.info()?.club ?? null, request: r,
-      });
-      if (await firstValue(ref.afterClosed())) await this.state.changed();
-      else await this.load();
-    });
+  /** X: one of yours, picked from the squad, then what to do with him. */
+  protected async pick() {
+    const order = (pos: string) => { const i = POSITION_ORDER.indexOf(pos); return i < 0 ? 99 : i; };
+    const out = new Set([...this.loans().out, ...this.loans().in].map(l => l.playerId));
+    const offered = new Set(this.asking().offered.map(p => p.id));
+    const players = this.squad().filter(p => !out.has(p.id) && !p.loan)
+      .sort((a, b) => order(a.position) - order(b.position) || a.age - b.age);
+    const ref = openCareerDialog<PickPlayerDialog, PickPlayerData, number>(this.dialog, PickPlayerDialog,
+      { what: 'Let someone go on loan', title: 'Who can go?', players, note: p => offered.has(p.id) ? 'can go' : null },
+      { width: 'min(820px, 92vw)', autoFocus: false });
+    const id = await firstValue(ref.afterClosed());
+    const p = players.find(x => x.id === id);
+    if (p) await this.letGo(p, offered.has(p.id));
+    else this.again('[data-add]');
   }
 
-  protected async loanOut(id: number) {
+  protected async letGo(p: SquadRow, offered: boolean) {
+    const ref = openCareerDialog<LetGoDialog, LetGoData, LetGoAnswer>(this.dialog, LetGoDialog, { player: p, offered }, { width: 'min(760px, 92vw)', autoFocus: false });
+    const a = await firstValue(ref.afterClosed());
     await this.notify.guard(async () => {
-      const card = await this.api.player(id);
-      const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-        kind: 'loan-out', card, yourClub: this.state.info()?.club ?? null,
-      });
-      if (await firstValue(ref.afterClosed())) { this.picking.set(false); await this.state.changed(); }
+      if (a === 'can-go') { this.notify.info((await this.api.offerOnLoan(p.id)).message); await this.load(); }
+      else if (a === 'keep') { this.notify.info((await this.api.keepHim(p.id)).message); await this.load(); }
+      else if (a === 'agree') {
+        const card = await this.api.player(p.id);
+        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
+          kind: 'loan-out', card, yourClub: this.state.info()?.club ?? null,
+        });
+        if (await firstValue(talk.afterClosed())) await this.state.changed();
+      }
     });
-  }
-
-  protected async canGo(id: number) {
-    await this.notify.guard(async () => {
-      this.notify.info((await this.api.offerOnLoan(id)).message);
-      await this.load();
-    });
-  }
-
-  protected async keep(id: number) {
-    await this.notify.guard(async () => {
-      this.notify.info((await this.api.keepHim(id)).message);
-      await this.load();
-    });
+    this.again(`[data-player="${p.id}"]`);
   }
 
   protected async recall(l: LoanView) {
@@ -185,10 +191,34 @@ export class TransfersLoansPage extends TransferStep {
       text: `He comes back from ${l.club} today, and his wages are yours again for the rest of the season.`,
       confirm: 'Call him back', cancel: 'Leave him there',
     });
-    if (!yes) return;
-    await this.notify.guard(async () => {
-      this.notify.info((await this.api.recallLoan(l.playerId)).text);
-      await this.state.changed();
-    });
+    if (yes) {
+      await this.notify.guard(async () => {
+        this.notify.info((await this.api.recallLoan(l.playerId)).text);
+        await this.state.changed();
+      });
+    }
+    this.again(`[data-player="${l.playerId}"]`);
+  }
+
+  protected his(id: number) { void this.router.navigate(['/squad/player', id]); }
+
+  protected override primary() { void this.pick(); }
+
+  protected override secondary() {
+    const id = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-player'));
+    if (!id) return;
+    const ours = this.squad().some(p => p.id === id);
+    void this.router.navigate([ours ? '/squad/player' : '/transfers/player', id]);
+  }
+
+  /** LT / RT: the first card of the group before or after. */
+  protected override tabStep(step: number): boolean {
+    const groups = [0, 1, 2].map(i => document.querySelector(`.tx [data-sec="${i}"]`)?.nextElementSibling?.querySelector<HTMLElement>('[data-card]') ?? null);
+    const here = groups.findIndex(g => g?.parentElement?.contains(document.activeElement));
+    for (let k = 1; k <= 3; k++) {
+      const g = groups[((here < 0 ? 0 : here) + step * k + 3) % 3];
+      if (g) { g.focus(); g.scrollIntoView({ block: 'nearest' }); break; }
+    }
+    return true;
   }
 }
