@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 62;
+    public const int SchemaVersion = 63;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -845,6 +845,15 @@ public sealed class WorldDb : IDisposable
             SetMeta("schema_version", "62", tx);
             tx.Commit();
         }
+        if (version < 63)
+        {
+            // 63: the kit the game dresses a club in (a folder of the kit library), kept in the world so a match takes it from here
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('club') WHERE name = 'kit_folder'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE club ADD COLUMN kit_folder TEXT", transaction: tx);
+            SetMeta("schema_version", "63", tx);
+            tx.Commit();
+        }
         {
             // the career's own tables are all "if not exists", so every open makes sure they are
             // there: a save stamped with a version by a build that did not yet have one of them
@@ -929,7 +938,8 @@ public sealed class WorldDb : IDisposable
     public List<ClubItem> Clubs(string? text = null, long? nationId = null, long? competitionId = null, int limit = 2000) => _conn.Rows<ClubItem>("""
         SELECT c.id AS Id, c.name AS Name, n.name AS Nation, co.name AS League,
                (SELECT count(*) FROM player p WHERE p.club_id = c.id) AS Players,
-               (SELECT count(*) FROM player p WHERE p.club_id = c.id AND p.generated <> 0) AS MadeUp
+               (SELECT count(*) FROM player p WHERE p.club_id = c.id AND p.generated <> 0) AS MadeUp,
+               c.kit_folder AS Kit
         FROM club c JOIN nation n ON n.id = c.nation_id LEFT JOIN competition co ON co.id = c.competition_id
         WHERE c.kind = 0
           AND (@text IS NULL OR c.name LIKE '%' || @text || '%')

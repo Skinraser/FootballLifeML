@@ -170,6 +170,8 @@ public static class RunnerSquad
                 name = squad.Club,
                 code = Code(squad.ShortName),
                 crest = crestOf?.Invoke(squad.ClubId),
+                // the kit folder the world has for the club (League\Club in the kit library); the runner checks it exists
+                kit = squad.KitFolder,
                 // the formation the game has to play (its row in the tactical scheme list, 0 = its own 4-3-3, left alone); the runner sets it in the menu
                 formation = new { name = formation.Name, row = formation.Row, career = squad.Formation },
                 // a slot left unwritten keeps whoever the game had in it, so a short squad is

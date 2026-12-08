@@ -9,7 +9,7 @@ namespace FootballLifeModing.Engine;
 /// <param name="Abilities">His 25 abilities, when the career has them.</param>
 public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role, int Level, PlayerAbilities? Abilities = null);
 
-public sealed record MatchSquad(long ClubId, string Club, string ShortName, IReadOnlyList<MatchSquadPlayer> Players, string Formation = "4-3-3");
+public sealed record MatchSquad(long ClubId, string Club, string ShortName, IReadOnlyList<MatchSquadPlayer> Players, string Formation = "4-3-3", string? KitFolder = null);
 
 /// <summary>What FL26 needs for one of your matches: both squads in order, and the competition's rules.</summary>
 /// <param name="UserIsHome">Whether the user's own club is the home side (it is the away side in an away match, and the pad has to be given to it).</param>
@@ -75,8 +75,8 @@ public sealed partial class CareerGame
             .Concat(side.Bench.Select(b => (Player: b, b.Position, Role: "bench")))
             .Concat(rest.Select(p => (Player: p, p.Position, Role: "reserve")))
             .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role, x.Player.Level, x.Player.Abilities)).ToList();
-        var names = _conn.QuerySingle<(string Name, string? Short)>("SELECT name, short_name FROM club WHERE id = @clubId", new { clubId });
+        var names = _conn.QuerySingle<(string Name, string? Short, string? Kit)>("SELECT name, short_name, kit_folder FROM club WHERE id = @clubId", new { clubId });
         var shortName = string.IsNullOrWhiteSpace(names.Short) ? new string(names.Name.Where(char.IsLetter).Take(3).ToArray()) : names.Short!;
-        return new MatchSquad(clubId, names.Name, shortName.ToUpperInvariant(), ordered, side.Lineup.Formation.Name);
+        return new MatchSquad(clubId, names.Name, shortName.ToUpperInvariant(), ordered, side.Lineup.Formation.Name, names.Kit);
     }
 }

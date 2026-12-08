@@ -105,6 +105,7 @@ public static class ApiHost
             MapStructures(api);
             BodyEndpoints.MapBodies(api);
             AdditionsEndpoints.MapAdditions(api);
+            KitEndpoints.MapKits(api);
         }
         else
         {

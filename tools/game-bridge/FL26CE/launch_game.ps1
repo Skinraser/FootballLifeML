@@ -71,6 +71,11 @@ function Set-Looks($sq) {
     }
   }
   $kits = @(foreach ($side in $sq.home, $sq.away) {
+    # the world's own choice first: the club's kit_folder in the database, sent in the squad file
+    if ($side.kit) {
+      if (Test-Path (Join-Path $library "$($side.kit)\p1\config.txt")) { $side.kit; continue }
+      "the world's kit '$($side.kit)' for $($side.name) is not a complete folder in the kit library" | Out-Host
+    }
     $chosen = $overrides[([string]$side.name).ToLowerInvariant()]
     if ($chosen) { if (Test-Path (Join-Path $library "$chosen\p1\config.txt")) { $chosen; continue } else { "kit_overrides.txt: no complete kit folder '$chosen' in the library" | Out-Host } }
     $hit = $folders | Where-Object { $_.Name -eq $side.name } | Select-Object -First 1
