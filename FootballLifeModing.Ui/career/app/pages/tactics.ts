@@ -13,7 +13,13 @@ import { openCareerDialog } from '../shared/dialogs';
 import { TacticsPlanData, TacticsPlanDialog } from '../shared/tactics-plan';
 
 /** A man on the list down the right: the place he is in, or null for one who is not playing. */
-type Man = SquadRow & { at: number | null };
+/** A man of the squad: the place on the pitch he plays in, or the bench place he sits in. */
+type Man = SquadRow & { at: number | null; sub: number | null };
+
+/** Bench places are numbered from here, after the pitch's (the engine's own numbering). */
+const SUB = 100;
+/** How many sit on the bench (CareerGame.BenchSize). */
+const BENCH = 9;
 
 /** The three ways the canvas lets you look at the same eleven. */
 const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
@@ -144,6 +150,19 @@ const SET_PIECES: [string, string][] = [
             }
           </div>
 
+          <div class="subs" aria-label="Substitutes">
+            <span class="label">Subs</span>
+            @for (p of subs(); track $index; let i = $index) {
+              <button class="subd" [class.on]="slot() === SUB + i" [attr.data-slot]="SUB + i" tabindex="-1"
+                      (keydown)="subKey($event, i)" (focus)="here.set(SUB + i)" (click)="pickSlot(SUB + i)"
+                      [attr.aria-label]="p ? 'Sub ' + (i + 1) + ', ' + p.name : 'Empty bench place'">
+                <span class="pos" [style.color]="lineColour(p?.line ?? '')">{{ p?.position ?? '—' }}</span>
+                <span class="nm">{{ p ? surname(p.name) : 'Empty' }}</span>
+                @if (p) { <span class="ovr n" [class]="band(p.level)">{{ p.level }}</span> }
+              </button>
+            }
+          </div>
+
           <div class="legend">
             <span>Ring = fitness</span>
             <span><i style="background: var(--good)"></i> 76+</span>
@@ -160,15 +179,20 @@ const SET_PIECES: [string, string][] = [
           @if (picking(); as pk) {
           <section class="panel squad picking">
             <div class="head">
-              <span class="label hot">Who plays {{ pk.position }}</span>
-              <span class="muted">best there first</span>
+              @if (pk.index >= SUB) {
+                <span class="label hot">Who sits on the bench · {{ pk.position }}</span>
+                <span class="muted">best first</span>
+              } @else {
+                <span class="label hot">Who plays {{ pk.position }}</span>
+                <span class="muted">best there first</span>
+              }
             </div>
             <div class="squad-list">
               @for (c of candidates(); track c.id; let ci = $index) {
                 <button class="man cand" [class.out]="c.unavailable" [class.playing]="c.at !== null" [attr.data-cand]="ci"
                         (keydown)="candKey($event, ci)" (focus)="candOn.set(ci)" (click)="choose(c)">
                   <span class="pos" [style.color]="lineColour(c.line)">{{ c.position }}</span>
-                  <span class="nm">{{ c.name }}@if (c.at !== null) { <small class="xi"> · XI {{ slotName(c.at) }}</small> }@if (c.unavailable) { <small> · {{ reason(c.unavailable) }}</small> }</span>
+                  <span class="nm">{{ c.name }}@if (c.at !== null) { <small class="xi"> · XI {{ slotName(c.at) }}</small> }@if (c.sub !== null) { <small class="xi"> · Sub {{ c.sub + 1 }}</small> }@if (c.unavailable) { <small> · {{ reason(c.unavailable) }}</small> }</span>
                   <span class="fit"><i [style.width.%]="c.fitness" [style.background]="fitColour(c.fitness)"></i></span>
                   <span class="ovr n" [class]="band(c.there)" [title]="'Level ' + c.level + ' in his own place'">{{ c.there }}</span>
                 </button>
@@ -201,7 +225,7 @@ const SET_PIECES: [string, string][] = [
                   <button class="man" [class.out]="p.unavailable" [class.on]="p.at !== null && p.at === slot()"
                           [class.playing]="p.at !== null" tabindex="-1" (click)="choose(p)" [disabled]="!!p.unavailable && p.at === null">
                     <span class="pos" [style.color]="lineColour(p.line)">{{ p.position }}</span>
-                    <span class="nm">{{ p.name }}@if (p.unavailable) { <small> · {{ reason(p.unavailable) }}</small> }</span>
+                    <span class="nm">{{ p.name }}@if (p.sub !== null) { <small class="xi"> · Sub {{ p.sub + 1 }}</small> }@if (p.unavailable) { <small> · {{ reason(p.unavailable) }}</small> }</span>
                     <span class="fit"><i [style.width.%]="p.fitness" [style.background]="fitColour(p.fitness)"></i></span>
                     <span class="ovr n" [class]="band(p.level)">{{ p.level }}</span>
                   </button>
@@ -319,6 +343,19 @@ const SET_PIECES: [string, string][] = [
     .ovr.b70 { background: rgba(245, 184, 61, .14); color: var(--accent); }
     .ovr.b60 { background: rgba(255, 140, 90, .14); color: #ffa27a; }
 
+    /* ------------------------------------------------------------ the bench */
+    .subs { display: grid; grid-template-columns: auto repeat(9, minmax(0, 1fr)); gap: 6px; align-items: stretch; margin-top: 10px; }
+    .subs > .label { align-self: center; padding-right: 4px; }
+    .subd { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 6px; align-items: center;
+      padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .03);
+      color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; }
+    .subd:hover { background: rgba(255, 255, 255, .06); }
+    .subd .pos { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .subd .nm { grid-column: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .subd .ovr { grid-column: 2; grid-row: 1 / span 2; text-align: center; border-radius: 7px; font-size: 13px; padding: 2px 5px; }
+    .subd.on { outline: 2px dashed var(--accent); outline-offset: 2px; }
+    .subd:focus { outline: 3px solid var(--accent) !important; outline-offset: 2px; background: rgba(245, 184, 61, .1); }
+
     .buttons { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
     .btn-g, .btn-p { height: 44px; border-radius: 12px; cursor: pointer; font: 600 14px var(--body-font); }
     .btn-g { flex: 1; background: var(--fill); border: 1px solid var(--line-strong); color: var(--text); }
@@ -365,6 +402,7 @@ export class TacticsPage extends CareerPage {
   protected readonly phase = signal<'ko' | 'in' | 'out'>('ko');
   protected readonly ordinal = ordinal;
   protected readonly phases = PHASES;
+  protected readonly SUB = SUB;
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
@@ -390,10 +428,16 @@ export class TacticsPage extends CareerPage {
     if (!t) return [];
     const playing: Man[] = t.slots
       .filter(s => s.player)
-      .map(s => ({ ...s.player!, position: s.position, at: s.index }));
-    const rest: Man[] = [...t.bench].map(p => ({ ...p, at: null }));
+      .map(s => ({ ...s.player!, position: s.position, at: s.index, sub: null }));
+    const subs = this.subs();
+    const sitting: Man[] = subs.flatMap((p, i) => (p ? [{ ...p, at: null, sub: i }] : []));
+    const onBench = new Set(sitting.map(p => p.id));
+    const rest: Man[] = t.bench.filter(p => !onBench.has(p.id)).map(p => ({ ...p, at: null, sub: null }));
     const lines = ['Goalkeepers', 'Defenders', 'Midfielders', 'Forwards'];
-    const out: { key: string; men: Man[] }[] = [{ key: `On the pitch · ${playing.length} of 11`, men: playing }];
+    const out: { key: string; men: Man[] }[] = [
+      { key: `On the pitch · ${playing.length} of 11`, men: playing },
+      { key: `On the bench · ${sitting.length} of ${BENCH}`, men: sitting },
+    ];
     for (const line of lines) {
       const men = rest.filter(p => p.line === line);
       if (men.length) out.push({ key: line, men });
@@ -406,6 +450,12 @@ export class TacticsPage extends CareerPage {
   protected fitColour(fitness: number): string {
     return fitness >= 85 ? '#3DD9C1' : fitness >= 70 ? '#F5B83D' : '#FF8C97';
   }
+  /** The nine bench places, a gap as null. */
+  protected readonly subs = computed<(SquadRow | null)[]>(() => {
+    const s = this.t()?.subs ?? [];
+    return Array.from({ length: BENCH }, (_, i) => s[i] ?? null);
+  });
+
   protected readonly complete = computed(() => this.t()?.slots.every(s => s.player) ?? false);
   protected readonly available = computed(() => this.t()?.bench.filter(p => !p.unavailable).length ?? 0);
 
@@ -601,8 +651,12 @@ export class TacticsPage extends CareerPage {
     return this.t()?.slots.map(s => s.player?.id ?? null) ?? [];
   }
 
-  private async save(formation: string, players: (number | null)[]) {
-    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.side())));
+  private benchIds(): (number | null)[] {
+    return this.subs().map(p => p?.id ?? null);
+  }
+
+  private async save(formation: string, players: (number | null)[], bench?: (number | null)[]) {
+    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.side(), bench)));
     this.slot.set(null);
     void this.loadCards();
   }
@@ -644,18 +698,25 @@ export class TacticsPage extends CareerPage {
   /** The place being filled, while the squad column is the men for it. */
   protected readonly picking = computed(() => {
     const i = this.slot();
-    return i === null ? null : this.t()?.slots[i] ?? null;
+    if (i === null) return null;
+    if (i < SUB) return this.t()?.slots[i] ?? null;
+    // a bench place: nobody's level depends on where he sits, so each man is his own level
+    return { index: i, position: `Sub ${i - SUB + 1}`, player: this.subs()[i - SUB], levelThere: null,
+             levels: {} as Record<number, number> };
   });
 
   /** Everybody but the man there now, by what he would be worth in the place; the unavailable last. */
   protected readonly candidates = computed(() => {
     const s = this.picking();
     if (!s) return [];
-    const men = this.groups().flatMap(g => g.men).filter(m => m.at !== s.index);
+    const men = this.groups().flatMap(g => g.men).filter(m => m.at !== s.index && (m.sub === null || SUB + m.sub !== s.index));
     const levels = s.levels ?? {};
     return men
       .map(m => ({ ...m, there: levels[m.id] ?? m.level }))
-      .sort((a, b) => Number(!!a.unavailable) - Number(!!b.unavailable) || b.there - a.there || b.fitness - a.fitness);
+      // for a bench place the men not already in the XI come first: a starter is moved there only on purpose
+      .sort((a, b) => Number(!!a.unavailable) - Number(!!b.unavailable)
+        || (s.index >= SUB ? Number(a.at !== null) - Number(b.at !== null) : 0)
+        || b.there - a.there || b.fitness - a.fitness);
   });
 
   /** The man the pad is on against the one in the place now. */
@@ -701,6 +762,24 @@ export class TacticsPage extends CareerPage {
       if (score < bestScore) { bestScore = score; best = p.index; }
     }
     if (best !== null) this.focusSlot(best);
+    // down past the last line of the pitch: the bench, the place under where you are
+    else if (e.key === 'ArrowDown') this.focusSlot(SUB + Math.max(0, Math.min(BENCH - 1, Math.round((from.x - 4) / 92 * (BENCH - 1)))));
+  }
+
+  /** The bench row on the pad: left and right along it, up back to the pitch, A to fill a place. */
+  protected subKey(e: KeyboardEvent, i: number) {
+    if (e.key === 'Enter') { e.preventDefault(); this.openSlot(SUB + i); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.focusSlot(SUB + Math.max(0, Math.min(BENCH - 1, i + (e.key === 'ArrowLeft' ? -1 : 1))));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      // the lowest place on the pitch nearest above
+      const x = 4 + (i / (BENCH - 1)) * 92;
+      const spots = this.placed();
+      const near = [...spots].sort((a, b) => (Math.abs(a.x - x) + (100 - a.y) * 0.5) - (Math.abs(b.x - x) + (100 - b.y) * 0.5))[0];
+      if (near) this.focusSlot(near.index);
+    } else if (e.key === 'ArrowDown') e.preventDefault();
   }
 
   /** A on a place: the squad column becomes the men for it, the best there first. */
@@ -724,7 +803,7 @@ export class TacticsPage extends CareerPage {
   protected focusSlot(i: number) {
     this.here.set(i);
     const go = () => {
-      const el = document.querySelector<HTMLElement>(`fl-tactics .disc[data-slot="${i}"]`);
+      const el = document.querySelector<HTMLElement>(`fl-tactics [data-slot="${i}"]`);
       el?.focus();
       return !!el && document.activeElement === el;
     };
@@ -766,9 +845,25 @@ export class TacticsPage extends CareerPage {
       this.slot.set(chosen === i ? null : i);
       return;
     }
-    const ids = this.ids();
-    [ids[chosen], ids[i]] = [ids[i], ids[chosen]];
-    await this.save(this.t()!.formation, ids);
+    await this.swap(chosen, i);
+  }
+
+  /** Who is in a place, the pitch's or the bench's. */
+  private whoIn(ids: (number | null)[], bench: (number | null)[], k: number) {
+    return k >= SUB ? bench[k - SUB] : ids[k];
+  }
+
+  private putIn(ids: (number | null)[], bench: (number | null)[], k: number, id: number | null) {
+    if (k >= SUB) bench[k - SUB] = id; else ids[k] = id;
+  }
+
+  /** Two places trade their men: two on the pitch, two on the bench, or one of each. */
+  private async swap(a: number, b: number) {
+    const ids = this.ids(), bench = this.benchIds();
+    const ma = this.whoIn(ids, bench, a), mb = this.whoIn(ids, bench, b);
+    this.putIn(ids, bench, a, mb);
+    this.putIn(ids, bench, b, ma);
+    await this.save(this.t()!.formation, ids, a >= SUB || b >= SUB ? bench : undefined);
   }
 
   /**
@@ -777,19 +872,22 @@ export class TacticsPage extends CareerPage {
    */
   protected async choose(p: Man) {
     const chosen = this.slot();
-    if (p.at !== null && (chosen === null || chosen === p.at)) {
-      await this.pickSlot(p.at);
+    const his = p.at ?? (p.sub !== null ? SUB + p.sub : null);
+    if (his !== null && (chosen === null || chosen === his)) {
+      await this.pickSlot(his);
       return;
     }
     if (chosen === null) {
-      this.notify.info('Choose a place on the pitch first');
+      this.notify.info('Choose a place on the pitch or the bench first');
       return;
     }
-    const ids = this.ids();
-    // one already playing elsewhere swaps places with the man he replaces
-    if (p.at !== null) [ids[chosen], ids[p.at]] = [ids[p.at], ids[chosen]];
-    else ids[chosen] = p.id;
-    await this.save(this.t()!.formation, ids);
+    // one already playing or sitting elsewhere swaps places with the man he replaces
+    if (his !== null) await this.swap(chosen, his);
+    else {
+      const ids = this.ids(), bench = this.benchIds();
+      this.putIn(ids, bench, chosen, p.id);
+      await this.save(this.t()!.formation, ids, chosen >= SUB ? bench : undefined);
+    }
     this.focusSlot(chosen);
   }
 

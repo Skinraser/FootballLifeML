@@ -148,6 +148,10 @@ export interface LivePlayer {
   injured: boolean;
   fitness: number;
   shots: number;
+  /** His level where he plays, or at his own position when he is on the bench. */
+  level?: number;
+  /** On the bench: his level at each position the side has on the pitch, by its name. */
+  levels?: Record<string, number> | null;
 }
 
 export interface FeedItem { minute: number; kind: string; home: boolean | null; text: string }
@@ -499,6 +503,8 @@ export interface Tactics {
   instructions: Instructions;
   /** What the XI and the instructions are worth in each third of the pitch. */
   shape: { label: string; value: number }[];
+  /** The bench in order: the men you named, the places you left filled with the best left. */
+  subs?: SquadRow[];
 }
 
 export interface TransferTarget {

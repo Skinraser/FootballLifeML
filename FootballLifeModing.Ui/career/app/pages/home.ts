@@ -5,6 +5,7 @@ import { day, money, ordinal, outcome } from '../core/format';
 import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { TeamLink } from '../shared/team-link';
+import { listKey, padFocus } from '../shared/pad-list';
 
 /** What playing at home is worth, in the same points the two XIs' strengths are counted in. */
 const HomeAdvantage = 1.2;
@@ -136,9 +137,9 @@ interface Tape {
                   </div>
                 }
                 <div class="buttons">
-                  <a class="btn-g" routerLink="/tactics">Set line-up</a>
+                  <a class="btn-g" routerLink="/tactics"><kbd>Y</kbd>Set line-up</a>
                   <button class="btn-p" (click)="state.continue()" [disabled]="state.busy()">
-                    Go to match day
+                    <kbd class="x">X</kbd>Continue
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
                   </button>
                 </div>
@@ -164,9 +165,9 @@ interface Tape {
             <span class="chip" [class.bad]="waiting() > 0" [class.good]="waiting() === 0">
               {{ waiting() === 0 ? 'All clear' : waiting() + ' waiting' }}</span>
           </div>
-          <div class="todos">
+          <div class="todos" data-pad-list>
             @for (t of todos(); track t.title) {
-              <div class="todo" [class.done]="t.done">
+              <button class="todo" [class.done]="t.done" data-pad-row [attr.data-open]="t.done ? null : ''" (keydown)="listKey($event)" [routerLink]="t.to">
                 <span class="icon" [style.background]="t.tone + '22'" [style.color]="t.tone">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path [attr.d]="icon(t.tag)" />
@@ -180,8 +181,8 @@ interface Tape {
                   <b>{{ t.title }}</b>
                   <small class="sub">{{ t.sub }}</small>
                 </div>
-                <a class="go" [routerLink]="t.to">{{ t.action }}</a>
-              </div>
+                <span class="go">{{ t.action }} ›</span>
+              </button>
             }
           </div>
         </section>
@@ -379,6 +380,12 @@ interface Tape {
     .desk-head > div { flex: 1; }
     .desk-head h2 { font-size: 26px; margin-top: 6px; }
     .todos { flex: 1; min-height: 0; overflow-y: auto; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .todo { width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .todo:focus { outline: none; border-color: var(--accent) !important; background: rgba(245, 184, 61, .09) !important; }
+    .todo:focus .go { color: var(--accent); }
+    .buttons kbd { font: 800 10px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: #F5C63D; color: #1A1205; }
+    .buttons kbd.x { background: #5AA9FF; }
     .todo { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 14px; align-items: center;
       padding: 12px 14px; border-radius: var(--radius); background: var(--inset); border: 1px solid var(--line); }
     .todo.done { opacity: .55; }
@@ -468,7 +475,25 @@ interface Tape {
 })
 export class HomePage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open · Start Continue';
+  protected override readonly hints = 'A Open · X Continue · Y Set line-up · View Full table';
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  protected readonly listKey = listKey;
+
+  /** X: on with the career, as Start does everywhere. */
+  protected override primary() {
+    void this.state.continue();
+  }
+
+  /** Y: the team sheet for the next match. */
+  protected override secondary() {
+    void this.router.navigateByUrl('/tactics');
+  }
+
+  /** View: the whole table. */
+  protected override third() {
+    void this.router.navigateByUrl('/competition');
+  }
   protected readonly home = signal<HomeView | null>(null);
   protected readonly day = day;
   protected readonly money = money;
@@ -819,6 +844,8 @@ export class HomePage extends CareerPage {
       this.api.tablePlaces().catch(() => []),
     ]);
     this.home.set(home);
+    // the desk is what the pad moves through: it starts on the first thing still waiting
+    padFocus(['.todos [data-open]', '.todos [data-pad-row]']);
     this.offers.set(offers);
     this.squad.set(squad);
     this.room.set(room);

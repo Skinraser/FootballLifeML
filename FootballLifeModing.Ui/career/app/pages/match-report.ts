@@ -1,10 +1,11 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, HostListener, computed, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import { MatchEvent, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { listKey, padFocus } from '../shared/pad-list';
 import { TeamLink } from '../shared/team-link';
 
 /** What a mark on the event strip looks like, by what happened. */
@@ -124,14 +125,14 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
                 <button class="seg" [class.on]="side() === 'away'" (click)="side.set('away')">{{ code(m.fixture.away) }}</button>
               </div>
             </div>
-            <div class="rating-list">
+            <div class="rating-list" data-pad-list>
               @for (p of lineup(m); track p.playerId) {
-                <div class="pr" [class.best]="(p.rating ?? 0) >= 8">
+                <button class="pr" [class.best]="(p.rating ?? 0) >= 8" data-pad-row (keydown)="listKey($event)" (click)="open(p)">
                   <span class="pos">{{ p.position }}</span>
                   <span class="nm">{{ p.name }}</span>
                   <span class="note">{{ note(p) }}</span>
                   <span class="n rate" [class]="'n rate ' + band(p.rating)">{{ p.rating?.toFixed(1) ?? '–' }}</span>
-                </div>
+                </button>
               } @empty { <p class="empty-state">No team sheet was kept for this match.</p> }
             </div>
           </section>
@@ -220,6 +221,8 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
       background: transparent; color: var(--muted); }
     .seg.on { background: rgba(255, 255, 255, .1); color: var(--text); }
     .rating-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .pr { width: 100%; font: inherit; color: inherit; text-align: left; border: 1px solid transparent; background: none; cursor: pointer; }
+    .pr:focus { outline: none; border-color: var(--accent); }
     .pr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 46px; align-items: center; gap: 10px;
       padding: 4px 8px; border-radius: 8px; }
     .pr.best { background: var(--accent-soft); }
@@ -237,7 +240,9 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
 })
 export class MatchReportPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = 'B Back';
+  protected override readonly hints = 'A His page · X Continue · Y Fixtures · LT / RT Side · B Back';
+  protected override readonly hasSecondary = true;
+  protected readonly listKey = listKey;
 
   /** The match to read, from ?fixture=. */
   readonly fixture = input<string | undefined>();
@@ -253,6 +258,30 @@ export class MatchReportPage extends CareerPage {
     // the screen opens on your own side, which is the one you came to read about
     const mine = this.state.info()?.clubId ?? null;
     this.side.set(mine !== null && view.fixture.awayId === mine ? 'away' : 'home');
+    padFocus('.rating-list [data-pad-row]');
+  }
+
+  /** LT / RT: the other side's ratings. */
+  protected override tabStep(): boolean {
+    this.side.set(this.side() === 'home' ? 'away' : 'home');
+    padFocus('.rating-list [data-pad-row]', { take: true });
+    return true;
+  }
+
+  /** A on a rating: the man's own page, a player of yours in the squad, anybody else on the transfer screens. */
+  protected open(p: PlayerLine) {
+    const mine = p.clubId === this.state.info()?.clubId;
+    void this.router.navigate(mine ? ['/squad/player', p.playerId] : ['/transfers/player', p.playerId]);
+  }
+
+  /** X: on with the career. */
+  protected override primary() {
+    void this.state.continue();
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape() {
+    this.back();
   }
 
   /** The line under the clubs' names: who scored, and when. */

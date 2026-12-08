@@ -836,6 +836,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // and what the cup ties settled today pay (CareerGame.CupMoney)
         PayCupMoney();
         played += PlayNationalCupDay(d);
+        ArrangeFriendliesAhead(d);
         played += PlayInternationalDay(d);
         // an edition won today takes the general folder's version of itself, now the day is done
         RefreshWon(d);

@@ -194,6 +194,60 @@ public class InternationalTests
     }
 
     [Fact]
+    public void A_windows_friendlies_are_fixed_weeks_before_it_opens()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: Seed);
+        // three weeks before the window: its friendlies are known, none of them played
+        PlayUntil(game, clubs[0], new DateOnly(Season, 10, 19));
+        var ahead = game.Internationals(limit: 500);
+        Assert.Equal(4, ahead.Count);
+        Assert.All(ahead, m => Assert.Null(m.HomeGoals));
+        Assert.All(ahead, m => Assert.InRange(DateOnly.Parse(m.Date), new DateOnly(Season, 11, 9), new DateOnly(Season, 11, 17)));
+
+        // and they are the ones played: nothing arranged twice on the day
+        PlayUntil(game, clubs[0], new DateOnly(Season, 11, 17));
+        var played = game.Internationals(limit: 500);
+        Assert.Equal(ahead.Select(m => m.Id).Order(), played.Select(m => m.Id).Order());
+        Assert.All(played, m => Assert.NotNull(m.HomeGoals));
+    }
+
+    [Fact]
+    public void Your_clubs_men_come_back_from_their_countries_moved_by_the_results()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: Seed);
+        PlayUntil(game, clubs[0], new DateOnly(Season, 11, 8));
+        var mood = () => db.Connection.Query<(long Id, double Morale)>("""
+            SELECT s.player_id, s.morale FROM player_state s JOIN player p ON p.id = s.player_id WHERE p.club_id = @club
+            """, new { club = clubs[0] }).ToDictionary(x => x.Id, x => x.Morale);
+        var otherMood = () => db.Connection.Query<(long Id, double Morale)>("""
+            SELECT s.player_id, s.morale FROM player_state s JOIN player p ON p.id = s.player_id WHERE p.club_id = @club
+            """, new { club = clubs[2] }).ToDictionary(x => x.Id, x => x.Morale);
+        var before = mood();
+        var otherBefore = otherMood();
+        // the window has no club football in it, so only the internationals move anybody
+        PlayUntil(game, clubs[0], new DateOnly(Season, 11, 17));
+
+        var capped = db.Connection.Query<long>("""
+            SELECT DISTINCT k.player_id FROM career_national_cap k JOIN player p ON p.id = k.player_id
+            WHERE p.club_id = @club AND k.minutes > 0
+            """, new { club = clubs[0] }).ToList();
+        Assert.NotEmpty(capped);
+        var after = mood();
+        Assert.Contains(capped, id => Math.Abs(after.GetValueOrDefault(id, -1) - before.GetValueOrDefault(id, -1)) > 0.01);
+        // another club's men are nobody's dressing room the career reads
+        var otherAfter = otherMood();
+        Assert.All(otherBefore, kv => Assert.Equal(kv.Value, otherAfter.GetValueOrDefault(kv.Key, kv.Value), 3));
+    }
+
+    [Fact]
     public void The_ranking_starts_from_the_players_and_then_moves_with_results()
     {
         var (tmp, db, structures, clubs) = World();

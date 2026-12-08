@@ -181,8 +181,8 @@ export class CareerApi {
 
   // side 'nation': the country's own shape, XI and instructions
   tactics = (side?: 'club' | 'nation') => this.get<Tactics | null>(`/tactics${side === 'nation' ? '?side=nation' : ''}`);
-  setTactics = (formation: string, players: (number | null)[], side?: 'club' | 'nation') =>
-    this.put<Tactics>(`/tactics${side === 'nation' ? '?side=nation' : ''}`, { formation, players });
+  setTactics = (formation: string, players: (number | null)[], side?: 'club' | 'nation', bench?: (number | null)[]) =>
+    this.put<Tactics>(`/tactics${side === 'nation' ? '?side=nation' : ''}`, { formation, players, bench });
   autoPick = (formation?: string, side?: 'club' | 'nation') =>
     this.post<Tactics>(`/tactics/auto${side === 'nation' ? '?side=nation' : ''}`, { formation });
   setInstructions = (i: Instructions, side?: 'club' | 'nation') =>

@@ -145,4 +145,49 @@ public sealed partial class CareerGame
     (long Winner, string Decided, int ExtraHome, int ExtraAway, int PensHome, int PensAway)
         PlayOut(long home, long away, Random rng, string ifLevel) =>
         PlayOut(home, away, SquadsOf([home, away], Require().Date), rng, ifLevel);
+
+    // ---- where it is played ----
+
+    /// <summary>
+    /// Whether a continental match is played at a neutral ground, where neither side has a crowd
+    /// behind it: a stage its file gives a venue (a European or a South American final, the
+    /// Intercontinental's matches in Qatar), and every match of a country's tournament — the
+    /// World Cup, the Euros, the Cup of Nations — played inside the days the calendar gives it.
+    /// A tournament's hosts are only named in its notes, so they play it at a neutral ground too.
+    /// </summary>
+    internal bool NeutralGround(string competition, string stage, DateOnly date)
+    {
+        foreach (var (body, def) in ContinentalCompetitions().Concat(NationalCompetitions()).Where(x => x.Competition.Id == competition))
+        {
+            if (def.Stages.FirstOrDefault(s => s.Id == stage)?.Venue is { Length: > 0 }) return true;
+            if (!NationalCompetitions().Any(x => x.Body.Id == body.Id && x.Competition.Id == competition)) continue;
+            var iso = Iso(date);
+            if (Calendar().Tournaments.Any(t =>
+                    string.Equals(t.Confederation ?? "fifa", body.Id, StringComparison.OrdinalIgnoreCase)
+                    && string.CompareOrdinal(t.From, iso) <= 0 && string.CompareOrdinal(iso, t.To) <= 0))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Whether a match of yours is played at a neutral ground: a continental one as above, or a
+    /// domestic cup round its file plays at a neutral venue (a final at the national stadium), as
+    /// the world's own ties of that round are.
+    /// </summary>
+    internal bool NeutralGround(long fixtureId)
+    {
+        var f = _conn.Rows<(string? Cup, string? Round, long? Cont, string Date)>(
+            "SELECT cup, cup_round, cont_match_id, date FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
+        if (f.Date == null) return false;
+        if (f.Cont is { } cont)
+        {
+            var m = _conn.Rows<(string Competition, string Stage)>(
+                "SELECT competition, stage FROM career_cont_match WHERE id = @cont", new { cont }).FirstOrDefault();
+            return m.Competition != null && NeutralGround(m.Competition, m.Stage, DateOnly.Parse(f.Date));
+        }
+        if (f.Cup is { } cup && f.Round is { } round)
+            return AllCups().FirstOrDefault(w => w.Cup.Id == cup)?.Cup.Rounds.FirstOrDefault(r => r.Id == round)?.Venue == "neutral";
+        return false;
+    }
 }

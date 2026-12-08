@@ -518,6 +518,7 @@ public sealed partial class CareerGame
         var knockout = stage.Kind is "knockout" or "final";
         long? bye = null;
         List<long>? bracket = null;
+        var drawn = new List<(long Team, DateOnly Date)>();
         if (knockout && pool.Count % 2 == 1)
         {
             bracket = BracketOrder(body, competition, stage, edition, pool);
@@ -555,8 +556,11 @@ public sealed partial class CareerGame
             {
                 edition, competition = competition.Id, stage = stage.Id, m.Group, m.Matchday, m.Tie, m.Leg, date = Iso(m.Date), m.Home, m.Away,
             }), tx);
+            drawn.AddRange(matches.SelectMany(m => new[] { (m.Home, m.Date), (m.Away, m.Date) }));
         }
         tx.Commit();
+        // a country drawn to play beside a friendly it had arranged plays the real match
+        if (drawn.Count > 0) CallOffFriendliesBeside(drawn);
         // reaching the stage is paid for on the day it is drawn, a bye as much as a tie (CareerGame.ContinentalPrizes)
         PayStageReached(body, competition, stage, edition, bye is { } got ? [.. pool, got] : pool);
         ScheduleYourNights(edition, competition.Id, stage.Id);
@@ -1451,7 +1455,8 @@ public sealed partial class CareerGame
         // Legs of one day never belong to the same tie, so each reads only earlier days' legs.
         var c = Require();
         var squads = SquadsOf(matches.SelectMany(m => new[] { m.Home, m.Away }), day);
-        var games = matches.Select(m => new WorldGame(m.Home, m.Away, Seeded.Rng(c.Seed, 52, m.Id), ContinentalRules(m.Id))).ToList();
+        var games = matches.Select(m => new WorldGame(m.Home, m.Away, Seeded.Rng(c.Seed, 52, m.Id), ContinentalRules(m.Id),
+            Neutral: NeutralGround(m.Competition, m.Stage, day))).ToList();
         var played = PlayWorld(games, squads, c.ClubId);
         var results = played.Select((r, i) => new
         {

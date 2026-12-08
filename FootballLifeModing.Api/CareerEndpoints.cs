@@ -107,7 +107,7 @@ static class CareerEndpoints
         // side=nation: the country's own shape, XI and instructions, which its matches are played with
         g.MapGet("/tactics", (World w, string? side) => Get(w, c => side == "nation" ? c.NationTactics() : c.Tactics()));
         g.MapPut("/tactics", (World w, TacticsRequest r, string? side) =>
-            Run(w, c => side == "nation" ? c.SetNationTactics(r.Formation, r.Players) : c.SetTactics(r.Formation, r.Players)));
+            Run(w, c => side == "nation" ? c.SetNationTactics(r.Formation, r.Players, r.Bench) : c.SetTactics(r.Formation, r.Players, r.Bench)));
         g.MapPost("/tactics/auto", (World w, AutoPickRequest r, string? side) =>
             Run(w, c => side == "nation" ? c.AutoPickNation(r.Formation) : c.AutoPick(r.Formation)));
         g.MapPut("/tactics/instructions", (World w, InstructionsView i, string? side) =>
@@ -325,7 +325,7 @@ static class CareerEndpoints
 public sealed record StartCareerRequest(string Manager, long ClubId);
 /// <param name="Asking">What you want for him; null takes the price a club would ask.</param>
 public sealed record ListRequest(long? Asking);
-public sealed record TacticsRequest(string Formation, List<long?> Players);
+public sealed record TacticsRequest(string Formation, List<long?> Players, List<long?>? Bench = null);
 public sealed record AutoPickRequest(string? Formation);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);

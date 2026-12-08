@@ -30,7 +30,7 @@ public sealed partial class CareerGame
 
     List<long?> NationSavedLineup()
     {
-        var rows = _conn.Rows<(long Slot, long Player)>("SELECT slot, player_id FROM career_nation_lineup ORDER BY slot");
+        var rows = _conn.Rows<(long Slot, long Player)>($"SELECT slot, player_id FROM career_nation_lineup WHERE slot < {BenchFrom} ORDER BY slot");
         var list = new List<long?>(new long?[11]);
         foreach (var (slot, player) in rows) if (slot is >= 0 and < 11) list[(int)slot] = player;
         return rows.Count == 0 ? [] : list;
@@ -116,12 +116,13 @@ public sealed partial class CareerGame
         var ranking = FifaRanking();
         var rank = ranking.FirstOrDefault(r => r.Id == team)?.Rank ?? ranking.Count;
         var plan = NationPlan();
+        var subs = FillBench(lineup, squad, SavedBench(true)).Select(p => rows[p.Id]).ToList();
         return new TacticsView(lineup.Formation.Name, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(lineup.Strength, 1),
-            bench, rank, ranking.Count, Of(plan), Shape(lineup, plan));
+            bench, rank, ranking.Count, Of(plan), Shape(lineup, plan), subs);
     }
 
     /// <summary>Sets the country's shape and XI (player ids by slot; null leaves a slot to the best left).</summary>
-    public TacticsView SetNationTactics(string formation, IReadOnlyList<long?> players)
+    public TacticsView SetNationTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null)
     {
         var c = Require();
         var team = YourCountry();
@@ -131,6 +132,7 @@ public sealed partial class CareerGame
         var ids = players.OfType<long>().ToList();
         if (ids.Any(id => squad.All(p => p.Id != id))) throw new ArgumentException("only the players in the squad can be picked");
         if (ids.Distinct().Count() != ids.Count) throw new ArgumentException("a player can only play in one place");
+        if (bench != null) SaveBench(true, bench, squad.Select(p => p.Id).ToHashSet());
         SaveNationShape(f.Name);
         SaveNationLineup(players.Select((p, i) => (Slot: i, Player: p)).Where(x => x.Player != null).Select(x => (x.Slot, x.Player!.Value)));
         // fill the gaps now, so what is saved is what plays
@@ -148,6 +150,7 @@ public sealed partial class CareerGame
         SaveNationShape(f.Name);
         var best = Selection.BestEleven(f, NationalSquadOn(team, c.Date).Where(p => p.Available).ToList());
         SaveNationLineup(best.Players.Select((p, i) => (Slot: i, Player: p?.Id)).Where(x => x.Player != null).Select(x => (x.Slot, x.Player!.Value)));
+        ClearBench(true);
         return NationTactics()!;
     }
 
@@ -175,9 +178,10 @@ public sealed partial class CareerGame
     void SaveNationLineup(IEnumerable<(int Slot, long Player)> lineup)
     {
         using var tx = _conn.BeginTransaction();
-        _conn.Execute("DELETE FROM career_nation_lineup", transaction: tx);
+        _conn.Execute($"DELETE FROM career_nation_lineup WHERE slot < {BenchFrom}", transaction: tx);
         _conn.Execute("INSERT INTO career_nation_lineup (slot, player_id) VALUES (@Slot, @Player)",
             lineup.Select(x => new { x.Slot, x.Player }), tx);
         tx.Commit();
+        OffTheBenchIfPlaying(true);
     }
 }

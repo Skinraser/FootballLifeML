@@ -230,6 +230,57 @@ public sealed partial class CareerGame
     /// <summary>Days either side of a real match that a country will not play a friendly in.</summary>
     const int FriendlyRest = 3;
 
+    /// <summary>How far ahead of a window its friendlies are fixed, as associations announce them.</summary>
+    const int FriendlyNotice = 28;
+
+    /// <summary>
+    /// Fixes the friendlies of every window that opens within the next four weeks, so they are on
+    /// the calendar and on Home before the window rather than on the morning they are played. A
+    /// draw made after that which puts a real match beside one calls the friendly off
+    /// (<see cref="CallOffFriendliesBeside"/>). Each day of a window is arranged once.
+    /// </summary>
+    internal void ArrangeFriendliesAhead(DateOnly day)
+    {
+        var until = Iso(day.AddDays(FriendlyNotice));
+        var windows = Calendar().Windows.Where(w =>
+            string.CompareOrdinal(w.To, Iso(day)) >= 0 && string.CompareOrdinal(w.From, until) <= 0).ToList();
+        if (windows.Count == 0) return;
+        EnsureNationalTeamsOnce();
+        var arranged = 0;
+        foreach (var window in windows)
+            foreach (var on in FriendlyDays(window).Where(d => d > day))
+                arranged += ArrangeFriendliesOn(window, on);
+        if (arranged > 0) SyncCountryFriendlies();
+    }
+
+    /// <summary>
+    /// A draw that has just put a country's real match within three days of a friendly it had
+    /// arranged: the friendly is called off, as it would be. A friendly of the country you manage
+    /// comes off your fixture list too, and you are told.
+    /// </summary>
+    internal void CallOffFriendliesBeside(IEnumerable<(long Team, DateOnly Date)> matches)
+    {
+        var mine = Current?.NationClubId;
+        var list = matches.ToList();
+        // a club's draw has no friendlies to call off: only countries' are read
+        var countries = NationsAmong(list.Select(m => m.Team).Distinct().ToList()).ToHashSet();
+        foreach (var (team, date) in list.Where(m => countries.Contains(m.Team)))
+        {
+            var off = _conn.Rows<(long Id, string Date, long Home, long Away)>("""
+                SELECT id, date, home_club_id, away_club_id FROM career_international
+                WHERE home_goals IS NULL AND (home_club_id = @team OR away_club_id = @team) AND date BETWEEN @from AND @to
+                """, new { team, from = Iso(date.AddDays(-FriendlyRest)), to = Iso(date.AddDays(FriendlyRest)) });
+            foreach (var f in off)
+            {
+                _conn.Execute("DELETE FROM fixture WHERE international_id = @id AND home_goals IS NULL", new { id = f.Id });
+                _conn.Execute("DELETE FROM career_international WHERE id = @id", new { id = f.Id });
+                if (mine is { } yours && (f.Home == yours || f.Away == yours))
+                    Send(Require().Date, "match", $"Friendly called off: {ClubName(f.Home)} v {ClubName(f.Away)}",
+                         $"The friendly on {f.Date} is off: {ClubName(yours)} have a competitive match within {FriendlyRest} days of it.");
+            }
+        }
+    }
+
     /// <summary>
     /// The days of a window that matches are played on: as many as the window allows, spread over
     /// it with three days between, the first of them a few days in so the players have travelled.

@@ -196,6 +196,31 @@ public class NationalJobTests
     }
 
     [Fact]
+    public void A_real_match_drawn_beside_a_friendly_calls_the_friendly_off()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        var day = DateOnly.Parse(game.Info().Date!).AddDays(10);
+        var match = ArrangeMatch(db, mine, other, day.ToString("yyyy-MM-dd"));
+        Assert.Contains(game.NationFixtures(), f => f.Id > 0 && f.Competition == "Friendly");
+
+        // a qualifier two days later: the friendly goes, from the list and from your fixtures
+        game.CallOffFriendliesBeside([(mine, day.AddDays(2))]);
+        Assert.Equal(0L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_international WHERE id = @match", new { match }));
+        Assert.Equal(0L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM fixture WHERE international_id = @match", new { match }));
+        Assert.DoesNotContain(game.NationFixtures(), f => f.Competition == "Friendly");
+        Assert.Equal(1L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM message WHERE subject LIKE 'Friendly called off%'"));
+
+        // one further off is left alone
+        var later = ArrangeMatch(db, mine, other, day.AddDays(20).ToString("yyyy-MM-dd"));
+        game.CallOffFriendliesBeside([(mine, day.AddDays(2))]);
+        Assert.Equal(1L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_international WHERE id = @later", new { later }));
+    }
+
+    [Fact]
     public void A_friendly_simulated_from_the_country_screen_is_kept_as_its_fixture()
     {
         var (tmp, db, game, clubs) = World();

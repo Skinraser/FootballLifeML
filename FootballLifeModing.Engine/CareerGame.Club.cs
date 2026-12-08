@@ -152,12 +152,16 @@ public sealed partial class CareerGame
         var strength = lineup.Strength;
         var rank = 1 + squads.Where(s => s.Key != club).Count(s => BestXi(s.Key, s.Value).Strength > strength);
         var plan = MyPlan();
+        var subs = FillBench(lineup, squad, SavedBench(false)).Select(p => SquadRowOf(p, x, null)).ToList();
         return new TacticsView(c.Formation, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(strength, 1), bench, rank,
-            squads.Count, Of(plan), Shape(lineup, plan));
+            squads.Count, Of(plan), Shape(lineup, plan), subs);
     }
 
-    /// <summary>Sets the formation and the XI (player ids by slot; null leaves a slot to be filled with the best player left).</summary>
-    public TacticsView SetTactics(string formation, IReadOnlyList<long?> players)
+    /// <summary>
+    /// Sets the formation and the XI (player ids by slot; null leaves a slot to be filled with the
+    /// best player left), and the bench when one is given (ids in order, null for a place left to the day).
+    /// </summary>
+    public TacticsView SetTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null)
     {
         var c = Require();
         var club = AtWork(c);
@@ -167,9 +171,10 @@ public sealed partial class CareerGame
         var ids = players.OfType<long>().ToList();
         if (ids.Any(id => !squad.Contains(id))) throw new ArgumentException("only your own players can be picked");
         if (ids.Distinct().Count() != ids.Count) throw new ArgumentException("a player can only play in one place");
+        if (bench != null) SaveBench(false, bench, squad);
         using var tx = _conn.BeginTransaction();
         _conn.Execute("UPDATE career SET formation = @formation WHERE id = 1", new { formation }, tx);
-        _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+        _conn.Execute($"DELETE FROM career_lineup WHERE slot < {BenchFrom}", transaction: tx);
         _conn.Execute("INSERT INTO career_lineup (slot, player_id) VALUES (@slot, @player)",
             players.Select((p, i) => (p, i)).Where(x => x.p != null).Select(x => new { slot = x.i, player = x.p }), tx);
         tx.Commit();
@@ -187,16 +192,19 @@ public sealed partial class CareerGame
         var f = Formations.ByName(formation ?? c.Formation);
         _conn.Execute("UPDATE career SET formation = @name WHERE id = 1", new { name = f.Name });
         SaveLineup(Selection.BestEleven(f, Squad(club, c.Date)));
+        // the bench as the staff would pick it, round the XI they have just picked
+        ClearBench(false);
         return Tactics()!;
     }
 
     void SaveLineup(Lineup lineup)
     {
         using var tx = _conn.BeginTransaction();
-        _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+        _conn.Execute($"DELETE FROM career_lineup WHERE slot < {BenchFrom}", transaction: tx);
         _conn.Execute("INSERT INTO career_lineup (slot, player_id) VALUES (@slot, @player)",
             lineup.Players.Select((p, i) => (p, i)).Where(x => x.p != null).Select(x => new { slot = x.i, player = x.p!.Id }), tx);
         tx.Commit();
+        OffTheBenchIfPlaying(false);
     }
 
     // ---- one player ----

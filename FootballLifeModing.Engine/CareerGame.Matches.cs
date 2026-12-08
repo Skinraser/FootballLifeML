@@ -121,21 +121,22 @@ public sealed partial class CareerGame
         return saved.Count == 0 ? Selection.BestEleven(Formations.ByName(c.Formation), available) : Selection.Restore(Formations.ByName(c.Formation), saved, available);
     }
 
-    /// <summary>The XI and the best of the rest on the bench.</summary>
+    /// <summary>
+    /// The XI and the bench: yours as you named it (CareerGame.Bench), anybody else's the best of
+    /// the rest, a keeper first.
+    /// </summary>
     Side SideOf(long clubId, IReadOnlyList<SquadPlayer> squad)
     {
-        var xi = LineupOf(clubId, squad);
-        var inXi = xi.Filled.Select(x => x.Player.Id).ToHashSet();
-        var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
-        // a keeper on the bench, then the best of the rest
-        var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
         var c = Require();
+        var xi = LineupOf(clubId, squad);
+        var named = clubId == MyClub(c) ? SavedBench(false) : clubId == c.NationClubId ? SavedBench(true) : [];
+        var bench = FillBench(xi, squad, named);
         return new Side(xi, bench, clubId == MyClub(c) ? MyPlan() : clubId == c.NationClubId ? NationPlan() : StyleOf(clubId).Plan);
     }
 
     List<long?> SavedLineup()
     {
-        var rows = _conn.Rows<(long Slot, long Player)>("SELECT slot, player_id FROM career_lineup ORDER BY slot");
+        var rows = _conn.Rows<(long Slot, long Player)>($"SELECT slot, player_id FROM career_lineup WHERE slot < {BenchFrom} ORDER BY slot");
         var list = new List<long?>(new long?[11]);
         foreach (var (slot, player) in rows) if (slot is >= 0 and < 11) list[(int)slot] = player;
         return rows.Count == 0 ? [] : list;
@@ -316,7 +317,7 @@ public sealed partial class CareerGame
     {
         var (c, f, squads) = YourMatch(fixtureId);
         var result = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            RngFor(fixtureId), rules: RulesFor(fixtureId));
+            RngFor(fixtureId), rules: RulesFor(fixtureId), neutral: NeutralGround(fixtureId));
         return Finish(c, fixtureId, f, result, "sim", squads);
     }
 
@@ -335,7 +336,7 @@ public sealed partial class CareerGame
         var rng = RngFor(fixtureId);
         var rules = RulesFor(fixtureId);
         var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            rng, (game.HomeGoals, game.AwayGoals), rules);
+            rng, (game.HomeGoals, game.AwayGoals), rules, NeutralGround(fixtureId));
         var result = game.Players is { Count: > 0 } ? FromGame(game, f, squads, rng, fitted) : fitted;
         // the game's own shoot-out, if it took one, stands over the one the sim took
         if (game.PkHome is { } pkHome && game.PkAway is { } pkAway && pkHome != pkAway)
@@ -363,7 +364,7 @@ public sealed partial class CareerGame
         var (c, f, squads) = YourMatch(fixtureId, allowPlayed: true);
         var rng = RngFor(fixtureId);
         var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            rng, (game.HomeGoals, game.AwayGoals), RulesFor(fixtureId));
+            rng, (game.HomeGoals, game.AwayGoals), RulesFor(fixtureId), NeutralGround(fixtureId));
         var result = FromGame(game, f, squads, rng, fitted);
         var season = _conn.ExecuteScalar<long>("SELECT season FROM fixture WHERE id = @fixtureId", new { fixtureId });
         using var tx = _conn.BeginTransaction();

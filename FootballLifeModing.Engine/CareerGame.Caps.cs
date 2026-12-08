@@ -77,6 +77,58 @@ public sealed partial class CareerGame
         tx.Commit();
 
         TellTheManagerAboutInjuries(matches, day);
+        MoraleAfterInternationals(matches, squads);
+    }
+
+    /// <summary>How much a friendly moves a man's mood, against a qualifier or a tournament match.</summary>
+    const double FriendlyMoraleWeight = 0.5;
+
+    /// <summary>
+    /// What a country's result does to its men's moods, which are their own and go back to their
+    /// clubs with them (docs/dressing-room.md): the whole squad of the country you manage, and
+    /// your club's men wherever they played. A win lifts more than a draw, the men on the pitch
+    /// feel it more than the bench, and a friendly half as much as a match that counted. The rest
+    /// of the world's players are nobody's dressing room the career reads, so they are left alone.
+    /// </summary>
+    void MoraleAfterInternationals(IReadOnlyList<PlayedInternational> matches, Dictionary<long, List<SquadPlayer>> squads)
+    {
+        var c = Current;
+        if (c == null) return;
+        var club = MyClub(c);
+        var nation = c.NationClubId;
+        // your club's men among everyone who played today, read once for the day
+        var atClub = club is { } mine
+            ? squads.Values.SelectMany(x => x).Select(p => p.Id).Distinct().Chunk(2000)
+                .SelectMany(ids => _conn.Rows<long>("SELECT id FROM player WHERE club_id = @mine AND id IN @ids", new { mine, ids }))
+                .ToHashSet()
+            : [];
+        var felt = new List<(long Player, bool Played, int Points, double Weight)>();
+        foreach (var m in matches)
+            foreach (var (team, home) in new[] { (m.Home, true), (m.Away, false) })
+            {
+                var squad = squads.GetValueOrDefault(team) ?? [];
+                if (squad.Count == 0) continue;
+                var ours = home ? m.Result.HomeGoals : m.Result.AwayGoals;
+                var theirs = home ? m.Result.AwayGoals : m.Result.HomeGoals;
+                var points = ours > theirs ? 3 : ours == theirs ? 1 : 0;
+                var played = m.Result.Players.Where(p => p.Home == home && p.Minutes > 0).Select(p => p.PlayerId).ToHashSet();
+                var weight = m.Kind == Friendly ? FriendlyMoraleWeight : 1.0;
+                IEnumerable<SquadPlayer> who = squad;
+                if (team != nation) who = squad.Where(p => atClub.Contains(p.Id));
+                felt.AddRange(who.Select(p => (p.Id, played.Contains(p.Id), points, weight)));
+            }
+        if (felt.Count == 0) return;
+        var now = _conn.Rows<(long Id, double Morale)>("SELECT player_id, morale FROM player_state WHERE player_id IN @ids",
+                new { ids = felt.Select(f => f.Player).Distinct().ToList() })
+            .ToDictionary(r => r.Id, r => r.Morale);
+        var next = new Dictionary<long, double>();
+        foreach (var f in felt)
+        {
+            var was = next.GetValueOrDefault(f.Player, now.GetValueOrDefault(f.Player, Morale.Settled));
+            var after = Morale.AfterMatch(was, PersonOf(f.Player), f.Played, f.Points);
+            next[f.Player] = was + (after - was) * f.Weight;
+        }
+        WriteMorale(next);
     }
 
     /// <summary>A player of yours hurt playing for his country is news you hear at once.</summary>

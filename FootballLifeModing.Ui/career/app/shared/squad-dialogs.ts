@@ -8,7 +8,7 @@ import { Stepper, stepFor } from './stepper';
 // The squad's small decisions, as popups over the player's page (docs/mockups, Team on a pad):
 // a price chosen with left and right instead of typed, and a release that starts on "Keep him".
 
-const POPUP_STYLES = `
+export const POPUP_STYLES = `
   :host { display: block; }
   .pop { padding: 24px 28px 22px; display: flex; flex-direction: column; gap: 18px; }
   .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }

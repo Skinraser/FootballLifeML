@@ -1,12 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
-import { day } from '../core/format';
+import { day, money } from '../core/format';
 import { followLabel, followMessage } from '../core/message-link';
-import { Message } from '../core/models';
+import { Message, OfferView, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { MessageCardView, chipOf } from '../shared/message-card';
 import { PageHead } from '../shared/page-head';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { BidAnswer, BidData, BidDialog } from '../shared/inbox-dialogs';
+import { NegotiationDialog, TalkData } from '../shared/negotiation-dialog';
+import { listKey, padFocus } from '../shared/pad-list';
 
 const KINDS: Record<string, string> = {
   board: 'Board', match: 'Match', transfer: 'Transfer', finance: 'Finance', news: 'News', contract: 'Contract',
@@ -56,7 +61,7 @@ const TINTS: Record<string, [string, string]> = {
       <div class="columns">
         <section class="panel folders">
           @for (f of folders; track f.name; let i = $index) {
-            <button class="folder" [class.on]="folder() === i" [attr.aria-pressed]="folder() === i" (click)="folder.set(i)">
+            <button class="folder" [class.on]="folder() === i" [attr.aria-pressed]="folder() === i" (click)="selectTab(i)">
               <i [style.background]="f.colour"></i>
               <span>{{ f.name }}</span>
               <b class="n">{{ countIn(i) }}</b>
@@ -74,9 +79,10 @@ const TINTS: Record<string, [string, string]> = {
             <span class="spacer"></span>
             <span class="count">{{ shown().length }} messages</span>
           </div>
-          <div class="scroller">
+          <div class="scroller" data-pad-list>
             @for (m of shown(); track m.id) {
-              <button class="msg" [class.on]="m.id === selected()?.id" [class.unread]="!m.read" (click)="open(m)">
+              <button class="msg" [class.on]="m.id === selected()?.id" [class.unread]="!m.read" data-pad-row [attr.data-msg]="m.id"
+                      (keydown)="listKey($event)" (focus)="open(m)" (click)="act(m)">
                 <i class="unread-bar"></i>
                 <span class="who" [style.background]="tint(m.kind)" [style.color]="ink(m.kind)">{{ initials(m.subject) }}</span>
                 <span class="body">
@@ -113,11 +119,11 @@ const TINTS: Record<string, [string, string]> = {
             </header>
             <hr />
             <fl-message-card [message]="m" [messages]="messages()" (answered)="load()" />
-            @if (label(m); as go) {
+            @if (actLabel(m); as go) {
               <div class="answer">
                 <span class="label">What you can do</span>
                 <div class="actions">
-                  <button matButton="filled" (click)="follow(m)">{{ go }}</button>
+                  <button matButton="filled" (click)="act(m)"><kbd>A</kbd>{{ go }}</button>
                 </div>
               </div>
             }
@@ -155,6 +161,9 @@ const TINTS: Record<string, [string, string]> = {
       padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--text);
       text-align: left; font: inherit; cursor: pointer; }
     .msg:hover { background: rgba(255, 255, 255, .04); }
+    .msg:focus { outline: none; border-color: var(--accent) !important; background: rgba(245, 184, 61, .1); }
+    .actions kbd { font: 800 10px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: #3DDC84; color: #06230f; margin-right: 8px; }
     .msg.on { background: rgba(245, 184, 61, .07); border-color: var(--accent-line); }
     .msg .unread-bar { align-self: stretch; border-radius: 2px; background: transparent; }
     .msg.unread .unread-bar { background: var(--accent); }
@@ -189,10 +198,18 @@ const TINTS: Record<string, [string, string]> = {
 })
 export class InboxPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open link · X Mark all read · Y Search';
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hints = 'A Answer · Y Mark all read · X Continue · View Search · LT / RT Folder';
+  protected override readonly tabs = FOLDERS.map(f => f.name);
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  protected readonly listKey = listKey;
+  /** The bids on the table and your squad, so a bid can be answered right here. */
+  private readonly offers = signal<OfferView[]>([]);
+  private readonly squad = signal<SquadRow[]>([]);
   protected readonly messages = signal<Message[]>([]);
   protected readonly selected = signal<Message | null>(null);
-  protected readonly folder = signal(0);
+  protected readonly folder = this.tab;
   protected readonly query = signal('');
   protected readonly folders = FOLDERS;
   protected readonly unread = computed(() => this.messages().filter(m => !m.read).length);
@@ -236,9 +253,15 @@ export class InboxPage extends CareerPage {
   }
 
   protected async load() {
-    const list = await this.api.inbox();
+    const [list, offers, squad] = await Promise.all([
+      this.api.inbox(), this.api.offers().catch(() => []), this.api.squad().catch(() => []),
+    ]);
     this.messages.set(list);
+    this.offers.set(offers);
+    this.squad.set(squad);
     if (!this.selected() && list.length) void this.open(list[0]);
+    const at = this.selected()?.id ?? list[0]?.id;
+    if (at !== undefined) padFocus(`.scroller [data-msg="${at}"]`);
   }
 
   protected async open(m: Message) {
@@ -253,6 +276,63 @@ export class InboxPage extends CareerPage {
     return followLabel(m);
   }
 
+  /** The bid a message is about, while it is still open. */
+  private bidOf(m: Message): OfferView | null {
+    if (m.kind !== 'offer' || !m.linkId) return null;
+    return this.offers().find(o => o.playerId === m.linkId) ?? null;
+  }
+
+  /** What A does here: a live bid is answered in a popup, anything else goes where it is dealt with. */
+  protected actLabel(m: Message) {
+    return this.bidOf(m) ? 'Answer the bid' : this.label(m);
+  }
+
+  protected act(m: Message) {
+    const bid = this.bidOf(m);
+    if (bid) void this.answer(m, bid);
+    else if (this.label(m)) this.follow(m);
+    else void this.open(m);
+  }
+
+  private async answer(m: Message, o: OfferView) {
+    const him = this.squad().find(p => p.id === o.playerId) ?? null;
+    const ref = openCareerDialog<BidDialog, BidData, BidAnswer>(this.dialog, BidDialog,
+      { offer: o, him, gap: this.gap(him) }, { width: 'min(900px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    await this.notify.guard(async () => {
+      if (r === 'accept') {
+        this.notify.info((await this.api.acceptOffer(o.id)).message);
+        await this.state.changed();
+      } else if (r === 'reject') {
+        await this.api.rejectOffer(o.id);
+        this.notify.info(`Bid from ${o.buyer} turned down at ${money(o.fee)}`);
+        await this.state.changed();
+      } else if (r === 'more') {
+        const card = await this.api.player(o.playerId);
+        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
+          kind: 'sell', card, yourClub: this.state.info()?.club ?? null, offer: o,
+        });
+        if (await firstValue(talk.afterClosed())) await this.state.changed();
+      }
+    });
+    padFocus([`.scroller [data-msg="${m.id}"]`, '.scroller [data-pad-row]'], { take: true });
+  }
+
+  /** What selling him would leave behind: the Bids screen's line. */
+  private gap(h: SquadRow | null): string | null {
+    if (!h) return null;
+    const same = this.squad().filter(p => p.id !== h.id && p.position === h.position).sort((a, b) => b.level - a.level);
+    if (!h.slot) return 'He is not in your XI.';
+    return same.length ? `He starts for you. Selling him leaves ${h.position} to ${same[0].name} (${same[0].level}).`
+      : `He starts for you, and nobody else plays ${h.position}.`;
+  }
+
+  /** LT / RT: the folders; the focus goes to the first message in the new one. */
+  protected override selectTab(i: number) {
+    super.selectTab(i);
+    padFocus('.scroller [data-pad-row]', { take: true });
+  }
+
   protected follow(m: Message) {
     followMessage(this.router, m);
   }
@@ -262,7 +342,18 @@ export class InboxPage extends CareerPage {
     await this.state.changed();
   }
 
+  /** X: on with the career, as Start does. */
   protected override primary() {
+    void this.state.continue();
+  }
+
+  /** Y: everything read. */
+  protected override secondary() {
     void this.readAll();
+  }
+
+  /** View: the search box, for the on-screen keyboard. */
+  protected override third() {
+    document.querySelector<HTMLInputElement>('.inbox input.search')?.focus();
   }
 }

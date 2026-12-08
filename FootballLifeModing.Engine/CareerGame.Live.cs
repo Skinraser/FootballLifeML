@@ -114,9 +114,12 @@ public sealed partial class CareerGame
         var pitch = state.Lines.Where(l => l.Home == yoursIsHome).OrderByDescending(l => l.OnPitch).ThenBy(l => l.Position)
             .Select(l => LivePlayer(l, known)).ToList();
         var benchIds = yoursIsHome ? state.HomeBench : state.AwayBench;
+        // the places a man coming on could take: those of the side's men still out there
+        var places = state.Lines.Where(l => l.Home == yoursIsHome && l.OnPitch).Select(l => l.Position).Distinct().ToList();
         var bench = benchIds.Select(id => known.GetValueOrDefault(id)).OfType<SquadPlayer>()
             .Select(p => new LivePlayerView(p.Id, p.Name, Positions.Names[p.Position], false, 0, 0, 0, 0, 0, 0, false,
-                (int)Math.Round(p.Fitness), 0)).ToList();
+                (int)Math.Round(p.Fitness), 0, p.LevelAt(p.Position),
+                places.ToDictionary(pos => Positions.Names[pos], pos => p.LevelAt(pos)))).ToList();
         var used = yoursIsHome ? state.HomeSubs : state.AwaySubs;
         var finished = state.Minute >= state.Minutes && (!state.Shootout || state.HomePens != state.AwayPens);
         var st = MatchEngine.Stats(state);
@@ -148,7 +151,8 @@ public sealed partial class CareerGame
     {
         var p = known.GetValueOrDefault(l.PlayerId);
         return new LivePlayerView(l.PlayerId, p?.Name ?? "?", Positions.Names[l.Position], l.OnPitch, l.MinuteOn,
-            l.OnPitch ? 0 : l.MinuteOff, l.Goals, l.Assists, l.Yellow, l.Red, l.InjuryDays > 0, (int)Math.Round(l.Fitness), l.Shots);
+            l.OnPitch ? 0 : l.MinuteOff, l.Goals, l.Assists, l.Yellow, l.Red, l.InjuryDays > 0, (int)Math.Round(l.Fitness), l.Shots,
+            p?.LevelAt(l.Position) ?? 0);
     }
 
 }

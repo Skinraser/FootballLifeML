@@ -1,9 +1,13 @@
-import { Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, computed, inject, input, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { wentToPens } from '../core/format';
-import { INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, LivePlayer, LiveView } from '../core/models';
+import { INSTRUCTION_CHOICES, InstructionKey, LivePlayer, LiveView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { InstructionsData, InstructionsDialog, SubData, SubDialog } from '../shared/match-dialogs';
+import { listKey, padFocus } from '../shared/pad-list';
 import { Crest } from '@ui/shared/crest';
 
 const ICONS: Record<string, string> = {
@@ -105,26 +109,23 @@ function scorerName(text: string): string {
             }
           </div>
 
-          <h3 class="section">Instructions</h3>
-          @for (k of quickKeys; track k) {
-            <div class="choice">
-              <span class="label">{{ titles[k] }}<em>{{ choices[k][m.instructions[k]] }}</em></span>
-              <div class="segments">
-                @for (c of short[k]; track $index) {
-                  <button [class.on]="m.instructions[k] === $index" [title]="choices[k][$index]" (click)="setInstruction(k, $index)">{{ c }}</button>
-                }
-              </div>
-            </div>
-          }
+          <div class="ins-head"><h3 class="section">Instructions</h3><span class="spacer"></span>
+            <button class="ins-open" (click)="openInstructions()"><kbd>View</kbd>change</button></div>
+          <div class="ins">
+            @for (k of quickKeys; track k) {
+              <div><span class="label">{{ titles[k] }}</span><b>{{ choices[k][m.instructions[k]] }}</b></div>
+            }
+          </div>
           <p class="note">A change plays from the next minute.</p>
         </section>
 
         <!-- your eleven -->
         <section class="panel team-panel rule-good">
           <div class="panel-head"><h2 class="title">Your team<span class="sub">{{ m.yoursIsHome ? m.fixture.home : m.fixture.away }}</span></h2></div>
-          <div class="team">
-            @for (p of onPitch(); track p.playerId) {
-              <div class="man" [class.hurt]="p.injured">
+          <div class="team" data-pad-list>
+            @for (p of onPitch(); track p.playerId; let i = $index) {
+              <button class="man" [class.hurt]="p.injured" data-pad-row [attr.data-man]="i" (keydown)="listKey($event)"
+                      (click)="takeOff(p)" [disabled]="m.finished">
                 <span class="pos">{{ p.position }}</span>
                 <b class="name">{{ p.name }}</b>
                 <span class="tags">
@@ -134,7 +135,7 @@ function scorerName(text: string): string {
                   @if (p.injured) { <i class="inj">INJ</i> }
                 </span>
                 <span class="fit" [class]="fitBand(p.fitness)">{{ p.fitness }}%</span>
-              </div>
+              </button>
             } @empty { <p class="empty-state">No line-up yet.</p> }
           </div>
           @if (gone().length) {
@@ -151,7 +152,7 @@ function scorerName(text: string): string {
         <!-- changes -->
         <section class="panel subs-panel rule-info">
           <div class="panel-head">
-            <h2 class="title">Substitutions</h2><span class="spacer"></span>
+            <h2 class="title">Changes</h2><span class="spacer"></span>
             <span class="chip" [class.good]="m.subsLeft > 0" [class.bad]="m.subsLeft === 0">{{ m.subsLeft }} left</span>
           </div>
           @if (madeSubs(m).length) {
@@ -161,27 +162,8 @@ function scorerName(text: string): string {
               }
             </div>
           }
-          <div class="two-cols">
-            <div>
-              <h3 class="section">Off</h3>
-              @for (p of onPitch(); track p.playerId) {
-                <button class="pick off" [class.on]="off() === p.playerId" [class.hurt]="p.injured"
-                        (click)="pickOff(p)" [disabled]="m.finished">
-                  <b>{{ p.name }}</b><span class="fit" [class]="fitBand(p.fitness)">{{ p.fitness }}%</span>
-                </button>
-              }
-            </div>
-            <div>
-              <h3 class="section">On</h3>
-              @for (p of m.bench; track p.playerId) {
-                <button class="pick on-side" [disabled]="off() === null || m.subsLeft === 0 || m.finished" (click)="bringOn(p)">
-                  <b>{{ p.name }}</b><span class="pos">{{ p.position }}</span>
-                </button>
-              } @empty { <p class="empty-state">Nobody left on the bench.</p> }
-            </div>
-          </div>
-          <p class="hint-line">{{ off() === null ? 'Choose a player to take off, then who comes on.' : 'Now choose who comes on.' }}</p>
-        </section>
+          @if (!madeSubs(m).length) { <p class="empty-state">None yet.</p> }
+          <p class="hint-line">{{ m.finished ? 'Full time.' : m.subsLeft === 0 ? 'No changes left.' : 'A on a man in your team takes him off and chooses who comes on.' }}</p>        </section>
 
         <section class="panel controls">
           @if (m.finished) {
@@ -197,7 +179,8 @@ function scorerName(text: string): string {
               }
             </div>
             @if (m.stopped === 'half-time') { <span class="stopped">Half-time — make your changes, then play on.</span> }
-            <button matButton (click)="leave()">Leave it for now</button>
+            <span class="muted small">LT / RT speed</span>
+            <button matButton (click)="leave()">Leave it for now (B)</button>
           }
         </section>
       </div>
@@ -261,7 +244,17 @@ function scorerName(text: string): string {
 
     /* your eleven */
     .team { display: flex; flex-direction: column; }
-    .man { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 2px;
+    .man { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+    .man:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .1); }
+    .man:disabled { cursor: default; }
+    .ins-head { display: flex; align-items: center; }
+    .ins-open { border: 0; background: none; color: var(--muted); font: 600 12px var(--body-font); cursor: pointer; }
+    .ins-open kbd { font: 700 10px var(--body-font); padding: 2px 6px; border-radius: 5px; background: #2a3247; color: var(--text); margin-right: 5px; }
+    .ins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .ins div { padding: 8px 10px; border-radius: 10px; background: var(--inset, rgba(0, 0, 0, .25)); display: flex; flex-direction: column; gap: 2px; }
+    .ins .label { font: 600 9.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .ins b { font: 700 15px var(--heading); color: var(--accent); }
+    .man { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 4px;
       border-bottom: 1px solid var(--line); }
     .man .pos { font: 600 10.5px var(--body-font); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
     .man .name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -334,8 +327,6 @@ export class MatchPage extends CareerPage implements OnDestroy {
   /** The match to watch, from ?fixture=. */
   readonly fixture = input<string | undefined>();
 
-  protected override readonly hints = 'X Play/Pause · Y Skip';
-  protected override readonly hasSecondary = true;
 
   /**
    * Who scored for a side, as the scoreboard writes it under the club's name. The live view
@@ -347,14 +338,18 @@ export class MatchPage extends CareerPage implements OnDestroy {
     return goals.map(g => `${scorerName(g.text)} ${g.minute}'`).join(', ');
   }
 
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hints = 'A Take him off · X Play / Pause · Y Skip · View Instructions · LT / RT Speed · B Leave it';
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  protected readonly listKey = listKey;
+
   protected readonly live = signal<LiveView | null>(null);
   protected readonly playing = signal(false);
   protected readonly busy = signal(false);
   protected readonly speed = signal(1);
-  protected readonly off = signal<number | null>(null);
   protected readonly speeds = SPEEDS;
   protected readonly choices = INSTRUCTION_CHOICES;
-  protected readonly short = INSTRUCTION_SHORT;
   protected readonly quickKeys: InstructionKey[] = ['mentality', 'pressing', 'line'];
   protected readonly titles: Record<InstructionKey, string> = {
     mentality: 'Mentality', pressing: 'Pressing', line: 'Defensive line', tempo: 'Tempo', width: 'Width', passing: 'Passing',
@@ -437,6 +432,7 @@ export class MatchPage extends CareerPage implements OnDestroy {
       return;
     }
     this.live.set(await this.api.live(id));
+    padFocus('.team [data-man]:not(:disabled)');
   }
 
   override ngOnDestroy() {
@@ -509,16 +505,48 @@ export class MatchPage extends CareerPage implements OnDestroy {
 
   // ---- changes ----
 
-  protected pickOff(p: LivePlayer) {
-    this.off.set(this.off() === p.playerId ? null : p.playerId);
+  /** A on a man of yours: the clock stops, and the popup asks who comes on for him. */
+  protected async takeOff(p: LivePlayer) {
+    const m = this.live();
+    const id = this.id();
+    if (!m || id === null || m.finished) return;
+    if (m.subsLeft === 0) {
+      this.notify.info('No changes left');
+      return;
+    }
+    this.stop();
+    const ref = openCareerDialog<SubDialog, SubData, number | undefined>(this.dialog, SubDialog,
+      { off: p, bench: m.bench, subsLeft: m.subsLeft, minute: m.minute }, { width: 'min(940px, 94vw)', autoFocus: false, maxHeight: '90vh' });
+    const on = await firstValue(ref.afterClosed());
+    if (on !== undefined) await this.notify.guard(async () => this.live.set(await this.api.liveSub(id, p.playerId, on)));
+    padFocus('.team [data-man]:not(:disabled)', { take: true });
   }
 
-  protected async bringOn(p: LivePlayer) {
-    const id = this.id();
-    const off = this.off();
-    if (id === null || off === null) return;
-    await this.notify.guard(async () => this.live.set(await this.api.liveSub(id, off, p.playerId)));
-    this.off.set(null);
+  /** View: the instructions, one row each; every change plays from the next minute. */
+  protected async openInstructions() {
+    const m = this.live();
+    if (!m) return;
+    const ref = openCareerDialog<InstructionsDialog, InstructionsData, void>(this.dialog, InstructionsDialog,
+      { instructions: m.instructions, set: (k, v) => void this.setInstruction(k, v) }, { width: 'min(720px, 92vw)', autoFocus: false });
+    await firstValue(ref.afterClosed());
+    padFocus('.team [data-man]:not(:disabled)', { take: true });
+  }
+
+  protected override third() {
+    void this.openInstructions();
+  }
+
+  /** LT / RT: the clock's speed. */
+  protected override tabStep(step: number): boolean {
+    this.speed.set(Math.max(0, Math.min(SPEEDS.length - 1, this.speed() + step)));
+    return true;
+  }
+
+  /** B: leave it for now, unless a popup of its own is open (that one closes instead). */
+  @HostListener('document:keydown.escape')
+  protected onEscape() {
+    if (this.dialog.openDialogs.length) return;
+    void this.leave();
   }
 
   protected async setInstruction(key: InstructionKey, value: number) {

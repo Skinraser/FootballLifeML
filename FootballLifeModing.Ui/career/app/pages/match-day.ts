@@ -1,18 +1,13 @@
 import { Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
-import { ExportReport, GameLinkStatus, MatchView, OppositionReport, Tactics } from '../core/models';
+import { ExportReport, GameLinkStatus, MatchView, OppositionReport, Tactics, TalkOptionsView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { TeamTalk } from '../shared/team-talk';
-
-/** The four things a match day is, in the order they happen. */
-const STEPS = [
-  { k: 'Prepare', sub: 'squad, shape and a word with them' },
-  { k: 'Export', sub: 'write the two sides into FL26' },
-  { k: 'Play', sub: 'play it in the game, or here' },
-  { k: 'Result', sub: 'the score comes back' },
-];
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { ScoreData, ScoreDialog, ScoreResult, TalkData, TalkDialog } from '../shared/match-dialogs';
+import { listKey, padFocus } from '../shared/pad-list';
 
 /** The match runner's steps, in words. */
 const STAGES: Record<string, string> = {
@@ -23,12 +18,14 @@ const STAGES: Record<string, string> = {
 
 /**
  * Match day: the one screen for a match of yours that has not been played — the side you are
- * putting out and the side they will, and then the four steps of playing it, whether that is in
- * FL26 through the link (docs/game-link.md) or here in the match engine.
+ * putting out and the side they will, what is left to do before kick-off, and the three ways of
+ * playing it: here in the match engine, in FL26 through the link (docs/game-link.md, which
+ * exports both sides itself), or by entering the score. One list the pad moves through; the team
+ * talk and the score are popups.
  */
 @Component({
   selector: 'fl-match-day',
-  imports: [Crest, RouterLink, TeamTalk],
+  imports: [Crest, RouterLink],
   template: `
     @if (match(); as m) {
       <div class="md-screen">
@@ -42,15 +39,6 @@ const STAGES: Record<string, string> = {
             </div>
             <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 44px" />
           </div>
-          <ol class="steps">
-            @for (s of steps; track s.k; let i = $index) {
-              <li class="step" [class.on]="step() === i" [class.done]="step() > i">
-                <button class="mark" (click)="step.set(i)" [attr.aria-current]="step() === i">{{ step() > i ? '✓' : i + 1 }}</button>
-                <div class="t"><b>{{ s.k }}</b><small>{{ s.sub }}</small></div>
-                @if (i < 3) { <span class="join"></span> }
-              </li>
-            }
-          </ol>
         </section>
 
         <div class="row">
@@ -87,150 +75,90 @@ const STAGES: Record<string, string> = {
             </div>
           </section>
 
-          <!-- the step you are on -->
-          <section class="panel work">
-            <div class="k gold">Step {{ step() + 1 }} of 4 · {{ steps[step()].k.toLowerCase() }}</div>
-
-            @switch (step()) {
-              @case (0) {
-                <h2 class="h big">Before you send them out</h2>
-                <div class="checks">
-                  @for (c of checks(m); track c.t) {
-                    <div class="check" [class.done]="c.done">
-                      <span class="tick">{{ c.done ? '✓' : '!' }}</span>
-                      <div class="t"><b>{{ c.t }}</b><small>{{ c.s }}</small></div>
-                      @if (c.link) { <a class="go" [routerLink]="c.link">{{ c.linkText }} ›</a> }
-                    </div>
-                  }
-                </div>
+          <!-- what is left to do, and the ways to play it: the one list the pad moves through -->
+          <section class="panel work" data-pad-list>
+            @if (m.fixture.homeGoals !== null) {
+              <div class="k gold">Full time</div>
+              <div class="box score-box">
+                <b class="n big-score">{{ m.fixture.homeGoals }} – {{ m.fixture.awayGoals }}</b>
+                <small>{{ playedHow(m) }}</small>
+              </div>
+              <button class="check go-row" data-pad-row data-first (keydown)="listKey($event)"
+                      [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">
+                <span class="tick">›</span><span class="t"><b>Read the report</b><small>the ninety minutes, the goals and the ratings</small></span>
+              </button>
+              <button class="check go-row" data-pad-row (keydown)="listKey($event)" routerLink="/fixtures">
+                <span class="tick">›</span><span class="t"><b>Back to the fixtures</b><small>the rest of the round</small></span>
+              </button>
+            } @else {
+              <div class="head-row"><span class="k">Before you send them out</span><span class="spacer"></span>
+                <span class="muted">{{ doneCount(m) }} of {{ checks(m).length + (m.fixture.yours ? 1 : 0) }} done</span></div>
+              <div class="checks">
+                @for (c of checks(m); track c.t) {
+                  <button class="check" [class.done]="c.done" data-pad-row (keydown)="listKey($event)" [routerLink]="c.link">
+                    <span class="tick">{{ c.done ? '✓' : '!' }}</span>
+                    <span class="t"><b>{{ c.t }}</b><small>{{ c.s }}</small></span>
+                    <span class="go">{{ c.linkText }} ›</span>
+                  </button>
+                }
                 <!-- a talk is to the dressing room of whichever side plays: the club, or the country's call-ups -->
-                @if (m.fixture.yours) { <fl-team-talk [fixtureId]="m.fixture.id" /> }
-                <div class="acts">
-                  <button class="primary" (click)="step.set(1)">Continue to the export</button>
-                  <span class="muted small">The XI can still be changed until you export.</span>
+                @if (m.fixture.yours) {
+                  <button class="check" [class.done]="!!talk()?.said" data-pad-row (keydown)="listKey($event)" (click)="openTalk(m)">
+                    <span class="tick">{{ talk()?.said ? '✓' : '!' }}</span>
+                    <span class="t"><b>{{ talk()?.said ? 'You have spoken to them' : 'A word before kick-off' }}</b>
+                      <small>{{ talkLine() }}</small></span>
+                    <span class="go"><kbd>Y</kbd>Team talk ›</span>
+                  </button>
+                }
+              </div>
+
+              <div class="head-row"><span class="k">How you play it</span><span class="spacer"></span>
+                <span class="muted">{{ today() ? 'the XI can change until kick-off' : 'only on match day: Continue until then' }}</span></div>
+              <div class="ways">
+                <button class="way" data-pad-row data-way="watch" (keydown)="listKey($event)" [disabled]="!today()"
+                        [routerLink]="['/match']" [queryParams]="{ fixture: m.fixture.id }">
+                  <span class="k tiny">Here</span><b>Watch it here</b>
+                  <small>Minute by minute: changes, instructions and the chances as they come.</small>
+                  <span class="go"><kbd>X</kbd>Kick off</span>
+                </button>
+                <button class="way" data-pad-row (keydown)="listKey($event)" (click)="playInGame(m)"
+                        [disabled]="busy() || (link()?.installed && (!today() || !!link()?.play?.running))">
+                  <span class="k tiny">In FL26</span>
+                  <b>{{ !link()?.installed ? 'Set up the link' : link()?.play?.running ? 'Match in progress' : 'Play match' }}</b>
+                  <small>{{ !link()?.installed ? 'The game link is not set up yet, so nothing can be written into FL26.'
+                    : runner() ? 'Writes both sides into the game and starts it. The result comes back by itself.'
+                    : 'Writes both sides into the two slot clubs, then you play Career Home v Career Away in Kick Off.' }}</small>
+                  <span class="go">A · {{ !link()?.installed ? 'The link' : 'Play in FL26' }}</span>
+                </button>
+                <button class="way" data-pad-row (keydown)="listKey($event)" (click)="enterScore(m)" [disabled]="busy() || !today()">
+                  <span class="k tiny">Quick</span><b>Enter the score</b>
+                  <small>Count up the score the game finished, or let the engine play it out.</small>
+                  <span class="go">A · Score or simulate</span>
+                </button>
+              </div>
+
+              @if (playing(m); as p) {
+                <div class="box" [class.done-box]="p.exitCode === 0">
+                  <b>{{ p.running ? stageName(p.stage) : p.exitCode === 0 ? 'The result was delivered' : 'The match run did not finish' }}</b>
+                  @if (p.message) { <small>{{ p.message }}</small> }
+                  @for (line of p.output; track $index) { <small class="mono">{{ line }}</small> }
+                  @if (p.running) { <small>Say Yes to the administrator prompt, then leave the keyboard and pad alone until kick-off, and again after full time.</small> }
+                  @if (!p.running) { <button class="ghost" data-pad-row (keydown)="listKey($event)" (click)="checkResult()" [disabled]="busy()">Check for the result</button> }
                 </div>
               }
-
-              @case (1) {
-                <h2 class="h big">Write the match into FL26</h2>
-                @if (link()?.installed) {
-                  <div class="two">
-                    <div class="box"><span class="k tiny">Slot A · home</span><b>{{ m.fixture.home }}</b>
-                      <small class="mono">team {{ link()?.config?.homeTeam }}</small></div>
-                    <div class="box"><span class="k tiny">Slot B · away</span><b>{{ m.fixture.away }}</b>
-                      <small class="mono">team {{ link()?.config?.awayTeam }}</small></div>
-                  </div>
-                  @if (runner()) {
-                    <p class="muted">Both squads go to the match runner, which writes them into the game's two test clubs when the
-                      match starts. <b>Play match</b> on the next step exports them too.</p>
-                  } @else {
-                    <p class="muted">Both squads are written into the two slot clubs the app keeps in the game. The game's own files
-                      are not touched — it is all in the app's livecpk root.</p>
+              @if (exported(); as e) {
+                <div class="box done-box">
+                  <b>{{ e.home.club }} ({{ e.home.players }} players) and {{ e.away.club }} ({{ e.away.players }}) written into FL26</b>
+                  <small class="mono">{{ e.nextMatchFile }}</small>
+                  @for (w of e.warnings; track $index) { <small class="warn">{{ w }}</small> }
+                  @if (!runner()) {
+                    <small>Start the game and play Career Home v Career Away in Kick Off. The result comes back by itself when the Sider module writes it.</small>
+                    <button class="ghost" data-pad-row (keydown)="listKey($event)" (click)="checkResult()" [disabled]="busy()">Check for the result</button>
                   }
-                  <div class="acts">
-                    <button class="primary" (click)="exportMatch(m)" [disabled]="busy()">Export to FL26</button>
-                    <button class="ghost" (click)="step.set(2)">Already exported</button>
-                  </div>
-                  @if (exported(); as e) {
-                    <div class="box done-box">
-                      <b>{{ e.home.club }} ({{ e.home.players }} players) and {{ e.away.club }} ({{ e.away.players }})</b>
-                      <small class="mono">{{ e.nextMatchFile }}</small>
-                      @for (w of e.warnings; track $index) { <small class="warn">{{ w }}</small> }
-                    </div>
-                  } @else if (link()?.lastExport?.fixtureId === m.fixture.id) {
-                    <div class="box done-box"><b>Exported already</b><small>{{ link()?.lastExport?.at }}</small></div>
-                  }
-                } @else {
-                  <p class="muted">The game link isn't set up yet, so nothing can be written into FL26. You can still play the match
-                    here, or enter the score yourself.</p>
-                  <div class="acts">
-                    <button class="primary" routerLink="/link">Set up the link</button>
-                    <button class="ghost" (click)="step.set(2)">Skip it</button>
-                  </div>
-                }
-              }
-
-              @case (2) {
-                <h2 class="h big">Play it</h2>
-                <div class="ways">
-                  @if (runner()) {
-                    <div class="box way">
-                      <span class="k tiny">In FL26</span>
-                      <b>Play match</b>
-                      <small>Starts the game if it is closed and sets the match up. Say Yes to the administrator prompt, then leave
-                        the keyboard and pad alone until kick-off, and again after full time.</small>
-                      <button class="primary" (click)="play(m)" [disabled]="busy() || !today() || link()?.play?.running">
-                        {{ link()?.play?.running ? 'Match in progress' : today() ? 'Play match' : 'Only on match day' }}</button>
-                    </div>
-                  } @else {
-                    <div class="box way">
-                      <span class="k tiny">In FL26</span>
-                      <b>Career Home v Career Away</b>
-                      <small>Start the game and play the two slot clubs in Kick Off. The result comes back by itself when the
-                        Sider module writes it.</small>
-                      <button class="ghost" (click)="checkResult()" [disabled]="busy() || !link()?.installed">Check for the result</button>
-                    </div>
-                  }
-                  <div class="box way">
-                    <span class="k tiny">Here</span>
-                    <b>The match engine</b>
-                    <small>Played minute by minute: substitutions, instructions, and the chances as they come.</small>
-                    <button class="primary" [routerLink]="['/match']" [queryParams]="{ fixture: m.fixture.id }"
-                            [disabled]="!today()">{{ today() ? 'Watch it here' : 'Only on match day' }}</button>
-                  </div>
                 </div>
-                @if (playing(m); as p) {
-                  <div class="box" [class.done-box]="p.exitCode === 0">
-                    <b>{{ p.running ? stageName(p.stage) : p.exitCode === 0 ? 'The result was delivered' : 'The match run did not finish' }}</b>
-                    @if (p.message) { <small>{{ p.message }}</small> }
-                    @for (line of p.output; track $index) { <small class="mono">{{ line }}</small> }
-                    @if (!p.running) { <button class="ghost" (click)="checkResult()" [disabled]="busy()">Check for the result</button> }
-                  </div>
-                }
-                <div class="acts"><button class="ghost" (click)="step.set(3)">Enter the score instead</button></div>
-                @if (waiting().length) {
-                  <div class="box done-box"><b>Waiting in the results folder</b><small>{{ waiting().join(', ') }}</small></div>
-                }
               }
-
-              @case (3) {
-                <h2 class="h big">The result</h2>
-                @if (m.fixture.homeGoals !== null) {
-                  <div class="box score-box">
-                    <b class="n big-score">{{ m.fixture.homeGoals }} – {{ m.fixture.awayGoals }}</b>
-                    <small>{{ playedHow(m) }}</small>
-                  </div>
-                  <div class="acts">
-                    <button class="primary" [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">Read the report</button>
-                    <button class="ghost" routerLink="/fixtures">Back to the fixtures</button>
-                  </div>
-                } @else {
-                  <p class="muted">Enter what the game finished, or let the engine play it out.</p>
-                  <!-- a score is counted up, not typed: two goals either way is most of them -->
-                  <div class="score-entry">
-                    <div class="side left">
-                      <span class="h club">{{ m.fixture.home }}</span>
-                      <span class="pm">
-                        <button class="sub" [attr.aria-label]="'Add a ' + m.fixture.home + ' goal'" (click)="goal(true, 1)">+</button>
-                        <button class="sub" [attr.aria-label]="'Remove a ' + m.fixture.home + ' goal'" (click)="goal(true, -1)">−</button>
-                      </span>
-                    </div>
-                    <span class="n big-score">{{ home() }}<span class="colon">:</span>{{ away() }}</span>
-                    <div class="side">
-                      <span class="pm">
-                        <button class="sub" [attr.aria-label]="'Add a ' + m.fixture.away + ' goal'" (click)="goal(false, 1)">+</button>
-                        <button class="sub" [attr.aria-label]="'Remove a ' + m.fixture.away + ' goal'" (click)="goal(false, -1)">−</button>
-                      </span>
-                      <span class="h club">{{ m.fixture.away }}</span>
-                    </div>
-                  </div>
-                  <div class="acts">
-                    <button class="primary" (click)="enter(m)" [disabled]="busy() || !today()">Save the score</button>
-                    <button class="ghost" (click)="simulate(m)" [disabled]="busy() || !today()">Simulate it instead</button>
-                  </div>
-                  @if (!today()) { <p class="muted small">The score can be entered on match day: Continue until then.</p> }
-                  <p class="muted small">With the score alone, the engine fills in who played, scored and was booked to fit it.</p>
-                }
+              @if (waiting().length) {
+                <div class="box done-box"><b>Waiting in the results folder</b><small>{{ waiting().join(', ') }}</small></div>
               }
             }
           </section>
@@ -266,21 +194,8 @@ const STAGES: Record<string, string> = {
     .top { flex: none; display: flex; align-items: center; gap: 28px; flex-direction: row; }
     .teams { display: flex; align-items: center; gap: 16px; flex: none; min-width: 440px; }
     .teams .who { text-align: left; }
-    .top .steps { flex: 1; min-width: 0; }
-    .teams .v { color: var(--faint); margin: 0 6px; }
-    .teams .muted { margin-top: 5px; }
-    .steps { display: flex; list-style: none; margin: 0; padding: 0; gap: 0; }
-    .step { flex: 1; display: flex; align-items: center; gap: 12px; position: relative; padding: 4px 0; }
-    .step .mark { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer;
-      background: rgba(255, 255, 255, .04); color: var(--muted); font: 700 14px var(--heading); flex: none; }
-    .step.on .mark { background: var(--accent); color: #1A1205; border-color: transparent; }
-    .step.done .mark { background: rgba(61, 217, 193, .18); color: #6FE6D3; border-color: transparent; }
-    .step .t b { font: 600 13px var(--body-font); color: var(--muted); }
-    .step.on .t b, .step.done .t b { color: var(--text); }
-    .step .t small { display: block; font-size: 11px; color: var(--faint); }
-    .step .join { flex: 1; height: 1px; background: var(--line); margin: 0 8px; }
 
-    .row { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 18px; }
+    .row { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 18px; }
     .row > .panel { min-height: 0; }
     .sides .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin: 0 6px; }
     .dot.ours { background: #F5B83D; } .dot.theirs { background: #8CC4FF; }
@@ -297,10 +212,14 @@ const STAGES: Record<string, string> = {
     .benches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .benches .men { display: block; font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
 
-    .work { gap: 12px; overflow-y: auto; }
+    .work { gap: 12px; overflow-y: auto; display: flex; flex-direction: column; }
     .checks { display: flex; flex-direction: column; gap: 8px; }
-    .check { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px;
-      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .check { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; width: 100%;
+      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .check:focus, .way:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .09); }
+    .go-row .tick { background: rgba(245, 184, 61, .15); color: var(--accent); }
+    kbd { font: 800 10px var(--body-font); width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: #F5C63D; color: #1A1205; margin-right: 5px; vertical-align: 1px; }
     .check .tick { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; flex: none;
       font: 700 12px var(--body-font); background: var(--danger-soft); color: var(--danger); }
     .check.done .tick { background: rgba(61, 217, 193, .18); color: #6FE6D3; }
@@ -309,23 +228,19 @@ const STAGES: Record<string, string> = {
     .check .t small { display: block; font-size: 11.5px; color: var(--faint); margin-top: 2px; }
     .check .go { font: 600 12px var(--body-font); color: var(--accent); text-decoration: none; white-space: nowrap; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .way { display: flex; flex-direction: column; gap: 8px; }
-    .way button { margin-top: auto; }
+    .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .way { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; min-height: 190px; text-align: left;
+      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--text); font: inherit; cursor: pointer; }
+    .way:disabled { opacity: .45; cursor: default; }
+    .way b { font: 800 20px/1.1 var(--heading); }
+    .way small { color: var(--faint); font-size: 12px; line-height: 1.4; }
+    .way .go { margin-top: auto; font: 700 13px var(--heading); color: var(--muted); }
+    .way:focus .go { color: var(--accent); }
+    .way .go kbd { background: #5AA9FF; }
     .done-box { border-color: rgba(61, 217, 193, .3); }
     .done-box .warn { color: var(--warning); }
-    .score-entry { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 18px;
-      border-radius: 14px; border: 1px solid var(--line); background: rgba(7, 10, 18, .6); }
-    .score-entry .side { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
-    .score-entry .side.left { justify-content: flex-end; }
-    .score-entry .club { font: 700 20px var(--heading); }
-    .score-entry .pm { display: flex; flex-direction: column; gap: 4px; }
-    .score-entry .sub { width: 32px; height: 28px; border-radius: 8px; cursor: pointer; font: 600 15px var(--body-font);
-      border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text); }
-    .score-entry .colon { color: var(--faint); padding: 0 10px; }
     .score-box { text-align: center; }
     .big-score { font: 700 48px var(--heading); letter-spacing: .04em; }
-    .score-entry .big-score { font-size: 60px; line-height: 1; }
 
     @media (max-width: 1500px) { .row { grid-template-columns: minmax(0, 1fr) 420px; } }
   `,
@@ -334,8 +249,11 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   private readonly router = inject(Router);
   private watching: ReturnType<typeof setTimeout> | null = null;
   private closed = false;
-  protected override readonly hints = 'X Export · B Fixtures';
-  protected readonly steps = STEPS;
+  private readonly dialog = inject(MatDialog);
+  protected override readonly hints = 'A Open · X Kick off here · Y Team talk · View Tactics';
+  protected override readonly hasSecondary = true;
+  protected override readonly hasThird = true;
+  protected readonly listKey = listKey;
 
   /** The match being got ready, from ?fixture=. */
   readonly fixture = input<string | undefined>();
@@ -345,10 +263,8 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   protected readonly link = signal<GameLinkStatus | null>(null);
   protected readonly report = signal<OppositionReport | null>(null);
   protected readonly exported = signal<ExportReport | null>(null);
-  protected readonly step = signal(0);
+  protected readonly talk = signal<TalkOptionsView | null>(null);
   protected readonly busy = signal(false);
-  protected readonly home = signal(0);
-  protected readonly away = signal(0);
 
   protected override async load() {
     const id = Number(this.fixture());
@@ -360,10 +276,10 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     this.tactics.set(tactics);
     this.link.set(link);
     void this.api.opposition(id).then(r => this.report.set(r)).catch(() => undefined);
-    // the step opens where the match actually is
-    if (match.fixture.homeGoals !== null) this.step.set(3);
-    else if (link.lastExport?.fixtureId === id) this.step.set(2);
+    if (match.fixture.yours && match.fixture.homeGoals === null) void this.loadTalk(id);
     if (link.play.running) this.watch();
+    // the focus starts on what comes next: the report once it is played, else kicking off here
+    padFocus(match.fixture.homeGoals !== null ? '.work [data-first]' : ['.work [data-way="watch"]:not(:disabled)', '.work [data-pad-row]:not(:disabled)']);
   }
 
   override ngOnDestroy() {
@@ -539,7 +455,6 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
       this.exported.set(await this.api.exportMatch(m.fixture.id));
       this.notify.info('Written into FL26');
       this.link.set(await this.api.gameLink());
-      this.step.set(2);
     });
     this.busy.set(false);
   }
@@ -553,7 +468,6 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
       if (landed.length) {
         await this.state.changed();
         await this.load();
-        this.step.set(3);
       }
     });
     this.busy.set(false);
@@ -570,18 +484,11 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
       : 'played here';
   }
 
-  /** A goal on or off the scoreboard, which is how a score is entered here. */
-  protected goal(home: boolean, by: number) {
-    const which = home ? this.home : this.away;
-    which.set(Math.max(0, Math.min(30, which() + by)));
-  }
-
-  protected async enter(m: MatchView) {
+  protected async enter(m: MatchView, home: number, away: number) {
     this.busy.set(true);
     await this.notify.guard(async () => {
-      this.match.set(await this.api.enterResult(m.fixture.id, this.home(), this.away()));
+      this.match.set(await this.api.enterResult(m.fixture.id, home, away));
       await this.state.changed();
-      this.step.set(3);
     });
     this.busy.set(false);
   }
@@ -591,18 +498,68 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     await this.notify.guard(async () => {
       this.match.set(await this.api.simulate(m.fixture.id));
       await this.state.changed();
-      this.step.set(3);
     });
     this.busy.set(false);
   }
 
-  protected override primary() {
-    const m = this.match();
-    if (m && this.step() === 1) void this.exportMatch(m);
+  // ---- the talk, the score and the game ----
+
+  private async loadTalk(id: number) {
+    this.talk.set(await this.api.talkOptions(id).catch(() => null));
   }
 
+  /** The talk's line on the list: said, or who is there to hear it and how the week stands. */
+  protected readonly talkLine = computed(() => {
+    const t = this.talk();
+    if (!t) return 'to the eleven and the bench';
+    if (t.said) return t.said.title;
+    return `not said yet · ${t.inTheRoom} in the room · ${t.underdog ? 'the weaker side today' : 'they are favourites'}`;
+  });
+
+  protected doneCount(m: MatchView) {
+    return this.checks(m).filter(c => c.done).length + (m.fixture.yours && this.talk()?.said ? 1 : 0);
+  }
+
+  protected async openTalk(m: MatchView) {
+    const ref = openCareerDialog<TalkDialog, TalkData, void>(this.dialog, TalkDialog,
+      { fixtureId: m.fixture.id, opponent: this.yourSide(m, true) ? m.fixture.away : m.fixture.home },
+      { width: 'min(1320px, 94vw)', autoFocus: false, maxHeight: '90vh' });
+    await firstValue(ref.afterClosed());
+    await this.loadTalk(m.fixture.id);
+  }
+
+  protected async enterScore(m: MatchView) {
+    const ref = openCareerDialog<ScoreDialog, ScoreData, ScoreResult>(this.dialog, ScoreDialog,
+      { home: m.fixture.home, away: m.fixture.away }, { width: 'min(840px, 92vw)', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    if (r === 'simulate') await this.simulate(m);
+    else if (r) await this.enter(m, r.home, r.away);
+    padFocus('.work [data-first]', { take: true });
+  }
+
+  /** FL26: the runner plays it outright; without it both sides are written in for you to play; no link, set one up. */
+  protected playInGame(m: MatchView) {
+    if (!this.link()?.installed) void this.router.navigateByUrl('/link');
+    else if (this.runner()) void this.play(m);
+    else void this.exportMatch(m);
+  }
+
+  /** X: kick off here, on the day. */
+  protected override primary() {
+    const m = this.match();
+    if (m && m.fixture.homeGoals === null && this.today())
+      void this.router.navigate(['/match'], { queryParams: { fixture: m.fixture.id } });
+  }
+
+  /** Y: the team talk. */
   protected override secondary() {
-    void this.router.navigateByUrl('/fixtures');
+    const m = this.match();
+    if (m?.fixture.yours && m.fixture.homeGoals === null) void this.openTalk(m);
+  }
+
+  /** View: the team sheet. */
+  protected override third() {
+    void this.router.navigateByUrl('/tactics');
   }
 }
 

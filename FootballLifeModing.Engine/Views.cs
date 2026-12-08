@@ -69,8 +69,12 @@ public sealed record InstructionsView(int Mentality, int Pressing, int Line, int
 }
 
 /// <summary>A player on the pitch or on the bench while the match is going on.</summary>
+/// <param name="Level">His level where he plays (on the pitch) or at his own position (on the bench).</param>
+/// <param name="Levels">For a man on the bench: his level at each position the side has on the pitch, by its name,
+/// so a change can be weighed against the man going off.</param>
 public sealed record LivePlayerView(long PlayerId, string Name, string Position, bool OnPitch, int MinuteOn, int MinuteOff,
-                                    int Goals, int Assists, int Yellow, int Red, bool Injured, int Fitness, int Shots);
+                                    int Goals, int Assists, int Yellow, int Red, bool Injured, int Fitness, int Shots,
+                                    int Level = 0, IReadOnlyDictionary<string, int>? Levels = null);
 
 public sealed record FeedView(int Minute, string Kind, bool? Home, string Text);
 
@@ -185,7 +189,9 @@ public sealed record FormationView(string Name, IReadOnlyList<SlotView> Slots);
 
 public sealed record TacticsView(string Formation, IReadOnlyList<string> Formations, IReadOnlyList<SlotView> Slots, double Strength,
                                  IReadOnlyList<SquadRow> Bench, int StrengthRank, int Clubs, InstructionsView Instructions,
-                                 IReadOnlyList<LabelValue> Shape);
+                                 IReadOnlyList<LabelValue> Shape,
+                                 /// <summary>The bench, in order: the men you named, the places you left filled with the best left.</summary>
+                                 IReadOnlyList<SquadRow>? Subs = null);
 
 /// <param name="Level">What you RECKON he is, not what he is: your guess narrows as he is watched.</param>
 /// <param name="LevelRead">How that reads — "68" for a man you know, "61–75" for one you do not.</param>

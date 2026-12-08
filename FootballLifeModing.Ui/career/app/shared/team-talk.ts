@@ -24,8 +24,9 @@ const TOOK = [
 @Component({
   selector: 'fl-team-talk',
   imports: [MatButtonModule],
+  host: { '[class.wide]': 'wide()' },
   template: `
-    <h3 class="section">Before kick-off</h3>
+    @if (!wide()) { <h3 class="section">Before kick-off</h3> }
     @if (view(); as v) {
       <p class="room">
         <b>{{ v.opponent }}</b>
@@ -60,7 +61,7 @@ const TOOK = [
         </p>
         <div class="tones">
           @for (o of v.options; track o.tone) {
-            <button class="tone" [disabled]="busy()" (click)="say(o)">
+            <button class="tone" [disabled]="busy()" (click)="say(o)" (keydown)="side($event)">
               <b>{{ o.title }}</b>
               <span class="what">{{ o.what }}</span>
               <span class="split">
@@ -102,6 +103,17 @@ const TOOK = [
     .tone .split .none { opacity: .35; }
 
     /* and once it is said, the shape of the answer */
+    /* in the match-day popup: the five side by side, big enough to read from the sofa */
+    :host(.wide) .room { font-size: 14px; }
+    :host(.wide) .room b { font-size: 16px; }
+    :host(.wide) .tones { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    :host(.wide) .tone { padding: 14px; border-radius: 14px; min-height: 230px; gap: 8px; }
+    :host(.wide) .tone b { font: 800 19px/1.15 var(--heading); }
+    :host(.wide) .tone .what { font-size: 12.5px; line-height: 1.45; }
+    :host(.wide) .tone .split { margin-top: auto; flex-direction: column; gap: 3px; font-size: 13px; }
+    :host(.wide) .tone:focus-visible, :host(.wide) .tone:focus { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+    :host(.wide) .note { font-size: 13.5px; }
+
     .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 4px 0 2px; }
     .group h4 { margin: 0 0 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; opacity: .75;
       display: flex; align-items: center; gap: 7px; }
@@ -119,6 +131,8 @@ export class TeamTalk {
 
   /** The match it is about; changing it loads the room for that one. */
   readonly fixtureId = input.required<number>();
+  /** Laid out for the match-day popup: the talks in one row of big cards. */
+  readonly wide = input(false);
 
   protected readonly view = signal<TalkOptionsView | null>(null);
   protected readonly busy = signal(false);
@@ -145,6 +159,16 @@ export class TeamTalk {
     const have = this.view();
     if (have?.fixtureId === fixtureId && (have.said?.reactions.length ?? 0) > 0) return;
     await this.notify.guard(async () => this.view.set(await this.api.talkOptions(fixtureId)));
+  }
+
+  /** ◀ ▶ from one talk to the next, keyboard and pad alike. */
+  protected side(e: KeyboardEvent) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const here = e.currentTarget as HTMLElement;
+    const all = Array.from(here.parentElement?.querySelectorAll<HTMLElement>('.tone') ?? []);
+    const next = all[all.indexOf(here) + (e.key === 'ArrowRight' ? 1 : -1)];
+    e.preventDefault();
+    next?.focus();
   }
 
   protected async say(option: TalkOption) {
