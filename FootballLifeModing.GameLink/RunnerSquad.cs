@@ -232,7 +232,8 @@ public static class RunnerSquad
     /// Goalkeepers needed nothing: the app's level (goalkeeping mean minus 8) and the game's overall agree within a point.
     /// </summary>
     public static double GameOverall(IEnumerable<int> outfieldAbilities) => GameIntercept + GameSlope * outfieldAbilities.Average();
-    const double GameSlope = 1.72, GameIntercept = -48.1;
+    // intercept -47.1: checked on the lineup screen after the first lift (2026-12-08), where the game showed on average one point over the level
+    const double GameSlope = 1.72, GameIntercept = -47.1;
 
     /// <summary>
     /// The outfield abilities lifted together until the game's overall for them is the level the career shows, so a 70 in the app is a 70 in

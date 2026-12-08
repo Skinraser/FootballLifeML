@@ -101,6 +101,8 @@ function Send-Keys([string]$keys, [int]$delay = 1500) {
   for ($try = 0; $try -lt 12; $try++) {           # the game can lose the foreground for a moment (notifications, a window in front): retry for about a minute
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null
     if ((Test-Path $shot) -and (Get-Item $shot).LastWriteTime -ge $t) { return $shot }
+    # another window took the foreground (the user's chat, a notification): bring the game back before the next try
+    try { $gp = Get-Process -Name 'FL_20*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($gp) { [void](New-Object -ComObject WScript.Shell).AppActivate($gp.Id) } } catch { $null = $_ }
     Start-Sleep 3
   }
   throw "keys '$keys' not sent (game not in front?)"
