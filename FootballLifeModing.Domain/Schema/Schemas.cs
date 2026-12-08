@@ -88,6 +88,9 @@ public static class Schemas
         new("city", "City", "Club", FieldKind.Text, Nullable: true, SourceHeader: "city"),
         new("home_kit", "Home kit", "Kits", FieldKind.Text, Nullable: true, SourceHeader: "home_kit"),
         new("away_kit", "Away kit", "Kits", FieldKind.Text, Nullable: true, SourceHeader: "away_kit"),
+        // the kit the GAME dresses the club in: a folder of the kit library (the Megapack) written "League\Club"; filled in by
+        // the Kits page of the database ("Assign kits") and used by the match runner (docs/kits.md)
+        new("kit_folder", "Game kit (library folder)", "Kits", FieldKind.Text, Nullable: true),
     ]);
 
     public static readonly EntitySchema Player = new("player", "player", "Player", BuildPlayerFields());

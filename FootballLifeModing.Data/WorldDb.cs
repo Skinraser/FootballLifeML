@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 64;
+    public const int SchemaVersion = 65;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -874,6 +874,31 @@ public sealed class WorldDb : IDisposable
             SetMeta("schema_version", "64", tx);
             tx.Commit();
         }
+        if (version < 65)
+        {
+            // 65: two lines of work each took 63 (the country's friendlies as fixtures, and the club's
+            // kit folder), so a world stamped 63/64 by either may lack the other's change: make sure of all of them
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('club') WHERE name = 'kit_folder'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE club ADD COLUMN kit_folder TEXT", transaction: tx);
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'fixture'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('fixture') WHERE name = 'international_id'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE fixture ADD COLUMN international_id INTEGER", transaction: tx);
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_season'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_season') WHERE name = 'left_on'", transaction: tx) == 0)
+            {
+                _conn.Execute("DROP TABLE IF EXISTS career_season_new", transaction: tx);
+                _conn.Execute(SchemaSql.SeasonTable("career_season_new"), transaction: tx);
+                _conn.Execute("""
+                    INSERT INTO career_season_new (season, club_id, competition_id, position, points, board_confidence, summary, closed_on)
+                    SELECT season, club_id, competition_id, position, points, board_confidence, summary, closed_on FROM career_season
+                    """, transaction: tx);
+                _conn.Execute("DROP TABLE career_season", transaction: tx);
+                _conn.Execute("ALTER TABLE career_season_new RENAME TO career_season", transaction: tx);
+            }
+            SetMeta("schema_version", "65", tx);
+            tx.Commit();
+        }
         {
             // the career's own tables are all "if not exists", so every open makes sure they are
             // there: a save stamped with a version by a build that did not yet have one of them
@@ -958,7 +983,8 @@ public sealed class WorldDb : IDisposable
     public List<ClubItem> Clubs(string? text = null, long? nationId = null, long? competitionId = null, int limit = 2000) => _conn.Rows<ClubItem>("""
         SELECT c.id AS Id, c.name AS Name, n.name AS Nation, co.name AS League,
                (SELECT count(*) FROM player p WHERE p.club_id = c.id) AS Players,
-               (SELECT count(*) FROM player p WHERE p.club_id = c.id AND p.generated <> 0) AS MadeUp
+               (SELECT count(*) FROM player p WHERE p.club_id = c.id AND p.generated <> 0) AS MadeUp,
+               c.kit_folder AS Kit
         FROM club c JOIN nation n ON n.id = c.nation_id LEFT JOIN competition co ON co.id = c.competition_id
         WHERE c.kind = 0
           AND (@text IS NULL OR c.name LIKE '%' || @text || '%')

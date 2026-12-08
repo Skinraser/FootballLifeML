@@ -101,6 +101,8 @@ export interface ClubItem {
   players: number;
   /** Made-up players in the squad. */
   madeUp: number;
+  /** The kit-library folder the game dresses the club in, "League\Club". */
+  kit: string | null;
 }
 
 export interface PlayerItem {
@@ -663,4 +665,17 @@ export interface AdditionsPlan {
   researched: string;
   notes: string[];
   leagues: PlannedLeague[];
+}
+
+/** What "Assign kits" did to the clubs of the world. */
+export interface KitReport {
+  library: string;
+  folders: number;
+  clubs: number;
+  assigned: number;
+  kept: number;
+  ambiguous: number;
+  unmatched: number;
+  ambiguousSample: string[];
+  unmatchedSample: string[];
 }

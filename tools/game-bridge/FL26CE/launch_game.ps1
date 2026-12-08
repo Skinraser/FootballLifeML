@@ -62,7 +62,22 @@ function Set-Looks($sq) {
   $folders = @(Get-ChildItem $library -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Directory } |
                Where-Object { Test-Path (Join-Path $_.FullName 'p1\config.txt') })
   $plain = { param($n) ($n.ToLowerInvariant() -replace '\b(fc|fk|nc|sc|cf)\b', '' -replace '\s+', ' ').Trim() }
+  # your own choices first: kit_overrides.txt in the runner folder, one "Club name = League\Kit folder" a line (the folder is one in the library)
+  $overrides = @{}
+  $ovFile = Join-Path $RunnerDir 'kit_overrides.txt'
+  if (Test-Path $ovFile) {
+    foreach ($line in [IO.File]::ReadAllLines($ovFile, [Text.Encoding]::UTF8)) {
+      if ($line -match '^\s*([^#=][^=]*?)\s*=\s*(.+?)\s*$') { $overrides[$Matches[1].Trim().ToLowerInvariant()] = $Matches[2].Trim() }
+    }
+  }
   $kits = @(foreach ($side in $sq.home, $sq.away) {
+    # the world's own choice first: the club's kit_folder in the database, sent in the squad file
+    if ($side.kit) {
+      if (Test-Path (Join-Path $library "$($side.kit)\p1\config.txt")) { $side.kit; continue }
+      "the world's kit '$($side.kit)' for $($side.name) is not a complete folder in the kit library" | Out-Host
+    }
+    $chosen = $overrides[([string]$side.name).ToLowerInvariant()]
+    if ($chosen) { if (Test-Path (Join-Path $library "$chosen\p1\config.txt")) { $chosen; continue } else { "kit_overrides.txt: no complete kit folder '$chosen' in the library" | Out-Host } }
     $hit = $folders | Where-Object { $_.Name -eq $side.name } | Select-Object -First 1
     if (-not $hit) { $want = & $plain $side.name; $hit = $folders | Where-Object { (& $plain $_.Name) -eq $want } | Select-Object -First 1 }
     # spelling differs ("Epitsentr Kamianets-Podilskyi" is "Epicentr"): letters only, ts as c, and the folder's name may be the start of the club's

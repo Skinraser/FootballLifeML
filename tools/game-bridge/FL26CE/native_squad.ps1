@@ -263,6 +263,24 @@ try {
   $rec = $ns.FindRec([uint32]$HomeBaseId); L ("placeholder 1 before: " + $ns.Describe($rec))
   # what each placeholder of the first club was before it is written over (its registered position): the game's own lineup follows its slots
   try { L ('original positions by offset (home club): ' + ((0..29 | ForEach-Object { $r0 = $ns.FindRec([uint32]($HomeBaseId + $_)); if ($r0) { '' + $_ + '=' + $ns.Pos($r0) } else { '' + $_ + '=?' } }) -join ' ')) } catch { $null = $_ }
+  if ($ReadOnly -and $SquadJson -and (Test-Path $SquadJson)) {
+    # read-only check against the squad file: do the players in the game's memory still have the abilities the app sent?
+    try {
+      $cmp = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json
+      foreach ($side in @(@($cmp.home, $HomeBaseId, 'home'), @($cmp.away, $AwayBaseId, 'away'))) {
+        $pl = @($side[0].players | Select-Object -First 30); $same = 0; $diff = 0; $first = ''
+        for ($i = 0; $i -lt $pl.Count; $i++) {
+          $id = if ($pl[$i].id) { [uint32]$pl[$i].id } else { [uint32]($side[1] + $i) }
+          $r = $ns.FindRec($id); if (-not $r) { $diff++; continue }
+          $got = $ns.ReadAbil($r); $want = [int[]]@($pl[$i].abil); $ok = $true
+          for ($k = 0; $k -lt 25; $k++) { if ($got[$k] -ne [math]::Max(0, [math]::Min(127, $want[$k]))) { $ok = $false; break } }
+          if ($ok) { $same++ } else { $diff++; if (-not $first) { $first = "$($pl[$i].name): memory has " + ($got -join ',') } }
+        }
+        L "$($side[2]): $same of $($pl.Count) players still have the squad file's abilities, $diff differ. $first"
+      }
+    } catch { L "ability check failed: $($_.Exception.Message)" }
+    exit 0
+  }
   if ($ReadOnly -or -not $SquadJson) { L 'read-only: nothing written'; exit 0 }
 
   $sq = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json

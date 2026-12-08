@@ -318,6 +318,42 @@ public class WorldSeasonTests
         Assert.Equal(final.WinnerId == final.HomeId ? final.Home : final.Away, cup.Winner);
     }
 
+    [Fact]
+    public void Your_cup_ties_entered_as_scores_are_decided_and_the_loser_is_out_of_the_next_round()
+    {
+        var (tmp, db, structures, _, clubs) = World(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        // every match of yours is a score put in by hand: a win now and then, a level one the rest of the time
+        var n = 0;
+        var wiped = false;
+        for (var i = 0; i < 400; i++)
+        {
+            var r = game.Continue();
+            if (r.Stopped == "season-end") break;
+            if (r.Stopped != "match") continue;
+            var id = game.NextToPlay(clubs[0])!.Value;
+            var (h, a) = n++ % 2 == 0 ? (3, 3) : (1, 0);
+            game.EnterResult(id, h, a);
+            // the first cup tie loses its winner, as one did in a real career: the next draw must settle it again
+            if (!wiped && db.Connection.ExecuteScalar<long?>("SELECT cup_tie_id FROM fixture WHERE id = @id", new { id }) is { } tie)
+            {
+                db.Connection.Execute("UPDATE career_cup_tie SET winner_club_id = NULL WHERE id = @tie", new { tie });
+                wiped = true;
+            }
+        }
+        var cup = game.Cup("test-cup")!;
+        Assert.All(cup.Rounds.SelectMany(r => r.Ties).Where(t => t.AwayId != null && t.HomeGoals != null), t => Assert.NotNull(t.WinnerId));
+        foreach (var (before, after) in cup.Rounds.Zip(cup.Rounds.Skip(1)))
+        {
+            var through = before.Ties.Where(t => t.WinnerId != null).Select(t => t.WinnerId!.Value).ToHashSet();
+            var next = after.Ties.SelectMany(t => t.AwayId == null ? new[] { t.HomeId } : [t.HomeId, t.AwayId.Value]).ToHashSet();
+            Assert.Subset(through, next);
+        }
+    }
+
     /// <summary>
     /// A round is drawn as soon as the one before it is decided, not on the morning it is played:
     /// the day after the quarter-finals the semi-finals are known, with their own day still ahead

@@ -100,7 +100,7 @@ public static class NewLifeImporter
                 // most clubs have none, and that is the ordinary case rather than a failure.
                 clubs.Write(id, [r["name"], null, nation, competition, null,
                     Places.In(nationNames.GetValueOrDefault(nation), r["name"]),
-                    Blank(r["home_kit"]), Blank(r["away_kit"])]);
+                    Blank(r["home_kit"]), Blank(r["away_kit"]), null /* kit_folder: filled by Assign kits */]);
                 links.Write("club", id, Source, r["newlife_id"]);
                 clubIds[r["newlife_id"]] = id;
                 if (clubNames.TryGetValue((nation, r["name"]), out var twin))

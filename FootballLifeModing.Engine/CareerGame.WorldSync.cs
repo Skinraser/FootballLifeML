@@ -184,10 +184,10 @@ public sealed partial class CareerGame
             foreach (var (world, save) in clubs.Where(c => c.Value != null && worldClubs.TryGetValue(c.Key, out var wc) && inReach.Contains(wc.Nation))
                          .Select(c => (World: c.Key, Save: c.Value!.Value)).ToList())
                 renamed += _conn.Execute("""
-                    UPDATE main.club SET name = wc.name, short_name = wc.short_name, city = wc.city, home_kit = wc.home_kit, away_kit = wc.away_kit
-                    FROM (SELECT name, short_name, city, home_kit, away_kit FROM w.club WHERE id = @world) wc
+                    UPDATE main.club SET name = wc.name, short_name = wc.short_name, city = wc.city, home_kit = wc.home_kit, away_kit = wc.away_kit, kit_folder = wc.kit_folder
+                    FROM (SELECT name, short_name, city, home_kit, away_kit, kit_folder FROM w.club WHERE id = @world) wc
                     WHERE main.club.id = @save AND (main.club.name IS NOT wc.name OR main.club.short_name IS NOT wc.short_name
-                        OR main.club.city IS NOT wc.city OR main.club.home_kit IS NOT wc.home_kit OR main.club.away_kit IS NOT wc.away_kit)
+                        OR main.club.city IS NOT wc.city OR main.club.home_kit IS NOT wc.home_kit OR main.club.away_kit IS NOT wc.away_kit OR main.club.kit_folder IS NOT wc.kit_folder)
                     """, new { world, save }, tx2);
 
         // ---- players ----

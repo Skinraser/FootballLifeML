@@ -36,7 +36,7 @@ public partial class CareerTests
     public void The_runners_ability_slots_carry_our_abilities_in_the_games_order()
     {
         var a = PlayerAbilities.From(Enumerable.Range(0, 25).Select(i => 50 + i).ToArray());
-        var slots = RunnerSquad.Abilities(Positions.CMF, 60, a);
+        var slots = RunnerSquad.Abilities(Positions.CMF, 40, a);          // level 40: nothing to lift
         Assert.Equal(25, slots.Length);
         Assert.Equal([a.OffensiveAwareness, a.DefensiveAwareness, a.GkAwareness], slots.Take(3));
         Assert.Equal((a.Finishing, a.Heading, a.BallWinning, a.Aggression, a.Stamina), (slots[6], slots[9], slots[10], slots[11], slots[24]));
@@ -47,6 +47,19 @@ public partial class CareerTests
         var keeper = RunnerSquad.Abilities(Positions.GK, 70, null);
         Assert.True(striker[6] > striker[10] + 10, "a striker finishes better than he wins the ball");
         Assert.True(keeper[2] > striker[2] + 20 && keeper[16] > striker[16] + 20, "a keeper has the goalkeeping slots");
+    }
+
+    [Theory]
+    [InlineData(Positions.CMF, 62)]
+    [InlineData(Positions.CB, 70)]
+    [InlineData(Positions.CF, 75)]
+    public void An_outfield_player_shows_the_level_the_career_gives_him_in_the_game(int position, int level)
+    {
+        // the game's lineup screen showed 63-68 for players the app rated 70; the abilities are lifted until its overall is the level
+        var slots = RunnerSquad.Abilities(position, level, null);
+        var outfield = Enumerable.Range(0, 25).Where(i => RunnerSquad.OurAbilityInSlot[i] < 20).Select(i => slots[i]);
+        Assert.InRange(RunnerSquad.GameOverall(outfield), level - 1.5, level + 1.5);
+        Assert.All(slots, s => Assert.InRange(s, 40, 99));
     }
 
     [Fact]
@@ -171,6 +184,15 @@ public partial class CareerTests
                 Assert.Equal(plan.MatchMinutes, rules.GetProperty("minutes").GetInt32());
                 Assert.Equal(plan.Leg, rules.GetProperty("leg").GetInt32());
                 Assert.Equal(plan.Carry, rules.GetProperty("aggregate_carry").GetInt32());
+                // the formation the runner sets in the game's menu: the career's for the side with the pad, the game's own 4-3-3 for the other
+                foreach (var (side, squadOf) in new[] { ("home", plan.Home), ("away", plan.Away) })
+                {
+                    var wanted = side == squad.RootElement.GetProperty("user_side").GetString() ? RunnerSquad.GameFormationFor(squadOf.Formation) : RunnerSquad.GameFormations[0];
+                    var shown = squad.RootElement.GetProperty(side).GetProperty("formation");
+                    Assert.Equal(wanted.Row, shown.GetProperty("row").GetInt32());
+                    Assert.Equal(wanted.Name, shown.GetProperty("name").GetString());
+                    Assert.Equal(squadOf.Formation, shown.GetProperty("career").GetString());
+                }
                 int[] starting = [0, 16, 8, 10, 6, 22, 23, 19, 24, 27, 14];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using FootballLifeModing.Engine;
 
 namespace FootballLifeModing.GameLink;
 
@@ -20,7 +21,8 @@ public sealed record ResultFile(
     [property: JsonPropertyName("period_reached")] int? PeriodReached,
     [property: JsonPropertyName("finished_at")] string? FinishedAt,
     [property: JsonPropertyName("players")] List<ResultPlayer>? Players,
-    [property: JsonPropertyName("events")] List<ResultEvent>? Events)
+    [property: JsonPropertyName("events")] List<ResultEvent>? Events,
+    [property: JsonPropertyName("team_stats")] ResultTeamStats? TeamStats = null)
 {
     public const int SupportedVersion = 1;
 
@@ -63,3 +65,19 @@ public sealed record ResultEvent(
     [property: JsonPropertyName("assist")] uint? Assist,
     [property: JsonPropertyName("player_off")] uint? PlayerOff,
     [property: JsonPropertyName("player_on")] uint? PlayerOn);
+
+/// <summary>The game's team statistics table, a side each: possession, shots, shots_on_target, fouls, offsides, corners, free_kicks, passes, passes_completed, crosses, interceptions, tackles, saves (missing when unreadable).</summary>
+public sealed record ResultTeamStats(
+    [property: JsonPropertyName("home")] Dictionary<string, double?> Home,
+    [property: JsonPropertyName("away")] Dictionary<string, double?> Away)
+{
+    /// <summary>What the career keeps (match_stats); null when the table was not read well enough (possession and shots of both sides).</summary>
+    public GameTeamStats? ToGame()
+    {
+        int? N(Dictionary<string, double?> d, string k) => d.TryGetValue(k, out var v) && v is { } x ? (int)x : null;
+        if (!Home.TryGetValue("possession", out var hp) || hp is not { } pos) return null;
+        if (N(Home, "shots") is not { } hs || N(Away, "shots") is not { } aws) return null;
+        return new GameTeamStats(pos, hs, aws, N(Home, "shots_on_target") ?? 0, N(Away, "shots_on_target") ?? 0, N(Home, "corners") ?? 0, N(Away, "corners") ?? 0,
+                                 N(Home, "fouls") ?? 0, N(Away, "fouls") ?? 0);
+    }
+}

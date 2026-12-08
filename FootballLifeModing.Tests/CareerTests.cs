@@ -689,6 +689,8 @@ public partial class CareerTests
                   "events": [ { "minute": 12, "type": "goal", "team": 101, "player": {{scorer}} },
                               { "minute": 70, "type": "goal", "team": 101, "player": {{scorer}} },
                               { "minute": 40, "type": "yellow", "team": 101, "player": {{scorer}} } ],
+                  "team_stats": { "home": { "possession": 54, "shots": 9, "shots_on_target": 4, "fouls": 7, "corners": 5 },
+                                  "away": { "possession": 46, "shots": 3, "shots_on_target": 1, "fouls": 11, "corners": 2 } },
                   "shots": 14 }
                 """);
             var outcome = Assert.Single(new ResultImporter(db).ImportAll());
@@ -698,6 +700,9 @@ public partial class CareerTests
             var ours = game.MatchSquads(game.Fixtures(clubs[2]).First(f => f.HomeGoals == null).Id);
             var line = Assert.Single(match.Players);
             Assert.Equal((2, 8.4, 1), (line.Goals, line.Rating!.Value, line.Yellow));
+            // the game's own team statistics are the match report's
+            Assert.Equal((54.0, 9, 3, 4, 1, 5, 2, 7, 11), (match.Stats!.HomePossession, match.Stats.HomeShots, match.Stats.AwayShots, match.Stats.HomeOnTarget,
+                match.Stats.AwayOnTarget, match.Stats.HomeCorners, match.Stats.AwayCorners, match.Stats.HomeFouls, match.Stats.AwayFouls));
             Assert.Empty(Directory.GetFiles(config.ResultsDir, "*.json"));
 
             // a file for teams that aren't the slots stays, with the reason

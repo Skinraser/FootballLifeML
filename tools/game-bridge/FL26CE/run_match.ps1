@@ -101,6 +101,8 @@ function Send-Keys([string]$keys, [int]$delay = 1500) {
   for ($try = 0; $try -lt 12; $try++) {           # the game can lose the foreground for a moment (notifications, a window in front): retry for about a minute
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null
     if ((Test-Path $shot) -and (Get-Item $shot).LastWriteTime -ge $t) { return $shot }
+    # another window took the foreground (the user's chat, a notification): bring the game back before the next try
+    try { $gp = Get-Process -Name 'FL_20*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($gp) { [void](New-Object -ComObject WScript.Shell).AppActivate($gp.Id) } } catch { $null = $_ }
     Start-Sleep 3
   }
   throw "keys '$keys' not sent (game not in front?)"
@@ -284,6 +286,13 @@ try {
     $league = 'Down,Down,Down,Down,Enter,Pause,Enter,Pause'
     $seq = "$league,Enter,Pause,Up,Up,Enter,Wait,Pause,$league,Enter,Pause,Up,Up,Down,Enter,Wait,Wait,Wait,Wait,Wait,Wait,Enter"
     Set-State 'kickoff' "writing the squads, picking $HomeName and $AwayName and starting the match (keyboard and mouse locked)"
+    # the career's formation: when the game's own 4-3-3 is not what the user's club plays, the burst stops at the match menu (without the kick-off key) and the formation is set in the game's menus first
+    $fm = $null; $fmSide = ''
+    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation } catch { $null = $_ }
+    $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
+    # diagnostics: while pause_at_menu.flag exists the run stops at the match menu (before the kick-off key) and goes on when it is deleted
+    $pauseFlag = Test-Path "$here\pause_at_menu.flag"
+    if ($pickFormation -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }
     $matchStart = Get-Date
     # the controllers stay muted inside the game until the kick-off key has gone out
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
@@ -291,6 +300,20 @@ try {
     if ($writeWithKeys) { $burst += @('-WriteSquad', $SquadJson) }
     $bout = & powershell $burst
     $bcode = $LASTEXITCODE
+    if ($pickFormation -and $bcode -eq 0) {
+      Set-State 'formation' ("setting the game's formation to $($fm.name) (the career plays $($fm.career))")
+      . "$here\select_formation.ps1"
+      $why = Select-GameFormation -Side $fmSide -Index ([int]$fm.row) -Name ([string]$fm.name)
+      if ($why) { Set-State 'formation' ("formation not set, the game plays its own: $why") }
+      $matchStart = Get-Date
+      if (-not $pauseFlag) { $null = Send-Keys 'Enter' 1500 }                      # the kick-off key the burst left out
+    }
+    if ($pauseFlag -and $bcode -eq 0) {
+      Set-State 'paused' 'stopped at the match menu for a look at the game (diagnostics); delete pause_at_menu.flag to go on'
+      $until = (Get-Date).AddMinutes(30); while ((Test-Path "$here\pause_at_menu.flag") -and (Get-Date) -lt $until) { Start-Sleep 2 }
+      $matchStart = Get-Date
+      $null = Send-Keys 'Enter' 1500
+    }
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null
     # a helper, compiled and waiting, mutes the pad the moment the match ends (starting one then took 2 s)
     $script:muteDaemon = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$here\pad_mute.ps1`"", '-Daemon', '-Since', "`"$($matchStart.ToString('o'))`""
@@ -366,6 +389,11 @@ try {
   }
   if (-not $res) { Finish 6 "no full-time result within $MatchTimeoutMin min" $null }
 
+  # does the game still hold the abilities the app sent? (read-only, a second or two: the player table's address is cached)
+  if ($SquadJson) {
+    try { $ab = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -ReadOnly; $ab | Select-Object -Last 3 | ForEach-Object { Write-Host "abilities at full time: $_" } } catch { $null = $_ }
+  }
+
   # ---- 6. per-player stats
   if ($NoCollect) { Finish 0 $null @{ result = $res } }
   # the controllers are muted inside the game from full time until the stats are read and the game is back at the menu, so the
@@ -403,12 +431,15 @@ try {
       } else { $teams[0].players = $a0; $teams[1].players = $a1 }
     } catch { $null = $_ }     # name cleanup is best effort: keep the raw names
   }
+  # the post-match menu's side panels: the team statistics and the timeline (cards, substitutions, goals); best effort
+  $summary = $null
+  try { . "$here\collect_summary.ps1"; $summary = Get-MatchSummary } catch { $summary = [ordered]@{ team_stats = $null; timeline = @(); warnings = @("summary failed: $($_.Exception.Message)") } }
   # leave the game on the main menu so the next run can start at once (post-match menu: last tile = main menu)
   if (-not $NoReturnToMenu) {
     # no wait for the menu to load afterwards: the result goes to the app at once, and the next run reads the screen anyway
     try { $null = Send-Keys 'Right,Right,Right,Enter' 700 } catch { $null = $_ }
   }
-  Finish 0 $null @{ result = $res; stats = $teams; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
+  Finish 0 $null @{ result = $res; stats = $teams; summary = $summary; collector = [ordered]@{ ok = $col.ok; exit_code = $col.exit_code; duration_s = $col.duration_s; warnings = $col.warnings } }
 } catch {
   Finish 9 ('unexpected error: ' + $_.Exception.Message) $null
 }

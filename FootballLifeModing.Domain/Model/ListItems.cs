@@ -25,7 +25,7 @@ public sealed record CompetitionItem(long Id, string Name, string SourceName, lo
     public override string ToString() => $"{Name} ({Nation})";
 }
 
-public sealed record ClubItem(long Id, string Name, string Nation, string? League, long Players, long MadeUp)
+public sealed record ClubItem(long Id, string Name, string Nation, string? League, long Players, long MadeUp, string? Kit = null)
 {
     public override string ToString() => $"{Name} ({Nation})";
 }

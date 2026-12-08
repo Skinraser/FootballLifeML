@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdditionsPlan, AdditionsRow, BodyCheck, BodyData, BodyRow, BodyStructure, ClubItem, CompetitionItem, CountryData, CountryRow, CountryStructure, DatabaseInfo, EditLogItem, EntitySchema,
+  AdditionsPlan, AdditionsRow, KitReport, BodyCheck, BodyData, BodyRow, BodyStructure, ClubItem, CompetitionItem, CountryData, CountryRow, CountryStructure, DatabaseInfo, EditLogItem, EntitySchema,
   ImportIssue, ImportState, NationItem, PlayerItem, RecordData, RefOption, StructureCatalog, Value,
 } from './models';
 
@@ -57,6 +57,10 @@ export class Api {
   badgesHave = (kind: string) => this.get<number[]>(`/badges/have/${kind}`);
   removeBadge = (kind: string, id: number) =>
     this.call(() => this.http.delete<{ kind: string; id: number; removed: boolean }>(`/api/badges/${kind}/${id}`));
+
+  // the kit of each club: a folder of the game's kit library (the Megapack), kept in the world as club.kit_folder
+  assignKits = (overwrite = false, library?: string) =>
+    this.post<KitReport>(`/kits/assign?overwrite=${overwrite}${library ? `&library=${encodeURIComponent(library)}` : ''}`);
 
   // lists and records
   schemas = () => this.get<EntitySchema[]>('/schemas');
