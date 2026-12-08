@@ -144,6 +144,28 @@ function Read-TimelineFrame([string]$shot) {
     $k = $bmp.Width / 1600.0; $tpl = $null
     if (Test-Path $script:glyphFile) { $tpl = Get-Content $script:glyphFile -Raw -Encoding UTF8 | ConvertFrom-Json }
     $out = @()
+    # the minute circles on the axis (x 473-527 px): rows of bright ink that are no wider than a minute ("100'" at most); the connector
+    # dashes are too narrow and the "Тайм" label too wide. Each event of a side belongs to the circle nearest its lines, so two events
+    # that stand close together (two goals) are not taken for one.
+    $circles = @(); $y0 = [int](290 * $k); $y1 = [int](650 * $k); $inkRows = @{}
+    for ($y = $y0; $y -lt $y1; $y++) {
+      $first = -1; $last = -1
+      for ($x = [int](478 * $k); $x -lt [int](522 * $k); $x++) { $c = $bmp.GetPixel($x, $y); if (($c.R * 77 + $c.G * 150 + $c.B * 29) -shr 8 -ge 150) { if ($first -lt 0) { $first = $x }; $last = $x } }
+      if ($first -ge 0) { $inkRows[$y] = @($first, $last) }
+    }
+    $y = $y0
+    while ($y -lt $y1) {
+      if (-not $inkRows.ContainsKey($y)) { $y++; continue }
+      $top = $y; $bot = $y; $mn = $inkRows[$y][0]; $mx = $inkRows[$y][1]
+      while (($inkRows.ContainsKey($bot + 1)) -or ($inkRows.ContainsKey($bot + 2))) { $bot++; if ($inkRows.ContainsKey($bot)) { $mn = [math]::Min($mn, $inkRows[$bot][0]); $mx = [math]::Max($mx, $inkRows[$bot][1]) } }
+      $wpx = ($mx - $mn + 1) / $k; $hpx = ($bot - $top + 1) / $k
+      if ($hpx -ge 9 -and $wpx -ge 12 -and $wpx -le 40) {
+        $m = $null
+        if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ($top - [int](3 * $k)) ([int](36 * $k)) ($bot - $top + [int](6 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
+        $circles += [pscustomobject]@{ y = ($top + $bot) / 2.0 / $k; minute = $m }
+      }
+      $y = $bot + 1
+    }
     foreach ($side in @(@{ n = 'home'; x0 = 150; w = 190; ix = 415 }, @{ n = 'away'; x0 = 440; w = 330; ix = 587 })) {
       $words = @(Get-Words $bmp $side.x0 228 $side.w 300 'en-US' 3 150 $true)
       $lines = @()
@@ -153,16 +175,17 @@ function Read-TimelineFrame([string]$shot) {
       }
       foreach ($l in $lines) { $l.text = (@($l.words | Sort-Object X | ForEach-Object { $_.Text }) -join ' ') }
       $lines = @($lines | Where-Object { $_.text -match '[A-Za-z]{2}' } | Sort-Object y)
-      $events = @(); $cur = $null
+      $byCircle = @{}
       foreach ($l in $lines) {
-        if ($cur -and ($l.y - $cur.last) -le 32) { $cur.lines += $l; $cur.last = $l.y } else { $cur = @{ lines = @($l); last = $l.y }; $events += , $cur }
+        $ly = $l.y * 1.25; $near = $null; $nd = 1e9
+        foreach ($c in $circles) { $d = [math]::Abs($c.y - $ly); if ($d -lt $nd) { $nd = $d; $near = $c } }
+        if ($near -and $nd -le 28) { $key = [int]$near.y; if (-not $byCircle.ContainsKey($key)) { $byCircle[$key] = @{ circle = $near; lines = @() } }; $byCircle[$key].lines += $l }
+        elseif ($circles.Count -eq 0) { $key = [int]$ly; $byCircle[$key] = @{ circle = [pscustomobject]@{ y = $ly; minute = $null }; lines = @($l) } }
       }
-      foreach ($e in $events) {
-        $yc = ($e.lines | Measure-Object -Property y -Average).Average
-        $m = $null
-        if ($tpl) { $c = Read-GlyphCell $bmp ([int](483 * $k)) ([int]($yc * 1.25 * $k - 13 * $k)) ([int](36 * $k)) ([int](26 * $k)) $tpl $true 150; if ($c.unknown -eq 0 -and $c.text -match "^(\d{1,3})'?$") { $m = [int]$Matches[1] } }
-        $out += [pscustomobject]@{ minute = $m; side = $side.n; y = [int]$yc
-          lines = @($e.lines | ForEach-Object { $ic = Get-IconKind $bmp $side.ix ($_.y * 1.25); [pscustomobject]@{ name = (($_.text -replace "[^\p{L}\s\.\-']", '').Trim() -replace '\s+', ' '); kind = $ic.kind; rgb = $ic.rgb } }) }
+      foreach ($key in $byCircle.Keys) {
+        $e = $byCircle[$key]
+        $out += [pscustomobject]@{ minute = $e.circle.minute; side = $side.n; y = [int]$e.circle.y
+          lines = @($e.lines | Sort-Object y | ForEach-Object { $ic = Get-IconKind $bmp $side.ix ($_.y * 1.25); [pscustomobject]@{ name = (($_.text -replace "[^\p{L}\s\.\-']", '').Trim() -replace '\s+', ' '); kind = $ic.kind; rgb = $ic.rgb } }) }
       }
     }
     @($out | Sort-Object y)

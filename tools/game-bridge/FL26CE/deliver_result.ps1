@@ -60,12 +60,28 @@ try {
   if ($sum -and $sum.team_stats) { $teamStats = [ordered]@{ home = $sum.team_stats.home; away = $sum.team_stats.away } }
   if ($sum -and @($sum.timeline).Count -gt 0) {
     function Norm([string]$n) { ($n.ToLowerInvariant() -replace '[^\p{L}]', '') }
+    function Edit-Distance([string]$a, [string]$b) {
+      $prev = 0..$b.Length
+      for ($i = 1; $i -le $a.Length; $i++) {
+        $cur = New-Object int[] ($b.Length + 1); $cur[0] = $i
+        for ($j = 1; $j -le $b.Length; $j++) { $cost = if ($a[$i - 1] -eq $b[$j - 1]) { 0 } else { 1 }; $cur[$j] = [math]::Min([math]::Min($cur[$j - 1] + 1, $prev[$j] + 1), $prev[$j - 1] + $cost) }
+        $prev = $cur
+      }
+      $prev[$b.Length]
+    }
     # a side's names, so a name on the home (left) side of the timeline can only be one of the home squad's
     $byName = @{ home = @{}; away = @{} }
     foreach ($i in 0, 1) { $sd = @('home', 'away')[$i]; $team = @($sq.home_team, $sq.away_team)[$i]; foreach ($pl in @($sq.home, $sq.away)[$i].players) { $byName[$sd][(Norm $pl.name)] = @{ id = [long]$pl.id; team = $team } } }
     function Find-Man([string]$n, [string]$side) {
       $k = Norm $n; $d = $byName[$side]; if ($d.ContainsKey($k)) { return $d[$k] }
       $hit = @($d.Keys | Where-Object { $k.Length -ge 4 -and ($_.Contains($k) -or $k.Contains($_)) }); if ($hit.Count -eq 1) { return $d[$hit[0]] }
+      # the OCR drops or swaps a letter ("Itiantyn" for Kostiantyn, a small L for the capital I of Iarmolenko): the squad name a few edits away,
+      # when one is clearly the nearest
+      $scored = @($d.Keys | ForEach-Object { [pscustomobject]@{ key = $_; dist = (Edit-Distance $k $_) } } | Sort-Object dist)
+      if ($scored.Count -gt 0 -and $k.Length -ge 6) {
+        $limit = [math]::Max(2, [int]($k.Length * 0.25))
+        if ($scored[0].dist -le $limit -and ($scored.Count -eq 1 -or $scored[1].dist -ge $scored[0].dist + 2)) { return $d[$scored[0].key] }
+      }
       $null
     }
     function Line-Of($p, $id) { @($p | Where-Object { [long]$_.player -eq $id })[0] }
