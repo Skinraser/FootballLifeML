@@ -174,23 +174,24 @@ public sealed partial class CareerGame
     /// Your assistant's read of a job: will they have you if you apply today, and if it is close,
     /// what would tip it. The club's own taste is not in it — he cannot know it.
     /// </summary>
-    internal (string Verdict, string Read) Assess(JobCase j, VacancyRow v, DateOnly today)
+    /// <returns>The verdict, the read, and for a close call against you the first day an application would lean your way.</returns>
+    internal (string Verdict, string Read, DateOnly? BetterFrom) Assess(JobCase j, VacancyRow v, DateOnly today)
     {
         var margin = j.Margin;
-        if (margin >= Taste + 1) return ("yes", "They'll have you: your case is clearly better than anyone they could get otherwise.");
+        if (margin >= Taste + 1) return ("yes", "They'll have you: your case is clearly better than anyone they could get otherwise.", null);
         if (margin >= -Taste)
         {
-            if (margin >= 0) return ("close", "A close call that leans your way — the board's own taste will settle it.");
+            if (margin >= 0) return ("close", "A close call that leans your way — the board's own taste will settle it.", null);
             // the day the bar would be low enough, if it comes before the job closes
             var closes = DateOnly.ParseExact(v.Closes, "yyyy-MM-dd", CultureInfo.InvariantCulture);
             for (var d = today.AddDays(1); d.AddDays(DecideDays) <= closes; d = d.AddDays(1))
                 if (BarOn(v, d.AddDays(DecideDays)) <= j.Score)
                     return ("close", $"A close call against you today. Apply on {d.ToString("d MMMM", CultureInfo.InvariantCulture)} or later, "
-                                     + "when they are running out of time, and it leans your way — or win your next few games.");
-            return ("close", "A close call against you: a run of wins would tip it.");
+                                     + "when they are running out of time, and it leans your way — or win your next few games.", d);
+            return ("close", "A close call against you: a run of wins would tip it.", null);
         }
         return ("no", margin >= -10
             ? "Not yet: they can find somebody better. A strong run, a trophy or a bigger job first would change that."
-            : "Not yet: you are well short of what they want.");
+            : "Not yet: you are well short of what they want.", null);
     }
 }

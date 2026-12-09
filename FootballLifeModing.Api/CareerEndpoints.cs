@@ -294,6 +294,7 @@ static class CareerEndpoints
         g.MapPost("/jobs/{clubId:long}/apply", (World w, long clubId) => Run(w, c => new { message = c.Apply(clubId) }));
         g.MapPost("/jobs/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptJob(id) }));
         g.MapPost("/jobs/offers/{id:long}/decline", (World w, long id) => Run(w, c => new { message = c.DeclineJob(id) }));
+        g.MapPost("/jobs/offers/{id:long}/withdraw", (World w, long id) => Run(w, c => new { message = c.WithdrawApplication(id) }));
         g.MapPost("/jobs/resign", (World w, string? job) => Run(w, c => new { message = c.Resign(job ?? "club") }));
 
         // the country you manage, if you manage one: where it stands, its squad and its matches

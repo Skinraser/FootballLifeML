@@ -346,22 +346,28 @@ public sealed record SeasonRow(string Season, string Club, string Competition, i
 /// <param name="Factors">What the club weighs, one line each, as your assistant sees it.</param>
 /// <param name="Decides">The day they would answer an application made today.</param>
 /// <param name="TurnedDownUntil">Set while a club that turned you down will not read you again.</param>
+/// <param name="Opened">The day the job fell open.</param>
+/// <param name="BetterFrom">For a close call against you: the first day an application would lean your way.</param>
 public sealed record VacancyView(long ClubId, string Club, string? Competition, string? Nation, string Reason,
                                  string Closes, int Reputation, bool Within, bool Talking, string Kind = "club",
                                  string Confederation = "",
                                  string Verdict = "no", string? Read = null,
                                  IReadOnlyList<CareerGame.JobFactor>? Factors = null,
-                                 string? Decides = null, string? TurnedDownUntil = null);
+                                 string? Decides = null, string? TurnedDownUntil = null,
+                                 string? Opened = null, string? BetterFrom = null);
 
 /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
 /// <param name="By">The day they answer, for an application; the day it is off the table, for an offer.</param>
 /// <param name="Job">"club" or "nation".</param>
+/// <param name="Place">The club's place in its league this season, when it has played enough to have one.</param>
+/// <param name="Status">"open" while you talk; "rejected" for an application turned down, whose By is then the day they will read you again.</param>
 public sealed record JobOfferView(long Id, long ClubId, string Club, string? Competition, string Kind, string Date,
-                                  string By, int Reputation, string? Note, string Job = "club");
+                                  string By, int Reputation, string? Note, string Job = "club",
+                                  int? Place = null, string Status = "open");
 
 /// <param name="Why">How the spell ended: resigned, sacked, left for another club; empty while it goes on.</param>
 public sealed record SpellView(string Club, string Started, string? Ended, string Why, SpellRecord Record,
-                               string Kind = "club");
+                               string Kind = "club", long ClubId = 0);
 
 /// <summary>
 /// A spell's matches. A record and not a tuple: the API's JSON leaves a tuple's fields out, and
@@ -378,9 +384,18 @@ public sealed record SpellRecord(int Played, int Won, int Drawn, int Lost)
 /// The biggest job that will look at you today: your reputation plus the reach your form has
 /// earned you (<see cref="CareerGame.ReachFor"/>).
 /// </param>
+/// <param name="ClubSize">How big your club's job is, on the job-size scale; with ClubPlace and League, what an offer is set against.</param>
+/// <param name="Board">Your board's confidence in you, 0-100.</param>
+/// <param name="FormRead">How your side is doing against what its squad promised, as every board reads it today.</param>
+/// <param name="RecordRead">What you have won lately and how your name is moving.</param>
+/// <param name="Biggest">The biggest job you have held.</param>
+/// <param name="Refused">Applications turned down by a club that will not read you again yet.</param>
 public sealed record JobsView(bool Managing, string? Club, int Reputation, string? UnemployedSince,
                               IReadOnlyList<VacancyView> Vacancies, IReadOnlyList<JobOfferView> Talking,
-                              IReadOnlyList<SpellView> Spells, string? Country = null, int Ceiling = 0);
+                              IReadOnlyList<SpellView> Spells, string? Country = null, int Ceiling = 0,
+                              long? ClubId = null, int ClubSize = 0, int? ClubPlace = null, string? League = null,
+                              int Board = 50, string? FormRead = null, string? RecordRead = null, int Biggest = 0,
+                              IReadOnlyList<JobOfferView>? Refused = null);
 
 /// <param name="Window">The international window open today, if one is; null the rest of the year.</param>
 /// <param name="Since">The day you took the country.</param>

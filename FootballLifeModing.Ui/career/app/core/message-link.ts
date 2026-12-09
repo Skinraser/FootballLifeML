@@ -22,6 +22,8 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   if (m.kind === 'offer') return { label: 'Answer the bid', path: '/transfers', query: { tab: 'offers', player: m.linkId } };
   // a man asking to leave, or unhappy, is answered in the dressing room, not on the transfer screen
   if (m.kind === 'dressing-room') return { label: 'Dressing room', path: '/dressing-room', query: m.linkId ? { player: m.linkId } : undefined };
+  // an offer or a no is answered or read under Talks; the rest of the market's news on the Jobs home
+  if (d?.card === 'job' && (d.stage === 'approach' || d.stage === 'offered' || d.stage === 'refused')) return { label: 'Talks', path: '/jobs/talking' };
   if (m.linkKind === 'job' || d?.card === 'job') return { label: 'Jobs', path: '/jobs' };
   if (d?.card === 'match' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };
   // a sponsor's proposal, review or clause is answered and read on the club's Finances screen

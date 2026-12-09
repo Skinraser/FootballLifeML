@@ -101,6 +101,51 @@ public class JobCaseTests
         var refused = Assert.Throws<InvalidOperationException>(() => game.Apply(clubs[5]));
         Assert.Contains("turned you down", refused.Message);
         Assert.NotNull(game.Jobs().Vacancies.Single(v => v.ClubId == clubs[5]).TurnedDownUntil);
+        // and the screen lists who said no, with the day they will read you again
+        var no = Assert.Single(game.Jobs().Refused!);
+        Assert.Equal(clubs[5], no.ClubId);
+        Assert.Equal("rejected", no.Status);
+        Assert.Equal(game.Jobs().Vacancies.Single(v => v.ClubId == clubs[5]).TurnedDownUntil, no.By);
+    }
+
+    [Fact]
+    public void An_application_can_be_taken_back_before_the_club_answers()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var me = game.Jobs().Reputation;
+        Open(db, clubs[4], me - 15);
+        game.Apply(clubs[4]);
+        var talk = Assert.Single(game.Jobs().Talking);
+        game.WithdrawApplication(talk.Id);
+        Assert.Empty(game.Jobs().Talking);
+        game.SimulateTo("2026-07-09");
+        // nothing was left for the club to answer
+        Assert.Equal("application:withdrawn", Status(db, clubs[4]));
+        Assert.Throws<InvalidOperationException>(() => game.WithdrawApplication(talk.Id));
+    }
+
+    [Fact]
+    public void A_close_call_against_you_names_the_day_it_would_lean_your_way()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var jobs = game.Jobs();
+        // a job just above what you bring, open a whole month: its bar comes down to you before it closes
+        var score = jobs.Reputation;
+        for (var size = score - 2; size <= score + 6; size++)
+        {
+            db.Connection.Execute("DELETE FROM career_vacancy");
+            Open(db, clubs[4], size, closes: "2026-08-15");
+            var v = game.Jobs().Vacancies.Single(x => x.ClubId == clubs[4]);
+            if (v.BetterFrom is null) continue;
+            Assert.Equal("close", v.Verdict);
+            Assert.Contains(DateOnly.Parse(v.BetterFrom).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture), v.Read);
+            return;
+        }
+        Assert.Fail("no job size gave a close call that tips later");
     }
 
     [Fact]

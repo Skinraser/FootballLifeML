@@ -356,6 +356,7 @@ export class CareerApi {
   applyForJob = (clubId: number) => this.post<{ message: string }>(`/jobs/${clubId}/apply`, {});
   acceptJob = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/accept`, {});
   declineJob = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/decline`, {});
+  withdrawApplication = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/withdraw`, {});
   resign = (job: 'club' | 'nation' = 'club') => this.post<{ message: string }>(`/jobs/resign?job=${job}`, {});
 
   country = () => this.get<CountryView | null>('/country');

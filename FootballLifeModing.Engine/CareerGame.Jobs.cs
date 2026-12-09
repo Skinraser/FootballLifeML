@@ -720,8 +720,20 @@ public sealed partial class CareerGame
 
         var talking = _conn.Rows<JobOfferRow>($"SELECT {JobOfferColumns} FROM career_job_offer WHERE status = 'open'")
             .Select(o => new JobOfferView(o.Id, o.ClubId, Name(o.ClubId), names.GetValueOrDefault(o.ClubId).Competition,
-                o.Kind, o.Date, o.Kind == "application" ? o.Decides : o.Expires, StandingOf(o.ClubId, o.Job), o.Note, o.Job))
+                o.Kind, o.Date, o.Kind == "application" ? o.Decides : o.Expires, StandingOf(o.ClubId, o.Job), o.Note, o.Job,
+                Place: o.Job == "club" ? LeaguePlaceOf(o.ClubId, c.SeasonYear) : null))
             .OrderBy(o => o.Kind == "approach" ? 0 : 1).ThenBy(o => o.Club, StringComparer.OrdinalIgnoreCase).ToList();
+        // the latest no from each club still not reading you, so the screen can say who and until when
+        var refused = _conn.Rows<JobOfferRow>($"""
+                SELECT {JobOfferColumns} FROM career_job_offer WHERE kind = 'application' AND status = 'rejected' AND decides >= @from
+                ORDER BY decides DESC
+                """, new { from = Iso(c.Date.AddDays(-ReapplyDays)) })
+            .GroupBy(o => o.ClubId).Select(g => g.First())
+            .Where(o => TurnedDownUntil(o.ClubId, c.Date) != null)
+            .Select(o => new JobOfferView(o.Id, o.ClubId, ClubName(o.ClubId), names.GetValueOrDefault(o.ClubId).Competition,
+                o.Kind, o.Decides, Iso(TurnedDownUntil(o.ClubId, c.Date)!.Value), StandingOf(o.ClubId, o.Job), o.Note, o.Job,
+                Status: "rejected"))
+            .ToList();
         var open = talking.Select(o => o.ClubId).ToHashSet();
 
         // the league the job is in is the one the vacancy was opened in, not the one the club is
@@ -737,24 +749,49 @@ public sealed partial class CareerGame
                 // the club's view of you, on the day it would answer if you applied today
                 var decides = DecidesOn(v, c.Date);
                 var weighed = Weigh(c, me, v, decides);
-                var (verdict, read) = Assess(weighed, v, c.Date);
+                var (verdict, read, better) = Assess(weighed, v, c.Date);
                 return new VacancyView(v.ClubId, Name(v.ClubId),
                     v.CompetitionId is { } id ? leagues.GetValueOrDefault(id) : null,
                     names.GetValueOrDefault(v.ClubId).Nation, v.Reason, v.Closes, (int)v.Reputation,
                     Within: v.Reputation <= CeilingFor(c), Talking: open.Contains(v.ClubId), Kind: v.Kind,
                     Confederation: ConfederationName(names.GetValueOrDefault(v.ClubId).Confederation ?? 0),
                     Verdict: verdict, Read: read, Factors: weighed.Factors, Decides: Iso(decides),
-                    TurnedDownUntil: TurnedDownUntil(v.ClubId, c.Date) is { } until ? Iso(until) : null);
+                    TurnedDownUntil: TurnedDownUntil(v.ClubId, c.Date) is { } until ? Iso(until) : null,
+                    Opened: v.Opened, BetterFrom: better is { } b ? Iso(b) : null);
             })
             .ToList();
 
         var spells = _conn.Rows<(long Id, long Club, string Started, string? Ended, string? Why, string Kind)>("""
             SELECT id, club_id, started, ended, why, kind FROM career_job ORDER BY started DESC, id DESC
             """).Select(s => new SpellView(Name(s.Club), s.Started, s.Ended, s.Why ?? "",
-                s.Kind == "nation" ? InternationalRecord(s.Club, s.Started) : RecordIn(s.Club, s.Started, s.Ended), s.Kind)).ToList();
+                s.Kind == "nation" ? InternationalRecord(s.Club, s.Started) : RecordIn(s.Club, s.Started, s.Ended), s.Kind, s.Club)).ToList();
 
-        return new JobsView(Managing(c), Managing(c) ? ClubName(c.ClubId) : null, (int)c.Reputation, c.UnemployedSince,
-            vacancies, talking, spells, c.NationClubId is { } team ? ClubName(team) : null, CeilingFor(c));
+        var managing = Managing(c);
+        var league = managing && _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @club", new { club = c.ClubId }) is { } lg
+            ? leagues.GetValueOrDefault(lg) : null;
+        return new JobsView(managing, managing ? ClubName(c.ClubId) : null, (int)c.Reputation, c.UnemployedSince,
+            vacancies, talking, spells, c.NationClubId is { } team ? ClubName(team) : null, CeilingFor(c),
+            ClubId: managing ? c.ClubId : null, ClubSize: managing ? StandingOf(c.ClubId, "club") : 0,
+            ClubPlace: managing ? LeaguePlaceOf(c.ClubId, c.SeasonYear) : null, League: league,
+            Board: (int)c.BoardConfidence, FormRead: me.FormRead, RecordRead: me.RecordRead, Biggest: me.Biggest,
+            Refused: refused);
+    }
+
+    /// <summary>A club's place in its league this season, once it has played a few games; null before that or with no league.</summary>
+    int? LeaguePlaceOf(long club, int season)
+    {
+        if (_conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @club", new { club }) is not { } id) return null;
+        var row = Table(id, season: season).FirstOrDefault(r => r.ClubId == club);
+        return row is { Played: >= 3 } ? row.Position : null;
+    }
+
+    /// <summary>Takes back an application before the club has answered it.</summary>
+    public string WithdrawApplication(long offerId)
+    {
+        var o = JobOffer(offerId) ?? throw new InvalidOperationException("no such application");
+        if (o.Kind != "application" || o.Status != "open") throw new InvalidOperationException("that application is no longer open");
+        _conn.Execute("UPDATE career_job_offer SET status = 'withdrawn' WHERE id = @id", new { id = offerId });
+        return $"You have withdrawn your application to {ClubName(o.ClubId).TrimEnd('.')}.";
     }
 
     /// <summary>

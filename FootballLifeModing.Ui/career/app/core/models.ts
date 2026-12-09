@@ -1177,6 +1177,10 @@ export interface Vacancy {
   decides: string | null;
   /** Set while a club that turned you down will not read you again. */
   turnedDownUntil: string | null;
+  /** The day the job fell open. */
+  opened: string | null;
+  /** For a close call against you: the first day an application would lean your way. */
+  betterFrom: string | null;
 }
 
 export interface JobFactor {
@@ -1197,6 +1201,10 @@ export interface JobOffer {
   reputation: number;
   note: string | null;
   job: 'club' | 'nation';
+  /** The club's place in its league this season, once it has played a few games. */
+  place: number | null;
+  /** 'open' while you talk; 'rejected' for a refusal, whose `by` is the day they read you again. */
+  status: 'open' | 'rejected';
 }
 
 export interface Spell {
@@ -1206,6 +1214,7 @@ export interface Spell {
   why: string;
   record: { played: number; won: number; drawn: number; lost: number };
   kind: 'club' | 'nation';
+  clubId: number;
 }
 
 export interface NationalPlayer {
@@ -1307,6 +1316,20 @@ export interface JobsView {
   country: string | null;
   /** The biggest job that will look at you today. */
   ceiling: number;
+  /** Your club, its job size, league and place: what an offer is set against. */
+  clubId: number | null;
+  clubSize: number;
+  clubPlace: number | null;
+  league: string | null;
+  /** Your board's confidence in you, 0-100. */
+  board: number;
+  /** How every board reads your side and your record today. */
+  formRead: string | null;
+  recordRead: string | null;
+  /** The biggest job you have held. */
+  biggest: number;
+  /** Applications turned down by clubs that will not read you again yet. */
+  refused: JobOffer[] | null;
 }
 
 export interface HomeView {
