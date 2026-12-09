@@ -4,7 +4,7 @@
 # the menus (launch_game.ps1), then the match. One administrator prompt. Without it the game must be at its main menu already
 # (run_match.ps1's preconditions, README_run_match.md). The run's own result is kept next to the squad file.
 # Exit codes: 0 delivered | 1 played but not delivered | 2 not elevated | otherwise launch_game.ps1's or run_match.ps1's
-param([Parameter(Mandatory)][string]$Squad, [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [int]$MatchTimeoutMin = 180, [switch]$NativeWrite,
+param([Parameter(Mandatory)][string]$Squad, [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [int]$MatchTimeoutMin = 0, [switch]$NativeWrite,
       [string]$GameDir = '', [string]$Log = '')
 $ErrorActionPreference = 'Stop'
 

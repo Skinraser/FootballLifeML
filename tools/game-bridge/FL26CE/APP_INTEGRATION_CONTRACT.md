@@ -8,7 +8,7 @@ Supersedes the match-start parts of `HANDOFF_EXTERNAL_APP_MATCH_DATA.md` (that f
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1
-    -SquadJson <squad.json> [-Out <result.json>] [-Status <status.json>] [-MatchTimeoutMin 60] [-NoReturnToMenu]
+    -SquadJson <squad.json> [-Out <result.json>] [-Status <status.json>] [-MatchTimeoutMin 0] [-NoReturnToMenu]
 ```
 * Start it **detached** (do not wait on it from a thread that must stay responsive; a match takes as long as the user plays).
 * It elevates itself (one UAC prompt) unless the app already runs as administrator. The game runs as administrator, so input into it
