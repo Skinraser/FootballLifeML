@@ -20,7 +20,7 @@ public class AwardsTests
         // a fixed seed: with some the board sacks you mid-season, and between jobs there is no
         // season of yours to write up, nor its awards
         game.Start("Manager", top[0], seed: 7);
-        SharedPhaseTests.PlayOut(game, top[0]);
+        SharedPhaseTests.PlayOut(game, top[0], keepTheJob: db);
 
         var awards = game.Awards();
         var months = awards.Where(a => a.Award.StartsWith("Player of the month")).ToList();

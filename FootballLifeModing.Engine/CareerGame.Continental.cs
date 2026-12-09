@@ -178,13 +178,31 @@ public sealed partial class CareerGame
         // every country's places in the body's edition, settled once for all its competitions
         // together (CareerGame.Places): which club each name the access list gives means
         SettleEdition(body, edition);
-        foreach (var (stage, club) in _conn.Rows<(string Stage, long? Club)>("""
-                     SELECT stage, club_id FROM career_cont_place
+        // the places the edition before's regional cups gave in this one (Flow.Next): the Central
+        // American Cup's, the Caribbean Cup's and the Leagues Cup's finalists in the Champions Cup.
+        // They come first; a league place one of them holds as well passes to its league's next club.
+        var sent = SentFromLastEdition(body, competition, edition);
+        foreach (var (stage, club) in sent)
+            if (taken.Add(club))
+                rows.Add(new { edition, competition = competition.Id, stage, club });
+        var bySent = sent.Select(s => s.Club).ToHashSet();
+        foreach (var (country, slot, n, stage, club) in _conn.Rows<(string Country, string Slot, long N, string Stage, long? Club)>("""
+                     SELECT country, slot, n, stage, club_id FROM career_cont_place
                      WHERE edition = @edition AND body = @body AND competition = @competition
                      ORDER BY rowid
                      """, new { edition, body = body.Id, competition = competition.Id }))
-            if (club is { } c && taken.Add(c))
-                rows.Add(new { edition, competition = competition.Id, stage, club = c });
+        {
+            if (club is { } c && bySent.Contains(c) && BestOf(country) is { } next)
+            {
+                _conn.Execute("""
+                    UPDATE career_cont_place SET club_id = @next, how = how || ' — passed on, as that club is in by a regional cup'
+                    WHERE edition = @edition AND body = @body AND country = @country AND competition = @competition AND slot = @slot AND n = @n
+                    """, new { next, edition, body = body.Id, country, competition = competition.Id, slot, n });
+                rows.Add(new { edition, competition = competition.Id, stage, club = next });
+            }
+            else if (club is { } other && taken.Add(other))
+                rows.Add(new { edition, competition = competition.Id, stage, club = other });
+        }
 
         // the holders: the clubs that won this body's competitions in the edition before. A holder
         // that got in through its league anyway — or that doesn't exist yet, in a career's first
@@ -212,6 +230,30 @@ public sealed partial class CareerGame
         // and a place in a competition still to be drawn whose club this one has just taken goes
         // to the next club, rather than being lost (CareerGame.Places)
         PassDownDisplaced(body, competition, edition);
+    }
+
+    /// <summary>
+    /// The clubs the body's competitions of the edition before sent into this one by a place in the
+    /// next edition (<see cref="Flow.Next"/>), each once, into the furthest stage it earned: the
+    /// Caribbean Cup's winner into the Champions Cup's round of 16, its runner-up into round one.
+    /// Only rounds that were played out count.
+    /// </summary>
+    List<(string Stage, long Club)> SentFromLastEdition(BodyStructure body, CompetitionDef competition, int edition)
+    {
+        var stages = StagesOf(body);
+        var order = competition.Stages.Select((s, i) => (s.Id, i)).ToDictionary(x => x.Id, x => x.i);
+        var sent = new List<(string Stage, long Club)>();
+        foreach (var other in body.Competitions)
+        foreach (var stage in other.Stages)
+        foreach (var flow in stage.Out.Where(f => f.Next))
+        {
+            if (Target(body, stages, flow.To) is not { } to || to.Competition.Id != competition.Id) continue;
+            // the edition of the other competition whose next edition this is
+            var from = edition - 1 - EditionOf(other, 0, competition, flow);
+            if (!Cycle.Plays(other, from) || !StageDrawn(from, other.Id, stage.Id) || !StagePlayedOut(from, other.Id, stage.Id)) continue;
+            sent.AddRange(ClubsLeaving(from, other.Id, stage, flow).Select(c => (to.Stage.Id, c)));
+        }
+        return sent.OrderByDescending(s => order.GetValueOrDefault(s.Stage)).DistinctBy(s => s.Club).ToList();
     }
 
     /// <summary>The club that won a competition of a body in the edition before this one.</summary>
@@ -321,6 +363,11 @@ public sealed partial class CareerGame
                         if (BeganBeforeTheCareer(schedule)) continue;
                         BeginEdition(body, competition, edition);
                     }
+                    // a round whose clubs come from a round still being played waits for it: drawn
+                    // now it would be drawn empty, and nobody would ever play it. It is drawn once
+                    // that round is over, on the next nights free (DrawStagesAhead)
+                    else if (stage.Kind is "knockout" or "final" && FeedingRoundsUnfinished(body, competition, stage, edition))
+                        continue;
                     Draw(body, competition, stage, dates, edition);
                 }
             }
@@ -359,18 +406,31 @@ public sealed partial class CareerGame
                 foreach (var stage in competition.Stages)
                 {
                     if (stage.Kind is not ("knockout" or "final")) continue;
-                    if (!days.TryGetValue(stage.Id, out var dates) || dates.Count == 0 || dates[0] <= day) continue;
+                    if (!days.TryGetValue(stage.Id, out var dates) || dates.Count == 0) continue;
                     if (StageDrawn(edition, competition.Id, stage.Id)) continue;
-                    // places filled from outside the stages — extra places, holders of other
-                    // trophies — are only settled on the stage's first day (FillExtraPlaces,
-                    // FillWorldStage), so such a stage keeps that day for its draw
-                    if (competition.Entry.Extra.Any(x => x.Stage == stage.Id)) continue;
-                    if (competition.Entry.Holders.Any(h => h.Stage == stage.Id)) continue;
                     var feeders = stages.Values
                         .Where(f => f.Stage.Out.Any(flow => !flow.Next && Target(body, stages, flow.To) is { } to
                                                             && to.Competition.Id == competition.Id && to.Stage.Id == stage.Id))
                         .ToList();
                     if (feeders.Count == 0) continue;
+                    if (dates[0] <= day)
+                    {
+                        // a round whose first night came while the round feeding it was still being
+                        // played — moved on to its own dates by the rest its clubs needed — was held
+                        // back then (PlayContinentalDay). Now that round is over it is drawn, its
+                        // nights moved on by whole weeks so they stay the nights they were.
+                        if (!RanInto(edition, competition.Id, feeders.Where(f => f.Competition.Id == competition.Id).Select(f => f.Stage.Id), dates[0]))
+                            continue;
+                        dates = WeeksOn(dates, day);
+                    }
+                    else
+                    {
+                        // places filled from outside the stages — extra places, holders of other
+                        // trophies — are only settled on the stage's first day (FillExtraPlaces,
+                        // FillWorldStage), so such a stage keeps that day for its draw
+                        if (competition.Entry.Extra.Any(x => x.Stage == stage.Id)) continue;
+                        if (competition.Entry.Holders.Any(h => h.Stage == stage.Id)) continue;
+                    }
                     // a stage fed from another competition too — the Conference League's third
                     // round takes the Europa League's second-round losers — is drawn as soon as
                     // that one's round is over as well, as UEFA does, rather than on its own first
@@ -393,6 +453,36 @@ public sealed partial class CareerGame
             if (!StageDrawn(edition, other.Id, round.Id) || !StagePlayedOut(edition, other.Id, round.Id)) return false;
             return schedule(other, edition, otherYear).TryGetValue(round.Id, out var days) && days.Count > 0 && days[^1] < first;
         }
+    }
+
+    /// <summary>
+    /// Whether a round of the competition that sends clubs into this stage is not yet drawn or not
+    /// yet played out: the Club World Cup's quarter-finals, moved on to the semi-finals' own night
+    /// by the rest their clubs needed, still to be played when the semi-finals come round.
+    /// </summary>
+    bool FeedingRoundsUnfinished(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    {
+        var stages = StagesOf(body);
+        return competition.Stages.Any(f => f.Id != stage.Id
+            && f.Out.Any(flow => !flow.Next && Target(body, stages, flow.To) is { } to
+                                 && to.Competition.Id == competition.Id && to.Stage.Id == stage.Id)
+            && !(StageDrawn(edition, competition.Id, f.Id) && StagePlayedOut(edition, competition.Id, f.Id)));
+    }
+
+    /// <summary>Whether any of the rounds was still being played on or after a day: the day of the round it feeds.</summary>
+    bool RanInto(int edition, string competition, IEnumerable<string> rounds, DateOnly first)
+    {
+        var ids = rounds.ToList();
+        return ids.Count > 0 && _conn.ExecuteScalar<string?>("""
+            SELECT max(date) FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage IN @ids
+            """, new { edition, competition, ids }) is { } last && string.CompareOrdinal(last, Iso(first)) >= 0;
+    }
+
+    /// <summary>A stage's days moved on by whole weeks, the fewest that put its first after today.</summary>
+    static List<DateOnly> WeeksOn(List<DateOnly> dates, DateOnly today)
+    {
+        var weeks = (today.DayNumber - dates[0].DayNumber) / 7 + 1;
+        return dates.Select(d => d.AddDays(7 * weeks)).ToList();
     }
 
     /// <summary>Whether every match of a stage has been played and every tie of it decided.</summary>
@@ -505,7 +595,10 @@ public sealed partial class CareerGame
         var pool = _conn.Rows<long>("""
             SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition AND stage = @stage
             """, new { edition, competition = competition.Id, stage = stage.Id });
-        var through = AlreadyThrough(body, competition, stage, edition);
+        // a competition's last round is played for its trophy, not only for the places it gives:
+        // a finalist already in the competition those lead to still plays the final (and keeps
+        // its own place there, Advance). Taken out, the other finalist won it without a match.
+        var through = competition.Stages[^1].Id == stage.Id ? new HashSet<long>() : AlreadyThrough(body, competition, stage, edition);
         if (through.Count > 0) pool = pool.Where(c => !through.Contains(c)).ToList();
         // the best-ranked of a round that lets them skip it wait in the next one (StageDef.SeedsThrough)
         var waiting = new List<long>();
@@ -545,6 +638,7 @@ public sealed partial class CareerGame
                     ? FixedGroupMatches(fixedGroups, stage, dates, rng)
                     : GroupMatches(GroupSeeding(body, competition, stage, edition, pool), stage, dates, rng,
                         SmallGroupTeams(body, competition, stage, edition), GroupApart(body, competition, stage)),
+                "league_phase" when stage.DrawRules.Contains("cross_league") => CrossLeagueMatches(pool, stage, dates, rng, NationOf),
                 "league_phase" => stage.Draw == "pots"
                     ? LeaguePhaseMatches(GroupSeeding(body, competition, stage, edition, pool), stage, dates, rng,
                         AssociationOf(stage), stage.DrawRules.Contains("banned_pairs") ? BannedPair : null)
@@ -612,7 +706,10 @@ public sealed partial class CareerGame
     {
         var stages = StagesOf(body);
         var through = new HashSet<long>();
-        foreach (var flow in stage.Out)
+        // a place in the next edition (Flow.Next) is next year's: being in this year's says nothing
+        // of it — the Leagues Cup's semi-final losers are in the Champions Cup being played now,
+        // and still play their third-place match for a place in the next one
+        foreach (var flow in stage.Out.Where(f => !f.Next))
         {
             if (Target(body, stages, flow.To) is not { } to || to.Competition.Id == competition.Id) continue;
             var into = EditionOf(competition, edition, to.Competition, flow);
@@ -767,9 +864,30 @@ public sealed partial class CareerGame
     /// real competitions do not redraw either. Null where the stage is fed by anything else (a
     /// group stage, or clubs entering here), which is the round that sets the board.
     /// </summary>
+    /// <summary>A club's association code, or null.</summary>
+    string? NationOf(long club) => ClubNations().GetValueOrDefault(club);
+
     List<long>? BracketOrder(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, List<long> pool)
     {
         var stages = StagesOf(body);
+        // out of two leagues' tables (cross_league), each league's best meets the other's fourth,
+        // its second the other's third — the Leagues Cup's quarter-finals — in a bracket that keeps
+        // the two leagues' winners apart until the final: 1–4 and 3–2 in one half, 4–1 and 2–3 in
+        // the other (ties are paired off in order for the semi-finals)
+        var tables = competition.Stages.FirstOrDefault(s => s.Kind == "league_phase" && s.DrawRules.Contains("cross_league")
+            && s.Out.Any(f => !f.Next && f.Who == "places" && Target(body, stages, f.To) is { } t
+                              && t.Competition.Id == competition.Id && t.Stage.Id == stage.Id));
+        if (tables != null)
+        {
+            var rows = ContinentalStandings(edition, competition.Id, tables.Id);
+            var half = pool.Count / 2;
+            var one = rows.Where(r => r.Group == 1 && pool.Contains(r.ClubId)).OrderBy(r => r.Position).Select(r => r.ClubId).ToList();
+            var two = rows.Where(r => r.Group == 2 && pool.Contains(r.ClubId)).OrderBy(r => r.Position).Select(r => r.ClubId).ToList();
+            if (one.Count != half || two.Count != half || half == 0) return null;
+            if (half != 4)
+                return Enumerable.Range(0, half).SelectMany(k => new[] { one[k], two[half - 1 - k] }).ToList();
+            return [one[0], two[3], two[1], one[2], two[0], one[3], one[1], two[2]];
+        }
         var from = competition.Stages.FirstOrDefault(s =>
             s.Id != stage.Id && s.Kind is "knockout" &&
             s.Out.Any(f => !f.Next && f.Who == "winners" && Target(body, stages, f.To) is { } t
@@ -1391,6 +1509,50 @@ public sealed partial class CareerGame
     }
 
     /// <summary>The old league phase: the first rounds of a round robin over the field in the order given.</summary>
+    /// <summary>
+    /// A league phase of two leagues whose clubs meet only the other's (cross_league: the Leagues
+    /// Cup's MLS and Liga MX). Each round pairs every club of the smaller side with a club of the
+    /// other, a different one each round; whoever has been at home less often is at home. Each
+    /// league is its own table (<see cref="ContinentalStandings"/>). A field that isn't two leagues
+    /// is drawn as any league phase.
+    /// </summary>
+    public static List<ContMatch> CrossLeagueMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng,
+                                                     Func<long, string?> league)
+    {
+        var sides = pool.GroupBy(c => league(c) ?? "").OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal)
+            .Select(g => g.OrderBy(_ => rng.Next()).ToList()).ToList();
+        if (sides.Count != 2) return LeaguePhaseMatches(pool, stage, dates, rng);
+        var (big, small) = (sides[0], sides[1]);
+        var want = Math.Clamp(stage.Matches ?? 3, 1, big.Count);
+        var shift = rng.Next(big.Count);
+        var homes = pool.ToDictionary(c => c, _ => 0);
+        var list = new List<ContMatch>();
+        for (var round = 0; round < want; round++)
+            for (var i = 0; i < small.Count; i++)
+            {
+                var (a, b) = (small[i], big[(i + round + shift) % big.Count]);
+                var home = homes[a] < homes[b] || (homes[a] == homes[b] && (i + round) % 2 == 0) ? a : b;
+                var away = home == a ? b : a;
+                homes[home]++;
+                list.Add(new ContMatch(0, round + 1, 0, 1, dates[Math.Min(round, dates.Count - 1)], home, away));
+            }
+        return list;
+    }
+
+    /// <summary>
+    /// For a cross_league stage, each club's table: 1 for the first association its competition's
+    /// entry names, 2 for the next — Liga MX's and MLS's in the Leagues Cup. Null for any other stage.
+    /// </summary>
+    Func<long, int>? LeagueTables(string competition, string stage)
+    {
+        var def = ContinentalCompetitions().Select(x => x.Competition).FirstOrDefault(c => c.Id == competition);
+        if (def?.Stages.FirstOrDefault(s => s.Id == stage) is not { } st || !st.DrawRules.Contains("cross_league")) return null;
+        var order = def.Entry.Rows.SelectMany(r => r.Members).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var codes = ClubNations();
+        return club => codes.TryGetValue(club, out var code) && order.FindIndex(m => m.Equals(code, StringComparison.OrdinalIgnoreCase)) is >= 0 and var i
+            ? i + 1 : order.Count + 1;
+    }
+
     static List<ContMatch> ShuffledLeague(List<long> pool, int want, List<DateOnly> dates)
     {
         var teams = pool.Select(c => (long?)c).ToList();
@@ -1793,7 +1955,14 @@ public sealed partial class CareerGame
             var clubs = ClubsLeaving(edition, competition.Id, stage, flow);
             if (Target(body, stages, flow.To) is not { } to) continue;
             var into = EditionOf(competition, edition, to.Competition, flow);
-            if (to.Competition.Id != competition.Id && clubs.Count > 0) BeginBeforeSending(to, into);
+            if (to.Competition.Id != competition.Id && clubs.Count > 0)
+            {
+                BeginBeforeSending(to, into);
+                // a club already in the other competition keeps the place it has; it is not in it twice
+                var already = _conn.Rows<long>("SELECT club_id FROM career_cont_entry WHERE edition = @into AND competition = @competition",
+                    new { into, competition = to.Competition.Id }).ToHashSet();
+                clubs = clubs.Where(c => !already.Contains(c)).ToList();
+            }
             rows.AddRange(clubs.Select(club => new { edition = into, competition = to.Competition.Id, stage = to.Stage.Id, club }));
         }
         // the competition's last stage decides it, even where its winner also earns a place elsewhere
@@ -1938,13 +2107,16 @@ public sealed partial class CareerGame
             WHERE m.edition = @edition AND m.competition = @competition AND m.stage = @stage
             """, new { edition, competition, stage });
         var rows = new Dictionary<(long Group, long Club), ContStandingRow>();
+        // two leagues playing each other keep a table each (cross_league), not the match's group
+        var table = LeagueTables(competition, stage);
         foreach (var m in matches)
         {
-            Seed(m.Group, m.Home, m.HomeName);
-            Seed(m.Group, m.Away, m.AwayName);
+            var (hgrp, agrp) = table is { } t ? (t(m.Home), t(m.Away)) : (m.Group, m.Group);
+            Seed(hgrp, m.Home, m.HomeName);
+            Seed(agrp, m.Away, m.AwayName);
             if (m.Hg is not { } hg || m.Ag is not { } ag) continue;
-            Add(m.Group, m.Home, (int)hg, (int)ag);
-            Add(m.Group, m.Away, (int)ag, (int)hg);
+            Add(hgrp, m.Home, (int)hg, (int)ag);
+            Add(agrp, m.Away, (int)ag, (int)hg);
         }
         return rows.Values
             .GroupBy(r => r.Group)

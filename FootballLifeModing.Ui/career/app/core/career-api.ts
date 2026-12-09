@@ -79,7 +79,7 @@ import {
   LoanResult,
   StaffScreen,
   TrainingView,
-  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch } from './models';
+  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView } from './models';
 
 type Params = Record<string, string | number | boolean | null | undefined>;
 
@@ -359,6 +359,8 @@ export class CareerApi {
   resign = (job: 'club' | 'nation' = 'club') => this.post<{ message: string }>(`/jobs/resign?job=${job}`, {});
 
   country = () => this.get<CountryView | null>('/country');
+  /** Your country's association: what it expects of each campaign, and its confidence in you (docs/manager-market.md). */
+  countryBoard = () => this.get<NationBoardView | null>('/country/board');
   pickNationalSquad = (players: number[]) => this.put<{ picked: number }>('/country/squad', { players });
   simulateInternational = (id: number) => this.post<{ message: string }>(`/country/matches/${id}/simulate`, {});
   enterInternationalResult = (id: number, home: number, away: number) =>

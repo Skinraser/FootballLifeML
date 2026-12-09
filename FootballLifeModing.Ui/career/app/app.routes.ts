@@ -54,6 +54,7 @@ export const routes: Routes = [
   { path: 'manager/trophies', loadComponent: () => import('./pages/trophies').then(m => m.TrophiesPage) },
   { path: 'jobs', loadComponent: () => import('./pages/jobs').then(m => m.JobsPage) },
   { path: 'country', loadComponent: () => import('./pages/country').then(m => m.CountryPage) },
+  { path: 'association', loadComponent: () => import('./pages/association').then(m => m.AssociationPage) },
   { path: 'link', loadComponent: () => import('./pages/link').then(m => m.LinkPage) },
   { path: '**', redirectTo: '' },
 ];
@@ -134,6 +135,8 @@ export const CAREER_NAV: NavSection[] = [
     id: 'career', title: 'Career', colour: '#FF8C97',
     pages: [
       { path: '/club', title: 'Board', icon: 'club' },
+      // your country's board: there only while you manage one
+      { path: '/association', title: 'Association', icon: 'country' },
       { path: '/club/finances', title: 'Finances', icon: 'club' },
       { path: '/club/support', title: 'Supporters', icon: 'country' },
       { path: '/manager', title: 'Manager', icon: 'manager' },

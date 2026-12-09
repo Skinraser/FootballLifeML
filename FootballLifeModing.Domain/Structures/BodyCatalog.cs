@@ -48,6 +48,7 @@ public static class BodyCatalog
         new("conmebol_club", "CONMEBOL club ranking", "10 editions depreciated, a historical coefficient and a domestic champion bonus"),
         new("concacaf_elo", "CONCACAF club ranking", "A running Elo rating, continental, regional and domestic matches weighted"),
         new("fifa_sum", "FIFA ranking (SUM)", "A running Elo rating of national teams, matches weighted by importance"),
+        new("fifa_cwc_club", "FIFA Club World Cup ranking", "Per confederation, its top cup over the window: points per win and draw from the main stage on, and a bonus per round reached (UEFA: the club coefficient's)"),
     ];
 
     public static readonly IReadOnlyList<CatalogEntry> CompetitionKinds =

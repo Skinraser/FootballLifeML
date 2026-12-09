@@ -876,6 +876,32 @@ static class SchemaSql
                                                               counter INTEGER NOT NULL DEFAULT 0)
             """;
         yield return "CREATE TABLE IF NOT EXISTS career_nation_lineup (slot INTEGER PRIMARY KEY, player_id INTEGER NOT NULL)";
+        // the day each club or country last had a new manager — you, or the somebody unnamed who
+        // took a job nobody else did — so a board judges a man on his own results, and gives
+        // him time to have some, rather than on his predecessor's (Engine.CareerGame.Patience)
+        yield return "CREATE TABLE IF NOT EXISTS career_manager_change (club_id INTEGER PRIMARY KEY, date TEXT NOT NULL)";
+        // what every country's association asks of it for each campaign, written a month before the
+        // campaign and closed when it is over: what an association judges its manager on
+        // (Engine.CareerGame.NationBoard)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_nation_ask (
+                id INTEGER PRIMARY KEY, team INTEGER NOT NULL, tag TEXT NOT NULL, body TEXT NOT NULL,
+                competition TEXT NOT NULL, edition INTEGER NOT NULL,
+                -- qualifying, finals or nations-league; stage is a Nations League country's league
+                kind TEXT NOT NULL, stage TEXT, name TEXT NOT NULL,
+                -- where the ranking put it among how many, and what was asked: the places going
+                -- through, the stage to reach (the stage count: win it), or the group place
+                seed INTEGER NOT NULL, field INTEGER NOT NULL, target INTEGER NOT NULL,
+                text TEXT NOT NULL, detail TEXT NOT NULL,
+                -- the ways of falling short and what each would cost, as JSON: [{"What": "missing out", "Cost": 1.8}]
+                misses TEXT, set_on TEXT NOT NULL,
+                -- once over: met, missed or void; the disappointments it costs (below 0 a credit);
+                -- the country's last match in it, since a manager who came after it is not judged on it
+                outcome TEXT, result_text TEXT, points REAL, last_match TEXT, closed_on TEXT,
+                UNIQUE (team, tag))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_nation_ask_tag ON career_nation_ask (tag)";
+        yield return "CREATE INDEX IF NOT EXISTS career_nation_ask_open ON career_nation_ask (outcome)";
     }
 
     static string Column(FieldDef f)

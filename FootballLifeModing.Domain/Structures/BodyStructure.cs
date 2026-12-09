@@ -309,6 +309,14 @@ public sealed class HolderEntry
     /// confederation.
     /// </summary>
     public int Years { get; set; } = 1;
+    /// <summary>
+    /// For FIFA's competitions: the <see cref="Years"/> editions are those completed in the
+    /// <see cref="Years"/> calendar years before this edition's, as FIFA counts them (the 2029 Club
+    /// World Cup takes the Champions League winners of 2024/25 – 2027/28, not 2028/29's), rather
+    /// than the latest decided by the draw. The same editions are the window of the competition's
+    /// club ranking (<see cref="BodyCatalog.RankingMethods"/> "fifa_cwc_club").
+    /// </summary>
+    public bool Window { get; set; }
     public string Note { get; set; } = "";
 }
 

@@ -62,49 +62,31 @@ public sealed partial class CareerGame
                 (int?)r.HomeGoals, (int?)r.AwayGoals))
             .ToList();
 
-    /// <summary>Every national side's results, both kinds, for judging how a country is doing.</summary>
-    List<(long Team, long Other, long For, long Against, string Date)> NationalResults()
-    {
-        var rows = _conn.Rows<(long Team, long Other, long For, long Against, string Date)>("""
-            SELECT home_club_id, away_club_id, home_goals, away_goals, date FROM career_international WHERE home_goals IS NOT NULL
-            UNION ALL
-            SELECT away_club_id, home_club_id, away_goals, home_goals, date FROM career_international WHERE home_goals IS NOT NULL
-            UNION ALL
-            SELECT home_club_id, away_club_id, home_goals, away_goals, date FROM career_cont_match WHERE home_goals IS NOT NULL
-            UNION ALL
-            SELECT away_club_id, home_club_id, away_goals, home_goals, date FROM career_cont_match WHERE home_goals IS NOT NULL
-            """);
-        // the continental table holds the clubs' competitions too, so only the countries are kept
-        var nations = _conn.Rows<long>("SELECT id FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }).ToHashSet();
-        return rows.Where(r => nations.Contains(r.Team) && nations.Contains(r.Other)).ToList();
-    }
-
     // ---- national jobs falling open ----
 
     /// <summary>How many of a country's players the squad screen offers: the best of them.</summary>
     const int PoolShown = 150;
 
-    /// <summary>How many of a country's last matches are looked at when judging its manager.</summary>
-    const int NationForm = 5;
-
     /// <summary>
-    /// The countries that have had enough of their manager. A national side is judged on its
-    /// recent results against what the ranking said it should do: losing to sides it was expected
-    /// to beat is what costs a national manager his job, not losing to better ones.
+    /// The countries that have had enough of their manager: their campaigns under him — the
+    /// qualifying and the finals tournaments — have fallen further short of what the ranking
+    /// promised than the association will stand (<see cref="NationVerdicts"/>).
     /// </summary>
     internal int OpenNationVacancies(DateOnly day)
     {
         var c = Require();
         var open = _conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy WHERE kind = 'nation'");
         if (open >= MostNationVacancies) return 0;
+        var already = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
         var opened = 0;
-        foreach (var (team, lost) in BadRuns(day))
+        foreach (var v in NationVerdicts(day, c).OrderByDescending(r => r.Total - NationPatience(c, r.Team)).ThenBy(r => r.Team))
         {
             if (open + opened >= MostNationVacancies) break;
-            if (team == c.NationClubId) continue;
-            var rng = Seeded.Rng(c.Seed, 36, team * 1000 + day.DayOfYear);
-            if (rng.NextDouble() > (lost - 1) * 0.2) continue;
-            OpenVacancyAt(team, day, $"beaten {lost} times in {NationForm} by sides it was expected to beat", "nation");
+            if (v.Team == c.NationClubId || already.Contains(v.Team)) continue;
+            if (v.Total < NationPatience(c, v.Team)) continue;
+            // nobody changes manager in the middle of a World Cup or a continental championship
+            if (InATournament(v.Team, day)) continue;
+            OpenVacancyAt(v.Team, day, v.Latest, "nation");
             opened++;
         }
         return opened;
@@ -112,47 +94,22 @@ public sealed partial class CareerGame
 
     const int MostNationVacancies = 12;
 
-    /// <summary>
-    /// Each country and how many of its last few matches it lost to a side the ranking had it
-    /// beating. Only countries that have played enough of them are judged at all.
-    /// </summary>
-    List<(long Team, int Lost)> BadRuns(DateOnly day)
-    {
-        var rows = NationalResults();
-        var result = new List<(long, int)>();
-        foreach (var team in rows.GroupBy(r => r.Team))
-        {
-            var last = team.OrderByDescending(r => r.Date).Take(NationForm).ToList();
-            if (last.Count < NationForm) continue;
-            var lost = last.Count(r => r.For < r.Against && Expected(RatingOf(r.Team), RatingOf(r.Other)) > 0.6);
-            if (lost >= 2) result.Add((team.Key, lost));
-        }
-        return result;
-    }
-
-    /// <summary>
-    /// Whether the association has seen enough of you. Same reading as the clubs': the matches
-    /// you were expected to win and did not.
-    /// </summary>
+    /// <summary>Whether the association has seen enough of you: the same reading as every other country's.</summary>
     internal bool NationSackCheck(DateOnly day)
     {
         var c = Require();
         if (c.NationClubId is not { } team) return false;
-        var run = BadRuns(day).FirstOrDefault(r => r.Team == team);
-        if (run.Team == 0) return false;
-        // only the matches played since you took the job can be held against you
-        var started = _conn.ExecuteScalar<string?>(
-            "SELECT started FROM career_job WHERE kind = 'nation' AND ended IS NULL ORDER BY id DESC LIMIT 1");
-        if (InternationalRecord(team, started ?? "").Played < NationForm) return false;
-        var rng = Seeded.Rng(c.Seed, 37, day.DayNumber);
-        if (rng.NextDouble() > (run.Lost - 1) * 0.2) return false;
+        var run = NationVerdicts(day, c).FirstOrDefault(r => r.Team == team);
+        if (run.Team == 0 || run.Total < NationPatience(c, team)) return false;
+        // the association waits for the end of a tournament its side is playing in, and judges it then
+        if (InATournament(team, day)) return false;
         var name = ClubName(team);
         ReputationSackedByNation(c, day, name);
         LeaveJob(c, day, "sacked", "nation");
+        var why = $"{name} {run.Latest}, and the association has seen enough.";
         Send(day, "board", $"{name} have sacked you",
-             $"The association has decided on a change: {c.ManagerName} leaves {name} after {run.Lost} defeats in {NationForm} " +
-             "to sides it was expected to beat.", importance: Importance.Alert,
-             data: JobCard("sacked", team, "nation", why: $"{run.Lost} defeats in {NationForm} to sides it was expected to beat."));
+             $"The association has decided on a change: {c.ManagerName} leaves {name}. {why}", importance: Importance.Alert,
+             data: JobCard("sacked", team, "nation", why: why));
         return true;
     }
 

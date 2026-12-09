@@ -20,42 +20,35 @@ import { PageHead } from '../shared/page-head';
         <fl-page-head eyebrow="Manager market" heading="Jobs"
                       [text]="j.vacancies.length + ' job' + (j.vacancies.length === 1 ? '' : 's') + ' open around the world, and what the papers are saying.'">
           <span class="chip">Your reputation · {{ j.reputation }}</span>
-          <span class="chip">{{ kind() === 'nation' ? 'Countries' : 'Clubs' }} up to {{ j.ceiling }} will look at you</span>
+          <span class="chip">Jobs up to {{ j.ceiling }} will look at you</span>
           <label class="only"><input type="checkbox" [checked]="onlyMine()" (change)="setOnlyMine($any($event.target).checked)" />
             Only jobs I can get</label>
         </fl-page-head>
 
         <div class="filter-bar">
-          <!-- club jobs and national jobs are two markets: each has its own openings, talks and spells -->
-          <div class="segments kinds" role="tablist" aria-label="Kind of job">
-            @for (k of kinds; track k.id) {
-              <button role="tab" [class.on]="kind() === k.id" [attr.aria-selected]="kind() === k.id" (click)="setKind(k.id)">
-                {{ k.label }}<small>{{ openOf(j, k.id) }}</small></button>
-            }
-          </div>
           <div class="segments plain">
             @for (t of tabs; track t; let i = $index) {
               <button [class.on]="tab() === i" (click)="selectTab(i)">{{ t }}<small>{{ counts(j)[i] }}</small></button>
             }
           </div>
           <span class="spacer"></span>
-          @if (kind() === 'nation') {
-            <span class="chip" [class.good]="!!j.country">{{ j.country ? 'Manager of ' + j.country : 'No country' }}</span>
-          } @else {
-            <span class="chip" [class.good]="j.managing" [class.warn]="!j.managing">
-              {{ j.managing ? 'Manager of ' + j.club : 'Between jobs since ' + day(j.unemployedSince) }}</span>
-          }
+          <span class="chip" [class.good]="j.managing" [class.warn]="!j.managing">
+            {{ j.managing ? 'Manager of ' + j.club : 'Between jobs since ' + day(j.unemployedSince) }}</span>
+          @if (j.country) { <span class="chip good">Manager of {{ j.country }}</span> }
         </div>
 
         <div class="jobs-split">
           <!-- every job open, as the canvas lays them out in cards -->
           <section class="cards" aria-label="Open jobs">
             @if (tab() === 0) {
-              @for (v of vacancyCards(j); track v.clubId) {
-                <button class="job-card panel" [class.on]="v.clubId === picked()" (click)="picked.set(v.clubId)">
+              <!-- one list for every job, clubs and countries, a confederation at a time -->
+              @for (g of groups(j); track g.name) {
+                <h3 class="conf">{{ g.name }}<small>{{ g.jobs.length }} open{{ g.nations ? ' · ' + g.nations + ' national' : '' }}</small></h3>
+              @for (v of g.jobs; track v.clubId) {
+                <button class="job-card panel" [class.on]="v.clubId === picked()" [class.nation]="v.kind === 'nation'" (click)="picked.set(v.clubId)">
                   <div class="top">
                     <fl-crest kind="clubs" [id]="v.clubId" [name]="v.club" style="--crest-size: 44px" />
-                    <span class="who"><b>{{ v.club }}</b><small>{{ v.competition }}{{ v.nation ? ' · ' + v.nation : '' }}</small></span>
+                    <span class="who"><b>{{ v.club }}</b><small>{{ where(v) }}</small></span>
                     <span class="tag" [style.background]="v.tagBg" [style.color]="v.tagFg">{{ v.tag }}</span>
                   </div>
                   <div class="figures">
@@ -65,14 +58,13 @@ import { PageHead } from '../shared/page-head';
                   </div>
                   <p class="why">{{ v.reason }}</p>
                   <div class="chance">
-                    <div class="line"><span class="muted">Your chance</span><b [style.color]="v.colour">{{ v.chance }}%</b></div>
-                    <div class="bar"><i [style.width.%]="v.chance" [style.background]="v.colour"></i></div>
+                    <span class="muted">Your assistant</span><b [style.color]="v.colour">{{ v.say }}</b>
                   </div>
                 </button>
+              }
               } @empty {
-                <p class="empty-state">{{ kind() === 'nation'
-                  ? 'No country is looking for a manager. One falls open when it keeps losing to sides it should beat.'
-                  : 'No jobs are open just now. One falls open when a club\'s season goes badly wrong.' }}</p>
+                <p class="empty-state">No jobs are open just now. A club's falls open when its season goes badly wrong,
+                  a country's when it keeps losing to sides it should beat.</p>
               }
             }
           </section>
@@ -87,7 +79,7 @@ import { PageHead } from '../shared/page-head';
                   @for (o of talkingOf(j); track o.id) {
                     <button class="job" [class.on]="o.id === pickedOffer()" (click)="pickedOffer.set(o.id)">
                       <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" style="--crest-size: 30px" />
-                      <span class="body"><b>{{ o.club }}</b><small>{{ o.competition }}</small></span>
+                      <span class="body"><b>{{ o.club }}</b><small>{{ o.job === 'nation' ? 'National team' : o.competition }}</small></span>
                       <span class="chip" [class.good]="o.kind === 'approach'">{{ o.kind === 'approach' ? 'Offered to you' : 'You applied' }}</span>
                     </button>
                   } @empty { <p class="empty-state">You are not talking to anybody.</p> }
@@ -98,7 +90,7 @@ import { PageHead } from '../shared/page-head';
                     <tbody>
                       @for (s of spellsOf(j); track s.started + s.club) {
                         <tr>
-                          <td>{{ s.club }}</td><td>{{ day(s.started) }}</td><td>{{ s.ended ? day(s.ended) : '–' }}</td>
+                          <td>{{ s.club }}@if (s.kind === 'nation') {<small class="muted"> · national team</small>}</td><td>{{ day(s.started) }}</td><td>{{ s.ended ? day(s.ended) : '–' }}</td>
                           <td class="num">{{ s.record.played }}</td>
                           <td class="num">{{ s.record.won }}–{{ s.record.drawn }}–{{ s.record.lost }}</td>
                           <td class="muted">{{ s.ended ? s.why : 'in the job' }}</td>
@@ -119,40 +111,36 @@ import { PageHead } from '../shared/page-head';
                   <div class="club-banner">
                     <fl-crest kind="clubs" [id]="v.clubId" [name]="v.club" style="--crest-size: 62px" />
                     <div>
-                      <span class="eyebrow">{{ v.competition }}{{ v.nation ? ' · ' + v.nation : '' }}</span>
+                      <span class="eyebrow">{{ v.confederation ? v.confederation + ' · ' : '' }}{{ where(v) }}</span>
                       <h2>{{ v.club }}</h2>
                     </div>
-                    <span class="chance-ring" role="img" [attr.aria-label]="'Your chance ' + chanceOf(v, j) + ' per cent'"
-                          [style.background]="'conic-gradient(' + chanceColour(chanceOf(v, j)) + ' 0 ' + chanceOf(v, j) + '%, rgba(255,255,255,.07) ' + chanceOf(v, j) + '%)'">
-                      <span class="in"><b class="n" [style.color]="chanceColour(chanceOf(v, j))">{{ chanceOf(v, j) }}%</b></span>
-                    </span>
+                    <span class="verdict" [style.color]="verdictColour(v)" [style.border-color]="verdictColour(v)">{{ verdictWord(v) }}</span>
                   </div>
                   <p class="why-tile">{{ v.reason }}.</p>
-                  <div class="compare">
-                    <span class="label">How it measures against you</span>
-                    @for (c of compare(v, j); track c.key) {
-                      <div class="cmp">
-                        <span class="muted">{{ c.key }}</span>
-                        <span class="track"><i [style.width.%]="c.yours"></i><em [style.left.%]="c.theirs" [style.background]="c.colour"></em></span>
-                        <span class="n" [style.color]="c.colour">{{ c.delta }}</span>
+                  <!-- what the board will weigh, as your assistant reads it: the club decides on these, not a roll -->
+                  <div class="weigh">
+                    <span class="label">What they will weigh</span>
+                    @for (f of v.factors ?? []; track f.label) {
+                      <div class="factor" [class]="'factor ' + f.tone">
+                        <span class="key">{{ f.label }}</span><span class="txt">{{ f.read }}</span>
                       </div>
                     }
-                    <div class="cmp-key">
-                      <span><i class="you"></i>{{ j.managing ? j.club : 'you' }}</span>
-                      <span><i class="them"></i>{{ v.club }}</span>
-                    </div>
+                    @if (v.read) { <p class="assistant">{{ v.read }}</p> }
                   </div>
                   <div class="tiles">
                     <div class="tile rule-info"><span>Job size</span><b>{{ v.reputation }}</b><small>wants a manager of about this</small></div>
                     <div class="tile rule-accent"><span>Your reputation</span><b class="accent">{{ j.reputation }}</b>
                       <small>you can reach up to {{ j.ceiling }}</small></div>
-                    <div class="tile" [class.good]="v.within" [class.bad]="!v.within"><span>Your chance</span>
-                      <b>{{ fit(v, j) }}</b></div>
+                    <div class="tile" [class.good]="v.verdict === 'yes'" [class.bad]="v.verdict === 'no'"><span>They would answer</span>
+                      <b class="small">{{ v.decides ? day(v.decides) : '—' }}</b></div>
                     <div class="tile rule-purple"><span>They appoint by</span><b class="small">{{ day(v.closes) }}</b></div>
                   </div>
                   <div class="actions">
                     @if (v.talking) {
                       <p class="muted">You are already talking to them.</p>
+                    } @else if (v.turnedDownUntil) {
+                      <p class="muted">They turned you down lately, and will not read another application from you
+                        before {{ day(v.turnedDownUntil) }}.</p>
                     } @else if (!v.within) {
                       <p class="muted">Out of your reach for now — a job of {{ v.reputation }} against your {{ j.ceiling }}.
                         Reputation is most of that reach, and a board that is delighted with you and a reputation that is
@@ -168,7 +156,7 @@ import { PageHead } from '../shared/page-head';
                   <div class="club-banner">
                     <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" style="--crest-size: 62px" />
                     <div>
-                      <span class="eyebrow">{{ o.competition }}</span>
+                      <span class="eyebrow">{{ o.job === 'nation' ? 'National team' : o.competition }}</span>
                       <h2>{{ o.club }}</h2>
                       <p>{{ o.note }}</p>
                     </div>
@@ -183,37 +171,32 @@ import { PageHead } from '../shared/page-head';
                 } @else { <p class="empty-state">Pick one to read it.</p> }
               }
               @case (2) {
-                @if (kind() === 'nation') {
-                  <div class="panel-head"><h2 class="title">Leave your country</h2></div>
-                  @if (j.country) {
-                    <p class="muted">Resigning hands {{ j.country }} back to its association. Your club job is not touched.</p>
-                    <div class="actions">
-                      @if (confirm()) {
-                        <button matButton="filled" class="danger-button" (click)="resign()">Press again to resign</button>
-                        <button matButton="outlined" (click)="confirm.set(false)">Stay</button>
-                      } @else {
-                        <button matButton="outlined" class="danger-button" (click)="confirm.set(true)">Resign</button>
-                      }
-                    </div>
-                  } @else {
-                    <p class="muted">You manage no country.</p>
-                  }
-                } @else {
                 <div class="panel-head"><h2 class="title">Leave your club</h2></div>
                 @if (j.managing) {
                   <p class="muted">Resigning leaves you out of work. The world plays on without you, {{ j.club }} look for somebody
                     else, and you take another job when one comes.</p>
                   <div class="actions">
-                    @if (confirm()) {
-                      <button matButton="filled" class="danger-button" (click)="resign()">Press again to resign</button>
-                      <button matButton="outlined" (click)="confirm.set(false)">Stay</button>
+                    @if (confirm() === 'club') {
+                      <button matButton="filled" class="danger-button" (click)="resign('club')">Press again to resign</button>
+                      <button matButton="outlined" (click)="confirm.set(null)">Stay</button>
                     } @else {
-                      <button matButton="outlined" class="danger-button" (click)="confirm.set(true)">Resign</button>
+                      <button matButton="outlined" class="danger-button" (click)="confirm.set('club')">Resign</button>
                     }
                   </div>
                 } @else {
                   <p class="muted">You have no club to leave.</p>
                 }
+                @if (j.country) {
+                  <div class="panel-head"><h2 class="title">Leave your country</h2></div>
+                  <p class="muted">Resigning hands {{ j.country }} back to its association. Your club job is not touched.</p>
+                  <div class="actions">
+                    @if (confirm() === 'nation') {
+                      <button matButton="filled" class="danger-button" (click)="resign('nation')">Press again to resign</button>
+                      <button matButton="outlined" (click)="confirm.set(null)">Stay</button>
+                    } @else {
+                      <button matButton="outlined" class="danger-button" (click)="confirm.set('nation')">Resign</button>
+                    }
+                  </div>
                 }
               }
             }
@@ -239,7 +222,11 @@ import { PageHead } from '../shared/page-head';
     }
   `,
   styles: `
-    .segments.kinds { margin-right: 14px; }
+    .conf { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 6px 0 -4px;
+      font: 700 18px var(--heading); text-transform: uppercase; letter-spacing: .06em; }
+    .conf:not(:first-child) { margin-top: 14px; }
+    .conf small { font: 500 12px var(--body-font); text-transform: none; letter-spacing: 0; color: var(--faint); }
+    .job-card.nation { background-image: linear-gradient(135deg, rgba(140, 196, 255, .07), transparent 60%); }
     /* ----------------------------------------- the job market, as the canvas lays it out */
     .jobs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
       grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; min-height: 0; }
@@ -263,26 +250,21 @@ import { PageHead } from '../shared/page-head';
     .job-card .why { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .job-card .chance { margin-top: auto; }
-    .job-card .chance .line { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
-    .job-card .chance .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); margin-top: 6px; overflow: hidden; }
-    .job-card .chance .bar i { display: block; height: 100%; border-radius: 3px; }
+    .job-card .chance { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--faint); }
+    .job-card .chance b { font-size: 13px; }
     .list.hidden { display: none; }
 
-    .chance-ring { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-    .chance-ring .in { width: 56px; height: 56px; border-radius: 50%; background: #111827; display: grid; place-items: center; }
-    .chance-ring b { font-size: 19px; }
+    .club-banner .verdict { margin-left: auto; padding: 6px 12px; border: 1px solid; border-radius: 8px; white-space: nowrap;
+      font: 700 14px var(--heading); text-transform: uppercase; letter-spacing: .06em; }
+    .weigh { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .factor { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 7px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, .03); border-left: 3px solid var(--line-strong); font-size: 12.5px; line-height: 1.4; }
+    .factor .key { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding-top: 1px; }
+    .factor.good { border-left-color: #3DD9C1; }
+    .factor.bad { border-left-color: #FF8C97; }
+    .weigh .assistant { margin: 6px 0 0; font-size: 13px; color: var(--text); font-style: italic; }
     .why-tile { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03);
       border: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .compare { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
-    .cmp { display: grid; grid-template-columns: 130px 1fr 54px; gap: 12px; align-items: center; padding: 5px 0; font-size: 12px; }
-    .cmp .track { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
-    .cmp .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: rgba(196, 140, 98, .55); }
-    .cmp .track em { position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px; transform: translateX(-2px); }
-    .cmp .n { text-align: right; font-size: 14px; }
-    .cmp-key { display: flex; gap: 16px; font-size: 11px; color: var(--faint); margin-top: 6px; }
-    .cmp-key i { display: inline-block; margin-right: 6px; }
-    .cmp-key .you { width: 12px; height: 6px; border-radius: 3px; background: rgba(196, 140, 98, .55); }
-    .cmp-key .them { width: 4px; height: 12px; border-radius: 2px; background: #6fe6d3; vertical-align: -2px; }
 
     /* One column is one column: without putting the panels back in it, the ones sent to column 2
        made a second column of their own, the list was squeezed to nothing and the panel with
@@ -343,97 +325,89 @@ export class JobsPage extends CareerPage {
   protected readonly jobs = signal<JobsView | null>(null);
   protected readonly picked = signal<number | null>(null);
   protected readonly pickedOffer = signal<number | null>(null);
-  protected readonly confirm = signal(false);
+  /** Which resignation is waiting for its second press. */
+  protected readonly confirm = signal<'club' | 'nation' | null>(null);
   protected readonly onlyMine = signal(false);
   protected readonly day = day;
 
-  /** Club jobs or national jobs: the screen shows one market at a time. */
-  protected readonly kind = signal<'club' | 'nation'>('club');
-  protected readonly kinds = [{ id: 'club' as const, label: 'Club jobs' }, { id: 'nation' as const, label: 'National jobs' }];
+  protected readonly vacancy = computed(() => this.jobs()?.vacancies.find(v => v.clubId === this.picked()) ?? null);
+  protected readonly offer = computed(() => this.jobs()?.talking.find(o => o.id === this.pickedOffer()) ?? null);
 
-  protected readonly vacancy = computed(() => this.jobs()?.vacancies.find(v => v.clubId === this.picked() && v.kind === this.kind()) ?? null);
-  protected readonly offer = computed(() => this.jobs()?.talking.find(o => o.id === this.pickedOffer() && o.job === this.kind()) ?? null);
+  /** The confederations in the order the world lists them; a job with none goes last. */
+  private static readonly order = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC'];
 
   protected counts(j: JobsView): number[] {
     return [this.vacancies(j).length, this.talkingOf(j).length, this.spellsOf(j).length];
   }
 
+  /** Every open job, in the order the cards show them: by confederation, countries before clubs. */
   protected vacancies(j: JobsView): Vacancy[] {
-    const mine = j.vacancies.filter(v => v.kind === this.kind());
-    return this.onlyMine() ? mine.filter(v => v.within) : mine;
+    const shown = this.onlyMine() ? j.vacancies.filter(v => v.within) : j.vacancies;
+    return this.grouped(shown).flatMap(g => g.jobs);
+  }
+
+  /** The open jobs as cards, a confederation at a time. */
+  protected groups(j: JobsView) {
+    const shown = this.onlyMine() ? j.vacancies.filter(v => v.within) : j.vacancies;
+    return this.grouped(shown).map(g => ({ ...g, jobs: this.vacancyCards(j, g.jobs) }));
+  }
+
+  /** The open jobs a confederation at a time, each its countries first and then its clubs, biggest first. */
+  private grouped(shown: Vacancy[]) {
+    const rank = (c: string) => { const i = JobsPage.order.indexOf(c); return i < 0 ? JobsPage.order.length : i; };
+    const by = new Map<string, Vacancy[]>();
+    for (const v of shown) {
+      const name = v.confederation || 'Elsewhere';
+      by.set(name, [...(by.get(name) ?? []), v]);
+    }
+    return [...by.entries()]
+      .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+      .map(([name, vs]) => {
+        const sorted = [...vs].sort((a, b) => (a.kind === 'nation' ? 0 : 1) - (b.kind === 'nation' ? 0 : 1) || b.reputation - a.reputation);
+        return { name, nations: sorted.filter(v => v.kind === 'nation').length, jobs: sorted };
+      });
+  }
+
+  /** Where a job is: a club's league and country, or just "National team". */
+  protected where(v: Vacancy): string {
+    if (v.kind === 'nation') return 'National team';
+    return (v.competition ?? '') + (v.nation ? (v.competition ? ' · ' : '') + v.nation : '');
   }
 
   protected talkingOf(j: JobsView): JobOffer[] {
-    return j.talking.filter(o => o.job === this.kind());
+    return j.talking;
   }
 
   protected spellsOf(j: JobsView): Spell[] {
-    return j.spells.filter(s => (s.kind ?? 'club') === this.kind());
+    return j.spells;
   }
 
-  /** How many jobs of a kind are open, for its tab. */
-  protected openOf(j: JobsView, kind: 'club' | 'nation'): number {
-    return j.vacancies.filter(v => v.kind === kind && (!this.onlyMine() || v.within)).length;
+  /** Your assistant's read, in a word or two. */
+  protected verdictWord(v: Vacancy): string {
+    if (v.talking) return 'Talking';
+    if (!v.within) return 'Out of reach';
+    if (v.turnedDownUntil) return 'Turned you down';
+    return v.verdict === 'yes' ? "They'll have you" : v.verdict === 'close' ? 'Close call' : 'Not yet';
   }
 
-  /** Another market: what you were reading moves to the first of its own. */
-  protected setKind(kind: 'club' | 'nation') {
-    this.kind.set(kind);
-    this.confirm.set(false);
-    const j = this.jobs();
-    if (!j) return;
-    this.picked.set(this.vacancies(j)[0]?.clubId ?? null);
-    this.pickedOffer.set(this.talkingOf(j)[0]?.id ?? null);
-  }
-
-  /** How likely they are to have you: your reputation against what the job wants. */
-  /**
-   * What the chance of getting a job comes to, in the one honest measure the career keeps: how
-   * far your reach (reputation plus what your form has earned) runs past what the job wants.
-   */
-  protected chanceOf(v: Vacancy, j: JobsView): number {
-    if (v.talking) return 80;
-    const edge = j.ceiling - v.reputation;
-    return Math.max(2, Math.min(96, Math.round(50 + edge * 3.2)));
-  }
-
-  protected chanceColour(chance: number): string {
-    return chance >= 60 ? '#3DD9C1' : chance >= 40 ? '#F5B83D' : '#FF8C97';
+  protected verdictColour(v: Vacancy): string {
+    if (v.talking) return '#B3A8FF';
+    if (!v.within || v.turnedDownUntil || v.verdict === 'no') return '#FF8C97';
+    return v.verdict === 'yes' ? '#3DD9C1' : '#F5B83D';
   }
 
   /** Every open job as a card, in the order the canvas reads them: the likeliest first. */
-  protected vacancyCards(j: JobsView) {
-    return this.vacancies(j).map(v => {
-      const chance = this.chanceOf(v, j);
+  protected vacancyCards(j: JobsView, vs: Vacancy[]) {
+    return vs.map(v => {
       return {
         ...v,
-        chance, colour: this.chanceColour(chance),
+        say: this.verdictWord(v), colour: this.verdictColour(v),
         size: v.reputation,
         reach: j.ceiling,
         closes: this.dayMonth(v.closes),
-        tag: v.talking ? 'TALKING' : v.within ? 'OPEN TO YOU' : 'LONG SHOT',
+        tag: v.talking ? 'TALKING' : v.within ? 'IN REACH' : 'OUT OF REACH',
         tagBg: v.talking ? 'rgba(139,124,255,.15)' : v.within ? 'rgba(61,217,193,.15)' : 'rgba(255,255,255,.06)',
         tagFg: v.talking ? '#B3A8FF' : v.within ? '#6FE6D3' : '#9AA4B6',
-      };
-    });
-  }
-
-  /** The three things a job is weighed by, against where you stand now. */
-  protected compare(v: Vacancy, j: JobsView) {
-    const rows: [string, number, number][] = [
-      ['Job size', j.reputation, v.reputation],
-      ['What they want', j.reputation, v.reputation],
-      ['Your reach', j.ceiling, v.reputation],
-    ];
-    return rows.map(([key, yours, theirs]) => {
-      const span = Math.max(yours, theirs, 1) * 1.15;
-      const delta = yours - theirs;
-      return {
-        key,
-        yours: Math.round((yours / span) * 100),
-        theirs: Math.round((theirs / span) * 100),
-        delta: (delta >= 0 ? '+' : '−') + Math.abs(Math.round(delta)),
-        colour: delta >= 0 ? '#6FE6D3' : '#FF8C97',
       };
     });
   }
@@ -441,17 +415,6 @@ export class JobsPage extends CareerPage {
   protected dayMonth(iso: string | null | undefined): string {
     if (!iso) return '—';
     return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  }
-
-  protected fit(v: Vacancy, j: JobsView): string {
-    if (v.talking) return 'Talking';
-    if (!v.within) return 'Long shot';
-    return j.reputation >= v.reputation + 5 ? 'Strong fit' : 'Possible';
-  }
-
-  protected fitClass(v: Vacancy, j: JobsView): string {
-    const f = this.fit(v, j);
-    return f === 'Strong fit' ? 'strong' : f === 'Possible' ? 'possible' : f === 'Talking' ? 'possible' : 'long';
   }
 
   /** A line of the kind a paper would run about a job being open. */
@@ -477,7 +440,7 @@ export class JobsPage extends CareerPage {
   protected override async load() {
     const j = await this.api.jobs();
     this.jobs.set(j);
-    this.confirm.set(false);
+    this.confirm.set(null);
     const shown = this.vacancies(j);
     if (!shown.some(v => v.clubId === this.picked())) this.picked.set(shown[0]?.clubId ?? null);
     const talks = this.talkingOf(j);
@@ -488,7 +451,7 @@ export class JobsPage extends CareerPage {
   protected override primary() {
     const v = this.vacancy();
     const o = this.offer();
-    if (this.tab() === 0 && v && v.within && !v.talking) void this.apply(v);
+    if (this.tab() === 0 && v && v.within && !v.talking && !v.turnedDownUntil) void this.apply(v);
     if (this.tab() === 1 && o && o.kind === 'approach') void this.accept(o);
   }
 
@@ -504,8 +467,8 @@ export class JobsPage extends CareerPage {
     await this.act(() => this.api.declineJob(o.id));
   }
 
-  protected async resign() {
-    await this.act(() => this.api.resign(this.kind()));
+  protected async resign(kind: 'club' | 'nation') {
+    await this.act(() => this.api.resign(kind));
   }
 
   private async act(call: () => Promise<{ message: string }>) {

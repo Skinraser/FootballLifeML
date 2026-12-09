@@ -1,0 +1,123 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>
+/// A club making up its mind about you: your case against the manager it could get otherwise,
+/// never a roll — and the Jobs screen reading the same case the club decides on.
+/// </summary>
+public class JobCaseTests
+{
+    const int Seed = 20260131;
+
+    static (TempDir Tmp, WorldDb Db, CareerGame Game, List<long> Clubs) Career()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        var game = new CareerGame(db);
+        game.Start("Manager", clubs[0], seed: Seed);
+        return (tmp, db, game, clubs);
+    }
+
+    static void Open(WorldDb db, long club, int size, string opened = "2026-07-01", string closes = "2026-07-29")
+    {
+        var competition = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @club", new { club });
+        db.Connection.Execute("""
+            INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation)
+            VALUES (@club, @competition, @opened, @closes, 'between managers', @size)
+            """, new { club, competition, opened, closes, size });
+    }
+
+    static string? Status(WorldDb db, long club) => db.Connection.ExecuteScalar<string?>(
+        "SELECT kind || ':' || status FROM career_job_offer WHERE club_id = @club ORDER BY id DESC LIMIT 1", new { club });
+
+    [Fact]
+    public void A_job_your_assistant_calls_yours_is_offered_and_one_he_calls_out_of_it_is_not()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var me = game.Jobs().Reputation;
+        Open(db, clubs[4], me - 15);
+        Open(db, clubs[5], me + 14);
+        var jobs = game.Jobs();
+        var small = jobs.Vacancies.Single(v => v.ClubId == clubs[4]);
+        var big = jobs.Vacancies.Single(v => v.ClubId == clubs[5]);
+        Assert.Equal("yes", small.Verdict);
+        Assert.Equal("no", big.Verdict);
+        Assert.NotNull(small.Factors);
+        Assert.Contains(small.Factors!, f => f.Label == "Reputation");
+
+        game.Apply(clubs[4]);
+        game.Apply(clubs[5]);
+        game.SimulateTo("2026-07-09");
+
+        // the one he said would have you did; the other turned you down, as he said it would
+        Assert.Equal("approach:open", Status(db, clubs[4]));
+        Assert.Equal("application:rejected", Status(db, clubs[5]));
+    }
+
+    [Fact]
+    public void The_same_case_gets_the_same_answer_every_time()
+    {
+        string? Run()
+        {
+            var (tmp, db, game, clubs) = Career();
+            using var _t = tmp;
+            using var _d = db;
+            var me = game.Jobs().Reputation;
+            Open(db, clubs[4], me);
+            game.Apply(clubs[4]);
+            game.SimulateTo("2026-07-09");
+            return Status(db, clubs[4]);
+        }
+        Assert.Equal(Run(), Run());
+    }
+
+    [Fact]
+    public void A_club_lowers_its_bar_as_its_month_runs_out()
+    {
+        var v = new CareerGame.VacancyRow(1, null, "2026-07-01", "2026-07-29", "between managers", 60, "club");
+        var first = CareerGame.BarOn(v, new DateOnly(2026, 7, 1));
+        var last = CareerGame.BarOn(v, new DateOnly(2026, 7, 28));
+        Assert.True(first > 60, $"a club on its first day wants better than its size; bar {first}");
+        Assert.True(last < 60, $"a club in its last days takes less than its size; bar {last}");
+        Assert.True(CareerGame.BarOn(v, new DateOnly(2026, 7, 15)) < first);
+    }
+
+    [Fact]
+    public void A_club_that_turned_you_down_will_not_read_you_again_for_three_weeks()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var me = game.Jobs().Reputation;
+        Open(db, clubs[5], me + 14, closes: "2026-08-29");
+        game.Apply(clubs[5]);
+        game.SimulateTo("2026-07-09");
+        Assert.Equal("application:rejected", Status(db, clubs[5]));
+
+        var refused = Assert.Throws<InvalidOperationException>(() => game.Apply(clubs[5]));
+        Assert.Contains("turned you down", refused.Message);
+        Assert.NotNull(game.Jobs().Vacancies.Single(v => v.ClubId == clubs[5]).TurnedDownUntil);
+    }
+
+    [Fact]
+    public void A_club_comes_to_you_only_when_you_clear_its_bar_by_enough()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var me = game.Jobs().Reputation;
+        // a job a little under you, open for most of the month: in work, you clear it, but not by
+        // the margin worth prising you out of a job for — no call comes, however many Mondays pass
+        Open(db, clubs[5], me + 4, closes: "2026-07-27");
+        game.SimulateTo("2026-07-20");
+        Assert.Null(Status(db, clubs[5]));
+        // a job well under you is worth the call, on the first Monday it can be made
+        Open(db, clubs[4], me - 12, opened: "2026-07-20", closes: "2026-08-17");
+        game.SimulateTo("2026-07-28");
+        Assert.Equal("approach:open", Status(db, clubs[4]));
+    }
+}

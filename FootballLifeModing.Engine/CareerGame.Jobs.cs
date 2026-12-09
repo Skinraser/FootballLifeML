@@ -165,7 +165,7 @@ public sealed partial class CareerGame
         if (room <= 0) return 0;
         var already = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
         var reputations = ClubStandings();
-        var candidates = new List<(long Club, long Competition, string Reason)>();
+        var candidates = new List<(long Club, long Competition, int Behind, string Reason)>();
         foreach (var league in WorldLeagues())
         {
             var table = Table(league.CompetitionId, season: season);
@@ -183,13 +183,14 @@ public sealed partial class CareerGame
                 // cannot part with one
                 if (Managing(c) && row.ClubId == c.ClubId) continue;
                 if (already.Contains(row.ClubId)) continue;
-                var behind = row.Position - ranks.GetValueOrDefault(row.ClubId, table.Count);
-                if (behind < 4) continue;
-                var rng = Seeded.Rng(c.Seed, 31, row.ClubId * 1000 + day.DayOfYear);
-                // four places behind is a bad run; ten is a crisis
-                if (rng.NextDouble() > Math.Clamp((behind - 3) * 0.06, 0, 0.4)) continue;
-                candidates.Add((row.ClubId, league.CompetitionId,
-                    $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches"));
+                var expected = ranks.GetValueOrDefault(row.ClubId, table.Count);
+                var behind = row.Position - expected;
+                // a board parts with its manager once the side is further below where its squad
+                // should be than that board will stand, and not while the man is new to it
+                if (behind < ClubPatience(c, row.ClubId)) continue;
+                if (StillNew(row.ClubId, day, NewManagerDays)) continue;
+                candidates.Add((row.ClubId, league.CompetitionId, behind,
+                    $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches, with a squad built for {Ordinal(expected)}"));
             }
         }
         if (candidates.Count == 0) return 0;
@@ -197,8 +198,11 @@ public sealed partial class CareerGame
         // the few the news can hold. Taking the first ones found instead would mean the same
         // leagues every month — the big European ones, which come first — and a manager starting
         // at the bottom would never see a job he could actually take.
-        var shuffle = Seeded.Rng(c.Seed, 35, day.DayNumber);
-        var taken = candidates.OrderBy(_ => shuffle.Next()).Take(room).ToList();
+        // the worst crises first: a club furthest below its squad is the story of the month. Among
+        // crises as deep as each other the order is spread over the world by a fixed mix of the
+        // club's id, so the European leagues, whose ids come first, do not take every place
+        var taken = candidates.OrderByDescending(t => t.Behind)
+            .ThenBy(t => unchecked((ulong)t.Club * 0x9E3779B97F4A7C15UL)).Take(room).ToList();
         _conn.Execute("""
             INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation, kind)
             VALUES (@club, @competition, @opened, @closes, @reason, @reputation, 'club')
@@ -228,6 +232,11 @@ public sealed partial class CareerGame
                      $"{name} have given the job to someone else. Your interest in it has come to nothing.", importance: Importance.Stop,
                      data: JobCard("filled", club));
         }
+        // somebody unnamed takes each of them today, and is given his time like anybody else
+        _conn.Execute("""
+            INSERT INTO career_manager_change (club_id, date) SELECT club_id, @day FROM career_vacancy WHERE closes <= @day
+            ON CONFLICT(club_id) DO UPDATE SET date = excluded.date
+            """, new { day = Iso(day) });
         _conn.Execute("DELETE FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
     }
 
@@ -251,16 +260,25 @@ public sealed partial class CareerGame
             ? Math.Max(0, (c.Date.DayNumber - DateOnly.ParseExact(since, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber) / 7)
             : 0;
         var floor = mine - 25 - weeksOut * 3;
+        // a club that has already talked to you about this job, either way, does not ask again
+        var asked = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_job_offer")
+            .ToLookup(x => x.Club, x => x.Date);
         var candidates = Vacancies()
             .Where(v => v.Reputation <= mine + ReachFor(c) * 3 / 4 && v.Reputation >= floor)
             .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
-            .OrderByDescending(v => v.Reputation).ToList();
+            .Where(v => !asked[v.ClubId].Any(d => string.CompareOrdinal(d, v.Opened) >= 0))
+            .ToList();
         if (candidates.Count == 0) return;
-        var rng = Seeded.Rng(c.Seed, 32, day.DayNumber);
-        // out of work you are available, and heard from more often; in a job you are not
-        var chance = Managing(c) ? 0.08 + Math.Max(0, (int)c.BoardConfidence - 60) / 400.0 : 0.3;
-        if (rng.NextDouble() > chance) return;
-        var pick = candidates[rng.Next(Math.Min(3, candidates.Count))];
+        // a club asks when you clear its bar by enough to be worth the call: by more when you are
+        // in a job, which it would have to prise you out of, than when you are free
+        var me = CaseFor(c);
+        var margin = Managing(c) ? ApproachMarginInWork : ApproachMarginOutOfWork;
+        var pick = candidates
+            .Select(v => (v, j: Weigh(c, me, v, day)))
+            .Where(x => x.j.Score + x.j.Taste >= x.j.Bar + margin)
+            .OrderByDescending(x => x.v.Reputation).ThenBy(x => x.v.ClubId)
+            .Select(x => x.v).FirstOrDefault();
+        if (pick == null) return;
         var name = ClubName(pick.ClubId);
         var id = Offer(pick, "approach", day, decides: day, expires: day.AddDays(JobOfferDays),
             note: $"{name} would like you to take over.");
@@ -295,12 +313,37 @@ public sealed partial class CareerGame
             throw new InvalidOperationException("you are already talking to that club");
         if (v.Reputation > CeilingFor(c))
             throw new InvalidOperationException("that job is out of your reach; build your reputation first");
+        if (TurnedDownUntil(clubId, day) is { } again)
+            throw new InvalidOperationException(
+                $"they turned you down lately and will not read another application before {again.ToString("d MMMM", CultureInfo.InvariantCulture)}");
         var name = ClubName(clubId);
-        Offer(v, "application", day, decides: day.AddDays(DecideDays), expires: day.AddDays(DecideDays + 1),
+        var decides = DecidesOn(v, day);
+        Offer(v, "application", day, decides: decides, expires: decides.AddDays(1),
             note: $"You have applied to manage {name}.");
         // "Argentinos Jrs." already ends a sentence; a second full stop after it reads as a typo
         return $"Your application is with {name.TrimEnd('.')}. They will answer by "
-               + $"{day.AddDays(DecideDays).ToString("d MMMM", CultureInfo.InvariantCulture)}.";
+               + $"{decides.ToString("d MMMM", CultureInfo.InvariantCulture)}.";
+    }
+
+    /// <summary>The day a club answers an application made today: a week, or the day before the job closes.</summary>
+    internal static DateOnly DecidesOn(VacancyRow v, DateOnly day)
+    {
+        var closes = DateOnly.ParseExact(v.Closes, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var week = day.AddDays(DecideDays);
+        return week < closes ? week : closes.AddDays(-1) < day ? day : closes.AddDays(-1);
+    }
+
+    /// <summary>
+    /// The first day a club that turned you down will read you again: a board that said no does
+    /// not change its mind because the same letter came back the next morning.
+    /// </summary>
+    internal DateOnly? TurnedDownUntil(long clubId, DateOnly day)
+    {
+        var last = _conn.ExecuteScalar<string?>(
+            "SELECT max(decides) FROM career_job_offer WHERE club_id = @clubId AND kind = 'application' AND status = 'rejected'", new { clubId });
+        if (last == null) return null;
+        var until = DateOnly.ParseExact(last, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(ReapplyDays);
+        return until > day ? until : null;
     }
 
     /// <summary>The applications a club has had long enough to think about.</summary>
@@ -310,16 +353,15 @@ public sealed partial class CareerGame
         var due = _conn.Rows<JobOfferRow>($"""
             SELECT {JobOfferColumns} FROM career_job_offer WHERE kind = 'application' AND status = 'open' AND decides <= @day
             """, new { day = Iso(day) });
+        if (due.Count == 0) return;
+        var me = CaseFor(c);
         foreach (var o in due)
         {
             var name = ClubName(o.ClubId);
-            var club = StandingOf(o.ClubId, o.Job);
-            var rng = Seeded.Rng(c.Seed, 33, o.Id);
-            // the gap between you and the job is most of it; a board that is pleased with you
-            // helps, and a manager out of work is a little easier to pass over
-            var chance = Math.Clamp(0.5 + (c.Reputation - club) / 40.0 + ((int)c.BoardConfidence - 50) / 200.0
-                                    - (Managing(c) ? 0 : 0.1), 0.05, 0.95);
-            if (rng.NextDouble() <= chance)
+            // a job that has gone was settled by FillVacancies, which tells you so itself
+            if (Vacancy(o.ClubId) is not { } v) continue;
+            // the case for you against the manager they could get otherwise (CareerGame.JobCase)
+            if (Weigh(c, me, v, day).Clears)
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'open', kind = 'approach', expires = @expires, note = @note WHERE id = @id",
                     new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
@@ -329,7 +371,7 @@ public sealed partial class CareerGame
             }
             else
             {
-                _conn.Execute("UPDATE career_job_offer SET status = 'rejected' WHERE id = @id", new { id = o.Id });
+                _conn.Execute("UPDATE career_job_offer SET status = 'rejected', decides = @day WHERE id = @id", new { id = o.Id, day = Iso(day) });
                 Send(day, "job", $"{name} have turned you down",
                      $"{name} have thanked you for your interest and will be looking elsewhere.", importance: Importance.Stop,
                      data: JobCard("refused", o.ClubId, o.Job));
@@ -459,6 +501,10 @@ public sealed partial class CareerGame
         // every other conversation is over the moment you sign
         _conn.Execute("UPDATE career_job_offer SET status = 'declined' WHERE status = 'open' AND id <> @id", new { id = offerId }, tx);
         _conn.Execute("DELETE FROM career_vacancy WHERE club_id = @club", new { club }, tx);
+        _conn.Execute("""
+            INSERT INTO career_manager_change (club_id, date) SELECT @club, game_date FROM career WHERE id = 1
+            ON CONFLICT(club_id) DO UPDATE SET date = excluded.date
+            """, new { club }, tx);
     }
 
     /// <summary>Turns a job down. It stays open for someone else.</summary>
@@ -550,7 +596,7 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// Whether the board has seen enough. It only ever looks once your season has had time to
-    /// say something, and the lower its patience has fallen the likelier it is.
+    /// say something, and acts once its confidence has fallen past what that board will stand.
     /// </summary>
     internal bool SackCheck(DateOnly day)
     {
@@ -573,8 +619,9 @@ public sealed partial class CareerGame
         // whatever number the board named back in August, when the club was somewhere else
         // (CareerGame.MidSeason, docs/objectives.md).
         if (AboveWhereYouFoundThem(c)) return false;
-        var rng = Seeded.Rng(c.Seed, 34, day.DayNumber);
-        if (rng.NextDouble() > (Board.WarningBelow - c.BoardConfidence + crowd) / 100.0) return false;
+        // how far below the warning line the board's confidence has fallen, with a turned crowd
+        // pushing it further, against how much of that this board will stand
+        if (Board.WarningBelow - c.BoardConfidence + crowd < BoardPatience(c, c.ClubId)) return false;
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
         var why = position == null
             ? "the results have not been good enough."
@@ -594,15 +641,16 @@ public sealed partial class CareerGame
         FillVacancies(day);
         ExpireJobOffers(day);
         DecideApplications(day);
-        if (day.Day == 1)
-        {
-            OpenVacancies(day, season);
-            OpenNationVacancies(day);
-        }
+        if (day.Day == 1) OpenVacancies(day, season);
+        // a country's association decides the day after a campaign is over, or on the first day
+        // after the tournament it was waiting out (CareerGame.NationReputation, CareerGame.Patience)
+        SetNationalObjectives(day);
+        JudgeNationalCampaigns(day);
+        if (NationSackCheck(day)) return "Your country has sacked you.";
+        OpenNationVacancies(day);
         if (day.DayOfWeek == DayOfWeek.Monday)
         {
             if (SackCheck(day)) return "You have been sacked.";
-            if (NationSackCheck(day)) return "Your country has sacked you.";
             ApproachMe(day);
         }
         // an offer that was not there this morning is yours to answer, and the career stops on it
@@ -663,8 +711,8 @@ public sealed partial class CareerGame
             .Concat(_conn.Rows<long>("SELECT club_id FROM career_job_offer WHERE status = 'open'"))
             .Concat(_conn.Rows<long>("SELECT club_id FROM career_job"))
             .Append(c.ClubId).Concat(c.NationClubId is { } n ? [n] : Array.Empty<long>()).Distinct().ToList();
-        var names = _conn.Rows<(long Id, string Club, string? Competition, string? Nation)>("""
-            SELECT cl.id, cl.name, co.name, n.name FROM club cl
+        var names = _conn.Rows<(long Id, string Club, string? Competition, string? Nation, long? Confederation)>("""
+            SELECT cl.id, cl.name, co.name, n.name, n.confederation FROM club cl
             LEFT JOIN competition co ON co.id = cl.competition_id LEFT JOIN nation n ON n.id = cl.nation_id
             WHERE cl.id IN @wanted
             """, new { wanted }).ToDictionary(x => x.Id);
@@ -681,12 +729,23 @@ public sealed partial class CareerGame
         // beside a reason that speaks of the old one reads like a mistake
         var leagues = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM competition")
             .ToDictionary(x => x.Id, x => x.Name);
+        var me = CaseFor(c);
         var vacancies = Vacancies()
             .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
-            .Select(v => new VacancyView(v.ClubId, Name(v.ClubId),
-                v.CompetitionId is { } id ? leagues.GetValueOrDefault(id) : null,
-                names.GetValueOrDefault(v.ClubId).Nation, v.Reason, v.Closes, (int)v.Reputation,
-                Within: v.Reputation <= CeilingFor(c), Talking: open.Contains(v.ClubId), Kind: v.Kind))
+            .Select(v =>
+            {
+                // the club's view of you, on the day it would answer if you applied today
+                var decides = DecidesOn(v, c.Date);
+                var weighed = Weigh(c, me, v, decides);
+                var (verdict, read) = Assess(weighed, v, c.Date);
+                return new VacancyView(v.ClubId, Name(v.ClubId),
+                    v.CompetitionId is { } id ? leagues.GetValueOrDefault(id) : null,
+                    names.GetValueOrDefault(v.ClubId).Nation, v.Reason, v.Closes, (int)v.Reputation,
+                    Within: v.Reputation <= CeilingFor(c), Talking: open.Contains(v.ClubId), Kind: v.Kind,
+                    Confederation: ConfederationName(names.GetValueOrDefault(v.ClubId).Confederation ?? 0),
+                    Verdict: verdict, Read: read, Factors: weighed.Factors, Decides: Iso(decides),
+                    TurnedDownUntil: TurnedDownUntil(v.ClubId, c.Date) is { } until ? Iso(until) : null);
+            })
             .ToList();
 
         var spells = _conn.Rows<(long Id, long Club, string Started, string? Ended, string? Why, string Kind)>("""

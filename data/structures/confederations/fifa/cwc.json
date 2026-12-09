@@ -68,7 +68,8 @@
     "by_region": false,
     "adds": true,
     "years": 4,
-    "note": ""
+    "note": "",
+    "window": true
    },
    {
     "of": "conmebol/lib",
@@ -77,7 +78,8 @@
     "by_region": false,
     "adds": true,
     "years": 4,
-    "note": ""
+    "note": "",
+    "window": true
    },
    {
     "of": "afc/acle",
@@ -86,7 +88,8 @@
     "by_region": false,
     "adds": true,
     "years": 4,
-    "note": ""
+    "note": "",
+    "window": true
    },
    {
     "of": "caf/cl",
@@ -95,7 +98,8 @@
     "by_region": false,
     "adds": true,
     "years": 4,
-    "note": ""
+    "note": "",
+    "window": true
    },
    {
     "of": "concacaf/ccc",
@@ -104,19 +108,21 @@
     "by_region": false,
     "adds": true,
     "years": 4,
-    "note": ""
+    "note": "",
+    "window": true
    }
   ],
   "extra": [],
   "members": [],
   "notes": [
-   "Each confederation's top cup sends its winners of the last four editions decided before the draw; a club that won twice leaves a place to the best club of its confederation (AFC and CAF: all four places are winners' places)",
-   "The other places go to each confederation's best clubs not in yet, by points in its own club competitions over the four years (3 a win, 1 a draw); short of results, its associations' champions",
+   "Each confederation's top cup sends its winners of the four editions completed in the four years before the tournament (2029: Champions Leagues 2024/25 – 2027/28, Libertadores 2025 – 2028), as FIFA counts them; a club that won twice leaves its place to the confederation's best-ranked club (AFC, CAF and CONCACAF: all four places are winners' places)",
+   "The other places go to each confederation's best clubs not in yet by FIFA's ranking (the body's 'cwc-clubs'): that top cup over the same four editions, from its group or league stage on (all of it where it is a knockout throughout), 3 a win, 1 a draw and 3 for each round reached after the group stage; UEFA's is its club coefficient on the Champions League alone, 2 a win, 1 a draw, 4 for the league phase, 5 for the round of 16 and 1 for each round after. Ties: the better single season, then the better latest season. Short of ranked clubs, the associations' champions",
    "As in 2025: at most 2 clubs per country, unless more are winners",
-   "No host place: in 2025 it went to a CONCACAF club (Inter Miami, as hosts), so CONCACAF keeps it as its best-ranked club not yet in",
+   "No host place yet (2029's host isn't chosen): in 2025 it went to a CONCACAF club (Inter Miami), so CONCACAF keeps it as its best-ranked club not yet in",
    "OFC: its club competitions are not played, so its place goes to its best association's champion (New Zealand's)"
   ],
-  "country_cap": 2
+  "country_cap": 2,
+  "ranking": "cwc-clubs"
  },
  "stages": [
   {

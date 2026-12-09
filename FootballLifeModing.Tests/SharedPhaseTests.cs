@@ -129,11 +129,19 @@ public class SharedPhaseTests
         return (tmp, db, structures, top);
     }
 
-    internal static void PlayOut(CareerGame game, long club)
+    /// <summary>
+    /// Plays your season to its end. A test about the season itself passes <paramref name="keepTheJob"/>:
+    /// a board's patience is its own (CareerGame.Patience), and an auto-picked weak side can run
+    /// out of it, so the board is held at half confidence and you see the season out.
+    /// </summary>
+    internal static void PlayOut(CareerGame game, long club, WorldDb? keepTheJob = null)
     {
-        for (var i = 0; i < 800; i++)
+        // a day at a time when holding the board, or confidence would fall inside one long run
+        for (var i = 0; i < (keepTheJob == null ? 800 : 1200); i++)
         {
-            var r = game.Continue();
+            // held at half: a single bad day cannot take it from there past any board's patience
+            keepTheJob?.Connection.Execute("UPDATE career SET board_confidence = max(board_confidence, 50)");
+            var r = keepTheJob == null ? game.Continue() : game.ContinueStep();
             if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(club)!.Value);
         }
@@ -217,7 +225,7 @@ public class SharedPhaseTests
         // the weakest club of the top flight, so it is the one that falls into the shared group
         var fell = top[0];
         game.Start("Manager", fell, seed: 7);
-        PlayOut(game, fell);
+        PlayOut(game, fell, keepTheJob: db);
 
         var shared = game.Table(Id(db, "Second A"), phase: Group1).Select(r => r.ClubId).ToHashSet();
         Assert.Contains(fell, shared);             // or the test would prove nothing
@@ -295,7 +303,7 @@ public class SharedPhaseTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         game.Start("Manager", top[0], seed: 7);
-        PlayOut(game, top[0]);
+        PlayOut(game, top[0], keepTheJob: db);
 
         var season = game.Seasons().First();
         var row = db.Connection.QuerySingle<(long Position, string Summary)>(

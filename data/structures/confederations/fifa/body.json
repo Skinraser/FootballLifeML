@@ -1308,6 +1308,2421 @@
     "that knockout-round losses at final tournaments take no points away",
     "the official release of 7 October 2026 (inside.fifa.com); the next is due 18 November 2026"
    ]
+  },
+  {
+   "id": "cwc-clubs",
+   "name": "Club World Cup ranking",
+   "of": "club",
+   "method": "fifa_cwc_club",
+   "seasons": 4,
+   "truncate": false,
+   "fixed": "before_each_draw",
+   "decides": "The Club World Cup's places not won as a confederation's champion",
+   "points": {
+    "win": 3,
+    "draw": 1,
+    "main": 0,
+    "stage": 3,
+    "uefa_win": 2,
+    "uefa_draw": 1,
+    "uefa_main": 4,
+    "uefa_early": 0,
+    "uefa_round_of_16": 5,
+    "uefa_stage": 1
+   },
+   "columns": [
+    {
+     "label": "uefa/ucl 2024/25",
+     "weight": 1
+    },
+    {
+     "label": "uefa/ucl 2025/26",
+     "weight": 1
+    },
+    {
+     "label": "conmebol/lib 2025",
+     "weight": 1
+    },
+    {
+     "label": "afc/acle 2024/25",
+     "weight": 1
+    },
+    {
+     "label": "afc/acle 2025/26",
+     "weight": 1
+    },
+    {
+     "label": "caf/cl 2024/25",
+     "weight": 1
+    },
+    {
+     "label": "caf/cl 2025/26",
+     "weight": 1
+    },
+    {
+     "label": "concacaf/ccc 2025",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "KSA",
+     "name": "Al-Ahli",
+     "values": [
+      null,
+      null,
+      null,
+      49,
+      41,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Paris Saint-Germain",
+     "values": [
+      35,
+      37,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Arsenal",
+     "values": [
+      31,
+      38,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KSA",
+     "name": "Al-Hilal",
+     "values": [
+      null,
+      null,
+      null,
+      37,
+      26,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Bayern München",
+     "values": [
+      28,
+      34,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Barcelona",
+     "values": [
+      31,
+      26,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Mamelodi Sundowns",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      25,
+      31,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Real Madrid",
+     "values": [
+      26,
+      28,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Pyramids",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      33,
+      20,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Atlético Madrid",
+     "values": [
+      23,
+      28,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "JPN",
+     "name": "Vissel Kobe",
+     "values": [
+      null,
+      null,
+      null,
+      19,
+      32,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Liverpool",
+     "values": [
+      25,
+      24,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Inter",
+     "values": [
+      35,
+      14,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "THA",
+     "name": "Buriram United",
+     "values": [
+      null,
+      null,
+      null,
+      22,
+      22,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Palmeiras",
+     "values": [
+      null,
+      null,
+      43,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Bayer Leverkusen",
+     "values": [
+      20,
+      22,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Borussia Dortmund",
+     "values": [
+      28,
+      14,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "AS FAR",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      16,
+      26,
+      null
+     ]
+    },
+    {
+     "code": "JPN",
+     "name": "FC Machida Zelvia",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      39,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "QAT",
+     "name": "Al-Sadd",
+     "values": [
+      null,
+      null,
+      null,
+      22,
+      16,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MAS",
+     "name": "Johor Darul Ta'zim",
+     "values": [
+      null,
+      null,
+      null,
+      18,
+      20,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "Espérance de Tunis",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      17,
+      21,
+      null
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Sporting CP",
+     "values": [
+      13,
+      24,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Al-Ahly",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      24,
+      13,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Flamengo",
+     "values": [
+      null,
+      null,
+      36,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "JPN",
+     "name": "Kawasaki Frontale",
+     "values": [
+      null,
+      null,
+      null,
+      36,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Atalanta",
+     "values": [
+      15,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Club Brugge",
+     "values": [
+      21,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KSA",
+     "name": "Al-Nassr",
+     "values": [
+      null,
+      null,
+      null,
+      33,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "Cruz Azul",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      33
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "PSV",
+     "values": [
+      22,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Manchester City",
+     "values": [
+      12,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Liga de Quito",
+     "values": [
+      null,
+      null,
+      32,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Racing Club",
+     "values": [
+      null,
+      null,
+      32,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Benfica",
+     "values": [
+      21,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Juventus",
+     "values": [
+      15,
+      16,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "JPN",
+     "name": "Yokohama F. Marinos",
+     "values": [
+      null,
+      null,
+      null,
+      30,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SDN",
+     "name": "Al-Hilal Omdurman",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      13,
+      15,
+      null
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Aston Villa",
+     "values": [
+      27,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Monaco",
+     "values": [
+      14,
+      13,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UAE",
+     "name": "Shabab Al-Ahli",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      26,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Estudiantes de La Plata",
+     "values": [
+      null,
+      null,
+      25,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Orlando Pirates",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      25,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Vancouver Whitecaps",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      25
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Newcastle United",
+     "values": [
+      null,
+      24,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KSA",
+     "name": "Al-Ittihad",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      24,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Inter Miami",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      24
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Tottenham Hotspur",
+     "values": [
+      null,
+      23,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KOR",
+     "name": "Gwangju FC",
+     "values": [
+      null,
+      null,
+      null,
+      23,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "RS Berkane",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      23,
+      null
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Bodø/Glimt",
+     "values": [
+      null,
+      22,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "São Paulo",
+     "values": [
+      null,
+      null,
+      22,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Lille",
+     "values": [
+      21,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Feyenoord",
+     "values": [
+      21,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Vélez Sarsfield",
+     "values": [
+      null,
+      null,
+      21,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "JPN",
+     "name": "Sanfrecce Hiroshima",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      21,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "Tigres UANL",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      21
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Chelsea",
+     "values": [
+      null,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Galatasaray",
+     "values": [
+      null,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "River Plate",
+     "values": [
+      null,
+      null,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CHN",
+     "name": "Shanghai Shenhua",
+     "values": [
+      null,
+      null,
+      null,
+      16,
+      4,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRN",
+     "name": "Tractor",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      20,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "MC Alger",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      13,
+      7,
+      null
+     ]
+    },
+    {
+     "code": "AUS",
+     "name": "Melbourne City",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      19,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Botafogo",
+     "values": [
+      null,
+      null,
+      18,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Peñarol",
+     "values": [
+      null,
+      null,
+      17,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UAE",
+     "name": "Al-Wahda",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      17,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MLI",
+     "name": "Stade Malien de Bamako",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      17,
+      null
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Young Africans",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      8,
+      8,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Milan",
+     "values": [
+      15,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UAE",
+     "name": "Al-Wasl",
+     "values": [
+      null,
+      null,
+      null,
+      15,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CHN",
+     "name": "Shanghai Port",
+     "values": [
+      null,
+      null,
+      null,
+      11,
+      4,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "LAFC",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      15
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "Pumas UNAM",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      15
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Celtic",
+     "values": [
+      14,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Internacional",
+     "values": [
+      null,
+      null,
+      14,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Atlético Nacional",
+     "values": [
+      null,
+      null,
+      14,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Libertad",
+     "values": [
+      null,
+      null,
+      14,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Brest",
+     "values": [
+      13,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "Olympiacos",
+     "values": [
+      null,
+      13,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRN",
+     "name": "Esteghlal",
+     "values": [
+      null,
+      null,
+      null,
+      13,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UZB",
+     "name": "Paxtakor",
+     "values": [
+      null,
+      null,
+      null,
+      13,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "QAT",
+     "name": "Al-Gharafa",
+     "values": [
+      null,
+      null,
+      null,
+      7,
+      6,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KOR",
+     "name": "FC Seoul",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      13,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KOR",
+     "name": "Gangwon FC",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      13,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "Dinamo Zagreb",
+     "values": [
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Universitario",
+     "values": [
+      null,
+      null,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Fortaleza",
+     "values": [
+      null,
+      null,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KOR",
+     "name": "Ulsan HD",
+     "values": [
+      null,
+      null,
+      null,
+      3,
+      9,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "VfB Stuttgart",
+     "values": [
+      11,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Qarabağ",
+     "values": [
+      null,
+      11,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Pafos FC",
+     "values": [
+      null,
+      11,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Central Córdoba",
+     "values": [
+      null,
+      null,
+      11,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Cerro Porteño",
+     "values": [
+      null,
+      null,
+      11,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "QAT",
+     "name": "Al-Rayyan",
+     "values": [
+      null,
+      null,
+      null,
+      11,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRQ",
+     "name": "Al-Shorta",
+     "values": [
+      null,
+      null,
+      null,
+      6,
+      5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "QAT",
+     "name": "Al-Duhail",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      11,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "Monterrey",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      11
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Marseille",
+     "values": [
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Union SG",
+     "values": [
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Athletic Club",
+     "values": [
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Napoli",
+     "values": [
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "FC København",
+     "values": [
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Universidad de Chile",
+     "values": [
+      null,
+      null,
+      10,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "América",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "LA Galaxy",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Seattle Sounders",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "MEX",
+     "name": "Chivas",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "CRC",
+     "name": "Herediano",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Shakhtar Donetsk",
+     "values": [
+      9,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Bologna",
+     "values": [
+      9,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "CR Bélouizdad",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      9,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Crvena zvezda",
+     "values": [
+      8,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Sturm Graz",
+     "values": [
+      8,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Ajax",
+     "values": [
+      null,
+      8,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Independiente del Valle",
+     "values": [
+      null,
+      null,
+      8,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UAE",
+     "name": "Sharjah",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      8,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "Raja Casablanca",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      8,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "FC Cincinnati",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      8
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Sparta Praha",
+     "values": [
+      7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Eintracht Frankfurt",
+     "values": [
+      null,
+      7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Slavia Praha",
+     "values": [
+      null,
+      7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Bahia",
+     "values": [
+      null,
+      null,
+      7,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Nacional",
+     "values": [
+      null,
+      null,
+      7,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRN",
+     "name": "Persepolis",
+     "values": [
+      null,
+      null,
+      null,
+      7,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ZAM",
+     "name": "Power Dynamos",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      7,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "RB Leipzig",
+     "values": [
+      6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Girona",
+     "values": [
+      6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Red Bull Salzburg",
+     "values": [
+      6,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Atlético Bucaramanga",
+     "values": [
+      null,
+      null,
+      6,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Bolívar",
+     "values": [
+      null,
+      null,
+      6,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "San Antonio Bulo Bulo",
+     "values": [
+      null,
+      null,
+      6,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KOR",
+     "name": "Pohang Steelers",
+     "values": [
+      null,
+      null,
+      null,
+      6,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CHN",
+     "name": "Chengdu Rongcheng",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      6,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Petro de Luanda",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Columbus Crew",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Villarreal",
+     "values": [
+      null,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Kairat",
+     "values": [
+      null,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Alianza Lima",
+     "values": [
+      null,
+      null,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Colo-Colo",
+     "values": [
+      null,
+      null,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Olimpia",
+     "values": [
+      null,
+      null,
+      5,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "Tout Puissant Mazembe",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Sagrada Esperança",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "FC St. Eloi Lupopo",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      null
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Simba SC",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      5,
+      null
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "Slovan Bratislava",
+     "values": [
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Young Boys",
+     "values": [
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Barcelona SC",
+     "values": [
+      null,
+      null,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Talleres de Córdoba",
+     "values": [
+      null,
+      null,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sporting Cristal",
+     "values": [
+      null,
+      null,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UZB",
+     "name": "Nasaf",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      4,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CRC",
+     "name": "Alajuelense",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "AS Maniema Union",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "JS Kabylie",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      null
+     ]
+    },
+    {
+     "code": "JAM",
+     "name": "Cavalier",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Colorado Rapids",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "CRC",
+     "name": "Saprissa",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "CAN",
+     "name": "Cavalry FC",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "NCA",
+     "name": "Real Estelí",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "UAE",
+     "name": "Al-Ain",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MLI",
+     "name": "Djoliba Athlétic Club",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Carabobo",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AUS",
+     "name": "Central Coast Mariners",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CIV",
+     "name": "Stade d'Abidjan",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NGA",
+     "name": "Rivers United",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "USA",
+     "name": "Real Salt Lake",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "DOM",
+     "name": "Cibao FC",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "HON",
+     "name": "Motagua",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1
+     ]
+    }
+   ],
+   "verify": [
+    "FIFA has not published the 2029 method: this is the 2025 one (each confederation's top cup over four seasons, from the group stage; 3 a win, 1 a draw, 3 a round reached after it; UEFA its coefficient on the Champions League only: 2, 1, 4 for the league phase, 5 for the round of 16, 1 a round after)",
+    "the tiebreak (best single season, then the latest) is an assumption: FIFA's 2025 documents don't give one",
+    "the seasons before the career were counted from Wikipedia's results (2026-12-09)"
+   ]
   }
  ],
  "competitions": [

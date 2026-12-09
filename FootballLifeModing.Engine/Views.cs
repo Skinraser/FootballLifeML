@@ -341,8 +341,17 @@ public sealed record SeasonRow(string Season, string Club, string Competition, i
 
 /// <param name="Reputation">How big a manager you are, 0-100, on the same scale as a club's.</param>
 /// <param name="Within">Whether the job is within your reach, so you may apply for it.</param>
+/// <param name="Verdict">Your assistant's read of an application made today: "yes", "close" or "no".</param>
+/// <param name="Read">That read in a sentence, with what would tip a close call.</param>
+/// <param name="Factors">What the club weighs, one line each, as your assistant sees it.</param>
+/// <param name="Decides">The day they would answer an application made today.</param>
+/// <param name="TurnedDownUntil">Set while a club that turned you down will not read you again.</param>
 public sealed record VacancyView(long ClubId, string Club, string? Competition, string? Nation, string Reason,
-                                 string Closes, int Reputation, bool Within, bool Talking, string Kind = "club");
+                                 string Closes, int Reputation, bool Within, bool Talking, string Kind = "club",
+                                 string Confederation = "",
+                                 string Verdict = "no", string? Read = null,
+                                 IReadOnlyList<CareerGame.JobFactor>? Factors = null,
+                                 string? Decides = null, string? TurnedDownUntil = null);
 
 /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
 /// <param name="By">The day they answer, for an application; the day it is off the table, for an offer.</param>

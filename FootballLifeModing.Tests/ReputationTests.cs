@@ -48,7 +48,7 @@ public class ReputationTests
             using var _d = db;
             var game = new CareerGame(db, structures);
             game.Start("Manager", club, seed: seed);
-            SharedPhaseTests.PlayOut(game, club);
+            SharedPhaseTests.PlayOut(game, club, keepTheJob: db);
             // the season's own move, not the sacking that may have followed it
             return (int)db.Connection.ExecuteScalar<long>(
                 "SELECT delta FROM career_reputation WHERE tag = 'season'");

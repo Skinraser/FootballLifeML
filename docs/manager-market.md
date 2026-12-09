@@ -34,28 +34,50 @@ screen says so, and says what widens it, rather than letting you apply.
 ## Jobs falling open
 
 On the first of each month every league of the world is looked at. A club that has played at least
-six matches and sits **four or more places below** where its own squad says it should be is in
-trouble, and the further behind it is the likelier it is to part with its manager — four places
-behind is a bad run, ten is a crisis. The expected finishing order comes from the strengths the
+six matches is judged on how far it sits **below where its own squad says it should be**, and it
+parts with its manager once that is more than its board will stand. Nothing is rolled: each board
+has a **patience** of its own, five to eight places, fixed for that club in that career like a
+player's temperament (`ClubPatience`, `CareerGame.Patience.cs`). A manager who came in within the
+last 90 days is not judged yet — `career_manager_change` keeps the day each club last had a new
+one, you or the somebody unnamed who filled a job — so a club does not reopen the job it filled
+last month on its predecessor's results. The expected finishing order comes from the strengths the
 season already stored, not from reading every squad again: this runs over hundreds of leagues every
 month, and loading those squads would cost a season minutes.
 
-At most 60 jobs are open at once. A vacancy stays open for 28 days, after which the club has
-appointed somebody and it is gone.
+At most 60 jobs are open at once. When more clubs are in crisis than that, the deepest crises open
+first; among equally deep ones the order is spread over the world by a fixed mix of the club's id,
+so the European leagues, whose ids come first, do not take every place. A vacancy stays open for
+28 days, after which the club has appointed somebody and it is gone.
 
 Your own club is never put on the market under you. It becomes a vacancy the moment you leave it,
 whether you resigned, were sacked, or walked out for somebody else.
 
 ## Asking, and being asked
 
+A club decides on **your case against its bar**, never on a roll (`CareerGame.JobCase.cs`):
+
+- **Your case** is your reputation moved by what a board can read about you: your side's place
+  against where its squad should be and your board's mood (form, ±8); trophies in the last three
+  seasons and whether your name is rising (record, −4 to +10); a job more than 15 above the biggest
+  you have held (experience, down to −8); and a long spell out of work or a sacking in the last two
+  years (availability, down to −12).
+- **Its bar** is the job's size: 3 above it the day the job opens, falling to 5 below by the day it
+  closes — a club still looking in its last week takes a chance it would not on the first day.
+- **Its own taste**, a few points either way, is fixed for that club in that career and never shown.
+
 - **Applying** (`career_job_offer.kind = 'application'`) puts your name in. The club answers within
-  a week. Whether it says yes turns mostly on the gap between you and the job, helped a little by a
-  board that is pleased with you and hurt a little by being out of work. A yes turns the row into an
-  offer; a no closes it.
-- **Being approached** (`kind = 'approach'`) is a club asking you first, up to three quarters of
-  your reach above you — so a club bigger than your own number will gamble on a manager on the way
-  up. One club at a time: nobody talks to a manager who is already talking. A manager out of work
-  is approached far more often than one in a job — being available is most of it.
+  a week, or the day before the job closes if that is sooner, and offers you the job if your case
+  and its taste reach its bar that day. A yes turns the row into an offer; a no closes it, and that
+  club will not read another application from you for 21 days.
+- **The Jobs screen** reads the same case: *They'll have you* and *Not yet* are always right, and
+  only a *Close call* can go either way, because the board's taste is the one thing your assistant
+  cannot see. A close call against you names the day from which applying would tip it, if one comes
+  before the job closes. Each factor is listed as your assistant would put it.
+- **Being approached** (`kind = 'approach'`) is a club asking you first, checked each Monday among
+  the jobs up to three quarters of your reach above you. A club asks only when you clear its bar by
+  a clear margin — 6 when you are in a job it would have to prise you out of, 2 when you are free —
+  and once per opening; the biggest such job asks first. One club at a time: nobody talks to a
+  manager who is already talking.
 - An offer sits on the table for 14 days. The career **stops** on the day one arrives, the way it
   stops for a contract running out, so it is never missed in the middle of a long simulation.
 
@@ -98,8 +120,10 @@ While you are between jobs:
   transfer market like any other, and nobody bids for "your" players, because you have none.
 
 The board sacks you when its confidence has fallen below the warning mark, your season has had at
-least eight matches to say something, and the dice fall against you — the lower the confidence, the
-likelier each Monday is.
+least eight matches to say something, and how far below the mark it has fallen — a turned crowd
+counted in — passes what that board will stand: 8 to 14 points, fixed per club like a club's
+patience with its other managers (`BoardPatience`). It is checked each Monday, and nothing is
+rolled: the same season ends the same way.
 
 **Unless you have lifted them.** A manager who took the club over part-way through a season is
 judged against the season he walked into, not against the number the board named in August for a
@@ -131,9 +155,57 @@ goes on naming the club, and nothing in the league engine has to learn that a ca
 league. A manager with no club and a country simply manages the country.
 
 A country is a job on the same market, with the same reach rule. Its standing is where its ranking
-points place it among the countries of the world. One falls open when it has lost two or more of
-its last five to sides the ranking had it beating — which is also what the association judges you
-on, after five matches of your own.
+points place it among the countries of the world. ### A country's board
+
+A country is judged on **its campaigns**, not its defeats, and like a club it is told beforehand
+what is expected (`CareerGame.NationBoard`, kept in `career_nation_ask`; the **Association**
+screen under Career, there while you manage a country). Each campaign — a qualifying campaign, a
+finals tournament, a Nations League — gets its association's ask **30 days before its first
+match**, for every country in it, from where the ranking puts that country in the field that day.
+A country entered later (a qualifier, a side entered in a later round) is asked the day it is
+entered. The ask is written down and not worked out again; friendlies count for nothing.
+
+| Campaign | What is asked | What a miss costs, in disappointments |
+|---|---|---|
+| **Qualifying** | *Qualify* when the seed is within the places the file sends to the finals (`FinalsPlacesCount`: a range of group places times the groups, capped by the best/worst it names, plus a winner per tie); *a bonus* otherwise | `2 × (places − seed + 1) / places`: 2 for the top seed, next to nothing for the last place; an outsider going through earns 0.5 back |
+| **A finals** | The round its seed reaches along the winner's path (each stage's file size): the top seed to win it, the 2nd the final, 3rd–4th the semis… the rest *do yourselves justice* in the first stage | How far below its seed it finished, against the field, weighed by how favoured it was: a top seed out in the groups of 24 is 2; going further earns up to 1 back |
+| **Nations League** | Its group place, from its rank in its league (the pots): the strongest of a league to win their groups, the next second… | The same against the group size, at a third of the weight: a top seed bottom of its group is about 0.8 |
+
+**What is at stake.** Each ask keeps the ways of falling short and what each would cost, by the
+same measure it will be judged by — *missing out* for a qualifier; *going out in the first stage*
+and *going out one round short* for a finals (the top seed: *losing the final*); *finishing
+bottom* and *one place lower* in a Nations League. Your screen and the message read them against
+you as things stand that day (`StakesFor`): the cost plus what is already held against you, against
+your association's patience — *would cost you the job* (reaches it), *would leave your job hanging
+by a thread* (confidence below 25), *would be held against you*, or *would hardly be held against
+you*; an ask with nothing to fall short of says nobody would hold it against you. The ask is
+written once; the stakes are a reading of you, so a good campaign before it buys you room and a
+bad one takes it away.
+
+*Going through* means being entered in the finals the campaign is for (`Qualified` reads the
+entries, so the Euro's best-eight runners-up count and its play-off four do not), at a stage its
+qualifiers go to — not another qualifying competition, and not a play-off of the finals. Qualifying
+campaigns are named for the finals they are for ("FIFA World Cup 2030 qualifying"). Oceania's
+campaigns are not asked or judged. A campaign under way when a save first runs this code has no
+ask, and is not judged.
+
+When a campaign is over, every ask is closed: met or missed, and its disappointments. The
+association adds up those of the campaigns played under its manager, each fading by half a year
+on — that is its **confidence**, on the club board's scale: 60 with nothing held against him,
+`60 − 50 × held / patience`, down to 10 the day the total reaches its patience (1.25, 1.5 or
+1.75, fixed per country, `NationPatience`), which is the day it changes him. A campaign that ended
+before the manager came is not held against him. You are judged the same way: told the ask when it
+is made, told the verdict when the campaign is over, and the sacking names the campaign that did it.
+
+Replayed over a real career (three and a half years, 212 countries), the top seeds out in their
+groups — Morocco at AFCON, Iran and Australia at the Asian Cup — and Spain missing the Euro as
+third seed cost their managers the job; a semi-final as favourite (England, France at the Euro) or
+a quarter-final as third seed (the Netherlands) did not.
+
+**Nobody is sacked during a final tournament.** While a country is playing in a World Cup or a
+continental championship — from the tournament's first day to its last, if it has a match inside
+it (`InATournament`) — neither you nor the somebody unnamed at any other country can lose the job.
+The association waits, and judges the tournament on the first Monday after it.
 
 What you do with a country counts toward your reputation, at half the weight of a club season:
 each campaign is written up the day it ends, and an association sacking costs 3 where a club's

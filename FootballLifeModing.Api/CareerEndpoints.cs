@@ -298,6 +298,7 @@ static class CareerEndpoints
 
         // the country you manage, if you manage one: where it stands, its squad and its matches
         g.MapGet("/country", (World w) => Get(w, c => c.Country()));
+        g.MapGet("/country/board", (World w) => Get(w, c => c.NationBoard()));
         g.MapPut("/country/squad", (World w, SquadPickRequest r) => Run(w, c => new { picked = c.PickNationalSquad(r.Players) }));
         g.MapPost("/country/matches/{id:long}/simulate", (World w, long id) => Run(w, c => new { message = c.SimulateInternational(id) }));
         g.MapPost("/country/matches/{id:long}/result", (World w, long id, ResultRequest r) =>

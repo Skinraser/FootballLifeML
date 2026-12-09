@@ -148,11 +148,46 @@ public sealed partial class CareerGame
             seats[at] = (seats[at].Seat, (new PlaceSource { Kind = SourceKinds.Playoff, Playoff = po.Id }, null, null,
                          $"the {po.Id} play-off, for the last place off the table"));
         }
+        // A club holds one place among the competitions played at the same time, but one of
+        // another part of the year is open to it: Liga MX's six in the spring's Champions Cup play
+        // the summer's Leagues Cup as well, which takes all eighteen. So what a seat counts as
+        // taken is what came in from outside, and the clubs placed so far in its own competition
+        // and the ones it overlaps; afterwards every club placed counts, for those who read it.
+        var outside = x.Taken.ToHashSet();
+        var placed = new Dictionary<string, HashSet<long>>();
+        var spans = new Dictionary<string, (DateOnly First, DateOnly Last)?>();
+        (DateOnly First, DateOnly Last)? SpanOf(CompetitionDef c) =>
+            spans.TryGetValue(c.Id, out var s) ? s : spans[c.Id] = EditionSpan(c, x.Edition);
+        var defs = seats.Select(s => s.Seat.Competition).DistinctBy(c => c.Id).ToDictionary(c => c.Id);
+        void TakenFor(CompetitionDef c)
+        {
+            x.Taken.Clear();
+            x.Taken.UnionWith(outside);
+            foreach (var (id, clubs) in placed)
+                if (id == c.Id || Overlap(SpanOf(defs[id]), SpanOf(c))) x.Taken.UnionWith(clubs);
+        }
+        void Placed(CompetitionDef c, long club) =>
+            (placed.TryGetValue(c.Id, out var set) ? set : placed[c.Id] = []).Add(club);
+        try
+        {
+            SettleSeats();
+        }
+        finally
+        {
+            x.Taken.Clear();
+            x.Taken.UnionWith(outside);
+            foreach (var clubs in placed.Values) x.Taken.UnionWith(clubs);
+        }
+        return list;
+
+        void SettleSeats()
+        {
         foreach (var (seat, rule) in seats)
         {
+            TakenFor(seat.Competition);
             if (x.Keep?.GetValueOrDefault((seat.Competition.Id, seat.Slot, seat.N)) is { } kept)
             {
-                if (kept.ClubId is { } k) x.Taken.Add(k);
+                if (kept.ClubId is { } k) Placed(seat.Competition, k);
                 list.Add(kept);
                 continue;
             }
@@ -173,11 +208,11 @@ public sealed partial class CareerGame
                 else if (PassDown(x, source, seat.N) is { Club: { } c3 } down)
                     (club, how) = (c3, $"{down.How}, as the {how} is {why}");
             }
-            if (club is { } taken) x.Taken.Add(taken);
+            if (club is { } taken) Placed(seat.Competition, taken);
             list.Add(new SettledPlace(seat.Competition.Id, seat.Slot, seat.N, seat.Stage, club,
                 note != null ? $"{Capital(how)} ({note})" : Capital(how)));
         }
-        return list;
+        }
     }
 
     /// <summary>

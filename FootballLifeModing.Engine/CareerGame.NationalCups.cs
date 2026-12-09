@@ -85,16 +85,25 @@ public sealed partial class CareerGame
     /// </summary>
     internal void BeginNationalEdition(BodyStructure body, CompetitionDef competition, int edition)
     {
+        var rows = PlannedField(body, competition, edition);
+        if (rows.Count == 0) return;
+        _conn.Execute("""
+            INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@edition, @competition, @stage, @club)
+            """, rows.Select(x => new { edition, competition = competition.Id, stage = x.Stage, club = x.Club }));
+    }
+
+    /// <summary>
+    /// Who an edition will start with, and at which stage, by the rules <see cref="BeginNationalEdition"/>
+    /// enters them by — worked out without entering anyone, so an association can say what it
+    /// expects of its country before the campaign begins (CareerGame.NationBoard). Countries that
+    /// qualifying will send in later are not in it: they are entered when they get there.
+    /// </summary>
+    internal List<(string Stage, long Club)> PlannedField(BodyStructure body, CompetitionDef competition, int edition)
+    {
         // a competition played in tiers keeps them from edition to edition, so what happened last
         // time decides who is in which league this time
         if (competition.Tiers && TiersFromLastEdition(body, competition, edition) is { Count: > 0 } kept)
-        {
-            var placed = kept.SelectMany(t => t.Value.Select(club => (Stage: t.Key, Club: club))).ToList();
-            _conn.Execute("""
-                INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@edition, @competition, @stage, @club)
-                """, WithByes(body, competition, placed).Select(x => new { edition, competition = competition.Id, stage = x.Stage, club = x.Club }));
-            return;
-        }
+            return WithByes(body, competition, kept.SelectMany(t => t.Value.Select(club => (Stage: t.Key, Club: club))).ToList());
         var codes = _conn.Rows<(long Club, string Code)>("""
             SELECT c.id, n.code FROM club c JOIN nation n ON n.id = c.nation_id
             WHERE c.kind = @kind AND n.code IS NOT NULL
@@ -150,10 +159,7 @@ public sealed partial class CareerGame
                 taken.Add(team);
                 rows.Add((extra.Stage, team));
             }
-        if (rows.Count == 0) return;
-        _conn.Execute("""
-            INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@edition, @competition, @stage, @club)
-            """, WithByes(body, competition, rows).Select(x => new { edition, competition = competition.Id, stage = x.Stage, club = x.Club }));
+        return rows.Count == 0 ? rows : WithByes(body, competition, rows);
     }
 
     /// <summary>

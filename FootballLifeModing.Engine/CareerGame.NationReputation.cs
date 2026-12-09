@@ -95,36 +95,13 @@ public sealed partial class CareerGame
     CampaignWorth WeighCampaign(Row c, long team, BodyStructure body, CompetitionDef competition, int edition,
                                 List<(long Home, long Away, string Stage, long? HomeGoals, string Date)> matches)
     {
-        var order = competition.Stages.Select((s, i) => (s.Id, i)).ToDictionary(x => x.Id, x => x.i, StringComparer.Ordinal);
-        var played = matches.SelectMany(m => new[] { (Team: m.Home, m.Stage), (Team: m.Away, m.Stage) })
-            .Where(x => order.ContainsKey(x.Stage)).ToList();
         // a competition in tiers (a Nations League) is weighed within the league you were in:
         // topping League C is not the same as reaching the finals of League A
-        var field = played.Select(x => x.Team).ToHashSet();
-        if (competition.Tiers && played.Where(x => x.Team == team).Select(x => order[x.Stage]).DefaultIfEmpty(-1).Min() is var tier and >= 0)
-            field = played.Where(x => order[x.Stage] == tier).Select(x => x.Team).ToHashSet();
-        var winner = _conn.ExecuteScalar<long?>(
-            "SELECT club_id FROM career_cont_won WHERE competition = @id AND edition = @edition AND club_id IN @field",
-            new { id = competition.Id, edition, field });
-
-        // how far each country got: the furthest stage it played, then whether it won, then its
-        // place in that stage's group where the stage was played in groups
-        var furthest = field.ToDictionary(t => t, t => played.Where(x => x.Team == t).Select(x => order[x.Stage]).Max());
-        var positions = new Dictionary<long, int>();
-        foreach (var stage in furthest.Values.Distinct())
-            foreach (var row in ContinentalStandings(edition, competition.Id, competition.Stages[stage].Id).Where(r => field.Contains(r.ClubId)))
-                positions[row.ClubId] = row.Position;
-        (int Stage, int Won, int Place) Key(long t) => (furthest[t], t == winner ? 1 : 0, -positions.GetValueOrDefault(t, 0));
-        var mine = Key(team);
-        var better = field.Count(t => t != team && Key(t).CompareTo(mine) > 0);
-        var level = field.Count(t => t != team && Key(t).CompareTo(mine) == 0);
+        var f = FieldOf(competition, edition, matches, competition.Tiers ? team : null);
+        var (field, furthest, positions, winner) = (f.Teams, f.Furthest, f.Positions, f.Winner);
         var n = field.Count;
-        var achieved = Math.Clamp(1 + better + level / 2, 1, Math.Max(1, n));
-
-        // seeded by the ranking: where your country stood among this field going in
-        var points = _conn.Rows<(long Club, double Points)>("SELECT club_id, points FROM career_nation_rating WHERE club_id IN @field", new { field })
-            .ToDictionary(x => x.Club, x => x.Points);
-        var seed = 1 + field.Count(t => t != team && points.GetValueOrDefault(t) > points.GetValueOrDefault(team));
+        var achieved = f.Achieved(team);
+        var seed = f.Seed(team);
 
         var ladder = field.Select(NationReputationOf).OrderByDescending(x => x).ToList();
         var anchor = ladder.Count == 0 ? NationReputationOf(team) : ladder[Math.Clamp(achieved - 1, 0, ladder.Count - 1)];
@@ -134,7 +111,7 @@ public sealed partial class CareerGame
         if (team == winner) parts.Add($"you won it, seeded {Ordinal(seed)} of {n}");
         else parts.Add($"you went out in the {stageName}, about {Ordinal(achieved)} of {n} as seeded {Ordinal(seed)}");
         parts.Add($"countries of about {anchor} get that far");
-        if (qualifying) parts.Add(Qualified(competition, furthest[team], positions.GetValueOrDefault(team, 0), team, edition)
+        if (qualifying) parts.Add(Qualified(body, competition, edition, team)
             ? "you qualified" : "you did not qualify");
 
         // outrunning the ranking is worth something, as beating the board's target is for a club
@@ -167,23 +144,192 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// Whether your country came through a qualifying campaign: its place in its last stage, or
-    /// the tie it won there, is one the stage sends on to another competition's finals.
+    /// The countries of one campaign and how far each got: the furthest stage it played, whether it
+    /// won, its place in that stage's group; and where the ranking seeded each going in.
     /// </summary>
-    bool Qualified(CompetitionDef competition, int stage, int position, long team, int edition)
+    internal sealed record CampaignField(HashSet<long> Teams, Dictionary<long, int> Furthest, Dictionary<long, int> Positions,
+                                         long? Winner, Dictionary<long, double> Points)
+    {
+        (int Stage, int Won, int Place) Key(long t) => (Furthest[t], t == Winner ? 1 : 0, -Positions.GetValueOrDefault(t, 0));
+
+        /// <summary>Where a country finished among the field, 1 the winner; level countries share the middle of their places.</summary>
+        public int Achieved(long team)
+        {
+            var mine = Key(team);
+            var better = Teams.Count(t => t != team && Key(t).CompareTo(mine) > 0);
+            var level = Teams.Count(t => t != team && Key(t).CompareTo(mine) == 0);
+            return Math.Clamp(1 + better + level / 2, 1, Math.Max(1, Teams.Count));
+        }
+
+        /// <summary>Where the ranking put a country among the field going in, 1 the best.</summary>
+        public int Seed(long team) => 1 + Teams.Count(t => t != team && Points.GetValueOrDefault(t) > Points.GetValueOrDefault(team));
+    }
+
+    /// <summary>
+    /// The field of a campaign. <paramref name="tierOf"/> narrows a competition in tiers to the
+    /// tier that country played in.
+    /// </summary>
+    CampaignField FieldOf(CompetitionDef competition, int edition,
+                          List<(long Home, long Away, string Stage, long? HomeGoals, string Date)> matches, long? tierOf = null)
+    {
+        var order = competition.Stages.Select((s, i) => (s.Id, i)).ToDictionary(x => x.Id, x => x.i, StringComparer.Ordinal);
+        var played = matches.SelectMany(m => new[] { (Team: m.Home, m.Stage), (Team: m.Away, m.Stage) })
+            .Where(x => order.ContainsKey(x.Stage)).ToList();
+        var field = played.Select(x => x.Team).ToHashSet();
+        if (tierOf is { } who && played.Where(x => x.Team == who).Select(x => order[x.Stage]).DefaultIfEmpty(-1).Min() is var tier and >= 0)
+            field = played.Where(x => order[x.Stage] == tier).Select(x => x.Team).ToHashSet();
+        var winner = _conn.ExecuteScalar<long?>(
+            "SELECT club_id FROM career_cont_won WHERE competition = @id AND edition = @edition AND club_id IN @field",
+            new { id = competition.Id, edition, field });
+        var furthest = field.ToDictionary(t => t, t => played.Where(x => x.Team == t).Select(x => order[x.Stage]).Max());
+        var positions = new Dictionary<long, int>();
+        foreach (var stage in furthest.Values.Distinct())
+            foreach (var row in ContinentalStandings(edition, competition.Id, competition.Stages[stage].Id).Where(r => field.Contains(r.ClubId)))
+                positions[row.ClubId] = row.Position;
+        var points = _conn.Rows<(long Club, double Points)>("SELECT club_id, points FROM career_nation_rating WHERE club_id IN @field", new { field })
+            .ToDictionary(x => x.Club, x => x.Points);
+        return new CampaignField(field, furthest, positions, winner, points);
+    }
+
+    // ---- what an association makes of a campaign (its objectives are CareerGame.NationBoard) ----
+
+    /// <summary>
+    /// How sure a country was to do well, by where the ranking put it among <paramref name="of"/>:
+    /// 2 for the top seed, falling evenly to next to nothing for the last of them.
+    /// </summary>
+    static double Favoured(int seed, int of) => 2.0 * Math.Max(0, of - seed + 1) / Math.Max(1, of);
+
+    /// <summary>
+    /// A qualifying campaign, to an association: a country the ranking had among the ones going
+    /// through that did not go has failed, by as much as it was sure to go — two disappointments
+    /// for the top seed, next to nothing for the last of the places, which was a coin toss — and an
+    /// outsider that did go through has earned some credit.
+    /// </summary>
+    internal static (double Points, string Line) QualifyingVerdict(int seed, int places, bool qualified, string name)
+    {
+        var expected = seed <= places;
+        if (!qualified && expected)
+            return (Favoured(seed, places),
+                    $"failed to qualify from {name}, seeded {Ordinal(seed)} with {places} going through");
+        if (qualified && !expected)
+            return (-0.5, $"qualified from {name} against the odds, seeded {Ordinal(seed)} with {places} going through");
+        return (0, qualified ? $"qualified from {name} as expected" : $"did not qualify from {name}, as the ranking said");
+    }
+
+    /// <summary>
+    /// A finals tournament, to an association: how far below its seeding the country went out,
+    /// against the size of the field, weighed by how much was expected of it — a top seed out in
+    /// the groups is two disappointments, a middling side out a little early a fraction of one —
+    /// and going further than seeded earns some credit back.
+    /// </summary>
+    internal static (double Points, string Line) FinalsVerdict(int seed, int achieved, int field, bool won, string stage, string name)
+    {
+        var short_ = (achieved - seed) / (double)Math.Max(2, field);
+        var points = short_ > 0
+            ? Math.Min(2.0, short_ * 1.5 * Favoured(seed, field))
+            : Math.Max(-1.0, short_ * 3.0);
+        var line = won ? $"won {name}, seeded {Ordinal(seed)} of {field}"
+                       : $"went out of {name} in the {stage}, seeded {Ordinal(seed)} of {field}";
+        return (points, line);
+    }
+
+    /// <summary>
+    /// Whether a country came through a qualifying campaign: it has been entered in the finals the
+    /// campaign is for, at one of the stages its qualifiers go to (<see cref="FinalsPlaces"/>).
+    /// Read off the entries rather than off its place in the table, because a place may be shared
+    /// out by more than position — the Euro's eight best runners-up go through and its four worst
+    /// go to the play-offs. Going on to another qualifying competition (the Asian Cup's qualifiers
+    /// out of a World Cup group, the Euro play-offs) is not qualifying, and nor is a play-off stage
+    /// of the finals themselves, which still has to be won.
+    /// </summary>
+    bool Qualified(BodyStructure body, CompetitionDef competition, int edition, long team)
+    {
+        if (FinalsFor(body, competition) is not { } fin) return false;
+        var places = FinalsPlaces(body, competition).Select(BareStage).ToList();
+        if (places.Count == 0) return false;
+        // the finals edition this campaign fills: the first one played from its own year on
+        var into = Enumerable.Range(edition, 5).FirstOrDefault(e => Cycle.Plays(fin.Competition, e), edition);
+        return _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM career_cont_entry WHERE competition = @competition AND edition = @into
+              AND stage IN @places AND club_id = @team
+            """, new { competition = fin.Competition.Id, into, places, team }) > 0;
+    }
+
+    static string BareStage(string to) => to.Contains('/') ? to[(to.IndexOf('/') + 1)..] : to;
+
+    /// <summary>
+    /// How many countries a qualifying campaign sends to its finals, by its own file: a range of
+    /// group places times the groups (no more than the best or worst it names), and a tie's winner
+    /// for each tie of a knockout stage. Known before a ball is kicked, which is what lets an
+    /// association say beforehand whether it expects its country to go through.
+    /// </summary>
+    internal int FinalsPlacesCount(BodyStructure body, CompetitionDef competition)
+    {
+        var places = FinalsPlaces(body, competition);
+        var count = 0;
+        foreach (var stage in competition.Stages)
+            foreach (var flow in stage.Out.Where(f => places.Contains(f.To)))
+            {
+                if (flow.Who == "places" && flow.Places.Count > 0)
+                {
+                    var n = (flow.Places[^1] - flow.Places[0] + 1) * Math.Max(1, stage.Groups ?? 1);
+                    count += (flow.Best ?? flow.Worst) is { } cap ? Math.Min(n, cap) : n;
+                }
+                else if (flow.Who == "winners") count += Math.Max(1, (stage.Clubs ?? 2) / 2);
+            }
+        return count;
+    }
+
+    /// <summary>The finals a qualifying campaign is for: the competition, not itself qualifying, that its latest stage feeds.</summary>
+    (BodyStructure Body, CompetitionDef Competition)? FinalsFor(BodyStructure body, CompetitionDef competition)
     {
         var own = competition.Stages.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
-        var def = competition.Stages[stage];
-        foreach (var flow in def.Out.Where(f => f.To.Length > 0 && !own.Contains(f.To)))
+        return competition.Stages
+            .Select(st => st.Out.Where(f => f.To.Length > 0 && !own.Contains(f.To))
+                .Select(f => OwnerOfStage(body, f.To)).Where(o => o is { } x && !IsQualifying(x.Competition)).ToList())
+            .LastOrDefault(x => x.Count > 0)?.First();
+    }
+
+    /// <summary>
+    /// The stages a qualifying competition sends its qualifiers to, as its flows name them. The
+    /// finals it is for are the competition — not itself a qualifying one — that its latest stage
+    /// sends teams to: the World Cup for a World Cup qualifying campaign, though an early round of
+    /// it also feeds the Asian Cup. Of that competition's stages, the ones a play-off leads into
+    /// are the places; a stage whose winners go on to one of those is the play-off, not a place.
+    /// </summary>
+    internal HashSet<string> FinalsPlaces(BodyStructure body, CompetitionDef competition)
+    {
+        var own = competition.Stages.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
+        if (FinalsFor(body, competition) is not { } fin) return [];
+        var targets = competition.Stages.SelectMany(st => st.Out).Where(f => f.To.Length > 0 && !own.Contains(f.To))
+            .Where(f => OwnerOfStage(body, f.To) is { } o && o.Competition.Id == fin.Competition.Id && o.Body.Id == fin.Body.Id)
+            .Select(f => f.To).ToHashSet(StringComparer.Ordinal);
+        string Bare(string to) => to.Contains('/') ? to[(to.IndexOf('/') + 1)..] : to;
+        var direct = targets.Select(Bare).ToHashSet(StringComparer.Ordinal);
+        bool PlayOff(string stage)
         {
-            if (flow.Who == "places" && position > 0 && flow.Places.Count > 0
-                && position >= flow.Places[0] && position <= flow.Places[^1]) return true;
-            if (flow.Who == "winners" && _conn.ExecuteScalar<long>("""
-                    SELECT count(*) FROM career_cont_match WHERE competition = @id AND edition = @edition AND stage = @stage
-                      AND winner_club_id = @team
-                    """, new { id = competition.Id, edition, stage = def.Id, team }) > 0) return true;
+            // follow the winners through the finals' own stages: a play-off ends where a direct place does
+            var seen = new HashSet<string>(StringComparer.Ordinal) { stage };
+            var at = stage;
+            while (fin.Competition.Stages.FirstOrDefault(x => x.Id == at)?.Out.FirstOrDefault(f => f.Who == "winners") is { } next
+                   && seen.Add(next.To))
+            {
+                if (direct.Contains(next.To)) return true;
+                at = next.To;
+            }
+            return false;
         }
-        return false;
+        return targets.Where(t => !PlayOff(Bare(t))).ToHashSet(StringComparer.Ordinal);
+    }
+
+    /// <summary>The national competition a flow's stage belongs to: "fifa/wc-gs" names its body, a bare id is the same body's.</summary>
+    (BodyStructure Body, CompetitionDef Competition)? OwnerOfStage(BodyStructure from, string to)
+    {
+        var body = to.Contains('/') ? to[..to.IndexOf('/')] : from.Id;
+        var stage = to.Contains('/') ? to[(to.IndexOf('/') + 1)..] : to;
+        foreach (var x in NationalCompetitions())
+            if (x.Body.Id == body && x.Competition.Stages.Any(st => st.Id == stage)) return x;
+        return null;
     }
 
     /// <summary>

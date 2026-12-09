@@ -80,7 +80,7 @@ const TINTS: Record<string, [string, string]> = {
           <div class="scroller" data-pad-list>
             @for (m of shown(); track m.id) {
               <button class="msg" [class.on]="m.id === selected()?.id" [class.unread]="!m.read" data-pad-row [attr.data-msg]="m.id"
-                      (keydown)="listKey($event)" (focus)="open(m)" (click)="act(m)">
+                      (keydown)="listKey($event)" (focus)="open(m)" (click)="pick(m)">
                 <i class="unread-bar"></i>
                 <span class="who" [style.background]="tint(m.kind)" [style.color]="ink(m.kind)">{{ initials(m.subject) }}</span>
                 <span class="body">
@@ -197,7 +197,7 @@ const TINTS: Record<string, [string, string]> = {
 export class InboxPage extends CareerPage {
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
-  protected override readonly hints = 'A Answer · Y Mark all read · X Continue · View Search · LT / RT Folder';
+  protected override readonly hints = 'A Open · Y Mark all read · X Continue · View Search · LT / RT Folder';
   protected override readonly tabs = FOLDERS.map(f => f.name);
   protected override readonly hasSecondary = true;
   protected override readonly hasThird = true;
@@ -268,6 +268,12 @@ export class InboxPage extends CareerPage {
     await this.api.read(m.id);
     this.messages.update(list => list.map(x => (x.id === m.id ? { ...x, read: true } : x)));
     await this.state.refresh();
+  }
+
+  /** A click (or A) on a row only opens the message; what it lets you do waits in the letter, focused. */
+  protected pick(m: Message) {
+    void this.open(m);
+    setTimeout(() => padFocus('.letter button', { take: true }));
   }
 
   protected label(m: Message) {

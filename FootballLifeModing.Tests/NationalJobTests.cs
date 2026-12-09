@@ -1,3 +1,4 @@
+using FootballLifeModing.Engine.Sim;
 using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Schema;
@@ -325,5 +326,141 @@ public class NationalJobTests
         game.Apply(mine);
         var talking = Assert.Single(game.Jobs().Talking);
         Assert.Equal("nation", talking.Job);
+    }
+
+    /// <summary>What an association holds against its manager: one campaign's verdict, after he came.</summary>
+    static void Verdict(WorldDb db, long team, double points, string date = "2026-07-12") => db.Connection.Execute("""
+        INSERT INTO career_nation_ask (team, tag, body, competition, edition, kind, name, seed, field, target, text, detail,
+                                             set_on, outcome, result_text, points, last_match, closed_on)
+        VALUES (@team, 'afc/test-cup:2026', 'afc', 'test-cup', 2026, 'finals', 'Test Cup 2026', 1, 16, 5, 'Win the Test Cup', '',
+                '2026-06-01', 'missed', 'went out of the Test Cup in the group stage, seeded 1st of 16', @points, @date, @date)
+        """, new { team, date, points });
+
+    [Fact]
+    public void Failing_to_qualify_as_a_favourite_is_a_failure_and_the_top_seeds_the_worst()
+    {
+        var top = CareerGame.QualifyingVerdict(seed: 1, places: 13, qualified: false, "WC qualifying").Points;
+        var lastFavourite = CareerGame.QualifyingVerdict(seed: 13, places: 13, qualified: false, "WC qualifying").Points;
+        // the top seed failing is two disappointments; the last of the places failing was a coin toss
+        Assert.Equal(2.0, top, 3);
+        Assert.True(lastFavourite < 0.25, $"the last favourite {lastFavourite:0.00}");
+        var middle = CareerGame.QualifyingVerdict(seed: 17, places: 24, qualified: false, "AFCON qualifying").Points;
+        Assert.InRange(middle, 0.5, 0.8);
+        // an outsider that does not go through has done what the ranking said, and one that does has earned credit
+        Assert.Equal(0, CareerGame.QualifyingVerdict(seed: 30, places: 13, qualified: false, "WC qualifying").Points);
+        Assert.True(CareerGame.QualifyingVerdict(seed: 30, places: 13, qualified: true, "WC qualifying").Points < 0);
+        Assert.Equal(0, CareerGame.QualifyingVerdict(seed: 2, places: 13, qualified: true, "WC qualifying").Points);
+    }
+
+    [Fact]
+    public void A_tournament_is_judged_by_how_far_below_its_seeding_a_country_went_out()
+    {
+        var topSeedOutEarly = CareerGame.FinalsVerdict(seed: 1, achieved: 20, field: 24, won: false, "group stage", "AFCON").Points;
+        var aFewPlacesShort = CareerGame.FinalsVerdict(seed: 10, achieved: 12, field: 24, won: false, "round of 16", "AFCON").Points;
+        var wonAsOutsider = CareerGame.FinalsVerdict(seed: 6, achieved: 1, field: 24, won: true, "final", "AFCON").Points;
+        Assert.True(topSeedOutEarly >= 1.75, $"a top seed out in the groups is {topSeedOutEarly:0.00}");
+        // a mid-table seed out in the groups is a disappointment, but not one that costs a job on its own
+        var midOutEarly = CareerGame.FinalsVerdict(seed: 24, achieved: 40, field: 48, won: false, "group stage", "World Cup").Points;
+        Assert.InRange(midOutEarly, 0.2, 0.8);
+        Assert.InRange(aFewPlacesShort, 0.01, 0.5);
+        Assert.True(wonAsOutsider < 0);
+    }
+
+    [Fact]
+    public void One_failed_campaign_as_a_favourite_costs_the_job_and_a_middling_one_does_not()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, _) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        Verdict(db, mine, 0.4);
+        Assert.False(game.NationSackCheck(new DateOnly(2026, 7, 20)));
+        Assert.NotNull(game.Jobs().Country);
+        db.Connection.Execute("UPDATE career_nation_ask SET points = 2.0");
+        Assert.True(game.NationSackCheck(new DateOnly(2026, 7, 20)));
+        Assert.Null(game.Jobs().Country);
+    }
+
+    [Fact]
+    public void A_campaign_that_ended_before_you_came_is_not_held_against_you()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, _) = Teams(db);
+        Verdict(db, mine, 2.0, date: "2026-06-20");
+        game.AcceptJob(OfferTheCountry(db, mine));
+        Assert.False(game.NationSackCheck(new DateOnly(2026, 7, 20)));
+    }
+
+    [Fact]
+    public void Nobody_is_sacked_while_the_country_is_playing_a_final_tournament()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, other) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        Verdict(db, mine, 2.0);
+        // a tournament from 15 to 31 July, with a match of your country's in it
+        var structures = tmp.Sub("structures");
+        File.WriteAllText(Path.Combine(structures, "calendar.json"), """
+            { "tournaments": [ { "id": "test-cup", "name": "Test Cup", "from": "2026-07-15", "to": "2026-07-31" } ] }
+            """);
+        db.Connection.Execute("""
+            INSERT INTO career_cont_match (edition, competition, stage, date, home_club_id, away_club_id)
+            VALUES (2026, 'test-cup', 'gs', '2026-07-22', @mine, @other)
+            """, new { mine, other });
+        var during = new CareerGame(db, structures);
+
+        Assert.True(during.InATournament(mine, new DateOnly(2026, 7, 20)));
+        Assert.False(during.NationSackCheck(new DateOnly(2026, 7, 20)));
+        Assert.NotNull(during.Jobs().Country);
+        // and a country not in it is not protected by it
+        Assert.False(during.InATournament(other + 1000, new DateOnly(2026, 7, 20)));
+        // once it is over, the association judges what it saw
+        Assert.False(during.InATournament(mine, new DateOnly(2026, 8, 3)));
+        Assert.True(during.NationSackCheck(new DateOnly(2026, 8, 3)));
+    }
+
+    [Fact]
+    public void A_nations_league_group_is_judged_from_the_place_asked_for_and_costs_less_than_a_tournament()
+    {
+        var topSeedLast = CareerGame.NationsLeagueVerdict(asked: 1, place: 4, group: 4, "Nations League").Points;
+        var secondThird = CareerGame.NationsLeagueVerdict(asked: 2, place: 3, group: 4, "Nations League").Points;
+        var asked = CareerGame.NationsLeagueVerdict(asked: 2, place: 2, group: 4, "Nations League").Points;
+        var better = CareerGame.NationsLeagueVerdict(asked: 3, place: 1, group: 4, "Nations League").Points;
+        Assert.InRange(topSeedLast, 0.6, 1.0);
+        Assert.InRange(secondThird, 0.05, 0.3);
+        Assert.Equal(0, asked);
+        Assert.True(better < 0);
+        // a top seed finishing last of its group is not, on its own, a sacking
+        Assert.True(topSeedLast < 1.25);
+    }
+
+    [Fact]
+    public void The_association_s_confidence_reads_its_disappointments_against_its_patience()
+    {
+        Assert.Equal(60, CareerGame.NationConfidence(0, 1.5));
+        Assert.Equal(10, CareerGame.NationConfidence(1.5, 1.5));
+        Assert.True(CareerGame.NationConfidence(-0.5, 1.5) > 60);
+        Assert.True(CareerGame.NationConfidence(1.2, 1.5) < Board.WarningBelow);
+    }
+
+    [Fact]
+    public void What_is_at_stake_reads_a_miss_against_what_the_association_already_holds()
+    {
+        var miss = new[] { new CareerGame.NationMiss("missing out", 1.6) };
+        // a fresh manager of a patient association survives it, barely; of a hasty one he does not
+        Assert.Equal("As things stand, missing out would leave your job hanging by a thread.", CareerGame.StakesFor(miss, 0, 1.75));
+        Assert.Equal("As things stand, missing out would cost you the job.", CareerGame.StakesFor(miss, 0, 1.5));
+        // a good campaign before it buys room; a bad one takes it away
+        Assert.Contains("held against you", CareerGame.StakesFor([new("missing out", 0.4)], -0.5, 1.5));
+        Assert.Contains("cost you the job", CareerGame.StakesFor([new("missing out", 0.4)], 1.2, 1.5));
+        Assert.Contains("Nobody would hold it against you", CareerGame.StakesFor([], 1.4, 1.5));
+        // two ways of falling short are said together
+        var both = CareerGame.StakesFor([new("going out in the group stage", 2.0), new("going out in the round of 16", 0.3)], 0, 1.5);
+        Assert.Equal("As things stand, going out in the group stage would cost you the job; going out in the round of 16 would be held against you.", both);
     }
 }

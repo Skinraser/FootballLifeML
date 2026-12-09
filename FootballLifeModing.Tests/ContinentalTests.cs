@@ -288,6 +288,140 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void A_regional_cups_finalists_play_the_next_edition_of_the_senior_competition()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // the champions by their leagues, and the two finalists of an autumn cup by places in the
+        // senior competition's next edition — the Caribbean Cup's, in the next Champions Cup. Read
+        // by nothing, those places left the Champions Cup to the three countries with league places
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var senior = body.Competitions[0];
+        senior.Entry.Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "CH", Stage = "tcl-grp" }] }];
+        senior.Stages[0].Clubs = 6;
+        var regional = new CompetitionDef
+        {
+            Id = "trc", Name = "Test Regional Cup", Short = "TRC", Kind = "club", Edition = senior.Edition,
+            Entry = new EntryRules
+            {
+                Ranking = "tbf-assoc",
+                Rows = [new AccessRow { Ranks = [1, 2], Places = [new SlotPlace { Slot = "N2", Stage = "trc-final" }] }],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "trc-final", Name = "Final", Kind = "final", Legs = 1, Clubs = 2, Neutral = true,
+                    Dates = [$"{Season}-09-01"],
+                    Out = [new Flow { Who = "winners", To = "tcl-grp", Next = true }, new Flow { Who = "losers", To = "tcl-grp", Next = true }],
+                },
+            ],
+        };
+        body.Competitions = [senior, regional];
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        PlayOut(game, club);
+        var finalists = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'trc'", new { Season }).ToList();
+        Assert.Equal(2, finalists.Count);
+        // and its final is played though both finalists are in this year's senior edition already:
+        // the place it gives is in the next one
+        Assert.Single(db.Connection.Rows<long>(
+            "SELECT id FROM career_cont_match WHERE edition = @Season AND competition = 'trc' AND home_goals IS NOT NULL", new { Season }));
+        // not this edition's: its own field is the champions alone
+        Assert.DoesNotContain(db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tcl'", new { Season }), finalists.Contains);
+        PlayOut(game, club);
+
+        var next = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @next AND competition = 'tcl' AND stage = 'tcl-grp'",
+            new { next = Season + 1 }).ToList();
+        Assert.Equal(6, next.Count);
+        Assert.Equal(6, next.Distinct().Count());
+        Assert.All(finalists, f => Assert.Contains(f, next));
+    }
+
+    [Fact]
+    public void Two_leagues_drawn_cross_league_meet_only_each_other_three_times_each()
+    {
+        // the Leagues Cup's phase one: eighteen of Liga MX and eighteen of MLS, three matches each,
+        // every one against the other league
+        var mex = Enumerable.Range(1, 18).Select(i => (long)i).ToList();
+        var usa = Enumerable.Range(101, 18).Select(i => (long)i).ToList();
+        var stage = new StageDef { Id = "lc-p1", Kind = "league_phase", Matches = 3, DrawRules = ["cross_league"] };
+        var dates = new List<DateOnly> { new(2027, 8, 4), new(2027, 8, 8), new(2027, 8, 12) };
+        var matches = CareerGame.CrossLeagueMatches([.. mex, .. usa], stage, dates, new Random(7), c => c < 100 ? "MEX" : "USA");
+
+        Assert.Equal(54, matches.Count);
+        Assert.All(matches, m => Assert.NotEqual(m.Home < 100, m.Away < 100));
+        foreach (var club in mex.Concat(usa))
+        {
+            var mine = matches.Where(m => m.Home == club || m.Away == club).ToList();
+            Assert.Equal(3, mine.Count);
+            Assert.Equal(3, mine.Select(m => m.Home == club ? m.Away : m.Home).Distinct().Count());
+            Assert.Equal(3, mine.Select(m => m.Matchday).Distinct().Count());
+            Assert.InRange(mine.Count(m => m.Home == club), 1, 2);
+        }
+    }
+
+    [Fact]
+    public void A_club_holds_places_in_two_competitions_of_different_parts_of_the_year()
+    {
+        var (tmp, db, structures, _) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // a summer cup over before the senior competition begins, for the two best associations'
+        // champions — who have places in the senior competition too. Liga MX's best play the
+        // spring's Champions Cup and the summer's Leagues Cup both; settled as though a club could
+        // hold one place in all of a year, the summer cup went to the clubs further down
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var senior = body.Competitions[0];
+        senior.Entry.Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "CH", Stage = "tcl-grp" }] }];
+        senior.Stages[0].Clubs = 4;
+        var summer = new CompetitionDef
+        {
+            Id = "tsc", Name = "Test Summer Cup", Short = "TSC", Kind = "club", Edition = senior.Edition,
+            Entry = new EntryRules
+            {
+                Ranking = "tbf-assoc",
+                Rows = [new AccessRow { Ranks = [1, 2], Places = [new SlotPlace { Slot = "CH", Stage = "tsc-final" }] }],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "tsc-final", Name = "Final", Kind = "final", Legs = 1, Clubs = 2, Neutral = true,
+                    Dates = [$"{Season}-07-20"],
+                },
+            ],
+        };
+        body.Competitions = [senior, summer];
+        BodyStore.Save(file, body);
+
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club ORDER BY id LIMIT 1");
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", club);
+        PlayOut(game, club);
+
+        var senior4 = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tcl'", new { Season }).ToHashSet();
+        var summer2 = db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Season AND competition = 'tsc'", new { Season }).ToList();
+        Assert.Equal(4, senior4.Count);
+        Assert.Equal(2, summer2.Count);
+        // the same champions: TSA's and TSB's are in both
+        Assert.All(summer2, c => Assert.Contains(c, senior4));
+    }
+
+    [Fact]
     public void A_round_fed_by_another_competitions_losers_is_drawn_once_that_round_is_over()
     {
         var (tmp, db, structures, _) = Continent(Season);
@@ -515,6 +649,37 @@ public class ContinentalTests
         Assert.NotNull(view.Winner);
         var winners = semis.Matches.Where(m => m.WinnerId != null).Select(m => m.WinnerId!.Value).ToHashSet();
         Assert.Equal(winners, new[] { final.Matches[0].HomeId, final.Matches[0].AwayId }.ToHashSet());
+    }
+
+    [Fact]
+    public void A_final_whose_night_comes_before_the_semi_finals_are_over_waits_for_them()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        // the final on the semi-finals' second night, as the 2029 Club World Cup's semi-finals were
+        // on its quarter-finals' once those had been moved on for their clubs' rest: drawn that
+        // morning, before the semi-finals were played, the final had nobody in it and nobody won
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var stages = body.Competitions[0].Stages;
+        stages[2].Dates = [stages[1].Dates[^1]];
+        BodyStore.Save(file, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayOut(game, clubs[0]);
+
+        var view = game.Continental("tbf/tcl")!;
+        var semis = view.Stages[1];
+        var final = view.Stages[2];
+        Assert.Single(final.Matches);
+        Assert.NotNull(final.Matches[0].HomeGoals);
+        Assert.NotNull(view.Winner);
+        var winners = semis.Matches.Where(m => m.WinnerId != null).Select(m => m.WinnerId!.Value).ToHashSet();
+        Assert.Equal(winners, new[] { final.Matches[0].HomeId, final.Matches[0].AwayId }.ToHashSet());
+        // played after the semi-finals, on a night of its own
+        Assert.True(string.CompareOrdinal(final.Matches[0].Date, semis.Matches.Max(m => m.Date)) > 0);
     }
 
     [Fact]

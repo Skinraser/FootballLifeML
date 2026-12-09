@@ -136,6 +136,7 @@
           @if (body().kind === 'world') {
             <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>Winners of the last (editions)</mat-label>
               <input matInput type="number" min="1" [ngModel]="h.years ?? 1" (ngModelChange)="set(h, 'years', num($event, 1) ?? 1)" /></mat-form-field>
+            <mat-checkbox [checked]="!!h.window" (change)="set(h, 'window', $event.checked)">Editions completed in the years before this one's (not the latest decided by the draw)</mat-checkbox>
           }
           @if (body().regions.length) {
             <mat-checkbox [checked]="h.byRegion" (change)="set(h, 'byRegion', $event.checked)">The stage is per region (its region's is used)</mat-checkbox>

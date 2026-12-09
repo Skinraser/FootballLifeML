@@ -1166,6 +1166,23 @@ export interface Vacancy {
   within: boolean;
   talking: boolean;
   kind: 'club' | 'nation';
+  /** UEFA, CONMEBOL, …: the confederation of the club's or country's own nation. */
+  confederation?: string;
+  /** Your assistant's read of an application made today. */
+  verdict: 'yes' | 'close' | 'no';
+  read: string | null;
+  /** What the club weighs, one line each. */
+  factors: JobFactor[] | null;
+  /** The day they would answer an application made today. */
+  decides: string | null;
+  /** Set while a club that turned you down will not read you again. */
+  turnedDownUntil: string | null;
+}
+
+export interface JobFactor {
+  label: string;
+  read: string;
+  tone: 'good' | 'bad' | 'even';
 }
 
 /** `kind`: 'application' (you asked them) or 'approach' (they asked you). */
@@ -1980,3 +1997,30 @@ export interface SeasonDetailView {
 /** A trophy there is to win, and where it belongs (CareerGame.WorldTrophies). */
 export interface WorldTrophy { competition: string; kind: HonourRow['kind']; confederation: string; country: string | null; order: number }
 export interface TrophiesView { trophies: TrophyView[]; competitions: HonourRow[]; world: WorldTrophy[] }
+
+/** One campaign's ask by your country's association, and once it is over what became of it (CareerGame.NationBoard). */
+export interface NationObjective {
+  id: number;
+  kind: 'qualifying' | 'finals' | 'nations-league';
+  name: string;
+  text: string;
+  detail: string;
+  setOn: string;
+  outcome: 'met' | 'missed' | null;
+  resultText: string | null;
+  /** What it still counts against you, faded; below 0 a credit; null when it was before your time or is open. */
+  weight: number | null;
+  /** For an ask still open: what falling short would do to you, as things stand today. */
+  stakes: string | null;
+}
+
+export interface NationBoardView {
+  team: number;
+  name: string;
+  confidence: number;
+  mood: string;
+  disappointment: number;
+  patience: number;
+  since: string;
+  objectives: NationObjective[];
+}
