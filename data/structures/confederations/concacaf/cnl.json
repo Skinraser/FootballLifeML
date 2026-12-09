@@ -242,7 +242,7 @@
      ],
      "to": "gc-prelim",
      "next": false,
-     "best": 2
+     "best": 4
     }
    ],
    "dates": [
@@ -254,7 +254,7 @@
     "2026-11-16"
    ],
    "notes": [
-    "Group winners are promoted and go to the Gold Cup; the two best runners-up go to the Gold Cup prelims; fourth-placed teams are relegated"
+    "Group winners are promoted and go to the Gold Cup; the four runners-up go to the Gold Cup prelims; fourth-placed teams are relegated"
    ],
    "verify": []
   },

@@ -104,10 +104,10 @@ public class BodyStructureTests
         // and the 2026/27 edition's real leagues, 16/16/9
         Assert.Equal([16, 16, 9], cnl.Entry.Rows.Where(r => r.Edition == 2026).Select(r => r.Members.Count));
         Assert.Equal([("cnl-a", 4, "cnl-qf")], cnl.Byes.Select(y => (y.Stage, y.Count, y.To)));
-        // the Gold Cup takes nobody off the ranking: the Nations League and its prelims fill fifteen
-        // places, and the sixteenth is a guest
-        Assert.Equal(["AFC"], concacaf.Competitions.Single(c => c.Id == "gold-cup").Entry.Rows.Single().Members);
-        Assert.Equal(14, BodyCheck.Inputs(concacaf, all)["gc-prelim"].Known);
+        // the Gold Cup takes nobody off the ranking and invites no guest: the Nations League and
+        // its prelims, of sixteen with League B's four runners-up, fill all sixteen places
+        Assert.Empty(concacaf.Competitions.Single(c => c.Id == "gold-cup").Entry.Rows);
+        Assert.Equal(16, BodyCheck.Inputs(concacaf, all)["gc-prelim"].Known);
         Assert.Equal(16, BodyCheck.Inputs(concacaf, all)["gc-gs"].Known);
     }
 

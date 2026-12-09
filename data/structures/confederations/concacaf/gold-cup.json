@@ -6,27 +6,13 @@
  "edition": "2027",
  "every": 2,
  "entry": {
-  "rows": [
-   {
-    "ranks": [],
-    "members": [
-     "AFC"
-    ],
-    "places": [
-     {
-      "slot": "guest",
-      "stage": "gc-gs",
-      "count": 1
-     }
-    ]
-   }
-  ],
+  "rows": [],
   "holders": [],
   "extra": [],
   "members": [],
   "notes": [
-   "Fifteen through the Nations League: its four finalists, League B's four group winners and the seven winners of the prelims",
-   "The sixteenth is a guest, the best-ranked AFC team not in yet (Saudi Arabia in 2025)"
+   "Sixteen, all through the Nations League: its four finalists, League B's four group winners and the eight winners of the prelims",
+   "No guest: League B's four runners-up all go to the prelims (the real 2027 edition sends two and invites Saudi Arabia), and the prelims have an eighth tie for the sixteenth place"
   ]
  },
  "stages": [
@@ -34,8 +20,8 @@
    "id": "gc-prelim",
    "name": "Prelims",
    "kind": "knockout",
-   "clubs": 14,
-   "advance": 7,
+   "clubs": 16,
+   "advance": 8,
    "legs": 2,
    "extra_time": true,
    "away_goals": false,
@@ -58,7 +44,7 @@
     "2027-03-28"
    ],
    "notes": [
-    "League A's quarter-final losers, third- and fourth-placed teams, League B's two best runners-up and the four play-in winners, home and away; best-ranked against worst-ranked, the better-ranked hosting the second leg"
+    "League A's quarter-final losers, third- and fourth-placed teams, League B's four runners-up and the four play-in winners, home and away; best-ranked against worst-ranked, the better-ranked hosting the second leg"
    ],
    "verify": []
   },
@@ -188,7 +174,5 @@
    "verify": []
   }
  ],
- "verify": [
-  "The guest is the best-ranked AFC team not in yet; CONCACAF really picks one by invitation"
- ]
+ "verify": []
 }

@@ -285,15 +285,17 @@ Euro qualifying group where UEFA gives them a reduced one, so their June 2027 is
   - Third and fourth go to the Gold Cup prelims; fifth and sixth go to the play-in and are relegated.
 - **League B (16):** four groups of four.
   - The winners are promoted and go to the Gold Cup.
-  - The two best runners-up go to the prelims; the fourth-placed teams are relegated.
+  - All four runners-up go to the prelims (the real format sends the two best); the
+    fourth-placed teams are relegated.
 - **League C (9):** three groups of three. The group winners and the best runner-up are promoted
   and play the play-in against League A's fifth and sixth.
 - **The Finals:** semi-finals, a third-place match and the final, in March.
 - **The Gold Cup's sixteen:**
   - 4 quarter-final winners and League B's 4 group winners, directly.
-  - 7 winners of the March prelims (14 teams: the quarter-final losers, League A's third and
-    fourth, League B's two best runners-up and the four play-in winners).
-  - An AFC guest, the best-ranked not yet in.
+  - 8 winners of the March prelims (16 teams: the quarter-final losers, League A's third and
+    fourth, League B's four runners-up and the four play-in winners).
+  - No guest (2026-12-09): the real Gold Cup invites one (Saudi Arabia in 2025 and 2027), whose
+    place goes here to an eighth prelim tie instead, fed by League B's two other runners-up.
 - **The missing members:** the six non-FIFA members (Bonaire, French Guiana, Guadeloupe,
   Martinique, Saint-Martin, Sint Maarten) are not in the game file. They come in as players of
   those nationalities added to the data. World Cup qualifying leaves them out with

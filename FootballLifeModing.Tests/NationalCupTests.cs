@@ -329,6 +329,55 @@ public class NationalCupTests
     }
 
     /// <summary>
+    /// A tournament its qualifying has started already — by sending teams in before its own first
+    /// day — still takes the places its own rules give: the Gold Cup's guest, whom the Nations
+    /// League's teams in the prelims used to leave out, so it was played with fifteen.
+    /// </summary>
+    [Fact]
+    public void A_tournament_qualifying_fills_still_gets_its_guests()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        db.Connection.Execute("UPDATE nation SET confederation = 2 WHERE name IN ('Country 6', 'Country 7')");
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        // six through qualifying, two guests from the other confederation
+        body.Competitions[0].Entry.Rows =
+        [
+            new AccessRow { Members = ["CONMEBOL"], Places = [new SlotPlace { Slot = "guest", Stage = "lc-gs", Count = 2 }] },
+        ];
+        body.Competitions.Insert(0, new CompetitionDef
+        {
+            Id = "little-q", Name = "Little Cup qualifying", Short = "LQ", Kind = "national_team", Edition = $"{Season}",
+            Entry = new EntryRules { Rows = [new AccessRow { Places = [new SlotPlace { Slot = "all", Stage = "lq-gs", Count = 1 }] }] },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "lq-gs", Name = "Group stage", Kind = "groups", Clubs = 6, Groups = 2, Meetings = 1, Draw = "pots",
+                    Tiebreakers = ["points", "goal_difference", "goals_for"],
+                    Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                    Out = [new Flow { Who = "places", Places = [1, 3], To = "lc-gs" }],
+                },
+            ],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 8));
+
+        var field = db.Connection.Query<string>("""
+            SELECT n.name FROM career_cont_entry e JOIN club c ON c.id = e.club_id JOIN nation n ON n.id = c.nation_id
+            WHERE e.competition = 'little-cup' AND e.edition = @e AND e.stage = 'lc-gs'
+            """, new { e = Season + 1 }).ToList();
+        Assert.Equal(8, field.Count);
+        Assert.Contains("Country 6", field);
+        Assert.Contains("Country 7", field);
+    }
+
+    /// <summary>
     /// Runners-up of groups of different sizes compared on the same matches: the results against a
     /// bigger group's last team are left out, as UEFA does in Euro qualifying.
     /// </summary>

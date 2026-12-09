@@ -83,6 +83,10 @@ public sealed partial class CareerGame
     /// unplaced, or ("lowest") to the worst of it — and a competition whose file lists no places at all is filled entirely by the
     /// qualifying that flows into it. A row marked first is for the file's own edition only.
     /// </summary>
+    /// <summary>The stage an edition begins with: the first to be played, the file's first of those on the same day.</summary>
+    static string? FirstStage(Dictionary<string, List<DateOnly>> schedule) =>
+        schedule.OrderBy(x => x.Value[0]).Select(x => x.Key).FirstOrDefault();
+
     internal void BeginNationalEdition(BodyStructure body, CompetitionDef competition, int edition)
     {
         var rows = PlannedField(body, competition, edition);
@@ -113,6 +117,10 @@ public sealed partial class CareerGame
         // countries the competition leaves out (non-FIFA members in World Cup qualifying) count as
         // placed already, so no rule picks them
         var taken = competition.Entry.Exclude.Where(codes.ContainsKey).Select(code => codes[code]).ToHashSet();
+        // and so do those another competition has sent in already (the Nations League's to the
+        // Gold Cup's prelims), so its own places go to somebody else
+        taken.UnionWith(_conn.Rows<long>("SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition",
+            new { edition, competition = competition.Id }));
         var rows = new List<(string Stage, long Club)>();
 
         // rows for the file's own edition only (the 2027 Asian Cup's real qualifiers) are left out
@@ -354,6 +362,11 @@ public sealed partial class CareerGame
                         if (BeganBeforeTheCareer(schedule)) continue;
                         BeginNationalEdition(body, competition, edition);
                     }
+                    // an edition another competition has started already, by sending teams in
+                    // before its own first day (the Nations League to the Gold Cup's prelims),
+                    // still gets the places its own rules give (hosts, guests, ranking places) on that day
+                    else if (stage.Id == FirstStage(schedule) && !BeganBeforeTheCareer(schedule))
+                        BeginNationalEdition(body, competition, edition);
                     Draw(body, competition, stage, dates, edition);
                 }
             }
