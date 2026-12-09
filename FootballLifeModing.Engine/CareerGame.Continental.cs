@@ -507,6 +507,14 @@ public sealed partial class CareerGame
             """, new { edition, competition = competition.Id, stage = stage.Id });
         var through = AlreadyThrough(body, competition, stage, edition);
         if (through.Count > 0) pool = pool.Where(c => !through.Contains(c)).ToList();
+        // the best-ranked of a round that lets them skip it wait in the next one (StageDef.SeedsThrough)
+        var waiting = new List<long>();
+        if (stage.Kind == "knockout" && stage.SeedsThrough is > 0 and var seeds && pool.Count > seeds)
+        {
+            var ranked = Strengths(pool);
+            waiting = pool.OrderByDescending(c => ranked.GetValueOrDefault(c, DefaultStrength)).ThenBy(c => c).Take(seeds).ToList();
+            pool = pool.Except(waiting).ToList();
+        }
         using var tx = _conn.BeginTransaction();
         _conn.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@edition, @competition, @stage)",
             new { edition, competition = competition.Id, stage = stage.Id }, tx);
@@ -562,9 +570,10 @@ public sealed partial class CareerGame
         // a country drawn to play beside a friendly it had arranged plays the real match
         if (drawn.Count > 0) CallOffFriendliesBeside(drawn);
         // reaching the stage is paid for on the day it is drawn, a bye as much as a tie (CareerGame.ContinentalPrizes)
-        PayStageReached(body, competition, stage, edition, bye is { } got ? [.. pool, got] : pool);
+        PayStageReached(body, competition, stage, edition, [.. pool, .. bye is { } got ? [got] : new List<long>(), .. waiting]);
         ScheduleYourNights(edition, competition.Id, stage.Id);
         if (bye is { } free) SendOn(body, competition, stage, edition, free, alone: pool.Count == 0);
+        foreach (var seed in waiting) SendOn(body, competition, stage, edition, seed, alone: false);
         // a stage nobody reached, or one of a single club, sends its clubs straight on
         if (pool.Count < 2) Advance(body, competition, stage, edition);
     }
@@ -772,6 +781,18 @@ public sealed partial class CareerGame
             ORDER BY tie
             """, new { edition, competition = competition.Id, stage = from.Id })
             .Where(w => w != null).Select(w => w!.Value).ToList();
+        // the teams that waited out the round before (StageDef.SeedsThrough), best first, each
+        // against one of its winners: the best seed meets the first tie's winner, and so on
+        if (from.SeedsThrough is > 0 and var seeds)
+        {
+            var waited = pool.Where(c => !winners.Contains(c)).ToList();
+            if (waited.Count == seeds && winners.Count == seeds && pool.Count == 2 * seeds)
+            {
+                var ranked = Strengths(waited);
+                waited = waited.OrderByDescending(c => ranked.GetValueOrDefault(c, DefaultStrength)).ThenBy(c => c).ToList();
+                return waited.Zip(winners).SelectMany(p => new[] { p.First, p.Second }).ToList();
+            }
+        }
         // only when this round is exactly those winners: a stage others also enter is drawn afresh
         return winners.Count == pool.Count && pool.All(winners.Contains) ? winners : null;
     }

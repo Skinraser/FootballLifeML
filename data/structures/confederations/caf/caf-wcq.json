@@ -74,13 +74,15 @@
       2,
       2
      ],
-     "best": 1,
-     "to": "fifa/wc-ipo",
-     "next": false
+     "best": 4,
+     "to": "caf-wcq-po-sf",
+     "next": false,
+     "same_matches": true
     }
    ],
    "notes": [
-    "Played over two seasons, 2027-28 and 2028-29, in the windows AFCON qualifying leaves free: it plays every other September to March (24 Sep, 2 Oct, 11 and 15 Nov, 24 and 28 Mar in 2028-29), so the 2028-29 matchdays are 20 and 28 September and the June window. Both on the same days had every African country playing twice on three days of that season"
+    "Played over two seasons, 2027-28 and 2028-29, in the windows AFCON qualifying leaves free: it plays every other September to March (24 Sep, 2 Oct, 11 and 15 Nov, 24 and 28 Mar in 2028-29), so the 2028-29 matchdays are 20 and 28 September and the June window. Both on the same days had every African country playing twice on three days of that season",
+    "The four best runners-up go to the play-off. Where the groups are not all one size (a group of five beside groups of six, as when Eritrea withdrew from the 2026 qualifiers), the runners-up are ranked without their results against the sixth-placed teams, so each is ranked on the same eight matches"
    ],
    "legs": 1,
    "extra_time": false,
@@ -90,9 +92,69 @@
    "points": {},
    "draw_rules": [],
    "verify": []
+  },
+  {
+   "id": "caf-wcq-po-sf",
+   "name": "Play-off semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "draw": "seeded",
+   "dates": [
+    "2029-11-13"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "caf-wcq-po-f",
+     "next": false
+    }
+   ],
+   "notes": [
+    "The four best runners-up, at one venue (Rabat in November 2025), the best two seeded against the other two"
+   ],
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": []
+  },
+  {
+   "id": "caf-wcq-po-f",
+   "name": "Play-off final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "draw": "fixed",
+   "dates": [
+    "2029-11-16"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "fifa/wc-ipo",
+     "next": false
+    }
+   ],
+   "notes": [
+    "The winner goes to FIFA's play-off tournament for the last two World Cup places"
+   ],
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": []
   }
  ],
  "verify": [
-  "Nine groups of six, winners through and the best runner-up to the play-off tournament; the real 2030 format was not published"
+  "Nine groups of six, winners through; the four best runners-up play semi-finals and a final at one venue, and its winner goes to FIFA's play-off tournament, as in the 2026 qualifiers; the real 2030 format was not published"
  ]
 }

@@ -269,6 +269,13 @@ public static class BodyCheck
             if (s.Kind == "final" && s.Clubs is { } f && f != 2) Add("a single tie has 2 clubs");
             if (s.Kind == "knockout" && s.Clubs is { } k && s.Advance == null && k % 2 != 0) Add($"{k} clubs can't be paired");
             if (s.Advance is { } a && s.Clubs is { } total && a >= total) Add($"{a} of {total} clubs go through");
+            // the best-ranked wait in the next round: the rest pair off, and all of them go on
+            if (s.SeedsThrough is { } seeds && s.Clubs is { } field)
+            {
+                if (s.Kind != "knockout") Add("only a knockout round can let its best wait in the next one");
+                else if (seeds >= field || (field - seeds) % 2 != 0) Add($"{field - seeds} clubs left to play can't be paired");
+                else if (s.Advance != seeds + (field - seeds) / 2) Add($"{seeds} waiting and {(field - seeds) / 2} winners make {seeds + (field - seeds) / 2} going through");
+            }
         }
         if (table)
         {

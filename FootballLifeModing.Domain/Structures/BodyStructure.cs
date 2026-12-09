@@ -367,6 +367,12 @@ public sealed class StageDef
     public int? Clubs { get; set; }
     /// <summary>Clubs that go through; when unset, half of a knockout round.</summary>
     public int? Advance { get; set; }
+    /// <summary>
+    /// A knockout round the best-ranked this many of its field do not play: they wait in the round
+    /// its winners go to, each drawn there against a winner rather than against each other. FIFA's
+    /// play-off tournament sends its two best-ranked teams straight to its two finals.
+    /// </summary>
+    public int? SeedsThrough { get; set; }
 
     // knockout ties
     public int Legs { get; set; } = 2;

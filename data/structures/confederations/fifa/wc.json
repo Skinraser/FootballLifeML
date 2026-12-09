@@ -81,10 +81,11 @@
  "stages": [
   {
    "id": "wc-ipo",
-   "name": "Play-off tournament",
+   "name": "Play-off tournament semi-finals",
    "kind": "knockout",
    "clubs": 6,
-   "advance": 2,
+   "advance": 4,
+   "seeds_through": 2,
    "legs": 1,
    "extra_time": true,
    "away_goals": false,
@@ -98,15 +99,46 @@
     {
      "who": "winners",
      "places": [],
+     "to": "wc-ipo-f",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-03-21"
+   ],
+   "notes": [
+    "Six teams, by FIFA ranking: the two best wait in the two finals, the other four play semi-finals (Guadalajara and Monterrey in March 2026)"
+   ],
+   "verify": []
+  },
+  {
+   "id": "wc-ipo-f",
+   "name": "Play-off tournament finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
      "to": "wc-gs",
      "next": false
     }
    ],
    "dates": [
-    "2030-03-24"
+    "2030-03-26"
    ],
    "notes": [
-    "The two best-ranked teams go straight to the two finals; the other four play semi-finals"
+    "Each of the two best-ranked teams against a semi-final winner; the two winners take the last two World Cup places"
    ],
    "verify": []
   },

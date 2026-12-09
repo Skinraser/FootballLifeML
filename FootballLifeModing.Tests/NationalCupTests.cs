@@ -155,6 +155,67 @@ public class NationalCupTests
             """));
     }
 
+    /// <summary>
+    /// FIFA's play-off tournament: six teams, the two best-ranked waiting in the two finals while
+    /// the other four play semi-finals, and each final a waiting team against a semi-final winner.
+    /// </summary>
+    [Fact]
+    public void The_best_ranked_wait_in_the_finals_while_the_rest_play_semi_finals()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        var cup = body.Competitions[0];
+        cup.Entry.Rows[0].Places[0] = new SlotPlace { Slot = "ranking", Stage = "lc-sf", Count = 6 };
+        cup.Stages =
+        [
+            new StageDef
+            {
+                Id = "lc-sf", Name = "Semi-finals", Kind = "knockout", Clubs = 6, Advance = 4, SeedsThrough = 2, Legs = 1,
+                ExtraTime = true, Neutral = true, Draw = "seeded", Dates = [$"{Season + 1}-01-08"],
+                Out = [new Flow { Who = "winners", To = "lc-f" }],
+            },
+            new StageDef
+            {
+                Id = "lc-f", Name = "Finals", Kind = "knockout", Clubs = 4, Advance = 2, Legs = 1,
+                ExtraTime = true, Neutral = true, Draw = "fixed", Dates = [$"{Season + 1}-01-13"],
+            },
+        ];
+        BodyStore.Save(path, body);
+        Assert.Empty(BodyCheck.Problems(BodyStore.Load(path), [BodyStore.Load(path)]));
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 20));
+
+        var edition = db.Connection.ExecuteScalar<long>("SELECT max(edition) FROM career_cont_entry WHERE competition = 'little-cup'");
+        var matches = db.Connection.Query<(string Stage, long Home, long Away, long? Winner)>("""
+            SELECT stage, home_club_id, away_club_id, winner_club_id FROM career_cont_match
+            WHERE competition = 'little-cup' AND edition = @edition ORDER BY stage, tie
+            """, new { edition }).ToList();
+        var semis = matches.Where(m => m.Stage == "lc-sf").ToList();
+        var finals = matches.Where(m => m.Stage == "lc-f").ToList();
+        // four play the semi-finals, two ties; the two best wait
+        Assert.Equal(2, semis.Count);
+        var entered = db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND edition = @edition AND stage = 'lc-sf'", new { edition }).ToList();
+        Assert.Equal(6, entered.Count);
+        var played = semis.SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        var waited = entered.Where(c => !played.Contains(c)).ToList();
+        Assert.Equal(2, waited.Count);
+        // two finals, each a waiting team against a semi-final winner, never the two waiting teams together
+        Assert.Equal(2, finals.Count);
+        var semiWinners = semis.Select(m => m.Winner!.Value).ToHashSet();
+        Assert.All(finals, f =>
+        {
+            Assert.Equal(1, waited.Count(w => w == f.Home || w == f.Away));
+            Assert.Equal(1, semiWinners.Count(w => w == f.Home || w == f.Away));
+            Assert.NotNull(f.Winner);
+        });
+    }
+
     [Fact]
     public void A_country_in_the_tournament_plays_no_friendlies_in_that_window()
     {

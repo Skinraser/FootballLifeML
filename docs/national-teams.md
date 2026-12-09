@@ -316,6 +316,18 @@ rounds, moved four years on: the four lowest ranked in a knockout (September 202
 the best seven in two groups of four (October–November 2028), the top two of each in a knockout
 (March 2029) whose winner qualifies and whose loser goes to the play-off.
 
+CAF's qualifying is the 2026 cycle's (settled with the user on 2026-12-08): nine groups of six,
+the winners through, and the four best runners-up to semi-finals and a final at one venue
+(13 and 16 November 2029) whose winner goes to the play-off tournament. Where the groups are not
+all one size, the runners-up are ranked without their results against the sixth-placed teams
+(`same_matches`), as in 2026 after Eritrea withdrew.
+
+The play-off tournament itself is 2026's (settled 2026-12-08): six teams by FIFA ranking, the two
+best waiting in the two finals while the other four play semi-finals (21 March 2030), then each
+waiting team against a semi-final winner (26 March), the two winners into the finals. A knockout
+stage's `seeds_through` says how many of its best-ranked wait out the round in the one its winners
+go to, where each is drawn against a winner and never against another waiting team.
+
 CONCACAF's qualifying is the 2026 cycle's format moved four years on, since 2030's is not
 published (settled with the user on 2026-11-25). The 10 lowest-ranked play two-legged ties
 (22 and 26 March 2028). The 5 winners and the best 25 play six groups of five, each team meeting the
