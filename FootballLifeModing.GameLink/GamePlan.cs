@@ -36,12 +36,14 @@ public sealed record GamePlan(
                    + (p.Mentality == Mentality.VeryDefensive ? -1 : p.Mentality == Mentality.VeryAttacking ? 1 : 0);
 
         var attack = new List<string>();
-        if (p.Counter) attack.Add("counter_target");
         if (p.Passing == PassingStyle.Short && p.Tempo == Tempo.Slow) attack.Add("tiki_taka");
         if (p.Width == TeamWidth.Wide && attacking) attack.Add("wing_rotation");
         var defence = new List<string>();
         if (p.Pressing == Engine.Sim.Pressing.High && p.Line == Engine.Sim.DefensiveLine.High && attacking) defence.Add("gegenpress");
         if (p.Line == Engine.Sim.DefensiveLine.Deep && p.Mentality <= Mentality.Defensive) defence.Add("deep_line");
+        // The game lists the counter target among the defensive instructions. It goes last: it needs a chosen
+        // player, which the runner can't pick yet, so it must not push another instruction out of a slot.
+        if (p.Counter) defence.Add("counter_target");
 
         return new GamePlan(
             source, style,

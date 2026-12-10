@@ -13,7 +13,7 @@ function Read-Heading([string]$shot) { (Read-Region $shot 100 118 450 34 $true '
 function Test-ListRow([string]$shot, [int]$index, [string]$name) {
   $y0 = 678 + 35 * [math]::Min($index, 3)
   foreach ($dy in 0, -6, 6, -12, 12) {
-    $txt = Read-Region $shot 825 ($y0 + $dy) 300 36 $false 'en-US'
+    $txt = (Read-Region $shot 825 ($y0 + $dy) 300 36 $false 'en-US') + ' ' + (Read-Region $shot 105 ($y0 + $dy) 300 36 $false 'en-US')      # the away side's list is on the right half, the home side's on the left
     if (($txt -replace '\s', '') -match [regex]::Escape("($name)")) { return $true }
   }
   return $false

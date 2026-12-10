@@ -11,7 +11,7 @@ public class GamePlanTests
     [Theory]
     [InlineData("Possession", "possession short wide - 4 frontline_pressure wings aggressive 8 4|tiki_taka|")]
     [InlineData("Gegenpress", "possession short - flexible 3 frontline_pressure - aggressive 8 6||gegenpress")]
-    [InlineData("Counter-attack", "counter long centre - 6 all_out_defence middle conservative 3 8|counter_target|deep_line")]
+    [InlineData("Counter-attack", "counter long centre - 6 all_out_defence middle conservative 3 8||deep_line,counter_target")]
     [InlineData("Low block", "possession short centre - 4 all_out_defence middle - 3 8||deep_line")]
     [InlineData("Direct", "counter long wide - 8 - wings - 5 3||")]
     [InlineData("Wing play", "possession short wide - 6 - wings - 5 3|wing_rotation|")]
@@ -31,8 +31,8 @@ public class GamePlanTests
     {
         var everything = new TeamPlan(Mentality.VeryAttacking, Pressing.High, DefensiveLine.High, Tempo.Slow, TeamWidth.Wide, PassingStyle.Short, Counter: true);
         var plan = GamePlan.Of(everything, "user", null);
-        Assert.Equal(["counter_target", "tiki_taka"], plan.Advanced.Attack);
-        Assert.Equal(["gegenpress"], plan.Advanced.Defence);
+        Assert.Equal(["tiki_taka", "wing_rotation"], plan.Advanced.Attack);
+        Assert.Equal(["gegenpress", "counter_target"], plan.Advanced.Defence);
         Assert.Equal(9, plan.DefensiveLine);
         Assert.Equal("flexible", plan.Positioning);
     }

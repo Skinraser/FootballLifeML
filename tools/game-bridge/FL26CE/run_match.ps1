@@ -288,11 +288,13 @@ try {
     Set-State 'kickoff' "writing the squads, picking $HomeName and $AwayName and starting the match (keyboard and mouse locked)"
     # the career's formation: when the game's own 4-3-3 is not what the user's club plays, the burst stops at the match menu (without the kick-off key) and the formation is set in the game's menus first
     $fm = $null; $fmSide = ''
-    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation } catch { $null = $_ }
+    $gp = $null
+    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation; $gp = $sqf.$fmSide.game_plan } catch { $null = $_ }
     $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
+    $pickPlan = [bool]($gp -and $fmSide)                                        # the career's tactics, set in the menus like the formation
     # diagnostics: while pause_at_menu.flag exists the run stops at the match menu (before the kick-off key) and goes on when it is deleted
     $pauseFlag = Test-Path "$here\pause_at_menu.flag"
-    if ($pickFormation -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }
+    if ($pickFormation -or $pickPlan -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }
     $matchStart = Get-Date
     # the controllers stay muted inside the game until the kick-off key has gone out
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
@@ -300,13 +302,28 @@ try {
     if ($writeWithKeys) { $burst += @('-WriteSquad', $SquadJson) }
     $bout = & powershell $burst
     $bcode = $LASTEXITCODE
-    if ($pickFormation -and $bcode -eq 0) {
-      Set-State 'formation' ("setting the game's formation to $($fm.name) (the career plays $($fm.career))")
+    if (($pickFormation -or $pickPlan) -and $bcode -eq 0) {
       . "$here\select_formation.ps1"
-      $why = Select-GameFormation -Side $fmSide -Index ([int]$fm.row) -Name ([string]$fm.name)
-      if ($why) { Set-State 'formation' ("formation not set, the game plays its own: $why") }
+      . "$here\select_game_plan.ps1"
+      if ($pickFormation) {
+        Set-State 'formation' ("setting the game's formation to $($fm.name) (the career plays $($fm.career))")
+        $why = Select-GameFormation -Side $fmSide -Index ([int]$fm.row) -Name ([string]$fm.name)
+        if ($why) { Set-State 'formation' ("formation not set, the game plays its own: $why") }
+      }
+      if ($pickPlan) {
+        Set-State 'game_plan' 'setting the game plan: the career''s tactics for your side'
+        $planStart = Get-Date
+        $why = Set-GamePlan -Side $fmSide -Plan $gp
+        $took = [int]((Get-Date) - $planStart).TotalSeconds
+        if ($why) { Set-State 'game_plan' ("game plan not set, the game plays its own: $why (${took} s)") }
+        else { Set-State 'game_plan' "game plan set in ${took} s" }
+      }
       $matchStart = Get-Date
-      if (-not $pauseFlag) { $null = Send-Keys 'Enter' 1500 }                      # the kick-off key the burst left out
+      if (-not $pauseFlag) {
+        # the menus leave the focus on "Game plan": the kick-off tile first, checked, then the key the burst left out
+        if (Set-KickOffFocus) { $null = Send-Keys 'Enter' 1500 }
+        else { Set-State 'kickoff' 'the kick-off tile was not found on the match menu: press it yourself' }
+      }
     }
     if ($pauseFlag -and $bcode -eq 0) {
       Set-State 'paused' 'stopped at the match menu for a look at the game (diagnostics); delete pause_at_menu.flag to go on'
@@ -330,6 +347,7 @@ try {
         Start-Sleep 1
       }
       $matchStart = Get-Date
+      if (($pickFormation -or $pickPlan) -and -not (Set-KickOffFocus)) { Set-State 'kickoff' 'the kick-off tile was not found on the match menu' }
       $null = Send-Keys 'Enter' 1500
     }
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -Off | Out-Null
