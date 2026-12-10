@@ -12,7 +12,12 @@ namespace FootballLifeModing.Engine;
 public sealed partial class CareerGame
 {
     /// <param name="Scouted">0–100: what your staff know of the players in that league, on average.</param>
-    public sealed record LeagueFacts(long CompetitionId, int Clubs, long LeaderId, string Leader, int Played, int Scouted);
+    /// <param name="LeaderPoints">The leader's points from the matches played so far.</param>
+    /// <param name="Round">The furthest round of the league that has a result; 0 before it starts.</param>
+    /// <param name="Rounds">How many rounds its season has, as its fixtures list them.</param>
+    /// <param name="Strength">The mean of its clubs' strengths this season, as the world season keeps them; 0 when none is kept.</param>
+    public sealed record LeagueFacts(long CompetitionId, int Clubs, long LeaderId, string Leader, int Played, int Scouted,
+                                     int LeaderPoints = 0, int Round = 0, int Rounds = 0, int Strength = 0);
 
     /// <param name="Strength">The club's strength this season, as the world season keeps it.</param>
     public sealed record ClubRank(int Rank, long ClubId, string Club, long NationId, string Country, int Strength, bool Yours);
@@ -50,6 +55,18 @@ public sealed partial class CareerGame
 
         var scouted = Scouted();
 
+        // how far each league's season has got: the furthest round with a result, out of the rounds it has
+        var rounds = _conn.Rows<(long Competition, long Played, long All)>("""
+            SELECT competition_id, COALESCE(MAX(CASE WHEN home_goals IS NOT NULL THEN round END), 0), MAX(round)
+            FROM fixture WHERE season = @season AND competition_id IS NOT NULL AND cup IS NULL
+            GROUP BY competition_id
+            """, new { season }).ToDictionary(r => r.Competition, r => ((int)r.Played, (int)r.All));
+
+        // how strong each league is: its clubs' strengths this season, on average
+        var strength = _conn.Rows<(long Club, double Strength)>(
+                "SELECT club_id, strength FROM career_strength WHERE season = @season", new { season })
+            .ToDictionary(r => r.Club, r => r.Strength);
+
         var leagues = byCompetition.Select(g =>
         {
             var table = g.Value
@@ -58,8 +75,11 @@ public sealed partial class CareerGame
                 .ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
             var played = points.Keys.Count(k => k.Competition == g.Key);
             var leader = table.FirstOrDefault();
+            var kept = g.Value.Where(c => strength.ContainsKey(c.Id)).Select(c => strength[c.Id]).ToList();
+            var (round, all) = rounds.GetValueOrDefault(g.Key);
             return new LeagueFacts(g.Key, g.Value.Count, played == 0 ? 0 : leader.Id, played == 0 ? "" : leader.Name,
-                played, scouted.GetValueOrDefault(g.Key));
+                played, scouted.GetValueOrDefault(g.Key), played == 0 ? 0 : leader.Row.Points, round, all,
+                kept.Count == 0 ? 0 : (int)Math.Round(kept.Average()));
         }).ToList();
 
         // how strong each club of the world is: the world season keeps a number a club, and a

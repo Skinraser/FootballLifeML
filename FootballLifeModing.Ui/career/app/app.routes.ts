@@ -24,7 +24,12 @@ export const routes: Routes = [
   { path: 'competition/continental', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   // another competition of your country, drawn by the World screen's component but kept inside the
   // Competition section, so opening the division below yours does not move the rail to the World
-  { path: 'world', loadComponent: () => import('./pages/world').then(m => m.WorldPage) },
+  // the World screen's five tabs are pages of their own, so the row under the bar carries them
+  { path: 'world', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 0 } },
+  { path: 'world/leagues', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 1 } },
+  { path: 'world/countries', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 2 } },
+  { path: 'world/confederations', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 3 } },
+  { path: 'world/rankings', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 4 } },
   { path: 'world/body', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   { path: 'world/country', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
   { path: 'transfer-centre', loadComponent: () => import('./pages/transfer-centre').then(m => m.TransferCentrePage) },
@@ -133,7 +138,11 @@ export const CAREER_NAV: NavSection[] = [
   {
     id: 'world', title: 'World', colour: '#7FD18B',
     pages: [
-      { path: '/world', title: 'All leagues', icon: 'world' },
+      { path: '/world', title: 'Map', icon: 'world' },
+      { path: '/world/leagues', title: 'Leagues', icon: 'world' },
+      { path: '/world/countries', title: 'Countries', icon: 'world' },
+      { path: '/world/confederations', title: 'Confederations', icon: 'world' },
+      { path: '/world/rankings', title: 'Rankings', icon: 'world' },
     ],
   },
   {

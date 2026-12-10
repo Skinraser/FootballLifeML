@@ -5,6 +5,7 @@ import { money } from '../../core/format';
 import { SearchQuery, SearchRow, TransferFit } from '../../core/models';
 import { AVAILABILITY } from '../../shared/search-filters';
 import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
+import { QuickDone, TxQuickActions } from './quick-actions';
 
 const SORTS = [
   { key: 'fit', label: 'Best fit for us' }, { key: 'level', label: 'Level' }, { key: 'potential', label: 'Potential' },
@@ -15,11 +16,12 @@ const SORTS = [
 /**
  * Who the search found: seven columns, big enough to read from the sofa, and beside them the one
  * thing that decides whether a man is worth opening — where he would play for you, and what he
- * would cost. A opens him, X shortlists him, Y goes back to the filters, LT / RT turn the page.
+ * would cost. A opens him, X shortlists him, Y goes back to the filters, LT / RT turn the page;
+ * right off the list are the offer, the loan, the shortlist and a scout, without opening him.
  */
 @Component({
   selector: 'fl-transfers-results',
-  imports: [DataList, TxBar],
+  imports: [DataList, TxBar, TxQuickActions],
   template: `
     <div class="tx">
       <fl-tx-bar [crumbs]="['Transfers', flow.title(), found()]" />
@@ -55,8 +57,8 @@ const SORTS = [
               <div><span>Your scouts</span><b>{{ r.word }}</b></div>
               <div><span>Would he come?</span><b><span class="join" [attr.data-join]="r.join">{{ joinWord(r.join) }}</span></b></div>
               @if (r.joinWhy) { <div><span>Why</span><b class="why">{{ r.joinWhy }}</b></div> }
-              <div><span>Shortlist</span><b>{{ r.shortlisted ? '★ on it' : 'not on it' }}</b></div>
             </div>
+            <fl-tx-quick [target]="r" (done)="quickDone(r, $event)" />
           } @else {
             <p class="empty">Move down the list to see who a player is.</p>
           }
@@ -87,7 +89,7 @@ const SORTS = [
   `],
 })
 export class TransfersResultsPage extends TransferStep {
-  protected override readonly hints = 'A Profile · X Shortlist · Y Filters · View Sort · LT / RT Page · B Back';
+  protected override readonly hints = 'A Profile · X Shortlist · → Offer, loan, scout · Y Filters · View Sort · LT / RT Page · B Back';
   protected override readonly hasSecondary = true;
   protected override readonly hasThird = true;
   protected override readonly up = '/transfers/search';
@@ -201,14 +203,24 @@ export class TransfersResultsPage extends TransferStep {
     void this.notify.guard(() => this.search());
   }
 
+  /** A button beside the list did something to him: his row shows it. */
+  protected quickDone(r: SearchRow, d: QuickDone) {
+    if (d.kind === 'shortlist') this.markShortlisted(r.id, d.on);
+    else void this.notify.guard(() => this.search());
+  }
+
+  private markShortlisted(id: number, on: boolean) {
+    const res = this.flow.result();
+    if (res) this.flow.result.set({ ...res, rows: res.rows.map(x => x.id === id ? { ...x, shortlisted: on } : x) });
+  }
+
   /** X: on or off the shortlist, for the row you are on. */
   protected override primary() {
     const r = this.row();
     if (!r) return;
     void this.notify.guard(async () => {
       await this.api.setShortlisted(r.id, !r.shortlisted);
-      const res = this.flow.result();
-      if (res) this.flow.result.set({ ...res, rows: res.rows.map(x => x.id === r.id ? { ...x, shortlisted: !r.shortlisted } : x) });
+      this.markShortlisted(r.id, !r.shortlisted);
       this.notify.info(r.shortlisted ? `${r.name} is off your shortlist` : `${r.name} is on your shortlist`);
     });
   }

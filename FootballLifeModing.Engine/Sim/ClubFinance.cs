@@ -282,10 +282,23 @@ public static class ClubFinance
     /// It used to be never less than its bill and a sixth again, so that a club over its budget
     /// could still sign a replacement. That let a club spending more than it earned go on adding
     /// wages for ever: a third of the world's clubs were in debt after two seasons.
+    ///
+    /// Nor may it be more than the club can carry with everything a wage drags along with it:
+    /// every euro of wages costs another <see cref="RunningOfWages"/> in running costs, and the
+    /// operating costs are paid whatever the bill. 62% of income in wages plus its running costs
+    /// is already 84%, and a big club's operating costs are a fifth of what it earns, so a club
+    /// spending its whole budget used to pay out more than it took in, every season, until the
+    /// bank was empty. So the budget is also held to what leaves every cost covered by what the
+    /// club earns and the same tenth of its savings (or less the same quarter of its debt): at its
+    /// budget a club breaks even, drawing on its savings only as fast as it was allowed to.
     /// </summary>
-    public static long WageBudget(long income, long balance) =>
-        Math.Max(0, Economy.Round((income * WageShare + Math.Max(0, balance) * SavingsToWages
-                                   - Math.Max(0, -balance) * DebtFromWages) / 52.0));
+    public static long WageBudget(long income, long balance)
+    {
+        var savings = Math.Max(0, balance) * SavingsToWages - Math.Max(0, -balance) * DebtFromWages;
+        var share = income * WageShare + savings;
+        var covered = (income - Operating(income) + savings) / (1 + RunningOfWages);
+        return Math.Max(0, Economy.Round(Math.Min(share, covered) / 52.0));
+    }
 
     /// <summary>
     /// What a club may spend in fees next season. A club in debt pays the debt first: what it

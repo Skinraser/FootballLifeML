@@ -6,14 +6,16 @@ import { TransferFit, TransferTarget } from '../../core/models';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
 import { OfferData, OfferDialog } from '../../shared/offer-dialog';
 import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
+import { TxQuickActions } from './quick-actions';
 
 /**
  * The players you are watching: the list, and beside it the man the pad is on as the search
- * results show him. A opens his profile, X makes an offer in its popup, Y takes him off the list.
+ * results show him. A opens his profile, X makes an offer in its popup, Y takes him off the list;
+ * right off the list are the offer, the loan and a scout, without opening him.
  */
 @Component({
   selector: 'fl-transfers-shortlist',
-  imports: [DataList, TxBar],
+  imports: [DataList, TxBar, TxQuickActions],
   template: `
     <div class="tx">
       <fl-tx-bar [crumbs]="['Transfers', 'Shortlist']" />
@@ -42,6 +44,7 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
                 @if (f.joinWhy) { <div><span>Why</span><b class="why">{{ f.joinWhy }}</b></div> }
               }
             </div>
+            <fl-tx-quick [target]="quick()" [showShortlist]="false" (done)="reload()" />
           } @else if (list().length) {
             <p class="empty">Move down the list to see who a player is.</p>
           }
@@ -62,7 +65,7 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
   `],
 })
 export class TransfersShortlistPage extends TransferStep {
-  protected override readonly hints = 'A Profile · X Make an offer · Y Take off the list · B Back';
+  protected override readonly hints = 'A Profile · X Make an offer · → Loan, scout · Y Take off the list · B Back';
   protected override readonly hasSecondary = true;
   private readonly dialog = inject(MatDialog);
   protected readonly joinWord = joinWord;
@@ -80,6 +83,13 @@ export class TransfersShortlistPage extends TransferStep {
     { label: 'Club', value: t => t.club ?? 'Free agent', kind: 'muted', crest: t => ({ kind: 'clubs' as const, id: t.clubId ?? null, name: t.club ?? '' }) },
     { label: 'Value', value: t => money(t.value), width: '84px', align: 'end' },
   ];
+
+  protected readonly quick = computed(() => {
+    const t = this.row();
+    return t ? { id: t.id, name: t.name, clubId: t.clubId, shortlisted: true, known: t.known } : null;
+  });
+
+  protected reload() { void this.notify.guard(() => this.load()); }
 
   protected async load() {
     const list = await this.api.shortlist();

@@ -306,25 +306,25 @@ Euro qualifying group where UEFA gives them a reduced one, so their June 2027 is
 **Built, 2026-10-28.** Every confederation now has a `wcq` of its own, played over the
 international windows of 2028 and 2029, and each sends its own allocation straight into FIFA's
 competition — 16 UEFA, 9 CAF, 8 AFC, 6 CONMEBOL, 6 CONCACAF, 1 OFC, with CAF, AFC, CONMEBOL, OFC
-and CONCACAF sending one, one, one, one and two into the play-off tournament. That is 46 direct
+and CONCACAF sending one, one, one, one and two into the intercontinental play-off. That is 46 direct
 and 2 from the play-off: the 48 of the 2030 finals, which had been sitting dated-less in
 `fifa.json` since before any of this. The finals now have days: the play-off in March 2030, the
 groups from 13 June, the final on 21 July.
 
 Settled with the user on 2026-11-24: the 2030 hosts (Spain, Portugal, Morocco) play their
 confederation's qualifying like everyone else, the places are 2026's until FIFA announces 2030's,
-and the play-off tournament keeps 2026's format. OFC's qualifying is the 2026 cycle's three
+and the intercontinental play-off keeps 2026's format. OFC's qualifying is the 2026 cycle's three
 rounds, moved four years on: the four lowest ranked in a knockout (September 2028), its winner and
 the best seven in two groups of four (October–November 2028), the top two of each in a knockout
 (March 2029) whose winner qualifies and whose loser goes to the play-off.
 
 CAF's qualifying is the 2026 cycle's (settled with the user on 2026-12-08): nine groups of six,
 the winners through, and the four best runners-up to semi-finals and a final at one venue
-(13 and 16 November 2029) whose winner goes to the play-off tournament. Where the groups are not
+(13 and 16 November 2029) whose winner goes to the intercontinental play-off. Where the groups are not
 all one size, the runners-up are ranked without their results against the sixth-placed teams
 (`same_matches`), as in 2026 after Eritrea withdrew.
 
-The play-off tournament itself is 2026's (settled 2026-12-08): six teams by FIFA ranking, the two
+The intercontinental play-off itself is 2026's (settled 2026-12-08): six teams by FIFA ranking, the two
 best waiting in the two finals while the other four play semi-finals (21 March 2030), then each
 waiting team against a semi-final winner (26 March), the two winners into the finals. A knockout
 stage's `seeds_through` says how many of its best-ranked wait out the round in the one its winners
@@ -335,7 +335,7 @@ published (settled with the user on 2026-11-25). The 10 lowest-ranked play two-l
 (22 and 26 March 2028). The 5 winners and the best 25 play six groups of five, each team meeting the
 others once, over the June 2028 and June 2029 windows. The top two of each group play three groups
 of four, home and away (September–November 2029). For 2030's 6 + 2 places, each final-round group's
-top two qualify and the two best thirds go straight to the play-off tournament.
+top two qualify and the two best thirds go straight to the intercontinental play-off.
 
 Two things in the engine made it work.
 

@@ -348,6 +348,52 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void A_small_field_in_a_big_bracket_still_reaches_a_final_of_two()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        // eight clubs in a bracket of sixteen, as the CFU Club Shield's few in its: played round by
+        // round the field halved to one club in the final, who won it without a match
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var tcl = body.Competitions[0];
+        tcl.Entry.Rows =
+        [
+            new AccessRow
+            {
+                Ranks = [1, 4],
+                Places = [new SlotPlace { Slot = "CH", Stage = "tcl-r16" }, new SlotPlace { Slot = "N2", Stage = "tcl-r16" }],
+            },
+        ];
+        tcl.Stages =
+        [
+            new StageDef { Id = "tcl-r16", Name = "Round of 16", Kind = "knockout", Legs = 1, Clubs = 16, Dates = [$"{Season}-09-15"],
+                           Out = [new Flow { Who = "winners", To = "tcl-qf" }] },
+            new StageDef { Id = "tcl-qf", Name = "Quarter-finals", Kind = "knockout", Legs = 1, Clubs = 8, Dates = [$"{Season}-10-20"],
+                           Out = [new Flow { Who = "winners", To = "tcl-sf" }] },
+            new StageDef { Id = "tcl-sf", Name = "Semi-finals", Kind = "knockout", Legs = 1, Clubs = 4, Dates = [$"{Season}-11-24"],
+                           Out = [new Flow { Who = "winners", To = "tcl-final" }] },
+            new StageDef { Id = "tcl-final", Name = "Final", Kind = "final", Legs = 1, Clubs = 2, Neutral = true, Dates = [$"{Season + 1}-04-14"] },
+        ];
+        BodyStore.Save(file, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayOut(game, clubs[0]);
+
+        int Matches(string stage) => (int)db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE edition = @Season AND competition = 'tcl' AND stage = @stage AND home_goals IS NOT NULL",
+            new { Season, stage });
+        // the eight skip the round of sixteen, then four ties, two and the final
+        Assert.Equal(0, Matches("tcl-r16"));
+        Assert.Equal(4, Matches("tcl-qf"));
+        Assert.Equal(2, Matches("tcl-sf"));
+        Assert.Equal(1, Matches("tcl-final"));
+        Assert.NotNull(game.Continental("tbf/tcl")!.Winner);
+    }
+
+    [Fact]
     public void Two_leagues_drawn_cross_league_meet_only_each_other_three_times_each()
     {
         // the Leagues Cup's phase one: eighteen of Liga MX and eighteen of MLS, three matches each,

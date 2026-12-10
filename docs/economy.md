@@ -56,7 +56,7 @@ figure above. So a match shows a believable crowd and a believable take, and the
 |---|---|---|
 | **Wages** | the club's weekly bill | every Monday |
 | **Running costs** (travelling, matchday staff) | 35% of the wage bill | every Monday |
-| **Operating costs** (the ground, the academy, the offices, the fees still being written off) | 5–42% of a season's income, by how big the club is | every Monday |
+| **Operating costs** (the ground, the academy, the offices, the fees still being written off) | 5–20% of a season's income, by how big the club is | every Monday |
 | **Transfer fees** | what it agreed | on the day |
 
 The wage bill is worked out for every club in the world on 30 June and kept on the club's row, so
@@ -68,8 +68,10 @@ both clubs' bills as it happens; the drift that leaves is corrected each summer.
 On 30 June every club's budgets are set from what it is expected to earn:
 
 ```
-wage budget (a week)  = (income × 55% + savings × 10% − debt × 25%) ÷ 52, never below zero
-                        (as a career begins, never below the contracts it starts with)
+wage budget (a week)  = the smaller of
+                          (income × 62% + savings × 10% − debt × 25%) ÷ 52
+                          (income − operating costs + savings × 10% − debt × 25%) ÷ 1.35 ÷ 52
+                        never below zero (as a career begins, never below the contracts it starts with)
 transfer budget       = max(squad value × 5%, expected income × 15% + min(balance × 40%, income × 50%))
                         − any debt (never below zero)
 ```
@@ -88,8 +90,21 @@ There is no floor under the wage budget any more (see the 2026-11-19 rework belo
 bill is over its budget signs nobody and offers its men no more than they earn, so the ones who
 want more leave when their deals end, and the club lists men it cannot afford.
 
+The second line is the break-even line: every euro of wages brings 35 cents of running costs with
+it, and the operating costs are paid whatever the bill, so 62% of income in wages plus its running
+costs is already 84%, and a club with an operating share near the top of its range paid out more
+than it earned at its full budget, every season, until the bank was empty. Held to the second
+line, a club spending its whole budget covers every cost from what it earns and draws on its
+savings no faster than the tenth a season it is allowed. It only bites above about €75m of
+turnover; below that the 62% share is the smaller.
+
 A club that is relegated earns less next season, because its league's level is lower; one that is
-promoted earns more. That is the whole point: a club's fortunes now follow its results.
+promoted earns more. That is the whole point: a club's fortunes now follow its results. So a club
+that has just gone up or down (`career_division_move` for the season just gone) is budgeted, and
+counted in its new league's pay scale, on what its new league is reckoned to pay it (with the
+sponsors it has signed) rather than on last season's takings, which were another league's. Before
+this, a club relegated from the Bundesliga carried its top-flight operating costs (~€365k a week on
+€97m of turnover) and a €1.5m-a-week wage budget through a season of second-division income.
 
 ## The 2026-11-19 rework: a league pays what it can, a club spends what it earns
 

@@ -237,4 +237,22 @@ public class BodyStructureTests
             "Cup Semi-finals: 3 clubs come in (3 places by rank), but it's set to 4",
         ], BodyCheck.Problems(b, [b]).Select(p => p.Message));
     }
+
+    /// <summary>
+    /// One knockout round of six sends on its three winners: a stage that says two go through
+    /// is two rounds, and the old one-stage play-off tournament sent three to a World Cup of 48.
+    /// </summary>
+    [Fact]
+    public void A_knockout_round_sends_on_half_its_field()
+    {
+        var all = LoadAll();
+        var fifa = all.Single(b => b.Id == "fifa");
+        var wc = fifa.Competitions.Single(c => c.Id == "wc");
+        var semis = wc.Stages.Single(s => s.Id == "wc-ipo");
+        Assert.Equal("Intercontinental play-off semi-finals", semis.Name);
+        semis.SeedsThrough = null;
+        semis.Advance = 2;
+        Assert.Contains("World Cup Intercontinental play-off semi-finals: one round of 6 clubs sends on 3, not 2: make it several stages",
+            BodyCheck.Problems(fifa, all).Select(p => p.Message));
+    }
 }

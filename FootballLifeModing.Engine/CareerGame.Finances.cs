@@ -50,7 +50,19 @@ public sealed partial class CareerGame
         // and how much money each country's football has: where the reckoning would pay its men far
         // more than they really earn, everything its clubs take is brought down together (PlanCountryMoney)
         PlanCountryMoney(books, tiers, pulls, nations, codes, topFlights);
-        PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, Earned());
+        // what each club ACTUALLY took from football last season — its gate, its broadcasters,
+        // its sponsors, its prize money and its European nights — read before the counters are
+        // cleared. Next season's budgets come from that rather than from a reckoning that never
+        // knew about the prize money or the European run, which is how a club could earn half as
+        // much again as its budgets assumed and simply bank the difference (docs/economy.md).
+        // Transfer fees are left out on purpose: selling a player is not turnover.
+        // Except a club that has just gone up or down: last season's money was another league's,
+        // and budgeting a relegated club on its top-flight takings handed it a top-flight
+        // operating cost and wage budget for a season on second-division income. It is reckoned
+        // on its new league instead, as a club with no season behind it is.
+        var earned = Earned();
+        foreach (var moved in ChangedDivision(season)) earned.Remove(moved);
+        PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, earned);
         // and anybody under this season's floor is raised to it before the bills are added up
         var raised = BelowFloors(at);
         using (var raising = _conn.BeginTransaction())
@@ -101,13 +113,7 @@ public sealed partial class CareerGame
         var meanRoot = worth.GroupBy(w => league[w.Key]).ToDictionary(g => g.Key, g => g.Average(w => Math.Sqrt(w.Value)));
         var balances = _conn.Rows<(long Club, long Balance)>("SELECT club_id, balance FROM career_club")
             .ToDictionary(b => b.Club, b => b.Balance);
-        // what each club ACTUALLY took from football last season — its gate, its broadcasters,
-        // its sponsors, its prize money and its European nights — read before the counters are
-        // cleared. Next season's budgets come from that rather than from a reckoning that never
-        // knew about the prize money or the European run, which is how a club could earn half as
-        // much again as its budgets assumed and simply bank the difference (docs/economy.md).
-        // Transfer fees are left out on purpose: selling a player is not turnover.
-        var earned = Earned();
+        // last season's takings stand for next season's (above),
         // except for its sponsors: what they will pay next season is already signed, so that is
         // what counts rather than what they paid in the last one. A club that went a season with
         // its shirt empty and has just signed a deal is not budgeted as if it never would.
@@ -142,7 +148,9 @@ public sealed partial class CareerGame
                 // so neither a bonus earned nor a deal just signed is thrown away.
                 ? had - sponsorsPaid.GetValueOrDefault(club)
                       + Math.Max(sponsorsPaid.GetValueOrDefault(club), commercial.GetValueOrDefault(club))
-                : income.Total + Economy.Round(income.Tv * ClubFinance.PrizeOfTv);
+                // and its sponsors pay what they have signed for, where they have signed
+                : income.Total - income.Commercial + commercial.GetValueOrDefault(club, income.Commercial)
+                  + Economy.Round(income.Tv * ClubFinance.PrizeOfTv);
             var bill = wages[club];
             var balance = balances.TryGetValue(club, out var money) ? money : Economy.Round(bill * (double)OpeningWeeksOfWages);
             return new
@@ -197,6 +205,15 @@ public sealed partial class CareerGame
             .Select(g => g.OrderBy(l => tiers.GetValueOrDefault(l.Competition, 1)).ThenByDescending(l => l.Level).First().Competition)
             .ToHashSet();
     }
+
+    /// <summary>
+    /// The clubs promoted or relegated at the end of the season just gone, now in their new league;
+    /// none as a career begins.
+    /// </summary>
+    HashSet<long> ChangedDivision(int? season) => season is { } gone
+        ? _conn.Rows<long>("SELECT club_id FROM career_division_move WHERE season = @gone AND applied_on IS NOT NULL",
+            new { gone }).ToHashSet()
+        : [];
 
     /// <summary>What each club took from football over the season so far: gate, broadcasting, sponsors, prize money.</summary>
     Dictionary<long, long> Earned() =>

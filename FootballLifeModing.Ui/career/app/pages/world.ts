@@ -1,12 +1,13 @@
 import { Component, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Crest } from '@ui/shared/crest';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day } from '../core/format';
-import { ClubRank, CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
+import { ClubRank, CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, StandingRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
 import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionOf } from '../shared/world-map';
 
 /** A row of the lists: DataList keys its rows by a number, the API by a competition id. */
@@ -26,6 +27,9 @@ function fixed(v: number | undefined) {
   return v === undefined ? '' : v.toFixed(3);
 }
 
+/** The pages of the World section, in the order of its tabs. */
+const WORLD_TABS = ['/world', '/world/leagues', '/world/countries', '/world/confederations', '/world/rankings'];
+
 const KINDS: Record<string, string> = {
   league: 'League', cup: 'Cup', playoff: 'Play-off', super_cup: 'Super cup', continental: 'Continental',
   national_team: 'National teams',
@@ -38,20 +42,14 @@ const KINDS: Record<string, string> = {
  */
 @Component({
   selector: 'fl-world',
-  imports: [MatButtonModule, DataList, Crest, TeamLink],
+  imports: [MatButtonModule, DataList, Crest, TeamLink, NgTemplateOutlet],
   template: `
     <div class="screen world-screen">
-      <div class="world-main">
+      <div class="world-main" [class.wide]="beside() === 'none'">
       <section class="panel map-card">
         <div class="card-head">
           <h1 class="h">Football world</h1>
           <span class="muted sub">{{ subtitle() }}</span>
-          <span class="spacer"></span>
-          <div class="segs" role="group" aria-label="World view">
-            @for (t of tabs; track t; let i = $index) {
-              <button class="seg" tabindex="-1" [class.on]="tab() === i" [attr.aria-pressed]="tab() === i" (click)="selectTab(i)">{{ t }}</button>
-            }
-          </div>
         </div>
 
         @if (tab() === MAP) {
@@ -123,70 +121,118 @@ const KINDS: Record<string, string> = {
             <span class="spacer"></span>
             <span class="muted">{{ leagueRows().length }} leagues · strongest first</span>
           </div>
-          <div class="table-head"><span>Country</span><span>League</span><span class="c">Tier</span><span class="c">Clubs</span><span>Scouted</span><span>Leader</span><span></span></div>
+          <div class="table-head lg"><span class="c">#</span><span>League</span><span class="c">Tier</span><span>Strength</span><span>Round</span><span>Leader</span><span class="c">Pts</span><span>Scouted</span></div>
+          @if (myLeague(); as r) {
+            <div class="lrow lg mine pinned" (click)="focusLeague.set(r.id)">
+              <ng-container *ngTemplateOutlet="lcells; context: { $implicit: r }" />
+            </div>
+          }
           <div class="rows" data-pad-list>
             @for (r of leagueRows(); track r.id) {
-              <div class="lrow" [class.mine]="r.yours" tabindex="0" data-pad-row (keydown)="listKey($event)"
-                   (keydown.enter)="openLeague(r); $event.preventDefault()">
-                <span class="country">
-                  @if (r.nationId) { <fl-crest kind="nations" [id]="r.nationId" [name]="r.country" style="--crest-size: 17px" /> }
-                  <b>{{ r.country }}</b>
-                </span>
-                <span class="league">
-                  <span class="nm">{{ r.name }}</span>
-                  @if (r.yours) { <em class="mine-tag">YOUR LEAGUE</em> }
-                </span>
-                <span class="n c tier" [class]="'n c tier t' + r.tier">Tier {{ r.tier }}</span>
-                <span class="n c clubs">{{ r.clubs }}</span>
-                <span class="scout"><i><b [style.width.%]="r.scouted"></b></i><span class="n">{{ r.scouted }}%</span></span>
-                <span class="leader">
-                  @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [flTeam]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
-                  <span class="nm">{{ r.leader || '—' }}</span>
-                </span>
-                <span class="acts">
-                  <button (click)="openLeague(r)">Table</button>
-                  <button class="scout-btn" (click)="openScouting()">Scout</button>
-                </span>
+              <div class="lrow lg" [class.mine]="r.yours" [class.on]="r.id === previewLeague()?.id" tabindex="0" data-pad-row
+                   (keydown)="listKey($event)" (focus)="focusLeague.set(r.id)" (click)="focusLeague.set(r.id)"
+                   (dblclick)="openLeague(r)" (keydown.enter)="openLeague(r); $event.preventDefault()">
+                <ng-container *ngTemplateOutlet="lcells; context: { $implicit: r }" />
               </div>
             } @empty { <p class="empty-state">No leagues match that.</p> }
           </div>
+          <ng-template #lcells let-r>
+            <span class="n c rk">{{ r.rank }}</span>
+            <span class="league">
+              @if (r.nationId) { <fl-crest kind="nations" [id]="r.nationId" [name]="r.country" style="--crest-size: 20px" /> }
+              <span class="who"><b class="nm">{{ r.name }}</b><small>{{ r.country }}</small></span>
+              @if (r.yours) { <em class="mine-tag">YOURS</em> }
+            </span>
+            <span class="n c tier" [class]="'n c tier t' + r.tier">{{ r.tier }}</span>
+            <span class="meter str"><i><b [style.width.%]="strengthPct(r.strength)"></b></i><span class="n">{{ r.strength || '—' }}</span></span>
+            <span class="meter rnd"><i><b [style.width.%]="r.rounds ? (r.round / r.rounds) * 100 : 0"></b></i><span class="n">{{ r.rounds ? r.round + '/' + r.rounds : '—' }}</span></span>
+            <span class="leader">
+              @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
+              <span class="nm">{{ r.leader || 'not started' }}</span>
+            </span>
+            <span class="n c pts">{{ r.leaderId ? r.leaderPoints : '' }}</span>
+            <span class="scout"><i><b [style.width.%]="r.scouted"></b></i><span class="n">{{ r.scouted }}%</span></span>
+          </ng-template>
         }
 
         @if (tab() === COUNTRIES) {
+          <div class="list-bar">
+            <div class="segs small">
+              <button class="seg" tabindex="-1" [class.on]="body() === ''" (click)="body.set('')">All</button>
+              @for (b of countryBodies(); track b.id) {
+                <button class="seg" tabindex="-1" [class.on]="body() === b.id" (click)="body.set(b.id)">{{ b.name }}</button>
+              }
+            </div>
+            <input class="search wide" type="search" placeholder="Country" [value]="query()"
+                   (input)="query.set($any($event.target).value)" aria-label="Search for a country" />
+            <span class="spacer"></span>
+            <span class="muted">{{ countryRows().length }} countries</span>
+          </div>
           <div class="country-split">
             <div class="country-list" data-pad-list>
-              @for (c of countryList(); track c.id) {
-                <button class="crow" data-pad-row [class.on]="c.id === selCountry()?.id" (keydown)="listKey($event)" (focus)="sel.set(c.code || c.id)"
+              @for (c of countryRows(); track c.id) {
+                <button class="crow" data-pad-row [class.on]="c.id === countryCard()?.id" [class.yours]="c.yours"
+                        (keydown)="listKey($event)" (focus)="sel.set(c.code || c.id)"
                         (keydown.enter)="openCountry(c.id); $event.preventDefault()" (click)="sel.set(c.code || c.id)">
-                  @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 22px" /> }
-                  <span class="who"><b>{{ c.name }}</b><small>{{ c.top }}</small></span>
-                  <span class="count">{{ c.leagues.length }}</span>
+                  @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 24px" /> }
+                  <span class="who"><b>{{ c.name }}</b><small>{{ c.leagues.length }} div · {{ c.clubs }} clubs · {{ c.scouted }}% scouted</small></span>
+                  <span class="lead">
+                    @if (c.leagues[0]?.leaderId) {
+                      <fl-crest kind="clubs" [id]="c.leagues[0].leaderId" [name]="c.leagues[0].leader" style="--crest-size: 15px" />
+                      <span>{{ c.leagues[0].leader }}</span>
+                    }
+                  </span>
                 </button>
               } @empty { <p class="empty-state">No countries.</p> }
             </div>
             @if (countryCard(); as c) {
               <div class="country-detail">
                 <div class="cd-head">
-                  @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 44px" /> }
-                  <div><div class="h big">{{ c.name }}</div><div class="muted">{{ c.sub }}</div></div>
+                  @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 48px" /> }
+                  <div>
+                    <div class="h big">{{ c.name }}</div>
+                    <div class="muted">{{ c.sub }}@if (countryRank(); as r) { · {{ r.body }} rank {{ r.rank }} ({{ fixed(r.total) }}) }</div>
+                  </div>
                   <span class="spacer"></span>
                   <button matButton="filled" (click)="openCountry(c.id)">Open country</button>
                 </div>
-                <div class="table-head country"><span>League</span><span class="c">Tier</span><span class="c">Clubs</span><span>Scouted</span><span>Leader</span><span></span></div>
-                <div class="rows">
-                  @for (r of c.leagues; track r.id) {
-                    <div class="lrow country" [class.mine]="r.yours">
-                      <span class="league"><span class="nm">{{ r.name }}</span>@if (r.yours) { <em class="mine-tag">YOUR LEAGUE</em> }</span>
-                      <span class="n c tier" [class]="'n c tier t' + r.tier">Tier {{ r.tier }}</span>
-                      <span class="n c clubs">{{ r.clubs }}</span>
-                      <span class="scout"><i><b [style.width.%]="r.scouted"></b></i><span class="n">{{ r.scouted }}%</span></span>
-                      <span class="leader">
-                        @if (r.leaderId) { <fl-crest kind="clubs" [id]="r.leaderId" [flTeam]="r.leaderId" [name]="r.leader" style="--crest-size: 16px" /> }
-                        <span class="nm">{{ r.leader || '—' }}</span>
-                      </span>
-                      <span class="acts"><button (click)="openLeague(r)">Table</button></span>
-                    </div>
-                  }
+                <div class="cd-grid">
+                  <section class="cd-col">
+                    <span class="label">League pyramid</span>
+                    @for (r of c.leagues; track r.id) {
+                      <button class="pyr" [class.mine]="r.yours" (click)="openLeague(r)">
+                        <span class="n c tier" [class]="'n c tier t' + r.tier">{{ r.tier }}</span>
+                        <span class="who">
+                          <b>{{ r.name }}@if (r.yours) { <em class="mine-tag">YOURS</em> }</b>
+                          <small>{{ r.clubs }} clubs · strength {{ r.strength || '—' }} · {{ r.rounds ? 'round ' + r.round + ' of ' + r.rounds : 'no fixtures yet' }}</small>
+                          <span class="bar"><i [style.width.%]="r.rounds ? (r.round / r.rounds) * 100 : 0"></i></span>
+                        </span>
+                        <span class="lead">
+                          @if (r.leaderId) {
+                            <fl-crest kind="clubs" [id]="r.leaderId" [name]="r.leader" style="--crest-size: 18px" />
+                            <span><b>{{ r.leader }}</b><small>{{ r.leaderPoints }} pts</small></span>
+                          } @else { <small>not started</small> }
+                        </span>
+                      </button>
+                    }
+                  </section>
+                  <section class="cd-col">
+                    <span class="label">Cups</span>
+                    @for (cup of countryCups(); track cup.id) {
+                      <button class="cupline" (click)="open(cup)">
+                        <fl-crest [kind]="cup.badgeKind" [id]="cup.badgeId" [name]="cup.name" style="--crest-size: 22px" />
+                        <span class="who"><b>{{ cup.name }}</b><small>{{ kind(cup) }} · {{ where(cup) }}</small></span>
+                        <span class="pill" [class]="'pill ' + cup.state">{{ status(cup) }}</span>
+                      </button>
+                    } @empty { <p class="empty-state">No cups in its structure.</p> }
+                    <span class="label sp">In Europe next season</span>
+                    @if (countryRank(); as r) {
+                      @for (p of r.places; track p.competitionId) {
+                        <div class="place"><b>{{ p.short || p.competition }}</b><span class="count">{{ p.count }}</span>
+                          <small>{{ placeText(p) }}</small></div>
+                      } @empty { <p class="empty-state">Its rank buys no continental places.</p> }
+                    } @else { <p class="empty-state">Its confederation keeps no ranking in these files.</p> }
+                  </section>
                 </div>
               </div>
             }
@@ -194,40 +240,44 @@ const KINDS: Record<string, string> = {
         }
 
         @if (tab() === BODIES) {
-          <div class="filter-bar bodies">
-            <div class="segments">
-              <button tabindex="-1" [class.on]="body() === ''" (click)="body.set('')">All<small>{{ nationCount() }}</small></button>
-              @for (b of nationBodies(); track b.id) {
-                <button tabindex="-1" [class.on]="body() === b.id" (click)="body.set(b.id)">{{ b.name }}<small>{{ b.count }}</small></button>
+          <div class="body-split">
+            <nav class="rail" data-pad-list>
+              @for (b of railBodies(); track b.id) {
+                <button class="rb" data-pad-row [class.on]="b.id === railBody()?.id" [style.--body-tint]="tint(b.id)"
+                        (keydown)="listKey($event)" (focus)="body.set(b.id)" (click)="body.set(b.id)">
+                  <b>{{ b.name }}</b>
+                  <small>{{ b.own }} competition{{ b.own === 1 ? '' : 's' }} · {{ b.running }} running</small>
+                  @if (b.countries) { <small>{{ b.countries }} countries</small> }
+                </button>
               }
-            </div>
-            <span class="spacer"></span>
-            <input class="search wide" type="search" placeholder="Competition" [value]="query()"
-                   (input)="query.set($any($event.target).value)" aria-label="Search for a competition" />
-          </div>
-
-          <!-- one card a confederation, with every competition it runs under its own name -->
-          <div class="countries">
-            @for (g of nationGroups(); track g.id) {
-              <section class="country-card">
-                <span class="flag-strip plain"></span>
-                <header>
-                  <span class="name">{{ g.name }}</span>
-                  <span class="comps">{{ g.comps.length }} comp{{ g.comps.length === 1 ? '' : 's' }}</span>
-                </header>
-                @for (part of g.parts; track part.k) {
-                  <span class="part-label">{{ part.k }}</span>
-                  @for (comp of part.comps; track comp.id) {
-                    <button class="comp" (click)="open(comp)">
-                      <fl-crest [kind]="comp.badgeKind" [id]="comp.badgeId" [name]="comp.name" style="--crest-size: 18px" />
-                      <span class="comp-name">{{ comp.name }}</span>
-                      <span class="where">{{ where(comp) }}</span>
-                    </button>
-                  }
-                }
-              </section>
-            } @empty {
-              <p class="empty-state">Nothing matches that.</p>
+            </nav>
+            @if (railBody(); as b) {
+              <div class="body-main">
+                <div class="cd-head">
+                  <div><div class="h big">{{ b.name }}</div><div class="muted">{{ b.own }} competitions it runs itself · {{ b.running }} running now</div></div>
+                </div>
+                @for (part of bodyParts(); track part.k) {
+                  <span class="label">{{ part.k }}</span>
+                  <div class="ccards">
+                    @for (c of part.comps; track c.id) {
+                      <button class="ccard" [style.--body-tint]="tint(c.bodyId)" (click)="open(c)">
+                        <span class="band"></span>
+                        <span class="top">
+                          <fl-crest [kind]="c.badgeKind" [id]="c.badgeId" [name]="c.name" style="--crest-size: 34px" />
+                          <span class="pill" [class]="'pill ' + c.state">{{ status(c) }}</span>
+                        </span>
+                        <b>{{ c.name }}</b>
+                        <small>{{ where(c) }}</small>
+                        <span class="bar"><i [style.width.%]="progress(c)"></i></span>
+                        <span class="foot">
+                          <span>{{ c.stages }} stage{{ c.stages === 1 ? '' : 's' }}</span>
+                          <span>{{ c.state === 'underway' && c.nextDate ? 'next ' + shortDay(c.nextDate) : c.state === 'finished' ? 'ended ' + shortDay(c.ends) : 'ends ' + shortDay(c.ends) }}</span>
+                        </span>
+                      </button>
+                    }
+                  </div>
+                } @empty { <p class="empty-state">It runs nothing of its own in these files.</p> }
+              </div>
             }
           </div>
         }
@@ -254,12 +304,11 @@ const KINDS: Record<string, string> = {
             </p>
           } @else {
           <app-data-list [items]="rankRows()" [columns]="rankColumns()" [idOf]="rankId"
-                         [selectedId]="pickedRank() ?? yourRank()" (select)="toggleRank($event.key)"
+                         [selectedId]="pickedRank() ?? yourRank()" (select)="pickedRank.set($event.key)"
                          emptyText="None of the structure files ranks its associations." />
           <p class="note">
-            The last column is the season being played; the ones before it are the seasons the ranking still counts.
-            The columns after it are the places the rank is worth — click a country to see where each of them
-            enters, and click it again to close it.
+            The last season column is the one being played. The columns after the coefficient are the places the rank buys
+            next season; the panel beside follows the country you point at.
           </p>
           }
         }
@@ -267,6 +316,75 @@ const KINDS: Record<string, string> = {
 
       <!-- the canvas's right-hand column: what is on across the world, who is best, and the word
            going round -->
+      @if (beside() === 'league') {
+      <aside class="beside">
+        @if (previewLeague(); as r) {
+          <section class="panel grow lp">
+            <div class="lp-head">
+              <fl-crest [kind]="r.badgeKind" [id]="r.badgeId" [name]="r.name" style="--crest-size: 44px" />
+              <div class="who"><div class="h">{{ r.name }}</div>
+                <div class="muted">{{ r.country }} · tier {{ r.tier }} · #{{ r.rank }} by strength</div></div>
+            </div>
+            <div class="pop-tiles four">
+              <div class="tile"><span class="k">Strength</span><b class="n gold">{{ r.strength || '—' }}</b></div>
+              <div class="tile"><span class="k">Round</span><b class="n">{{ r.rounds ? r.round + '/' + r.rounds : '—' }}</b></div>
+              <div class="tile"><span class="k">Clubs</span><b class="n teal">{{ r.clubs }}</b></div>
+              <div class="tile"><span class="k">Scouted</span><b class="n purple">{{ r.scouted }}%</b></div>
+            </div>
+            <span class="label">Table</span>
+            <div class="mini">
+              <div class="mt head"><span>#</span><span>Club</span><span class="c">P</span><span class="c">GD</span><span class="c">Pts</span></div>
+              @for (t of previewTable(); track t.clubId) {
+                <div class="mt" [class.mine]="t.yours" [class.gap]="t.gap">
+                  <span class="n">{{ t.position }}</span>
+                  <span class="club"><fl-crest kind="clubs" [id]="t.clubId" [flTeam]="t.clubId" [name]="t.club" style="--crest-size: 16px" /><span class="nm">{{ t.club }}</span></span>
+                  <span class="n c">{{ t.played }}</span>
+                  <span class="n c">{{ t.goalDifference > 0 ? '+' + t.goalDifference : t.goalDifference }}</span>
+                  <b class="n c">{{ t.points }}</b>
+                </div>
+              } @empty { <p class="empty-state">{{ previewLoading() ? 'Reading the table…' : 'No table yet.' }}</p> }
+            </div>
+            <div class="pop-acts">
+              <button matButton="filled" (click)="openLeague(r)">Open league</button>
+              <button matButton (click)="openScouting()">Scout it</button>
+            </div>
+          </section>
+        }
+      </aside>
+      } @else if (beside() === 'rank') {
+      <aside class="beside">
+        @if (rankFocus(); as r) {
+          <section class="panel grow rp">
+            <div class="lp-head">
+              @if (r.nationId) { <fl-crest kind="nations" [id]="r.nationId" [name]="r.nation" style="--crest-size: 44px" /> }
+              <div class="who"><div class="h">{{ r.nation }}</div>
+                <div class="muted">{{ shownRanking()?.name }}@if (r.yours) { · your country }</div></div>
+            </div>
+            <div class="pop-tiles">
+              <div class="tile"><span class="k">Rank</span><b class="n gold">{{ r.rank }}</b></div>
+              <div class="tile"><span class="k">Coefficient</span><b class="n">{{ fixed(r.total) }}</b></div>
+              <div class="tile"><span class="k">Moved</span><b class="n" [class.teal]="r.moved > 0" [class.red]="r.moved < 0">{{ r.moved > 0 ? '+' + r.moved : r.moved || '—' }}</b></div>
+            </div>
+            <span class="label">Seasons counted</span>
+            <div class="seasons">
+              @for (v of r.values; track $index) {
+                <div class="sea"><span class="muted">{{ shownRanking()?.columns?.[$index] }}</span>
+                  <i><b [style.width.%]="seasonPct(v)"></b></i><span class="n">{{ fixed(v) }}</span></div>
+              }
+            </div>
+            <span class="label">What the rank buys next season</span>
+            @for (c of r.places ?? []; track c.competitionId) {
+              <section class="cup">
+                <h4>{{ c.competition }}<span class="count">{{ c.count }}</span></h4>
+                @for (e of c.entries; track $index) {
+                  <div class="entry"><b>{{ e.label }}</b><span>{{ e.stage }}</span></div>
+                }
+              </section>
+            } @empty { <p class="note">No continental place: its confederation's access lists don't reach it.</p> }
+          </section>
+        }
+      </aside>
+      } @else if (beside() === 'world') {
       <aside class="beside">
         <section class="panel">
           <span class="label">Continental &amp; international</span>
@@ -314,32 +432,8 @@ const KINDS: Record<string, string> = {
           </div>
         </section>
       </aside>
-      </div>
-
-      <!-- what a rank buys: opened by clicking a country in the table and closed by clicking it
-           again, a panel of its own, as the competition detail below is, so it is never clipped
-           by the table's -->
-      @if (tab() === RANKINGS && shownPlaces(); as p) {
-        <section class="panel detail">
-          <div class="panel-head">
-            <h2 class="title">{{ p.nation }}<span class="sub">what its rank is worth</span></h2>
-          </div>
-          @if (p.places.length === 0) {
-            <p class="note">No continental place: its confederation's access lists don't reach it.</p>
-          } @else {
-            <div class="cups">
-              @for (c of p.places; track c.competitionId) {
-                <section class="cup">
-                  <h4>{{ c.competition }}<span class="count">{{ c.count }}</span></h4>
-                  @for (e of c.entries; track $index) {
-                    <div class="entry"><b>{{ e.label }}</b><span>{{ e.stage }}</span></div>
-                  }
-                </section>
-              }
-            </div>
-          }
-        </section>
       }
+      </div>
 
       @if (picked(); as c) {
         <section class="panel detail">
@@ -574,6 +668,111 @@ const KINDS: Record<string, string> = {
 
     .world-screen { grid-template-rows: auto auto 1fr; }
 
+    /* ------------------------------------------------------------------ the tabs as the boards draw them */
+    .world-main.wide { grid-template-columns: minmax(0, 1fr); }
+    .label.sp { margin-top: 14px; }
+    .red { color: var(--bad, #FF6B6B); }
+
+    /* Leagues: the world's leagues by strength, yours pinned, a preview of the one pointed at */
+    .table-head.lg, .lrow.lg { grid-template-columns: 44px minmax(0, 1.5fr) 44px 150px 130px minmax(0, 1fr) 48px 130px; }
+    .lrow.lg { min-height: 46px; cursor: pointer; }
+    .lrow.lg.on { background: rgba(245, 184, 61, .07); box-shadow: inset 3px 0 0 var(--accent); }
+    .lrow.pinned { margin: 4px 0 6px; border: 1px dashed var(--accent-line); }
+    .lrow .rk { color: var(--faint); font-size: 13px; }
+    .lrow .who { display: flex; flex-direction: column; min-width: 0; }
+    .lrow .who b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lrow .who small { font-size: 11px; color: var(--faint); margin-top: 1px; }
+    .lrow .pts { font-weight: 700; }
+    .meter { display: flex; align-items: center; gap: 8px; }
+    .meter i { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: block; }
+    .meter i b { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+    .meter.rnd i b { background: #5AA9FF; }
+    .meter .n { min-width: 40px; text-align: right; font-size: 13px; }
+
+    .lp, .rp { gap: 12px; }
+    .lp-head { display: flex; align-items: center; gap: 14px; }
+    .lp-head .who { min-width: 0; }
+    .lp-head .h { font: 700 24px/1.05 var(--heading); }
+    .lp-head .muted { margin-top: 4px; }
+    .pop-tiles.four { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+    .rp .pop-tiles { margin-top: 0; }
+    .mini { display: flex; flex-direction: column; }
+    .mt { display: grid; grid-template-columns: 26px minmax(0, 1fr) 30px 38px 36px; gap: 8px; align-items: center;
+      padding: 5px 4px; font-size: 13px; border-bottom: 1px solid var(--row-line); }
+    .mt.head { font: 600 9px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .mt .c { text-align: center; }
+    .mt .club { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .mt .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mt.mine { background: var(--accent-soft); color: var(--accent); border-radius: 6px; }
+    .mt.gap { margin-top: 10px; border-top: 1px dashed var(--line-strong); }
+    .seasons { display: flex; flex-direction: column; gap: 6px; }
+    .sea { display: grid; grid-template-columns: 70px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 12px; }
+    .sea i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: block; }
+    .sea i b { display: block; height: 100%; border-radius: 3px; background: #5AA9FF; }
+    .sea .n { text-align: right; }
+    .rp .cup h4 { opacity: 1; color: var(--muted); }
+
+    /* Countries: a confederation's countries, and the one pointed at in full */
+    .crow { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 130px); }
+    .crow.yours { border-color: rgba(53, 208, 127, .35); }
+    .crow .lead { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; color: var(--muted); justify-content: flex-end; }
+    .crow .lead span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .country-split { grid-template-columns: 380px minmax(0, 1fr); }
+    .country-detail { padding: 18px; overflow: auto; }
+    .cd-head { padding: 0 0 16px; }
+    .cd-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; min-height: 0; }
+    .cd-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .pyr, .cupline { display: grid; gap: 12px; align-items: center; width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .025); color: var(--text); font: inherit;
+      text-align: left; cursor: pointer; }
+    .pyr:hover, .cupline:hover { border-color: var(--accent-line); }
+    .pyr { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 170px); }
+    .pyr.mine { background: var(--accent-soft); border-color: var(--accent-line); }
+    .pyr .tier { padding: 6px 0; }
+    .pyr .who, .cupline .who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .pyr .who b, .cupline .who b { font-weight: 600; font-size: 14px; display: flex; gap: 8px; align-items: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pyr small, .cupline small { font-size: 11px; color: var(--faint); }
+    .pyr .bar { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .06); margin-top: 3px; }
+    .pyr .bar i { display: block; height: 100%; border-radius: 2px; background: #5AA9FF; }
+    .pyr .lead { display: flex; align-items: center; gap: 8px; min-width: 0; justify-content: flex-end; text-align: right; }
+    .pyr .lead span { display: flex; flex-direction: column; min-width: 0; }
+    .pyr .lead b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cupline { grid-template-columns: 24px minmax(0, 1fr) auto; }
+    .pill { font: 600 10px var(--body-font); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px;
+      border-radius: 6px; background: rgba(255, 255, 255, .06); color: var(--muted); white-space: nowrap; }
+    .pill.underway { background: var(--accent-soft); color: var(--accent); }
+    .pill.finished { opacity: .6; }
+    .place { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .place .count { font-variant-numeric: tabular-nums; color: var(--accent); background: var(--accent-soft);
+      border-radius: 999px; padding: 1px 9px; font-size: 12px; }
+    .place small { grid-column: 1 / -1; font-size: 11px; color: var(--faint); }
+
+    /* Confederations: a rail of the bodies, and the one on show as cards */
+    .body-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; }
+    .rail { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: auto; }
+    .rb { --body-tint: #8CA0BF; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); border-left: 4px solid var(--body-tint); background: rgba(255, 255, 255, .025);
+      color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .rb b { font: 700 18px var(--heading); letter-spacing: .02em; }
+    .rb small { font-size: 11px; color: var(--faint); }
+    .rb.on { background: color-mix(in srgb, var(--body-tint) 14%, transparent); border-color: color-mix(in srgb, var(--body-tint) 50%, transparent); }
+    .body-main { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+    .ccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 8px; }
+    .ccard { --body-tint: #5aa9ff; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card-face);
+      color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .ccard:hover, .ccard:focus { border-color: var(--accent-line); }
+    .ccard .band { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px 180px at 90% 0%, color-mix(in srgb, var(--body-tint) 24%, transparent), transparent 70%); }
+    .ccard > :not(.band) { position: relative; }
+    .ccard .top { display: flex; align-items: center; justify-content: space-between; }
+    .ccard b { font: 700 19px/1.1 var(--heading); }
+    .ccard small { font-size: 12px; color: var(--muted); }
+    .ccard .bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .07); margin-top: 4px; }
+    .ccard .bar i { display: block; height: 100%; border-radius: 2px; background: var(--body-tint); }
+    .ccard .foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+
     .spacer { flex: 1; }
     /* what a rank is worth, under the table it was read from */
     .cups { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 4px 12px 12px; }
@@ -636,16 +835,51 @@ export class WorldPage extends CareerPage {
   ];
   protected readonly jumps = MAP_JUMPS;
 
+  /**
+   * Every league with its place in the world by strength: its clubs' strengths this season, on
+   * average. A league the world season keeps no strength for goes to the end, by tier.
+   */
+  private readonly ranked = computed(() =>
+    [...this.leagues()]
+      .sort((a, b) => (b.strength || 0) - (a.strength || 0) || a.tier - b.tier || b.clubs - a.clubs
+        || a.country.localeCompare(b.country))
+      .map((r, i) => ({ ...r, rank: i + 1 })));
+
   /** The leagues the list shows: the region chips and the search box narrow them. */
   protected readonly leagueRows = computed(() => {
     const q = this.query().trim().toLowerCase();
     const region = this.region();
-    return this.leagues()
+    return this.ranked()
       .filter(r => region === 'all' || (region === 'europe' ? this.europe(r) : !this.europe(r)))
-      .filter(r => !q || r.country.toLowerCase().includes(q) || r.name.toLowerCase().includes(q))
-      .sort((a, b) => Number(b.yours) - Number(a.yours) || a.tier - b.tier || b.clubs - a.clubs
-        || a.country.localeCompare(b.country));
+      .filter(r => !q || r.country.toLowerCase().includes(q) || r.name.toLowerCase().includes(q));
   });
+
+  /** Your league, pinned above the list so it is never scrolled away from. */
+  protected readonly myLeague = computed(() => this.ranked().find(r => r.yours) ?? null);
+
+  /** The league the panel beside the list shows: the one pointed at, else yours, else the top. */
+  protected readonly focusLeague = signal('');
+  protected readonly previewLeague = computed(() => {
+    const all = this.ranked();
+    return all.find(r => r.id === this.focusLeague()) ?? this.myLeague() ?? this.leagueRows()[0] ?? null;
+  });
+
+  private readonly previewRows = signal<StandingRow[]>([]);
+  protected readonly previewLoading = signal(false);
+
+  /** The top of its table, and your club's line under a gap when you are further down. */
+  protected readonly previewTable = computed(() => {
+    const rows = this.previewRows();
+    const top = rows.slice(0, 10).map(r => ({ ...r, gap: false }));
+    const mine = rows.find(r => r.yours);
+    if (mine && mine.position > 10) top.push({ ...mine, gap: true });
+    return top;
+  });
+
+  /** Strengths run from about 50 to 90, so the bar is read from 50 up. */
+  protected strengthPct(v: number) {
+    return v ? Math.max(3, Math.min(100, ((v - 50) / 40) * 100)) : 0;
+  }
 
   /** Whether a league is played in Europe, which is what the region chips sort by. */
   private europe(r: WorldLeagueRow) {
@@ -671,7 +905,7 @@ export class WorldPage extends CareerPage {
         const clubs = leagues.reduce((n, l) => n + l.clubs, 0);
         const scouted = leagues.length ? Math.round(leagues.reduce((n, l) => n + l.scouted, 0) / leagues.length) : 0;
         return {
-          ...c, leagues, clubs, scouted, top: leagues[0]?.name ?? '',
+          ...c, leagues, clubs, scouted, top: leagues[0]?.name ?? '', yours: leagues.some(l => l.yours),
           sub: `${leagues.length} division${leagues.length === 1 ? '' : 's'} · ${clubs} clubs · ${scouted}% scouted`,
         };
       })
@@ -691,8 +925,118 @@ export class WorldPage extends CareerPage {
     return this.countryList().find(c => c.code === want || c.id === want) ?? null;
   });
 
+  /** Which confederation each country plays in, read from its competitions. */
+  private readonly bodyOfCountry = computed(() => {
+    const map = new Map<string, string>();
+    for (const c of this.all()) if (c.scopeId && c.bodyId && c.scopeId !== c.bodyId) map.set(c.scopeId, c.bodyId);
+    return map;
+  });
+
+  /** The confederations that have countries in the save, biggest first: the Countries tab's chips. */
+  protected readonly countryBodies = computed(() => {
+    const names = new Map(this.all().filter(c => c.bodyId).map(c => [c.bodyId, c.body || c.bodyId.toUpperCase()]));
+    const counts = new Map<string, number>();
+    for (const c of this.countryList()) {
+      const b = this.bodyOfCountry().get(c.id);
+      if (b && b !== 'ofc') counts.set(b, (counts.get(b) ?? 0) + 1);
+    }
+    return [...counts].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, name: names.get(id) ?? id, n }));
+  });
+
+  /** The Countries tab's list: the chips narrow it to one confederation, and yours comes first. */
+  protected readonly countryRows = computed(() => {
+    const body = this.body();
+    return this.countryList().filter(c => !body || this.bodyOfCountry().get(c.id) === body);
+  });
+
   /** The Countries tab always has a country open on the right, so it falls back to the first. */
-  protected readonly countryCard = computed(() => this.selCountry() ?? this.countryList()[0] ?? null);
+  protected readonly countryCard = computed(() => {
+    const picked = this.selCountry();
+    const rows = this.countryRows();
+    return (picked && rows.includes(picked) ? picked : null) ?? rows[0] ?? null;
+  });
+
+  /** The open country's cups and super cups. */
+  protected readonly countryCups = computed(() => {
+    const id = this.countryCard()?.id;
+    return this.all().filter(c => c.scopeId === id && c.kind !== 'league')
+      .sort((a, b) => (a.kind === 'cup' ? 0 : 1) - (b.kind === 'cup' ? 0 : 1) || a.name.localeCompare(b.name));
+  });
+
+  /** The open country's line in its confederation's ranking, with the places it buys. */
+  protected readonly countryRank = computed(() => {
+    const c = this.countryCard();
+    if (!c) return null;
+    for (const r of this.rankings()) {
+      const row = r.rows.find(x => (c.nationId && x.nationId === c.nationId) || x.nation === c.name);
+      if (row) return { body: r.bodyName, rank: row.rank, total: row.total, places: row.places ?? [] };
+    }
+    return null;
+  });
+
+  protected placeText(p: CupPlaces) {
+    return p.entries.map(e => `${e.label} → ${e.stage}`).join(' · ');
+  }
+
+  // ------------------------------------------------------------- the confederations, one at a time
+
+  /** The rail: each confederation with what it runs itself and how many countries play in it. */
+  protected readonly railBodies = computed(() => {
+    const order = ['uefa', 'conmebol', 'concacaf', 'caf', 'afc', 'fifa'];
+    const seen = new Map<string, { id: string; name: string; own: number; running: number; countries: number }>();
+    for (const c of this.all()) {
+      if (!c.bodyId || c.bodyId === 'ofc') continue;
+      const b = seen.get(c.bodyId) ?? seen.set(c.bodyId, { id: c.bodyId, name: c.body || c.bodyId.toUpperCase(), own: 0, running: 0, countries: 0 }).get(c.bodyId)!;
+      if (c.scopeId === c.bodyId) {
+        b.own++;
+        if (c.state === 'underway') b.running++;
+      }
+    }
+    for (const b of this.bodyOfCountry().values()) { const x = seen.get(b); if (x) x.countries++; }
+    return [...seen.values()].filter(b => b.own > 0).sort((a, b) => {
+      const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.name.localeCompare(b.name);
+    });
+  });
+
+  /** The confederation on show: the one picked, else your own, else the first. */
+  protected readonly railBody = computed(() => {
+    const all = this.railBodies();
+    const mine = this.bodyOfCountry().get(this.countryList().find(c => c.yours)?.id ?? '');
+    return all.find(b => b.id === this.body()) ?? all.find(b => b.id === mine) ?? all[0] ?? null;
+  });
+
+  /** Its competitions, the clubs' apart from the national teams', the running ones first. */
+  protected readonly bodyParts = computed(() => {
+    const id = this.railBody()?.id;
+    const rank = (c: WorldCompetition) => (c.state === 'underway' ? 0 : c.state === 'upcoming' ? 1 : 2);
+    const own = this.all().filter(c => c.bodyId === id && c.scopeId === id)
+      .sort((a, b) => rank(a) - rank(b) || (b.level ?? 0) - (a.level ?? 0) || a.name.localeCompare(b.name));
+    return [
+      { k: 'Club competitions', comps: own.filter(c => c.kind !== 'national_team') },
+      { k: 'National teams', comps: own.filter(c => c.kind === 'national_team') },
+    ].filter(p => p.comps.length);
+  });
+
+  protected tint(body: string) {
+    return ({ uefa: '#5aa9ff', conmebol: '#f5b83d', afc: '#3dd9c1', caf: '#ff8c6b', concacaf: '#8b7cff', fifa: '#b3a8ff' } as Record<string, string>)[body] ?? '#8CA0BF';
+  }
+
+  protected progress(c: WorldCompetition) {
+    if (c.state === 'finished') return 100;
+    if (c.state === 'upcoming' || !c.stages) return 0;
+    return Math.round(((c.stageNumber ?? 0) / c.stages) * 100);
+  }
+
+  /** What the column beside the tab holds: a league's preview, a rank's worth, the world, or nothing. */
+  protected readonly beside = computed<'league' | 'rank' | 'world' | 'none'>(() => {
+    switch (this.tab()) {
+      case this.LEAGUES: return 'league';
+      case this.RANKINGS: return this.fifaOn() ? 'world' : 'rank';
+      case this.COUNTRIES: case this.BODIES: return 'none';
+      default: return 'world';
+    }
+  });
 
   // --------------------------------------------------------------------------------------- the map
 
@@ -793,6 +1137,19 @@ export class WorldPage extends CareerPage {
 
   constructor() {
     super();
+    // which of the five pages this is: the route says
+    this.tab.set(inject(ActivatedRoute).snapshot.data['tab'] ?? 0);
+    // the preview's table is read for the league pointed at, and only on the Leagues tab
+    effect(() => {
+      const r = this.tab() === this.LEAGUES ? this.previewLeague() : null;
+      if (!r) return;
+      const id = r.id;
+      this.previewLoading.set(true);
+      this.previewRows.set([]);
+      void this.api.worldTable(id).then(v => {
+        if (this.previewLeague()?.id === id) this.previewRows.set(v.table);
+      }).catch(() => undefined).finally(() => { if (this.previewLeague()?.id === id) this.previewLoading.set(false); });
+    });
     // the silhouette is an asset rather than a string in the bundle: 178 shapes of coastline
     void this.http.get('world-map.svg', { responseType: 'text' }).subscribe({
       next: svg => this.svg.set(svg), error: () => this.svg.set(''),
@@ -886,9 +1243,13 @@ export class WorldPage extends CareerPage {
     if (t === this.LEAGUES) {
       const i = this.regions.findIndex(r => r.id === this.region());
       this.region.set(this.regions[(i + 1) % this.regions.length].id);
-    } else if (t === this.BODIES) {
-      const ids = ['', ...this.nationBodies().map(b => b.id)];
+    } else if (t === this.COUNTRIES) {
+      const ids = ['', ...this.countryBodies().map(b => b.id)];
       this.body.set(ids[(ids.indexOf(this.body()) + 1) % ids.length]);
+    } else if (t === this.BODIES) {
+      const ids = this.railBodies().map(b => b.id);
+      const at = ids.indexOf(this.railBody()?.id ?? '');
+      this.body.set(ids[(at + 1) % ids.length] ?? '');
     } else if (t === this.RANKINGS) {
       const all = this.rankings();
       const at = this.fifaOn() ? all.length : all.findIndex(r => r === this.shownRanking());
@@ -901,7 +1262,7 @@ export class WorldPage extends CareerPage {
   /** The tab's list takes the focus when the tab or its filter changes. */
   private focusTab() {
     requestAnimationFrame(() => padFocus([
-      '.rows [data-pad-row]', '.country-list [data-pad-row]', '.countries .comp', '.map-card [data-list] [tabindex="0"]', '.map-card .pin',
+      '.rows [data-pad-row]', '.country-list [data-pad-row]', '.rail [data-pad-row]', '.map-card [data-list] [tabindex="0"]', '.map-card .pin',
     ], { take: true }));
   }
   protected readonly day = day;
@@ -919,10 +1280,10 @@ export class WorldPage extends CareerPage {
   protected readonly rankings = signal<NationRankingView[]>([]);
   protected readonly ranking = signal('');
 
-  /** The ranking being shown: the one picked, or the first that has a table. */
+  /** The ranking being shown: the one picked, else the one your country is in, else the first. */
   protected readonly shownRanking = computed(() => {
     const all = this.rankings();
-    return all.find(r => this.key(r) === this.ranking()) ?? all[0] ?? null;
+    return all.find(r => this.key(r) === this.ranking()) ?? all.find(r => r.rows.some(x => x.yours)) ?? all[0] ?? null;
   });
 
   protected readonly rankRows = computed(() =>
@@ -960,16 +1321,22 @@ export class WorldPage extends CareerPage {
    */
   protected readonly pickedRank = signal<number | null>(null);
 
-  protected readonly shownPlaces = computed<{ nation: string; places: CupPlaces[] } | null>(() => {
-    const at = this.pickedRank();
-    if (at === null) return null;
-    const row = this.rankRows().find(r => r.key === at);
-    return row ? { nation: row.nation, places: row.places ?? [] } : null;
+  /** The country the panel beside the table spells out: the one pointed at, else yours, else the top. */
+  protected readonly rankFocus = computed(() => {
+    const rows = this.rankRows();
+    const at = this.pickedRank() ?? this.yourRank();
+    return rows.find(r => r.key === at) ?? rows[0] ?? null;
   });
 
-  protected toggleRank(key: number) {
-    this.pickedRank.update(open => (open === key ? null : key));
+  /** A season's coefficient against the best season any association of this ranking had. */
+  private readonly seasonTop = computed(() =>
+    Math.max(1, ...(this.shownRanking()?.rows ?? []).flatMap(r => r.values)));
+
+  protected seasonPct(v: number) {
+    return Math.max(2, Math.min(100, (v / this.seasonTop()) * 100));
   }
+
+  protected readonly fixed = fixed;
 
   protected readonly rankId = (r: Row<NationRankRow>) => r.key;
   protected readonly yourRank = computed(() => this.rankRows().find(r => r.yours)?.key ?? null);
@@ -1036,7 +1403,10 @@ export class WorldPage extends CareerPage {
     this.all.set(view.competitions.map((c, key) => ({ ...c, key })));
     const still = this.picked();
     if (still) await this.pick(this.all().find(c => c.id === still.id) ?? null);
+    // the tab's list takes the focus once, when the page has opened on it
+    if (!this.focused) { this.focused = true; this.focusTab(); }
   }
+  private focused = false;
 
   /**
    * A competition opens where it belongs: a country's league or cup on its country's screen, with
@@ -1061,11 +1431,9 @@ export class WorldPage extends CareerPage {
     if (c) this.open(c);
   }
 
+  /** LT / RT move along the row under the bar: each tab is a page of its own (app.routes.ts). */
   protected override selectTab(i: number) {
-    super.selectTab(i);
-    this.picked.set(null);
-    this.focusTab();
-    if (i === this.RANKINGS && this.rankings().length === 0) void this.load();
+    void this.router.navigateByUrl(WORLD_TABS[i]);
   }
 
   protected setScope(id: string) {
@@ -1218,52 +1586,6 @@ export class WorldPage extends CareerPage {
   private readonly ownComps = computed(() =>
     this.ofTab().filter(c => c.scopeId && c.bodyId && c.scopeId === c.bodyId));
 
-  protected readonly nationCount = computed(() => this.ownComps().length);
-
-  /** The confederations that run any, with how many each runs — what the chips count. */
-  protected readonly nationBodies = computed(() => {
-    const seen = new Map<string, { id: string; name: string; count: number }>();
-    for (const c of this.ownComps()) {
-      const found = seen.get(c.bodyId) ?? seen.set(c.bodyId, { id: c.bodyId, name: c.body || c.scope, count: 0 }).get(c.bodyId)!;
-      found.count++;
-    }
-    return [...seen.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  });
-
-  /** One card a confederation: everything it runs itself, the national-team ones first. */
-  protected readonly nationGroups = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    const body = this.body();
-    const byBody = new Map<string, { id: string; name: string; comps: Row<WorldCompetition>[] }>();
-    for (const c of this.ownComps()) {
-      if (body && c.bodyId !== body) continue;
-      if (q && !c.name.toLowerCase().includes(q) && !(c.body || c.scope).toLowerCase().includes(q)) continue;
-      const found = byBody.get(c.bodyId)
-        ?? byBody.set(c.bodyId, { id: c.bodyId, name: c.body || c.scope, comps: [] }).get(c.bodyId)!;
-      found.comps.push(c);
-    }
-    const order = ['uefa', 'conmebol', 'concacaf', 'afc', 'caf', 'ofc', 'fifa'];
-    return [...byBody.values()]
-      .map(g => {
-        // a body runs two different things: the cups its clubs play for, and its national-team
-        // competitions. They are read apart, so the card keeps them apart
-        const clubs = g.comps.filter(c => c.kind !== 'national_team')
-          .sort((a, b) => (a.kind === 'continental' ? 0 : 1) - (b.kind === 'continental' ? 0 : 1) || a.name.localeCompare(b.name));
-        const nations = g.comps.filter(c => c.kind === 'national_team').sort((a, b) => a.name.localeCompare(b.name));
-        return {
-          ...g,
-          parts: [
-            { k: 'Club competitions', comps: clubs },
-            { k: 'National teams', comps: nations },
-          ].filter(p => p.comps.length > 0),
-        };
-      })
-      .sort((a, b) => {
-        const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
-        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.name.localeCompare(b.name);
-      });
-  });
-
   /** What a competition's row says on the right: where its season has got to. */
   protected where(c: WorldCompetition): string {
     if (c.state === 'finished') return 'season over';
@@ -1336,7 +1658,7 @@ export class WorldPage extends CareerPage {
     switch (this.tab()) {
       case 0: return `${n} competitions${today ? `, ${today} playing today` : ''}`;
       case this.BODIES: {
-        const shown = this.nationGroups().reduce((sum, g) => sum + g.comps.length, 0);
+        const shown = this.ownComps().length;
         return `${shown} competition${shown === 1 ? '' : 's'} the confederations run themselves`;
       }
       case this.RANKINGS: {

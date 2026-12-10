@@ -135,7 +135,8 @@ const STANDING = [
               <section tabindex="0" data-read class="panel grow">
                 <span class="label">Seasons behind you</span>
                 <div class="seasons">
-                  @for (s of [...m.seasons].reverse(); track s.season + s.club) {
+                  <!-- newest on top, as the server sends them -->
+                  @for (s of m.seasons; track s.season + s.club) {
                     <!-- a season you left before its end: where the club stood the day you went -->
                     <div class="season-row" [class.left]="s.left" [title]="s.left ? 'Where they stood when you left, after ' + s.played + ' matches' : ''">
                       <span class="n yr">{{ s.season }}</span>

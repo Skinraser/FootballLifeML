@@ -598,12 +598,15 @@ public sealed partial class CareerGame
     public ManagerView Manager()
     {
         var c = Require();
-        // a season shared by two clubs has a row for each, the one you left first
+        // newest first, by the day each spell ended: the day you left, or else the day that
+        // league's season finished (or was to). A season number is not enough: a calendar-year league's 2029
+        // ends before a 2029/30, and a season shared by two clubs has a row for each
         var seasons = _conn.Rows<(long Season, long CompetitionId, string Club, string Competition, long Position, long Points, long Confidence,
                 string? Left, string? Why, long? Played)>("""
             SELECT s.season, s.competition_id, cl.name, co.name, s.position, s.points, s.board_confidence, s.left_on, s.why, s.played
             FROM career_season s JOIN club cl ON cl.id = s.club_id JOIN competition co ON co.id = s.competition_id
-            ORDER BY s.season DESC, coalesce(s.left_on, '9999') DESC
+            LEFT JOIN career_competition_season cs ON cs.competition_id = s.competition_id AND cs.season = s.season
+            ORDER BY coalesce(s.left_on, cs.settled_on, cs.ends, (s.season + 1) || '-12-31') DESC, s.season DESC, s.rowid DESC
             """).Select(s => new SeasonRow(LeagueSeasonLabel(s.CompetitionId, (int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points,
                 (int)s.Confidence, s.Left, s.Why, (int?)s.Played)).ToList();
         // a manager's record is his spells', not his clubs': the matches a club played before he

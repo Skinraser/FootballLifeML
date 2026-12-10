@@ -148,7 +148,7 @@ static class WorldCalendarEndpoints
                     var f = byCompetition[r.CompetitionId!.Value];
                     return new WorldLeagueRow(r.Id, r.Name, r.Scope, r.ScopeId, r.NationId, r.CompetitionId.Value,
                         r.Level ?? 1, f.Clubs, f.LeaderId, f.Leader, f.Scouted, r.CompetitionId == mine,
-                        r.BadgeKind, r.BadgeId, r.State, r.Stage);
+                        r.BadgeKind, r.BadgeId, r.State, r.Stage, f.LeaderPoints, f.Round, f.Rounds, f.Strength);
                 })
                 .OrderBy(r => r.Country, StringComparer.OrdinalIgnoreCase).ThenBy(r => r.Tier)
                 .ToList();
@@ -396,7 +396,8 @@ public sealed record WorldFixturesView(WorldLeagueView? League, List<FixtureView
 /// <param name="Scouted">0–100: what your staff know of the players in that league, on average.</param>
 public sealed record WorldLeagueRow(string Id, string Name, string Country, string CountryId, int? NationId,
                                     long CompetitionId, int Tier, int Clubs, long LeaderId, string Leader,
-                                    int Scouted, bool Yours, string BadgeKind, long BadgeId, string State, string? Stage);
+                                    int Scouted, bool Yours, string BadgeKind, long BadgeId, string State, string? Stage,
+                                    int LeaderPoints = 0, int Round = 0, int Rounds = 0, int Strength = 0);
 
 public sealed record WorldOverviewView(IReadOnlyList<WorldLeagueRow> Leagues,
                                        IReadOnlyList<CareerGame.ClubRank> Ranking, CareerGame.ClubRank? You);

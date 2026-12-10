@@ -266,6 +266,57 @@ public class FinanceTests
     }
 
     [Fact]
+    public void A_club_spending_its_whole_wage_budget_still_covers_every_cost()
+    {
+        // from a club of two million a season to one of three hundred million, with and without savings
+        foreach (var income in new long[] { 2_000_000, 20_000_000, 75_000_000, 100_000_000, 300_000_000 })
+        foreach (var balance in new long[] { 0, income / 2 })
+        {
+            var wages = ClubFinance.WageBudget(income, balance) * 52;
+            var costs = wages + ClubFinance.Running(wages) + ClubFinance.Operating(income);
+            // what it pays out is what it earns, and no more of its savings than it was allowed
+            Assert.True(costs <= income + balance * ClubFinance.SavingsToWages + 52 * 2,
+                $"€{income:N0} a season: €{costs:N0} out");
+        }
+        // a small club is still held to its share of income, not to what it could just carry
+        Assert.Equal(Economy.Round(20_000_000 * ClubFinance.WageShare / 52.0), ClubFinance.WageBudget(20_000_000, 0));
+        // and a big one gets less than that share, because its other costs are bigger
+        Assert.True(ClubFinance.WageBudget(300_000_000, 0) < Economy.Round(300_000_000 * ClubFinance.WageShare / 52.0));
+    }
+
+    [Fact]
+    public void A_club_that_changed_division_is_budgeted_on_its_new_league_not_last_seasons_takings()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            RunTo(game, "2027-06-20");
+            // two clubs took a top flight's television money last season; one of them has just
+            // gone down to this league, the other was here all along
+            var league = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM career");
+            var (down, stayed) = (clubs[5], clubs[6]);
+            db.Connection.Execute("UPDATE career_club SET in_tv = in_tv + 150000000 WHERE club_id IN @both",
+                new { both = new[] { down, stayed } });
+            db.Connection.Execute("""
+                INSERT INTO career_division_move (season, club_id, from_id, to_id, up, why, applied_on)
+                VALUES (2026, @down, @league, @league, 0, 'relegated', '2027-06-01')
+                """, new { down, league });
+            RunTo(game, "2027-07-02");
+
+            var books = db.Connection.Rows<(long Club, long Operating, long WageBudget)>(
+                "SELECT club_id, operating_cost, wage_budget FROM career_club WHERE club_id IN @both",
+                new { both = new[] { down, stayed } }).ToDictionary(b => b.Club);
+            // the relegated club pays the running of a club of its new league, not of its old one
+            Assert.True(books[down].Operating * 3 < books[stayed].Operating,
+                $"relegated €{books[down].Operating:N0} a week against €{books[stayed].Operating:N0}");
+            Assert.True(books[down].WageBudget * 2 < books[stayed].WageBudget);
+        }
+    }
+
+    [Fact]
     public void Next_seasons_wage_budget_counts_the_sponsors_already_signed_for_it()
     {
         var (tmp, db, clubs) = CareerTests.League();

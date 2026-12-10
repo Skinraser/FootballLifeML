@@ -73,15 +73,15 @@
   "extra": [],
   "members": [],
   "notes": [
-   "The whole field comes through the confederations' qualifying and the play-off tournament",
+   "The whole field comes through the confederations' qualifying and the intercontinental play-off",
    "Hosts: Spain, Portugal and Morocco, with one match each in Uruguay, Argentina and Paraguay",
-   "2026: the 48 who really qualified, hosts and play-off winners included. Their qualifying was over before the world begins (1 January 2026), so it isn't played, and this edition's play-off tournament has nobody"
+   "2026: the 48 who really qualified, hosts and play-off winners included. Their qualifying was over before the world begins (1 January 2026), so it isn't played, and this edition's intercontinental play-off has nobody"
   ]
  },
  "stages": [
   {
    "id": "wc-ipo",
-   "name": "Play-off tournament semi-finals",
+   "name": "Intercontinental play-off semi-finals",
    "kind": "knockout",
    "clubs": 6,
    "advance": 4,
@@ -113,7 +113,7 @@
   },
   {
    "id": "wc-ipo-f",
-   "name": "Play-off tournament finals",
+   "name": "Intercontinental play-off finals",
    "kind": "knockout",
    "clubs": 4,
    "advance": 2,

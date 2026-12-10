@@ -1897,6 +1897,13 @@ export interface WorldLeagueRow {
   badgeId: number;
   state: CompetitionState;
   stage: string | null;
+  /** The leader's points so far. */
+  leaderPoints: number;
+  /** The furthest round with a result (0 before it starts), out of the rounds its season has. */
+  round: number;
+  rounds: number;
+  /** Its clubs' strengths this season, on average; 0 when the world season keeps none. */
+  strength: number;
 }
 
 export interface ClubRank {

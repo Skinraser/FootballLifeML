@@ -608,6 +608,19 @@ public sealed partial class CareerGame
             waiting = pool.OrderByDescending(c => ranked.GetValueOrDefault(c, DefaultStrength)).ThenBy(c => c).Take(seeds).ToList();
             pool = pool.Except(waiting).ToList();
         }
+        // A knockout round whose field is half its size or less has nobody to knock out: its clubs
+        // go straight on to the next. Played anyway, a small field — the CFU Club Shield's seven, in
+        // a bracket of sixteen — halves round after round and reaches its final with one club, who
+        // wins it unplayed, and the runner-up's place it gives is lost.
+        if (stage.Kind == "knockout" && stage.Clubs is > 0 and var size && pool.Count >= 2 && pool.Count * 2 <= size
+            && waiting.Count == 0 && stage.Out.Any(f => f.Who == "winners" && !f.Next))
+        {
+            _conn.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@edition, @competition, @stage)",
+                new { edition, competition = competition.Id, stage = stage.Id });
+            PayStageReached(body, competition, stage, edition, pool);
+            foreach (var club in pool) SendOn(body, competition, stage, edition, club, alone: false);
+            return;
+        }
         using var tx = _conn.BeginTransaction();
         _conn.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@edition, @competition, @stage)",
             new { edition, competition = competition.Id, stage = stage.Id }, tx);

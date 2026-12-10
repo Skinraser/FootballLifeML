@@ -7,6 +7,16 @@ import {
   CONFEDERATIONS, JOB_STYLES, JobsBar, JobsStep, dayMonth, daysTo, inDays, ordered, verdictTone, verdictWord, where,
 } from './common';
 
+/** The tab of every national team, beside the confederations. */
+const NATIONS = 'National teams';
+
+function conf(v: Vacancy) { return v.confederation || 'Elsewhere'; }
+
+function byConf(a: string, b: string) {
+  const rank = (c: string) => { const i = CONFEDERATIONS.indexOf(c); return i < 0 ? CONFEDERATIONS.length : i; };
+  return rank(a) - rank(b) || a.localeCompare(b);
+}
+
 /**
  * Every job open around the world as cards, a confederation at a time (LT / RT), likeliest first.
  * Each card leads with your assistant's read and the five things the board weighs; A reads the
@@ -34,8 +44,12 @@ import {
         <p class="lead">{{ lead() }}</p>
         <div class="scroll">
           <div class="cards">
-            @for (v of shown(); track v.clubId; let i = $index) {
-              <button type="button" class="pc" data-card [attr.data-club]="v.clubId" [attr.data-first]="i === 0 ? '' : null"
+            @for (g of groups(); track g.name) {
+              @if (g.name) {
+                <h3 class="conf">{{ g.name }}<small>{{ g.jobs.length }} open{{ g.nations && section() !== NATIONS ? ' · ' + g.nations + ' national' : '' }}</small></h3>
+              }
+            @for (v of g.jobs; track v.clubId) {
+              <button type="button" class="pc" data-card [attr.data-club]="v.clubId" [attr.data-first]="v.clubId === shown()[0]?.clubId ? '' : null"
                       [class.nation]="v.kind === 'nation'" [class.out]="!v.within" (focus)="flow.focused.set(v.clubId)" (click)="read(v)">
                 <div class="hd">
                   <fl-crest kind="clubs" [id]="v.clubId" [name]="v.club" />
@@ -60,9 +74,9 @@ import {
                   }
                 </div>
               </button>
+            }
             } @empty {
-              <p class="empty">{{ flow.onlyMine() ? 'None of the jobs open here will look at you yet. Y shows them all.'
-                : 'No jobs are open here just now. A club\\'s falls open when its season goes badly wrong, a country\\'s when it keeps losing to sides it should beat.' }}</p>
+              <p class="empty">{{ emptyText() }}</p>
             }
           </div>
         </div>
@@ -92,10 +106,14 @@ import {
     .fig b { font: 700 20px var(--heading); white-space: nowrap; }
     .why { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .empty { grid-column: 1 / -1; }
+    .conf { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 8px 0 -4px;
+      font: 800 20px var(--heading); text-transform: uppercase; letter-spacing: .06em; }
+    .conf:first-child { margin-top: 0; }
+    .conf small { font: 500 12.5px var(--body-font); text-transform: none; letter-spacing: 0; color: var(--faint); }
   `],
 })
 export class JobsOpenPage extends JobsStep {
-  protected override readonly hints = 'A Read it · X Apply · Y Only jobs I can get · LT / RT Confederation · B Back';
+  protected override readonly hints = 'A Read it · X Apply · Y Only jobs I can get · LT / RT Tabs · B Back';
   protected override readonly hasSecondary = true;
   protected readonly where = where;
   protected readonly verdictWord = verdictWord;
@@ -110,23 +128,55 @@ export class JobsOpenPage extends JobsStep {
     return this.flow.onlyMine() ? all.filter(v => v.within) : all;
   });
 
-  /** All, then each confederation that has a job open, in the world's order. */
+  protected readonly NATIONS = NATIONS;
+
+  /** All, the national teams, then each confederation that has a job open, in the world's order. */
   protected readonly sections = computed(() => {
     const pool = this.pool();
-    const rank = (c: string) => { const i = CONFEDERATIONS.indexOf(c); return i < 0 ? CONFEDERATIONS.length : i; };
-    const names = [...new Set(pool.map(v => v.confederation || 'Elsewhere'))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-    return [{ name: 'All', count: pool.length }, ...names.map(name => ({ name, count: pool.filter(v => (v.confederation || 'Elsewhere') === name).length }))];
+    const names = [...new Set(pool.map(conf))].sort(byConf);
+    const nations = pool.filter(v => v.kind === 'nation').length;
+    return [
+      { name: 'All', count: pool.length },
+      // always there, empty or not: where to look for a country's job is part of the screen
+      { name: NATIONS, count: nations },
+      ...names.map(name => ({ name, count: pool.filter(v => conf(v) === name).length })),
+    ];
   });
 
-  protected readonly shown = computed(() => {
+  /**
+   * What the cards show, in blocks: All and National teams a confederation at a time under its
+   * heading, a confederation's own tab as one block. Each block likeliest first.
+   */
+  protected readonly groups = computed(() => {
     const s = this.section();
-    return ordered(s === 'All' ? this.pool() : this.pool().filter(v => (v.confederation || 'Elsewhere') === s));
+    const pool = s === NATIONS ? this.pool().filter(v => v.kind === 'nation') : this.pool();
+    if (s !== 'All' && s !== NATIONS) return [{ name: '', nations: 0, jobs: ordered(pool.filter(v => conf(v) === s)) }];
+    return [...new Set(pool.map(conf))].sort(byConf).map(name => {
+      const jobs = ordered(pool.filter(v => conf(v) === name));
+      return { name, nations: jobs.filter(v => v.kind === 'nation').length, jobs };
+    });
   });
+
+  /** What an empty tab says. */
+  protected readonly emptyText = computed(() => {
+    const mine = this.flow.onlyMine();
+    if (this.section() === NATIONS) return mine
+      ? 'No national team that would look at you is looking for a manager. Y shows them all.'
+      : "No national team is looking for a manager just now. A country's job falls open when its board judges a campaign a failure.";
+    return mine
+      ? 'None of the jobs open here will look at you yet. Y shows them all.'
+      : "No jobs are open here just now. A club's falls open when its season goes badly wrong.";
+  });
+
+  /** The cards in the order they are drawn. */
+  protected readonly shown = computed(() => this.groups().flatMap(g => g.jobs));
 
   protected readonly lead = computed(() => {
     const v = this.shown();
     const nations = v.filter(x => x.kind === 'nation').length;
-    const where = this.section() === 'All' ? 'Around the world' : this.section();
+    const s = this.section();
+    if (s === NATIONS) return `National teams · ${v.length} open, a confederation at a time. A country's job falls open when it keeps losing to sides it should beat.`;
+    const where = s === 'All' ? 'Around the world, a confederation at a time' : s;
     return `${where} · ${v.length} open${nations ? `, ${nations} of them national teams` : ''}. Likeliest first: the board decides on your case, not a roll.`;
   });
 

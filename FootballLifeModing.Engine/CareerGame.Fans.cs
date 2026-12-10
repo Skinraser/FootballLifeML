@@ -237,12 +237,13 @@ public sealed partial class CareerGame
         if (c == null || MyClub(c) is not { } club) return null;
         var capacity = (int)(_conn.ExecuteScalar<long?>("SELECT stadium FROM career_club WHERE club_id = @club",
             new { club }) ?? 0);
+        // only this club's own gates: the clubs you managed before keep theirs, and are not counted here
         var gates = _conn.Rows<(long Id, string Date, long Home, long Away, long Crowd, long Cap, long Ticket,
                                 long Gate, long Derby)>("""
                 SELECT f.id, f.date, f.home_club_id, f.away_club_id, a.crowd, a.capacity, a.ticket, a.gate, a.derby
                 FROM career_attendance a JOIN fixture f ON f.id = a.fixture_id
-                WHERE f.season = @season ORDER BY f.date DESC LIMIT 30
-                """, new { season = YourSeason(c) })
+                WHERE f.home_club_id = @club AND f.season = @season ORDER BY f.date DESC LIMIT 30
+                """, new { club, season = YourSeason(c) })
             .Select(g => new GateView(g.Id, g.Date, ClubName(g.Home == club ? g.Away : g.Home), (int)g.Crowd,
                 g.Cap == 0 ? 0 : (int)Math.Round(g.Crowd * 100.0 / g.Cap), g.Ticket, g.Gate, g.Derby != 0))
             .ToList();

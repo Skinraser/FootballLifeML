@@ -206,6 +206,29 @@ public class MidSeasonJobTests
     }
 
     /// <summary>
+    /// The supporters screen is the club you are at: the crowds and the gate the club you left
+    /// took that season stay with it.
+    /// </summary>
+    [Fact]
+    public void The_new_clubs_supporters_screen_has_none_of_the_old_clubs_gates()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db);
+        game.Start("Manager", clubs[1], season: 2026, seed: Seed);
+        PlayOn(game, clubs[1], "2027-01-10");
+        Assert.NotEmpty(game.Support()!.Gates);
+
+        game.AcceptJob(OfferTheJob(db, clubs[7]));
+        var fans = game.Support()!;
+        Assert.Empty(fans.Gates);
+        Assert.Equal(0, fans.Average);
+        Assert.Equal(0, fans.Last);
+        Assert.Equal(0, fans.Taken);
+    }
+
+    /// <summary>
     /// A season split between two clubs is a row for each: the one you left, where it stood the
     /// day you went, and the one you finished it at.
     /// </summary>

@@ -33,7 +33,7 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   switch (d?.card) {
     case 'draw': return { label: 'Fixtures', path: '/fixtures' };
     case 'deals': case 'refusals': return { label: 'Transfer Centre', path: '/transfer-centre' };
-    case 'results': case 'movement': return { label: 'All leagues', path: '/world' };
+    case 'results': case 'movement': return { label: 'Leagues', path: '/world/leagues' };
     case 'award': case 'awards': case 'prize': return { label: 'Competition', path: '/competition' };
     case 'season': case 'objectives': case 'confidence': return { label: 'Board', path: '/club' };
     case 'staff': return { label: 'Staff', path: '/staff' };
