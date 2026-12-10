@@ -98,13 +98,13 @@ The career's formation is the rule, so the game is set to it in its own menus be
 - `RunnerSquad.GameFormations` says which position each fixed slot takes in each of the game's 15 formations (read off the lineup screen); `Arrange` puts the career's XI into the slots by the nearest position.
 - `test_select_formation.ps1` (elevated, game at the match menu) tries the selection on its own. `discover_scheme_walk.ps1` photographs the whole list.
 
-## Game plan (2026-12-10, not yet run in the game)
+## Game plan (2026-12-10)
 
 - `squad.json` carries `game_plan` per side, translated from the career's instructions (`HANDOFF_GAME_PLAN.md`, section 5). After the formation, `select_game_plan.ps1` sets the pad side's ten settings in "Действия при атаке" and "Действия при защите" (screens: section 6), reading every value back. A `null` is skipped. Anything unrecognised is reported in the run state (`game_plan`) and the match still kicks off.
 - The menus leave the focus on "План игры", so `Set-KickOffFocus` moves to "Розыгрыш мяча" and checks it before the kick-off Enter (also after the formation step).
 - Not applied: the advanced instructions, and the opponent's tactics.
 - `test_select_game_plan.ps1` (elevated, game at the match menu) tries it on its own, without kicking off.
-- The readers were checked against saved screenshots of the away side; the key navigation, the bar stepping and the home side have not been tried.
+- Run live once with the pad on the away side: set and kicked off, but it took 181 s (the aim is under 60). The home side has not been tried.
 
 ## Kits
 A club's kit is the folder of the kit library (SiderAddons\content\kits\_FL26Megapack\<league>\<club>) named like the club (spelling variants and a leading FC/NC/SC are tolerated). A club with no such folder (Dynamo Kyiv, Shakhtar Donetsk) wears the world's placeholder kit. To choose a kit yourself, add a line Club name = League\Kit folder to kit_overrides.txt in the runner folder (see kit_overrides.example.txt); it wins over the automatic choice. A new kit is a folder with g1, p1, p2, p3 (each a config.txt and .ftex files), as the existing ones have.

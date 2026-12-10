@@ -263,7 +263,10 @@ So `counter_target` and `swarm_box` are **defensive** in this game, and there is
 
 Opponent route chosen, with the evidence: not investigated yet. The menus show only the pad side's tactics.
 
-Timings measured: not yet (`select_game_plan.ps1` has not run in the game).
+Timings measured: first live run 2026-12-10, a career match with the pad on the away side: **181 s** (target 60),
+about 50 key calls at 3.5 s each. Possession, short passing, support range 5, defensive line 5 (from 8) and
+compactness 5 (from 8) were set and read back, the `null` settings stayed at the game's own, and the match kicked
+off. Screenshots: `discover\game_plan\verified`. So bar stepping works; the home side has still not been run.
 
 Contract changes made (and why): `counter_target` moved from `advanced.attack` to the end of
 `advanced.defence`, because the game lists it there. Last, because it needs a chosen player and must not take
