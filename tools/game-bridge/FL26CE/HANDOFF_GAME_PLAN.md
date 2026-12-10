@@ -272,7 +272,11 @@ every match, so each match is a fresh launch anyway.
   25-30 vary between clubs: the two-way settings are among them (not told apart yet).
 - `TacticsFormation.bin`: tactic id (u32), role, 3 zero bytes, depth, width, slot (high nibble 0/1/2 = three
   versions of the formation, low nibble 0-10 = player), 0. 33 records a tactic.
-- `discover_tactics_bits.ps1` (not run yet) settles the bits and whether the game obeys the files.
+- **The game obeys the files** (2026-12-10): with a 5-3-2 written for both slot clubs, both showed 5-3-2 on
+  the Game plan screen, the opponent included. The players take the slots by slot number, so the app must
+  arrange each side's squad for the formation written.
+- `discover_tactics_bits.ps1` settles which bit is which. Its first run missed the settings screens (the five
+  Game plan tiles wrap round); the walk now reads the captions and headings.
 
 Timings measured: first live run 2026-12-10, a career match with the pad on the away side: **181 s** (target 60),
 about 50 key calls at 3.5 s each. Possession, short passing, support range 5, defensive line 5 (from 8) and

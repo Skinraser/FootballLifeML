@@ -122,6 +122,38 @@ function Send-Menu([string]$keys, [string]$name) {
   $shot = (Get-Content $shotFile -Raw).Trim()
   if (-not (Test-Path $shot)) { throw "keys '$keys': $shot" }
   if ($name) { Copy-Item $shot "$work\$name.png" -Force }
+  return $shot
+}
+# the screens are read to know where the walk is: the tiles wrap round and their first focus differs from launch to launch
+. "$RunnerDir\..\FL26Reader\ocr_lib.ps1"
+function Read-Region([string]$shot, [int]$x, [int]$y, [int]$w, [int]$h, [bool]$lightText, [string]$lang = 'en-US') {
+  $bmp = New-Object System.Drawing.Bitmap($shot)
+  try { $s = 1280.0 / $bmp.Width; $words = Get-Words $bmp ([int]($x * $s)) ([int]($y * $s)) ([int]($w * $s)) ([int]($h * $s)) $lang 3 150 $lightText; (($words | ForEach-Object { $_.Text }) -join ' ') } finally { $bmp.Dispose() }
+}
+. "$PSScriptRoot\select_formation.ps1"
+function Open-Page([string]$keys, [string]$heading) {
+  $null = Send-Menu $keys ''; Start-Sleep 4
+  $shot = Send-Menu 'Shot' ''
+  if ((Read-Heading $shot) -notmatch "(?i)$heading") { throw "'$heading' did not open: the heading reads '$(Read-Heading $shot)'" }
+}
+function Read-Walk([int]$k) {
+  Start-Sleep 3
+  Open-Page 'Right,Enter' 'план|игры'
+  Start-Sleep 3
+  $dx = if ((Get-Content "$work\squad.json" -Raw -Encoding UTF8 | ConvertFrom-Json).user_side -eq 'home') { -720 } else { 0 }
+  $found = $false
+  for ($i = 0; $i -lt 7 -and -not $found; $i++) {
+    $shot = Send-Menu 'Shot' ''
+    if ((Read-Region $shot (830 + $dx) 770 660 46 $true 'ru') -match '(?i)готов') { $found = $true } else { $null = Send-Menu 'Right' ''; Start-Sleep 1 }
+  }
+  if (-not $found) { throw 'the "ready tactics" tile was not found' }
+  $null = Send-Menu 'Shot' "${k}_summary"
+  Open-Page 'Enter' 'готов|тактик'
+  Open-Page 'Down,Enter' 'атак'
+  $null = Send-Menu 'Down,Down,Down,Down' "${k}_attack"
+  Open-Page 'Esc' 'готов|тактик'
+  Open-Page 'Down,Enter' 'защит'
+  $null = Send-Menu 'Down,Down,Down,Down' "${k}_defence"
 }
 
 try {
@@ -142,18 +174,7 @@ try {
         if ($state -eq 'failed' -or $run.HasExited) { break }
       }
       if ($state -ne 'paused') { Say "launch $k did not reach the match menu (state '$state')"; continue }
-      Start-Sleep 3
-      Send-Menu 'Right,Enter' ''
-      Start-Sleep 6
-      Send-Menu 'Left,Left,Left,Left,Left' ''
-      Start-Sleep 3
-      Send-Menu 'Shot' "${k}_summary"
-      Send-Menu 'Enter' ''; Start-Sleep 4
-      Send-Menu 'Down,Enter' ''; Start-Sleep 3
-      Send-Menu 'Down,Down,Down,Down' "${k}_attack"
-      Send-Menu 'Esc' ''; Start-Sleep 3
-      Send-Menu 'Down,Enter' ''; Start-Sleep 3
-      Send-Menu 'Down,Down,Down,Down' "${k}_defence"
+      Read-Walk $k
       Say "launch $k photographed"
     } catch { Say "launch $k failed: $($_.Exception.Message)" }
     finally {
