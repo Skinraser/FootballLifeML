@@ -40,7 +40,7 @@ generated test career has one value for every ability of a player, which is why 
 
 Call (the script elevates itself with one UAC prompt, or start the app as administrator; start it detached):
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_match.ps1 [-SquadJson <file>] [-Status <file>] [-Out <file>]
-        [-SquadSpec <lua>] [-SkipSquads] [-NoCollect] [-MatchTimeoutMin 60] [-NoReturnToMenu]
+        [-SquadSpec <lua>] [-SkipSquads] [-NoCollect] [-MatchTimeoutMin 0] [-NoReturnToMenu]
         [-HomeLeague <regex> -HomeClub <regex> -AwayLeague <regex> -AwayClub <regex> -HomeName <text> -AwayName <text> -ExpectHomeId <id> -ExpectAwayId <id>]
         [-AtLeagueScreen] [-AtMatchMenu] [-AttachToFinished]
 
@@ -94,7 +94,7 @@ With the game already running the name is not changed (the game reads it at its 
 The career's formation is the rule, so the game is set to it in its own menus before kick-off:
 
 - `squad.json` carries `formation {name, row, career}` per side: the row of the game's tactical scheme list (0 = its own 4-3-3 and nothing is done). The side with the pad gets the career's formation (mapped to the nearest game formation: 4-4-2 -> 4-2-2-2, 4-1-2-1-2 -> 4-3-1-2, 3-5-2 -> 3-2-3-2); the other side plays the game's 4-3-3 (only the pad's side can be edited).
-- `run_match.ps1` stops the key burst at the match menu, and `select_formation.ps1` goes "План игры" -> "Готовые тактики" -> "Смена тактической схемы", presses Up x16 (the list does not wrap) and Down x row, checks the row by OCR, confirms, and returns to the match menu. If any screen is not recognised it backs out and the game keeps its 4-3-3 (logged in the run state).
+- `run_match.ps1` stops the key burst at the match menu, and `select_formation.ps1` goes "РџР»Р°РЅ РёРіСЂС‹" -> "Р“РѕС‚РѕРІС‹Рµ С‚Р°РєС‚РёРєРё" -> "РЎРјРµРЅР° С‚Р°РєС‚РёС‡РµСЃРєРѕР№ СЃС…РµРјС‹", presses Up x16 (the list does not wrap) and Down x row, checks the row by OCR, confirms, and returns to the match menu. If any screen is not recognised it backs out and the game keeps its 4-3-3 (logged in the run state).
 - `RunnerSquad.GameFormations` says which position each fixed slot takes in each of the game's 15 formations (read off the lineup screen); `Arrange` puts the career's XI into the slots by the nearest position.
 - `test_select_formation.ps1` (elevated, game at the match menu) tries the selection on its own. `discover_scheme_walk.ps1` photographs the whole list.
 

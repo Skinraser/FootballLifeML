@@ -10,7 +10,7 @@
 #             5 team selection failed | 6 timeout waiting for the match | 7 result ok but stats collection failed | 9 unexpected
 param([string]$Status = 'C:\Games\spfl26\FL26CE\run_match_status.json', [string]$Out = 'C:\Games\spfl26\FL26CE\run_match_result.json',
       [string]$SquadSpec = 'C:\Games\spfl26\FL26CE\two_clubs_spec_app.lua', [switch]$SkipSquads, [switch]$NoCollect,
-      [int]$MatchTimeoutMin = 60, [switch]$NoElevate, [switch]$AttachToFinished, [switch]$AtMatchMenu, [switch]$AtLeagueScreen,
+      [int]$MatchTimeoutMin = 0, [switch]$NoElevate, [switch]$AttachToFinished, [switch]$AtMatchMenu, [switch]$AtLeagueScreen,
       [int]$ExpectHomeId = 71583, [int]$ExpectAwayId = 71584,     # team ids of the selected clubs (the first two of "App Test League"); 0 = do not check
       # which clubs to pick: regexes matched (case-insensitive) against the OCR text of the highlighted league / club.
       # Defaults = the first two clubs of the league "App Test League" (8 clubs, country Andorra) of the _FL26AppWorld world,
@@ -367,7 +367,7 @@ try {
   # ---- 5. wait for the result written at full time
   $deadline = (Get-Date).AddMinutes($MatchTimeoutMin); $res = $null
   $gone = 0
-  while ((Get-Date) -lt $deadline) {
+  while ($MatchTimeoutMin -le 0 -or (Get-Date) -lt $deadline) {   # 0 = listen until full time (it still ends when the game is closed)
     Start-Sleep -Milliseconds 500
     # the game was closed (or crashed) before full time: nothing more will come, so the run ends here and the app is free again
     if (Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue) { $gone = 0 } else { $gone++ }

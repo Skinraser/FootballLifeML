@@ -4,8 +4,8 @@
 # the menus (launch_game.ps1), then the match. One administrator prompt. Without it the game must be at its main menu already
 # (run_match.ps1's preconditions, README_run_match.md). The run's own result is kept next to the squad file.
 # Exit codes: 0 delivered | 1 played but not delivered | 2 not elevated | otherwise launch_game.ps1's or run_match.ps1's
-param([Parameter(Mandatory)][string]$Squad, [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [int]$MatchTimeoutMin = 180, [switch]$NativeWrite,
-      [string]$GameDir = '', [string]$Log = '')
+param([Parameter(Mandatory)][string]$Squad, [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [int]$MatchTimeoutMin = 0, [switch]$NativeWrite,
+      [string]$GameDir = '', [string]$Log = '', [switch]$KeepGame)
 $ErrorActionPreference = 'Stop'
 
 $Squad = (Resolve-Path $Squad).Path
@@ -28,6 +28,7 @@ if ($wholeRun -and -not $Log) {
     $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Squad', "`"$Squad`"", '-RunnerDir', "`"$RunnerDir`"",
            '-MatchTimeoutMin', $MatchTimeoutMin, '-GameDir', "`"$GameDir`"", '-Log', "`"$Log`"")
     if ($NativeWrite) { $a += '-NativeWrite' }
+    if ($KeepGame) { $a += '-KeepGame' }
     # not -Wait: that waits for everything the elevated run started too (the pad daemon outlives it), and the app's "a match is being played" lock stayed on
     try { $p = Start-Process powershell -Verb RunAs -PassThru -WindowStyle Hidden -ArgumentList $a }
     catch { "the administrator prompt was declined; nothing delivered"; exit 2 }
@@ -66,12 +67,28 @@ if ($NativeWrite) { $a += '-NativeWrite' }
 & powershell $a
 $code = $LASTEXITCODE
 
+# The game this run started is closed when the run ends: an open game cannot start the next match (the next run launches it again
+# from the start), and it only holds the club data of a match that is over. -KeepGame leaves it open; a game that was already open
+# when the run began (no -GameDir) is never closed.
+function Close-Game {
+  if (-not $wholeRun -or $KeepGame) { return }
+  $g = Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue
+  if (-not $g) { return }
+  [void]($g | ForEach-Object { $_.CloseMainWindow() })
+  [void]($g | Wait-Process -Timeout 15 -ErrorAction SilentlyContinue)
+  Get-Process -Name 'FL_2027' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  'the game was closed' | Say
+}
+
 # 7 = full time reached but the stats were not read: the score is still delivered
 if (($code -ne 0 -and $code -ne 7) -or -not (Test-Path $out)) {
   $why = 'it wrote no result (was the administrator prompt declined?)'
   if (Test-Path $out) { $why = (Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json).error }
   "the match run failed (exit $code): $why; nothing delivered" | Say
+  Close-Game
   if ($code) { exit $code }; exit 1
 }
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deliver_result.ps1') -Result $out -Squad $Squad | Say
-exit $LASTEXITCODE
+$deliverCode = $LASTEXITCODE
+Close-Game
+exit $deliverCode

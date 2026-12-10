@@ -86,7 +86,11 @@ public static class DesktopShell
         }
         else window.LoadRawString(NotBuilt(o));
 
-        using (new GamepadService(pad, action => window.Invoke(action)))
+        // The pad polls on a timer from the first 100 ms, and Photino only has a native window once WaitForClose starts its
+        // message loop: an Invoke before that is an access violation. So the pad is ignored until the window says it exists.
+        var created = false;
+        window.RegisterWindowCreatedHandler((_, _) => created = true);
+        using (new GamepadService(pad, action => { if (created) window.Invoke(action); }))
             window.WaitForClose();
         api.StopAsync().GetAwaiter().GetResult();
     }
