@@ -561,11 +561,17 @@ public sealed partial class CareerGame
         public bool? Met => MetFlag is { } m ? m == 1 : null;
     }
 
+    // The row as the query hands it over: no NULLs ('' and -1 stand for "none"), because SQLite gives a computed
+    // column that is NULL the type of a blob, which Dapper then cannot map.
+    sealed record SeasonAskRow(long Season, long Club, long Competition, string League, long Position, string Closed,
+                               string Left, string Why, long Target, string Asked, long MetFlag);
+
     /// <summary>Every season written up at a club of yours, with what the board asked for it.</summary>
-    List<SeasonAsk> SeasonsWithAsks(DateOnly day) => _conn.Rows<SeasonAsk>($"""
+    List<SeasonAsk> SeasonsWithAsks(DateOnly day) => _conn.Rows<SeasonAskRow>($"""
         SELECT s.season AS Season, s.club_id AS Club, s.competition_id AS Competition, coalesce(co.name, '') AS League,
-               s.position AS Position, coalesce(cs.settled_on, s.closed_on, cs.ends) AS Closed, s.left_on AS Left, s.why AS Why,
-               o.target AS Target, o.text AS Asked, CASE o.outcome WHEN 'met' THEN 1 WHEN 'missed' THEN 0 END AS MetFlag
+               s.position AS Position, coalesce(cs.settled_on, s.closed_on, cs.ends, '') AS Closed,
+               coalesce(s.left_on, '') AS Left, coalesce(s.why, '') AS Why, coalesce(o.target, -1) AS Target, coalesce(o.text, '') AS Asked,
+               CASE o.outcome WHEN 'met' THEN 1 WHEN 'missed' THEN 0 ELSE -1 END AS MetFlag
         FROM career_season s
         LEFT JOIN competition co ON co.id = s.competition_id
         LEFT JOIN career_competition_season cs ON cs.competition_id = s.competition_id AND cs.season = s.season
@@ -573,7 +579,10 @@ public sealed partial class CareerGame
             WHERE season = s.season AND club_id = s.club_id AND kind = '{ObjectiveKinds.League}'
               AND outcome IS NOT '{ObjectiveOutcomes.Superseded}' ORDER BY id DESC LIMIT 1)
         ORDER BY s.season
-        """).Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
+        """).Select(r => new SeasonAsk(r.Season, r.Club, r.Competition, r.League, r.Position, r.Closed == "" ? null : r.Closed,
+            r.Left == "" ? null : r.Left, r.Why == "" ? null : r.Why, r.Target < 0 ? null : r.Target, r.Asked == "" ? null : r.Asked,
+            r.MetFlag < 0 ? null : r.MetFlag))
+        .Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
         .OrderBy(s => SeasonOver((int)s.Season, s.Closed, s.Left)).ToList();
 
     /// <summary>The cups your clubs won while they were yours, by name.</summary>
