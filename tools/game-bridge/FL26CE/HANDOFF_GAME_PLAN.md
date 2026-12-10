@@ -222,15 +222,52 @@ The eight manager styles go through the same table using their own instructions.
 
 ## 6. Findings (fill in)
 
+Surveyed 2026-12-10 at the match menu of a career match, pad on the **away** side (screenshots and
+`ocr_dump.txt` in `discover\game_plan`). The defaults are what that away slot club showed.
+
+**Getting there.** Match menu tile `План игры` (right of `Розыгрыш мяча`) → Enter → tile `Готовые тактики`
+(the first of five: also `Состав и тактическая схема команды/Изменить позицию`, `Параметры футболиста`,
+`Параметры поддержки`, `Управление данными`) → Enter → list: `Смена тактической схемы`, `Действия при атаке`,
+`Действия при защите`, `Дополнительные стили игры`. The list keeps its cursor between visits. Esc goes back one
+screen. Coming back to the match menu, the focus stays on `План игры`, **not** on kick-off.
+
+The pad side's panel is the right half for the away side. The home side's left half is inferred from the
+headings and has **not been seen** on these screens.
+
 | Setting | Russian label (OCR) | Screen / row | Control and keys | Values in the game | Default | Per tactic set? |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| attacking_style | Стиль атаки | attack / 1 | two-way, Right/Left | Игра на контратаках, Контроль мяча | counter | not checked |
+| build_up | Наращивание | attack / 2 | two-way, Right/Left | Длинный пас, Короткий пас | short | not checked |
+| attacking_area | Зона атаки | attack / 3 | two-way, Right/Left | Широта атаки, По центру | centre | not checked |
+| positioning | Выбор позиции | attack / 4 | two-way, Right/Left | По позициям, Гибкая | flexible | not checked |
+| support_range | Расст. между игрок. | attack / 5 | 10-segment bar | stepping not tried | 5 | not checked |
+| defensive_style | Стиль обороны | defence / 1 | two-way, Right/Left | Высокий прессинг, Тотальная оборона | frontline pressure | not checked |
+| containment_area | Зона сдерживания | defence / 2 | two-way, Right/Left | По центру, Широта атаки | middle | not checked |
+| pressuring | Прессинг | defence / 3 | two-way, Right/Left | Агрессивно, Осторожно | aggressive | not checked |
+| defensive_line | Линия защиты | defence / 4 | 10-segment bar | stepping not tried | 8 | not checked |
+| compactness | Компактность | defence / 5 | 10-segment bar | stepping not tried | 8 | not checked |
 
-Opponent route chosen, with the evidence:
+Four rows show at a time; neither list wraps round.
 
-Timings measured:
+**Advanced instructions** (`Дополнительные стили игры`): slots `Атака1`, `Атака2`, `Защита1`, `Защита2`, all
+`Выкл.`; Enter on a slot opens its list. The first visit shows a three-page help overlay (Enter each).
 
-Contract changes made (and why):
+- Attack list, in order: Выкл., Ограничение смещений, Псевдовингер, Акцент на оборону, По самой бровке
+  (`hug_touchline`), Атакующие задние защитники, Карусель на фланге (`wing_rotation`), Тики-така
+  (`tiki_taka`), Ложная «девятка» (`false_9`), Стягивание в центр, Ложные защитники.
+- Defence list, in order: Выкл., Низке фланги (as the game spells it), Плотная опека (`tight_marking`),
+  Низкая линия защиты (`deep_line`), Скопление в штрафной (`swarm_box`), Неучастие в пресс-ге
+  (`counter_target`, going by its label), Контрпрессинг (`gegenpress`).
+
+So `counter_target` and `swarm_box` are **defensive** in this game, and there is no `swarm_ball`.
+
+Opponent route chosen, with the evidence: not investigated yet. The menus show only the pad side's tactics.
+
+Timings measured: not yet (`select_game_plan.ps1` has not run in the game).
+
+Contract changes made (and why): `counter_target` moved from `advanced.attack` to the end of
+`advanced.defence`, because the game lists it there. Last, because it needs a chosen player and must not take
+a slot from an instruction the runner can set.
 
 ## 7. Done means
 

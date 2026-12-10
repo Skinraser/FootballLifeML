@@ -174,6 +174,9 @@ public static class RunnerSquad
                 kit = squad.KitFolder,
                 // the formation the game has to play (its row in the tactical scheme list, 0 = its own 4-3-3, left alone); the runner sets it in the menu
                 formation = new { name = formation.Name, row = formation.Row, career = squad.Formation },
+                // the instructions in the game's own terms; null when the career gave none
+                game_plan = squad.Instructions == null ? null
+                    : GamePlan.Of(squad.Instructions, (plan.UserIsHome ? plan.Home : plan.Away) == squad ? "user" : "manager", squad.ManagerStyle),
                 // a slot left unwritten keeps whoever the game had in it, so a short squad is
                 // filled out with stand-ins
                 players = men.Select((p, i) =>
