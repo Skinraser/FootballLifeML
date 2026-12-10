@@ -29,7 +29,7 @@ public class CalendarYearStartTests
     /// Two countries: the career's own, playing July to June, and another that plays the calendar
     /// year and whose file therefore describes the year after. Both describe the same moment.
     /// </summary>
-    static (TempDir Tmp, WorldDb Db, string Structures, long Mine) World(int season)
+    internal static (TempDir Tmp, WorldDb Db, string Structures, long Mine) World(int season)
     {
         var tmp = new TempDir();
         var db = WorldDb.Open(Path.Combine(tmp.Path, "world.fl26db"));

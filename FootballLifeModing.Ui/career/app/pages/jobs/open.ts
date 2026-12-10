@@ -69,8 +69,9 @@ function byConf(a: string, b: string) {
                 </div>
                 <p class="why">{{ v.reason }}</p>
                 <div class="fx">
+                  @if (v.needTitle) { <b class="need" [attr.data-need]="v.need">{{ v.needTitle }}</b> }
                   @for (f of v.factors ?? []; track f.label) {
-                    <span><i [class]="f.tone"></i>{{ f.label }}</span>
+                    @if (f.weight !== 'little') { <span [class.most]="f.weight === 'most'"><i [class]="f.tone"></i>{{ f.label }}</span> }
                   }
                 </div>
               </button>
@@ -106,6 +107,10 @@ function byConf(a: string, b: string) {
     .fig b { font: 700 20px var(--heading); white-space: nowrap; }
     .why { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .empty { grid-column: 1 / -1; }
+    .fx .need { font: 800 12px var(--body-font); text-transform: uppercase; letter-spacing: .05em; color: #8cc4ff; margin-right: 2px; }
+    .fx .need[data-need='survival'] { color: var(--danger); } .fx .need[data-need='honours'] { color: var(--accent); }
+    .fx .need[data-need='promotion'] { color: var(--good); }
+    .fx span.most { color: var(--text); font-weight: 700; }
     .conf { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 8px 0 -4px;
       font: 800 20px var(--heading); text-transform: uppercase; letter-spacing: .06em; }
     .conf:first-child { margin-top: 0; }

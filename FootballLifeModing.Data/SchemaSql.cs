@@ -501,7 +501,10 @@ static class SchemaSql
                                                        -- ranking, which is what your reputation is weighed against
                                                        reputation INTEGER NOT NULL,
                                                        -- 'club' or 'nation'
-                                                       kind TEXT NOT NULL DEFAULT 'club')
+                                                       kind TEXT NOT NULL DEFAULT 'club',
+                                                       -- what the club wants from its next manager, read off its
+                                                       -- situation when the job opened (CareerGame.ClubNeed)
+                                                       need TEXT)
             """;
         // a job you asked for (kind 'application') or were asked about (kind 'approach'), and
         // what became of it: open, accepted, rejected (they said no), declined (you did),

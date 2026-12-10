@@ -36,19 +36,21 @@ public sealed partial class CareerGame
 
     /// <summary>One thing a board weighs, as your assistant would put it, and which way it pulls.</summary>
     /// <param name="Tone">"good", "bad" or "even".</param>
-    public sealed record JobFactor(string Label, string Read, string Tone);
+    /// <param name="Weight">How much the club cares about it: "most", "some" or "little" (CareerGame.ClubNeed).</param>
+    public sealed record JobFactor(string Label, string Read, string Tone, string Weight = "some");
 
     /// <summary>
     /// What you bring, before any one job is looked at: the same for every club reading it today,
     /// so the market works it out once and weighs every job against it.
     /// </summary>
     internal sealed record ManagerCase(int Reputation, int Form, string FormRead, int Record, string RecordRead,
-                                       int Biggest, int Availability, string AvailabilityRead);
+                                       int Biggest, int Availability, string AvailabilityRead, ManagerHistory History);
 
     /// <summary>A club's view of you for one job.</summary>
     /// <param name="Score">Your case for this job, on the job-size scale, without the board's own taste.</param>
     /// <param name="Bar">The manager it could get otherwise, on the day it would decide.</param>
-    internal sealed record JobCase(int Score, int Bar, int Taste, IReadOnlyList<JobFactor> Factors)
+    /// <param name="Need">What the club wants from its next manager (<see cref="ClubNeeds"/>).</param>
+    internal sealed record JobCase(int Score, int Bar, int Taste, IReadOnlyList<JobFactor> Factors, string Need = ClubNeeds.Steady)
     {
         public bool Clears => Score + Taste >= Bar;
         public int Margin => Score - Bar;
@@ -81,7 +83,8 @@ public sealed partial class CareerGame
             reads.Add(sacked == 1 ? "You were sacked in the last two years" : $"You were sacked {sacked} times in the last two years");
         }
         var availabilityRead = reads.Count == 0 ? "In work, with no sacking against your name" : string.Join("; ", reads);
-        return new ManagerCase((int)c.Reputation, form, formRead, record, recordRead, biggest, availability, availabilityRead);
+        return new ManagerCase((int)c.Reputation, form, formRead, record, recordRead, biggest, availability, availabilityRead,
+            HistoryFor(c));
     }
 
     /// <summary>
@@ -144,28 +147,50 @@ public sealed partial class CareerGame
     /// <summary>A board's own taste in you: fixed for that club in this career, never told to you.</summary>
     int TasteOf(Row c, long club) => Seeded.Rng(c.Seed, 36, club).Next(-Taste, Taste + 1);
 
-    /// <summary>How a club sees you for its job, judged on <paramref name="decides"/>.</summary>
+    /// <summary>
+    /// How a club sees you for its job, judged on <paramref name="decides"/>. Each factor counts as
+    /// much as the club's need says (CareerGame.ClubNeed); your reputation is weighed as how far it
+    /// is from the job's size, so a club that cares little about names neither rewards a big one
+    /// much nor holds a small one against you much.
+    /// </summary>
     internal JobCase Weigh(Row c, ManagerCase m, VacancyRow v, DateOnly decides)
     {
+        var need = v.Need ?? NeedOf(c, v);
+        var w = NeedTable[need];
         var size = (int)v.Reputation;
         // a leap far past the biggest job you have held is a risk a board prices in
         var leap = size - m.Biggest;
         var level = leap > 15 ? -Math.Min(8, (leap - 15 + 1) / 2) : 0;
         var gap = m.Reputation - size;
-        var factors = new List<JobFactor>
+        var own = OwnFactor(need, m.History, v);
+        var factors = new List<(JobFactor F, double W)>
         {
-            new("Reputation", gap >= 3 ? $"Your name ({m.Reputation}) is bigger than the job ({size})"
-                            : gap <= -3 ? $"Your name ({m.Reputation}) is smaller than the job ({size})"
-                            : $"Your name ({m.Reputation}) is about the size of the job ({size})", Tone(gap, 3)),
-            new("Form", m.FormRead, Tone(m.Form, 2)),
-            new("Record", m.RecordRead, Tone(m.Record, 2)),
-            new("Experience", level < 0 ? $"A big step up: the biggest job you have held is {m.Biggest}"
-                            : leap > 0 ? $"A step up from the biggest job you have held ({m.Biggest}), but not too far"
-                            : "You have managed at this level before", level < 0 ? "bad" : leap > 0 ? "even" : "good"),
-            new("Availability", m.AvailabilityRead, Tone(m.Availability, 1)),
+            (new("Reputation", gap >= 3 ? $"Your name ({m.Reputation}) is bigger than the job ({size})"
+                             : gap <= -3 ? $"Your name ({m.Reputation}) is smaller than the job ({size})"
+                             : $"Your name ({m.Reputation}) is about the size of the job ({size})", Tone(gap, 3)), w.Reputation),
+            (new("Form", m.FormRead, Tone(m.Form, 2)), w.Form),
+            (new("Record", m.RecordRead, Tone(m.Record, 2)), w.Record),
+            (new("Experience", level < 0 ? $"A big step up: the biggest job you have held is {m.Biggest}"
+                             : leap > 0 ? $"A step up from the biggest job you have held ({m.Biggest}), but not too far"
+                             : "You have managed at this level before", level < 0 ? "bad" : leap > 0 ? "even" : "good"), w.Experience),
+            (new("Availability", m.AvailabilityRead, Tone(m.Availability, 1)), w.Availability),
+            (new(own.Label, own.Read, Tone(own.Points, 1)), w.Own),
         };
-        var score = m.Reputation + m.Form + m.Record + level + m.Availability;
-        return new JobCase(score, BarOn(v, decides), TasteOf(c, v.ClubId), factors);
+        var total = size + w.Reputation * gap + w.Form * m.Form + w.Record * m.Record + w.Experience * level
+                  + w.Availability * m.Availability + w.Own * own.Points;
+        if (v.Kind == "club")
+        {
+            // a club in a lower division looks harder for somebody who knows its football
+            var lower = (WorldLeagues().FirstOrDefault(l => l.CompetitionId == v.CompetitionId)?.League.Level ?? 1) > 1;
+            var local = LocalFactor(m.History, v.ClubId);
+            var lw = lower ? 1.0 : 0.5;
+            factors.Add((new("Local knowledge", local.Read, Tone(local.Points, 1)), lw));
+            total += lw * local.Points;
+        }
+        // what the club cares about most comes first, in the order above among equals
+        var ordered = factors.Select((x, i) => (x, i)).OrderByDescending(t => t.x.W).ThenBy(t => t.i)
+            .Select(t => t.x.F with { Weight = WeightWord(t.x.W) }).ToList();
+        return new JobCase((int)Math.Round(total), BarOn(v, decides), TasteOf(c, v.ClubId), ordered, need);
     }
 
     static string Tone(int points, int threshold) => points >= threshold ? "good" : points <= -threshold ? "bad" : "even";

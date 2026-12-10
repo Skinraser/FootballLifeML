@@ -37,7 +37,7 @@ public sealed partial class CareerGame
 
     /// <param name="Kind">"club", or "nation" for a country, which has no competition.</param>
     internal sealed record VacancyRow(long ClubId, long? CompetitionId, string Opened, string Closes, string Reason,
-                                      long Reputation, string Kind);
+                                      long Reputation, string Kind, string? Need = null);
 
     /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
     /// <param name="Job">"club" or "nation".</param>
@@ -168,9 +168,14 @@ public sealed partial class CareerGame
         var candidates = new List<(long Club, long Competition, int Behind, string Reason)>();
         foreach (var league in WorldLeagues())
         {
-            var table = Table(league.CompetitionId, season: season);
-            // a league a few weeks in has told you nothing yet; before that nobody is sacked
-            if (table.Count < 4 || table.Max(r => r.Played) < 6) continue;
+            var live = Table(league.CompetitionId, season: season);
+            // a league a few weeks in has told you nothing yet about this season — but between one
+            // season and the next it is the one just finished that boards judge their managers on,
+            // which is when most of them go
+            var table = live.Count >= 4 && live.Max(r => r.Played) >= 6
+                ? live.Select(r => (r.ClubId, r.Position, r.Played, Final: false)).ToList()
+                : FinishedTable(league.CompetitionId);
+            if (table.Count < 4) continue;
             // where each club was expected to finish, read from the strengths the season stored
             // rather than from its squad: this runs over every league of the world each month,
             // and loading a few thousand squads to do it would cost the season minutes
@@ -189,8 +194,14 @@ public sealed partial class CareerGame
                 // should be than that board will stand, and not while the man is new to it
                 if (behind < ClubPatience(c, row.ClubId)) continue;
                 if (StillNew(row.ClubId, day, NewManagerDays)) continue;
-                candidates.Add((row.ClubId, league.CompetitionId, behind,
-                    $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches, with a squad built for {Ordinal(expected)}"));
+                // the job is in the league the club plays in now, which after a season over may
+                // not be the one it finished in
+                var now = row.Final
+                    ? _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @id", new { id = row.ClubId }) ?? league.CompetitionId
+                    : league.CompetitionId;
+                candidates.Add((row.ClubId, now, behind, row.Final
+                    ? $"Finished {Ordinal(row.Position)} in the {league.Name}, with a squad built for {Ordinal(expected)}"
+                    : $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches, with a squad built for {Ordinal(expected)}"));
             }
         }
         if (candidates.Count == 0) return 0;
@@ -213,6 +224,27 @@ public sealed partial class CareerGame
             reason = t.Reason, reputation = reputations.GetValueOrDefault(t.Club, 40),
         }));
         return taken.Count;
+    }
+
+    /// <summary>
+    /// A league's last finished season as it ended, for the weeks before the next has told anyone
+    /// anything. Only one the career played: the real season before it began is already history,
+    /// and its managers were judged on it in the real world. A club that has gone down or up since
+    /// is judged with the clubs it finished among.
+    /// </summary>
+    List<(long ClubId, int Position, int Played, bool Final)> FinishedTable(long competition)
+    {
+        var last = _conn.ExecuteScalar<long?>("SELECT max(season) FROM career_league_final WHERE competition_id = @competition",
+            new { competition });
+        if (last is not { } season) return [];
+        var played = _conn.ExecuteScalar<long>("""
+            SELECT EXISTS (SELECT 1 FROM fixture WHERE season = @season AND competition_id = @competition AND home_goals IS NOT NULL)
+            """, new { season, competition }) != 0;
+        if (!played) return [];
+        return _conn.Rows<(long Club, long Position)>(
+                "SELECT club_id, position FROM career_league_final WHERE season = @season AND competition_id = @competition ORDER BY position",
+                new { season, competition })
+            .Select(r => (r.Club, (int)r.Position, 0, true)).ToList();
     }
 
     /// <summary>A job nobody took: the club appoints somebody else, and anything you had in for it falls away.</summary>
@@ -691,11 +723,17 @@ public sealed partial class CareerGame
     const string JobOfferColumns = "id AS Id, club_id AS ClubId, competition_id AS CompetitionId, kind AS Kind, date AS Date, " +
                                    "decides AS Decides, expires AS Expires, status AS Status, note AS Note, job AS Job";
 
-    internal List<VacancyRow> Vacancies() => _conn.Rows<VacancyRow>("""
-        SELECT club_id AS ClubId, competition_id AS CompetitionId, opened AS Opened, closes AS Closes,
-               reason AS Reason, reputation AS Reputation, kind AS Kind
-        FROM career_vacancy ORDER BY reputation DESC
-        """);
+    /// <summary>Every open job. One the market has not looked at before gets its need here, read off the club's situation today.</summary>
+    internal List<VacancyRow> Vacancies()
+    {
+        var list = _conn.Rows<VacancyRow>("""
+            SELECT club_id AS ClubId, competition_id AS CompetitionId, opened AS Opened, closes AS Closes,
+                   reason AS Reason, reputation AS Reputation, kind AS Kind, need AS Need
+            FROM career_vacancy ORDER BY reputation DESC
+            """).ToList();
+        if (list.Any(v => v.Need == null) && Current is { } c) FillNeeds(c, list);
+        return list;
+    }
 
     VacancyRow? Vacancy(long club) => Vacancies().FirstOrDefault(v => v.ClubId == club);
 
@@ -757,7 +795,8 @@ public sealed partial class CareerGame
                     Confederation: ConfederationName(names.GetValueOrDefault(v.ClubId).Confederation ?? 0),
                     Verdict: verdict, Read: read, Factors: weighed.Factors, Decides: Iso(decides),
                     TurnedDownUntil: TurnedDownUntil(v.ClubId, c.Date) is { } until ? Iso(until) : null,
-                    Opened: v.Opened, BetterFrom: better is { } b ? Iso(b) : null);
+                    Opened: v.Opened, BetterFrom: better is { } b ? Iso(b) : null,
+                    Need: weighed.Need, NeedTitle: NeedWords(weighed.Need).Title, Wants: NeedWords(weighed.Need).Wants);
             })
             .ToList();
 

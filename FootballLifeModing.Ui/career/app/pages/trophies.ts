@@ -137,30 +137,30 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
                 </span>
               </div>
               <div class="grid-scroll">
-                <table class="grid" [style.--cols]="years().length">
+                <table class="grid" [style.--cols]="columns().length">
                   <thead>
                     <tr>
                       <th class="comp"></th>
                       <th class="best-h">Best</th>
-                      @for (y of years(); track y) { <th class="yr">{{ shortYear(y) }}</th> }
+                      @for (col of columns(); track col.key) { <th class="yr" [class.split]="col.label.includes('/')">{{ shortSeason(col.label) }}</th> }
                     </tr>
                     <tr class="clubs">
                       <th class="comp"><small>Club</small></th><th></th>
-                      @for (y of years(); track y) {
-                        <th>@if (clubIn(y); as c) { <span class="club-dot" [class.change]="c.change" [title]="c.club"><fl-crest kind="clubs" [id]="c.clubId" [name]="c.club" style="--crest-size: 18px" /></span> }</th>
+                      @for (col of columns(); track col.key) {
+                        <th><span class="club-dot" [class.change]="col.change" [title]="col.label + ' · ' + col.club"><fl-crest kind="clubs" [id]="col.clubId" [name]="col.club" style="--crest-size: 18px" /></span></th>
                       }
                     </tr>
                   </thead>
                   @for (g of groups(); track g.key) {
                     <tbody>
-                      <tr class="kind"><th [attr.colspan]="years().length + 2"><i [style.background]="g.colour"></i><span class="conf-name">{{ g.confederation }}</span>{{ g.area }}</th></tr>
+                      <tr class="kind"><th [attr.colspan]="columns().length + 2"><i [style.background]="g.colour"></i><span class="conf-name">{{ g.confederation }}</span>{{ g.area }}</th></tr>
                       @for (r of g.rows; track r.competition) {
                         <tr>
                           <th class="comp"><b class="link" (click)="open(r, r.seasons[0])">{{ r.competition }}</b><small>{{ r.entered }} season{{ r.entered === 1 ? '' : 's' }}{{ r.titles ? ' · ' + r.titles + ' won' : '' }}</small></th>
                           <td class="best" [class.won]="r.won">{{ r.best }}@if (r.titles > 1) { <em>×{{ r.titles }}</em> }</td>
-                          @for (y of years(); track y) {
+                          @for (col of columns(); track col.key) {
                             <td>
-                              @if (at(r, y); as e) {
+                              @if (at(r, col); as e) {
                                 <button type="button" class="c" [class]="'c ' + e.tier" [class.live]="e.entry.live" (click)="open(r, e.entry)"
                                       [title]="e.entry.season + ' · ' + e.entry.result + ' · ' + e.entry.club + (e.entry.note ? ' · ' + e.entry.note : '') + ' — open the season'">
                                   {{ e.code }}@if (e.entry.note) { <i [class.up]="e.entry.note === 'Promoted'">{{ e.entry.note === 'Promoted' ? '▲' : '▼' }}</i> }
@@ -233,7 +233,8 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
       background: var(--panel); }
     .grid .comp b { display: block; font: 700 15px/1.2 var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .grid .comp small { display: block; font-size: 11px; color: var(--faint); font-weight: 400; }
-    .yr { min-width: 40px; font: 700 12px var(--heading); color: var(--faint); }
+    .yr { min-width: 40px; font: 700 12px var(--heading); color: var(--faint); white-space: nowrap; }
+    .yr.split { font-size: 11px; }
     .best-h { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
     .clubs th { height: 26px; }
     .club-dot { display: inline-grid; place-items: center; opacity: .55; }
@@ -400,29 +401,54 @@ export class TrophiesPage extends CareerPage {
     return rows.length ? rows.reduce((a, b) => best(b) > best(a) ? b : a) : null;
   });
 
-  /** The club you managed in a season, and whether it was a new one that year. */
-  private readonly clubs = computed(() => {
-    const out = new Map<number, { club: string; clubId: number; change: boolean }>();
+  /**
+   * The grid's columns: a season at a club. A year you changed clubs in has one for each, in the
+   * order you managed them, each headed by that club's own season — "2029" at a club playing the
+   * calendar year, "2029/30" at the one you went to. A national team's results sit in its year's
+   * club column; it has columns of its own only in years with no club.
+   */
+  protected readonly columns = computed(() => {
+    const all = this.rows().flatMap(r => r.seasons.map(s => ({ s, kind: r.kind })))
+      .filter(e => !isNaN(yearOf(e.s.season)));
+    const cols = new Map<string, { key: string; year: number; club: string; clubId: number; since: string; label: string; league: boolean }>();
+    const add = (e: typeof all[number]) => {
+      const year = yearOf(e.s.season);
+      const key = `${year}|${e.s.clubId}`;
+      const col = cols.get(key);
+      const league = e.kind === 'league';
+      if (!col) cols.set(key, { key, year, club: e.s.club, clubId: e.s.clubId, since: e.s.since ?? '', label: e.s.season, league });
+      else {
+        // the column is headed by its league's season; failing that, by the shortest span in it
+        if (league && !col.league || !col.league && e.s.season.length < col.label.length) { col.label = e.s.season; col.league = league; }
+        if (e.s.since && (!col.since || e.s.since < col.since)) col.since = e.s.since;
+      }
+    };
+    all.filter(e => e.kind !== 'international').forEach(add);
+    const clubYears = new Set([...cols.values()].map(c => c.year));
+    all.filter(e => e.kind === 'international' && !clubYears.has(yearOf(e.s.season))).forEach(add);
     let last: number | null = null;
-    for (const y of this.years()) {
-      const entries = this.rows().flatMap(r => r.seasons.filter(s => yearOf(s.season) === y).map(s => ({ s, kind: r.kind })));
-      const pick = entries.find(e => e.kind === 'league') ?? entries.find(e => e.kind !== 'international') ?? entries[0];
-      if (!pick) continue;
-      out.set(y, { club: pick.s.club, clubId: pick.s.clubId, change: pick.s.clubId !== last });
-      last = pick.s.clubId;
-    }
-    return out;
+    return [...cols.values()]
+      .sort((a, b) => a.year - b.year || a.since.localeCompare(b.since))
+      .map(c => { const change = c.clubId !== last; last = c.clubId; return { ...c, change }; });
   });
 
-  protected clubIn(y: number) { return this.clubs().get(y) ?? null; }
-
-  /** A competition's result in a season, as a cell; the better one if it was played twice that year. */
-  protected at(r: HonourRow, y: number) {
-    const e = r.seasons.filter(s => yearOf(s.season) === y).sort((a, b) => b.rank - a.rank)[0];
+  /** A competition's result in a column, as a cell; the better one if it was played twice there. */
+  protected at(r: HonourRow, col: { year: number; clubId: number; key: string }) {
+    const cols = this.columns();
+    // a national team's result goes in the last column of its year, whoever's that is
+    const lastOfYear = cols.filter(c => c.year === col.year).at(-1)?.key === col.key;
+    const e = r.seasons
+      .filter(s => yearOf(s.season) === col.year && (s.clubId === col.clubId || r.kind === 'international' && lastOfYear
+        && !cols.some(c => c.year === col.year && c.clubId === s.clubId)))
+      .sort((a, b) => b.rank - a.rank)[0];
     return e ? { entry: e, ...cell(e) } : null;
   }
 
-  protected shortYear(y: number) { return `'${String(y).slice(2)}`; }
+  /** "2029" as 29, "2029/30" as 29/30. */
+  protected shortSeason(label: string) {
+    const m = /^\d{2}(\d{2})(?:\/(\d{2}))?/.exec(label);
+    return m ? (m[2] ? `${m[1]}/${m[2]}` : m[1]) : label;
+  }
   protected colour(kind: string) { return KINDS.find(k => k.kind === kind)?.colour ?? '#F5B83D'; }
 
   protected async load() {

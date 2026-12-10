@@ -30,20 +30,29 @@ public sealed partial class CareerGame
         // ---- the league: the seasons the career wrote up for you ----
         var moves = _conn.Rows<(long Season, long Club, long Up)>("SELECT season, club_id, up FROM career_division_move")
             .ToDictionary(m => (m.Season, m.Club), m => m.Up != 0);
-        foreach (var s in _conn.Rows<(long Season, long Club, long Competition, string League, long Position, string? Closed, string? Nation, long? Conf)>("""
-                     SELECT s.season, s.club_id, s.competition_id, co.name, s.position, s.closed_on, n.name, n.confederation
+        // a season you left part-way is yours too, as far as it went: it is where the grid shows the
+        // club you left, beside the one you went to
+        foreach (var s in _conn.Rows<(long Season, long Club, long Competition, string League, long Position, string? Closed, string? Left, string? Nation, long? Conf)>("""
+                     SELECT s.season, s.club_id, s.competition_id, co.name, s.position, s.closed_on, s.left_on, n.name, n.confederation
                      FROM career_season s JOIN competition co ON co.id = s.competition_id LEFT JOIN nation n ON n.id = co.nation_id
-                     WHERE s.left_on IS NULL
                      """))
         {
+            var day = s.Left ?? s.Closed ?? "";
+            if (s.Left != null)
+            {
+                entries.Add((s.League, "league", new HonourEntry(LeagueSeasonLabel(s.Competition, (int)s.Season), ClubName(s.Club), s.Club,
+                    $"{Ordinal((int)s.Position)} when you left", 500 - (int)s.Position, false, false, null, $"league:{s.Competition}:{s.Season}",
+                    SpellStart(spells, s.Club, day)), day, ConfederationName(s.Conf ?? 0), s.Nation ?? "Other"));
+                continue;
+            }
             var clubs = _conn.ExecuteScalar<long>(
                 "SELECT count(*) FROM career_league_final WHERE season = @Season AND competition_id = @Competition", new { s.Season, s.Competition });
             var note = moves.TryGetValue((s.Season, s.Club), out var up) ? up ? "Promoted" : "Relegated" : null;
             var won = s.Position == 1;
             entries.Add((s.League, "league", new HonourEntry(LeagueSeasonLabel(s.Competition, (int)s.Season), ClubName(s.Club), s.Club,
                 won ? "Champions" : clubs > 0 ? $"{Ordinal((int)s.Position)} of {clubs}" : Ordinal((int)s.Position),
-                won ? WinnersRank : 1000 - (int)s.Position, won, false, note, $"league:{s.Competition}:{s.Season}"), s.Closed ?? "",
-                ConfederationName(s.Conf ?? 0), s.Nation ?? "Other"));
+                won ? WinnersRank : 1000 - (int)s.Position, won, false, note, $"league:{s.Competition}:{s.Season}",
+                SpellStart(spells, s.Club, day)), day, ConfederationName(s.Conf ?? 0), s.Nation ?? "Other"));
         }
 
         // ---- the cups: the furthest round reached in each season of each, inside a spell ----
@@ -73,7 +82,7 @@ public sealed partial class CareerGame
                 var result = won ? "Winners" : final && !live ? "Runners-up" : live ? $"In the {LowerFirst(name)}" : name;
                 entries.Add((cup.Name, "cup", new HonourEntry(SpanLabel("career_cup_tie", "season", "cup", run.Key.Season, run.Key.Cup),
                     ClubName(spell.Club), spell.Club, result, won ? WinnersRank : (reached + 1) * 10 + (final ? 5 : 0), won, live, null,
-                    $"cup:{run.Key.Cup}:{run.Key.Season}"), last.Date,
+                    $"cup:{run.Key.Cup}:{run.Key.Season}", spell.Started), last.Date,
                     confOfGame.GetValueOrDefault(cupWhere[run.Key.Cup].Country.Country, ""), cupWhere[run.Key.Cup].Country.Name));
             }
         }
@@ -119,7 +128,7 @@ public sealed partial class CareerGame
                 entries.Add((shared ? $"{def.Name} ({body.Name})" : def.Name, kind,
                     new HonourEntry(SpanLabel("career_cont_match", "edition", "competition", run.Key.Edition, run.Key.Competition),
                         ClubName(spell.Club), spell.Club, result, won ? WinnersRank : (index + 1) * 10 + (final ? 5 : 0), won, live, null,
-                        $"cont:{run.Key.Competition}:{run.Key.Edition}:{body.Id}"),
+                        $"cont:{run.Key.Competition}:{run.Key.Edition}:{body.Id}", spell.Started),
                     run.Max(m => m.Date), body.Kind == "world" ? "FIFA" : body.Confederation ?? body.Name,
                     kind == "international" ? "National" : body.Kind == "world" ? "Clubs" : "Continental"));
             }
@@ -184,6 +193,11 @@ public sealed partial class CareerGame
             .DistinctBy(t => (t.Competition, t.Kind, t.Country)).ToList();
     }
 
+    /// <summary>The day the spell at a club that covers a day began: the latest one there begun by then.</summary>
+    static string SpellStart(IEnumerable<(long Club, string Started, string? Ended, string Kind)> spells, long club, string day) =>
+        spells.Where(j => j.Club == club && (day == "" || string.CompareOrdinal(j.Started, day) <= 0))
+            .Select(j => j.Started).DefaultIfEmpty("").Max()!;
+
     /// <summary>
     /// A season or an edition as its matches span it: "2026" for one played inside a year,
     /// "2026/27" for one that crosses the new year.
@@ -208,8 +222,9 @@ public sealed record TrophyView(string Competition, string Kind, string Season, 
 /// <param name="Live">Still being played.</param>
 /// <param name="Note">Promoted or relegated, for a league season.</param>
 /// <param name="Ref">What <see cref="CareerGame.SeasonDetail"/> is asked with: "league:id:season", "cup:id:season", "cont:id:edition:body".</param>
+/// <param name="Since">The day the spell it was played in began: what tells two clubs of one year apart, in order.</param>
 public sealed record HonourEntry(string Season, string Club, long ClubId, string Result, int Rank, bool Won, bool Live, string? Note,
-                                 string Ref = "");
+                                 string Ref = "", string Since = "");
 
 /// <summary>A competition you have been in: your best in it, how often you won it, and every season.</summary>
 /// <param name="Confederation">"UEFA", "CONMEBOL", … "FIFA"; empty where the database does not say.</param>

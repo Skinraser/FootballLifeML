@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -603,7 +603,15 @@ const KINDS: Record<string, string> = {
     .news .where { font-size: 10px; color: var(--faint); letter-spacing: .06em; }
     .news .t { font-size: 13px; margin-top: 3px; line-height: 1.35; }
 
-    @media (max-width: 1400px) { .world-main { grid-template-columns: minmax(0, 1fr); } }
+    /* a smaller screen keeps the column beside the tab, only narrower; a narrow one puts it under
+       the tab, which keeps room for its list and lets the page scroll for the rest */
+    @media (max-width: 1400px) {
+      .world-main:not(.wide) { grid-template-columns: minmax(0, 1fr) 340px; }
+      .table-head.lg, .lrow.lg { grid-template-columns: 36px minmax(160px, 1.6fr) 36px 104px 92px minmax(0, 1fr) 36px 92px; column-gap: 10px; }
+    }
+    @media (max-width: 1000px) {
+      .world-main:not(.wide) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(420px, 1fr) auto; }
+    }
     .bodies { margin-bottom: 12px; }
     .bodies .spacer { flex: 1; }
     .search.wide { min-width: 260px; }
@@ -666,7 +674,9 @@ const KINDS: Record<string, string> = {
       color: var(--accent-ink); background: var(--accent); padding: 1px 6px; border-radius: 3px; }
     .bodies { margin-bottom: 12px; }
 
-    .world-screen { grid-template-rows: auto auto 1fr; }
+    /* the tab takes the screen's whole height, whatever the screen is; a competition picked
+       below it takes only the room it needs */
+    .world-screen { grid-template-rows: minmax(0, 1fr) auto; }
 
     /* ------------------------------------------------------------------ the tabs as the boards draw them */
     .world-main.wide { grid-template-columns: minmax(0, 1fr); }
@@ -1137,6 +1147,8 @@ export class WorldPage extends CareerPage {
 
   constructor() {
     super();
+    window.addEventListener('resize', this.onResize);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('resize', this.onResize));
     // which of the five pages this is: the route says
     this.tab.set(inject(ActivatedRoute).snapshot.data['tab'] ?? 0);
     // the preview's table is read for the league pointed at, and only on the Leagues tab
@@ -1290,17 +1302,26 @@ export class WorldPage extends CareerPage {
     (this.shownRanking()?.rows ?? []).map((r, key) => ({ ...r, key })));
 
   /** Rank, how far it has moved, the country, a column a season, and the coefficient. */
+  /**
+   * A screen too narrow for every season a ranking counts shows only the last three in the table;
+   * the panel beside it still lists them all.
+   */
+  private readonly narrow = signal(typeof window !== 'undefined' && window.innerWidth < 1500);
+  private readonly onResize = () => this.narrow.set(window.innerWidth < 1500);
+
   protected readonly rankColumns = computed<Column<Row<NationRankRow>>[]>(() => {
-    const columns = this.shownRanking()?.columns ?? [];
+    const all = this.shownRanking()?.columns ?? [];
+    const from = this.narrow() ? Math.max(0, all.length - 3) : 0;
+    const columns = all.slice(from);
     return [
-      { label: '#', value: r => r.rank, width: '48px', align: 'end' },
-      { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: '48px', align: 'center', kind: 'muted' },
+      { label: '#', value: r => r.rank, width: this.narrow() ? '32px' : '48px', align: 'end' },
+      { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: this.narrow() ? '32px' : '48px', align: 'center', kind: 'muted' },
       {
-        label: 'Association', value: r => r.nation, width: '2.2fr',
+        label: 'Association', value: r => r.nation, width: this.narrow() ? 'minmax(150px, 2fr)' : 'minmax(170px, 2.2fr)',
         crest: r => ({ kind: 'nations' as const, id: r.nationId || null, name: r.nation }),
       },
       ...columns.map((label, i) => ({
-        label, value: (r: Row<NationRankRow>) => fixed(r.values[i]), width: '1fr', align: 'end' as const,
+        label, value: (r: Row<NationRankRow>) => fixed(r.values[from + i]), width: '1fr', align: 'end' as const,
         // the season being played is the live one, the ones before it are history
         kind: (i === columns.length - 1 ? 'text' : 'muted') as 'text' | 'muted',
       })),
@@ -1309,7 +1330,7 @@ export class WorldPage extends CareerPage {
       ...(this.shownRanking()?.competitions ?? []).map(cup => ({
         label: cup.short,
         value: (r: Row<NationRankRow>) => (r.places ?? []).find(p => p.competitionId === cup.id)?.count || '',
-        width: '80px',
+        width: this.narrow() ? '52px' : '80px',
         align: 'end' as const,
       })),
     ];

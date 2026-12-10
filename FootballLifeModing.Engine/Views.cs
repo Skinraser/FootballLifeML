@@ -354,7 +354,8 @@ public sealed record VacancyView(long ClubId, string Club, string? Competition, 
                                  string Verdict = "no", string? Read = null,
                                  IReadOnlyList<CareerGame.JobFactor>? Factors = null,
                                  string? Decides = null, string? TurnedDownUntil = null,
-                                 string? Opened = null, string? BetterFrom = null);
+                                 string? Opened = null, string? BetterFrom = null,
+                                 string? Need = null, string? NeedTitle = null, string? Wants = null);
 
 /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
 /// <param name="By">The day they answer, for an application; the day it is off the table, for an offer.</param>

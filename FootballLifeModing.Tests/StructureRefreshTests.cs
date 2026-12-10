@@ -57,9 +57,13 @@ public class StructureRefreshTests
             file["leagues"]![0]!["rounds"] = 4;
             file["cups"] = Cup("Renamed Cup");
         });
-        // and the cup's edition is being played: it has entries and no final yet
+        // and the cup's edition is being played: its first round is drawn and there is no final yet
         var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club LIMIT 1");
         db.Connection.Execute("INSERT INTO career_cup_entry (season, cup, round, club_id) VALUES (@Season, 'tsa-cup', 'r1', @club)", new { Season, club });
+        db.Connection.Execute("""
+            INSERT INTO career_cup_tie (season, cup, round, round_no, slot, date, home_club_id)
+            VALUES (@Season, 'tsa-cup', 'r1', 1, 0, @date, @club)
+            """, new { Season, club, date = $"{Season}-09-01" });
 
         // nothing changes the career's files until a refresh is due
         Assert.Equal(2, (int)Read(own, 1)["leagues"]![0]!["rounds"]!);
@@ -92,9 +96,10 @@ public class StructureRefreshTests
         File.WriteAllText(file, tcl.ToJsonString());
         string Name() => (string)JsonNode.Parse(File.ReadAllText(Path.Combine(own, "confederations", "test", "tcl.json")))!["name"]!;
 
-        // an edition of it is being played
+        // an edition of it is being played: a stage of it has been drawn
         var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club LIMIT 1");
         db.Connection.Execute("INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@Season, 'tcl', 'tcl-grp', @club)", new { Season, club });
+        db.Connection.Execute("INSERT INTO career_cont_drawn (edition, competition, stage) VALUES (@Season, 'tcl', 'tcl-grp')", new { Season });
         game.RefreshBody("test", new DateOnly(Season, 10, 1));
         Assert.Equal("Test Champions League", Name());
 
@@ -167,5 +172,67 @@ public class StructureRefreshTests
         var before = File.ReadAllText(FileOf(own, 1));
         Assert.False(game.RefreshCountry(1, leagues: true));
         Assert.Equal(before, File.ReadAllText(FileOf(own, 1)));
+    }
+
+    /// <summary>
+    /// A competition with teams waiting in it from their qualifying, but nothing of it drawn or
+    /// played, has not started: an edit to it reaches the career the next day, not on the turn of
+    /// the year. Once a stage is drawn it keeps its version; and a version without the stage the
+    /// waiting teams were sent to is not taken.
+    /// </summary>
+    [Fact]
+    public void A_competition_not_started_takes_an_edit_the_next_day()
+    {
+        var (tmp, db, game, own, general) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var file = Path.Combine(general, "confederations", "test", "tcl.json");
+        void Rename(string name, bool dropGroups = false)
+        {
+            var tcl = (JsonObject)JsonNode.Parse(File.ReadAllText(file))!;
+            tcl["name"] = name;
+            if (dropGroups) ((JsonObject)tcl["stages"]!.AsArray().First(st => (string?)st!["id"] == "tcl-grp")!)["id"] = "tcl-league";
+            File.WriteAllText(file, tcl.ToJsonString());
+            File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddSeconds(name.Length));
+        }
+        string Name() => (string)JsonNode.Parse(File.ReadAllText(Path.Combine(own, "confederations", "test", "tcl.json")))!["name"]!;
+        var day = new DateOnly(Season, 10, 1);
+        game.RefreshUpcoming(day);
+
+        // teams already sent to its groups, nothing drawn: the edit is taken
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club LIMIT 1");
+        db.Connection.Execute("INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@Season, 'tcl', 'tcl-grp', @club)", new { Season, club });
+        Rename("Renamed Champions League");
+        game.RefreshUpcoming(day);
+        Assert.Equal("Renamed Champions League", Name());
+
+        // a version that no longer has the stage they wait in would leave them nowhere
+        Rename("Without its groups", dropGroups: true);
+        game.RefreshUpcoming(day);
+        Assert.Equal("Renamed Champions League", Name());
+
+        // drawn: it is being played, and keeps what it has
+        db.Connection.Execute("INSERT INTO career_cont_drawn (edition, competition, stage) VALUES (@Season, 'tcl', 'tcl-grp')", new { Season });
+        Rename("Changed while played");
+        game.RefreshUpcoming(day);
+        Assert.Equal("Renamed Champions League", Name());
+    }
+
+    /// <summary>A domestic cup with its entries in but no tie drawn takes an edit the next day.</summary>
+    [Fact]
+    public void A_cup_not_drawn_takes_an_edit_the_next_day()
+    {
+        var (tmp, db, game, own, general) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        game.RefreshUpcoming(new DateOnly(Season, 8, 1));
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club LIMIT 1");
+        db.Connection.Execute("INSERT INTO career_cup_entry (season, cup, round, club_id) VALUES (@Season, 'tsa-cup', 'r1', @club)", new { Season, club });
+        Edit(general, 1, f => f["cups"] = Cup("Renamed Cup"));
+        File.SetLastWriteTimeUtc(FileOf(general, 1), DateTime.UtcNow.AddMinutes(1));
+
+        game.RefreshUpcoming(new DateOnly(Season, 8, 2));
+
+        Assert.Equal("Renamed Cup", (string?)Read(own, 1)["cups"]![0]!["name"]);
     }
 }

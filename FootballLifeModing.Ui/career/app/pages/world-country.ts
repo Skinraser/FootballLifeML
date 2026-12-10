@@ -114,7 +114,20 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
                 }
               </div>
             }
-            @if (table().length) {
+            <!-- a league that split into groups (a championship and a relegation round) keeps the
+                 table of its main season too, the one the split was made from -->
+            @if (regular().length) {
+              <div class="sub-head" role="tablist" aria-label="Table">
+                <button class="pick" role="tab" [class.on]="!mainSeason()" [attr.aria-selected]="!mainSeason()"
+                        (click)="mainSeason.set(false)">After the split</button>
+                <button class="pick" role="tab" [class.on]="mainSeason()" [attr.aria-selected]="mainSeason()"
+                        (click)="mainSeason.set(true)">Main season</button>
+              </div>
+            }
+            @if (mainSeason() && regular().length) {
+              <fl-standings [rows]="regular()" [marks]="marks()" [grouped]="true" />
+              <p class="note">The main season as it ended, the table the split was made from.</p>
+            } @else if (table().length) {
               <fl-standings [rows]="table()" [marks]="marks()" [grouped]="true" />
               @if (tournament()) {
                 <p class="note">{{ tournament() }} on its own. Promotion, relegation and the continental places
@@ -398,6 +411,13 @@ export class WorldCountryPage extends CareerPage {
   /** The half whose own table is being read, or null for the season's, which is the default. */
   protected readonly tournament = signal<string | null>(null);
   protected readonly marks = signal<PlaceMark[]>([]);
+  /**
+   * The main season's own table, for a league that has split into groups since; empty for a
+   * league that is still one table, or never splits.
+   */
+  protected readonly regular = signal<StandingRow[]>([]);
+  /** Whether the main season's table is the one on show rather than the groups after the split. */
+  protected readonly mainSeason = signal(false);
   protected readonly bracketRounds = signal<ReturnType<typeof cupBracket>>([]);
   /** The clubs each league has, which the pyramid counts. */
   private readonly leagues = signal<WorldLeagueRow[]>([]);
@@ -580,6 +600,8 @@ export class WorldCountryPage extends CareerPage {
     this.picked.set(id);
     this.table.set([]);
     this.marks.set([]);
+    this.regular.set([]);
+    this.mainSeason.set(false);
     this.bracketRounds.set([]);
     // another competition is another league: whichever half was open on the last one means
     // nothing here, so the table opens on the season's again
@@ -596,6 +618,7 @@ export class WorldCountryPage extends CareerPage {
         this.table.set(view.table);
         this.marks.set(view.places ?? []);
         this.tournaments.set(view.league?.tournaments ?? []);
+        void this.readMainSeason(id, view.table, view.league?.tournaments ?? []);
         // the rounds are read beside the table rather than only when the tab is opened: it is one
         // call, and the tab is then there to be switched to without a wait
         void this.api.worldLeagueFixtures(id, undefined, this.season() ?? undefined)
@@ -639,6 +662,20 @@ export class WorldCountryPage extends CareerPage {
     const played = this.fixtures().filter(f => f.homeGoals !== null);
     return played.length ? roundKey(played[played.length - 1]) : '';
   });
+
+  /**
+   * The main season's table, where the league has split since: its rows then stand in groups the
+   * main season did not have. A league played in halves has no split, and one that opens in groups
+   * and has not gone on into others yet reads the same both ways, so neither gets the second table.
+   */
+  private async readMainSeason(id: string, now: StandingRow[], halves: string[]) {
+    if (halves.length > 1 || !now.some(r => r.group)) return;
+    const season = this.season();
+    const main = await this.api.worldTable(id, undefined, season ?? undefined, true).catch(() => null);
+    if (!main || this.picked() !== id || this.season() !== season) return;
+    const groups = (rows: StandingRow[]) => [...new Set(rows.map(r => r.group ?? ''))].sort().join('|');
+    this.regular.set(main.table.length && groups(main.table) !== groups(now) ? main.table : []);
+  }
 
   /**
    * One half of the season, or the season itself. Only the table changes: the places down its

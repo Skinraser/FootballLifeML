@@ -29,10 +29,18 @@ import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from '
           </div>
           <div class="cols">
             <div class="left">
-              <span class="k">What the board will weigh</span>
+              @if (v.needTitle) {
+                <div class="need" [attr.data-need]="v.need">
+                  <span class="k">What they want</span>
+                  <b>{{ v.needTitle }}</b>
+                  <p>{{ v.wants }}</p>
+                </div>
+              }
+              <span class="k">What the board will weigh, what matters most to them first</span>
               @for (f of v.factors ?? []; track f.label) {
-                <div class="fac" [attr.data-tone]="f.tone">
+                <div class="fac" [attr.data-tone]="f.tone" [attr.data-weight]="f.weight">
                   <span class="key">{{ f.label }}</span><span>{{ f.read }}</span>
+                  <span class="wt"><i></i><i></i><i></i>{{ weightWord(f.weight) }}</span>
                   <em>{{ f.tone === 'good' ? 'For' : f.tone === 'bad' ? 'Against' : 'Even' }}</em>
                 </div>
               }
@@ -84,8 +92,22 @@ import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from '
     .verd.good { color: var(--good); } .verd.warn { color: var(--accent); } .verd.bad { color: var(--danger); }
     .verd.talk { color: var(--purple); } .verd.mute { color: var(--faint); }
     .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; }
-    .left { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
-    .fac { display: grid; grid-template-columns: 140px 1fr 70px; gap: 14px; align-items: center; padding: 13px 16px; border-radius: 12px;
+    .left { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: auto; }
+    .need { padding: 12px 16px; border-radius: 12px; background: rgba(90, 169, 255, .1); border: 1px solid rgba(90, 169, 255, .35);
+      display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; flex: none; }
+    .need .k { grid-column: 1 / -1; }
+    .need b { font: 800 22px var(--heading); color: #8cc4ff; white-space: nowrap; }
+    .need p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .need[data-need='survival'] { background: var(--danger-soft); border-color: rgba(255, 107, 107, .4); } .need[data-need='survival'] b { color: var(--danger); }
+    .need[data-need='honours'] { background: var(--accent-soft); border-color: rgba(245, 198, 61, .4); } .need[data-need='honours'] b { color: var(--accent); }
+    .need[data-need='promotion'] { background: var(--good-soft); border-color: rgba(70, 211, 154, .4); } .need[data-need='promotion'] b { color: var(--good); }
+    .wt { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--faint); white-space: nowrap; }
+    .wt i { width: 6px; height: 14px; border-radius: 2px; background: rgba(255, 255, 255, .12); }
+    .wt i:last-of-type { margin-right: 6px; }
+    .fac[data-weight='most'] .wt i, .fac[data-weight='some'] .wt i:nth-child(-n+2), .fac[data-weight='little'] .wt i:first-child { background: var(--text); }
+    .fac[data-weight='most'] .wt { color: var(--text); font-weight: 700; }
+    .fac[data-weight='little'] { opacity: .72; }
+    .fac { display: grid; grid-template-columns: 150px 1fr 130px 64px; gap: 14px; align-items: center; padding: 8px 16px; border-radius: 12px;
       background: rgba(0, 0, 0, .25); border: 1px solid var(--line); font-size: 14.5px; }
     .fac .key { font: 700 17px var(--heading); }
     .fac em { font-style: normal; text-align: right; font: 700 13px var(--body-font); color: var(--faint); }
@@ -118,6 +140,7 @@ export class JobPage extends JobsStep {
   protected override readonly up = '/jobs/open';
   protected readonly where = where;
   protected readonly verdictWord = verdictWord;
+  protected readonly weightWord = (w: string) => w === 'most' ? 'Matters most' : w === 'little' ? 'Matters little' : 'Matters';
   protected readonly verdictTone = verdictTone;
   protected readonly day = day;
 

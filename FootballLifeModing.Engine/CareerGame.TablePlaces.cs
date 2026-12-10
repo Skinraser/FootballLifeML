@@ -297,7 +297,11 @@ public sealed partial class CareerGame
     /// keeps them. Where it leads in Europe, Asia or Africa does change from year to year, so a
     /// finished season shows the clubs a confederation really took rather than today's rules.
     /// </summary>
-    public List<PlaceMark> TablePlaces(string leagueStructureId, int? season)
+    public List<PlaceMark> TablePlaces(string leagueStructureId, int? season) =>
+        PassOverReserves(leagueStructureId, RuledPlaces(leagueStructureId, season), season);
+
+    /// <summary>The places as the league's rules write them, before any of them passes a club over.</summary>
+    List<PlaceMark> RuledPlaces(string leagueStructureId, int? season)
     {
         var marks = TablePlaces(leagueStructureId);
         var c = Current;
@@ -321,6 +325,58 @@ public sealed partial class CareerGame
             })
             .DistinctBy(m => (m.Position, m.Label, m.Group));
         return [.. played, .. structural];
+    }
+
+    /// <summary>
+    /// The places that lead up, marked on the clubs that will really take them. A reserve side
+    /// cannot go up into the league its first team plays in, so its promotion place — or its
+    /// place in a promotion play-off — passes to the next club down the table, as the season's
+    /// moves pass it (Places, PromotesTo). The marks follow: the club that goes up in its stead
+    /// is the one coloured, and the reserve side keeps no mark at all.
+    /// <para>
+    /// Read on the clubs' leagues today, so it is done for the season being played; a season
+    /// already played keeps the marks its rules wrote, since its clubs have moved on since.
+    /// </para>
+    /// </summary>
+    List<PlaceMark> PassOverReserves(string leagueStructureId, List<PlaceMark> marks, int? season)
+    {
+        if (Parents().Count == 0 || marks.Count == 0) return marks;
+        if (WorldLeagues().FirstOrDefault(l => l.League.Id == leagueStructureId) is not { } league) return marks;
+        var now = WorldSeasonNow(leagueStructureId);
+        if (season is { } asked && asked != now) return marks;
+
+        var inCountry = WorldLeagues().Where(l => l.CountryCode == league.CountryCode).ToList();
+        long? Into(PlaceMark m) => inCountry.FirstOrDefault(l => l.Name == m.Competition || l.League.Name == m.Competition)?.CompetitionId;
+        static bool LeadsUp(PlaceMark m) =>
+            m.Kind == PlaceKinds.Promotion || (m.Kind == PlaceKinds.Playoff && m.Way == PlayoffWays.Up);
+
+        var result = marks.Where(m => !LeadsUp(m)).ToList();
+        // each table the marks are read on: the league's own, or a group of it
+        foreach (var onTable in marks.Where(LeadsUp).GroupBy(m => m.Group))
+        {
+            var table = Table(league.CompetitionId, phase: onTable.Key, season: now).Select(r => r.ClubId).ToList();
+            var taken = new HashSet<long>();
+            // promotion first, then the play-offs: a club that goes up straight is not in the play-off
+            foreach (var run in onTable.OrderBy(m => m.Kind == PlaceKinds.Promotion ? 0 : 1)
+                         .GroupBy(m => (m.Kind, m.Competition)))
+            {
+                var ruled = run.OrderBy(m => m.Position).ToList();
+                var into = Into(ruled[0]);
+                var at = ruled[0].Position;
+                foreach (var m in ruled)
+                {
+                    at = Math.Max(at, m.Position);
+                    // down the table to the first club that may go where the place leads
+                    while (at <= table.Count && (taken.Contains(table[at - 1])
+                                                 || (into is { } c && !MayJoin(table[at - 1], c)))) at++;
+                    if (at > table.Count) { result.Add(m); continue; }
+                    taken.Add(table[at - 1]);
+                    result.Add(m with { Position = at });
+                    at++;
+                }
+            }
+        }
+        return result.OrderBy(m => m.Position).ToList();
     }
 
     /// <summary>The same for your own league, whichever country you are managing in.</summary>

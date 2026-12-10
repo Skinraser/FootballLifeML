@@ -840,6 +840,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlayInternationalDay(d);
         // an edition won today takes the general folder's version of itself, now the day is done
         RefreshWon(d);
+        // and a competition not started takes an edit made to the general folder since yesterday
+        RefreshUpcoming(d);
         return played;
     }
 

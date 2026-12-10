@@ -743,6 +743,8 @@ public sealed partial class CareerGame
             PlayContinentalDay(d);
             PayCupMoney();
             RefreshWon(d);
+            // and a competition not started takes an edit made to the general folder since yesterday
+            RefreshUpcoming(d);
         }
     }
 

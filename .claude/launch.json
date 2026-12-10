@@ -477,6 +477,20 @@
       ],
       "port": 5281,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-split",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/491981368418/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/491981368418/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5291",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5291,
+      "autoPort": false
     }
   ]
 }

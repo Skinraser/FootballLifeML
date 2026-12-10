@@ -905,6 +905,12 @@ public sealed class WorldDb : IDisposable
             // (made while that version was being written) gets it now instead of failing on it
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            // a job's need (CareerGame.ClubNeed): added here rather than under a version of its own,
+            // so it cannot collide with a version another line of work takes. An open job without one
+            // is read the first time the market looks at it.
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_vacancy'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_vacancy') WHERE name = 'need'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE career_vacancy ADD COLUMN need TEXT", transaction: tx);
             tx.Commit();
         }
     }

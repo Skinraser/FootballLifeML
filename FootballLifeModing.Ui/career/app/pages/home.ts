@@ -437,6 +437,8 @@ interface Tape {
     .season .muted b.good { color: var(--good); }
     .season .muted b.bad { color: var(--pink); }
     .strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+    /* before a match is played the strip holds only its note, across the whole row */
+    .strip .empty-state { grid-column: 1 / -1; margin: 0; }
     .tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 6px; border-radius: 9px;
       background: var(--inset); border: 1px solid var(--line); border-top: 3px solid var(--draw); min-width: 0; }
     .tile.W { border-top-color: var(--win); }

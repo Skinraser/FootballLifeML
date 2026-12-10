@@ -1181,12 +1181,18 @@ export interface Vacancy {
   opened: string | null;
   /** For a close call against you: the first day an application would lean your way. */
   betterFrom: string | null;
+  /** What the club wants from its next manager, read off its situation when the job opened. */
+  need: string | null;
+  needTitle: string | null;
+  wants: string | null;
 }
 
 export interface JobFactor {
   label: string;
   read: string;
   tone: 'good' | 'bad' | 'even';
+  /** How much the club cares about it, from what it wants of its next manager. */
+  weight: 'most' | 'some' | 'little';
 }
 
 /** `kind`: 'application' (you asked them) or 'approach' (they asked you). */
@@ -1992,6 +1998,8 @@ export interface HonourEntry {
   note: string | null;
   /** What the season's detail is asked for with (CareerGame.SeasonDetail). */
   ref: string;
+  /** The day the spell it was played in began: tells two clubs of one year apart. */
+  since: string;
 }
 
 /** A competition you have been in: your best in it, how often you won it, and every season. */
