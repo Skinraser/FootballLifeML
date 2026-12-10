@@ -1,7 +1,9 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
+import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { PlaceMark, StandingRow } from '../core/models';
 import { TeamLink } from './team-link';
+import { listKey } from './pad-list';
 
 /** What a place can lead to, in the order a row shows them and a zone takes its colour from. */
 const MOVES = ['promotion', 'playoff-up', 'playoff', 'playoff-down', 'relegation', 'group'];
@@ -52,17 +54,19 @@ interface Line { row: StandingRow; nth: number; zones: Zone[]; main: Zone | null
             @if (hasZones()) { <th class="ahead">Next season</th> }
           </tr>
         </thead>
-        <tbody>
+        <tbody [attr.data-pad-list]="pad() ? '' : null">
           @for (l of lines(); track l.row.clubId) {
             @if (l.groupHead) {
               <tr class="group-head"><td [attr.colspan]="span()">{{ l.groupHead }}</td></tr>
             }
             <tr [class.yours]="l.row.yours" [class.edge]="l.edge" [class.zoned]="l.main"
-                [style.--zone]="l.main?.colour ?? null" (click)="open.emit(l.row.clubId)">
+                [style.--zone]="l.main?.colour ?? null" (click)="open.emit(l.row.clubId)"
+                [attr.tabindex]="pad() ? 0 : null" [attr.data-pad-row]="pad() ? '' : null"
+                (keydown)="pad() && listKey($event)" (keydown.enter)="pad() && openClub(l.row.clubId, $event)">
               <td class="pos"><span class="num">{{ l.nth }}</span></td>
               <td class="club"><span class="club-in">
-                <fl-crest kind="clubs" [id]="l.row.clubId" [flTeam]="l.row.clubId" [name]="l.row.club" />
-                <span class="name" [title]="l.row.club" [flTeam]="l.row.clubId">{{ l.row.club }}</span>
+                <fl-crest kind="clubs" [id]="l.row.clubId" [flTeam]="pad() ? null : l.row.clubId" [name]="l.row.club" />
+                <span class="name" [title]="l.row.club" [flTeam]="pad() ? null : l.row.clubId">{{ l.row.club }}</span>
               </span></td>
               <td>{{ l.row.played }}</td>
               <td class="soft">{{ l.row.won }}</td><td class="soft">{{ l.row.drawn }}</td><td class="soft">{{ l.row.lost }}</td>
@@ -116,6 +120,12 @@ interface Line { row: StandingRow; nth: number; zones: Zone[]; main: Zone | null
     tr.edge td { border-top: 1px solid color-mix(in srgb, var(--zone, var(--line-strong)) 55%, transparent); }
     tr.edge:not(.zoned) td { border-top-color: var(--line-strong); }
     tr.yours td { background: var(--accent-soft); }
+    /* a row the pad is on: the whole row ringed in the accent */
+    tbody tr:focus { outline: none; }
+    tbody tr:focus td { background: rgba(245, 184, 61, .14); box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+    tbody tr:focus td:first-child { box-shadow: inset 2px 0 0 var(--accent), inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+    tbody tr:focus td:last-child { box-shadow: inset -2px 0 0 var(--accent), inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+    tbody tr[tabindex] { cursor: pointer; }
     tr.yours td.club .name { color: var(--accent); font-weight: 700; }
     td.pos { width: 44px; }
     .num { display: inline-grid; place-items: center; min-width: 26px; height: 24px; border-radius: 7px;
@@ -160,6 +170,16 @@ export class Standings {
   readonly grouped = input(false);
   readonly emptyText = input('This league has played nothing yet.');
   readonly open = output<number>();
+  /** Rows the pad walks (▲ ▼), A opening the club, rather than names that are links one by one. */
+  readonly pad = input(false);
+  protected readonly listKey = listKey;
+  private readonly router = inject(Router);
+
+  protected openClub(id: number, e: Event) {
+    if (id <= 0) return;
+    e.preventDefault();
+    void this.router.navigate(['/team'], { queryParams: { id } });
+  }
 
   /**
    * The marks that belong to the rows on show. A place is read off the table that settles it, so

@@ -1,5 +1,10 @@
 # How big a manager you are
 
+> **Superseded 2026-12-10.** A manager no longer has a 0–100 number. Boards read your record, where
+> you are known and what you are known for, and choose between you and a shortlist of other names;
+> see [manager-market.md](manager-market.md), "How big a job is — and why you have no number". What
+> follows is the history of the number, kept for the reasoning about season worth and club standing.
+
 Status: 2026-11-09. Code: `FootballLifeModing.Engine/CareerGame.Reputation.cs` (a country's campaigns:
 `CareerGame.NationReputation.cs`), and the scale in
 `CareerGame.Jobs.cs`. Schema 28. Companion to [manager-market.md](manager-market.md), which is

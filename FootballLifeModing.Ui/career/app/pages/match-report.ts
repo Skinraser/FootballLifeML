@@ -23,6 +23,11 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
  * engine really produced — the match was played by the same engine the rest of the world's are
  * (CareerGame.MatchDetail).
  */
+function ordinal(n: number) {
+  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] ?? s[v] ?? s[0]);
+}
+
 @Component({
   selector: 'fl-match-report',
   imports: [MatButtonModule, Crest, TeamLink],
@@ -223,17 +228,17 @@ const MARKS: Record<string, { i: string; bg: string; fg: string; round: boolean 
     .rating-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
     .pr { width: 100%; font: inherit; color: inherit; text-align: left; border: 1px solid transparent; background: none; cursor: pointer; }
     .pr:focus { outline: none; border-color: var(--accent); }
-    .pr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 46px; align-items: center; gap: 10px;
-      padding: 4px 8px; border-radius: 8px; }
+    .pr { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 44px; align-items: center; gap: 10px;
+      min-height: 30px; padding: 3px 10px; border-radius: 9px; }
     .pr.best { background: var(--accent-soft); }
-    .pr .pos { font: 700 10px var(--body-font); color: var(--faint); }
-    .pr .nm { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pr .note { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .pr .rate { text-align: center; font-size: 14px; padding: 2px 0; border-radius: 6px;
-      background: rgba(255, 255, 255, .07); color: var(--text); }
-    .pr .rate.great { background: var(--accent); color: #1A1205; }
-    .pr .rate.good { background: rgba(61, 217, 193, .18); color: #6FE6D3; }
-    .pr .rate.poor { background: rgba(255, 107, 122, .16); color: #FF8C97; }
+    .pr .pos { font: 700 11px var(--body-font); color: var(--faint); }
+    .pr .nm { font: 700 15px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* the canvas's few words, plain: not a chip */
+    .pr .note { font-size: 12px; font-style: italic; color: var(--faint); white-space: nowrap; background: none; border: 0; padding: 0; margin: 0; }
+    .pr .rate { text-align: right; font: 800 16px var(--heading); color: var(--text); background: none; }
+    .pr .rate.great { color: var(--accent); }
+    .pr .rate.good { color: var(--text); }
+    .pr .rate.poor { color: var(--faint); }
 
     @media (max-width: 1500px) { .row { grid-template-columns: 340px minmax(0, 1fr) 380px; } }
   `,
@@ -316,7 +321,11 @@ export class MatchReportPage extends CareerPage {
   protected verdict(m: MatchView): string {
     const r = this.outcome(m);
     const how = m.fixture.playedBy === 'sim' ? 'simulated' : m.fixture.playedBy === 'fl26' ? 'played in FL26' : 'full time';
-    return r === 'W' ? `Full time · win · ${how}` : r === 'L' ? `Full time · defeat · ${how}` : `Full time · ${how}`;
+    // where it leaves you: said only of a league match just played, as the table is today's
+    const info = this.state.info();
+    const days = info?.date ? (Date.parse(info.date.slice(0, 10)) - Date.parse(m.fixture.date)) / 86_400_000 : 99;
+    const place = r && info?.position && m.fixture.kind === 'league' && days <= 3 ? ` · now ${ordinal(info.position)}` : '';
+    return (r === 'W' ? `Win · ${how}` : r === 'L' ? `Defeat · ${how}` : r === 'D' ? `Draw · ${how}` : `Full time · ${how}`) + place;
   }
 
   /** Every event on the strip, placed by its minute; the home side above the line, the away below. */

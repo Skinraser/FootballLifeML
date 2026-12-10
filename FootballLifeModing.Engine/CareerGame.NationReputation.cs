@@ -72,12 +72,12 @@ public sealed partial class CareerGame
                 var after = MoveReputation(c, day, c.SeasonYear, delta, tag, $"{name} with {ClubName(team)}",
                     $"{worth.Detail} That is a campaign for a manager of about {worth.Standing}; you were {c.Reputation}. " +
                     "A country's campaign counts for half what a club season does.");
-                var moved = after - (int)c.Reputation;
-                Send(day, "news", $"{name}: {(moved > 0 ? $"your reputation rises to {after}" : moved < 0 ? $"your reputation falls to {after}" : "your reputation holds")}",
-                    $"{worth.Detail} " + (moved == 0
-                        ? $"Your reputation stays at {after}: about what a campaign like this is worth to a manager of your standing."
-                        : $"Your reputation {(moved > 0 ? "rises" : "falls")} by {Math.Abs(moved)} to {after}."),
-                    data: new { card = "reputation", campaign = name, team = CardClubOf(team), from = (int)c.Reputation, to = after, standing = worth.Standing });
+                // the number stays behind the scenes, as a mark that this campaign is settled; what you
+                // read is what it did to where you are known and what you are known for (CareerGame.Standing)
+                var changed = ChangedSince(c, day.AddDays(-1));
+                Send(day, "news", $"{name} with {ClubName(team)}",
+                    worth.Detail + (changed.Count > 0 ? " " + string.Join(" ", changed) : ""),
+                    data: new { card = "campaign", campaign = name, team = CardClubOf(team), detail = worth.Detail, changed });
                 c = Require();
             }
         }

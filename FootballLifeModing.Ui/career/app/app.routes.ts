@@ -57,11 +57,13 @@ export const routes: Routes = [
   { path: 'club/support', loadComponent: () => import('./pages/club-support').then(m => m.ClubSupportPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
   { path: 'manager/trophies', loadComponent: () => import('./pages/trophies').then(m => m.TrophiesPage) },
+  { path: 'manager/watching', redirectTo: 'jobs/watching' },
   // Jobs is a home and a run of screens, each asking one thing, made for the pad (the "Jobs on a pad" mockup)
   { path: 'jobs', loadComponent: () => import('./pages/jobs/home').then(m => m.JobsHomePage) },
   { path: 'jobs/open', loadComponent: () => import('./pages/jobs/open').then(m => m.JobsOpenPage) },
   { path: 'jobs/open/:id', loadComponent: () => import('./pages/jobs/job').then(m => m.JobPage) },
   { path: 'jobs/talking', loadComponent: () => import('./pages/jobs/talking').then(m => m.JobsTalkingPage) },
+  { path: 'jobs/watching', loadComponent: () => import('./pages/watching').then(m => m.WatchingPage) },
   { path: 'jobs/career', loadComponent: () => import('./pages/jobs/career').then(m => m.JobsCareerPage) },
   { path: 'country', loadComponent: () => import('./pages/country').then(m => m.CountryPage) },
   { path: 'association', loadComponent: () => import('./pages/association').then(m => m.AssociationPage) },

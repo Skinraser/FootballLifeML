@@ -17,9 +17,11 @@ public sealed partial class CareerGame
         var c = Current;
         if (c == null || MyClub(c) is not { } club) return;
         _conn.Execute("""
-            INSERT OR REPLACE INTO career_finance_week (club_id, date, season, balance, income, costs)
+            INSERT OR REPLACE INTO career_finance_week (club_id, date, season, balance, income, costs,
+                                                        in_gate, in_tv, in_commercial, in_prize, in_transfers, out_wages, out_running, out_transfers)
             SELECT club_id, @day, @season, balance, in_gate + in_tv + in_commercial + in_prize + in_transfers,
-                   out_wages + out_running + out_transfers
+                   out_wages + out_running + out_transfers,
+                   in_gate, in_tv, in_commercial, in_prize, in_transfers, out_wages, out_running, out_transfers
             FROM career_club WHERE club_id = @club
             """, new { club, day = Iso(d), season = YourSeason(c) });
     }
@@ -58,17 +60,63 @@ public sealed partial class CareerGame
         // walk the days left, month by month, the way the calendar will pay them
         var balance = m.Balance;
         var points = new List<ProjectionPointView>();
+        var months = PlayedMonths(club, season);
+        var ahead = new Dictionary<string, long[]>(StringComparer.Ordinal);
+        long[] Month(DateOnly day)
+        {
+            var key = day.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture);
+            if (!ahead.TryGetValue(key, out var a)) ahead[key] = a = new long[8];
+            return a;
+        }
         for (var day = c.Date.AddDays(1); day <= ends; day = day.AddDays(1))
         {
-            if (day.DayOfWeek == DayOfWeek.Monday) balance -= weekly;
-            if (day.Day == 1) balance += monthly;
-            if (homes.Contains(day)) balance += m.GateMatch;
+            if (day.DayOfWeek == DayOfWeek.Monday) { balance -= weekly; Month(day)[5] += m.Wages; Month(day)[6] += m.Running + m.Operating; }
+            if (day.Day == 1) { balance += monthly; Month(day)[1] += m.Tv / 12; Month(day)[2] += m.Commercial / 12; }
+            if (homes.Contains(day)) { balance += m.GateMatch; Month(day)[0] += m.GateMatch; }
             if (day.AddDays(1).Day == 1 || day == ends) points.Add(new ProjectionPointView(Iso(day), balance));
+        }
+        // the month under way is part played, part to come: what is still due in it is added to it
+        foreach (var (key, a) in ahead)
+        {
+            var at = months.FindIndex(x => x.Month == key);
+            var next = new FinanceMonthView(key, false, true, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[0] + a[1] + a[2], a[5] + a[6]);
+            if (at < 0) months.Add(next);
+            else months[at] = months[at] with
+            {
+                Gate = months[at].Gate + a[0], Tv = months[at].Tv + a[1], Commercial = months[at].Commercial + a[2],
+                Wages = months[at].Wages + a[5], Running = months[at].Running + a[6],
+                In = months[at].In + a[0] + a[1] + a[2], Out = months[at].Out + a[5] + a[6], Current = true,
+            };
         }
         var mondays = Enumerable.Range(1, Math.Max(0, ends.DayNumber - c.Date.DayNumber))
             .Count(i => c.Date.AddDays(i).DayOfWeek == DayOfWeek.Monday);
         return new FinanceOutlookView(weeks, closes, points, Iso(ends), label(season), m.Balance, balance,
-            weekly, monthly, homes.Count, m.GateMatch, mondays);
+            weekly, monthly, homes.Count, m.GateMatch, mondays, months);
+    }
+
+    /// <summary>
+    /// The season's months so far, by source: each month is the difference between the last week
+    /// written in it and the last before it (the season's figures start at nothing). Weeks written
+    /// before the sources were kept give a month its totals only.
+    /// </summary>
+    List<FinanceMonthView> PlayedMonths(long club, int season)
+    {
+        var rows = _conn.Rows<(string Date, long Income, long Costs, long? Gate, long? Tv, long? Commercial, long? Prize, long? Sales,
+                               long? Wages, long? Running, long? Signings)>("""
+            SELECT date, income, costs, in_gate, in_tv, in_commercial, in_prize, in_transfers, out_wages, out_running, out_transfers
+            FROM career_finance_week WHERE club_id = @club AND season = @season ORDER BY date
+            """, new { club, season }).ToList();
+        var months = new List<FinanceMonthView>();
+        var prev = new long[10];
+        foreach (var g in rows.GroupBy(r => r.Date[..7]))
+        {
+            var r = g.Last();
+            var now = new[] { r.Gate ?? 0, r.Tv ?? 0, r.Commercial ?? 0, r.Prize ?? 0, r.Sales ?? 0, r.Wages ?? 0, r.Running ?? 0, r.Signings ?? 0, r.Income, r.Costs };
+            var d = now.Select((v, i) => v - prev[i]).ToArray();
+            months.Add(new FinanceMonthView(g.Key, true, r.Gate != null && g.First().Gate != null, d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9]));
+            prev = now;
+        }
+        return months;
     }
 
     /// <summary>
@@ -134,7 +182,19 @@ public sealed record ProjectionPointView(string Date, long Balance);
 public sealed record FinanceOutlookView(IReadOnlyList<FinanceWeekView> Weeks, IReadOnlyList<SeasonCloseView> Closes,
                                         IReadOnlyList<ProjectionPointView> Projection, string SeasonEnds, string Season,
                                         long Balance, long Projected, long WeeklyCosts, long MonthlyIncome,
-                                        int HomeMatchesLeft, long GateMatch, int WeeksLeft);
+                                        int HomeMatchesLeft, long GateMatch, int WeeksLeft, IReadOnlyList<FinanceMonthView> Months);
+
+/// <summary>
+/// One month of the season's money, by source: played (from the weeks kept) or to come (as the
+/// club reckons it, without prize money or transfers, which nobody can know). The month under way
+/// is played with what is still due in it added. BySource is false for months kept before the
+/// sources were, which have only In and Out.
+/// </summary>
+public sealed record FinanceMonthView(string Month, bool Played, bool BySource, long Gate, long Tv, long Commercial, long Prize,
+                                      long Sales, long Wages, long Running, long Signings, long In, long Out)
+{
+    public bool Current { get; init; }
+}
 
 /// <summary>What one competition earned the club in a season.</summary>
 /// <param name="Kind">league, cup or continental.</param>

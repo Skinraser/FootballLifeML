@@ -4,7 +4,7 @@ import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { JobOffer, JobsView, Vacancy } from '../../core/models';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
-import { ApplyDialog, ApplyData, OfferDialog, OfferData, OfferAnswer } from '../../shared/job-dialogs';
+import { ApplyDialog, ApplyData, InterviewData, InterviewDialog, OfferDialog, OfferData, OfferAnswer } from '../../shared/job-dialogs';
 import { CareerPage } from '../../shared/career-page';
 
 // Jobs on a pad (the "Jobs on a pad" mockup): the screen that held job cards, the job being read,
@@ -58,7 +58,21 @@ export abstract class JobsStep extends CareerPage {
     const ref = openCareerDialog<ApplyDialog, ApplyData, boolean>(this.dialog, ApplyDialog, { vacancy: v, jobs: j },
       { width: 'min(780px, 92vw)', autoFocus: false });
     if (!(await firstValue(ref.afterClosed()))) return false;
-    return this.act(() => this.api.applyForJob(v.clubId));
+    if (!(await this.act(() => this.api.applyForJob(v.clubId)))) return false;
+    // the board asks to see you straight away
+    const fresh = await this.api.jobs();
+    this.jobs.set(fresh);
+    const id = fresh.vacancies.find(x => x.clubId === v.clubId)?.interview;
+    if (id) await this.interview(id);
+    return true;
+  }
+
+  /** The interview for an application: the questions not yet answered, one at a time. */
+  protected async interview(offerId: number) {
+    const ref = openCareerDialog<InterviewDialog, InterviewData, void>(this.dialog, InterviewDialog, { offerId },
+      { width: 'min(880px, 92vw)', autoFocus: false });
+    await firstValue(ref.afterClosed());
+    await this.state.changed();
   }
 
   /** An offer made to you: take it, turn it down, or think it over. */
@@ -83,7 +97,7 @@ export abstract class JobsStep extends CareerPage {
   }
 }
 
-/** The bar over every step: where you are, the job you hold, and how far your name reaches. */
+/** The bar over every step: where you are, the job you hold, and how many conversations are open. */
 @Component({
   selector: 'fl-jobs-bar',
   template: `
@@ -97,8 +111,8 @@ export abstract class JobsStep extends CareerPage {
         <span class="window" [class.shut]="!j.managing">{{ j.managing ? 'Manager of ' + j.club : 'Between jobs' }}</span>
         @if (j.country) { <span class="window">Manager of {{ j.country }}</span> }
         <div class="money">
-          <div><small>Your reputation</small><b class="gold">{{ j.reputation }}</b></div>
-          <div><small>Jobs that will look at you</small><b>up to {{ j.ceiling }}</b></div>
+          <div><small>Open jobs</small><b>{{ j.vacancies.length }}</b></div>
+          <div><small>In talks</small><b class="gold">{{ j.talking.length }}</b></div>
         </div>
       }
     </header>
@@ -142,7 +156,6 @@ export function ordered(vs: Vacancy[]): Vacancy[] {
 /** Your assistant's read, in a word or two. */
 export function verdictWord(v: Vacancy): string {
   if (v.talking) return 'Talking';
-  if (!v.within) return 'Out of reach';
   if (v.turnedDownUntil) return 'Turned you down';
   return v.verdict === 'yes' ? "They'll have you" : v.verdict === 'close' ? 'Close call' : 'Not yet';
 }
@@ -150,7 +163,6 @@ export function verdictWord(v: Vacancy): string {
 /** The pill's colour for that read. */
 export function verdictTone(v: Vacancy): 'good' | 'warn' | 'bad' | 'talk' | 'mute' {
   if (v.talking) return 'talk';
-  if (!v.within) return 'mute';
   if (v.turnedDownUntil || v.verdict === 'no') return 'bad';
   return v.verdict === 'yes' ? 'good' : 'warn';
 }

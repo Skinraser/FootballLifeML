@@ -1,8 +1,9 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { JobOffer, JobsView, Vacancy } from '../core/models';
+import { CareerApi } from '../core/career-api';
+import { InterviewView, JobOffer, JobsView, Vacancy } from '../core/models';
 import { PadDialog } from './pad-dialog';
 import { padFocus } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
@@ -72,7 +73,7 @@ export interface ApplyData { vacancy: Vacancy; jobs: JobsView }
         }
       </div>
       @if (v.read) { <p class="say" [class.good]="v.verdict === 'yes'" [class.bad]="v.verdict === 'no'">{{ v.read }}</p> }
-      <p class="note">If they turn you down, they will not read another application from you for three weeks.
+      <p class="note">They will want to interview you: three questions, straight after you apply. If they turn you down, they will not read another application from you for three weeks.
         {{ d.jobs.managing ? 'You stay in your job at ' + d.jobs.club + ' while they decide.' : 'You can start the day they say yes.' }}</p>
       <div class="row">
         <button class="ch main" type="button" data-ch="apply" (keydown)="side($event)" (click)="ref.close(true)"><kbd>A</kbd>Apply now</button>
@@ -120,7 +121,6 @@ export type OfferAnswer = 'take' | 'decline' | undefined;
       <div class="vs">
         @if (o.job === 'club' && j.managing) {
           <div class="s"><span class="k">You leave</span><b>{{ j.club }}</b>
-            <div class="ln"><span>Job size</span><span>{{ j.clubSize }}</span></div>
             <div class="ln"><span>League</span><span>{{ j.clubPlace ? ordinal(j.clubPlace) + ', ' : '' }}{{ j.league ?? '—' }}</span></div>
             <div class="ln"><span>Your board</span><span>{{ board }}</span></div>
           </div>
@@ -133,13 +133,10 @@ export type OfferAnswer = 'take' | 'decline' | undefined;
           <i aria-hidden="true">+</i>
         }
         <div class="s new"><span class="k">You join</span><b class="gold">{{ o.club }}</b>
-          <div class="ln"><span>Job size</span><span>{{ o.reputation }}</span></div>
           <div class="ln"><span>{{ o.job === 'nation' ? 'Kind' : 'League' }}</span><span>{{ o.job === 'nation' ? 'National team' : (o.place ? ordinal(o.place) + ', ' : '') + (o.competition ?? '—') }}</span></div>
-          <div class="ln"><span>Against your reach</span><span>{{ o.reputation > j.ceiling ? 'above it' : 'within it' }}</span></div>
         </div>
       </div>
-      <p class="note">{{ o.job === 'club' && j.managing ? 'Taking it ends your spell at ' + j.club + ' today.' : '' }}
-        {{ o.reputation > j.ceiling ? 'A job above your reach (' + j.ceiling + ') comes only this way: they asked for you.' : '' }}</p>
+      <p class="note">{{ o.job === 'club' && j.managing ? 'Taking it ends your spell at ' + j.club + ' today.' : '' }}</p>
       <div class="row">
         <button class="ch main" type="button" data-ch="take" (keydown)="side($event)" (click)="ref.close('take')"><kbd>A</kbd>Take the job</button>
         <button class="ch danger" type="button" data-ch="decline" (keydown)="side($event)" (click)="ref.close('decline')">Turn it down</button>
@@ -230,4 +227,93 @@ export class ResignDialog extends PadDialog {
   protected padHints() { return '◀ ▶ Choose · A Take it · B Stay'; }
   /** X does nothing here: resigning is never a shortcut. */
   protected main() {}
+}
+
+export interface InterviewData { offerId: number }
+
+/**
+ * The interview a board holds after you apply: three questions, one at a time. No answer is right
+ * on its own; how it lands depends on what the club wants and what it already thinks of you, and
+ * you hear how it went when they decide (CareerGame.Shortlist). B leaves the rest for later.
+ */
+@Component({
+  selector: 'fl-interview-dialog',
+  imports: [MatDialogModule, Crest],
+  template: `
+    @if (q(); as q) {
+      <div class="pop">
+        <div class="head">
+          <fl-crest kind="clubs" [id]="view()!.clubId" [name]="view()!.club" />
+          <div><span class="k">The interview · question {{ q.n }} of {{ view()!.questions.length }}</span><h2>{{ view()!.club }}</h2></div>
+          <span class="tag">They decide {{ day(view()!.decides) }}</span>
+        </div>
+        <h3 class="ask">“{{ q.question }}”</h3>
+        <p class="note">{{ q.who }} asks.</p>
+        <div class="answers">
+          @for (a of q.answers; track $index) {
+            <button type="button" class="ans" data-ch (keydown)="updown($event)" (click)="give($index)" [disabled]="busy()">
+              <span class="n">{{ $index + 1 }}</span><span>{{ a.text }}</span>
+            </button>
+          }
+        </div>
+        <p class="note">No answer is right on its own: how it lands depends on who asks, what they want and what they already
+          think of you. You hear how it went when they decide.</p>
+      </div>
+    } @else {
+      <div class="pop">
+        <h2>That is the interview done</h2>
+        <p class="note">{{ view()?.club }} will tell you by {{ day(view()?.decides ?? null) }}.</p>
+        <div class="row"><button class="ch main" type="button" data-ch (click)="ref.close()"><kbd>A</kbd>Back to the job</button></div>
+      </div>
+    }
+  `,
+  styles: POPUP_STYLES + CHOICE_STYLES + `
+    .ask { margin: 4px 0 0; font: 800 24px/1.3 var(--heading); }
+    .answers { display: flex; flex-direction: column; gap: 10px; }
+    .ans { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+      background: rgba(0, 0, 0, .25); border: 1px solid var(--line); color: var(--text); font: 500 16px/1.45 var(--body-font); }
+    .ans .n { font: 800 15px var(--heading); color: var(--faint); width: 18px; flex: none; padding-top: 1px; }
+    .ans:focus, .ans:hover { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .1); box-shadow: 0 0 0 1px var(--accent) inset; }
+  `,
+})
+export class InterviewDialog extends PadDialog {
+  protected readonly d = inject<InterviewData>(MAT_DIALOG_DATA);
+  protected readonly ref = inject(MatDialogRef<InterviewDialog, void>);
+  private readonly api = inject(CareerApi);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly view = signal<InterviewView | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly day = day;
+  /** The first question not yet answered. */
+  protected readonly q = computed(() => this.view()?.questions.find(x => x.answer === null) ?? null);
+
+  constructor() {
+    super();
+    void this.api.interview(this.d.offerId).then(v => this.show(v));
+  }
+
+  private show(v: InterviewView) {
+    this.view.set(v);
+    // the next question replaces the buttons: focus them once they are drawn, not the ones going away
+    requestAnimationFrame(() => requestAnimationFrame(() => padFocus('[data-ch]', { root: this.host.nativeElement, take: true })));
+  }
+
+  protected async give(i: number) {
+    const q = this.q();
+    if (!q || this.busy()) return;
+    this.busy.set(true);
+    try { this.show(await this.api.answerInterview(this.d.offerId, q.n, i)); } finally { this.busy.set(false); }
+  }
+
+  /** ▲ ▼ between the answers. */
+  protected updown(e: KeyboardEvent) {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    const all = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('[data-ch]'));
+    const i = all.indexOf(e.target as HTMLElement);
+    e.preventDefault();
+    all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+  }
+
+  protected padHints() { return '▲ ▼ Answers · A Answer · B Later'; }
+  protected main() { (this.host.nativeElement.querySelector<HTMLElement>('[data-ch]:focus') ?? null)?.click(); }
 }

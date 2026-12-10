@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, InjectionToken, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Page } from './page';
 
@@ -41,7 +42,12 @@ export class Pad {
   private readonly http = inject(HttpClient);
   private readonly sections = inject(PAD_SECTIONS);
 
+  private readonly location = inject(Location);
+
   readonly status = signal('No gamepad');
+
+  /** Whether there is a screen of this app to go back to (LS, Alt+←): not before the first move. */
+  readonly canGoBack = signal(false);
 
   /** What Start does when the app gives it a global meaning (the career: continue); otherwise it saves, like X. */
   onStart?: () => void;
@@ -52,6 +58,11 @@ export class Pad {
     events.onopen = () => this.refreshStatus();
     setInterval(() => this.refreshStatus(), 3000);
     window.addEventListener('keydown', e => this.keyboard(e), { capture: true });
+    // Angular numbers each navigation in the history entry it writes: past the first, there is
+    // a screen of ours behind this one
+    this.router.events.subscribe(e => {
+      if (e instanceof NavigationEnd) this.canGoBack.set((history.state?.navigationId ?? 1) > 1);
+    });
     // the focus ring only for pad and keyboard use, not for the mouse
     window.addEventListener('mousedown', () => document.body.classList.remove('pad-mode'), { capture: true });
   }
@@ -72,6 +83,7 @@ export class Pad {
     if (mod && e.key === 'Tab') this.section(e.shiftKey ? -1 : 1);
     else if (mod && e.key.toLowerCase() === 's') this.page.actions().save?.();
     else if (mod && e.key.toLowerCase() === 'f') this.focus('[data-search]');
+    else if (e.altKey && e.key === 'ArrowLeft') this.goBack();
     else return;
     e.preventDefault();
     e.stopPropagation();
@@ -96,6 +108,7 @@ export class Pad {
       case 'RT': if (!this.page.actions().tab?.(1)) this.key('PageDown'); break;
       case 'PageUp': this.key('PageUp'); break;
       case 'PageDown': this.key('PageDown'); break;
+      case 'LS': this.goBack(); break;
       case 'View': if (this.page.actions().view) this.page.actions().view!(); else this.focus('.sections a.active') || this.focus('.sections a'); break;
     }
   }
@@ -136,6 +149,15 @@ export class Pad {
     if (!el || el === document.body) return;
     if (el instanceof HTMLInputElement && el.type !== 'checkbox' && el.type !== 'radio') return;   // typing stays in the field
     el.click();
+  }
+
+  /**
+   * LS, the left stick pressed in: the screen you came from. A popup open over the screen is closed first, as B closes it,
+   * since going back underneath it would leave it standing over a screen it no longer belongs to.
+   */
+  goBack() {
+    if (document.querySelector('.cdk-overlay-pane, dialog[open]')) { this.back(); return; }
+    if (this.canGoBack()) this.location.back();
   }
 
   private back() {

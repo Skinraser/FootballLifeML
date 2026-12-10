@@ -579,6 +579,25 @@ public partial class CareerTests
     }
 
     [Fact]
+    public void The_subs_are_listed_by_position_from_the_keeper_forwards()
+    {
+        var (tmp, db, clubs) = League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[4], season: 2026, seed: 3);
+            var t = game.Tactics()!;
+            // name the bench backwards, forwards first: it still reads from the keeper forwards
+            var named = t.Subs!.OrderByDescending(p => Array.IndexOf(Positions.Names, p.Position)).Select(p => (long?)p.Id).ToList();
+            var subs = game.SetTactics(t.Formation, t.Slots.Select(s => s.Player?.Id).ToList(), named).Subs!;
+            Assert.Equal(named.Count, subs.Count);
+            var order = subs.Select(p => Array.IndexOf(Positions.Names, p.Position)).ToList();
+            Assert.Equal(order.Order().ToList(), order);
+        }
+    }
+
+    [Fact]
     public void Injured_and_banned_players_are_left_out_and_the_tired_rotate()
     {
         var (tmp, db, clubs) = League();

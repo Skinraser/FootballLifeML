@@ -3,33 +3,45 @@
 How a manager leaves one club for another: the jobs that fall open around the world, asking for
 one, being asked, resigning, and being sacked. Engine: `CareerGame.Jobs.cs`; screen: `/jobs`.
 
-## There are no other managers
+## There are no other managers, only other names
 
 The database holds nations, competitions, clubs and players — nobody else. There is no table of
 managers and no real-world manager data behind one, so the market does not model other men losing
-and finding jobs. A vacancy here is simply **a club between managers**, which is all the career
-needs to know about it, and a job nobody takes is filled by somebody unnamed when its month is up.
-Inventing a few thousand fictional managers to stand behind those jobs would be a lot of made-up
-people in a database that otherwise holds real ones, so it isn't done.
+and finding jobs, and it invents no named people. A vacancy is **a club between managers**, and a
+job nobody takes is filled by somebody unnamed when its month is up. The rival candidates on a
+shortlist (below) are described by what they did — "Tromsø's manager", "the man Sogndal let go" —
+read off real clubs and real seasons, never given a name.
 
-## How big a job is, and how big you are
+## How big a job is — and why you have no number (2026-12-10)
 
-Both are read on the same 0–100 scale.
+**A club's standing** is the strength of its best eleven read onto 0–100:
+`(strength − 55) / 30 × 100`, clamped. It says how big a job is, and only boards and sorting use it;
+no screen shows it.
 
-- **A club's standing** is the strength of its best eleven (`career_strength`, the average level
-  of its eleven best players) read straight onto that scale: `(strength − 55) / 30 × 100`, clamped.
-  It used to be a percentile over every club in the world, which put the Premier League at 97–100
-  and the Championship at 84–99 and left the whole ladder in the last three points; the change, and
-  what it did not change, is in [reputation.md](reputation.md).
-- **Your reputation** is `career.reputation`: it starts at 40 and moves at the end of each season
-  by what that season was worth, plus what being sacked, walking out and a year without a job cost
-  you. [reputation.md](reputation.md) is the whole of it; [objectives.md](objectives.md) is what
-  the board asks of you along the way.
+**You have no number.** The 0–100 reputation and the "reach" above it were one figure for three
+things a board actually reads, and they are gone from every screen and every decision
+(`CareerGame.Standing.cs`):
 
-A club will consider you if its standing is within your **reach**, which is 20 above your
-reputation and widens by up to 18 more for a manager whose board is delighted with him and whose
-reputation is climbing (`ReachFor`). Anything higher is out of reach until you have earned it; the
-screen says so, and says what widens it, rather than letting you apply.
+- **Your record** — every season at a club, newest first: what the board asked, where you finished,
+  the cups and the continent, and what a board makes of it (*Champions*, *Did the job*, *Just short*,
+  *Fell short*, *Went up*, *Sacked*, *Left mid-season*), plus a country's campaigns and how that job
+  ended (`RecordOf`).
+- **Where you are known** — a level per country, *heard of*, *getting known*, *known*, *well known*,
+  read off everything you did there: seasons (more for a bigger club), titles, promotions, cups, a
+  national team, and continental ties, which show you to the countries you played and, past the
+  qualifying rounds, to the whole continent. What happened three years ago counts half
+  (`FameOf`). A country that has not seen you borrows a third of how well its neighbours know you.
+- **What you are known for** — labels earned from the record: *Title winner*, *Cup manager*,
+  *Promotion specialist*, *Keeps sides up*, *Does more than asked*, *Continental nights*, *Stays*,
+  *International manager*; and against you, *Falls short*, *Moves on quickly*, *Walked out
+  mid-season*, *Sacked* / *Sacked by a country*. The bad ones fade: two years for walking out or a
+  sacking (`LabelsOf`).
+
+All three are worked out from the career's own tables whenever they are asked for, so nothing
+drifts and an old save has them the moment it opens. The season write-up and a country's campaign
+message say what changed: "Germany has started to know you", "Now known for: promotion specialist"
+(`ChangedSince`). `career.reputation` still exists in the schema and is still written by a few
+old paths, but nothing reads it to decide anything.
 
 ## Jobs falling open
 
@@ -54,16 +66,30 @@ whether you resigned, were sacked, or walked out for somebody else.
 
 ## Asking, and being asked
 
-A club decides on **your case against its bar**, never on a roll (`CareerGame.JobCase.cs`):
+A club decides on **your case against the best of its other names**, never on a roll
+(`CareerGame.JobCase.cs`, `CareerGame.Shortlist.cs`):
 
-- **Your case** is your reputation moved by what a board can read about you: your side's place
-  against where its squad should be and your board's mood (form, ±8); trophies in the last three
-  seasons and whether your name is rising (record, −4 to +10); a job more than 15 above the biggest
-  you have held (experience, down to −8); and a long spell out of work or a sacking in the last two
-  years (availability, down to −12).
-- **Its bar** is the job's size: 3 above it the day the job opens, falling to 5 below by the day it
-  closes — a club still looking in its last week takes a chance it would not on the first day.
+- **Your case** is the job's size moved by what a board reads, each weighed by what the club wants
+  (its need): *your name* — how well its country knows you against how well a club this size wants
+  its manager known, which for the biggest clubs is the whole country; *known for* — the labels it
+  wants for its need (a club fighting relegation wants *Keeps sides up*, one that wants trophies
+  wants *Title winner* and *Continental nights*), less the ones it holds against you; *form* — your
+  side against its squad and your board's mood; *record* — trophies in the last three seasons and
+  your last season against what was asked; *experience* — a job far bigger than any you held;
+  *availability*; and, for a club, *local knowledge*.
+- **The shortlist** is the three other names a board in that country would think of: the manager of
+  a club nearby doing more than his squad promised (last season's table until six games are played),
+  a man who lost his job this year, a manager of about the job's size between jobs, and somebody from
+  inside the club. Each has a case on the same scale. **The bar is the best of them**, 2 above at
+  opening and 6 below by the last day: a club still looking in its last week settles.
 - **Its own taste**, a few points either way, is fixed for that club in that career and never shown.
+- **The interview**: applying brings three questions — what the club wants, what worries it about
+  you (a sacking, walking out, a job too big, a country that has never heard of you), and why you
+  and not its front-runner. Each answer is a kind (a plan, your record, an ask, owning it, deflecting,
+  blaming, now, the long run) and is judged when the board decides, against what it wants and what it
+  knows of you: "blaming the board" never lands, "pointing at your record" lands only where you are
+  known. Together they move your case by up to 6 either way; a question left unanswered costs 2. The
+  answer message says how each landed.
 
 - **Applying** (`career_job_offer.kind = 'application'`) puts your name in. The club answers within
   a week, or the day before the job closes if that is sooner, and offers you the job if your case
@@ -74,9 +100,16 @@ A club decides on **your case against its bar**, never on a roll (`CareerGame.Jo
   cannot see. A close call against you names the day from which applying would tip it, if one comes
   before the job closes. Each factor is listed as your assistant would put it.
 - **Being approached** (`kind = 'approach'`) is a club asking you first, checked each Monday among
-  the jobs up to three quarters of your reach above you. A club asks only when you clear its bar by
-  a clear margin — 6 when you are in a job it would have to prise you out of, 2 when you are free —
-  and once per opening; the biggest such job asks first. One club at a time: nobody talks to a
+  the open jobs no more than 30 below the biggest you have held (further down the longer you are out
+  of work). A club asks only when you clear its bar by a clear margin — 6 when you are in a job it
+  would have to prise you out of, 2 when you are free; 2 less for a club that has been watching you,
+  4 less if you let it know you would listen — and once per opening. Watching clubs ask first, then
+  the biggest.
+- **Clubs watching you** (`career_watch`, `CareerGame.Watching.cs`): on the first of each month,
+  the clubs around the size of jobs you have held, in countries that have at least heard of you, are
+  weighed as if their job opened that morning; the six that would take you once their search had run
+  a while are watching. The Manager screen links to them (Y). You can let one know you would listen;
+  when its job comes open you hear at once, and it calls you first. One club at a time: nobody talks to a
   manager who is already talking.
 - An offer sits on the table for 14 days. The career **stops** on the day one arrives, the way it
   stops for a contract running out, so it is never missed in the middle of a long simulation.
@@ -264,3 +297,21 @@ league it belongs to: the world's other matches keep only the lines where someth
 of the opponent's. Played through in a save (March 2029, South Africa): simulated and watched
 matches both start the XI set on the country's Tactics screen, and an instruction changed during a
 watched national match changes the country's instructions, not the club's.
+
+## Offering yourself
+
+Any club in a league can be offered your name from its page (X), with no job open. Before your agent
+goes, the screen shows how secure their manager is, how they read you, and whether a no would get back
+to your own board. Their board answers within days (three when it is sure either way, eight when in
+two minds), from factors only (CareerGame.Pitch):
+
+- **No** — their case for you falls short even knowing you want the job. The answer names what held
+  them back. If you are in work and they are in your own country, word gets back: your board's
+  confidence drops by 4. They stop watching you for six months.
+- **Keep you in mind** — they would have you, but their manager is new or doing his job. You go on
+  their watch list as told; their board stands two places less from him for six months; if the job
+  opens, you are their first call.
+- **Make room** — they would have you by a clear margin (2 out of work, 4 in work) and their manager is
+  already within three places of their patience: they part with him that day and offer you the job.
+
+One offer per club per six months; at most three waiting at once. The Watching screen lists them.

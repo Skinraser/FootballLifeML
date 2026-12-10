@@ -25,7 +25,8 @@ public sealed partial class CareerGame
 
     /// <param name="What">When this one works, in the words a coach would use.</param>
     /// <param name="Lifted">How many of the side it would lift, and <paramref name="Stung"/> how many it would sting.</param>
-    public sealed record TalkOption(string Tone, string Title, string What, int Lifted, int Unmoved, int Stung);
+    /// <param name="Read">Your assistant's read of it, by name: who it would lift, who would take it badly.</param>
+    public sealed record TalkOption(string Tone, string Title, string What, int Lifted, int Unmoved, int Stung, string Read);
 
     /// <param name="Said">What you have already said, when you have; then the options are only there to read.</param>
     /// <param name="Opponent">Who they are playing, and whether anybody fancies them.</param>
@@ -148,12 +149,36 @@ public sealed partial class CareerGame
             var took = squad.Select(p => Talks.Took(Talks.Reaction(tone, PersonOf(p.Id), room,
                 moods.GetValueOrDefault(p.Id, Morale.Settled), shares.GetValueOrDefault(p.Id),
                 JitterFor(c, fixtureId, p.Id)))).ToList();
+            var named = squad.Zip(took, (p, t) => (p.Name, Took: t)).ToList();
             return new TalkOption(tone, Talks.Title(tone), Talks.What(tone),
-                took.Count(t => t == "lifted"), took.Count(t => t == "unmoved"), took.Count(t => t == "stung"));
+                took.Count(t => t == "lifted"), took.Count(t => t == "unmoved"), took.Count(t => t == "stung"),
+                AssistantRead(named.Where(n => n.Took == "lifted").Select(n => n.Name).ToList(),
+                              named.Where(n => n.Took == "stung").Select(n => n.Name).ToList(),
+                              took.Count(t => t == "unmoved")));
         }).ToList();
 
         return new TalkOptionsView(fixtureId, ClubName(them), room.Underdog, home, FormLine(c, club),
             squad.Count, options, TalkFor(fixtureId));
+    }
+
+    /// <summary>
+    /// How a talk would land, as your assistant would put it: the men it lifts and the men it
+    /// stings, by name, and the rest left as they were. Read off the same reactions as the counts.
+    /// </summary>
+    static string AssistantRead(List<string> lifted, List<string> stung, int unmoved)
+    {
+        static string Names(List<string> names)
+        {
+            var shown = names.Take(5).Select(n => n.Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? n).ToList();
+            if (names.Count > 5) return string.Join(", ", shown) + $" and {names.Count - 5} more";
+            return shown.Count == 1 ? shown[0] : string.Join(", ", shown.Take(shown.Count - 1)) + " and " + shown[^1];
+        }
+        if (lifted.Count == 0 && stung.Count == 0) return "Nobody will notice it either way.";
+        var parts = new List<string>();
+        parts.Add(lifted.Count > 0 ? $"Lifts {Names(lifted)}." : "It lifts nobody.");
+        parts.Add(stung.Count > 0 ? $"{Names(stung)} would take it badly." : "Nobody takes it badly.");
+        if (unmoved > 0) parts.Add(unmoved == 1 ? "The other one has heard it before." : $"The other {unmoved} have heard it before.");
+        return string.Join(" ", parts);
     }
 
     /// <summary>

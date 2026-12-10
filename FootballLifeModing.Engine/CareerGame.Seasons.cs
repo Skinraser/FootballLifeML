@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dapper;
 using FootballLifeModing.Domain.Structures;
 using FootballLifeModing.Data;
@@ -225,6 +226,7 @@ public sealed partial class CareerGame
         if (_repairChecked) return 0;
         _repairChecked = true;
         RepairCareerLeague();
+        FirstWatchList();
         return RepairOverrunningStages();
     }
 

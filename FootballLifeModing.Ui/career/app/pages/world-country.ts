@@ -18,6 +18,7 @@ import { TeamLink } from '../shared/team-link';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { ListPickData, ListPickDialog } from '../shared/list-pick-dialog';
 import { listKey, padFocus } from '../shared/pad-list';
+import { TabBar } from '../shared/tab-bar';
 
 /** The parts of a division's season, in the order they read. */
 const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
@@ -35,70 +36,56 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
  */
 @Component({
   selector: 'fl-world-country',
-  imports: [MatButtonModule, Crest, Standings, Bracket, DataList, AwardBoard, TeamLink],
+  imports: [MatButtonModule, Crest, Standings, Bracket, DataList, AwardBoard, TeamLink, TabBar],
   template: `
     <div class="wcountry">
-      <!-- the country, its pyramid and its cups -->
-      <div class="col">
-        <section class="panel badge">
-          <fl-crest kind="nations" [id]="country()?.nationId ?? null" [name]="name()" style="--crest-size: 56px" />
+      <!-- the country, its pyramid and its cups: one list the pad walks, the middle following it -->
+      <section class="panel side" data-pad-list>
+        <div class="country">
+          <fl-crest kind="nations" [id]="country()?.nationId ?? null" [name]="name()" style="--crest-size: 46px" />
           <div class="name">
-            <button class="back" (click)="back()">‹ World</button>
             <h1 class="h">{{ name() }}</h1>
+            <small class="muted">@if (rank(); as r) { {{ r.body }} rank #{{ r.rank }} · }{{ label(season()) }}</small>
           </div>
-          @if (rank(); as r) {
-            <div class="rank"><div class="k tiny">{{ r.body }} rank</div><div class="n val">#{{ r.rank }}</div></div>
-          }
-        </section>
+          <button class="back" tabindex="-1" (click)="back()">‹ World</button>
+        </div>
 
-        <section class="panel pyramid" data-pad-list>
-          <div class="head-row"><span class="k">League pyramid</span><span class="muted">{{ label(season()) }}</span></div>
-          <div class="tiers">
-            @for (d of pyramid(); track d.competitionId) {
-              <button class="tier" data-pad-row [attr.data-pick]="d.leagueId" (keydown)="listKey($event)" (focus)="pickOnFocus(d.leagueId)" [class.on]="picked() === d.leagueId" [style.width.%]="100 - (d.level - 1) * 7"
-                      [attr.aria-pressed]="picked() === d.leagueId" (click)="pick(d.leagueId)">
-                <span class="n lvl" [style.color]="tierColour(d.level)">{{ d.level }}</span>
-                <span class="what"><b>{{ d.name }}</b><small>{{ subOf(d) }}</small></span>
-                <span class="n clubs">{{ clubsOf(d) || '' }}</span>
-              </button>
-            } @empty { <p class="empty-state">No structure file describes this country's divisions.</p> }
-          </div>
+        <div class="scroll-list">
+          <div class="grp">League pyramid</div>
+          @for (d of pyramid(); track d.competitionId) {
+            <button class="it" data-pad-row [attr.data-pick]="d.leagueId" (keydown)="listKey($event)" (focus)="pickOnFocus(d.leagueId)"
+                    [class.on]="picked() === d.leagueId" [attr.aria-pressed]="picked() === d.leagueId" (click)="pick(d.leagueId)">
+              <span class="lv" [style.color]="tierColour(d.level)">{{ d.level }}</span>
+              <span class="t"><b>{{ d.name }}</b><small>@if (clubsOf(d); as n) { {{ n }} clubs · }{{ subOf(d) }}</small></span>
+            </button>
+          } @empty { <p class="empty-state">No structure file describes this country's divisions.</p> }
           @if (cups().length) {
-            <div class="cups">
-              @for (c of cups(); track c.id) {
-                <button class="cup" data-pad-row [attr.data-pick]="c.id" (keydown)="listKey($event)" (focus)="pickOnFocus(c.id)" [class.on]="picked() === c.id" (click)="pick(c.id)">
-                  <span class="k tiny">{{ c.kind === 'super_cup' ? 'Super cup' : c.kind === 'playoff' ? 'Play-off' : 'Cup' }}</span>
-                  <b>{{ c.name }}</b>
-                  <small>{{ c.stage ?? c.nextStage ?? 'not under way' }}@if (c.nextDate) { <span> · {{ shortDay(c.nextDate) }}</span> }</small>
-                  <span class="go">View bracket ›</span>
-                </button>
-              }
-            </div>
+            <div class="grp">Cups</div>
+            @for (c of cups(); track c.id) {
+              <button class="it" data-pad-row [attr.data-pick]="c.id" (keydown)="listKey($event)" (focus)="pickOnFocus(c.id)"
+                      [class.on]="picked() === c.id" (click)="pick(c.id)">
+                <span class="lv cup">🏆</span>
+                <span class="t"><b>{{ c.name }}</b>
+                  <small>{{ c.kind === 'super_cup' ? 'Super cup' : c.kind === 'playoff' ? 'Play-off' : 'Cup' }} · {{ c.stage ?? c.nextStage ?? 'not under way' }}@if (c.nextDate) { · {{ shortDay(c.nextDate) }} }</small></span>
+              </button>
+            }
           }
-        </section>
-      </div>
+        </div>
+      </section>
 
       <!-- whichever competition is picked -->
       <section class="panel middle">
         <div class="head-row">
           <h2 class="h mid">{{ pickedName() }}</h2>
-          <span class="muted">{{ pickedSub() }}</span>
+          <span class="muted">{{ label(season()) }} · {{ pickedSub() }}</span>
           <span class="spacer"></span>
-          @if (views().length > 1) {
-            <div class="segs" role="tablist" aria-label="View">
-              @for (v of views(); track v) {
-                <button class="seg" role="tab" tabindex="-1" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
-              }
-            </div>
-          }
           @if (seasons().length > 1) {
-            <div class="segs seasons">
-              @for (y of seasons(); track y.year) {
-                <button class="seg" tabindex="-1" [class.on]="y.year === season()" (click)="pickSeason(y.year)">{{ y.label }}</button>
-              }
-            </div>
+            <button class="season-pill" tabindex="-1" (click)="third()"><span class="pad-key">View</span>{{ label(season()) }}</button>
           }
         </div>
+        @if (views().length > 1) {
+          <div class="view-tabs"><fl-tab-bar [tabs]="views()" [selected]="views().indexOf(viewOf())" (pick)="pickView($event)" /></div>
+        }
 
         @switch (viewOf()) {
           @case ('Table') {
@@ -125,10 +112,10 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
               </div>
             }
             @if (mainSeason() && regular().length) {
-              <fl-standings [rows]="regular()" [marks]="marks()" [grouped]="true" />
+              <fl-standings [rows]="regular()" [marks]="marks()" [grouped]="true" [pad]="true" />
               <p class="note">The main season as it ended, the table the split was made from.</p>
             } @else if (table().length) {
-              <fl-standings [rows]="table()" [marks]="marks()" [grouped]="true" />
+              <fl-standings [rows]="table()" [marks]="marks()" [grouped]="true" [pad]="true" />
               @if (tournament()) {
                 <p class="note">{{ tournament() }} on its own. Promotion, relegation and the continental places
                   are read from the season's table, which adds both.</p>
@@ -221,53 +208,41 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
     </div>
   `,
   styles: `
-    .wcountry { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; height: 100%; min-height: 0; }
-    .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+    .wcountry { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; height: 100%; min-height: 0; }
     .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
     .k.tiny { font-size: 9px; }
-    .k.gap { display: block; margin-top: 14px; }
-    .h { font: 700 36px/1 var(--heading); margin: 0; }
+    .h { font: 800 24px/1.1 var(--heading); margin: 0; }
     .h.mid { font-size: 24px; }
     .spacer { flex: 1; }
-    .head-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
-    .head-row .muted { font-size: 12px; }
-    .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
-    .box b { display: block; font: 700 16px var(--heading); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .box b.n { font-size: 22px; }
+    .muted { color: var(--faint); }
+    .head-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
+    .head-row .muted { font-size: 12.5px; }
 
-    .badge { flex: none; flex-direction: row; align-items: center; gap: 18px; }
-    .badge .name { flex: 1; min-width: 0; }
-    .badge .back { padding: 0; border: 0; background: none; color: var(--faint); font: inherit; font-size: 12px; cursor: pointer; }
-    .badge .back:hover { color: var(--accent); }
-    .badge .rank { text-align: right; }
-    .badge .rank .val { font: 700 34px var(--heading); color: var(--accent); }
+    .side { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 16px 14px; }
+    .country { display: flex; align-items: center; gap: 12px; padding: 0 4px 4px; }
+    .country fl-crest { flex: none; }
+    .country .name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .country .name small { font-size: 12.5px; }
+    .country .back { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--faint); font: inherit; font-size: 12px; cursor: pointer; }
+    .country .back:hover { color: var(--accent); }
+    .scroll-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
+    .grp { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 6px 4px 0; }
+    .it { display: flex; align-items: center; gap: 12px; padding: 10px 13px; border-radius: 12px; flex: none; cursor: pointer;
+      background: rgba(0, 0, 0, .22); border: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; }
+    .it:hover { border-color: var(--line-strong); }
+    .it.on { border-color: rgba(245, 184, 61, .45); }
+    .it:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .1); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .it .lv { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center;
+      font: 800 15px var(--heading); background: rgba(255, 255, 255, .06); }
+    .it .lv.cup { background: var(--good-soft); font-size: 12px; }
+    .it .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .it .t b { font: 700 16px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .it .t small { font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .pyramid { flex: 1; min-height: 0; }
-    /* a country with seven divisions is a list, not a pyramid that fits: it scrolls, and the
-       cups keep their place under it */
-    .tiers { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
-      margin: 12px 0; min-height: 0; overflow-y: auto; padding-right: 2px; }
-    .tier { flex: none; }
-    .cups { flex: none; }
-    .tier { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
-      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; }
-    .tier:hover { background: var(--hover); }
-    .tier.on { background: var(--accent-soft); border-color: var(--accent-line); }
-    .tier .lvl { font: 700 22px var(--heading); width: 22px; }
-    .tier .what { flex: 1; min-width: 0; }
-    .tier .what b { display: block; font: 600 14px var(--body-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tier .what small { display: block; font-size: 11px; color: var(--faint); margin-top: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tier .clubs { font-size: 16px; color: var(--muted); }
-    .cups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .cups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .cup { padding: 12px 14px; border-radius: 12px; cursor: pointer; text-align: left; font: inherit;
-      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--text); }
-    .cup.on { border-color: var(--accent-line); background: var(--accent-soft); }
-    .cup b { display: block; font: 600 14px var(--body-font); margin-top: 6px; }
-    .cup small { display: block; font-size: 11px; color: var(--faint); margin-top: 3px; }
-    .cup .go { display: block; font-size: 11px; color: var(--accent); margin-top: 6px; }
-
+    .season-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; border: 0; cursor: pointer;
+      background: var(--fill); color: var(--muted); font: 700 12px var(--body-font); }
+    .season-pill .pad-key { padding: 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: 10px; color: var(--text); }
+    .view-tabs { padding-top: 12px; }
     .middle { min-width: 0; min-height: 0; }
     .segs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
     /* a long career has many seasons behind it; they run along and wrap rather than being cut off */
@@ -361,7 +336,7 @@ export class WorldCountryPage extends CareerPage {
   /** ?competition=ukr-1 — which of its competitions to open on; its top division otherwise. */
   readonly competition = input<string | undefined>();
 
-  protected override readonly hints = 'A Open · ▲ ▼ Competitions · ▶ Into the table · LT / RT View · View Season · B World';
+  protected override readonly hints = 'A Open · ▲ ▼ Competitions or clubs · ◀ ▶ Pyramid or table · LT / RT Views · View Season · B World';
   protected readonly listKey = listKey;
   private readonly dialog = inject(MatDialog);
   protected override readonly hasThird = true;
@@ -376,6 +351,12 @@ export class WorldCountryPage extends CareerPage {
     return true;
   }
 
+  /** A view's tab clicked. */
+  protected pickView(i: number) {
+    const v = this.views()[i];
+    if (v) this.view.set(v);
+  }
+
   /** View: which season, from a popup list. */
   protected override async third() {
     const years = this.seasons();
@@ -388,7 +369,7 @@ export class WorldCountryPage extends CareerPage {
     if (r === undefined) return;
     const year = r[0] ?? this.country()?.season ?? null;
     if (year !== null && year !== this.season()) await this.pickSeason(year);
-    padFocus([`.pyramid [data-pick="${this.picked()}"]`, '.pyramid [data-pad-row]'], { take: true });
+    padFocus([`.side [data-pick="${this.picked()}"]`, '.side [data-pad-row]'], { take: true });
   }
 
   /** The pyramid and the cups are the pad's list: the middle follows the one the focus is on. */
@@ -575,7 +556,7 @@ export class WorldCountryPage extends CareerPage {
     } else {
       await this.pick(this.picked());
     }
-    padFocus([`.pyramid [data-pick="${this.picked()}"]`, '.pyramid [data-pad-row]']);
+    padFocus([`.side [data-pick="${this.picked()}"]`, '.side [data-pad-row]']);
   }
 
   /**

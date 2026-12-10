@@ -62,12 +62,12 @@ interface Tape {
 
             <div class="sides">
               <div class="side">
-                <fl-crest kind="clubs" [id]="n.homeId" [flTeam]="n.homeId" [name]="n.home" style="--crest-size: 96px" />
+                <fl-crest kind="clubs" [id]="n.homeId" [flTeam]="n.homeId" [name]="n.home" style="--crest-size: 72px" />
                 <div>
                   <div class="club">{{ n.home }}</div>
                   <div class="under">
                     @if (rowOf(n.homeId); as r) {
-                      <span class="n">{{ ordinal(r.position) }}</span><span>{{ r.points }} pts · home</span>
+                      <span class="n">{{ ordinal(r.position) }}</span><span>{{ r.points }} pt{{ r.points === 1 ? '' : 's' }} · home</span>
                     } @else { <span>home</span> }
                   </div>
                   <div class="form">@for (f of formOf(n.homeId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</div>
@@ -75,7 +75,7 @@ interface Tape {
               </div>
 
               <div class="middle">
-                <div class="label">{{ shortDay(n.date) }}</div>
+                <div class="label">{{ weekday(n.date) }}</div>
                 <div class="n kick">{{ kickTime() }}</div>
                 @if (odds(); as o) {
                   <div class="xi">
@@ -100,12 +100,12 @@ interface Tape {
                   <div class="club">{{ n.away }}</div>
                   <div class="under">
                     @if (rowOf(n.awayId); as r) {
-                      <span>{{ r.points }} pts · away</span><span class="n">{{ ordinal(r.position) }}</span>
+                      <span>{{ r.points }} pt{{ r.points === 1 ? '' : 's' }} · away</span><span class="n">{{ ordinal(r.position) }}</span>
                     } @else { <span>away</span> }
                   </div>
                   <div class="form">@for (f of formOf(n.awayId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</div>
                 </div>
-                <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 96px" />
+                <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 72px" />
               </div>
             </div>
 
@@ -129,7 +129,7 @@ interface Tape {
                 <span class="label">Top scorers</span>
                 @for (p of battle(); track p.id) {
                   <div class="man">
-                    <span class="rating" [class]="p.level ? ratingClass(p.level) : 'rating unseen'">{{ p.levelRead ?? p.level }}</span>
+                    <span class="rating" [class]="(p.level ? ratingClass(p.level) : 'rating unseen') + (('' + (p.levelRead ?? '')).includes('–') ? ' range' : '')">{{ p.levelRead ?? p.level }}</span>
                     <div>
                       <b>{{ p.name }}</b>
                       <small>{{ p.position }} · {{ p.side }} · {{ p.apps }} games</small>
@@ -223,7 +223,7 @@ interface Tape {
             </div>
             <div class="t-body">
               @for (r of nearMe(); track r.clubId) {
-                <div class="t-row" [class.yours]="r.yours" [class.next]="isNextOpponent(r.clubId)" [style.--zone]="zoneOf(r.clubId)">
+                <div class="t-row" [attr.data-yours]="r.yours ? '' : null" [class.yours]="r.yours" [class.next]="isNextOpponent(r.clubId)" [style.--zone]="zoneOf(r.clubId)">
                   <span class="n pos">{{ r.position }}</span>
                   <span class="club">
                     <fl-crest kind="clubs" [id]="r.clubId" [flTeam]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
@@ -278,8 +278,11 @@ interface Tape {
   styles: `
     /* the match on top left, the desk down the right, the table and the season under the match;
        the app has to live with windows shorter than 1080, so the rows keep a floor and the page scrolls */
-    .home { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
-      grid-template-rows: minmax(430px, auto) minmax(380px, 1fr); gap: 18px; min-height: 100%; }
+    /* as the canvas: the match over the table and the season, the desk down the right; the rows
+       are fixed so a long league scrolls inside its card rather than pushing Continue off the screen */
+    .home { display: grid; grid-template-columns: minmax(0, 1fr) clamp(440px, 31vw, 600px);
+      grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; height: 100%; min-height: 0; }
+    .row2 > .panel { overflow: hidden; }
     .res { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center;
       font: 800 12px var(--heading); color: #0b1220; background: var(--draw); }
     .res.W { background: var(--win); }
@@ -298,25 +301,28 @@ interface Tape {
       stroke: rgba(255, 255, 255, .05); stroke-width: 1.5; }
     .preview > :not(.glow):not(.pitch) { position: relative; }
 
-    .pre-head { display: flex; align-items: center; gap: 12px; padding: 18px 24px 0; }
+    .pre-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px 0; flex: none; }
     .pre-head .comp { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px;
       background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
     .pre-head .comp i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
     .pre-head .n.hot { font-size: 20px; color: var(--accent); }
 
-    .sides { display: grid; grid-template-columns: 1fr 260px 1fr; align-items: center; padding: 10px 30px 0; }
-    .side { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .sides { display: grid; grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr); align-items: center; gap: 16px; padding: 6px 22px 0; flex: none; }
+    .side { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .side > div { min-width: 0; }
+    .side fl-crest { flex: none; }
     .side.away { justify-content: flex-end; text-align: right; }
-    .side .club { font: 700 40px/1 var(--heading); }
-    .side .under { display: flex; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+    /* one line, as on the canvas: a long name is cut rather than wrapped onto a second */
+    .side .club { font: 800 30px/1.1 var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side .under { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
     .side.away .under { justify-content: flex-end; }
     .side .under .n { font-size: 16px; color: var(--text); }
-    .side .form { display: flex; gap: 3px; margin-top: 10px; }
+    .side .form { display: flex; gap: 3px; margin-top: 6px; }
     .side.away .form { justify-content: flex-end; }
 
     .middle { text-align: center; }
-    .middle .kick { font-size: 52px; line-height: 1; margin-top: 6px; letter-spacing: .02em; }
-    .xi { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; color: var(--faint); }
+    .middle .kick { font-size: 36px; line-height: 1; margin-top: 4px; letter-spacing: .02em; }
+    .xi { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--faint); }
     .xi b { font-size: 15px; color: var(--text); }
     .odds { margin-top: 6px; }
     .odds .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
@@ -328,29 +334,33 @@ interface Tape {
     .odds .legend b.draw { color: var(--muted); }
     .odds .legend b.away { color: #7fdca9; }
 
-    .pre-foot { flex: 1; min-height: 0; margin: 16px 18px 18px; display: grid;
+    .pre-foot { flex: 1; min-height: 0; margin: 12px 16px 16px; display: grid; overflow: hidden;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
     .pre-foot.single { grid-template-columns: minmax(0, 1fr); }
     .tape { background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 14px 18px; display: flex; flex-direction: column; gap: 9px; }
-    .tape-row { display: grid; grid-template-columns: 56px 1fr 128px 1fr 56px; align-items: center; gap: 10px; }
-    .tape-row .n { font-size: 17px; }
+      padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-around; gap: 4px; min-height: 0; }
+    .tape-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 110px minmax(0, 1fr) 34px; align-items: center; gap: 8px; }
+    .tape-row .n { font-size: 15px; }
     .tape-row .right { text-align: right; }
     .tape-row .key { text-align: center; font-size: 12px; color: var(--faint); }
     .tape-row .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: flex; overflow: hidden; }
     .tape-row .bar.l { justify-content: flex-end; }
     .tape-row .bar i { display: block; height: 100%; border-radius: 3px; }
     .tape-row .bar.l i { background: linear-gradient(90deg, rgba(196, 140, 98, .4), #d9a57c); }
-    .tape-row .bar.r i { background: linear-gradient(90deg, #2bb673, rgba(43, 182, 115, .4)); }
+    .tape-row .bar.l i { background: var(--accent); }
+    .tape-row .bar.r i { background: var(--info); }
 
-    .battle { display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--inset);
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
-    .man { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
-    .man .rating { width: 40px; height: 40px; border-radius: 11px; font-size: 18px; display: grid; place-items: center; }
-    .man b { display: block; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .battle { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; background: var(--inset);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+    .man { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    /* the canvas's small ringed square; a scouted range ("78–81") widens it rather than spilling out */
+    .man .rating { min-width: 34px; height: 34px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; font: 800 15px var(--heading);
+      display: grid; place-items: center; white-space: nowrap; }
+    .man .rating.range { font-size: 12px; }
+    .man b { display: block; font: 700 15px var(--heading); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .man small { display: block; font-size: 12px; color: var(--faint); margin-top: 2px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .man .goals { font-size: 22px; }
+    .man .goals { font-size: 18px; }
     .out { display: flex; gap: 10px; align-items: baseline; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
       font-size: 12px; color: var(--faint); }
     .out .who { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
@@ -377,13 +387,11 @@ interface Tape {
     .todo .line { display: flex; align-items: center; gap: 8px; }
     .todo .tag { font-size: 10px; font-weight: 700; letter-spacing: .12em; padding: 2px 7px; border-radius: 5px; }
     .todo .when { font-size: 12px; color: var(--faint); }
-    .todo b { display: block; font-weight: 600; font-size: 14px; margin-top: 5px; }
+    .todo b { display: block; font: 700 17px var(--heading); margin-top: 3px; }
     .todo .sub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .todo .go { height: 36px; min-width: 104px; padding: 0 14px; display: grid; place-items: center; border-radius: 10px;
-      border: 1px solid var(--line-strong); background: var(--fill); color: var(--text); font-size: 13px; font-weight: 600;
-      text-decoration: none; }
-    .todo .go:hover { background: rgba(255, 255, 255, .08); color: var(--accent); }
+    .todo .go { color: var(--faint); font: 700 13px var(--heading); white-space: nowrap; text-decoration: none; }
+    .todo:hover .go { color: var(--accent); }
 
     .pulse { margin: 0 14px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
@@ -417,7 +425,7 @@ interface Tape {
     .t-head { padding: 0 10px; font: 600 10px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
     .t-head .num, .t-row .num { text-align: right; }
     .t-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-    .t-row { min-height: 25px; padding: 0 10px; border-radius: 8px; box-shadow: inset 3px 0 0 var(--zone, transparent); }
+    .t-row { min-height: 23px; padding: 0 10px; border-radius: 8px; box-shadow: inset 3px 0 0 var(--zone, transparent); }
     .t-row.yours { background: rgba(245, 184, 61, .1); }
     .t-row.next { outline: 1px dashed var(--line-strong); outline-offset: -1px; }
     .t-row .pos { font-size: 14px; color: var(--faint); }
@@ -716,18 +724,8 @@ export class HomePage extends CareerPage {
 
   // ------------------------------------------------------------ the second row
 
-  /** The table around you: the top three, and the four clubs either side of your own row. */
-  protected readonly nearMe = computed(() => {
-    const table = this.home()?.table ?? [];
-    // a league of a dozen or fewer fits whole, so the whole of it is shown
-    if (table.length <= 12) return table;
-    const me = table.findIndex(r => r.yours);
-    if (me < 0) return table.slice(0, 10);
-    const from = Math.max(0, Math.min(me - 4, table.length - 10));
-    const near = table.slice(from, from + 10);
-    const top = table.slice(0, 3).filter(r => !near.includes(r));
-    return [...top, ...near];
-  });
+  /** The whole league, as the canvas has it: the card scrolls to your row when it is longer than the card. */
+  protected readonly nearMe = computed(() => this.home()?.table ?? []);
 
   /**
    * The marks that belong to the table on show. A place is read off the table that settles it, so
@@ -872,6 +870,12 @@ export class HomePage extends CareerPage {
       this.api.tablePlaces().catch(() => []),
     ]);
     this.home.set(home);
+    // a league longer than the card: your own row brought into view, the card's scroll and not the page's
+    requestAnimationFrame(() => {
+      const row = document.querySelector<HTMLElement>('.t-body [data-yours]');
+      const body = row?.parentElement;
+      if (row && body) body.scrollTop = Math.max(0, row.offsetTop - body.offsetTop - body.clientHeight / 2 + row.clientHeight / 2);
+    });
     // the desk is what the pad moves through: it starts on the first thing still waiting
     padFocus(['.todos [data-open]', '.todos [data-pad-row]']);
     this.offers.set(offers);

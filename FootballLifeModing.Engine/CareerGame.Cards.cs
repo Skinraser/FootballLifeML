@@ -66,7 +66,8 @@ public sealed partial class CareerGame
                             DateOnly? until = null, string? why = null) => new
     {
         card = "job", stage, offerId, club = CardClubOf(club), job = kind, reason,
-        until = until is { } u ? Iso(u) : null, why, standing = StandingOf(club, kind), yours = (int)Require().Reputation,
+        until = until is { } u ? Iso(u) : null, why, standing = StandingOf(club, kind),
+        yours = _conn.Rows<(long Club, string Kind)>("SELECT club_id, kind FROM career_job").Select(j => StandingOf(j.Club, j.Kind)).DefaultIfEmpty(0).Max(),
     };
 
     /// <summary>One of your players as the dressing room sees him today.</summary>

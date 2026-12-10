@@ -140,11 +140,8 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       </div>
       @if (x.stage === 'approach' || x.stage === 'offered' || x.stage === 'refused') {
         <div class="panel-in">
-          <div class="meter-head"><span>Standing</span><span>{{ x.standing > x.yours ? 'A step up' : x.standing < x.yours - 10 ? 'A step down' : 'About your level' }}</span></div>
-          <div class="versus">
-            <span>Them</span><div class="track"><i [style.width.%]="x.standing" style="background: var(--info)"></i></div><b class="h">{{ x.standing }}</b>
-            <span>You</span><div class="track"><i [style.width.%]="x.yours" style="background: var(--accent)"></i></div><b class="h">{{ x.yours }}</b>
-          </div>
+          <div class="meter-head"><span>The job</span><span>{{ x.standing > x.yours + 5 ? 'A step up from any job you have held'
+            : x.standing < x.yours - 10 ? 'A step down from jobs you have held' : 'About the level of jobs you have held' }}</span></div>
         </div>
       }
       @if (x.reason) { <div class="mc-note"><span>{{ capital(x.reason) }}.</span></div> }

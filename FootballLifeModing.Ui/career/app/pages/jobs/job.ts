@@ -1,14 +1,15 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../../core/format';
+import { Vacancy } from '../../core/models';
 import { padFocus } from '../../shared/pad-list';
 import { CARD_STYLES, TX_STYLES } from '../transfers/common';
 import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from './common';
 
 /**
- * One open job, read in full: why it is open, the five things the board will weigh with which way
- * each pulls, your assistant's read, and the job's size against your reach. X applies; LT / RT
- * step to the job before or after in the list it was opened from.
+ * One open job, read in full: why it is open, the things the board will weigh with which way each
+ * pulls, your assistant's read, and the shortlist it is choosing from. X applies, or answers the
+ * interview once you have; LT / RT step to the job before or after in the list it was opened from.
  */
 @Component({
   selector: 'fl-job',
@@ -47,29 +48,35 @@ import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from '
               @if (v.read) { <p class="say" [class.good]="v.verdict === 'yes'" [class.bad]="v.verdict === 'no'">Your assistant: “{{ v.read }}”</p> }
             </div>
             <div class="card jside">
-              <h3>The size of it</h3>
-              <div class="scale">
-                <i [style.width.%]="j.reputation"></i>
-                <u class="job" [style.left.%]="v.reputation"></u>
-                <u class="reach" [style.left.%]="j.ceiling"></u>
+              <h3>The shortlist</h3>
+              <p class="muted small">{{ v.talking ? 'You are on it. Where the board leans today:' : 'Who they are looking at, and where you would stand if you applied.' }}</p>
+              <div class="list">
+                @for (c of v.shortlist ?? []; track c.name) {
+                  <div class="cand" [class.me]="c.you">
+                    <div class="top"><b>{{ c.you ? 'You' : c.name }}</b>
+                      <span class="lean" [attr.data-lean]="c.lean">{{ c.lean }}</span></div>
+                    @if (!c.you) {
+                      <small>{{ c.line }}</small>
+                      <span class="tags">@for (t of c.tags; track t) {<i>{{ t }}</i>}<i class="known">{{ c.known }}</i></span>
+                    } @else {
+                      <small>{{ c.why }}</small>
+                    }
+                  </div>
+                }
               </div>
-              <div class="legend">
-                <span><b class="gold">{{ j.reputation }}</b> you</span>
-                <span><b>{{ v.reputation }}</b> the job</span>
-                <span><b class="good">{{ j.ceiling }}</b> your reach</span>
-              </div>
-              <p class="muted small">{{ sizeNote() }}</p>
               <div class="dates">
                 <div><span class="k">{{ v.talking ? 'You are' : 'They would answer' }}</span><b>{{ v.talking ? 'talking' : day(v.decides) }}</b></div>
                 <div><span class="k">They appoint by</span><b>{{ day(v.closes) }}</b></div>
               </div>
               <div class="acts">
-                @if (canApply(v)) {
+                @if (applyable(v)) {
                   <button type="button" class="big-btn primary" data-first (click)="applyHere()"><kbd>X</kbd>Apply for this job</button>
+                } @else if (v.interview && unanswered()) {
+                  <button type="button" class="big-btn primary" data-first (click)="interviewHere()"><kbd>X</kbd>The interview · {{ unanswered() }} to answer</button>
                 } @else {
                   <p class="why-not">{{ whyNot() }}</p>
                 }
-                <button type="button" class="big-btn" [attr.data-first]="canApply(v) ? null : ''" (click)="club()"><kbd>Y</kbd>{{ v.kind === 'nation' ? 'Their team' : 'Their club page' }}</button>
+                <button type="button" class="big-btn" [attr.data-first]="applyable(v) || (v.interview && unanswered()) ? null : ''" (click)="club()"><kbd>Y</kbd>{{ v.kind === 'nation' ? 'Their team' : 'Their club page' }}</button>
               </div>
             </div>
           </div>
@@ -116,12 +123,22 @@ import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from '
     .say { margin: 6px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1.45; }
     .say.good { background: var(--good-soft); color: var(--good); }
     .say.bad { background: var(--danger-soft); color: var(--danger); }
-    .scale { position: relative; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .08); margin-top: 8px; }
-    .scale i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--accent); }
-    .scale u { position: absolute; top: -7px; width: 4px; height: 26px; border-radius: 2px; transform: translateX(-2px); }
-    .scale u.job { background: #fff; } .scale u.reach { background: var(--good); }
-    .legend { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
-    .legend b { font: 700 17px var(--heading); color: var(--text); margin-right: 3px; }
+    .list { display: flex; flex-direction: column; gap: 8px; flex: 1 1 0; min-height: 150px; overflow: auto; }
+    .cand .tags i:not(.known) { display: none; }
+    .cand:first-child .tags i:not(.known) { display: inline; }
+    .cand { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line); }
+    .cand.me { border-color: rgba(245, 184, 61, .5); }
+    .cand .top { display: flex; align-items: center; gap: 10px; }
+    .cand .top b { font: 800 16px/1.2 var(--heading); }
+    .cand small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+    .lean { margin-left: auto; white-space: nowrap; font: 700 11.5px var(--body-font); padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, .06); color: var(--faint); }
+    .lean[data-lean='Front-runner'] { background: var(--good-soft); color: var(--good); }
+    .lean[data-lean='In with a chance'] { background: var(--accent-soft); color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tags i { font-style: normal; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); }
+    .tags i.known { background: rgba(140, 196, 255, .12); color: #8cc4ff; }
     .small { margin: 0; font-size: 13px; line-height: 1.45; }
     .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dates div { padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .25); display: flex; flex-direction: column; gap: 3px; }
@@ -135,7 +152,7 @@ import { JOB_STYLES, JobsBar, JobsStep, verdictTone, verdictWord, where } from '
 })
 export class JobPage extends JobsStep {
   readonly id = input<string>();
-  protected override readonly hints = 'X Apply · Y Club page · LT / RT Other jobs · B Back';
+  protected override readonly hints = 'X Apply / interview · Y Club page · LT / RT Other jobs · B Back';
   protected override readonly hasSecondary = true;
   protected override readonly up = '/jobs/open';
   protected readonly where = where;
@@ -146,26 +163,26 @@ export class JobPage extends JobsStep {
 
   protected readonly v = computed(() => this.jobs()?.vacancies.find(x => x.clubId === Number(this.id())) ?? null);
 
-  protected readonly sizeNote = computed(() => {
-    const j = this.jobs(), v = this.v();
-    if (!j || !v) return '';
-    if (v.reputation > j.ceiling) return `Out of your reach for now: a job of ${v.reputation} against your ${j.ceiling}. Reputation is most of that reach, and a board that is delighted with you and a name that is rising widen it.`;
-    return v.reputation > j.reputation ? 'Inside your reach. A board looks for a manager of about the job\'s size; you would be stepping up.'
-      : 'Inside your reach, and no bigger than your name.';
-  });
+  /** canApply without narrowing, so the template's else branches still see the job. */
+  protected applyable(v: Vacancy): boolean { return this.canApply(v); }
+
+  /** Your interview's questions still to answer, read off the job's application. */
+  protected readonly unanswered = signal(0);
 
   protected readonly whyNot = computed(() => {
     const v = this.v();
     if (!v) return '';
     if (v.talking) return 'You are already talking to them: see Talks.';
     if (v.turnedDownUntil) return `They turned you down lately and will not read another application from you before ${day(v.turnedDownUntil)}.`;
-    return 'Out of your reach: come back to this one when your name has grown.';
+    return 'They are not reading applications from you just now.';
   });
 
   private shownFor = '';
 
   protected async load() {
     this.jobs.set(await this.api.jobs());
+    const id = this.v()?.interview;
+    this.unanswered.set(id ? (await this.api.interview(id)).questions.filter(q => q.answer === null).length : 0);
     this.flow.focused.set(Number(this.id()));
     if (this.shownFor !== this.id()) {
       this.shownFor = this.id() ?? '';
@@ -179,12 +196,18 @@ export class JobPage extends JobsStep {
     requestAnimationFrame(() => padFocus('.tx [data-first]', { take: true }));
   }
 
+  protected async interviewHere() {
+    const id = this.v()?.interview;
+    if (id) await this.interview(id);
+    requestAnimationFrame(() => padFocus('.tx [data-first]', { take: true }));
+  }
+
   protected club() {
     const v = this.v();
     if (v) void this.router.navigate(['/team'], { queryParams: { id: v.clubId } });
   }
 
-  protected override primary() { void this.applyHere(); }
+  protected override primary() { void (this.canApply(this.v()) ? this.applyHere() : this.interviewHere()); }
   protected override secondary() { this.club(); }
 
   /** The job before or after in the list it was opened from. */

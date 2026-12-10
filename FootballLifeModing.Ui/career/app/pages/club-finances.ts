@@ -1,766 +1,683 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatButtonModule } from '@angular/material/button';
-import { day, money, ordinal } from '../core/format';
-import { ClubView, FinanceOutlook, SeasonBooks, SeasonFinance, SponsorsView } from '../core/models';
+import { day, money } from '../core/format';
+import { ClubView, FinanceMonth, FinanceOutlook, SeasonBooks, SponsorOffer, SponsorsView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
-import { ClubHero } from '../shared/club-hero';
-import { firstValue, openCareerDialog } from '../shared/dialogs';
-import { ListPickData, ListPickDialog } from '../shared/list-pick-dialog';
-import { padFocus, sectionStep } from '../shared/pad-list';
+import { confirm } from '../shared/dialogs';
+import { listKey, padFocus } from '../shared/pad-list';
+import { TabBar } from '../shared/tab-bar';
 
-/** The money: what comes in, what goes out, who pays to be here, and what it leaves in the bank. */
+const IN = [
+  { key: 'gate', name: 'Gate', colour: '#5aa9ff' },
+  { key: 'tv', name: 'TV', colour: '#8b7bff' },
+  { key: 'commercial', name: 'Sponsors', colour: '#3dd9c1' },
+  { key: 'prize', name: 'Prize money', colour: '#f5b83d' },
+  { key: 'sales', name: 'Player sales', colour: '#9fb1c9' },
+] as const;
+const OUT = [
+  { key: 'wages', name: 'Wages', colour: '#ff8c97' },
+  { key: 'running', name: 'Running the club', colour: '#ffb47a' },
+  { key: 'signings', name: 'Signings', colour: '#c98cff' },
+] as const;
+type Part = { name: string; colour: string; value: number };
+
+/** −€0.2m, +€1.1m */
+function signed(v: number) {
+  return (v < 0 ? '−' : '+') + money(Math.abs(v));
+}
+
+/**
+ * The money, to read: four tabs on LT / RT and nothing to change but a sponsor to sign. Overview
+ * is the four numbers that matter, the season so far, the balance and what each competition has
+ * earned; In and out the season month by month; Seasons the club's years side by side; Sponsors
+ * who pays to be here (docs/economy.md, docs/sponsorship.md).
+ */
 @Component({
   selector: 'fl-club-finances',
-  imports: [BetweenJobs, MatButtonModule, ClubHero],
+  imports: [BetweenJobs, TabBar],
   template: `
-    <div class="screen no-tabs board-screen">
+    <div class="screen no-tabs fin-screen">
       @if (state.info()?.managing === false) {
         <fl-between-jobs what="A club's books" />
       } @else if (club(); as c) {
-        @let f = figures(c);
-        <div class="scroll-all">
-          <fl-club-hero [club]="c" />
+        @let f = c.finances;
+        <div class="tabsrow">
+          <fl-tab-bar [tabs]="tabs" [selected]="tab()" (pick)="selectTab($event)" />
+          <span class="season">Season {{ seasonLabel() }} · as it stands</span>
+        </div>
 
-          <!-- the books: the headline figures, the balance as it went and where it is heading, each
-               season in and out, how the season being read got from its start to its end, and what
-               each competition earned (docs/economy.md) -->
-          <div class="fin-head">
-            <span class="label">Finances</span>
-            <span class="spacer"></span>
-            @if (books().length > 1) {
-              <label class="season-pick">
-                <span class="muted">Season (View)</span>
-                <select tabindex="-1" [value]="'' + (year() ?? books()[0].year)" (change)="pick($any($event.target).value)" aria-label="Season">
-                  @for (b of books(); track b.year) {
-                    <option [value]="'' + b.year">{{ b.figures.season }}{{ b.current ? ' · now' : '' }}</option>
-                  }
-                </select>
-              </label>
-            }
-            <div class="periods" role="group" aria-label="Balance chart">
-              <button type="button" tabindex="-1" [class.on]="period() === 'season'" (click)="period.set('season')">Months</button>
-              <button type="button" tabindex="-1" [class.on]="period() === 'years'" (click)="period.set('years')">Seasons</button>
+        @switch (tab()) {
+          @case (0) {
+            <!-- the four numbers that matter -->
+            <div class="f4">
+              <div class="kp"><span class="k">Balance</span><b [class.neg]="f.balance < 0">{{ money(f.balance) }}</b>
+                @if (outlook(); as o) { <span class="sub" [class.up]="soFar() >= 0" [class.dn]="soFar() < 0">{{ signed(soFar()) }} this season · {{ money(o.projected) }} by the end</span> }</div>
+              <div class="kp"><span class="k">Transfer budget</span><b class="gold">{{ money(f.transferBudget) }}</b>
+                <span class="sub">{{ money(f.season.transfersIn) }} in from sales, {{ money(f.season.transfersOut) }} spent</span></div>
+              <div class="kp"><span class="k">Wages</span><b>{{ money(f.wageBill) }} <small>a week</small></b>
+                <div class="mt"><i [style.width.%]="wageShare()" [style.background]="wageShare() > 95 ? 'var(--danger)' : wageShare() > 85 ? 'var(--accent)' : 'var(--good)'"></i></div>
+                <span class="sub">{{ wageShare() }}% of the {{ money(f.wageBudget) }} budget</span></div>
+              <div class="kp"><span class="k">Season profit</span>
+                <b [class.pos]="expectedProfit() >= 0" [class.neg]="expectedProfit() < 0">{{ signed(expectedProfit()) }}</b>
+                <span class="sub">expected by the end · {{ signed(f.season.profit) }} so far</span></div>
             </div>
-          </div>
 
-          <div class="kpis">
-            @for (k of kpis(c); track k.key) {
-              <div class="kpi" tabindex="0" data-read [style.--c]="k.colour">
-                <span class="label">{{ k.key }}</span>
-                <b class="n">{{ k.value }}@if (k.unit) { <small> {{ k.unit }}</small> }</b>
-                @if (k.meter !== null) { <div class="meter"><i [style.width.%]="k.meter"></i></div> }
-                <small [class.up]="k.tone === 'up'" [class.down]="k.tone === 'down'">{{ k.sub }}</small>
-              </div>
-            }
-          </div>
+            <div class="g3">
+              <!-- the season so far, as two bars -->
+              <section class="pn">
+                <div class="hdr"><span class="k">This season so far</span></div>
+                <div class="io"><small>Coming in</small><b class="pos">{{ money(inParts().total) }}</b></div>
+                <div class="stack">@for (p of inParts().parts; track p.name) { <i [style.flex-grow]="p.value" [style.background]="p.colour"></i> }</div>
+                <div class="lg">@for (p of inParts().parts; track p.name) { <span><i [style.background]="p.colour"></i>{{ p.name }}<b>{{ money(p.value) }}</b></span> }</div>
+                <div class="io gapped"><small>Going out</small><b class="neg">{{ money(outParts().total) }}</b></div>
+                <div class="stack">@for (p of outParts().parts; track p.name) { <i [style.flex-grow]="p.value" [style.background]="p.colour"></i> }</div>
+                <div class="lg">@for (p of outParts().parts; track p.name) { <span><i [style.background]="p.colour"></i>{{ p.name }}<b>{{ money(p.value) }}</b></span> }</div>
+                <div class="sofar"><span class="k">Profit so far</span><b [class.pos]="f.season.profit >= 0" [class.neg]="f.season.profit < 0">{{ signed(f.season.profit) }}</b></div>
+              </section>
 
-          @if (chart(); as ch) {
-            <section tabindex="0" data-read class="panel chart-panel">
-              <div class="panel-top">
-                <div><span class="label">Bank balance</span><h3 class="h">{{ ch.title }}</h3></div>
-                <div class="legend">
-                  <span><i class="ln"></i>Balance</span>
-                  @if (ch.proj) { <span><i class="ln dash"></i>Projection</span> }
-                  <span><i class="sq red"></i>Overdrawn</span>
-                </div>
-              </div>
-              <svg viewBox="0 0 1000 262" role="img" [attr.aria-label]="ch.aria">
-                <defs>
-                  <clipPath id="fin-above"><rect x="0" y="0" width="1000" [attr.height]="ch.zero"></rect></clipPath>
-                  <clipPath id="fin-below"><rect x="0" [attr.y]="ch.zero" width="1000" height="262"></rect></clipPath>
-                </defs>
-                @for (b of ch.bands; track $index) { <rect [attr.x]="b.x" y="10" [attr.width]="b.w" height="210" class="band"></rect> }
-                @for (t of ch.ticks; track t.y) {
-                  <line x1="56" [attr.y1]="t.y" x2="990" [attr.y2]="t.y" [class.zero]="t.zero" class="gl"></line>
-                  <text x="50" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
-                }
-                @for (sl of ch.seasons; track $index) {
-                  @if (sl.line !== null) { <line [attr.x1]="sl.line" y1="10" [attr.x2]="sl.line" y2="220" class="sep"></line> }
-                  <text [attr.x]="sl.mid" y="252" class="tk mid">{{ sl.label }}</text>
-                }
-                <polygon [attr.points]="ch.area" class="area-up" clip-path="url(#fin-above)"></polygon>
-                <polygon [attr.points]="ch.area" class="area-down" clip-path="url(#fin-below)"></polygon>
-                <polyline [attr.points]="ch.line" class="bal"></polyline>
-                @if (ch.proj) { <polyline [attr.points]="ch.proj" class="proj"></polyline> }
-                @for (mk of ch.marks; track $index) {
-                  <circle [attr.cx]="mk.x" [attr.cy]="mk.y" [attr.r]="mk.big ? 5.5 : 4.5" [class]="'dot ' + mk.tone"></circle>
-                  <text [attr.x]="mk.lx" [attr.y]="mk.ly" [class]="'tk ' + mk.anchor + (mk.big ? ' strong' : '')">{{ mk.label }}</text>
-                }
-              </svg>
-            </section>
-          }
-
-          <div class="pair">
-            @if (bars(); as bs) {
-              <section tabindex="0" data-read class="panel">
-                <span class="label">Income and spending by season</span>
-                <h3 class="h">Money in above the line, money out below</h3>
-                <div class="legend wrap">
-                  @for (k of KEYS; track k.key) { <span><i class="sq" [style.background]="k.colour"></i>{{ k.title }}</span> }
-                  <span><i class="sq round" style="background: var(--text)"></i>Profit</span>
-                </div>
-                <svg viewBox="0 0 600 262" role="img" [attr.aria-label]="bs.aria">
-                  @for (t of bs.ticks; track t.y) {
-                    <line x1="56" [attr.y1]="t.y" x2="590" [attr.y2]="t.y" [class.zero]="t.zero" class="gl"></line>
-                    <text x="50" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
-                  }
-                  @for (col of bs.cols; track col.label) {
-                    @for (r of col.rects; track $index) {
-                      <rect [attr.x]="col.x" [attr.y]="r.y" [attr.width]="bs.w" [attr.height]="r.h" [attr.fill]="r.colour"><title>{{ r.title }}</title></rect>
+              <!-- the bank balance, with where it is heading -->
+              <section class="pn">
+                <div class="hdr"><span class="k">Bank balance</span><span class="spacer"></span>
+                  <span class="lgd"><span><i class="line"></i>So far</span><span><i class="line dash"></i>If nothing changes</span></span></div>
+                @if (outlook(); as o) { <h4>{{ money(f.balance) }} now, {{ money(o.projected) }} by {{ monthName(o.seasonEnds) }}</h4> }
+                @if (balanceChart(); as ch) {
+                  <svg [attr.viewBox]="'0 0 ' + ch.w + ' ' + ch.h" class="chart">
+                    <defs><linearGradient id="fin-bal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity=".35" /><stop offset="1" stop-color="#f5b83d" stop-opacity="0" /></linearGradient></defs>
+                    @for (t of ch.ticks; track t.y) {
+                      <line [attr.x1]="ch.l" [attr.x2]="ch.w - 14" [attr.y1]="t.y" [attr.y2]="t.y" [class.zero]="t.zero" class="gl" />
+                      <text [attr.x]="ch.l - 8" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
                     }
-                    @if (col.open) { <rect [attr.x]="col.x - 3" y="12" [attr.width]="bs.w + 6" height="206" class="open"></rect> }
-                    <circle [attr.cx]="col.x + bs.w / 2" [attr.cy]="col.profitY" r="5" class="dot profit"></circle>
-                    <text [attr.x]="col.x + bs.w + 8" [attr.y]="col.profitY + 4" class="tk" [class.pos]="col.profit >= 0" [class.neg]="col.profit < 0">{{ col.profitLabel }}</text>
-                    <text [attr.x]="col.x + bs.w / 2" y="252" class="tk mid">{{ col.label }}</text>
-                  }
-                </svg>
-              </section>
-            }
-            @if (waterfall(); as wf) {
-              <section tabindex="0" data-read class="panel">
-                <span class="label">How {{ wf.season }} {{ wf.open ? 'is going' : 'went' }}</span>
-                <h3 class="h">{{ wf.title }}</h3>
-                <svg viewBox="0 0 600 272" role="img" [attr.aria-label]="wf.aria" class="wf">
-                  @for (t of wf.ticks; track t.y) {
-                    <line x1="46" [attr.y1]="t.y" x2="590" [attr.y2]="t.y" [class.zero]="t.zero" class="gl"></line>
-                    <text x="40" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
-                  }
-                  @for (b of wf.bars; track b.label) {
-                    <rect [attr.x]="b.x" [attr.y]="b.y" width="34" [attr.height]="b.h" rx="3" [attr.fill]="b.colour"></rect>
-                    <text [attr.x]="b.x + 17" [attr.y]="b.vy" class="tk mid strong" [attr.fill]="b.text">{{ b.value }}</text>
-                    <text [attr.x]="b.x + 17" y="262" class="tk mid">{{ b.label }}</text>
-                  }
-                </svg>
-              </section>
-            }
-          </div>
-
-          <div class="pair">
-            <section tabindex="0" data-read class="panel">
-              <span class="label">Key figures · {{ f.season }}</span>
-              <div class="facts">
-                @for (k of facts(c); track k.key) {
-                  <div class="fact"><span>{{ k.key }}@if (k.note) { <em> — {{ k.note }}</em> }</span><b class="n" [class.pos]="k.tone === 'up'" [class.neg]="k.tone === 'down'">{{ k.value }}</b></div>
+                    <path [attr.d]="ch.area" fill="url(#fin-bal)" />
+                    <polyline [attr.points]="ch.line" class="bal" />
+                    <polyline [attr.points]="ch.proj" class="proj" />
+                    <line [attr.x1]="ch.now.x" [attr.x2]="ch.now.x" [attr.y1]="ch.t" [attr.y2]="ch.h - ch.b" class="today" />
+                    <circle [attr.cx]="ch.now.x" [attr.cy]="ch.now.y" r="7" class="dot" />
+                    <rect [attr.x]="ch.now.x - 56" [attr.y]="ch.now.y - 44" width="112" height="26" rx="8" class="badge" />
+                    <text [attr.x]="ch.now.x" [attr.y]="ch.now.y - 26" class="badge-t">{{ money(f.balance) }} today</text>
+                    <circle [attr.cx]="ch.end.x" [attr.cy]="ch.end.y" r="5" class="dot end" />
+                    <text [attr.x]="ch.end.x - 8" [attr.y]="ch.end.y - 14" class="tk end gold">{{ money(ch.end.v) }}</text>
+                    @for (m of ch.months; track m.x) { <text [attr.x]="m.x" [attr.y]="ch.h - 10" class="tk mid" [class.gold]="m.now">{{ m.label }}</text> }
+                  </svg>
                 }
-              </div>
-            </section>
-            <section tabindex="0" data-read class="panel">
-              @for (sp of splits(c); track sp.title) {
-                <span class="label" [class.second]="!$first">{{ sp.title }} · {{ f.season }}</span>
-                <div class="split-bar">@for (r of sp.rows; track r.key) { <i [style.flex-grow]="r.share" [style.background]="r.colour" [title]="r.key"></i> }</div>
-                @for (r of sp.rows; track r.key) {
-                  <div class="split-row"><i [style.background]="r.colour"></i><span>{{ r.key }}</span><em>{{ r.pct }}%</em><b class="n">{{ money(r.value) }}</b></div>
-                }
-              }
-            </section>
-          </div>
+              </section>
 
-          <!-- what each competition earned: the gate at its home matches and the prize money it paid -->
-          @if (picked(); as b) {
-            <section tabindex="0" data-read class="panel earned">
-              <div class="panel-top">
-                <div><span class="label">Earned in competitions · {{ b.figures.season }}</span>
-                  <h3 class="h">{{ money(earnedTotal(b)) }} from the league, the cups{{ b.continental.length ? ' and Europe' : '' }}</h3></div>
-              </div>
-              @if (b.earned.length) {
-                <div class="earn-table">
-                  <div class="earn-row head"><span>Competition</span><span>Result</span><span class="num">Home games</span><span class="num">Gate</span><span class="num">Prize money</span><span class="num">Total</span></div>
-                  @for (e of b.earned; track e.name) {
-                    <div class="earn-row">
-                      <span class="comp"><i [style.background]="kindColour(e.kind)"></i><b>{{ e.name }}</b></span>
-                      <span class="outcome">{{ e.result ?? (b.current ? 'Still playing' : '—') }}</span>
-                      <span class="num">{{ e.homeMatches || '—' }}</span>
-                      <span class="num">{{ e.gate ? money(e.gate) : '—' }}</span>
-                      <span class="num">{{ e.prize ? money(e.prize) : (e.kind === 'league' && b.current ? 'at the end' : '—') }}</span>
-                      <span class="num total"><b class="n">{{ money(e.total) }}</b>
-                        <span class="earn-bar"><i [style.width.%]="earnedShare(b, e)" [style.background]="kindColour(e.kind)"></i></span></span>
-                    </div>
-                  }
-                </div>
-                @if (b.continental.length) { <p class="note">Europe's money is counted with broadcasting in the books, as UEFA pays it.</p> }
-              } @else {
-                <p class="note">Nothing earned in a competition yet this season. The league pays for where you finish, the cups for every round you win.</p>
-              }
-            </section>
+              <!-- what each competition has earned -->
+              <section class="pn">
+                <div class="hdr"><span class="k">Earned in competitions</span><span class="spacer"></span><b class="big">{{ money(earnedTotal()) }}</b></div>
+                @for (e of current()?.earned ?? []; track e.name) {
+                  <div class="er"><i [style.background]="kindColour(e.kind)"></i>
+                    <div><b>{{ e.name }}</b><small>{{ e.result ?? 'still playing' }} · {{ e.homeMatches }} home {{ e.homeMatches === 1 ? 'game' : 'games' }}{{ e.kind === 'league' && !e.prize ? ' · prize at the end' : '' }}</small></div>
+                    <em>{{ money(e.total) }}</em></div>
+                } @empty { <p class="quiet">Nothing earned in a competition yet. The league pays for where you finish, the cups for every round you win.</p> }
+                <p class="note">The gate at each competition's home games, plus the prize money it paid. Europe's money is counted with TV, as UEFA pays it.</p>
+              </section>
+            </div>
+
+            <div class="club-line">
+              <span>Ground <b>{{ f.stadium.toLocaleString('en-GB') }}</b></span>
+              <span>Ticket <b>{{ money(f.ticket) }}</b></span>
+              <span>A home gate <b>{{ money(f.gateMatch) }}</b></span>
+              <span>Squad value <b>{{ money(f.squadValue) }}</b> · {{ c.squad }} players</span>
+              <span>A season is reckoned to bring in <b>{{ money(f.income.total) }}</b></span>
+            </div>
           }
 
-          <div class="two">
-            <!-- the money -->
-            <section tabindex="0" data-read class="panel rule-info">
-              <div class="panel-head"><h2 class="title">Club finances<span class="sub">{{ f.season }}</span></h2></div>
-              <b class="budget">{{ money(c.finances.transferBudget) }} <em>transfer budget</em></b>
-              <p class="muted small">{{ open() ? 'This season' : f.season }}: <span class="in">+{{ money(f.transfersIn) }}</span> in,
-                <span class="out">−{{ money(f.transfersOut) }}</span> out in fees. Wage bill
-                {{ money(f.wages) }}{{ open() ? ' so far' : '' }}.</p>
+          @case (1) {
+            <div class="two">
+              <section class="pn">
+                <div class="hdr"><span class="k">Month by month</span><h4>Money in above the line, money out below</h4></div>
+                @if (monthChart(); as ch) {
+                  <svg [attr.viewBox]="'0 0 ' + ch.w + ' ' + ch.h" class="chart">
+                    <defs><pattern id="fin-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.06)" stroke-width="2" /></pattern></defs>
+                    @if (ch.future) { <rect [attr.x]="ch.future.x" [attr.y]="ch.t - 8" [attr.width]="ch.future.w" [attr.height]="ch.h - ch.t - ch.b + 16" rx="10" fill="url(#fin-hatch)" />
+                      <text [attr.x]="ch.future.x + 10" [attr.y]="ch.t + 6" class="tk caps">As the club reckons it</text> }
+                    @for (t of ch.ticks; track t.y) {
+                      <line [attr.x1]="ch.l" [attr.x2]="ch.w - 16" [attr.y1]="t.y" [attr.y2]="t.y" [class.zero]="t.zero" class="gl" />
+                      <text [attr.x]="ch.l - 10" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
+                    }
+                    @for (col of ch.cols; track col.label) {
+                      @if (col.on) { <rect [attr.x]="col.cx - ch.cw / 2 + 3" [attr.y]="ch.t - 8" [attr.width]="ch.cw - 6" [attr.height]="ch.h - ch.t - ch.b + 16" rx="10" class="cur" /> }
+                      @if (col.played) {
+                        @for (s of col.ins; track $index) { <rect [attr.x]="col.x" [attr.y]="s.y" [attr.width]="ch.bw" [attr.height]="s.h" [attr.fill]="s.colour" class="seg" /> }
+                        @for (s of col.outs; track $index) { <rect [attr.x]="col.x" [attr.y]="s.y" [attr.width]="ch.bw" [attr.height]="s.h" [attr.fill]="s.colour" class="seg" /> }
+                      } @else {
+                        <rect [attr.x]="col.x + 1" [attr.y]="col.inY" [attr.width]="ch.bw - 2" [attr.height]="col.inH" rx="6" class="fut in" />
+                        <rect [attr.x]="col.x + 1" [attr.y]="ch.zero" [attr.width]="ch.bw - 2" [attr.height]="col.outH" rx="6" class="fut out" />
+                      }
+                      <text [attr.x]="col.cx" [attr.y]="ch.h - ch.b + 22" class="tk mid month" [class.gold]="col.on" [class.dim]="!col.played">{{ col.label }}</text>
+                      <text [attr.x]="col.cx" [attr.y]="ch.h - ch.b + 40" class="tk mid net" [class.pos]="col.net >= 0" [class.neg]="col.net < 0" [class.dim]="!col.played">{{ signed(col.net) }}</text>
+                    }
+                    <polyline [attr.points]="ch.netPlayed" class="netline" />
+                    <polyline [attr.points]="ch.netFuture" class="netline dash" />
+                    @for (col of ch.cols; track col.label) { <circle [attr.cx]="col.cx" [attr.cy]="col.netY" [attr.r]="col.played ? 5 : 3.5" class="netdot" [class.dim]="!col.played" /> }
+                  </svg>
+                }
+                <div class="lgd">
+                  @for (p of IN; track p.key) { <span><i [style.background]="p.colour"></i>{{ p.name }}</span> }
+                  @for (p of OUT; track p.key) { <span><i [style.background]="p.colour"></i>{{ p.name }}</span> }
+                  <span><i class="line white"></i>The month's profit</span>
+                </div>
+                @if (thisMonth(); as m) {
+                  <p class="month-line"><b>{{ monthName(m.month + '-01') }} so far</b> · in {{ money(m.in) }}@if (m.bySource) { ({{ monthWords(m) }})} · out {{ money(m.out) }} ·
+                    <b [class.pos]="m.in - m.out >= 0" [class.neg]="m.in - m.out < 0">{{ signed(m.in - m.out) }}</b></p>
+                }
+              </section>
 
-              <table class="plain money-table">
-                <thead><tr><th>{{ open() ? 'This season' : f.season }}</th><th class="num">In</th><th class="num">Out</th><th class="num">Net</th></tr></thead>
-                <tbody>
-                  <tr><td>Gate</td><td class="num in">+{{ money(f.gate) }}</td><td class="num"></td><td class="num">+{{ money(f.gate) }}</td></tr>
-                  <tr><td>Broadcasting</td><td class="num in">+{{ money(f.tv) }}</td><td class="num"></td><td class="num">+{{ money(f.tv) }}</td></tr>
-                  <tr><td>Sponsors</td><td class="num in">+{{ money(f.commercial) }}</td><td class="num"></td><td class="num">+{{ money(f.commercial) }}</td></tr>
-                  <tr><td>Prize money</td><td class="num in">+{{ money(f.prize) }}</td><td class="num"></td><td class="num">+{{ money(f.prize) }}</td></tr>
-                  <tr><td>Transfers</td><td class="num in">+{{ money(f.transfersIn) }}</td>
-                    <td class="num out">−{{ money(f.transfersOut) }}</td>
-                    <td class="num" [class.out]="f.transfersIn < f.transfersOut">
-                      {{ money(f.transfersIn - f.transfersOut) }}</td></tr>
-                  <tr><td>Wages</td><td class="num"></td><td class="num out">−{{ money(f.wages) }}</td><td class="num out">−{{ money(f.wages) }}</td></tr>
-                  <tr><td>Running the club</td><td class="num"></td><td class="num out">−{{ money(f.running) }}</td><td class="num out">−{{ money(f.running) }}</td></tr>
-                  <tr class="total"><td><b>{{ open() ? 'So far' : 'The season' }}</b></td><td class="num"></td><td class="num"></td>
-                    <td class="num" [class.out]="f.profit < 0"><b>{{ money(f.profit) }}</b></td></tr>
-                </tbody>
-              </table>
-
-            </section>
-
-            <!-- the standing figures -->
-            <section tabindex="0" data-read class="panel rule-good">
-              <div class="panel-head"><h2 class="title">The club in detail</h2></div>
-              <div class="tiles">
-                <div class="tile" [class.bad]="c.finances.balance < 0"><span>Balance</span><b>{{ money(c.finances.balance) }}</b></div>
-                <div class="tile"><span>Squad value</span><b>{{ money(c.finances.squadValue) }}</b><small>{{ c.squad }} players</small></div>
-                <div class="tile"><span>Stadium</span><b>{{ c.finances.stadium.toLocaleString('en-GB') }}</b><small>seats</small></div>
-                <div class="tile"><span>A home match</span><b>{{ money(c.finances.gateMatch) }}</b><small>{{ money(c.finances.ticket) }} a head</small></div>
-              </div>
-              <p class="note">A season is reckoned to bring in {{ money(c.finances.income.total) }}: {{ money(c.finances.income.gate) }} at the
-                gate, {{ money(c.finances.income.tv) }} from broadcasting and {{ money(c.finances.income.commercial) }} from sponsors and the
-                owner. Wages and what it costs to run the club are paid every Monday; broadcasting and commercial money comes in monthly.</p>
-            </section>
-          </div>
-
-          <!-- who pays to have their name on the club. The money is the sum of these, so an empty
-               slot is money the club is not taking (docs/sponsorship.md) -->
-          @if (sponsors(); as sp) {
-            <section tabindex="0" data-read class="panel rule-cyan sponsors">
-              <div class="panel-head">
-                <h2 class="title">Who pays to be here</h2>
-                <span class="chip">{{ money(sp.total) }} a season</span>
-                @if (sp.signed !== sp.total) {
-                  <span class="chip" [class.warn]="sp.total < sp.signed" [class.good]="sp.total > sp.signed">
-                    {{ sp.total < sp.signed ? 'cut from' : 'up from' }} {{ money(sp.signed) }} by the terms of the deals</span>
+              <div class="col">
+                @for (d of donuts(); track d.word) {
+                  <section class="pn">
+                    <span class="k">{{ d.title }} · {{ money(d.total) }} so far</span>
+                    <div class="pair">
+                      <svg viewBox="0 0 200 200" class="donut">
+                        <circle cx="100" cy="100" r="78" class="track" />
+                        @for (a of d.arcs; track $index) { <path [attr.d]="a.d" [attr.stroke]="a.colour" class="arc" /> }
+                        <text x="100" y="106" class="donut-t">{{ money(d.total) }}</text>
+                        <text x="100" y="126" class="donut-s">{{ d.word }}</text>
+                      </svg>
+                      <div class="rows">
+                        @for (p of d.parts; track p.name) {
+                          <div class="rw"><i [style.background]="p.colour"></i><span>{{ p.name }}</span>
+                            <div class="sh"><u [style.width.%]="p.pct" [style.background]="p.colour"></u></div><em>{{ p.pct }}%</em><b>{{ money(p.value) }}</b></div>
+                        }
+                      </div>
+                    </div>
+                  </section>
                 }
               </div>
+            </div>
+          }
 
-              @if (sp.offers.length) {
-                <p class="note offer-note">A deal has run out and companies want the space. They are shaped
-                  differently — pick one, or the board will take the one it likes best when the offers close.</p>
-                @for (o of sp.offers; track o.id) {
-                  <div class="offer">
-                    <div class="who">
-                      <span class="kind">{{ o.slotName }}</span>
-                      <b>{{ o.sponsor }}</b>
-                      <em>{{ o.trade }} · {{ o.years }} {{ o.years === 1 ? 'season' : 'seasons' }} · closes {{ day(o.closes) }}</em>
-                    </div>
-                    <div class="terms">
-                      <b class="shape">{{ o.kindName }}</b>
-                      <p>{{ o.pitch }}</p>
-                      <p class="clause" [class.hard]="o.downPc < 70">{{ o.clause }}</p>
-                      <p class="clause review" [class.fixed]="o.review.startsWith('Nothing')">{{ o.review }}</p>
-                    </div>
-                    <div class="worth">
-                      <b>{{ money(o.annual) }}</b><small>a season</small>
-                      @if (o.bonusPc) { <span class="upto">up to {{ money(o.mostPerYear) }}</span> }
-                    </div>
-                    <button matButton="filled" (click)="take(o.id)">Sign</button>
+          @case (2) {
+            <div class="two seasons">
+              <section class="pn">
+                <div class="hdr"><span class="k">{{ seasonChart()?.cols?.length ?? 0 }} seasons</span><h4>Income against spending, and the balance each season ended on</h4>
+                  <span class="spacer"></span><span class="lgd"><span><i style="background:#3dd9c1"></i>Income</span><span><i style="background:#ff8c97"></i>Spending</span></span></div>
+                @if (seasonChart(); as ch) {
+                  <svg [attr.viewBox]="'0 0 ' + ch.w + ' ' + ch.h" class="chart">
+                    <defs>
+                      <linearGradient id="fin-gin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dd9c1" /><stop offset="1" stop-color="#3dd9c1" stop-opacity=".35" /></linearGradient>
+                      <linearGradient id="fin-gout" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8c97" /><stop offset="1" stop-color="#ff8c97" stop-opacity=".35" /></linearGradient>
+                      <linearGradient id="fin-gbal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity=".28" /><stop offset="1" stop-color="#f5b83d" stop-opacity="0" /></linearGradient>
+                    </defs>
+                    @for (t of ch.ticks; track t.y) {
+                      <line [attr.x1]="ch.l" [attr.x2]="ch.w - 20" [attr.y1]="t.y" [attr.y2]="t.y" [class.zero]="t.zero" class="gl" />
+                      <text [attr.x]="ch.l - 10" [attr.y]="t.y + 4" class="tk end">{{ t.label }}</text>
+                    }
+                    <text [attr.x]="ch.l" [attr.y]="ch.kt - 14" class="tk caps gold">Bank balance at the end</text>
+                    @for (col of ch.cols; track col.label) {
+                      @if (col.now) { <rect [attr.x]="col.cx - ch.gw / 2 + 6" [attr.y]="ch.t - 22" [attr.width]="ch.gw - 12" [attr.height]="ch.kb - ch.t + 30" rx="12" class="nowbox" /> }
+                      <path [attr.d]="col.inPath" fill="url(#fin-gin)" />
+                      <path [attr.d]="col.outPath" fill="url(#fin-gout)" />
+                      <text [attr.x]="col.inX" [attr.y]="col.inY - 8" class="tk mid val">{{ money(col.income) }}</text>
+                      <text [attr.x]="col.outX" [attr.y]="col.outY - 8" class="tk mid val">{{ money(col.costs) }}</text>
+                      <text [attr.x]="col.cx" [attr.y]="ch.bb + 24" class="tk mid year" [class.gold]="col.now">{{ col.label }}{{ col.now ? ' · so far' : '' }}</text>
+                      <rect [attr.x]="col.cx - 36" [attr.y]="ch.bb + 34" width="72" height="22" rx="11" [class]="col.profit >= 0 ? 'pill-up' : 'pill-dn'" />
+                      <text [attr.x]="col.cx" [attr.y]="ch.bb + 49" class="tk mid pill-t" [class.pos]="col.profit >= 0" [class.neg]="col.profit < 0">{{ signed(col.profit) }}</text>
+                    }
+                    <path [attr.d]="ch.balArea" fill="url(#fin-gbal)" />
+                    <polyline [attr.points]="ch.balLine" class="bal thin" />
+                    @for (col of ch.cols; track col.label) {
+                      <circle [attr.cx]="col.cx" [attr.cy]="col.balY" r="5.5" class="dot" />
+                      <text [attr.x]="col.cx + 12" [attr.y]="col.balY - 8" class="tk gold strong">{{ money(col.balance) }}</text>
+                    }
+                  </svg>
+                } @else { <p class="quiet">The first season is still being played: its books are on Overview.</p> }
+              </section>
+
+              <div class="col">
+                <section class="pn">
+                  <span class="k">Season by season</span>
+                  <table class="ss" data-pad-list>
+                    <thead><tr><th>Season</th><th>League</th><th>In</th><th>Out</th><th>Profit</th><th>Balance</th></tr></thead>
+                    <tbody>
+                      @for (b of booksNewest(); track b.year) {
+                        <tr tabindex="0" data-pad-row [class.now]="b.current" [class.on]="b === picked()"
+                            (focus)="pickedYear.set(b.year)" (click)="pickedYear.set(b.year)" (keydown)="listKey($event)">
+                          <td>{{ b.figures.season }}</td>
+                          <td>{{ b.league ? ordinalOf(b.league.position) : (b.current ? 'playing' : '—') }}</td>
+                          <td>{{ money(b.figures.income) }}</td><td>{{ money(b.figures.costs) }}</td>
+                          <td [class.pos]="b.figures.profit >= 0" [class.neg]="b.figures.profit < 0">{{ signed(b.figures.profit) }}</td>
+                          <td [class.neg]="b.figures.balance < 0">{{ money(b.figures.balance) }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </section>
+                @if (picked(); as b) {
+                  <section class="pn">
+                    <div class="hdr"><span class="k">{{ b.figures.season }} in competitions</span><span class="spacer"></span><b class="big">{{ money(earnedOf(b)) }}</b></div>
+                    @for (e of b.earned; track e.name) {
+                      <div class="er"><i [style.background]="kindColour(e.kind)"></i>
+                        <div><b>{{ e.name }}</b><small>{{ e.result ?? (b.current ? 'still playing' : '—') }} · gate {{ money(e.gate) }} · prize {{ money(e.prize) }}</small></div>
+                        <em>{{ money(e.total) }}</em></div>
+                    } @empty { <p class="quiet">Nothing earned in a competition that season.</p> }
+                  </section>
+                }
+              </div>
+            </div>
+          }
+
+          @case (3) {
+            @if (sponsors(); as sp) {
+              <div class="f4 three">
+                <div class="kp"><span class="k">From sponsors a season</span><b>{{ money(sp.total) }}</b>
+                  <span class="sub">{{ sp.signed !== sp.total ? (sp.total < sp.signed ? 'cut from ' : 'up from ') + money(sp.signed) + ' by the terms' : 'up to ' + money(mostFromSponsors()) + ' with every bonus' }}</span></div>
+                <div class="kp"><span class="k">Share of income</span><b>{{ sponsorShare() }}%</b><span class="sub">of the {{ money(f.income.total) }} a season is reckoned to bring</span></div>
+                <div class="kp"><span class="k">Next to run out</span><b>{{ nextOut()?.slotName ?? '—' }}@if (nextOut(); as n) { <small>· {{ n.sponsor }}</small> }</b>
+                  <span class="sub">{{ nextOut() ? 'to ' + nextOut()!.until : 'nobody has their name on the club' }}</span></div>
+              </div>
+              <section class="pn grow">
+                @if (sp.offers.length) {
+                  <span class="k hot">A deal has run out · pick one, or the board takes the one it likes best when the offers close</span>
+                  <div class="list" data-pad-list>
+                    @for (o of sp.offers; track o.id) {
+                      <button type="button" class="deal offer" data-pad-row (keydown)="listKey($event)" (click)="take(o)">
+                        <span class="slot">{{ o.slotName }}<small>offer</small></span>
+                        <div><b>{{ o.sponsor }}</b><small>{{ o.trade }} · {{ o.kindName }} · {{ o.years }} {{ o.years === 1 ? 'season' : 'seasons' }} · closes {{ day(o.closes) }}</small>
+                          <p class="pitch">{{ o.pitch }}</p>
+                          <div class="cl"><span>{{ o.clause }}</span><span>{{ o.review }}</span></div></div>
+                        <div class="v"><b>{{ money(o.annual) }}</b><small>a season</small>@if (o.bonusPc) { <small>up to {{ money(o.mostPerYear) }}</small> }</div>
+                        <span class="sign"><kbd>A</kbd>Sign</span>
+                      </button>
+                    }
                   </div>
                 }
-              }
-
-              @for (d of sp.deals; track d.slot) {
-                <div class="deal">
-                  <span class="kind">{{ d.slotName }}</span>
-                  <div><b>{{ d.sponsor }}</b><em>{{ d.trade }} · {{ d.kindName }} · to {{ d.until }}</em>
-                    <em class="terms-line">{{ d.clause }} · {{ d.review }}</em></div>
-                  <span class="paid" [class.cut]="d.payable < d.annual" [class.risen]="d.payable > d.annual">
-                    {{ money(d.payable) }}
-                    @if (d.payable !== d.annual) { <small>signed at {{ money(d.annual) }}</small> }
-                    @else if (d.bonusPc) { <small>+{{ d.bonusPc }}% on results</small> }</span>
+                <span class="k">Who pays to be here</span>
+                <div class="list" [attr.data-pad-list]="sp.offers.length ? null : ''">
+                  @for (d of sp.deals; track d.slot) {
+                    <div class="deal" tabindex="0" [attr.data-pad-row]="sp.offers.length ? null : ''" (keydown)="listKey($event)">
+                      <span class="slot">{{ d.slotName }}</span>
+                      <div><b>{{ d.sponsor }}</b><small>{{ d.trade }} · {{ d.kindName }} · signed {{ day(d.signed) }}</small>
+                        <div class="cl"><span>{{ d.clause }}</span><span>{{ d.review }}</span></div></div>
+                      <div class="bonus-col">
+                        @if (d.bonusPc) {
+                          <small>Bonus on results</small>
+                          <div class="bonus"><i [style.width.%]="bonusShare(d)"></i></div>
+                          <small>+{{ d.bonusPc }}%, up to {{ money(d.mostPerYear) }} a season</small>
+                        } @else { <small>No bonus: the same whatever happens</small> }
+                      </div>
+                      <div class="v"><b [class.neg]="d.payable < d.annual" [class.pos]="d.payable > d.annual">{{ money(d.payable) }}</b>
+                        <small>a year · to {{ d.until }}</small>@if (d.payable !== d.annual) { <small>signed at {{ money(d.annual) }}</small> }</div>
+                    </div>
+                  } @empty { <p class="quiet">Nobody has their name on the club yet.</p> }
                 </div>
-              } @empty {
-                <p class="note">Nobody has their name on the club yet.</p>
-              }
-            </section>
-          }
-
-          <section tabindex="0" data-read class="panel">
-            <div class="panel-head"><h2 class="title">Seasons</h2></div>
-            @if (history().length) {
-              <table class="plain">
-                <thead><tr><th>Season</th><th class="num">Income</th><th class="num">Costs</th><th class="num">Profit</th><th class="num">Balance</th></tr></thead>
-                <tbody>
-                  @for (f of history(); track f.season) {
-                    <tr>
-                      <td>{{ f.season }}</td>
-                      <td class="num">{{ money(f.income) }}</td>
-                      <td class="num">{{ money(f.costs) }}</td>
-                      <td class="num" [class.out]="f.profit < 0">{{ money(f.profit) }}</td>
-                      <td class="num" [class.out]="f.balance < 0">{{ money(f.balance) }}</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            } @else {
-              <p class="note">The first season you finish will be listed here, with what the club took and what it spent.</p>
+                <p class="note">What a deal pays depends on the division you are in, and its bonus on how the season goes. A clause can cut or lift it when
+                  you go down or up. Commercial money comes in monthly.</p>
+              </section>
             }
-          </section>
-        </div>
+          }
+        }
       }
     </div>
   `,
   styles: `
-    .board-screen { min-height: 0; }
-    .fin-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .fin-head .spacer { flex: 1; }
-    .fin-head .muted { color: var(--faint); font-size: 12px; }
-    .season-pick { display: flex; align-items: center; gap: 8px; }
-    .season-pick select { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel);
-      color: var(--text); font: 600 12px var(--body-font); cursor: pointer; }
-    .periods { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
-    .periods button { padding: 7px 14px; border: 0; border-radius: 8px; cursor: pointer; font: 600 12px var(--body-font); background: none; color: var(--muted); }
-    .periods button.on { background: var(--accent-soft); color: var(--accent); }
+    .fin-screen { min-height: 0; height: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .spacer { flex: 1; }
+    .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .k.hot { color: var(--accent); }
+    .quiet { color: var(--faint); font-size: 13px; font-style: italic; margin: 4px 0; }
+    .note { margin: auto 0 0; font-size: 12px; color: var(--faint); line-height: 1.45; }
+    .pos { color: var(--good) !important; } .neg { color: var(--danger) !important; } .gold { color: var(--accent); }
+    kbd { min-width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font: 800 10px var(--heading);
+      background: #3ddc84; color: #06210f; }
 
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .kpi { --c: var(--text); padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c); }
-    .kpi b { display: block; margin-top: 6px; font-size: 34px; line-height: 1.1; color: var(--c); }
-    .kpi b small { font-size: 15px; color: var(--faint); }
-    .kpi > small { display: block; margin-top: 4px; font-size: 12px; color: var(--faint); }
-    .kpi > small.up { color: var(--good); } .kpi > small.down { color: var(--pink); }
-    .meter { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .07); margin-top: 10px; overflow: hidden; }
-    .meter i { display: block; height: 100%; background: var(--c); }
+    .tabsrow { display: flex; align-items: center; gap: 12px; }
+    .tabsrow .season { margin-left: auto; font-size: 13px; color: var(--faint); }
 
-    .panel h3.h { margin: 4px 0 0; font-size: 22px; }
-    .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
-    .legend.wrap { margin-top: 10px; gap: 12px; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .legend .ln { width: 16px; height: 3px; border-radius: 2px; background: var(--accent); }
-    .legend .ln.dash { height: 0; background: none; border-top: 2px dashed var(--faint); }
-    .legend .sq { width: 10px; height: 10px; border-radius: 2px; }
-    .legend .sq.red { background: rgba(255, 92, 108, .4); }
-    .legend .sq.round { border-radius: 50%; }
-    .chart-panel svg, .pair svg { width: 100%; height: auto; display: block; margin-top: 10px; }
-    .pair svg.wf { margin-top: 24px; }
-    svg .gl { stroke: rgba(255, 255, 255, .05); } svg .gl.zero { stroke: rgba(255, 255, 255, .25); }
-    svg .sep { stroke: rgba(255, 255, 255, .08); }
-    svg .band { fill: rgba(255, 255, 255, .02); }
-    svg .tk { font: 11px var(--body-font); fill: var(--faint); }
-    svg .tk.end { text-anchor: end; } svg .tk.mid { text-anchor: middle; } svg .tk.start { text-anchor: start; }
-    svg .tk.strong { font: 700 13px var(--heading); fill: var(--text); }
-    svg .tk.pos { fill: var(--good); } svg .tk.neg { fill: var(--pink); }
-    svg .area-up { fill: rgba(245, 184, 61, .14); } svg .area-down { fill: rgba(255, 92, 108, .3); }
-    svg .bal { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-    svg .proj { fill: none; stroke: var(--faint); stroke-width: 2; stroke-dasharray: 6 5; }
-    svg .dot { stroke: var(--panel); stroke-width: 2; }
-    svg .dot.gold { fill: var(--accent); } svg .dot.red { fill: var(--danger); } svg .dot.grey { fill: var(--faint); }
-    svg .dot.profit { fill: var(--text); }
-    svg .open { fill: none; stroke: rgba(255, 255, 255, .16); stroke-dasharray: 4 4; }
+    .f4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex: none; }
+    .f4.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kp { padding: 12px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .kp b { font: 800 28px/1.1 var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kp b small { font: 600 13px var(--body-font); color: var(--faint); }
+    .kp .sub { font-size: 12.5px; color: var(--faint); }
+    .kp .sub.up { color: var(--good); } .kp .sub.dn { color: var(--danger); }
+    .mt { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+    .mt i { display: block; height: 100%; border-radius: 3px; }
 
-    .pair { display: flex; flex-wrap: wrap; gap: 18px; }
-    .pair > .panel { flex: 1 1 520px; min-width: 0; }
-    .facts { display: flex; flex-direction: column; margin-top: 8px; }
-    .fact { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--row-line); font-size: 13.5px; }
-    .fact:last-child { border-bottom: 0; }
-    .fact em { font-style: normal; color: var(--faint); }
-    .fact b { font-size: 17px; white-space: nowrap; } .fact b.pos { color: var(--good); } .fact b.neg { color: var(--pink); }
-    .label.second { display: block; margin-top: 20px; }
-    .split-bar { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; margin: 12px 0 10px; }
-    .split-bar i { display: block; flex-basis: 0; min-width: 2px; }
-    .split-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
-    .split-row i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
-    .split-row span { flex: 1; color: var(--muted); }
-    .split-row em { font-style: normal; color: var(--faint); width: 44px; text-align: right; }
-    .split-row b { width: 76px; text-align: right; }
+    .pn { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column;
+      gap: 10px; min-height: 0; min-width: 0; overflow: hidden; }
+    .pn.grow { flex: 1; overflow: auto; }
+    .pn h4 { margin: 0; font: 800 18px var(--heading); }
+    .hdr { display: flex; align-items: baseline; gap: 10px; }
+    .big { font: 800 18px var(--heading); }
+    .g3 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; flex: 1; min-height: 0; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+    .two.seasons { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
 
-    .earned .earn-table { display: flex; flex-direction: column; margin-top: 12px; overflow-x: auto; }
-    .earn-row { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(110px, 1.2fr) 90px 90px 110px minmax(150px, 1.4fr);
-      gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--row-line); font-size: 13.5px; min-width: 760px; }
-    .earn-row.head { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding-top: 0; }
-    .earn-row .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .earn-row .comp { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .earn-row .comp i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
-    .earn-row .comp b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .earn-row .outcome { color: var(--muted); }
-    .earn-row .total { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .earn-row .total b { font-size: 16px; }
-    .earn-bar { width: 100%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .06); overflow: hidden; }
-    .earn-bar i { display: block; height: 100%; }
-    .rev-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-    .rev-row i { width: 10px; height: 10px; border-radius: 3px; }
-    .rev-row .muted { flex: 1; }
-    .rev-row b { font-size: 14px; }
-    .rev-row.plain { justify-content: space-between; }
-    .wage-bar { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .06); overflow: hidden; }
-    .wage-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--good), var(--accent)); }
+    .io { display: flex; align-items: baseline; justify-content: space-between; }
+    .io.gapped { margin-top: 6px; }
+    .io small { color: var(--faint); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+    .io b { font: 800 20px var(--heading); }
+    .stack { display: flex; height: 20px; border-radius: 7px; overflow: hidden; gap: 2px; background: rgba(255, 255, 255, .04); }
+    .stack i { display: block; flex-basis: 0; }
+    .lg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; font-size: 13px; }
+    .lg span { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+    .lg span i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+    .lg span b { margin-left: auto; font: 700 14px var(--heading); color: var(--text); }
+    .sofar { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); margin-top: auto; }
+    .sofar b { font: 800 24px var(--heading); }
 
-    .two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-    .budget { display: block; font: 700 34px/1 var(--heading); }
-    .budget em { font-style: normal; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
-    .small { font-size: 12.5px; margin: 6px 0 12px; }
-    .in { color: var(--good); }
-    .out { color: var(--loss); }
-    .money-table td, .money-table th { height: 32px; font-size: 13px; }
-    .money-table tr.total td { border-top: 1px solid var(--line-strong); }
+    .er { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .er i { width: 10px; height: 10px; border-radius: 3px; }
+    .er b { display: block; font: 700 15px var(--heading); }
+    .er small { color: var(--faint); font-size: 12px; }
+    .er em { font: 800 16px var(--heading); font-style: normal; }
+    .club-line { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); flex: none; }
+    .club-line b { color: var(--muted); font: 700 13px var(--heading); }
 
-    .sponsors .offer-note { margin: 0 0 10px; }
-    .sponsors .kind { display: inline-block; padding: 2px 7px; border-radius: 3px; background: var(--cyan); color: #04202a;
-      font: 600 9px var(--body-font); text-transform: uppercase; letter-spacing: .08em; }
-    .sponsors .offer { display: grid; grid-template-columns: 180px minmax(0, 1fr) 130px auto; gap: 14px; align-items: center;
-      padding: 11px 0; border-top: 1px solid var(--line); }
-    .sponsors .offer .who b { display: block; margin-top: 4px; font-size: 14px; }
-    .sponsors .offer .who em { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); font-style: normal; }
-    .sponsors .offer .shape { font: 700 14px var(--heading); text-transform: uppercase; color: var(--accent); }
-    .sponsors .offer .terms p { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-    .sponsors .offer .worth { text-align: right; }
-    .sponsors .offer .worth b { font: 700 19px var(--heading); }
-    .sponsors .offer .worth small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-    .sponsors .offer .worth .upto { display: block; margin-top: 2px; font-size: 11px; color: var(--good); }
-    .sponsors .deal { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 14px; align-items: center;
-      padding: 9px 0; border-top: 1px solid var(--line); }
-    .sponsors .deal b { font-size: 13.5px; }
-    .sponsors .deal em { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); font-style: normal; }
-    .sponsors .deal .paid { font: 600 13px var(--body-font); text-align: right; }
-    .sponsors .deal .paid small { display: block; font-size: 10px; color: var(--good); }
-    .sponsors .deal .paid.cut { color: var(--loss); }
-    .sponsors .deal .paid.cut small { color: var(--muted); }
-    .sponsors .deal .paid.risen { color: var(--good); }
-    .sponsors .offer .clause { margin-top: 4px; font-size: 11px; color: var(--faint); }
-    .sponsors .offer .clause.hard { color: var(--warning); }
-    .sponsors .offer .clause.review { color: var(--cyan); }
-    .sponsors .offer .clause.review.fixed { color: var(--faint); }
-    .sponsors .deal .terms-line { margin-top: 2px; color: var(--faint); font-size: 10.5px; }
+    .lgd { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .lgd span { display: inline-flex; align-items: center; gap: 6px; }
+    .lgd i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .lgd i.line { width: 16px; height: 3px; background: #f5b83d; }
+    .lgd i.line.dash { background: repeating-linear-gradient(90deg, rgba(245, 184, 61, .6) 0 4px, transparent 4px 7px); }
+    .lgd i.line.white { background: #fff; }
+    .month-line { margin: 0; font-size: 13px; color: var(--muted); }
+    .month-line b { color: var(--text); }
 
-    @media (max-width: 1400px) {
-      .two { grid-template-columns: minmax(0, 1fr); }
-      .chart-row { grid-template-columns: minmax(0, 1fr); }
-      .finance-card .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 1100px) {
-      .sponsors .offer, .sponsors .deal { grid-template-columns: minmax(0, 1fr); }
-      .sponsors .offer .worth { text-align: left; }
-    }
+    .chart { width: 100%; flex: 1; min-height: 0; display: block; overflow: visible; }
+    .gl { stroke: rgba(255, 255, 255, .06); }
+    .gl.zero { stroke: rgba(255, 255, 255, .3); stroke-width: 1.5; }
+    .tk { font: 11.5px var(--body-font); fill: rgba(255, 255, 255, .45); }
+    .tk.end { text-anchor: end; } .tk.mid { text-anchor: middle; }
+    .tk.caps { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; fill: rgba(255, 255, 255, .35); }
+    .tk.gold { fill: #f5b83d; } .tk.strong { font: 800 14px var(--heading); }
+    .tk.month { font: 700 15px var(--heading); fill: rgba(255, 255, 255, .75); }
+    .tk.dim { opacity: .5; }
+    .tk.net { font-weight: 600; } .tk.net.pos { fill: #3dd9c1; } .tk.net.neg { fill: #ff8c97; }
+    .tk.val { font: 700 14px var(--heading); fill: rgba(255, 255, 255, .85); }
+    .tk.year { font: 800 17px var(--heading); fill: #fff; } .tk.year.gold { fill: #f5b83d; }
+    .tk.pill-t { font-weight: 700; font-size: 12px; } .tk.pill-t.pos { fill: #3dd9c1; } .tk.pill-t.neg { fill: #ff8c97; }
+    .pill-up { fill: rgba(61, 217, 193, .15); } .pill-dn { fill: rgba(255, 92, 108, .15); }
+    .bal { fill: none; stroke: #f5b83d; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+    .bal.thin { stroke-width: 3; }
+    .proj { fill: none; stroke: #f5b83d; stroke-width: 2.5; stroke-dasharray: 6 6; opacity: .55; }
+    .today { stroke: rgba(90, 169, 255, .6); stroke-dasharray: 3 4; }
+    .dot { fill: #131a2a; stroke: #f5b83d; stroke-width: 3.5; } .dot.end { stroke-width: 2.5; opacity: .75; }
+    .badge { fill: #f5b83d; } .badge-t { font: 800 15px var(--heading); fill: #1b1f2a; text-anchor: middle; }
+    .cur { fill: rgba(245, 184, 61, .07); stroke: rgba(245, 184, 61, .5); }
+    .seg { stroke: #131a2a; stroke-width: 1.5; }
+    .fut.in { fill: rgba(61, 217, 193, .1); stroke: rgba(61, 217, 193, .55); stroke-dasharray: 4 4; }
+    .fut.out { fill: rgba(255, 140, 151, .1); stroke: rgba(255, 140, 151, .55); stroke-dasharray: 4 4; }
+    .netline { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+    .netline.dash { stroke-width: 2; stroke-dasharray: 5 5; opacity: .5; }
+    .netdot { fill: #131a2a; stroke: #fff; stroke-width: 2; } .netdot.dim { opacity: .5; }
+    .nowbox { fill: rgba(245, 184, 61, .05); stroke: rgba(245, 184, 61, .4); stroke-dasharray: 6 5; }
+
+    .pair { display: flex; align-items: center; gap: 20px; }
+    .donut { width: 170px; height: 170px; flex: none; }
+    .donut .track { fill: none; stroke: rgba(255, 255, 255, .05); stroke-width: 26; }
+    .donut .arc { fill: none; stroke-width: 26; }
+    .donut-t { font: 800 30px var(--heading); fill: #fff; text-anchor: middle; }
+    .donut-s { font: 11px var(--body-font); letter-spacing: .14em; fill: rgba(255, 255, 255, .45); text-anchor: middle; text-transform: uppercase; }
+    .rows { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 0; }
+    .rw { display: grid; grid-template-columns: 10px 110px minmax(0, 1fr) 38px 60px; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+    .rw i { width: 10px; height: 10px; border-radius: 3px; }
+    .rw .sh { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+    .rw .sh u { display: block; height: 100%; border-radius: 3px; }
+    .rw em { font-style: normal; color: var(--faint); text-align: right; }
+    .rw b { font: 700 14px var(--heading); color: var(--text); text-align: right; }
+
+    .ss { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ss th { font: 600 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); text-align: right; padding: 0 6px 4px; }
+    .ss th:first-child, .ss td:first-child { text-align: left; }
+    .ss td { text-align: right; padding: 6px; border-top: 1px solid var(--line); font: 700 14px var(--heading); }
+    .ss tr { cursor: pointer; outline: none; }
+    .ss tr.now td { color: var(--accent); }
+    .ss tr.on td { background: rgba(245, 184, 61, .06); }
+    .ss tr:focus td { background: rgba(245, 184, 61, .12); box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .deal { display: grid; grid-template-columns: 100px minmax(0, 1fr) 220px 170px; gap: 16px; align-items: center; padding: 14px 16px;
+      border-radius: 14px; background: rgba(0, 0, 0, .22); border: 1px solid var(--line); color: inherit; font: inherit; text-align: left; outline: none; }
+    .deal:focus { border-color: var(--accent); background: rgba(245, 184, 61, .08); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .deal.offer { grid-template-columns: 100px minmax(0, 1fr) 170px 90px; cursor: pointer; border-color: rgba(245, 184, 61, .35); }
+    .deal .slot { font: 600 11px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); display: flex; flex-direction: column; gap: 4px; }
+    .deal .slot small { color: var(--accent); letter-spacing: .1em; }
+    .deal b { display: block; font: 800 20px var(--heading); }
+    .deal small { display: block; color: var(--faint); font-size: 12.5px; }
+    .deal .pitch { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .deal .v { text-align: right; } .deal .v b { font-size: 22px; }
+    .cl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .cl span { font: 600 11.5px var(--body-font); padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); }
+    .bonus { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; margin: 5px 0; }
+    .bonus i { display: block; height: 100%; border-radius: 4px; background: rgba(61, 217, 193, .55); }
+    .sign { display: inline-flex; align-items: center; gap: 8px; justify-self: end; font: 700 15px var(--heading); color: var(--accent); }
+
+    @media (max-width: 1300px) { .g3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .two, .two.seasons { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
 export class ClubFinancesPage extends CareerPage {
-  protected override readonly hints = '✥ Figures and charts · LT / RT Sections · View Season · Y Months or seasons';
+  protected override readonly tabs = ['Overview', 'In and out', 'Seasons', 'Sponsors'];
+  protected override readonly hints = 'LT / RT Overview, In and out, Seasons, Sponsors';
   private readonly dialog = inject(MatDialog);
-  protected override readonly hasSecondary = true;
-  protected override readonly hasThird = true;
-
-  /** LT / RT: the headline figures, the balance, in and out, the key figures, what was earned, the sponsors. */
-  protected override tabStep(step: number) {
-    return sectionStep('.board-screen .scroll-all > :not(.fin-head)', step);
-  }
-
-  /** Y: the balance chart by months or by seasons. */
-  protected override secondary() {
-    this.period.set(this.period() === 'season' ? 'years' : 'season');
-  }
-
-  /** View: which season's books, from a popup list. */
-  protected override async third() {
-    const list = this.books();
-    if (list.length < 2) return;
-    const ref = openCareerDialog<ListPickDialog<number>, ListPickData<number>, number[] | undefined>(this.dialog, ListPickDialog, {
-      title: 'Season', sub: 'Whose books to read', multi: false, anyLabel: 'This season',
-      picked: this.year() !== null ? [this.year()!] : [], options: list.map(b => ({ key: b.year, label: b.figures.season + (b.current ? ' · now' : '') })),
-    }, { width: 'min(640px, 92vw)', autoFocus: false });
-    const r = await firstValue(ref.afterClosed());
-    if (r !== undefined) this.year.set(r[0] ?? list[0].year);
-    padFocus('.kpis [data-read]', { take: true });
-  }
-  protected readonly club = signal<ClubView | null>(null);
-  protected readonly history = signal<SeasonFinance[]>([]);
-  protected readonly sponsors = signal<SponsorsView | null>(null);
   protected readonly money = money;
   protected readonly day = day;
-  protected readonly season = computed(() => this.state.info()?.season ?? '');
+  protected readonly signed = signed;
+  protected readonly listKey = listKey;
+  protected readonly IN = IN;
+  protected readonly OUT = OUT;
 
-  /** Every season's books, the one under way first, and the one being read. */
+  protected readonly club = signal<ClubView | null>(null);
+  protected readonly sponsors = signal<SponsorsView | null>(null);
   protected readonly books = signal<SeasonBooks[]>([]);
-  protected readonly year = signal<number | null>(null);
-  protected readonly picked = computed(() => this.books().find(b => b.year === this.year()) ?? this.books()[0] ?? null);
-  /** Whether the season being read is the one under way, whose books are still open. */
-  protected readonly open = computed(() => this.picked()?.current ?? true);
-  protected readonly ordinal = ordinal;
-
-  protected pick(value: string) {
-    const year = Number(value);
-    if (Number.isFinite(year)) this.year.set(year);
-  }
-
-  /** The figures of the season being read: its books, or the ledger as it stands. */
-  protected figures(c: ClubView): SeasonFinance {
-    const b = this.picked();
-    if (b) return b.figures;
-    const s = c.finances.season;
-    return {
-      season: this.season(), income: s.gate + s.tv + s.commercial + s.prize + s.transfersIn, gate: s.gate, tv: s.tv,
-      commercial: s.commercial, prize: s.prize, transfersIn: s.transfersIn, costs: s.wages + s.running + s.transfersOut,
-      wages: s.wages, running: s.running, transfersOut: s.transfersOut, profit: s.profit, balance: c.finances.balance,
-    };
-  }
-
-  /** Which stretch the balance chart covers: months (week by week, the last seasons) or one point a season. */
-  protected readonly period = signal<'season' | 'years'>('season');
-
-  /** The balance week by week and where the season is heading (CareerGame.FinanceOutlook). */
   protected readonly outlook = signal<FinanceOutlook | null>(null);
+  protected readonly pickedYear = signal<number | null>(null);
 
-  /** The colours each source and cost is drawn in, everywhere on the screen. */
-  protected readonly KEYS = [
-    { key: 'gate', title: 'Gate', colour: '#F5B83D' },
-    { key: 'tv', title: 'TV and Europe', colour: '#5AA9FF' },
-    { key: 'commercial', title: 'Sponsors', colour: '#8B7CFF' },
-    { key: 'prize', title: 'Prize money', colour: '#3DD9C1' },
-    { key: 'transfersIn', title: 'Player sales', colour: '#8A94A8' },
-    { key: 'wages', title: 'Wages', colour: '#FFA27A' },
-    { key: 'running', title: 'Running the club', colour: '#FF8C97' },
-    { key: 'transfersOut', title: 'Signings', colour: '#FF5C6C' },
-  ] as const;
-  private readonly IN = ['gate', 'tv', 'commercial', 'prize', 'transfersIn'] as const;
-  private readonly OUT = ['wages', 'running', 'transfersOut'] as const;
-  private colourOf(k: string) { return this.KEYS.find(x => x.key === k)!.colour; }
-  private titleOf(k: string) { return this.KEYS.find(x => x.key === k)!.title; }
-
-  /** Money with its sign in front of the euro: −€364k, not €-364k. */
-  protected eur(v: number) { return (v < 0 ? '−' : '') + money(Math.abs(v)); }
-  private signed(v: number) { return (v > 0 ? '+' : v < 0 ? '−' : '') + money(Math.abs(v)); }
-
-  /** Gridlines for a range of money: about five, on round numbers, zero always among them. */
-  private ticks(lo: number, hi: number, y: (v: number) => number) {
-    const raw = Math.max(1, (hi - lo) / 5);
-    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-    const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(f => f >= raw) ?? raw;
-    const out: { y: number; label: string; zero: boolean }[] = [];
-    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-6; v += step)
-      out.push({ y: y(v), label: Math.abs(v) < 1e-6 ? '0' : this.eur(v), zero: Math.abs(v) < 1e-6 });
-    return out;
-  }
-  private range(values: number[]) {
-    const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
-    const pad = (hi - lo || 1) * 0.08;
-    return { lo: lo < 0 ? lo - pad : 0, hi: hi + pad };
+  protected override selectTab(i: number) {
+    this.tab.set(i);
+    // a tab with something to move through takes the focus; the others leave it on the tabs
+    requestAnimationFrame(() => padFocus(i === 2 ? '.ss [data-pad-row]' : i === 3 ? '.fin-screen [data-pad-row]' : '.none', { take: true }));
   }
 
-  /** The four figures the screen leads with. */
-  protected kpis(c: ClubView) {
+  protected readonly current = computed(() => this.books().find(b => b.current) ?? null);
+  protected readonly seasonLabel = computed(() => this.current()?.figures.season ?? this.outlook()?.season ?? '');
+  protected readonly booksNewest = computed(() => [...this.books()].sort((a, b) => b.year - a.year));
+  protected readonly picked = computed(() => this.books().find(b => b.year === this.pickedYear()) ?? this.booksNewest()[0] ?? null);
+
+  protected readonly soFar = computed(() => this.club()?.finances.season.profit ?? 0);
+  protected readonly expectedProfit = computed(() => {
     const o = this.outlook();
-    const now = this.books().find(b => b.current);
-    const start = now ? now.figures.balance - now.figures.profit : c.finances.balance;
-    const moved = c.finances.balance - start;
-    const f = this.figures(c);
-    const operating = f.income - f.transfersIn;
-    const ratio = operating > 0 ? Math.round((f.wages / operating) * 100) : null;
-    const before = this.books()[this.books().indexOf(this.picked()!) + 1]?.figures;
-    const beforeOp = before ? before.income - before.transfersIn : 0;
-    const beforeRatio = before && beforeOp > 0 ? Math.round((before.wages / beforeOp) * 100) : null;
-    const used = c.finances.wageBudget > 0 ? Math.round((c.finances.wageBill / c.finances.wageBudget) * 100) : 0;
-    return [
-      { key: 'Bank balance', value: this.eur(c.finances.balance), unit: '', colour: c.finances.balance < 0 ? 'var(--pink)' : 'var(--accent)', meter: null,
-        sub: `${moved >= 0 ? '▲' : '▼'} ${money(Math.abs(moved))} since the season began`, tone: moved >= 0 ? 'up' : 'down' },
-      { key: 'Projected at season end', value: o ? this.eur(o.projected) : '—', unit: '', colour: 'var(--text)', meter: null,
-        sub: o ? `${o.projected >= o.balance ? '▲' : '▼'} ${money(Math.abs(o.projected - o.balance))} on the money coming in now · ${day(o.seasonEnds)}` : '',
-        tone: o && o.projected < o.balance ? 'down' : 'up' },
-      { key: 'Wages to income', value: ratio === null ? '—' : `${ratio}%`, unit: '', meter: null,
-        colour: ratio === null ? 'var(--text)' : ratio <= 70 ? 'var(--good)' : ratio <= 100 ? 'var(--accent)' : 'var(--pink)',
-        sub: `${f.season} · healthy at 70% or less${beforeRatio !== null ? ` · ${beforeRatio}% the season before` : ''}`, tone: '' },
-      { key: 'Wage bill', value: money(c.finances.wageBill), unit: '/ wk', colour: used > 95 ? 'var(--pink)' : 'var(--info)', meter: Math.min(100, used),
-        sub: `${used}% of the ${money(c.finances.wageBudget)} budget · ${money(Math.max(0, c.finances.wageBudget - c.finances.wageBill))} room`, tone: '' },
-    ];
-  }
+    const f = this.club()?.finances;
+    if (!f) return 0;
+    return o ? f.season.profit + (o.projected - o.balance) : f.season.profit;
+  });
+  protected readonly wageShare = computed(() => {
+    const f = this.club()?.finances;
+    return f && f.wageBudget > 0 ? Math.round((f.wageBill / f.wageBudget) * 100) : 0;
+  });
 
-  /**
-   * The balance chart. Months: every week the books have kept, the closing balance of the seasons
-   * before them, today, and a dashed line to the season's end. Seasons: one point a season, today,
-   * and where this one is heading.
-   */
-  protected readonly chart = computed(() => {
+  protected readonly inParts = computed(() => {
+    const s = this.club()?.finances.season;
+    const parts: Part[] = s ? [
+      { ...IN[0], value: s.gate }, { ...IN[1], value: s.tv }, { ...IN[2], value: s.commercial }, { ...IN[3], value: s.prize }, { ...IN[4], value: s.transfersIn },
+    ] : [];
+    return { parts, total: parts.reduce((a, p) => a + p.value, 0) };
+  });
+  protected readonly outParts = computed(() => {
+    const s = this.club()?.finances.season;
+    const parts: Part[] = s ? [{ ...OUT[0], value: s.wages }, { ...OUT[1], value: s.running }, { ...OUT[2], value: s.transfersOut }] : [];
+    return { parts, total: parts.reduce((a, p) => a + p.value, 0) };
+  });
+
+  protected readonly earnedTotal = computed(() => this.earnedOf(this.current()));
+  protected earnedOf(b: SeasonBooks | null) { return (b?.earned ?? []).reduce((a, e) => a + e.total, 0); }
+  protected kindColour(kind: string) { return kind === 'league' ? '#f5b83d' : kind === 'cup' ? '#3dd9c1' : '#8b7bff'; }
+  protected ordinalOf(n: number) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  protected monthName(iso: string) { return new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long' }); }
+
+  /** The bank balance this season, week by week, then month by month to its last day. */
+  protected readonly balanceChart = computed(() => {
     const o = this.outlook();
-    const club = this.club();
-    if (!o || !club) return null;
-    const t = (iso: string) => new Date(iso + 'T12:00:00').getTime();
-    const today = this.state.info()?.date ?? o.weeks.at(-1)?.date ?? o.seasonEnds;
-    let real: { at: number; v: number }[];
-    const years = this.period() === 'years';
-    if (years) {
-      real = o.closes.map(x => ({ at: t(x.date), v: x.balance }));
-    } else {
-      const firstWeek = o.weeks.length ? t(o.weeks[0].date) : Infinity;
-      // the last three seasons' closes before the weeks begin, then the weeks
-      real = [...o.closes.filter(x => t(x.date) < firstWeek).slice(-3).map(x => ({ at: t(x.date), v: x.balance })),
-              ...o.weeks.map(w => ({ at: t(w.date), v: w.balance }))];
+    const f = this.club()?.finances;
+    if (!o || !f) return null;
+    const weeks = o.weeks.filter(w => w.season === o.season);
+    const today = this.state.info()?.date ?? weeks[weeks.length - 1]?.date;
+    const start = weeks[0]?.date ?? today;
+    if (!start || !today) return null;
+    const t0 = Date.parse(start), t1 = Date.parse(o.seasonEnds);
+    const past = [...weeks.map(w => ({ t: Date.parse(w.date), v: w.balance })), { t: Date.parse(today), v: f.balance }];
+    const ahead = [{ t: Date.parse(today), v: f.balance }, ...o.projection.map(p => ({ t: Date.parse(p.date), v: p.balance }))];
+    const all = [...past, ...ahead].map(p => p.v);
+    const w = 600, h = 300, l = 52, r = 14, t = 46, b = 30;
+    const { lo, hi, step } = niceRange(Math.min(...all, 0), Math.max(...all));
+    const X = (x: number) => l + (w - l - r) * Math.max(0, Math.min(1, (x - t0) / Math.max(1, t1 - t0)));
+    const Y = (v: number) => t + (h - t - b) * (1 - (v - lo) / (hi - lo || 1));
+    const ticks = [];
+    for (let v = lo; v <= hi + 1; v += step) ticks.push({ y: Y(v), label: money(v), zero: v === 0 && lo < 0 });
+    const line = past.map(p => `${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+    const proj = ahead.map(p => `${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+    const area = `M${X(past[0].t).toFixed(1)} ${h - b} L` + line.replaceAll(' ', ' L') + ` L${X(past[past.length - 1].t).toFixed(1)} ${h - b} Z`;
+    const months = [];
+    const d = new Date(t0); d.setDate(1);
+    const nowMonth = today.slice(0, 7);
+    for (let i = 0; i < 13; i++) {
+      const a = new Date(d.getFullYear(), d.getMonth() + i, 1), z = new Date(d.getFullYear(), d.getMonth() + i + 1, 1);
+      if (a.getTime() > t1) break;
+      const iso = `${a.getFullYear()}-${String(a.getMonth() + 1).padStart(2, '0')}`;
+      months.push({ x: (X(Math.max(a.getTime(), t0)) + X(Math.min(z.getTime(), t1))) / 2, label: a.toLocaleDateString('en-GB', { month: 'short' }), now: iso === nowMonth });
     }
-    real.push({ at: t(today), v: o.balance });
-    real = real.filter((p, i, a) => i === a.length - 1 || p.at < a[i + 1].at);
-    const proj = [{ at: t(today), v: o.balance }, ...(years ? o.projection.slice(-1) : o.projection).map(p => ({ at: t(p.date), v: p.balance }))];
-    const all = [...real, ...proj];
-    const x0 = Math.min(...all.map(p => p.at)), x1 = Math.max(...all.map(p => p.at), x0 + 1);
-    const { lo, hi } = this.range(all.map(p => p.v));
-    const X = (at: number) => +(60 + ((at - x0) / (x1 - x0)) * 920).toFixed(1);
-    const Y = (v: number) => +(10 + ((hi - v) / (hi - lo)) * 210).toFixed(1);
-    const pts = (ps: { at: number; v: number }[]) => ps.map(p => `${X(p.at)},${Y(p.v)}`).join(' ');
-    const zero = Y(0);
-    const line = pts(real);
-    const area = `${X(real[0].at)},${zero} ${line} ${X(real.at(-1)!.at)},${zero}`;
+    const end = ahead[ahead.length - 1];
+    return { w, h, l, t, b, ticks, line, proj, area, months, now: { x: X(Date.parse(today)), y: Y(f.balance) }, end: { x: X(end.t), y: Y(end.v), v: end.v } };
+  });
 
-    // the seasons along the bottom: a divider where each closed, its name in the middle
-    const closes = o.closes.map(x => ({ at: t(x.date), season: x.season })).filter(x => x.at > x0 && x.at < x1);
-    const seasons: { line: number | null; mid: number; label: string }[] = [];
-    let from = x0;
-    for (const cl of closes) {
-      seasons.push({ line: X(cl.at), mid: (X(from) + X(cl.at)) / 2, label: cl.season });
-      from = cl.at;
-    }
-    seasons.push({ line: null, mid: (X(from) + X(x1)) / 2, label: `${o.season}${proj.length > 1 ? ' · projected' : ''}` });
-    // every other season shaded, so a season reads as one stretch
-    const edges = [60, ...closes.map(cl => X(cl.at)), 980];
-    const bands = edges.slice(0, -1).map((x, i) => ({ x, w: edges[i + 1] - x })).filter((_, i) => i % 2 === 1);
-
-    const low = real.reduce((a, b) => (b.v < a.v ? b : a));
-    const end = proj.at(-1)!;
-    const marks = [
-      ...(low.v < 0 ? [{ x: X(low.at), y: Y(low.v), tone: 'red', big: false, label: `${this.eur(low.v)} lowest`, lx: X(low.at), ly: Math.min(240, Y(low.v) + 20), anchor: 'mid' }] : []),
-      { x: X(t(today)), y: Y(o.balance), tone: 'gold', big: true, label: `Now ${this.eur(o.balance)}`, lx: X(t(today)), ly: Math.max(14, Y(o.balance) - 12), anchor: 'mid' },
-      ...(proj.length > 1 ? [{ x: X(end.at), y: Y(end.v), tone: 'grey', big: false, label: this.eur(end.v), lx: X(end.at) - 4, ly: Math.max(14, Y(end.v) - 12), anchor: 'end' }] : []),
-    ];
-    const first = real[0];
-    const title = low.v < 0 && o.balance > 0
-      ? `From ${this.eur(low.v)} to ${this.eur(o.balance)}`
-      : `${this.eur(first.v)} to ${this.eur(o.balance)}${proj.length > 1 ? `, heading for ${this.eur(end.v)}` : ''}`;
+  /** The season's months: played ones stacked by source, the rest as outlines of what the club reckons. */
+  protected readonly monthChart = computed(() => {
+    const ms = this.outlook()?.months ?? [];
+    if (!ms.length) return null;
+    const ins = (m: FinanceMonth) => m.bySource || !m.played ? [m.gate, m.tv, m.commercial, m.prize, m.sales] : [m.in, 0, 0, 0, 0];
+    const outs = (m: FinanceMonth) => m.bySource || !m.played ? [m.wages, m.running, m.signings] : [m.out, 0, 0];
+    const top = Math.max(1, ...ms.map(m => Math.max(m.in, m.out)));
+    const { hi, step } = niceRange(0, top);
+    const w = 920, h = 470, l = 64, r = 16, t = 24, b = 58;
+    const cw = (w - l - r) / ms.length, bw = Math.min(56, cw * .56);
+    const zero = t + (h - t - b) / 2, sc = (h - t - b) / 2 / hi;
+    const ticks = [];
+    for (let v = -hi; v <= hi + 1; v += step) ticks.push({ y: zero - v * sc, label: v === 0 ? '0' : (v > 0 ? '+' : '−') + money(Math.abs(v)), zero: v === 0 });
+    const nowMonth = (this.state.info()?.date ?? '').slice(0, 7);
+    const cols = ms.map((m, i) => {
+      const cx = l + cw * i + cw / 2, x = cx - bw / 2;
+      let acc = 0;
+      const inSeg = ins(m).map((v, j) => ({ v, colour: m.bySource || !m.played ? IN[j].colour : '#3dd9c1' })).filter(s => s.v > 0)
+        .map(s => { const y = zero - (acc + s.v) * sc; acc += s.v; return { y, h: s.v * sc, colour: s.colour }; });
+      acc = 0;
+      const outSeg = outs(m).map((v, j) => ({ v, colour: m.bySource || !m.played ? OUT[j].colour : '#ff8c97' })).filter(s => s.v > 0)
+        .map(s => { const y = zero + acc * sc; acc += s.v; return { y, h: s.v * sc, colour: s.colour }; });
+      const net = m.in - m.out;
+      const label = new Date(m.month + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'short' });
+      return { cx, x, label, played: m.played, on: m.month === nowMonth, ins: inSeg, outs: outSeg, inY: zero - m.in * sc, inH: m.in * sc, outH: m.out * sc,
+        net, netY: zero - net * sc };
+    });
+    const firstFuture = cols.findIndex(c => !c.played);
+    const lastPlayed = firstFuture < 0 ? cols.length - 1 : firstFuture - 1;
+    const pts = (cs: typeof cols) => cs.map(c => `${c.cx.toFixed(1)},${c.netY.toFixed(1)}`).join(' ');
     return {
-      line, area, zero, bands, seasons, marks, title,
-      proj: proj.length > 1 ? pts(proj) : null,
-      ticks: this.ticks(lo, hi, Y),
-      aria: `Bank balance over time, now ${this.eur(o.balance)}, projected ${this.eur(end.v)} at the end of the season${low.v < 0 ? `, lowest ${this.eur(low.v)}` : ''}`,
+      w, h, l, t, b, cw, bw, zero, ticks, cols,
+      netPlayed: pts(cols.slice(0, lastPlayed + 1)), netFuture: pts(cols.slice(Math.max(0, lastPlayed))),
+      future: firstFuture < 0 ? null : { x: l + cw * firstFuture, w: cw * (cols.length - firstFuture) },
     };
   });
 
-  /** Each season's takings stacked above the line and its spending below, with its profit; the last six. */
-  protected readonly bars = computed(() => {
-    const list = this.books().slice(0, 6).reverse();
-    if (!list.length) return null;
-    const ins = list.map(b => this.IN.reduce((n, k) => n + Math.max(0, b.figures[k]), 0));
-    const outs = list.map(b => this.OUT.reduce((n, k) => n + Math.max(0, b.figures[k]), 0));
-    const { lo, hi } = this.range([...ins, ...outs.map(v => -v), ...list.map(b => b.figures.profit)]);
-    const Y = (v: number) => +(10 + ((hi - v) / (hi - lo)) * 210).toFixed(1);
-    const slot = 530 / list.length, w = Math.min(70, slot * 0.45);
-    const cols = list.map((b, i) => {
-      const rects: { y: number; h: number; colour: string; title: string }[] = [];
-      let up = 0, down = 0;
-      for (const k of this.IN) {
-        const v = Math.max(0, b.figures[k]);
-        if (!v) continue;
-        rects.push({ y: Y(up + v), h: Math.max(0.6, Y(up) - Y(up + v)), colour: this.colourOf(k), title: `${this.titleOf(k)} ${money(v)}` });
-        up += v;
-      }
-      for (const k of this.OUT) {
-        const v = Math.max(0, b.figures[k]);
-        if (!v) continue;
-        rects.push({ y: Y(down), h: Math.max(0.6, Y(down - v) - Y(down)), colour: this.colourOf(k), title: `${this.titleOf(k)} ${money(v)}` });
-        down -= v;
-      }
-      return { x: 60 + i * slot + (slot - w) / 2 - 20, rects, open: b.current, label: b.current ? `${b.figures.season} so far` : b.figures.season,
-               profit: b.figures.profit, profitY: Y(b.figures.profit), profitLabel: this.signed(b.figures.profit) };
-    });
-    return { cols, w, ticks: this.ticks(lo, hi, Y),
-             aria: list.map(b => `${b.figures.season}: in ${money(b.figures.income)}, out ${money(b.figures.costs)}, profit ${this.eur(b.figures.profit)}`).join('; ') };
+  protected readonly thisMonth = computed(() => {
+    const ms = this.outlook()?.months ?? [];
+    const now = (this.state.info()?.date ?? '').slice(0, 7);
+    return ms.find(m => m.month === now) ?? [...ms].reverse().find(m => m.played) ?? null;
   });
-
-  /** How the season being read got from its opening balance to its closing one, step by step. */
-  protected readonly waterfall = computed(() => {
-    const b = this.picked();
-    if (!b) return null;
-    const f = b.figures;
-    const start = f.balance - f.profit;
-    const steps: { label: string; v: number; abs?: boolean; key?: string }[] = [
-      { label: 'Start', v: start, abs: true },
-      { label: 'Gate', v: f.gate, key: 'gate' }, { label: 'TV, Europe', v: f.tv, key: 'tv' }, { label: 'Sponsors', v: f.commercial, key: 'commercial' },
-      { label: 'Prizes', v: f.prize, key: 'prize' }, { label: 'Sales', v: f.transfersIn, key: 'transfersIn' },
-      { label: 'Wages', v: -f.wages, key: 'wages' }, { label: 'Running', v: -f.running, key: 'running' }, { label: 'Signings', v: -f.transfersOut, key: 'transfersOut' },
-      { label: b.current ? 'Now' : 'End', v: f.balance, abs: true },
-    ];
-    let run = 0;
-    const spans = steps.map(st => {
-      const [a, z] = st.abs ? [0, st.v] : [run, run + st.v];
-      run = st.abs ? st.v : run + st.v;
-      return { ...st, a, z };
-    });
-    const { lo, hi } = this.range(spans.flatMap(s => [s.a, s.z]));
-    const Y = (v: number) => +(10 + ((hi - v) / (hi - lo)) * 220).toFixed(1);
-    const bars = spans.map((st, i) => {
-      const top = Y(Math.max(st.a, st.z)), h = Math.max(2, Y(Math.min(st.a, st.z)) - top);
-      const colour = st.abs ? (st.v < 0 ? '#FF5C6C' : '#F5B83D') : this.colourOf(st.key!);
-      const neg = st.abs ? st.v < 0 : st.v < 0;
-      return { x: 54 + i * 54, y: top, h, colour, label: st.label,
-               value: st.abs ? this.eur(st.v).replace('€', '') : this.signed(st.v).replace('€', ''),
-               vy: neg && !st.abs ? top + h + 14 : top - 6, text: neg ? '#FF8C97' : st.abs ? '#F5B83D' : '#E8ECF4' };
-    });
-    return { bars, ticks: this.ticks(lo, hi, Y), season: f.season, open: b.current,
-             title: `${this.eur(start)} at the start, ${this.eur(f.balance)} ${b.current ? 'now' : 'at the end'}`,
-             aria: `${f.season}: start ${this.eur(start)}, ` + spans.slice(1, -1).filter(s => s.v).map(s => `${s.label} ${this.signed(s.v)}`).join(', ') + `, end ${this.eur(f.balance)}` };
-  });
-
-  /** The figures behind the figures, for the season being read. */
-  protected facts(c: ClubView) {
-    const f = this.figures(c);
-    const b = this.picked();
-    const o = this.outlook();
-    const operating = f.income - f.transfersIn - f.wages - f.running;
-    const homes = b?.earned.reduce((n, e) => n + e.homeMatches, 0) ?? 0;
-    const tvShare = f.income > 0 ? Math.round((f.tv / f.income) * 100) : 0;
-    const weeks = o && o.weeklyCosts > 0 ? Math.floor(Math.max(0, c.finances.balance) / o.weeklyCosts) : null;
-    return [
-      { key: 'Result without transfers', note: 'what the club earns by itself', value: this.signed(operating), tone: operating >= 0 ? 'up' : 'down' },
-      { key: 'Transfer net', note: `sold ${money(f.transfersIn)}, bought ${money(f.transfersOut)}`, value: this.signed(f.transfersIn - f.transfersOut),
-        tone: f.transfersIn >= f.transfersOut ? 'up' : 'down' },
-      { key: 'Income from TV and Europe', note: tvShare >= 50 ? 'gone if the European nights stop' : '', value: `${tvShare}%`, tone: '' },
-      { key: 'Gate per home match', note: `${c.finances.stadium.toLocaleString('en-GB')} seats`, value: homes ? money(Math.round(f.gate / homes)) : money(c.finances.gateMatch), tone: '' },
-      { key: 'Wages a week', note: b?.current ? 'the bill now' : 'average over the season', value: money(b?.current ? c.finances.wageBill : Math.round(f.wages / 52)), tone: '' },
-      { key: 'Weeks the bank covers', note: 'wages and running, with nothing coming in', value: weeks === null ? '—' : `${weeks}`, tone: weeks !== null && weeks < 10 ? 'down' : '' },
-      { key: 'Squad value', note: `${c.squad} players`, value: money(c.finances.squadValue), tone: '' },
-    ];
+  protected monthWords(m: FinanceMonth) {
+    const parts = [['gate', m.gate], ['TV', m.tv], ['sponsors', m.commercial], ['prize money', m.prize], ['sales', m.sales]] as const;
+    return parts.filter(p => p[1] > 0).map(p => `${p[0]} ${money(p[1])}`).join(', ');
   }
 
-  /** Where the money came from and where it went, as shares, for the season being read. */
-  protected splits(c: ClubView) {
-    const f = this.figures(c);
-    const make = (keys: readonly string[]) => {
-      const rows = keys.map(k => ({ key: this.titleOf(k), value: Math.max(0, (f as unknown as Record<string, number>)[k]), colour: this.colourOf(k) }))
-        .filter(r => r.value > 0).sort((a, b) => b.value - a.value);
-      const total = Math.max(1, rows.reduce((n, r) => n + r.value, 0));
-      return rows.map(r => ({ ...r, share: r.value / total, pct: Math.round((r.value / total) * 100) }));
+  /** Where the season's money comes from and where it goes, as two rings. */
+  protected readonly donuts = computed(() => {
+    const ring = (title: string, word: string, parts: Part[]) => {
+      const total = parts.reduce((a, p) => a + p.value, 0);
+      const live = parts.filter(p => p.value > 0);
+      let a = -90;
+      const arcs = live.map(p => {
+        const share = p.value / Math.max(1, total), gap = live.length > 1 ? 2.2 : 0, sweep = Math.min(359.9, share * 360) - gap;
+        const r = 78, a0 = (a + gap / 2) * Math.PI / 180, a1 = (a + gap / 2 + sweep) * Math.PI / 180;
+        a += share * 360;
+        return { colour: p.colour, d: `M${(100 + r * Math.cos(a0)).toFixed(2)} ${(100 + r * Math.sin(a0)).toFixed(2)} A${r} ${r} 0 ${sweep > 180 ? 1 : 0} 1 ${(100 + r * Math.cos(a1)).toFixed(2)} ${(100 + r * Math.sin(a1)).toFixed(2)}` };
+      });
+      return { title, word, total, arcs, parts: parts.map(p => ({ ...p, pct: total > 0 ? Math.round((p.value / total) * 100) : 0 })) };
     };
-    return [{ title: 'Where the money comes from', rows: make(this.IN) }, { title: 'Where it goes', rows: make(this.OUT) }]
-      .filter(s => s.rows.length);
-  }
+    return [ring('Where it comes from', 'in so far', this.inParts().parts), ring('Where it goes', 'out so far', this.outParts().parts)];
+  });
 
-  protected earnedTotal(b: SeasonBooks) { return b.earned.reduce((n, e) => n + e.total, 0); }
-  protected earnedShare(b: SeasonBooks, e: SeasonBooks['earned'][number]) {
-    const top = Math.max(1, ...b.earned.map(x => x.total));
-    return Math.round((e.total / top) * 100);
+  /** The club's seasons side by side, the one under way as it stands. */
+  protected readonly seasonChart = computed(() => {
+    const bs = [...this.books()].sort((a, b) => a.year - b.year).slice(-6);
+    if (!bs.length) return null;
+    const w = 900, h = 500, l = 56, r = 20, t = 34, bb = 290, kt = 392, kb = 476;
+    const gw = (w - l - r) / bs.length, bw = Math.min(64, gw * .26);
+    const { hi, step } = niceRange(0, Math.max(1, ...bs.map(b => Math.max(b.figures.income, b.figures.costs))));
+    const Y = (v: number) => t + (bb - t) * (1 - v / hi);
+    const bals = bs.map(b => b.figures.balance);
+    const blo = Math.min(...bals), bhi = Math.max(...bals);
+    const YB = (v: number) => bhi === blo ? (kt + kb) / 2 : kb - (kb - kt) * ((v - blo) / (bhi - blo));
+    const ticks = [];
+    for (let v = 0; v <= hi + 1; v += step) ticks.push({ y: Y(v), label: money(v), zero: v === 0 });
+    const bar = (x: number, v: number) => {
+      const y = Y(v), rr = Math.min(7, (bb - y) / 2);
+      return `M${x} ${bb} V${y + rr} Q${x} ${y} ${x + rr} ${y} H${x + bw - rr} Q${x + bw} ${y} ${x + bw} ${y + rr} V${bb} Z`;
+    };
+    const cols = bs.map((b, i) => {
+      const cx = l + gw * i + gw / 2, ix = cx - bw - 3, ox = cx + 3;
+      return { cx, label: b.figures.season, now: b.current, income: b.figures.income, costs: b.figures.costs, profit: b.figures.profit,
+        balance: b.figures.balance, inPath: bar(ix, b.figures.income), outPath: bar(ox, b.figures.costs), inX: ix + bw / 2, outX: ox + bw / 2,
+        inY: Y(b.figures.income), outY: Y(b.figures.costs), balY: YB(b.figures.balance) };
+    });
+    const balLine = cols.map(c => `${c.cx.toFixed(1)},${c.balY.toFixed(1)}`).join(' ');
+    const balArea = `M${cols[0].cx} ${kb} ` + cols.map(c => `L${c.cx.toFixed(1)} ${c.balY.toFixed(1)}`).join(' ') + ` L${cols[cols.length - 1].cx} ${kb} Z`;
+    return { w, h, l, t, bb, kt, kb, gw, ticks, cols, balLine, balArea };
+  });
+
+  protected readonly mostFromSponsors = computed(() => (this.sponsors()?.deals ?? []).reduce((a, d) => a + d.mostPerYear, 0));
+  protected readonly sponsorShare = computed(() => {
+    const t = this.club()?.finances.income.total ?? 0;
+    return t > 0 ? Math.round(((this.sponsors()?.total ?? 0) / t) * 100) : 0;
+  });
+  protected readonly nextOut = computed(() => [...(this.sponsors()?.deals ?? [])].sort((a, b) => a.until.localeCompare(b.until))[0] ?? null);
+  protected bonusShare(d: { payable: number; mostPerYear: number }) {
+    return d.mostPerYear > 0 ? Math.round((d.payable / d.mostPerYear) * 100) : 0;
   }
-  protected kindColour(kind: string) { return kind === 'league' ? '#F5B83D' : kind === 'cup' ? '#3DD9C1' : '#5AA9FF'; }
 
   protected async load() {
-    const [club, history, sponsors, books, outlook] = await Promise.all([
-      this.api.club(), this.api.clubFinances(), this.api.sponsors(), this.api.clubFinanceSeasons(), this.api.financeOutlook().catch(() => null),
+    const [club, sponsors, books, outlook] = await Promise.all([
+      this.api.club(), this.api.sponsors(), this.api.clubFinanceSeasons(), this.api.financeOutlook().catch(() => null),
     ]);
     this.outlook.set(outlook);
     this.club.set(club);
-    this.history.set(history);
     this.books.set(books);
     this.sponsors.set(sponsors);
-    padFocus('.kpis [data-read]');
   }
 
-  /** Takes one of the proposals: the others go, and the club's commercial money moves at once. */
-  protected async take(id: number) {
+  /** A on an offer: signed after a yes, and the others go. */
+  protected async take(o: SponsorOffer) {
+    const yes = await confirm(this.dialog, {
+      title: `Sign ${o.sponsor}?`,
+      text: `${o.slotName}: ${money(o.annual)} a season for ${o.years} ${o.years === 1 ? 'season' : 'seasons'}. ${o.clause.replace(/\.?$/, '.')} The other offers go.`,
+      confirm: 'Sign',
+    });
+    if (!yes) return;
     await this.notify.guard(async () => {
-      const r = await this.api.acceptSponsor(id);
+      const r = await this.api.acceptSponsor(o.id);
       this.notify.info(r.message);
       await this.load();
     });
   }
+}
+
+/** A scale that ends on round numbers: from the lowest to the highest value, in four or five steps. */
+function niceRange(min: number, max: number) {
+  const span = Math.max(1, max - Math.min(0, min));
+  const raw = span / 4;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= raw) ?? raw;
+  const lo = Math.floor(Math.min(0, min) / step) * step;
+  const hi = Math.ceil(max / step) * step || step;
+  return { lo, hi, step };
 }

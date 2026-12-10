@@ -6,13 +6,11 @@ import { Fixture, ManagerView, TrophiesView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { padFocus, sectionStep } from '../shared/pad-list';
 
-/** The five steps a reputation climbs, and where each begins. */
-const STANDING = [
-  { name: 'Local', at: 0 }, { name: 'Regional', at: 20 }, { name: 'National', at: 40 },
-  { name: 'Continental', at: 65 }, { name: 'World class', at: 85 },
-];
-
-/** You: your record, the seasons behind you, the matches just gone, and ending the career. */
+/**
+ * You, as the football world sees you: no number, but what you are known for, where, and your
+ * record season by season against what was asked (docs/manager-market.md). Then the matches just
+ * gone, and ending the career.
+ */
 @Component({
   selector: 'fl-manager',
   imports: [MatButtonModule, RouterLink],
@@ -20,46 +18,76 @@ const STANDING = [
     @if (m(); as m) {
       <div class="screen no-tabs manager">
         <div class="scroll-all">
-          <!-- who you are, as the canvas lays the career out: you, your record, your cabinet -->
+          <!-- who you are, without a number: what you are known for, where, and the record behind it -->
+          <div class="cv-row">
+            <section tabindex="0" data-read class="panel who">
+              <div class="me">
+                <span class="plate">{{ initials(m.name) }}</span>
+                <div><h1>{{ m.name }}</h1>
+                  <small>{{ summaryLine(m) }}</small>
+                  <div class="chips"><span class="chip club">{{ m.managing ? m.club : 'Between jobs' }}</span></div>
+                </div>
+              </div>
+              <span class="label">What you are known for</span>
+              @for (l of m.labels ?? []; track l.key) {
+                <div class="lab" [class.fade]="l.fading">
+                  <b><i class="dot" [class]="l.tone"></i>{{ l.title }}</b>
+                  <small>{{ l.why }}</small>
+                </div>
+              } @empty {
+                <p class="muted">Nothing yet. A season or two and the game will have a word for you.</p>
+              }
+              <span class="label">Where you are known</span>
+              <div>
+                @for (k of m.known ?? []; track k.nationId) {
+                  <div class="kn" [class.rest]="k.continent">
+                    <b>{{ k.country }}</b>
+                    <span class="lvl"><small>{{ k.words }}</small><span class="lv">@for (i of [1, 2, 3, 4]; track i) {<i [class.on]="i <= k.level"></i>}</span></span>
+                    <small class="w">{{ k.why }}</small>
+                  </div>
+                } @empty {
+                  <p class="muted">Nobody yet. Your first season will change that.</p>
+                }
+              </div>
+            </section>
+
+            <section tabindex="0" data-read class="panel record">
+              <div class="rec-head"><h2 class="title">Your record</h2><small class="muted">What every board reads before it calls</small></div>
+              <div class="sum">
+                <div><small>Titles</small><b>{{ totals(m).titles }}</b></div>
+                <div><small>Cups</small><b>{{ totals(m).cups }}</b></div>
+                <div><small>Promotions</small><b>{{ totals(m).promotions }}</b></div>
+                <div><small>Did what was asked</small><b>{{ totals(m).met }} of {{ totals(m).asked }}</b></div>
+                <div><small>Sacked</small><b [class.bad]="totals(m).sacked > 0">{{ totals(m).sacked }}</b></div>
+              </div>
+              <div class="cv h"><span>Season</span><span>Job</span><span>Asked</span><span>Finished</span><span>Beyond the league</span><span>What a board reads</span></div>
+              <div class="cv-list">
+                @for (r of m.record ?? []; track $index) {
+                  <div class="cv" tabindex="0" data-read [class.nt]="r.kind === 'nation'">
+                    <span class="y">{{ r.season }}</span>
+                    <span class="c"><b>{{ r.job }}</b><small>{{ r.league }}</small></span>
+                    <span>{{ r.asked }}</span>
+                    <span class="f">{{ r.finished }}</span>
+                    <span class="x">{{ r.beyond }}</span>
+                    <span><span class="pill" [class]="r.tone">{{ r.verdict }}</span></span>
+                  </div>
+                } @empty {
+                  <p class="muted">No seasons yet. Your record starts when your first season is written up.</p>
+                }
+              </div>
+              <div class="say">
+                <b>The last twelve months:</b>
+                {{ (m.lately ?? []).length ? (m.lately ?? []).join(' ') : 'Nothing has changed in how the game sees you.' }}
+                @if (m.watching > 0) {
+                  <a routerLink="/jobs/watching">{{ m.watching === 1 ? 'One club is' : m.watching + ' clubs are' }} keeping an eye on you →</a>
+                } @else {
+                  <a routerLink="/jobs/watching">Who is watching you →</a>
+                }
+              </div>
+            </section>
+          </div>
+
           <div class="mgr-row">
-            <div class="mgr-col">
-              <section tabindex="0" data-read class="panel profile">
-                <div class="ring" role="img" [attr.aria-label]="'Reputation ' + m.reputation + ' of 100'"
-                     [style.background]="'conic-gradient(var(--accent) 0 ' + m.reputation + '%, rgba(255,255,255,.07) ' + m.reputation + '%)'">
-                  <span class="plate">{{ initials(m.name) }}</span>
-                </div>
-                <span class="rank-badge">{{ rank() }}</span>
-                <h1>{{ m.name }}</h1>
-                <p class="under">{{ nation() ? nation() + ' · ' : '' }}career started {{ day(m.startedAt) }}</p>
-                <div class="chips">
-                  <span class="chip club">{{ m.club }}</span>
-                  @if (!m.managing) { <span class="chip">Between jobs</span> }
-                </div>
-                <div class="three">
-                  <div class="tile"><span class="label">Reputation</span><b class="n accent">{{ m.reputation }}</b></div>
-                  <div class="tile"><span class="label">Clubs up to</span><b class="n">{{ m.ceiling }}</b></div>
-                  <div class="tile"><span class="label">Yours is</span><b class="n info">{{ m.managing ? m.standing : '—' }}</b></div>
-                </div>
-              </section>
-
-              <section tabindex="0" data-read class="panel grow">
-                <span class="label">What your reputation is made of</span>
-                <div class="moves">
-                  @for (r of (m.history ?? []).slice(0, 8); track r.day + r.reason) {
-                    <div class="move">
-                      <div class="line"><span class="muted">{{ r.reason }}</span>
-                        <span class="n" [style.color]="r.delta >= 0 ? '#6FE6D3' : '#FF8C97'">{{ r.delta > 0 ? '+' : '' }}{{ r.delta }}</span></div>
-                      <div class="bar"><i [style.width.%]="r.after" [style.background]="r.delta >= 0 ? '#3DD9C1' : '#FF8C97'"></i></div>
-                      <small>{{ r.detail }}</small>
-                    </div>
-                  }
-                  @if ((m.history ?? []).length === 0) {
-                    <p class="muted">Nothing has moved it yet. It moves when your first season is written up.</p>
-                  }
-                </div>
-              </section>
-            </div>
-
             <div class="mgr-col">
               <section tabindex="0" data-read class="panel">
                 <span class="label">Career record</span>
@@ -82,7 +110,9 @@ const STANDING = [
                   <span>{{ share(m.lost, m.played) }}% lost</span>
                 </div>
               </section>
+            </div>
 
+            <div class="mgr-col">
               <section tabindex="0" data-read class="panel grow">
                 <span class="label">Career path</span>
                 <div class="path">
@@ -106,7 +136,7 @@ const STANDING = [
               <section tabindex="0" data-read class="panel">
                 <div class="cab-head"><span class="label">Trophy cabinet</span><a routerLink="/manager/trophies">All trophies →</a></div>
                 <div class="cabinet">
-                  @for (t of cabinet(m); track t.key) {
+                  @for (t of cabinet(m); track t.key + t.year) {
                     <div class="trophy" [class.won]="t.won">
                       <svg viewBox="0 0 34 40" aria-hidden="true">
                         <path d="M8 3h18v9c0 6-4 11-9 11S8 18 8 12z" [attr.fill]="t.colour" />
@@ -118,34 +148,6 @@ const STANDING = [
                       <div class="year">{{ t.year }}</div>
                     </div>
                   }
-                </div>
-              </section>
-
-              <section tabindex="0" data-read class="panel">
-                <span class="label">Your job{{ m.managing ? ' · ' + m.club : '' }}</span>
-                <div class="two-tiles">
-                  <div class="tile"><span class="label">In the job since</span><b class="n">{{ m.managing ? dayMonth(m.since) : '—' }}</b></div>
-                  <div class="tile"><span class="label">Board</span><b class="n accent">{{ state.info()?.confidence ?? 0 }}%</b></div>
-                </div>
-                <p class="muted">{{ m.managing
-                  ? 'Your club stands at ' + m.standing + ' of 100; clubs up to ' + m.ceiling + ' will look at you.'
-                  : 'Nobody has you under contract. Apply from the Jobs screen.' }}</p>
-              </section>
-
-              <section tabindex="0" data-read class="panel grow">
-                <span class="label">Seasons behind you</span>
-                <div class="seasons">
-                  <!-- newest on top, as the server sends them -->
-                  @for (s of m.seasons; track s.season + s.club) {
-                    <!-- a season you left before its end: where the club stood the day you went -->
-                    <div class="season-row" [class.left]="s.left" [title]="s.left ? 'Where they stood when you left, after ' + s.played + ' matches' : ''">
-                      <span class="n yr">{{ s.season }}</span>
-                      <span class="club">{{ s.club }}<small>{{ s.competition }}@if (s.left) { · {{ s.why }} {{ dayMonth(s.left) }}, after {{ s.played }} matches }</small></span>
-                      <span class="n fin" [class.good]="!s.left && s.position <= 3">{{ ordinal(s.position) }}</span>
-                      <span class="n pts">{{ s.points }}</span>
-                    </div>
-                  }
-                  @if (m.seasons.length === 0) { <p class="muted">No finished seasons yet.</p> }
                 </div>
               </section>
             </div>
@@ -213,26 +215,65 @@ const STANDING = [
     .mgr-row .n.good { color: #6fe6d3; } .mgr-row .n.bad { color: var(--pink); }
     .mgr-row .n.accent { color: var(--accent); } .mgr-row .n.info { color: #8cc4ff; }
 
-    .profile { align-items: center; text-align: center;
-      background: radial-gradient(400px 220px at 50% 0%, rgba(245, 184, 61, .16), transparent 70%), var(--card-face); }
-    .profile .ring { width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; }
-    .profile .plate { width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
-      background: linear-gradient(160deg, #2a3346, #161d2c); font: 700 38px var(--heading); color: #f2e6d6; }
-    .profile .rank-badge { margin-top: -14px; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 8px;
-      background: var(--accent); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .06em; }
-    .profile h1 { font-size: 32px; margin-top: 10px; }
-    .profile .under { margin: 6px 0 0; font-size: 13px; color: var(--faint); }
-    .profile .chips { display: flex; gap: 8px; }
-    .profile .chip { font-size: 12px; padding: 5px 10px; border-radius: 8px; background: var(--fill); border: 0; }
-    .profile .chip.club { background: rgba(196, 140, 98, .18); color: #e3b48c; }
-    .profile .three { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .profile .three b { font-size: 20px; }
-
-    .moves { display: flex; flex-direction: column; gap: 11px; overflow-y: auto; min-height: 0; }
-    .move .line { display: flex; justify-content: space-between; font-size: 13px; }
-    .move .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); margin-top: 5px; overflow: hidden; }
-    .move .bar i { display: block; height: 100%; border-radius: 3px; }
-    .move small { display: block; margin-top: 4px; font-size: 11px; color: var(--faint); }
+    /* ------------------------------------------- you, as board 43 lays it out */
+    .cv-row { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+    .who, .record { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .who .me { display: flex; align-items: center; gap: 14px; }
+    .who .plate { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      background: linear-gradient(160deg, #2a3346, #161d2c); font: 700 20px var(--heading); color: #f2e6d6; }
+    .who h1 { font-size: 25px; margin: 0; }
+    .who .me small { color: var(--faint); font-size: 12.5px; }
+    .who .chips { display: flex; gap: 8px; margin-top: 6px; }
+    .who .chip { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--fill); }
+    .who .chip.club { background: rgba(196, 140, 98, .18); color: #e3b48c; }
+    .who .label { margin-top: 6px; }
+    .lab { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 12px; background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line); }
+    .lab b { font: 700 15px var(--heading); display: flex; align-items: center; gap: 8px; }
+    .lab small { color: var(--faint); font-size: 12.5px; line-height: 1.35; }
+    .lab.fade { opacity: .62; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+    .dot.good { background: var(--good); } .dot.bad { background: var(--loss); } .dot.even { background: #8cc4ff; }
+    .kn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; font-size: 13px;
+      padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .kn b { font: 700 14.5px var(--heading); }
+    .kn.rest b { color: var(--muted); }
+    .kn small { color: var(--faint); font-size: 12px; }
+    .kn .w { grid-column: 1 / -1; }
+    .kn .lvl { display: flex; align-items: center; gap: 8px; }
+    .kn .lvl small { color: var(--muted); }
+    .lv { display: inline-flex; gap: 3px; }
+    .lv i { width: 16px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); }
+    .lv i.on { background: #8cc4ff; }
+    .rec-head { display: flex; align-items: baseline; gap: 12px; }
+    .rec-head small { margin-left: auto; }
+    .sum { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .sum > div { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .sum small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+    .sum b { display: block; margin-top: 3px; font: 700 22px var(--heading); }
+    .sum b.bad { color: var(--loss); }
+    .cv-list { display: flex; flex-direction: column; gap: 6px; }
+    .cv { display: grid; grid-template-columns: 70px minmax(0, 1.2fr) 80px 92px minmax(0, 1.6fr) 120px; gap: 12px; align-items: center;
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .2); font-size: 13.5px; }
+    .cv.h { background: none; border-color: transparent; padding: 0 14px; font: 600 10.5px var(--body-font); letter-spacing: .12em;
+      text-transform: uppercase; color: var(--faint); }
+    .cv:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .09); }
+    .cv .y { font: 700 14px var(--heading); color: var(--muted); }
+    .cv .c b { display: block; font: 700 15px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cv .c small { color: var(--faint); font-size: 12px; }
+    .cv .f { font: 800 16px var(--heading); }
+    .cv .x { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+    .cv.nt { background: rgba(155, 123, 255, .06); }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, .06); color: var(--muted); }
+    .pill.good { background: rgba(61, 217, 193, .14); color: #6fe6d3; }
+    .pill.bad { background: rgba(255, 140, 151, .14); color: #ff8c97; }
+    .pill.even { background: rgba(140, 196, 255, .12); color: #8cc4ff; }
+    .say { margin-top: auto; padding: 12px 14px; border-radius: 12px; background: rgba(90, 169, 255, .07);
+      border: 1px solid rgba(90, 169, 255, .25); font-size: 14px; line-height: 1.45; color: var(--muted); }
+    .say b { color: var(--text); }
+    .say a { display: block; margin-top: 6px; color: var(--accent); text-decoration: none; font-size: 13px; }
+    @media (max-width: 1250px) { .cv-row { grid-template-columns: minmax(0, 1fr); } }
 
     .six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
     .six b { font-size: 26px; }
@@ -259,17 +300,6 @@ const STANDING = [
     .trophy .name { font-size: 12px; font-weight: 600; margin-top: 6px; }
     .trophy .year { font-size: 10px; color: var(--faint); margin-top: 2px; }
 
-    .two-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .two-tiles b { font-size: 20px; }
-    .seasons { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; }
-    .season-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 44px 40px; gap: 10px; align-items: center; font-size: 13px; }
-    .season-row .yr { color: var(--faint); font-size: 13px; }
-    .season-row .club small { display: block; font-size: 11px; color: var(--faint); }
-    .season-row .fin { text-align: right; }
-    .season-row .fin.good { color: #6fe6d3; }
-    .season-row .pts { text-align: right; color: var(--muted); }
-    .season-row.left .fin, .season-row.left .pts { color: var(--faint); font-style: italic; }
-
     @media (max-width: 1500px) { .mgr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
     .manager { min-height: 0; }
 
@@ -281,16 +311,6 @@ const STANDING = [
     .hero .eyebrow { display: block; font: 600 9.5px var(--body-font); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
     .hero h1 { margin: 3px 0 0; font: 700 42px/1 var(--heading); }
     .hero p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
-
-    .standing .steps { display: flex; gap: 3px; }
-    .standing .steps i { flex: 1; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, .1); }
-    .standing .steps i.on { background: var(--step, var(--accent)); }
-    .standing .names { display: flex; gap: 3px; margin-top: 4px; }
-    .standing .names span { flex: 1; font: 600 8.5px var(--body-font); text-transform: uppercase; letter-spacing: .06em;
-      color: var(--faint); text-align: center; }
-    .standing .names span.on { color: var(--accent); }
-    .standing b { display: block; margin-top: 8px; font: 700 26px var(--heading); color: var(--accent); text-align: right; }
-    .standing small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); text-align: right; }
 
     .tile-strip b.win { color: var(--win); }
     .tile-strip b.loss { color: var(--loss); }
@@ -317,16 +337,6 @@ const STANDING = [
     .diary .entry em { font-family: var(--serif); font-size: 13px; color: var(--paper-muted); }
     .diary .quiet { color: var(--paper-muted); font-style: italic; }
 
-    .reputation .lead { margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; }
-    .reputation .move { display: grid; grid-template-columns: 46px minmax(0, 1fr) 42px; gap: 12px; align-items: baseline;
-      padding: 9px 0; border-top: 1px solid var(--line); }
-    .reputation .delta { font: 700 20px var(--heading); color: var(--muted); text-align: right; }
-    .reputation .delta.up { color: var(--good); }
-    .reputation .delta.down { color: var(--loss); }
-    .reputation .move b { display: block; font-size: 13px; }
-    .reputation .move em { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); font-style: normal; line-height: 1.45; }
-    .reputation .after { font: 600 12px var(--body-font); color: var(--faint); text-align: right; }
-
     .good { color: var(--good); }
     .end .actions { margin-top: 10px; }
 
@@ -335,15 +345,15 @@ const STANDING = [
 })
 export class ManagerPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = '✥ Panels · LT / RT Sections · Y All trophies';
+  protected override readonly hints = '✥ Panels · LT / RT Sections · Y Who is watching you';
   protected override readonly hasSecondary = true;
 
-  /** Y: the whole trophy cabinet, season by season. */
+  /** Y: the clubs keeping an eye on you. */
   protected override secondary() {
-    void this.router.navigate(['/manager/trophies']);
+    void this.router.navigate(['/jobs/watching']);
   }
 
-  /** LT / RT: the profile, the record, the path, the cabinet, the job, the seasons behind you. */
+  /** LT / RT: who you are, your record, the career in figures, the path, the cabinet. */
   protected override tabStep(step: number) {
     return sectionStep('.manager section.panel', step);
   }
@@ -401,15 +411,8 @@ export class ManagerPage extends CareerPage {
   protected readonly day = day;
   protected readonly ordinal = ordinal;
   protected readonly score = score;
-  protected readonly standing = STANDING;
   protected readonly season = computed(() => this.state.info()?.season ?? '');
   protected readonly nation = computed(() => this.state.info()?.nation ?? '');
-
-  /** Which of the five steps a reputation has reached. */
-  protected readonly rank = computed(() => {
-    const r = this.m()?.reputation ?? 0;
-    return [...STANDING].reverse().find(s => r >= s.at)?.name ?? STANDING[0].name;
-  });
 
   /** The last few matches, newest first: what the diary is a diary of. */
   protected readonly recent = computed(() =>
@@ -424,8 +427,29 @@ export class ManagerPage extends CareerPage {
     return outcome(f, this.state.info()?.clubId ?? null);
   }
 
-  protected stepColour(at: number): string {
-    return at >= 85 ? 'var(--purple)' : at >= 65 ? 'var(--info)' : at >= 40 ? 'var(--accent)' : at >= 20 ? 'var(--warning)' : 'var(--loss)';
+  /** "5 seasons · 2 clubs · 1 country": the career in a line. */
+  protected summaryLine(m: ManagerView): string {
+    const spells = m.spells ?? [];
+    const clubs = new Set(spells.filter(s => s.kind === 'club').map(s => s.club)).size;
+    const countries = new Set(spells.filter(s => s.kind === 'nation').map(s => s.club)).size;
+    const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+    return [n(m.seasons.length, 'season', 'seasons'), n(clubs, 'club', 'clubs'), countries ? n(countries, 'country', 'countries') : '']
+      .filter(Boolean).join(' · ');
+  }
+
+  /** The figures over the record: titles, cups, promotions, asks met, sackings. */
+  protected totals(m: ManagerView) {
+    const rows = (m.record ?? []).filter(r => r.tone !== 'now');
+    const clubs = rows.filter(r => r.kind === 'club');
+    const asked = clubs.filter(r => r.asked !== '—' && r.verdict !== 'Left mid-season');
+    return {
+      titles: clubs.filter(r => r.finished === '1st' && r.verdict !== 'Left mid-season').length,
+      cups: rows.reduce((n, r) => n + (r.beyond.match(/(^|· )Won the /g)?.length ?? 0), 0),
+      promotions: clubs.filter(r => r.verdict === 'Went up').length,
+      met: asked.filter(r => r.tone === 'good').length,
+      asked: asked.length,
+      sacked: rows.filter(r => r.verdict === 'Sacked').length,
+    };
   }
 
   protected initials(name: string): string {

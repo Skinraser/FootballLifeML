@@ -38,9 +38,11 @@ public sealed partial class CareerGame
     /// <param name="Word">What the staff would say about how well you know him.</param>
     /// <param name="Potential">What your staff think he could become, read through how well you know him.</param>
     /// <param name="Value">What a club of his level and age is worth, as the market reckons it.</param>
+    /// <param name="ContractEnds">When his contract runs out (ISO date); null for a free agent or a man without one written down.</param>
+    /// <param name="TripDays">How long your first free scout would be away watching him; 0 when none is free.</param>
     public sealed record ReportView(long PlayerId, string Player, string Position, int Age, string? Club,
                                     string Level, int Known, string Word, string Seen,
-                                    string Potential = "", long Value = 0);
+                                    string Potential = "", long Value = 0, string? ContractEnds = null, int TripDays = 0);
 
     public sealed record ScoutingView(IReadOnlyList<ScoutView> Scouts, IReadOnlyList<ReportView> Reports,
                                       int Watching, int Known);
@@ -184,10 +186,14 @@ public sealed partial class CareerGame
         var out_ = _conn.Rows<(long Id, long Staff, string Kind, long? Player, long? Competition, string Until)>(
                 "SELECT id, staff_id, kind, player_id, competition_id, until FROM career_scouting WHERE status = 'out'")
             .ToDictionary(r => r.Staff);
-        var scouts = _conn.Rows<(long Id, string Name, long Quality, long Wage, long Born, long? Nation)>("""
+        var staff = _conn.Rows<(long Id, string Name, long Quality, long Wage, long Born, long? Nation)>("""
                 SELECT id, name, quality, wage, born, nation_id FROM staff
                 WHERE club_id = @club AND role = @role ORDER BY quality DESC
-                """, new { club, role = StaffRole.Scout })
+                """, new { club, role = StaffRole.Scout }).ToList();
+        // the man "watch him again" sends: the first at home, in the order the screen lists them
+        var firstFree = staff.Where(s => !out_.ContainsKey(s.Id)).Select(s => (long?)s.Id).FirstOrDefault();
+        var freeNation = staff.FirstOrDefault(s => s.Id == firstFree).Nation;
+        var scouts = staff
             .Select(s =>
             {
                 out_.TryGetValue(s.Id, out var job);
@@ -201,8 +207,9 @@ public sealed partial class CareerGame
             .ToList();
 
         var reports = _conn.Rows<(long Player, string Name, long Position, string BirthDate, long Level, string? Club,
-                                  long? ClubId, long Known, string Seen)>("""
-                SELECT k.player_id, p.name, p.registered_position, p.birth_date, p.level, cl.name, cl.id, k.known, k.seen
+                                  long? ClubId, long Known, string Seen, long? Nation, string? Ends)>("""
+                SELECT k.player_id, p.name, p.registered_position, p.birth_date, p.level, cl.name, cl.id, k.known, k.seen,
+                       p.nation_id, (SELECT max(ct.ends) FROM contract ct WHERE ct.player_id = p.id)
                 FROM career_knowledge k JOIN player p ON p.id = k.player_id
                 LEFT JOIN club cl ON cl.id = p.club_id
                 ORDER BY k.seen DESC, p.level DESC LIMIT 120
@@ -217,7 +224,9 @@ public sealed partial class CareerGame
                 return new ReportView(r.Player, r.Name, Positions.Names[(int)r.Position],
                     age, r.Club,
                     ReadLevel((int)r.Level, r.Player, known), known, Scouting.Word(known), r.Seen,
-                    ReadLevel(potential, r.Player, known), Economy.Value((int)r.Level, age, potential));
+                    ReadLevel(potential, r.Player, known), Economy.Value((int)r.Level, age, potential),
+                    r.ClubId == null ? null : r.Ends,
+                    firstFree == null ? 0 : Scouting.Days(onePlayer: true, HomeFor(freeNation, r.Nation)));
             })
             .ToList();
         return new ScoutingView(scouts, reports, out_.Count, Watched().Count);

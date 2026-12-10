@@ -533,6 +533,7 @@ public sealed partial class CareerGame
 
     /// <summary>"Win the Ukrainian Super Cup" → "win the Ukrainian Super Cup": only the opening capital goes.</summary>
     static string LowerFirst(string s) => s.Length == 0 ? s : char.ToLowerInvariant(s[0]) + s[1..];
+    static string UpperFirst(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
     /// <summary>The same for a European campaign, over the stages its file names.</summary>
     internal (long? Reached, string What) ContinentalReached(int season, string key, long club)
@@ -615,7 +616,7 @@ public sealed partial class CareerGame
             if (!StillInContinental((int)early.Season, early.Competition, club)) continue;
             _conn.Execute("UPDATE career_objective SET outcome = NULL, result = NULL, result_text = NULL, closed_on = NULL WHERE id = @id",
                 new { id = early.Id });
-            _conn.Execute("UPDATE career SET board_confidence = max(0, min(100, board_confidence + 2)) WHERE id = 1");
+            BoardBy(day, 2, $"The {early.Name} run is still going", "judged too early; the board will judge it when the run ends");
         }
         var open = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
@@ -633,8 +634,7 @@ public sealed partial class CareerGame
                 UPDATE career_objective SET outcome = @outcome, result = @reached, result_text = @what, closed_on = @day WHERE id = @id
                 """, new { id = o.Id, outcome = met ? ObjectiveOutcomes.Met : ObjectiveOutcomes.Missed, reached, what, day = Iso(day) });
             // the same weight the season's write-up gives each objective beyond the league
-            _conn.Execute("UPDATE career SET board_confidence = max(0, min(100, board_confidence + @by)) WHERE id = 1",
-                new { by = met ? 2 : -2 });
+            BoardBy(day, met ? 2 : -2, $"{o.Text}: {(met ? "met" : "missed")}", $"{o.Name}: you {what}");
             Send(day, "board", $"The board on the {o.Name}",
                 $"{o.Text}: {(met ? "met" : "missed")} — you {what}. "
                 + (met ? "The board is pleased with the run." : "The board had hoped for more from the run."),

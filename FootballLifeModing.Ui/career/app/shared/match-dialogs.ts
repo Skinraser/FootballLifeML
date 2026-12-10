@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { INSTRUCTION_CHOICES, InstructionKey, Instructions, LivePlayer } from '../core/models';
 import { PadDialog } from './pad-dialog';
@@ -19,15 +19,15 @@ export interface TalkData { fixtureId: number; opponent: string }
   imports: [MatDialogModule, TeamTalk],
   template: `
     <div class="pop">
-      <div>
-        <span class="k">Match day</span>
-        <h2>A word before kick-off</h2>
-        <p class="sub">To the eleven and the bench, the men who are actually there. It is said once.</p>
-      </div>
       <fl-team-talk [fixtureId]="d.fixtureId" [wide]="true" />
       <div class="buttons">
-        <span class="muted">◀ ▶ choose · A say it</span>
-        <button class="btn" type="button" (click)="ref.close()"><kbd>B</kbd>Close</button>
+        <span class="muted">◀ ▶ choose</span>
+        @if (talk()?.said()) {
+          <button class="btn primary" type="button" (click)="ref.close()"><kbd>B</kbd>Close</button>
+        } @else {
+          <button class="btn" type="button" (click)="ref.close()"><kbd>B</kbd>Not now</button>
+          <button class="btn primary" type="button" (click)="main()"><kbd>A</kbd>Say it</button>
+        }
       </div>
     </div>
   `,
@@ -37,6 +37,7 @@ export class TalkDialog extends PadDialog {
   protected readonly d = inject<TalkData>(MAT_DIALOG_DATA);
   protected readonly ref = inject(MatDialogRef<TalkDialog>);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly talk = viewChild(TeamTalk);
 
   constructor() {
     super();
@@ -44,8 +45,9 @@ export class TalkDialog extends PadDialog {
     padFocus('.tone:not(:disabled)', { root: this.host.nativeElement, take: true });
   }
 
-  protected padHints() { return '◀ ▶ Choose · A Say it · B Close'; }
-  protected main() { this.ref.close(); }
+  protected padHints() { return '◀ ▶ Choose · A Say it · B Not now'; }
+  /** X, or the Say it button: the talk the focus is on (A on a card says that card). */
+  protected main() { this.talk()?.sayFocused(); }
 }
 
 // ------------------------------------------------------------------------------- the score

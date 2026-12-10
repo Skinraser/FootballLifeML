@@ -6,7 +6,8 @@ import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { confirm } from '../shared/dialogs';
+import { firstValue, openCareerDialog } from '../shared/dialogs';
+import { RunToData, RunToDialog } from '../shared/run-to-dialog';
 import { padFocus } from '../shared/pad-list';
 
 interface KeyDate {
@@ -82,19 +83,21 @@ function windowsAround(year: number) {
   selector: 'fl-calendar',
   imports: [MatButtonModule, Crest],
   template: `
+    <div class="calendar-page">
+    <!-- the months are the screen's tabs (LT / RT): the one before, this one, the one after -->
+    <div class="cal-top">
+      <div class="tab-bar">
+        <span class="pad-btn wide">LT</span>
+        @if (canStep(-1)) { <button class="tab" tabindex="-1" (click)="step(-1)">{{ monthLabel(-1) }}</button> }
+        <button class="tab active" tabindex="-1">{{ monthName() }}</button>
+        @if (canStep(1)) { <button class="tab" tabindex="-1" (click)="step(1)">{{ monthLabel(1) }}</button> }
+        <span class="pad-btn wide">RT</span>
+      </div>
+      <span class="spacer"></span>
+      <span class="muted summary">{{ summary() }} · {{ windowState() }}</span>
+    </div>
     <div class="calendar-screen">
       <section class="panel month">
-        <div class="month-head">
-          <button class="ib" tabindex="-1" (click)="step(-1)" [disabled]="!canStep(-1)" aria-label="Previous month">‹</button>
-          <h1 class="month-name">{{ monthName() }}</h1>
-          <button class="ib" tabindex="-1" (click)="step(1)" [disabled]="!canStep(1)" aria-label="Next month">›</button>
-          <button class="today-btn" tabindex="-1" (click)="goToday()">Today (Y)</button>
-          <span class="spacer"></span>
-          <span class="muted summary">{{ summary() }}</span>
-          @for (l of legend; track l.k) {
-            <span class="leg"><i [style.background]="l.c"></i>{{ l.k }}</span>
-          }
-        </div>
         <div class="weekdays">@for (w of weekdays; track w) { <span>{{ w }}</span> }</div>
         <div class="grid">
           @for (c of cells(); track c.iso) {
@@ -105,19 +108,12 @@ function windowsAround(year: number) {
               <span class="day-top">
                 <span class="num">{{ c.day }}</span>
                 @if (c.today) { <span class="today-chip">TODAY</span> }
-                @else if (c.messages) { <span class="dot">{{ c.messages }}</span> }
               </span>
               @for (m of c.matches; track m.id) {
                 <span class="ev" [class]="'ev ' + (outcome(m) || 'next') + (national(m) ? ' nat' : '')" [style.--comp]="compColour(m)" [title]="title(m)">
-                  <span class="comp">
-                    <fl-crest class="cbadge" [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" />
-                    <span class="cn">{{ m.competition ?? 'League' }}</span>
-                  </span>
-                  <span class="vs">
-                    <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
-                    <span class="t">{{ opponent(m) }}</span>
-                    <span class="s">{{ m.homeGoals === null ? (home(m) ? 'H' : 'A') : yourScore(m) }}</span>
-                  </span>
+                  <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
+                  <span class="t">{{ opponent(m) }}</span>
+                  <span class="s">{{ m.homeGoals === null ? (home(m) ? 'H' : 'A') : yourScore(m) }}</span>
                 </span>
               }
               @for (k of c.keys; track k.label) {
@@ -126,8 +122,14 @@ function windowsAround(year: number) {
                   <span class="kl">{{ k.label }}</span>
                 </span>
               }
-              @if (!c.matches.length && !c.keys.length && c.league) { <span class="league">{{ c.league }} matches</span> }
+              @if (!c.matches.length && !c.keys.length && c.league) { <span class="league">League matches · {{ c.league }}</span> }
+              @if (c.messages) { <span class="msgs">● {{ c.messages }} message{{ c.messages === 1 ? '' : 's' }}</span> }
             </button>
+          }
+        </div>
+        <div class="legend">
+          @for (l of legend; track l.k) {
+            <span class="leg"><i [style.background]="l.c"></i>{{ l.k }}</span>
           }
         </div>
       </section>
@@ -136,15 +138,6 @@ function windowsAround(year: number) {
         <section class="panel sel">
           @if (detail(); as d) {
             <div class="k gold">{{ d.weekday }}, {{ d.label }}</div>
-
-            @if (canRunTo(d.cell.iso)) {
-              <div class="run-to">
-                <button matButton="filled" [disabled]="state.busy()" (click)="runTo(d.cell.iso)">
-                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day (X)' }}
-                </button>
-                <span class="muted small">Your matches before it are played for you; it stops on this day, with your match on it left to play. It stops early for anything that needs you.</span>
-              </div>
-            }
 
             @for (m of d.cell.matches; track m.id) {
               <div class="box event" [style.--rule]="compColour(m)">
@@ -157,7 +150,7 @@ function windowsAround(year: number) {
                   </div>
                   <div class="title">{{ m.home }} {{ m.homeGoals === null ? 'v' : score(m) }} {{ m.away }}</div>
                   <div class="sub">{{ where(m) }}@if (m.playedBy) { <span> · {{ m.playedBy === 'sim' ? 'simulated' : 'played in FL26' }}</span> }</div>
-                  @if (m.id > 0) {
+                  @if (m.id > 0 && d.cell.matches.length > 1) {
                     <button matButton (click)="openMatch(m)">{{ m.homeGoals === null ? 'Go to the match' : 'Match report' }}</button>
                   }
                 </div>
@@ -192,6 +185,16 @@ function windowsAround(year: number) {
             @if (!d.cell.matches.length && !d.cell.keys.length && !d.messages.length && !d.others.length) {
               <div class="box quiet">Nothing scheduled. The squad follows the week's training plan.</div>
             }
+
+            <div class="day-acts">
+              @if (canRunTo(d.cell.iso)) {
+                <button class="pad-act main" tabindex="-1" [disabled]="state.busy()" (click)="runTo(d.cell.iso)"><kbd>X</kbd>
+                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate until this day' }}</button>
+              }
+              @if (firstMatch(d.cell); as m) {
+                <button class="pad-act" tabindex="-1" (click)="openMatch(m)"><kbd>A</kbd>{{ m.homeGoals === null ? 'Go to the match' : 'Match report' }}</button>
+              }
+            </div>
           }
         </section>
 
@@ -224,93 +227,94 @@ function windowsAround(year: number) {
         </section>
       </div>
     </div>
+    </div>
   `,
   styles: `
-    .calendar-screen { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 18px; height: 100%; min-height: 560px; }
-    .month { min-height: 0; display: flex; flex-direction: column; gap: 0; }
-    .month-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; flex-wrap: wrap; }
-    .month-name { font: 700 32px/1 var(--heading); margin: 0; }
-    .ib { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-      font-size: 16px; cursor: pointer; }
-    .ib:disabled { opacity: .35; cursor: default; }
-    .today-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text);
-      cursor: pointer; font: 600 12px var(--body-font); }
+    .calendar-page { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
+    .cal-top { display: flex; align-items: center; gap: 14px; flex: none; }
+    .cal-top .tab-bar .tab { min-width: 120px; }
+    .calendar-screen { flex: 1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; min-height: 0; }
+    .month { min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
     .spacer { flex: 1; }
-    .summary { font-size: 12px; }
+    .summary { font-size: 13px; color: var(--faint); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 2px 8px 0; }
     .leg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
     .leg i { width: 8px; height: 8px; border-radius: 2px; }
-    .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
-    .weekdays span { font: 600 10px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); padding-left: 10px; }
-    .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(76px, 1fr); gap: 8px; }
-    .day { text-align: left; font: inherit; color: var(--text); cursor: pointer; border-radius: 12px; padding: 8px 10px; min-height: 0; overflow: hidden;
-      display: flex; flex-direction: column; gap: 5px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line);
+    .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 8px; }
+    .weekdays span { font: 600 11px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(64px, 1fr); gap: 6px; }
+    .day { text-align: left; font: inherit; color: var(--text); cursor: pointer; border-radius: 12px; padding: 7px 8px; min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; gap: 4px; background: rgba(0, 0, 0, .22); border: 1px solid var(--line);
       transition: border-color .12s, background .12s, opacity .6s ease; }
-    .day:hover { background: var(--hover); border-color: var(--line-strong); }
-    .day.out { opacity: .4; }
-    .day.past:not(.selected) { opacity: .55; }
-    .day.window { box-shadow: inset 0 3px 0 rgba(139, 124, 255, .4); }
-    .day.today { border-color: var(--accent-line); }
-    .day.today .num, .day.selected .num { color: var(--accent); }
-    .day.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .day:hover { border-color: var(--line-strong); }
+    .day.out { opacity: .35; }
+    .day.past .num { color: var(--faint); }
+    .day.window { background: rgba(61, 217, 193, .05); }
+    .day.today { border-color: rgba(90, 169, 255, .6); }
+    .day.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; background: rgba(245, 184, 61, .1); }
+    .day:focus { outline: none; }
     .day.pending { border-style: dashed; border-color: var(--accent-line); }
     .day.target { border: 2px solid var(--accent); }
-    .day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .num { font: 700 16px var(--heading); font-variant-numeric: tabular-nums; color: var(--muted); }
-    .today-chip { font: 700 9px var(--body-font); letter-spacing: .1em; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
-    .dot { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center;
-      font: 700 10px var(--body-font); background: var(--panel-2); color: var(--muted); }
-    .ev { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 3px 6px 4px; border-radius: 7px; box-sizing: border-box;
-      font: 600 11px var(--body-font); background: rgba(90, 169, 255, .14); color: #8CC4FF;
-      border-left: 3px solid var(--comp, transparent); }
-    .ev .comp { display: flex; align-items: center; gap: 4px; min-width: 0; font: 600 9.5px var(--body-font);
-      letter-spacing: .02em; color: var(--comp, var(--muted)); }
-    .ev .cn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ev .cbadge { --crest-size: 11px; flex: none; }
-    .ev .vs { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .ev .badge { --crest-size: 12px; flex: none; }
+    .day-top { display: flex; align-items: center; gap: 6px; width: 100%; }
+    .num { font: 700 15px var(--heading); font-variant-numeric: tabular-nums; color: var(--muted); }
+    .today-chip { font: 700 9px var(--body-font); letter-spacing: .08em; padding: 1px 5px; border-radius: 4px; background: var(--info); color: #0b1220; }
+    .msgs { font-size: 11px; color: var(--purple); }
+    .ev { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
+      font: 600 12px var(--body-font); background: rgba(255, 255, 255, .05); color: var(--text); white-space: nowrap; overflow: hidden;
+      border-left: 3px solid var(--comp, #5aa9ff); flex: none; }
+    .ev .badge { --crest-size: 18px; flex: none; }
     .ev .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ev .s { margin-left: auto; font: 700 12px var(--heading); font-variant-numeric: tabular-nums; }
-    .ev.W { background: rgba(61, 217, 193, .13); color: #6FE6D3; }
-    .ev.D { background: rgba(255, 255, 255, .07); color: var(--text); }
-    .ev.L { background: rgba(255, 107, 122, .13); color: #FF8C97; }
+    .ev .s { margin-left: auto; font: 800 12px var(--heading); font-variant-numeric: tabular-nums; }
+    .ev.W .s { color: var(--good); }
+    .ev.D .s { color: var(--muted); }
+    .ev.L .s { color: var(--danger); }
     /* the country's matches carry a dotted edge, the club's a solid one */
     .ev.nat { border-left-style: dotted; box-shadow: inset 0 0 0 1px rgba(127, 209, 139, .35); }
-    .ev.key { background: rgba(139, 124, 255, .14); color: #B3A8FF; flex-direction: row; align-items: center; gap: 4px; border-left: 0; }
+    .ev.key { background: rgba(255, 255, 255, .05); color: var(--purple); gap: 4px; border-left-color: var(--purple); }
     .ev.key .kl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ev.key.window { background: var(--accent-soft); color: var(--accent); }
-    .ev.key.contract { background: var(--danger-soft); color: var(--danger); }
-    .ev.key.cup { background: rgba(245, 184, 61, .14); color: #F5B83D; }
+    .ev.key .cbadge { --crest-size: 12px; flex: none; }
+    .ev.key.window { color: var(--accent); border-left-color: var(--accent); }
+    .ev.key.contract { color: var(--danger); border-left-color: var(--danger); }
+    .ev.key.cup { color: #F5B83D; border-left-color: #F5B83D; }
     .league { font-size: 11px; color: var(--faint); }
 
-    .side-col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-    .sel { gap: 12px; overflow-y: auto; flex: 1 1 auto; min-height: 120px; }
+    .side-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .sel { gap: 10px; overflow-y: auto; flex: 1 1 auto; min-height: 120px; padding: 16px 18px; }
     .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
     .k.gold { color: var(--accent); }
-    .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
-    .box.event { display: grid; grid-template-columns: 4px 1fr; gap: 12px; padding: 14px; }
+    .box { padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .25); border: 1px solid var(--line); }
+    .box.event { display: grid; grid-template-columns: 4px 1fr; gap: 12px; }
     .box.event .rule { border-radius: 2px; background: var(--rule, var(--accent)); }
-    .box .kind { font-size: 11px; color: var(--muted); }
+    .box .kind { font: 600 11px var(--body-font); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
     .comp-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .comp-line b { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .comp-line span { white-space: nowrap; }
     .up .what small.comp-line { gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .box .title { font: 600 16px var(--body-font); margin-top: 4px; }
-    .box .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .box .title { font: 800 19px var(--heading); margin: 2px 0; }
+    .box .sub { font-size: 12.5px; color: var(--faint); }
     .box.event button { margin-top: 8px; }
     .box.quiet { font-size: 13px; color: var(--muted); }
     .others table { width: 100%; margin-top: 6px; }
     .end { text-align: right; } .mid { text-align: center; font-weight: 700; width: 52px; }
-    .run-to { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px;
-      background: var(--accent-soft); border: 1px solid var(--accent-line); }
+    .day-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; position: sticky; bottom: -16px;
+      background: var(--panel, #131a2a); padding-bottom: 2px; }
+    .day-acts:empty { display: none; }
+    .pad-act { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+      background: var(--fill); border: 1px solid var(--line-strong); font: 700 15px var(--heading); color: var(--text); }
+    .pad-act.main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .pad-act:disabled { opacity: .6; cursor: default; }
+    .pad-act kbd { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      font: 800 10px var(--body-font); background: rgba(0, 0, 0, .25); }
     .small { font-size: 12px; }
 
     .windows { gap: 10px; flex: none; }
     .head-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .note { font-size: 12px; color: #B3A8FF; }
-    .bar { position: relative; height: 34px; border-radius: 9px; background: rgba(255, 255, 255, .04); overflow: hidden; }
+    .note { font-size: 12px; color: var(--faint); }
+    .bar { position: relative; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, .05); overflow: hidden; }
     .band { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap;
       font: 600 11px var(--body-font); color: var(--muted); background: rgba(255, 255, 255, .08); }
-    .band.open { background: linear-gradient(180deg, #A79BFF, #7B6BF0); color: #120E2E; font-weight: 700; }
+    .band { background: rgba(61, 217, 193, .16); color: var(--good); justify-content: flex-start; padding-left: 8px; top: 3px; bottom: 3px; border-radius: 6px; }
+    .band.open { background: var(--good); color: #0b1220; font-weight: 700; }
     .now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-size: 10px; color: var(--faint); }
     .months .on { color: var(--accent); font-weight: 700; }
@@ -330,7 +334,7 @@ function windowsAround(year: number) {
 })
 export class CalendarPage extends CareerPage {
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open the match · X Simulate until this day · Y Today · ✥ Days · LT / RT Month';
+  protected override readonly hints = 'A Go to the match · X Simulate until this day · Y Today · ✥ Days · LT / RT Month';
   private readonly dialog = inject(MatDialog);
   protected override readonly hasSecondary = true;
 
@@ -348,7 +352,7 @@ export class CalendarPage extends CareerPage {
 
   /** A on a day: its first match of yours, played or to come. */
   protected openDay(c: { matches: Fixture[] }) {
-    const m = c.matches.find(f => f.id > 0 || f.id < -2_000_000_000);
+    const m = this.firstMatch(c);
     if (m) this.openMatch(m);
   }
 
@@ -362,17 +366,16 @@ export class CalendarPage extends CareerPage {
     const on = this.toPlay().filter(f => f.date > t && f.date < iso);
     const stop = this.toPlay().find(f => f.date === iso);
     const days = Math.round((Date.parse(iso) - Date.parse(t)) / 86_400_000);
-    const what = (f: Fixture) => `${this.short(f.date)} ${this.opponent(f)} (${this.home(f) ? 'home' : 'away'})`;
-    const text = [
-      `${days} day${days === 1 ? '' : 's'}.`,
-      on.length ? `Played for you on the way: ${on.map(what).join(', ')}.` : 'None of your matches is on the way.',
-      stop ? `It stops on the day, with ${this.opponent(stop)} left for you to play.` : '',
-      'It stops early for anything that needs you.',
-    ].filter(x => x).join(' ');
+    const row = (f: Fixture, last: boolean) => ({
+      when: this.short(f.date), opponent: this.opponent(f), opponentId: this.opponentId(f), stop: last,
+      sub: `${this.teamName(f) ? this.teamName(f) + ' · ' : ''}${this.home(f) ? 'home' : 'away'} · ${f.kind === 'league' ? 'league' : f.competition ?? f.kind}`,
+    });
     const label = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    if (await confirm(this.dialog, { title: `Simulate until ${label}?`, text, confirm: 'Simulate', cancel: 'Not now' })) {
-      await this.state.simulateTo(iso);
-    }
+    const ref = openCareerDialog<RunToDialog, RunToData, boolean>(this.dialog, RunToDialog, {
+      label, days, matches: [...on.map(f => row(f, false)), ...(stop ? [row(stop, true)] : [])],
+    }, { width: 'min(720px, 92vw)', autoFocus: false });
+    if ((await firstValue(ref.afterClosed())) === true) await this.state.simulateTo(iso);
+    this.focusSelected();
   }
 
   private short(iso: string) {
@@ -426,6 +429,23 @@ export class CalendarPage extends CareerPage {
     const t = this.today();
     const y = t ? Number(t.slice(0, 4)) - (Number(t.slice(5, 7)) < 7 ? 1 : 0) : 2026;
     return { first: new Date(y, 6, 1), last: new Date(y + 1, 5, 1), end: new Date(y + 1, 5, 30) };
+  });
+
+  /** A month either side of the one shown, for the tabs: "September". */
+  protected monthLabel(n: number) {
+    const m = this.month();
+    return new Date(m.getFullYear(), m.getMonth() + n, 1).toLocaleDateString('en-GB', { month: 'long' });
+  }
+
+  /** The day's first match of yours: what A opens. */
+  protected firstMatch(c: { matches: Fixture[] }) {
+    return c.matches.find(f => f.id > 0 || f.id < -2_000_000_000) ?? null;
+  }
+
+  /** Beside the month's matches: whether the window is open today. */
+  protected readonly windowState = computed(() => {
+    const t = this.today();
+    return t && inWindow(new Date(t + 'T12:00:00')) ? 'the window is open' : 'the window is shut';
   });
 
   protected readonly monthName = computed(() => this.month().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
@@ -533,7 +553,7 @@ export class CalendarPage extends CareerPage {
     const played = month.map(m => this.outcome(m)).filter(r => r);
     const w = played.filter(r => r === 'W').length, d = played.filter(r => r === 'D').length, l = played.filter(r => r === 'L').length;
     if (month.length === 0) return 'No matches this month';
-    return `${month.length} match${month.length === 1 ? '' : 'es'}` + (played.length ? ` · W${w} D${d} L${l}` : '') +
+    return `${month.length} match${month.length === 1 ? '' : 'es'}` + (played.length ? ` · ${played.length} played · W${w} D${d} L${l}` : '') +
       (month.length > played.length ? ` · ${month.length - played.length} to play` : '');
   });
 

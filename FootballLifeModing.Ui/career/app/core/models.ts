@@ -336,7 +336,7 @@ export type MessageCard =
   | {
       card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked';
       offerId: number | null; club: CardClub; job: 'club' | 'nation'; reason: string | null; until: string | null; why: string | null;
-      /** The club's standing and yours, on the one scale the job market reads. */
+      /** How big the job is, and the biggest you have held: the card says which way the step goes, never the numbers. */
       standing: number; yours: number;
     }
   | {
@@ -385,7 +385,8 @@ export type MessageCard =
   | { card: 'scout'; scout: string; competition: string | null; found: number; players: { player: CardPlayer | null; reads: string; known: string }[] }
   | { card: 'staff'; stage: 'joined' | 'left'; name: string; role: string; quality: number; wage: number; cost: number }
   | { card: 'prize'; competition: string; season: string; amount: number; place: number; of: number }
-  | { card: 'reputation'; campaign: string; team: CardClub; from: number; to: number; standing: number };
+  | { card: 'reputation'; campaign: string; team: CardClub; from: number; to: number; standing: number }
+  | { card: 'campaign'; campaign: string; team: CardClub; detail: string; changed: string[] };
 
 /** One of your players as the dressing room sees him (CareerGame.CardMoodOf). */
 export interface CardMood {
@@ -768,6 +769,10 @@ export interface ScoutReport {
   potential: string;
   /** What a player of his level and age is worth, as the market reckons it. */
   value: number;
+  /** When his contract runs out (ISO date); null for a free agent or a man without one written down. */
+  contractEnds: string | null;
+  /** How long your first free scout would be away watching him; 0 when none is free. */
+  tripDays: number;
 }
 
 /** A man in an opposition report; his level reads through what you know of him. */
@@ -1031,6 +1036,15 @@ export interface FinanceOutlook {
   projection: { date: string; balance: number }[];
   seasonEnds: string; season: string; balance: number; projected: number;
   weeklyCosts: number; monthlyIncome: number; homeMatchesLeft: number; gateMatch: number; weeksLeft: number;
+  /** The season month by month: played from the weeks kept, the rest as the club reckons it. */
+  months: FinanceMonth[];
+}
+
+/** One month's money by source. `bySource` is false for months kept before the sources were, which have only in and out. */
+export interface FinanceMonth {
+  month: string; played: boolean; bySource: boolean; current?: boolean;
+  gate: number; tv: number; commercial: number; prize: number; sales: number;
+  wages: number; running: number; signings: number; in: number; out: number;
 }
 
 export interface PrizeLine { name: string; reached: string; amount: number }
@@ -1065,7 +1079,16 @@ export interface BoardView {
   strengthRank: number;
   clubs: number;
   objectives: ObjectiveView[];
+  /** The season shown, its label, the seasons the board has asked you for something here (newest first). */
+  season: number;
+  seasonLabel: string;
+  seasons: number[];
+  /** What moved the board's confidence that season, oldest first. */
+  moves: ConfidenceMove[];
 }
+
+/** One move of the board's confidence: the day, where it went, by how much, and why. */
+export interface ConfidenceMove { date: string; value: number; delta: number; what: string; why: string | null }
 
 export interface ClubView { id: number; name: string; nation: string | null; competition: string | null; finances: Finances; board: BoardView; squad: number }
 
@@ -1123,19 +1146,20 @@ export interface SeasonRow {
   played?: number | null;
 }
 
-/** One move a reputation has made, and the working behind it (docs/reputation.md). */
-export interface ReputationChange {
-  season: string;
-  day: string;
-  delta: number;
-  after: number;
-  reason: string;
-  detail: string;
+/** A country, or the rest of a continent, and how well it knows you. Level 0-4: unknown to well known. */
+export interface KnownIn { nationId: number; country: string; level: number; words: string; why: string; continent: boolean }
+
+/** Something you are known for, earned from what you did; a bad one fades. */
+export interface ManagerLabel { key: string; title: string; why: string; tone: 'good' | 'bad' | 'even'; fading: boolean }
+
+/** One season of your record, or a country's campaign, as a board reads it. */
+export interface RecordLine {
+  season: string; clubId: number; job: string; league: string; asked: string; finished: string;
+  beyond: string; verdict: string; tone: 'good' | 'bad' | 'even' | 'now'; kind: 'club' | 'nation';
 }
 
 export interface ManagerView {
   name: string;
-  reputation: number;
   club: string;
   startedAt: string;
   since: string;
@@ -1146,13 +1170,50 @@ export interface ManagerView {
   lost: number;
   managing: boolean;
   spells: Spell[] | null;
-  /** Everything that has moved your reputation, newest first. */
-  history: ReputationChange[] | null;
-  /** How big a job your own club is, on the same 0-100 scale. */
-  standing: number;
-  /** The biggest job that will look at you today: reputation plus the reach your form has earned. */
-  ceiling: number;
+  known: KnownIn[] | null;
+  labels: ManagerLabel[] | null;
+  record: RecordLine[] | null;
+  /** What the last twelve months changed in how you are seen. */
+  lately: string[] | null;
+  /** How many clubs are keeping an eye on you. */
+  watching: number;
 }
+
+/** A club keeping an eye on you. `told`: you have let them know you would be interested. */
+export interface SeenItem { title: string; detail: string; tone: 'good' | 'bad' | 'even' | 'mute' }
+/** How one club reads you: its verdict, what it likes and what holds it back, in its own terms. */
+export interface ClubRead { fit: string; fitTone: 'good' | 'even' | 'bad'; likes: string[]; worries: string[]; sentence: string }
+/** A club you offered yourself to with no job open (CareerGame.Pitch), or whether you can. */
+export interface PitchView {
+  clubId: number; club: string; can: boolean; why: string | null;
+  status: 'none' | 'waiting' | 'answered'; date: string | null; answersOn: string | null;
+  /** no · list (kept in mind, their manager on shorter notice) · move (they made room for you) */
+  outcome: 'no' | 'list' | 'move' | null; said: string | null;
+  fit: string | null; manager: string | null; risk: string | null;
+}
+export interface WatchingClub {
+  clubId: number; club: string; league: string | null; country: string; place: number | null; since: string;
+  /** The most telling thing they have seen of you, for the list. */
+  hook: string;
+  seen: SeenItem[];
+  needTitle: string;
+  /** Their situation, then what they will want from their next manager. */
+  wants: string;
+  read: ClubRead;
+  /** How secure their own manager is: whether the job is likely to open. */
+  manager: string;
+  told: boolean; open: boolean;
+}
+
+/** A name on a job's shortlist, and where the board leans on it. */
+export interface ShortlistEntry {
+  name: string; line: string; tags: string[]; known: string;
+  lean: 'Front-runner' | 'In with a chance' | 'Outsider'; why: string; you: boolean;
+}
+
+export interface InterviewAnswer { text: string; kind: string; gist: string }
+export interface InterviewQuestion { n: number; who: string; question: string; answers: InterviewAnswer[]; answer: number | null }
+export interface InterviewView { offerId: number; clubId: number; club: string; decides: string; questions: InterviewQuestion[] }
 
 /** A job open somewhere in the world. `within` says whether you may apply for it. */
 export interface Vacancy {
@@ -1185,6 +1246,10 @@ export interface Vacancy {
   need: string | null;
   needTitle: string | null;
   wants: string | null;
+  /** Every name on the board's list, you among them once you apply, best first. */
+  shortlist: ShortlistEntry[] | null;
+  /** Your application's id while you have one in: its interview. */
+  interview: number | null;
 }
 
 export interface JobFactor {
@@ -1821,6 +1886,8 @@ export interface TalkOption {
   lifted: number;
   unmoved: number;
   stung: number;
+  /** Your assistant's read of it, by name: who it lifts, who takes it badly. */
+  read: string;
 }
 
 /** The room as it is this week, and everything you could say to it. */

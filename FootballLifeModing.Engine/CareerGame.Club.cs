@@ -562,7 +562,7 @@ public sealed partial class CareerGame
 
     // ---- the club ----
 
-    BoardView BoardOf(Row c)
+    BoardView BoardOf(Row c, int? season = null)
     {
         var squads = Squads(c.CompetitionId, c.Date);
         var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, squads.Count);
@@ -571,18 +571,22 @@ public sealed partial class CareerGame
         // squad as it stands today, which meant signing a player could make your own objective
         // harder and the target shown all season was not the one you were judged against
         // (docs/objectives.md).
-        var objectives = Objectives();
+        var now = YourSeason(c);
+        var shown = season ?? now;
+        var objectives = Objectives(shown == now ? null : shown);
         var league = objectives.FirstOrDefault(o => o.Kind == ObjectiveKinds.League
                                                     && o.Outcome != ObjectiveOutcomes.Superseded);
         var (target, text) = league != null
             ? ((int)league.Target, league.Text)
             : Board.Expectation(rank, squads.Count);
+        var seasons = BoardSeasons(c.ClubId);
+        if (!seasons.Contains(now)) seasons.Insert(0, now);
         return new BoardView((int)c.BoardConfidence, Board.Mood((int)c.BoardConfidence), text, target, position, rank,
-                             squads.Count, objectives);
+                             squads.Count, objectives, shown, YourSeasonLabel(c, shown), seasons, BoardMoves(c.ClubId, shown));
     }
 
     /// <summary>The club you are running, or none at all while you are between jobs.</summary>
-    public ClubView? Club()
+    public ClubView? Club(int? season = null)
     {
         var c = Require();
         if (MyClub(c) is not { } club) return null;
@@ -590,7 +594,7 @@ public sealed partial class CareerGame
             SELECT cl.name, n.name, co.name FROM club cl LEFT JOIN nation n ON n.id = cl.nation_id LEFT JOIN competition co ON co.id = cl.competition_id
             WHERE cl.id = @id
             """, new { id = club });
-        return new ClubView(club, names.Name, names.Nation, names.Competition, Finance(club), BoardOf(c), Squad(club, c.Date).Count);
+        return new ClubView(club, names.Name, names.Nation, names.Competition, Finance(club), BoardOf(c, season), Squad(club, c.Date).Count);
     }
 
     // ---- the manager ----
@@ -611,13 +615,14 @@ public sealed partial class CareerGame
                 (int)s.Confidence, s.Left, s.Why, (int?)s.Played)).ToList();
         // a manager's record is his spells', not his clubs': the matches a club played before he
         // came, or after he left, are not his
-        var spells = Jobs().Spells;
+        var spells = SpellViews();
         var played = spells.Sum(s => s.Record.Played);
         var won = spells.Sum(s => s.Record.Won);
         var drawn = spells.Sum(s => s.Record.Drawn);
-        return new ManagerView(c.ManagerName, (int)c.Reputation, ClubName(c.ClubId), c.StartedAt,
+        return new ManagerView(c.ManagerName, ClubName(c.ClubId), c.StartedAt,
             spells.FirstOrDefault()?.Started ?? c.StartedAt, seasons,
             played, won, drawn, played - won - drawn, Managing(c), spells,
-            ReputationHistory(), Managing(c) ? ReputationOf(c.ClubId) : 0, CeilingFor(c));
+            WhereKnown(), LabelsOf(c), RecordOf(), ChangedSince(c, c.Date.AddYears(-1)),
+            (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_watch"));
     }
 }

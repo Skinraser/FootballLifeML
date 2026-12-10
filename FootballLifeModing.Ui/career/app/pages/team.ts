@@ -6,7 +6,9 @@ import { map } from 'rxjs';
 import { Crest } from '@ui/shared/crest';
 import { ratingClass } from '@ui/shared/data-list';
 import { day, money, ordinal, outcome, score } from '../core/format';
-import { Fixture, SquadRow, TeamView } from '../core/models';
+import { Fixture, PitchView, SquadRow, TeamView } from '../core/models';
+import { MatDialog } from '@angular/material/dialog';
+import { confirm } from '../shared/dialogs';
 import { CareerPage } from '../shared/career-page';
 import { PlayerCardView } from '../shared/player-card';
 import { TeamLink } from '../shared/team-link';
@@ -49,6 +51,11 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
             <h1>{{ t.name }}</h1>
             <p>{{ t.nation ?? 'No country' }}@if (t.competition) { · <a class="lg" (click)="openLeague(t)">{{ t.competition }}</a> }</p>
             @if (t.yours) { <button matButton="tonal" (click)="go('/squad')">Your squad screen</button> }
+            @else if (pitch(); as p) {
+              @if (p.can) { <button matButton="tonal" (click)="offer()"><kbd>X</kbd> Offer yourself as their manager</button> }
+              @else if (p.status === 'waiting') { <span class="pitch">Your agent has offered you · they answer by {{ day(p.answersOn!) }}</span> }
+              @else if (p.outcome) { <span class="pitch" [attr.data-o]="p.outcome">{{ p.outcome === 'no' ? 'They said no' : p.outcome === 'move' ? 'They made room for you' : 'They will keep you in mind' }} · {{ day(p.date!) }}</span> }
+            }
           </div>
           <span class="spacer"></span>
           @for (f of facts(); track f.key) {
@@ -138,6 +145,12 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
     table.data tbody tr { cursor: pointer; }
     table.data tbody tr:hover { background: rgba(255, 255, 255, .04); }
     table.data tbody tr.on { background: var(--accent-soft); }
+    .who kbd { font: 800 10px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: rgba(0, 0, 0, .25); margin-right: 4px; }
+    .pitch { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(140, 196, 255, .12); color: #8cc4ff;
+      font: 600 12px var(--body-font); }
+    .pitch[data-o='no'] { background: rgba(255, 107, 122, .12); color: var(--danger); }
+    .pitch[data-o='move'] { background: var(--good-soft); color: var(--good); }
     table.data .name { font-weight: 600; }
     .out { color: var(--danger); }
     .pos { display: inline-block; min-width: 34px; text-align: center; padding: 2px 6px; border-radius: 6px; font: 700 11px var(--body-font);
@@ -154,7 +167,10 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
 export class TeamPage extends CareerPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open the player';
+  protected override readonly hints = 'A Open the player · X Offer yourself';
+  private readonly dialog = inject(MatDialog);
+  /** Whether you can offer yourself to this club, or what it said when you did. */
+  protected readonly pitch = signal<PitchView | null>(null);
   /** Whether appearances and ratings count every match this season (TeamView.StatsComplete). */
   protected readonly full = computed(() => this.t()?.statsComplete ?? true);
   /** The list's columns, without the ones this club's season has only part of. */
@@ -199,6 +215,7 @@ export class TeamPage extends CareerPage {
     ]);
     if (id !== this.id()) return;
     this.t.set(team);
+    this.pitch.set(team && !team.yours ? await this.api.pitch(id).catch(() => null) : null);
     this.missing.set(!team);
     this.rows.set(rows);
     this.fixtures.set(fixtures);
@@ -265,6 +282,28 @@ export class TeamPage extends CareerPage {
       const league = world.competitions.find(c => c.competitionId !== null && c.competitionId === t.competitionId);
       if (league) void this.router.navigate(['/world/country'], { queryParams: { scope: league.scopeId, competition: league.id } });
     });
+  }
+
+  /** X: your agent tells the club you would take its job, once you have seen what you are walking into. */
+  protected async offer() {
+    const p = this.pitch();
+    if (!p) return;
+    if (!p.can) { if (p.why) this.notify.info(p.why); return; }
+    const yes = await confirm(this.dialog, {
+      title: `Offer yourself to ${p.club}?`,
+      text: [p.manager, p.fit, p.risk, 'Their board answers within days. Whatever they say, you cannot ask them again for six months.']
+        .filter(Boolean).join('\n\n'),
+      confirm: 'Send your agent',
+    });
+    if (!yes) return;
+    await this.notify.guard(async () => {
+      this.notify.info((await this.api.offerYourself(p.clubId)).message);
+      this.pitch.set(await this.api.pitch(p.clubId));
+    });
+  }
+
+  protected override primary() {
+    void this.offer();
   }
 
   protected go(path: string) {

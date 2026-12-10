@@ -24,7 +24,7 @@ import { JOB_STYLES, JobsBar, JobsStep, daysTo, ordinal, where } from './common'
             @for (o of offers(); track o.id) {
               <button type="button" class="talk offer" data-pad-row [attr.data-id]="o.id" (keydown)="listKey($event)" (click)="open(o)">
                 <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" />
-                <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }} · job {{ o.reputation }}</small>@if (o.note) {<span class="line">“{{ o.note }}”</span>}</span>
+                <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }}</small>@if (o.note) {<span class="line">“{{ o.note }}”</span>}</span>
                 <span class="n"><span class="k">On the table until</span><b>{{ day(o.by) }}</b></span>
                 <span class="ft"><span class="pill hot">{{ left(o.by) }}</span><span class="hint"><kbd>A</kbd>Answer</span></span>
               </button>
@@ -34,7 +34,7 @@ import { JOB_STYLES, JobsBar, JobsStep, daysTo, ordinal, where } from './common'
             @for (o of applications(); track o.id) {
               <button type="button" class="talk" data-pad-row [attr.data-id]="o.id" (keydown)="listKey($event)" (click)="job(o)">
                 <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" />
-                <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }} · job {{ o.reputation }}</small>@if (read(o); as r) {<span class="line">{{ r }}</span>}</span>
+                <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }}</small>@if (read(o); as r) {<span class="line">{{ r }}</span>}</span>
                 <span class="n"><span class="k">They answer by</span><b>{{ day(o.by) }}</b></span>
                 <span class="ft"><span class="pill info">Waiting</span><span class="hint"><kbd>A</kbd>The job · <kbd>X</kbd>Withdraw</span></span>
               </button>
@@ -45,7 +45,7 @@ import { JOB_STYLES, JobsBar, JobsStep, daysTo, ordinal, where } from './common'
               @for (o of j.refused!; track o.id) {
                 <button type="button" class="talk dim" data-pad-row tabindex="0" (keydown)="listKey($event)">
                   <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" />
-                  <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }} · job {{ o.reputation }}</small><span class="line">Said no on {{ day(o.date) }}.</span></span>
+                  <span class="t"><b>{{ o.club }}</b><small>{{ place(o) }}</small><span class="line">Said no on {{ day(o.date) }}.</span></span>
                   <span class="n"><span class="k">Reads you again</span><b>{{ day(o.by) }}</b></span>
                   <span class="ft"><span class="pill bad">Turned down</span></span>
                 </button>

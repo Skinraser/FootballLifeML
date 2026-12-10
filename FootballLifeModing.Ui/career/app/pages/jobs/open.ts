@@ -38,7 +38,7 @@ function byConf(a: string, b: string) {
             <span class="pad-btn wide">RT</span>
           </div>
           <button type="button" class="tog" tabindex="-1" [class.on]="flow.onlyMine()" (click)="toggle()">
-            <kbd>Y</kbd>Only jobs I can get<i></i>
+            <kbd>Y</kbd>Only real chances<i></i>
           </button>
         </div>
         <p class="lead">{{ lead() }}</p>
@@ -57,10 +57,8 @@ function byConf(a: string, b: string) {
                   <span class="pill" [class]="'pill ' + verdictTone(v)">{{ verdictWord(v) }}</span>
                 </div>
                 <div class="fig">
-                  <div><span class="k">Job size</span><b>{{ v.reputation }}</b></div>
-                  @if (!v.within) {
-                    <div><span class="k">Your reach</span><b>{{ j.ceiling }}</b></div>
-                  } @else if (v.talking) {
+                  <div><span class="k">They want</span><b>{{ v.needTitle ?? '—' }}</b></div>
+                  @if (v.talking) {
                     <div><span class="k">Talking</span><b>now</b></div>
                   } @else {
                     <div><span class="k">Answer in</span><b>{{ inDays(daysTo(state.info()?.date, v.decides)) }}</b></div>
@@ -130,7 +128,7 @@ export class JobsOpenPage extends JobsStep {
 
   private readonly pool = computed(() => {
     const all = this.jobs()?.vacancies ?? [];
-    return this.flow.onlyMine() ? all.filter(v => v.within) : all;
+    return this.flow.onlyMine() ? all.filter(v => v.verdict !== 'no') : all;
   });
 
   protected readonly NATIONS = NATIONS;

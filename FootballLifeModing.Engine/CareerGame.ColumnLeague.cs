@@ -43,7 +43,7 @@ public sealed partial class CareerGame
             .Where(p => pool.Contains(p.Club))
             .GroupBy(p => p.Club).Select(g => g.First()).ToList();
         var holder = competition.Entry.Holders.Count > 0 ? HolderOf(competition.Entry.Holders[0].Of, edition) : null;
-        var order = LiveOrder(body, competition.Entry.Ranking, stage.Region);
+        var order = LiveOrder(body, competition.Entry.Ranking, stage.Region, edition: edition);
         int RankOf(string country) => order.FindIndex(c => string.Equals(c, country, StringComparison.OrdinalIgnoreCase)) is var i and >= 0 ? i : int.MaxValue;
         static int SlotOf(string slot) => int.TryParse(slot, out var n) ? n : 100;
 

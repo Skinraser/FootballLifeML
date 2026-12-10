@@ -28,6 +28,14 @@ const TOOK = [
   template: `
     @if (!wide()) { <h3 class="section">Before kick-off</h3> }
     @if (view(); as v) {
+      @if (wide()) {
+        <div class="pop-head">
+          <h2>A word before kick-off</h2>
+          <span class="ctx">{{ v.opponent }} · {{ v.home ? 'at home' : 'away' }} · <span [class.warn]="v.underdog">{{ v.underdog ? 'the weaker side today' : 'they are favourites' }}</span></span>
+          @if (v.form) { <span class="form big">@for (r of v.form.split(''); track $index) { <i [class]="r">{{ r }}</i> }</span> }
+        </div>
+        <p class="intro">To the eleven and the bench, the {{ v.inTheRoom }} who are in the room. It is said once. What each one would do to this room is read off the side below.</p>
+      } @else {
       <p class="room">
         <b>{{ v.opponent }}</b>
         <span>{{ v.home ? 'at home' : 'away' }}</span>
@@ -35,6 +43,7 @@ const TOOK = [
         @if (v.form) { <span class="form">@for (r of v.form.split(''); track $index) { <i [class]="r">{{ r }}</i> }</span> }
         <span class="who">{{ v.inTheRoom }} in the room</span>
       </p>
+      }
 
       @if (v.said; as said) {
         <p class="note">You have spoken to them: <b>{{ said.title }}</b>.</p>
@@ -53,25 +62,33 @@ const TOOK = [
           </div>
         }
       } @else {
+        @if (!wide()) {
         <p class="note">
           A word to the eleven and the bench — the men who are actually there. It is worth a point
           or two of mood either way, and which way depends on the man and on the week. What each of
           them would do to this room is read off the side below; it is said once, so it is worth
           reading first.
         </p>
+        }
         <div class="tones">
           @for (o of v.options; track o.tone) {
-            <button class="tone" [disabled]="busy()" (click)="say(o)" (keydown)="side($event)">
+            <button class="tone" [class.on]="o.tone === focused()" [disabled]="busy()" (click)="say(o)" (keydown)="side($event)" (focus)="focused.set(o.tone)">
               <b>{{ o.title }}</b>
               <span class="what">{{ o.what }}</span>
               <span class="split">
-                <i class="lifted" [class.none]="!o.lifted">▲ {{ o.lifted }}</i>
-                <i class="stung" [class.none]="!o.stung">▼ {{ o.stung }}</i>
+                <i class="lifted" [class.none]="!o.lifted">▲ {{ o.lifted }}{{ wide() ? ' lifted' : '' }}</i>
+                <i class="stung" [class.none]="!o.stung">▼ {{ o.stung }}{{ wide() ? ' stung' : '' }}</i>
                 <i class="unmoved">· {{ o.unmoved }} unmoved</i>
               </span>
             </button>
           }
         </div>
+        @if (wide() && reading(); as o) {
+          <div class="read">
+            <span class="k">How this one lands, as your assistant reads it</span>
+            <p>{{ o.read }}</p>
+          </div>
+        }
       }
     }
   `,
@@ -104,14 +121,28 @@ const TOOK = [
 
     /* and once it is said, the shape of the answer */
     /* in the match-day popup: the five side by side, big enough to read from the sofa */
+    :host(.wide) { display: flex; flex-direction: column; gap: 14px; }
+    .pop-head { display: flex; align-items: baseline; gap: 14px; }
+    .pop-head h2 { margin: 0; font: 800 30px/1.1 var(--heading); color: var(--text); }
+    .pop-head .ctx { color: var(--faint); font-size: 14px; }
+    .pop-head .ctx .warn { color: var(--loss); }
+    .form.big { margin-left: auto; display: inline-flex; gap: 4px; }
+    .form.big i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px;
+      font: 800 11px var(--heading); color: #0b1220; background: #8a94a8; }
+    .form.big i.W { background: var(--good); } .form.big i.L { background: var(--danger); }
+    .intro { margin: 0; color: var(--faint); font-size: 14px; }
+    .read { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(0, 0, 0, .2); border: 1px solid var(--line); }
+    .read .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .read p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
     :host(.wide) .room { font-size: 14px; }
     :host(.wide) .room b { font-size: 16px; }
-    :host(.wide) .tones { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-    :host(.wide) .tone { padding: 14px; border-radius: 14px; min-height: 230px; gap: 8px; }
+    :host(.wide) .tones { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0; }
+    :host(.wide) .tone { padding: 14px; border-radius: 14px; min-height: 190px; gap: 8px; background: rgba(0, 0, 0, .22); border-color: var(--line); }
     :host(.wide) .tone b { font: 800 19px/1.15 var(--heading); }
     :host(.wide) .tone .what { font-size: 12.5px; line-height: 1.45; }
-    :host(.wide) .tone .split { margin-top: auto; flex-direction: column; gap: 3px; font-size: 13px; }
-    :host(.wide) .tone:focus-visible, :host(.wide) .tone:focus { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+    :host(.wide) .tone .split { margin-top: auto; gap: 10px; font: 700 13px var(--heading); }
+    :host(.wide) .tone:focus-visible, :host(.wide) .tone:focus, :host(.wide) .tone.on { outline: none; border-color: var(--accent);
+      background: rgba(245, 184, 61, .09); box-shadow: 0 0 0 1px var(--accent) inset; }
     :host(.wide) .note { font-size: 13.5px; }
 
     .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 4px 0 2px; }
@@ -135,6 +166,20 @@ export class TeamTalk {
   readonly wide = input(false);
 
   protected readonly view = signal<TalkOptionsView | null>(null);
+  /** The talk the focus is on, whose read shows under the five. */
+  protected readonly focused = signal<string | null>(null);
+  protected readonly reading = computed(() => {
+    const options = this.view()?.options ?? [];
+    return options.find(o => o.tone === this.focused()) ?? options[0] ?? null;
+  });
+  /** Whether it has been said: the popup's buttons then only close it. */
+  readonly said = computed(() => !!this.view()?.said);
+
+  /** The popup's Say it: the talk the focus is on. */
+  sayFocused() {
+    const o = this.reading();
+    if (o && !this.said()) void this.say(o);
+  }
   protected readonly busy = signal(false);
 
   /** Who took it how, in the order the result reads; the unmoved come last. */

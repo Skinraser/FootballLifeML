@@ -431,10 +431,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var next = fixtures.FirstOrDefault(f => f.HomeGoals == null);
         // the last match read whole is a fixture's: a friendly keeps only its score
         var lastPlayed = fixtures.LastOrDefault(f => f.HomeGoals != null && f.Id > 0);
-        var table = Table();
-        var you = table.FindIndex(r => r.Yours);
-        // the table around you: the top three, and you with your neighbours
-        var shown = table.Where((r, i) => i < 3 || Math.Abs(i - you) <= 2).ToList();
+        // the whole league: Overview draws all of it, and the next opponent's place and the pace
+        // lines on Fixtures are read off it, wherever those clubs stand
+        var shown = Table();
         return new HomeView(Info(), next, lastPlayed == null ? null : Match(lastPlayed.Id),
             fixtures.Where(f => f.HomeGoals != null).TakeLast(5).Reverse().ToList(), shown, Inbox().Take(5).ToList(),
             mine is null ? null : BoardOf(c), mine is { } club ? Finance(club) : null);
@@ -698,11 +697,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 continue;
             }
             var window = SeasonCalendar.Window(d);
-            var before = SeasonCalendar.Window(d.AddDays(-1));
-            if (window != before)
-                Send(d, "news", window != null ? $"The {InSentence(window)} is open" : $"The {InSentence(before!)} has closed",
-                    window != null ? "Clubs can sign players again." : "No more signings until the next window.",
+            // a window's news comes on its first day and on deadline day, its last, as in real life:
+            // the window shuts that evening, so the day itself is still yours to do deals
+            if (window != null && window != SeasonCalendar.Window(d.AddDays(-1)))
+                Send(d, "news", $"The {InSentence(window)} is open", "Clubs can sign players again.",
                     importance: Importance.Stop);
+            if (window != null && window != SeasonCalendar.Window(d.AddDays(1)))
+                Send(d, "news", $"Deadline day: the {InSentence(window)} closes tonight",
+                    "Today is the last day to sign players until the next window.", importance: Importance.Stop);
             played += PlayWorldMatches(d, c.SeasonYear);
             // and what the rest of the world did with its Saturday (docs/world-news.md)
             WorldNewsFor(d);
@@ -948,11 +950,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // and the cups and Europe have their own answers, which move the board a little
         var (beyond, afterCups) = ObjectiveVerdict(c, ys, confidence);
         confidence = afterCups;
-        // and the world's own opinion of you, which is not the board's: what the season was worth
-        // on the one scale a job market reads, rather than how far it beat a target (CareerGame.Reputation)
-        var (_, _, standing) = SettleReputation(c, day, table, group, place, target, move);
         var summary = $"{champion.Club} are champions with {champion.Points} points. "
-                    + $"You finished {Ordinal(place)}{where} with {mine.Points} points; the target was: {text}. {verdict}{beyond}{standing}";
+                    + $"You finished {Ordinal(place)}{where} with {mine.Points} points; the target was: {text}. {verdict}{beyond}";
         _conn.Execute("""
             INSERT INTO career_season (season, club_id, competition_id, position, points, board_confidence, summary)
             VALUES (@s, @club, @competition, @position, @points, @confidence, @summary)
@@ -960,7 +959,17 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 points = excluded.points, board_confidence = excluded.board_confidence, summary = excluded.summary,
                 left_on = NULL, why = NULL, played = NULL
             """, new { s = ys, club = c.ClubId, competition = played, position = place, points = mine.Points, confidence, summary });
-        _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
+        // and the world's own opinion of you, which is not the board's: who knows you better for
+        // this season, and what it has made you known for (CareerGame.Standing)
+        var changed = ChangedSince(c, day.AddYears(-1).AddDays(1));
+        if (changed.Count > 0)
+        {
+            summary += " " + string.Join(" ", changed);
+            _conn.Execute("UPDATE career_season SET summary = @summary WHERE season = @s AND club_id = @club",
+                new { summary, s = ys, club = c.ClubId });
+        }
+        BoardTo(day, confidence, move != null ? (move.Up ? $"Promoted to {move.To}" : $"Relegated to {move.To}") : $"The season: finished {Ordinal(place)}",
+            $"the target was: {LowerFirst(text)}. {verdict}");
         SeasonAwards(c);
         // the end of your season is where the calendar stops for it, whatever day the world is on
         Send(day, "board", $"The {YourSeasonLabel(c, ys)} season is over", summary, importance: Importance.Stop,

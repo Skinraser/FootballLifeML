@@ -143,7 +143,8 @@ function parseHints(hints: string) {
         }
         <span class="grow"></span>
         @if (!dialogOpen()) {
-          <span class="hint muted keys">Keyboard: arrows, Enter, Esc, Ctrl+Tab</span>
+          @if (pad.canGoBack()) { <span class="hint"><span class="pad-btn wide">LS</span>Back</span> }
+          <span class="hint muted keys">Keyboard: arrows, Enter, Esc, Ctrl+Tab, Alt+← back</span>
           <a class="save-link" routerLink="/link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 9 9" stroke="var(--good)" />

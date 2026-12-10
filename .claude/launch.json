@@ -491,6 +491,20 @@
       ],
       "port": 5291,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-scout",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/593531674713/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/593531674713/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5301",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5301,
+      "autoPort": false
     }
   ]
 }

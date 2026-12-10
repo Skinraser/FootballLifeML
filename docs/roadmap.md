@@ -307,6 +307,30 @@ There are no club friendlies at all; only countries play them
 - Job interviews, contract terms, bonuses, severance when sacked.
 - A career record worth keeping: records, a hall of fame, each player's full career history.
 
+### Every manager a person, not a style (2026-12-10)
+
+Today a dugout is a style ([managers.md](managers.md)): a shape and instructions, no name, no
+temper, no opinions. Give every manager in the world — yours included — three things of his own,
+each something the world reads and reacts to, never a number on a screen:
+
+- **Personality** — what he is like to work for and with: demanding or warm, loyal or ruthless
+  with veterans, at ease with the press or prickly, a builder of youth or a buyer of finished
+  players. Players' moods, boards' patience and what the press asks follow from it, the way
+  [conversations.md](conversations.md) already judges answers by situation.
+- **Temperance** — how he behaves under pressure: calm through a bad run or rash, how quickly he
+  changes the side after a defeat, how he takes a red card or a referee's call, whether he
+  falls out with a star who answers back. It decides how a run of results turns into decisions,
+  rather than a fixed rule that changes the shape after N bad games.
+- **Tactical thoughts** — the convictions behind the style: what he believes football is (press
+  or wait, build or go long, which shapes he trusts), how stubborn he is about it, and what he
+  will bend on for a given opponent, scoreline or squad. A style that bends by belief rather than
+  never bending ([managers.md](managers.md), *What it does not do yet*).
+
+Clubs hiring (the manager market, and the job market without a reputation number — the CV,
+where you are known, what you are known for, being scouted, a real shortlist) should weigh
+these too: a board that wants youth looks for a builder; a club that just sacked a hothead looks
+for calm.
+
 ## 11. The world as a story
 
 Every match in the world already produces player-level data. Almost none of it is read back.

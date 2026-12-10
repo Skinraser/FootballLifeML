@@ -493,8 +493,12 @@ public sealed partial class CareerGame
         var points = yours > theirs ? 3 : yours == theirs ? 1 : 0;
         var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, squads.Count);
         var confidence = Board.AfterMatch((int)c.BoardConfidence, points, rank, squads.Count);
-        _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
         var opponent = ClubName(home == c.ClubId ? away : home);
+        // what the board read into it: the result against what a squad ranked like yours takes
+        var expected = Board.ExpectedPoints(rank, squads.Count);
+        BoardTo(c.Date, confidence,
+            $"{(points == 3 ? "Beat" : points == 1 ? "Drew with" : "Lost to")} {opponent} {yours}–{theirs}",
+            $"{expected.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} points a match expected of the {Ordinal(rank)}-strongest squad");
         var word = points == 3 ? "Win" : points == 1 ? "Draw" : "Defeat";
         var mine = result.Players.Where(p => p.Home == (home == c.ClubId)).ToList();
         // and what the result did to the dressing room: more to the men who were on the pitch

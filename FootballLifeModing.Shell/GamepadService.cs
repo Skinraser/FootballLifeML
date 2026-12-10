@@ -10,6 +10,8 @@ public enum PadButton
     LB, RB, LT, RT,
     Start, View,
     PageUp, PageDown,
+    /// <summary>The left stick pressed in (LS, L3 on a PlayStation pad): back to the screen before.</summary>
+    LS,
 }
 
 /// <summary>
@@ -156,6 +158,7 @@ public sealed unsafe class GamepadService : IDisposable
         GameControllerButton.Rightshoulder => PadButton.RB,
         GameControllerButton.Start => PadButton.Start,
         GameControllerButton.Back => PadButton.View,
+        GameControllerButton.Leftstick => PadButton.LS,
         _ => null,
     };
 

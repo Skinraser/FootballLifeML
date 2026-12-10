@@ -32,7 +32,7 @@ export interface ConfirmData {
         {{ data.confirm }}</button>
     </mat-dialog-actions>
   `,
-  styles: `.body { margin: 0 0 6px; }`,
+  styles: `.body { margin: 0 0 6px; white-space: pre-line; }`,
 })
 export class ConfirmDialog {
   protected readonly data = inject<ConfirmData>(MAT_DIALOG_DATA);

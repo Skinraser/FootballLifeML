@@ -56,11 +56,13 @@ public sealed partial class CareerGame
     /// <summary>The association codes of a body, best first, as the ranking has them now.</summary>
     /// <param name="now">The ranking as it stands today, for showing, rather than the one that
     /// hands out the next edition's places (<see cref="RankingDef.Delay"/>).</param>
-    internal List<string> LiveOrder(BodyStructure body, string? rankingId, string? region = null, bool now = false)
+    /// <param name="edition">The edition the order is for, when it is drawn while that edition is
+    /// already being played: its own matches, and the season before, are not counted yet.</param>
+    internal List<string> LiveOrder(BodyStructure body, string? rankingId, string? region = null, bool now = false, int? edition = null)
     {
         // the cache is only good while no further edition has been played
         var played = PlayedEditions(body);
-        var key = $"{body.Id}/{rankingId}/{region}/{now}/{played.Count}/{(played.Count > 0 ? played[^1] : 0)}";
+        var key = $"{body.Id}/{rankingId}/{region}/{now}/{edition}/{played.Count}/{(played.Count > 0 ? played[^1] : 0)}";
         _liveOrder ??= [];
         if (_liveOrder.TryGetValue(key, out var kept)) return kept;
         var def = AssociationRanking(body, rankingId, region);
@@ -69,7 +71,13 @@ public sealed partial class CareerGame
         // the AFC fills 2027/28 from 2025/26 although 2026/27 has been played by then. The edition
         // being filled is always the one after the latest played, so that is the latest left out.
         // The ranking as it stands now, for showing, leaves nothing out.
-        var (columns, rows) = LiveAssociation(body, def, now ? 0 : Math.Max(0, (def.Delay ?? 1) - 1));
+        // a draw inside an edition already under way counts the seasons the edition's places came
+        // from, not the newest: the league phase of 2030/31 is drawn from 2028/29's ranking, though
+        // 2030/31's qualifying has been played by then
+        var leaveOut = now ? 0
+            : edition is { } e ? played.Count(x => x > e - (def.Delay ?? 1))
+            : Math.Max(0, (def.Delay ?? 1) - 1);
+        var (columns, rows) = LiveAssociation(body, def, leaveOut);
         var order = RankingTable.Ranked(LiveDef(def, columns, rows)).Select(r => r.Row.Code).ToList();
         if (region != null && body.Regions.FirstOrDefault(r => r.Id == region) is { } members)
             order = order.Where(c => members.Members.Contains(c, StringComparer.OrdinalIgnoreCase)).ToList();
@@ -162,9 +170,65 @@ public sealed partial class CareerGame
                 earned[code] = earned.GetValueOrDefault(code) + p;
             }
         }
+        foreach (var (club, bonus) in BonusPoints(body, edition, ids))
+            if (codes.TryGetValue(club, out var code))
+                earned[code] = earned.GetValueOrDefault(code) + bonus;
         foreach (var (code, count) in clubs)
             seasons[code] = new Season(earned.GetValueOrDefault(code), count);
         return seasons;
+    }
+
+    /// <summary>
+    /// UEFA's bonus points, which its association coefficient counts as well as its club one: the
+    /// Champions League's for being in the league phase, every competition's for the place it
+    /// finished the league phase in, and one a round from the round of 16 to the final. Without
+    /// them a career season of England's came to 16 where UEFA's own were 29.464 and 28.68.
+    /// The numbers are the club ranking's (uefa-club in the body file):
+    /// <c>ucl_league_phase_25th_36th</c> is what every club in the league phase has, and the
+    /// places above it climb to <c>…_league_phase_1st</c> — by <c>league_phase_step</c> a place
+    /// from 8th to 1st, and by an equal share of the rest from 24th to 9th, which is 0.25 in the
+    /// Champions and Europa League and 0.125 in the Conference League. The place is given once the
+    /// league phase is over; a round's bonus once a club is drawn into it. A body that counts no
+    /// bonuses (every one but UEFA) has none.
+    /// </summary>
+    Dictionary<long, double> BonusPoints(BodyStructure body, int edition, List<string> ids)
+    {
+        var bonus = new Dictionary<long, double>();
+        if (AssociationRanking(body, null)?.Method != "uefa_association"
+            || body.Rankings.FirstOrDefault(r => r.Method == "uefa_club")?.Points is not { } p) return bonus;
+        var step = p.GetValueOrDefault("league_phase_step", 0.25);
+        foreach (var competition in body.Competitions.Where(c => ids.Contains(c.Id)))
+        {
+            var stages = competition.Stages;
+            var phase = stages.FindIndex(s => s.Kind == "league_phase");
+            if (phase < 0) continue;
+            var stage = stages[phase].Id;
+            var entered = p.GetValueOrDefault($"{competition.Id}_league_phase_25th_36th", 0);
+            var first = p.GetValueOrDefault($"{competition.Id}_league_phase_1st", 0);
+            var lower = Math.Max(0, (first - entered - 8 * step) / 16);
+            var table = StandingsOf(edition, competition.Id, stage).OrderBy(g => g.Key).SelectMany(g => g.Value).ToList();
+            var over = table.Count > 0 && _conn.ExecuteScalar<long>(
+                "SELECT count(*) FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NULL",
+                new { edition, competition = competition.Id, stage }) == 0;
+            for (var i = 0; i < table.Count; i++)
+                Add(table[i], entered + (!over || i >= 24 ? 0 : i >= 8 ? lower * (24 - i) : lower * 16 + step * (8 - i)));
+            // the round of 16, the quarter-finals, the semi-finals and the final: the last four
+            // rounds, never the knockout play-off before them
+            var round = p.GetValueOrDefault($"{competition.Id}_round_bonus", 0);
+            if (round <= 0) continue;
+            foreach (var later in stages.Skip(Math.Max(phase + 1, stages.Count - 4)))
+                foreach (var club in _conn.Rows<long>(
+                    "SELECT home_club_id FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage " +
+                    "UNION SELECT away_club_id FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage",
+                    new { edition, competition = competition.Id, stage = later.Id }))
+                    Add(club, round);
+        }
+        return bonus;
+
+        void Add(long club, double value)
+        {
+            if (value > 0) bonus[club] = bonus.GetValueOrDefault(club) + value;
+        }
     }
 
     /// <summary>

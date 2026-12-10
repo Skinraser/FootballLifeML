@@ -268,7 +268,7 @@ static class CareerEndpoints
         g.MapPost("/staff/{id:long}/hire", (World w, long id) => Run(w, c => c.Hire(id)));
         g.MapPost("/staff/{id:long}/sack", (World w, long id) => Run(w, c => c.Sack(id)));
 
-        g.MapGet("/club", (World w) => Get(w, c => c.Club()));
+        g.MapGet("/club", (World w, int? season) => Get(w, c => c.Club(season)));
         // the people who pay to be there (docs/fans.md)
         g.MapGet("/fans", (World w) => Get(w, c => c.Support()));
         // what the press, the board and your players ask you, and what you say (docs/conversations.md)
@@ -284,7 +284,8 @@ static class CareerEndpoints
         // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
         g.MapGet("/club/sponsors", (World w) => Get(w, c => c.Sponsors()));
         g.MapPost("/club/sponsors/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptSponsor(id) }));
-        g.MapGet("/manager", (World w) => Get(w, c => c.Manager()));
+        // a season written up by an older build without its reputation line gets it on the way in
+        g.MapGet("/manager", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Manager(); }));
         g.MapGet("/manager/trophies", (World w) => Get(w, c => c.Trophies()));
         g.MapGet("/manager/trophies/season", (World w, string reference, long club) => Get(w, c => c.SeasonDetail(reference, club)));
 
@@ -295,6 +296,15 @@ static class CareerEndpoints
         g.MapPost("/jobs/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptJob(id) }));
         g.MapPost("/jobs/offers/{id:long}/decline", (World w, long id) => Run(w, c => new { message = c.DeclineJob(id) }));
         g.MapPost("/jobs/offers/{id:long}/withdraw", (World w, long id) => Run(w, c => new { message = c.WithdrawApplication(id) }));
+        g.MapGet("/jobs/offers/{id:long}/interview", (World w, long id) => Get(w, c => c.Interview(id)));
+        g.MapPost("/jobs/offers/{id:long}/interview/{n:int}/{answer:int}", (World w, long id, int n, int answer) =>
+            Quiet(w, c => c.AnswerInterview(id, n, answer)));
+        g.MapGet("/manager/watching", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Watching(); }));
+        g.MapGet("/manager/pitches", (World w) => Quiet(w, c => c.Pitches()));
+        g.MapGet("/manager/pitch/{clubId:long}", (World w, long clubId) => Quiet(w, c => c.Pitch(clubId)));
+        g.MapPost("/manager/pitch/{clubId:long}", (World w, long clubId) => Run(w, c => new { message = c.OfferYourself(clubId) }));
+        g.MapPost("/manager/watching/{clubId:long}", (World w, long clubId, bool? interested) =>
+            Run(w, c => new { message = c.LetKnow(clubId, interested ?? true) }));
         g.MapPost("/jobs/resign", (World w, string? job) => Run(w, c => new { message = c.Resign(job ?? "club") }));
 
         // the country you manage, if you manage one: where it stands, its squad and its matches

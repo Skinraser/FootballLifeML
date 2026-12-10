@@ -37,7 +37,9 @@ public sealed partial class CareerGame
                                          string Reason, string Detail);
 
     /// <summary>One move your reputation has made, and the working behind it.</summary>
-    public sealed record ReputationChange(string Season, string Day, int Delta, int After, string Reason, string Detail);
+    /// <param name="SoFar">The season under way, as it would count if it ended today: shown, not yet counted.</param>
+    public sealed record ReputationChange(string Season, string Day, int Delta, int After, string Reason, string Detail,
+                                          bool SoFar = false);
 
     /// <summary>What has moved your reputation, newest first.</summary>
     public List<ReputationChange> ReputationHistory(int limit = 20) => _conn.Rows<ReputationRow>("""
@@ -45,9 +47,60 @@ public sealed partial class CareerGame
                reason AS Reason, detail AS Detail
         FROM career_reputation ORDER BY day DESC, id DESC LIMIT @limit
         """, new { limit })
-        .Select(r => new ReputationChange(SeasonCalendar.Label((int)r.Season), r.Day, (int)r.Delta, (int)r.After,
-                                          r.Reason, r.Detail))
+        .Select(r =>
+        {
+            // a season written before each line carried its league's own season said "2026/27" for
+            // a Georgian club's 2026; the club's league says how its seasons are called
+            var reason = r.Reason;
+            var label = SeasonCalendar.Label((int)r.Season);
+            if (OldSeasonLine.Match(reason) is { Success: true } m
+                && _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE name = @name LIMIT 1",
+                       new { name = m.Groups[2].Value }) is { } league)
+            {
+                label = LeagueSeasonLabel(league, int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture));
+                reason = $"The {label} season at {m.Groups[2].Value}";
+            }
+            return new ReputationChange(label, r.Day, (int)r.Delta, (int)r.After, reason, r.Detail);
+        })
         .ToList();
+
+    static readonly System.Text.RegularExpressions.Regex OldSeasonLine = new(@"^The (\d{4})/\d{2} season at (.+)$");
+
+    /// <summary>
+    /// The season under way at the club you manage, as it would count if it ended today: where you
+    /// stand, what was asked, the cups so far. Nothing is moved by it; it is the line the season's
+    /// end will write, read early, so a club you joined in the middle of a season is there too.
+    /// Null between jobs, before the season's first match, and once it has been written up.
+    /// </summary>
+    public ReputationChange? ReputationSoFar()
+    {
+        var c = Require();
+        if (!Managing(c) || c.CompetitionId == 0) return null;
+        var league = c.CompetitionId;
+        var ys = YourSeason(c);
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @ys AND club_id = @club AND left_on IS NULL",
+                new { ys, club = c.ClubId }) > 0) return null;
+        var table = Table(league, season: ys);
+        var mine = table.FirstOrDefault(r => r.ClubId == c.ClubId);
+        if (mine == null || mine.Played == 0) return null;
+        var group = mine.Group is { Length: > 0 } ? table.Where(r => r.Group == mine.Group).ToList() : table;
+        var place = group.FindIndex(r => r.ClubId == c.ClubId) + 1;
+        // the board's league objective as it stands; a season with none asked is judged on the table alone
+        var target = _conn.ExecuteScalar<long?>(
+            $"SELECT target FROM career_objective WHERE season = @ys AND club_id = @club AND kind = '{ObjectiveKinds.League}' " +
+            $"AND outcome IS NOT '{ObjectiveOutcomes.Superseded}' ORDER BY id DESC LIMIT 1",
+            new { ys, club = c.ClubId }) is { } t ? (int)t : place;
+        var worth = WeighSeason(c, ys, table, group, place, target, null);
+        var delta = Math.Clamp((int)Math.Round((worth.Standing - (int)c.Reputation) * ReputationPull),
+                               -ReputationStep, ReputationStep);
+        var label = LeagueSeasonLabel(league, ys);
+        var detail = worth.Detail.StartsWith("you finished ", StringComparison.Ordinal)
+            ? "you are " + worth.Detail["you finished ".Length..] : worth.Detail;
+        return new ReputationChange(label, Iso(c.Date), delta, Math.Clamp((int)c.Reputation + delta, 0, 100),
+            $"The {label} season at {ClubName(c.ClubId)}, so far",
+            $"{detail} If it ended today, that is a season for a manager of about {worth.Standing}; you are {c.Reputation}. " +
+            "It counts when the season is over.", SoFar: true);
+    }
 
     // ---- moving it ----
 
@@ -77,15 +130,19 @@ public sealed partial class CareerGame
     /// confidence is its own thing and is settled in <see cref="SettleYourSeason"/>; this is the
     /// world's opinion of you rather than your employer's.
     /// </summary>
-    internal (int Delta, int After, string Line) SettleReputation(Row c, DateOnly day, List<StandingRow> table,
-                                                                  List<StandingRow> group, int place, int target,
-                                                                  DivisionMove? move)
+    /// <param name="season">The league's own season: a calendar-year league's 2029, not the career's year.</param>
+    /// <param name="league">The league it was played in, which says how its seasons are called.</param>
+    internal (int Delta, int After, string Line) SettleReputation(Row c, DateOnly day, int season, long league,
+                                                                  List<StandingRow> table, List<StandingRow> group,
+                                                                  int place, int target, DivisionMove? move)
     {
-        var worth = WeighSeason(c, table, group, place, target, move);
+        var worth = WeighSeason(c, season, table, group, place, target, move);
         var delta = Math.Clamp((int)Math.Round((worth.Standing - (int)c.Reputation) * ReputationPull),
                                -ReputationStep, ReputationStep);
-        var after = MoveReputation(c, day, c.SeasonYear, delta, "season",
-            $"The {SeasonCalendar.Label(c.SeasonYear)} season at {ClubName(c.ClubId)}",
+        // one line a club's season: a year you change clubs in has a season at each, and the
+        // second must not be taken for the first one written again
+        var after = MoveReputation(c, day, season, delta, $"season-{c.ClubId}",
+            $"The {LeagueSeasonLabel(league, season)} season at {ClubName(c.ClubId)}",
             $"{worth.Detail} That is a season for a manager of about {worth.Standing}; you were {c.Reputation}.");
         var moved = after - (int)c.Reputation;
         var line = moved == 0
@@ -106,7 +163,7 @@ public sealed partial class CareerGame
     /// somebody expected. Beating the expectation is then added on top, and so is everything the
     /// league table does not know about: the cups, Europe, and going up or down.
     /// </summary>
-    SeasonWorth WeighSeason(Row c, List<StandingRow> table, List<StandingRow> group, int place, int target,
+    SeasonWorth WeighSeason(Row c, int season, List<StandingRow> table, List<StandingRow> group, int place, int target,
                             DivisionMove? move)
     {
         var standings = ClubStandings();
@@ -128,7 +185,7 @@ public sealed partial class CareerGame
         // how big the football around you is, for the things the league table cannot price
         var league = ladder.Count == 0 ? 40 : (int)Math.Round(ladder.Average());
         var beyond = 0;
-        foreach (var (line, worth) in Silverware(c, c.SeasonYear, league))
+        foreach (var (line, worth) in Silverware(c, season, league))
         {
             beyond += worth;
             parts.Add(line);

@@ -7,7 +7,7 @@ import { Component, input, output } from '@angular/core';
     <div class="tab-bar">
       <span class="pad-btn wide">LT</span>
       @for (t of tabs(); track t) {
-        <button class="tab" [class.active]="$index === selected()" (click)="pick.emit($index)">{{ t }}</button>
+        <button class="tab" tabindex="-1" [class.active]="$index === selected()" (click)="pick.emit($index)">{{ t }}</button>
       }
       <span class="pad-btn wide">RT</span>
     </div>

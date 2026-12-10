@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
+  WatchingClub, PitchView, InterviewView,
   AcademyScreen,
   Award,
   WorldOverviewView,
@@ -331,7 +332,7 @@ export class CareerApi {
   offerOnLoan = (playerId: number) => this.post<{ message: string }>(`/loans/${playerId}/offer`, {});
   keepHim = (playerId: number) => this.post<{ message: string }>(`/loans/${playerId}/keep`, {});
 
-  club = () => this.get<ClubView | null>('/club');
+  club = (season?: number) => this.get<ClubView | null>('/club', { season });
   /** What the supporters make of you, and who has come (docs/fans.md). */
   fans = () => this.get<FansView | null>('/fans');
   setTicketPrice = (price: number) => this.put<{ message: string }>('/fans/ticket', { price });
@@ -351,6 +352,19 @@ export class CareerApi {
   trophies = () => this.get<TrophiesView>('/manager/trophies');
   /** One season of one competition under you: its matches, record and scorers. */
   seasonDetail = (reference: string, club: number) => this.get<SeasonDetailView>('/manager/trophies/season', { reference, club });
+
+  /** The clubs keeping an eye on you, and letting one know you would be interested. */
+  watching = () => this.get<WatchingClub[]>('/manager/watching');
+  /** Offering yourself to a club with no job open: whether you can, and its answer when it gives one. */
+  pitch = (clubId: number) => this.get<PitchView>(`/manager/pitch/${clubId}`);
+  pitches = () => this.get<PitchView[]>('/manager/pitches');
+  offerYourself = (clubId: number) => this.post<{ message: string }>(`/manager/pitch/${clubId}`, {});
+  letKnow = (clubId: number, interested = true) =>
+    this.post<{ message: string }>(`/manager/watching/${clubId}?interested=${interested}`, {});
+  /** An application's interview: three questions, answered one at a time before the board decides. */
+  interview = (offerId: number) => this.get<InterviewView>(`/jobs/offers/${offerId}/interview`);
+  answerInterview = (offerId: number, n: number, answer: number) =>
+    this.post<InterviewView>(`/jobs/offers/${offerId}/interview/${n}/${answer}`, {});
 
   jobs = () => this.get<JobsView>('/jobs');
   applyForJob = (clubId: number) => this.post<{ message: string }>(`/jobs/${clubId}/apply`, {});

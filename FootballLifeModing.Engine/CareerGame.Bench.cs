@@ -20,8 +20,9 @@ public sealed partial class CareerGame
         $"SELECT player_id FROM {(nation ? "career_nation_lineup" : "career_lineup")} WHERE slot >= {BenchFrom} ORDER BY slot").ToList();
 
     /// <summary>
-    /// The bench for a match: the men you named, in your order, while they are fit and not in the
-    /// XI; the places left go to a keeper (when none is named) and then the best of the rest.
+    /// The bench for a match: the men you named, while they are fit and not in the XI; the places
+    /// left go to a keeper (when none is named) and then the best of the rest. It is listed by
+    /// position, as the tactics list them, from the keeper forwards.
     /// </summary>
     static List<SquadPlayer> FillBench(Lineup xi, IReadOnlyList<SquadPlayer> squad, IReadOnlyList<long> named)
     {
@@ -36,7 +37,8 @@ public sealed partial class CareerGame
             && rest.FirstOrDefault(p => p.Position == Positions.GK) is { } keeper)
             bench.Add(keeper);
         bench.AddRange(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - bench.Count));
-        return bench!;
+        // the bench reads like the tactics: from the keeper forwards, the better man first in a position
+        return bench.OrderBy(p => p!.Position).ThenByDescending(p => p!.Level).ToList()!;
     }
 
     /// <summary>Names the bench (ids in order; null leaves a place to be filled on the day).</summary>

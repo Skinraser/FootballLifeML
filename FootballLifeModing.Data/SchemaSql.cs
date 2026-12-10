@@ -861,6 +861,10 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_finance_week (club_id INTEGER NOT NULL, date TEXT NOT NULL, season INTEGER NOT NULL,
                                                             balance INTEGER NOT NULL, income INTEGER NOT NULL, costs INTEGER NOT NULL,
+                                                            -- the same takings and spending by source, so far this season
+                                                            -- (null on weeks written before they were kept)
+                                                            in_gate INTEGER, in_tv INTEGER, in_commercial INTEGER, in_prize INTEGER,
+                                                            in_transfers INTEGER, out_wages INTEGER, out_running INTEGER, out_transfers INTEGER,
                                                             PRIMARY KEY (club_id, date))
             """;
         // the searches you have kept on the transfer screen, each the filters as the screen sent
@@ -905,6 +909,53 @@ static class SchemaSql
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_nation_ask_tag ON career_nation_ask (tag)";
         yield return "CREATE INDEX IF NOT EXISTS career_nation_ask_open ON career_nation_ask (outcome)";
+        foreach (var sql in Watching()) yield return sql;
+        foreach (var sql in BoardMoves()) yield return sql;
+    }
+
+    /// <summary>
+    /// The clubs keeping you on a list, and the interviews for the jobs you have asked for (
+    /// docs/manager-market.md): the job market without a reputation number reads what you have done,
+    /// where you are known, and what you say to the people who decide.
+    /// </summary>
+    public static IEnumerable<string> Watching()
+    {
+        // a club with no job open that would want you if it had one: since when, what it has seen,
+        // and whether you have let it know you would listen
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_watch (club_id INTEGER PRIMARY KEY, since TEXT NOT NULL,
+                                                     need TEXT, interest INTEGER NOT NULL DEFAULT 0)
+            """;
+        // the questions of an application's interview, each with its answers as JSON
+        // ([{"Text": "...", "Kind": "plan"}]) and the one you gave
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_interview (offer_id INTEGER NOT NULL, n INTEGER NOT NULL,
+                                                         who TEXT NOT NULL, question TEXT NOT NULL, answers TEXT NOT NULL,
+                                                         answer INTEGER, PRIMARY KEY (offer_id, n))
+            """;
+        // a club you offered yourself to with no job open: when, when its board answers, and what it said
+        // (outcome: 'no', 'list' — kept in mind, its manager on shorter notice — or 'move': it made room for you)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_pitch (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, date TEXT NOT NULL,
+                                                     answers_on TEXT NOT NULL, outcome TEXT, said TEXT)
+            """;
+    }
+
+    /// <summary>
+    /// Every move the board's confidence in you has made, and what moved it: a result against what
+    /// a squad like yours should take, an answer to the board, an objective judged, a season's
+    /// verdict. The Board screen reads its line and its list from here.
+    /// </summary>
+    public static IEnumerable<string> BoardMoves()
+    {
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_confidence (id INTEGER PRIMARY KEY, date TEXT NOT NULL,
+                                                          club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                          -- where it went to, and by how much (0 for the day a job begins)
+                                                          value INTEGER NOT NULL, delta INTEGER NOT NULL,
+                                                          what TEXT NOT NULL, why TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_confidence_club ON career_confidence (club_id, season)";
     }
 
     static string Column(FieldDef f)

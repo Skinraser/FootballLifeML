@@ -3,13 +3,18 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
-import { ExportReport, GameLinkStatus, MatchView, OppositionReport, Tactics, TalkOptionsView } from '../core/models';
+import { ExportReport, GameLinkStatus, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { ScoreData, ScoreDialog, ScoreResult, TalkData, TalkDialog } from '../shared/match-dialogs';
 import { listKey, padFocus } from '../shared/pad-list';
 
 /** The match runner's steps, in words. */
+function ordinal(n: number) {
+  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] ?? s[v] ?? s[0]);
+}
+
 const STAGES: Record<string, string> = {
   launching: 'Starting the game', opening_menu: 'Getting to Kick Off', starting: 'Starting', to_team_selection: 'Opening Kick Off', writing_squads: 'Writing the squads', selecting_teams: 'Selecting the teams',
   kickoff: 'Kicking off', waiting_match: 'Play your match', collecting: 'Reading the stats', done: 'Handing the result over',
@@ -31,14 +36,24 @@ const STAGES: Record<string, string> = {
       <div class="md-screen">
         <!-- which match, and where you are in getting it played -->
         <section class="panel top">
+          <!-- as the canvas has it: crest, name, v, name, crest; then where; then the odds from the two XIs -->
           <div class="teams">
             <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 44px" />
-            <div class="who">
-              <div class="h">{{ m.fixture.home }} <span class="v">v</span> {{ m.fixture.away }}</div>
-              <div class="muted">{{ where(m) }}</div>
-            </div>
+            <span class="nm">{{ m.fixture.home }}</span>
+            <span class="v">v</span>
+            <span class="nm">{{ m.fixture.away }}</span>
             <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 44px" />
           </div>
+          <div class="who">
+            <span class="k">{{ compLine(m) }}</span>
+            <span class="muted">{{ where(m) }}</span>
+          </div>
+          @if (odds(m); as o) {
+            <div class="odds">
+              <div class="meter"><i [style.width.%]="o.home" class="h"></i><i [style.width.%]="o.draw" class="d"></i><i [style.width.%]="o.away" class="a"></i></div>
+              <div class="lg"><span><b>{{ o.home }}%</b> win</span><span><b>{{ o.draw }}%</b> draw</span><span><b>{{ o.away }}%</b> win</span></div>
+            </div>
+          }
         </section>
 
         <div class="row">
@@ -191,9 +206,18 @@ const STAGES: Record<string, string> = {
     .primary:disabled { opacity: .45; cursor: default; }
     .acts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
 
-    .top { flex: none; display: flex; align-items: center; gap: 28px; flex-direction: row; }
-    .teams { display: flex; align-items: center; gap: 16px; flex: none; min-width: 440px; }
-    .teams .who { text-align: left; }
+    .top { flex: none; display: flex; align-items: center; gap: 18px; flex-direction: row; padding: 12px 18px; }
+    .teams { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .teams .nm { font: 800 26px var(--heading); white-space: nowrap; }
+    .teams .v { color: var(--faint); font: 600 16px var(--heading); margin: 0 4px; }
+    .who { display: flex; flex-direction: column; min-width: 0; margin-left: 18px; }
+    .who .muted { font-size: 13px; }
+    .odds { margin-left: auto; display: flex; flex-direction: column; gap: 5px; width: 300px; flex: none; }
+    .odds .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+    .odds .meter i { display: block; height: 100%; }
+    .odds .meter .h { background: var(--accent); } .odds .meter .d { background: #8a94a8; } .odds .meter .a { background: var(--info); }
+    .odds .lg { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); }
+    .odds .lg b { color: var(--text); font: 700 14px var(--heading); }
 
     .row { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 18px; }
     .row > .panel { min-height: 0; }
@@ -266,6 +290,9 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   protected readonly talk = signal<TalkOptionsView | null>(null);
   protected readonly busy = signal(false);
 
+  /** Your league's table, read for where the two sides stand. */
+  protected readonly table = signal<StandingRow[]>([]);
+
   protected override async load() {
     const id = Number(this.fixture());
     if (!id) return;
@@ -276,6 +303,8 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     this.tactics.set(tactics);
     this.link.set(link);
     void this.api.opposition(id).then(r => this.report.set(r)).catch(() => undefined);
+    // where the two stand, for the line under the names (a league match only: a cup tie has no table)
+    if (match.fixture.kind === 'league') void this.api.home().then(h => this.table.set(h.table)).catch(() => undefined);
     if (match.fixture.yours && match.fixture.homeGoals === null) void this.loadTalk(id);
     if (link.play.running) this.watch();
     // the focus starts on what comes next: the report once it is played, else kicking off here
@@ -315,13 +344,32 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     this.busy.set(false);
   }
 
-  protected where(m: MatchView): string {
+  /** "Erovnuli Liga · Round 14": the competition and the round, over the line that says where. */
+  protected compLine(m: MatchView): string {
     const parts = [m.fixture.competition ?? this.state.info()?.competition ?? ''];
     if (m.fixture.stage) parts.push(m.fixture.stage);
-    else if (m.fixture.round) parts.push(`matchday ${m.fixture.round}`);
-    parts.push(day(m.fixture.date));
-    if (m.homeStrength !== null) parts.push(`XI ${m.homeStrength} v ${m.awayStrength}`);
+    else if (m.fixture.round) parts.push(`Round ${m.fixture.round}`);
     return parts.filter(x => x).join(' · ');
+  }
+
+  /** "Saturday 1 August · 3rd v 1st · XI 71 v 74": the day, where the two stand, and the two XIs. */
+  protected where(m: MatchView): string {
+    const parts = [new Date(m.fixture.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })];
+    const place = (id: number) => this.table().find(r => r.clubId === id)?.position;
+    const a = place(m.fixture.homeId), b = place(m.fixture.awayId);
+    if (a && b) parts.push(`${ordinal(a)} v ${ordinal(b)}`);
+    if (m.homeStrength !== null) parts.push(`XI ${m.homeStrength} v ${m.awayStrength}`);
+    return parts.join(' · ');
+  }
+
+  /** The chances read off the two XIs, as on Overview: the home side's on the left. */
+  protected odds(m: MatchView) {
+    if (m.homeStrength == null || m.awayStrength == null) return null;
+    const edge = m.homeStrength - m.awayStrength + 1.2;
+    const draw = Math.max(14, 30 - Math.abs(edge) * 2.2);
+    const home = Math.round(Math.max(3, Math.min(97 - draw, 50 + edge * 4.4 - draw / 2)));
+    const d = Math.round(draw);
+    return { home, draw: d, away: Math.max(0, 100 - home - d) };
   }
 
   /** Whether the match is the country's you manage rather than your club's. */

@@ -45,7 +45,7 @@ const KINDS: Record<string, string> = {
   imports: [MatButtonModule, DataList, Crest, TeamLink, NgTemplateOutlet],
   template: `
     <div class="screen world-screen">
-      <div class="world-main" [class.wide]="beside() === 'none'">
+      <div class="world-main" [class.wide]="beside() === 'none'" [class.slim]="beside() === 'rank'">
       <section class="panel map-card">
         <div class="card-head">
           <h1 class="h">Football world</h1>
@@ -362,14 +362,14 @@ const KINDS: Record<string, string> = {
             </div>
             <div class="pop-tiles">
               <div class="tile"><span class="k">Rank</span><b class="n gold">{{ r.rank }}</b></div>
-              <div class="tile"><span class="k">Coefficient</span><b class="n">{{ fixed(r.total) }}</b></div>
+              <div class="tile"><span class="k">Coefficient</span><b class="n">{{ rankNumber(r.total) }}</b></div>
               <div class="tile"><span class="k">Moved</span><b class="n" [class.teal]="r.moved > 0" [class.red]="r.moved < 0">{{ r.moved > 0 ? '+' + r.moved : r.moved || '—' }}</b></div>
             </div>
             <span class="label">Seasons counted</span>
             <div class="seasons">
               @for (v of r.values; track $index) {
                 <div class="sea"><span class="muted">{{ shownRanking()?.columns?.[$index] }}</span>
-                  <i><b [style.width.%]="seasonPct(v)"></b></i><span class="n">{{ fixed(v) }}</span></div>
+                  <i><b [style.width.%]="seasonPct(v)"></b></i><span class="n">{{ rankNumber(v) }}</span></div>
               }
             </div>
             <span class="label">What the rank buys next season</span>
@@ -569,6 +569,8 @@ const KINDS: Record<string, string> = {
     /* ------------------------------- the world, with what is on beside it (the canvas's column) */
     .world-main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; min-height: 0; }
     .world-main > .panel { min-height: 0; }
+    /* the rankings' panel beside the table is a narrower column, so the table keeps its seasons */
+    .world-main.slim { grid-template-columns: minmax(0, 1fr) 340px; }
     .beside { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
     /* the column beside the map does not scroll — the map is the height of the screen — so each
        panel in it scrolls on its own; without it the list of competitions and the world ranking
@@ -716,10 +718,17 @@ const KINDS: Record<string, string> = {
     .mt.mine { background: var(--accent-soft); color: var(--accent); border-radius: 6px; }
     .mt.gap { margin-top: 10px; border-top: 1px dashed var(--line-strong); }
     .seasons { display: flex; flex-direction: column; gap: 6px; }
-    .sea { display: grid; grid-template-columns: 70px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 12px; }
-    .sea i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: block; }
-    .sea i b { display: block; height: 100%; border-radius: 3px; background: #5AA9FF; }
-    .sea .n { text-align: right; }
+    .sea { display: grid; grid-template-columns: 72px minmax(0, 1fr) 58px; gap: 10px; align-items: center; font-size: 12px; }
+    .sea i { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .05); display: block; }
+    /* the seasons gone are quiet; the one being played is the one in colour */
+    .sea i b { display: block; height: 100%; border-radius: 2px; background: rgba(90, 169, 255, .45); }
+    .sea:last-child i b { background: #5AA9FF; }
+    .sea .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .sea:last-child .n { color: var(--text); }
+    /* three tiles across a 340px column: the coefficient's number is the widest of them */
+    .rp .pop-tiles .tile { padding: 8px 9px; min-width: 0; }
+    .rp .pop-tiles b { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp .lp-head .h { font-size: 22px; }
     .rp .cup h4 { opacity: 1; color: var(--muted); }
 
     /* Countries: a confederation's countries, and the one pointed at in full */
@@ -1301,37 +1310,67 @@ export class WorldPage extends CareerPage {
   protected readonly rankRows = computed(() =>
     (this.shownRanking()?.rows ?? []).map((r, key) => ({ ...r, key })));
 
-  /** Rank, how far it has moved, the country, a column a season, and the coefficient. */
-  /**
-   * A screen too narrow for every season a ranking counts shows only the last three in the table;
-   * the panel beside it still lists them all.
-   */
-  private readonly narrow = signal(typeof window !== 'undefined' && window.innerWidth < 1500);
-  private readonly onResize = () => this.narrow.set(window.innerWidth < 1500);
+  /** The window's width: how many of a ranking's seasons the table has room for. */
+  private readonly width = signal(typeof window !== 'undefined' ? window.innerWidth : 1600);
+  private readonly onResize = () => this.width.set(window.innerWidth);
 
+  /**
+   * The decimals a ranking's numbers need: three for UEFA's and the AFC's coefficients, none for
+   * CAF's points or CONCACAF's rating, whose ".000" only made every column wider.
+   */
+  private readonly rankDecimals = computed(() => {
+    const rows = this.shownRanking()?.rows ?? [];
+    return rows.every(r => [...r.values, r.total].every(v => Math.abs(v - Math.round(v)) < 1e-6)) ? 0 : 3;
+  });
+
+  /** A ranking's number as its table shows it. */
+  protected rankNumber(v: number | undefined) {
+    return v === undefined ? '' : v.toFixed(this.rankDecimals());
+  }
+
+  /** A season's column head, short enough for one line: "2025/26 CL" → "25/26 CL", "2026" stays. */
+  private static seasonLabel(label: string) {
+    return label.replace(/\b(19|20)(\d\d)\/(\d\d)\b/, '$2/$3');
+  }
+
+  /**
+   * Rank, how far it has moved, the country, a column a season, the coefficient and a column a
+   * cup. Every column the ranking has fits on the left of the panel beside it where there is room;
+   * where there is not, the oldest seasons are left out of the table — never squeezed until their
+   * numbers are cut off — and the panel beside it still lists them all.
+   */
   protected readonly rankColumns = computed<Column<Row<NationRankRow>>[]>(() => {
-    const all = this.shownRanking()?.columns ?? [];
-    const from = this.narrow() ? Math.max(0, all.length - 3) : 0;
+    const ranking = this.shownRanking();
+    const all = ranking?.columns ?? [];
+    const cups = ranking?.competitions ?? [];
+    // the room the table has: the window, less the page's margins, the panel beside it (340px)
+    // and the card's own padding; then what the fixed columns take, each with its 12px gap
+    const room = this.width() - 48 - 340 - 18 - 72;
+    const fixedCols = 40 + 36 + 190 + 96 + cups.length * 64 + (4 + cups.length) * 12;
+    const season = this.rankDecimals() === 0 ? 56 : 68;
+    const fits = Math.max(3, Math.floor((room - fixedCols) / (season + 12)));
+    const from = Math.max(0, all.length - fits);
     const columns = all.slice(from);
     return [
-      { label: '#', value: r => r.rank, width: this.narrow() ? '32px' : '48px', align: 'end' },
-      { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: this.narrow() ? '32px' : '48px', align: 'center', kind: 'muted' },
+      { label: '#', value: r => r.rank, width: '40px', align: 'end' },
+      { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: '36px', align: 'center', kind: 'muted' },
       {
-        label: 'Association', value: r => r.nation, width: this.narrow() ? 'minmax(150px, 2fr)' : 'minmax(170px, 2.2fr)',
+        label: 'Association', value: r => r.nation, width: 'minmax(150px, 1fr)',
         crest: r => ({ kind: 'nations' as const, id: r.nationId || null, name: r.nation }),
       },
       ...columns.map((label, i) => ({
-        label, value: (r: Row<NationRankRow>) => fixed(r.values[from + i]), width: '1fr', align: 'end' as const,
+        label: WorldPage.seasonLabel(label), value: (r: Row<NationRankRow>) => this.rankNumber(r.values[from + i]),
+        width: `minmax(${season}px, ${season + 16}px)`, align: 'end' as const,
         // the season being played is the live one, the ones before it are history
         kind: (i === columns.length - 1 ? 'text' : 'muted') as 'text' | 'muted',
       })),
-      { label: 'Coefficient', value: r => fixed(r.total), width: '1.2fr', align: 'end', kind: 'strong' },
+      { label: 'Coefficient', value: r => this.rankNumber(r.total), width: '96px', align: 'end', kind: 'strong' },
       // a column a cup: how many clubs of the association it takes, blank where it takes none
-      ...(this.shownRanking()?.competitions ?? []).map(cup => ({
+      ...cups.map(cup => ({
         label: cup.short,
         value: (r: Row<NationRankRow>) => (r.places ?? []).find(p => p.competitionId === cup.id)?.count || '',
-        width: this.narrow() ? '52px' : '80px',
-        align: 'end' as const,
+        width: '64px',
+        align: 'center' as const,
       })),
     ];
   });

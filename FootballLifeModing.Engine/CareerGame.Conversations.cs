@@ -283,8 +283,7 @@ public sealed partial class CareerGame
                     break;
                 case Audience.Board:
                     if (Math.Abs(e.By) < 0.05) break;
-                    _conn.Execute("UPDATE career SET board_confidence = max(0, min(100, board_confidence + @by)) WHERE id = 1",
-                        new { by = (int)Math.Round(e.By, MidpointRounding.AwayFromZero) });
+                    BoardBy(d, (int)Math.Round(e.By, MidpointRounding.AwayFromZero), UpperFirst(e.Why), "what you said to the board");
                     lines.Add($"{Words.Who(e.Who)} {Words.Verb(e.By, false, false)} — {e.Why}.");
                     break;
                 case Audience.Player when e.PlayerId is { } p:

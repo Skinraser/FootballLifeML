@@ -329,7 +329,10 @@ public sealed record SeasonFinanceView(string Season, long Income, long Gate, lo
 /// included (docs/objectives.md).
 /// </summary>
 public sealed record BoardView(int Confidence, string Mood, string Expectation, int TargetPosition, int? Position,
-                               int StrengthRank, int Clubs, IReadOnlyList<ObjectiveView> Objectives);
+                               int StrengthRank, int Clubs, IReadOnlyList<ObjectiveView> Objectives,
+                               // the season shown, its label, the seasons the board has asked you for
+                               // something here (newest first), and what moved its confidence, oldest first
+                               int Season, string SeasonLabel, IReadOnlyList<int> Seasons, IReadOnlyList<ConfidenceMove> Moves);
 
 public sealed record ClubView(long Id, string Name, string? Nation, string? Competition, FinanceView Finances, BoardView Board, int Squad);
 
@@ -355,7 +358,8 @@ public sealed record VacancyView(long ClubId, string Club, string? Competition, 
                                  IReadOnlyList<CareerGame.JobFactor>? Factors = null,
                                  string? Decides = null, string? TurnedDownUntil = null,
                                  string? Opened = null, string? BetterFrom = null,
-                                 string? Need = null, string? NeedTitle = null, string? Wants = null);
+                                 string? Need = null, string? NeedTitle = null, string? Wants = null,
+                                 IReadOnlyList<CareerGame.ShortlistEntry>? Shortlist = null, long? Interview = null);
 
 /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
 /// <param name="By">The day they answer, for an application; the day it is off the table, for an offer.</param>
@@ -423,17 +427,19 @@ public sealed record RecordView(int Played, int Won, int Drawn, int Lost);
 /// <param name="LocksOn">The day of its first match, when the squad is fixed.</param>
 public sealed record CallUpWindowView(string Id, string From, string To, bool Open, bool Locked, string? LocksOn);
 
-/// <param name="Standing">
-/// How big a job your own club is on the same 0-100 scale, so the screen can say where you are
-/// managing against what you are worth.
-/// </param>
-/// <param name="History">Every move your reputation has made, newest first (docs/reputation.md).</param>
-/// <param name="Ceiling">The biggest job that will look at you today.</param>
-public sealed record ManagerView(string Name, int Reputation, string Club, string StartedAt, string Since, IReadOnlyList<SeasonRow> Seasons,
+/// <summary>You as the football world sees you: no number, but what you did, where it is known and what it says about you.</summary>
+/// <param name="Known">Where you are known, best first, then the rest of each continent you worked on.</param>
+/// <param name="Labels">What you are known for; the bad ones fade.</param>
+/// <param name="Record">Every season and campaign, newest first, against what was asked.</param>
+/// <param name="Lately">What the last twelve months changed in how you are seen.</param>
+/// <param name="Watching">How many clubs are keeping an eye on you.</param>
+public sealed record ManagerView(string Name, string Club, string StartedAt, string Since, IReadOnlyList<SeasonRow> Seasons,
                                  int Played, int Won, int Drawn, int Lost, bool Managing = true,
                                  IReadOnlyList<SpellView>? Spells = null,
-                                 IReadOnlyList<CareerGame.ReputationChange>? History = null, int Standing = 0,
-                                 int Ceiling = 0);
+                                 IReadOnlyList<CareerGame.KnownView>? Known = null,
+                                 IReadOnlyList<CareerGame.ManagerLabel>? Labels = null,
+                                 IReadOnlyList<CareerGame.RecordLine>? Record = null,
+                                 IReadOnlyList<string>? Lately = null, int Watching = 0);
 
 public sealed record HomeView(CareerInfo Career, FixtureView? Next, MatchView? Last, IReadOnlyList<FixtureView> Recent,
                               IReadOnlyList<StandingRow> Table, IReadOnlyList<MessageView> Messages, BoardView? Board, FinanceView? Finances);

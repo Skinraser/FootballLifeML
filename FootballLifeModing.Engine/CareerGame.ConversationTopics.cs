@@ -81,8 +81,10 @@ public sealed partial class CareerGame
             return;
         }
 
-        // the supporters have turned
-        if (Confidence(club) < Fans.Restless && !AskedLately(Topics.Crowd, null, d, 28))
+        // the supporters have turned. Only on a fresh grievance: with no match played since the
+        // press last asked (a summer between seasons) their mood cannot have moved, so the
+        // question would just be asked again about the same thing
+        if (Confidence(club) < Fans.Restless && !AskedLately(Topics.Crowd, null, d, 28) && PlayedSinceAsked(Topics.Crowd, club))
         {
             Ask(c, d, club, Speaker.Press, Topics.Crowd,
                 $"The {name} supporters have been getting at you. What do you say to them?");
@@ -120,6 +122,15 @@ public sealed partial class CareerGame
             Ask(c, d, club, Speaker.Press, Topics.Unhappy,
                 $"{PlayerName(sulking)} does not look a happy man. Is there a problem?", player: sulking);
     }
+
+    /// <summary>Whether the club has played since the topic was last raised (or it never was).</summary>
+    bool PlayedSinceAsked(string topic, long club) =>
+        _conn.ExecuteScalar<string?>("SELECT max(date) FROM career_conversation WHERE topic = @topic AND club_id = @club",
+            new { topic, club }) is not { } asked
+        || _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM fixture WHERE home_goals IS NOT NULL AND date > @asked
+              AND (home_club_id = @club OR away_club_id = @club)
+            """, new { asked, club }) > 0;
 
     (long Id, DateOnly Date)? NextAgainst(long club, long other, DateOnly d, int days)
     {

@@ -95,20 +95,4 @@ public class FinanceObjectiveTests
         Assert.Equal(books.Result >= books.Target ? CareerGame.ObjectiveOutcomes.Met : CareerGame.ObjectiveOutcomes.Missed,
                      books.Outcome);
     }
-
-    [Fact]
-    public void The_books_are_not_a_trophy()
-    {
-        var (tmp, db, structures, top) = SharedPhaseTests.World();
-        using var _t = tmp;
-        using var _d = db;
-        var game = new CareerGame(db, structures);
-        game.Start("Manager", top[^1], seed: 5);
-        SharedPhaseTests.PlayOut(game, top[^1]);
-
-        // balancing the books is the board's business, not the world's: it moves confidence with
-        // the cups and does nothing to what kind of manager people think you are (docs/reputation.md)
-        var move = (game.Manager().History ?? []).Single(h => h.Reason.Contains("season at", StringComparison.Ordinal));
-        Assert.DoesNotContain("books", move.Detail, StringComparison.OrdinalIgnoreCase);
-    }
 }

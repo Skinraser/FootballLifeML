@@ -164,6 +164,7 @@ public sealed partial class CareerGame
         var room = MostVacancies - (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
         if (room <= 0) return 0;
         var already = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
+        var pushed = PushedClubs(day);
         var reputations = ClubStandings();
         var candidates = new List<(long Club, long Competition, int Behind, string Reason)>();
         foreach (var league in WorldLeagues())
@@ -192,7 +193,8 @@ public sealed partial class CareerGame
                 var behind = row.Position - expected;
                 // a board parts with its manager once the side is further below where its squad
                 // should be than that board will stand, and not while the man is new to it
-                if (behind < ClubPatience(c, row.ClubId)) continue;
+                // a board you have offered yourself to and that would have you stands less
+                if (behind < ClubPatience(c, row.ClubId) - (pushed.Contains(row.ClubId) ? PitchPush : 0)) continue;
                 if (StillNew(row.ClubId, day, NewManagerDays)) continue;
                 // the job is in the league the club plays in now, which after a season over may
                 // not be the one it finished in
@@ -285,30 +287,34 @@ public sealed partial class CareerGame
         var c = Require();
         // one conversation at a time: a club will not talk to a manager who is already talking
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE status = 'open' AND kind = 'approach'") > 0) return;
-        var mine = (int)c.Reputation;
+        var me = CaseFor(c);
         // the longer you are out of work the further down you will look, as a manager does: a
-        // career with nothing within its usual band would otherwise never be offered anything
+        // career with nothing near its last job would otherwise never be offered anything
         var weeksOut = c.UnemployedSince is { } since
             ? Math.Max(0, (c.Date.DayNumber - DateOnly.ParseExact(since, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber) / 7)
             : 0;
-        var floor = mine - 25 - weeksOut * 3;
+        var floor = me.Biggest - 30 - weeksOut * 3;
         // a club that has already talked to you about this job, either way, does not ask again
         var asked = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_job_offer")
             .ToLookup(x => x.Club, x => x.Date);
+        var watching = WatchList();
+        // a club you offered yourself to that said it would keep you in mind counts as one you told
+        foreach (var club in PushedClubs(day)) watching[club] = true;
         var candidates = Vacancies()
-            .Where(v => v.Reputation <= mine + ReachFor(c) * 3 / 4 && v.Reputation >= floor)
+            .Where(v => v.Reputation >= floor || watching.ContainsKey(v.ClubId))
             .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
             .Where(v => !asked[v.ClubId].Any(d => string.CompareOrdinal(d, v.Opened) >= 0))
             .ToList();
         if (candidates.Count == 0) return;
         // a club asks when you clear its bar by enough to be worth the call: by more when you are
-        // in a job, which it would have to prise you out of, than when you are free
-        var me = CaseFor(c);
+        // in a job, which it would have to prise you out of, than when you are free. A club that
+        // has been watching you needs less, and one you told you were interested needs less again.
         var margin = Managing(c) ? ApproachMarginInWork : ApproachMarginOutOfWork;
         var pick = candidates
-            .Select(v => (v, j: Weigh(c, me, v, day)))
-            .Where(x => x.j.Score + x.j.Taste >= x.j.Bar + margin)
-            .OrderByDescending(x => x.v.Reputation).ThenBy(x => x.v.ClubId)
+            .Select(v => (v, j: Weigh(c, me, v, day), w: watching.TryGetValue(v.ClubId, out var w) ? w : (bool?)null))
+            .Where(x => x.j.Score + x.j.Taste >= x.j.Bar + margin - (x.w is { } told ? told ? 4 : 2 : 0))
+            .OrderByDescending(x => x.w == true).ThenByDescending(x => x.w != null)
+            .ThenByDescending(x => x.v.Reputation).ThenBy(x => x.v.ClubId)
             .Select(x => x.v).FirstOrDefault();
         if (pick == null) return;
         var name = ClubName(pick.ClubId);
@@ -343,17 +349,18 @@ public sealed partial class CareerGame
             throw new InvalidOperationException("you already have that job");
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE club_id = @club AND status = 'open'", new { club = clubId }) > 0)
             throw new InvalidOperationException("you are already talking to that club");
-        if (v.Reputation > CeilingFor(c))
-            throw new InvalidOperationException("that job is out of your reach; build your reputation first");
         if (TurnedDownUntil(clubId, day) is { } again)
             throw new InvalidOperationException(
                 $"they turned you down lately and will not read another application before {again.ToString("d MMMM", CultureInfo.InvariantCulture)}");
         var name = ClubName(clubId);
         var decides = DecidesOn(v, day);
-        Offer(v, "application", day, decides: decides, expires: decides.AddDays(1),
+        var id = Offer(v, "application", day, decides: decides, expires: decides.AddDays(1),
             note: $"You have applied to manage {name}.");
+        // the board asks to see you: three questions, answered before it decides (CareerGame.Shortlist)
+        var me = CaseFor(c);
+        SetInterview(id, c, v, Weigh(c, me, v, decides), me);
         // "Argentinos Jrs." already ends a sentence; a second full stop after it reads as a typo
-        return $"Your application is with {name.TrimEnd('.')}. They will answer by "
+        return $"Your application is with {name.TrimEnd('.')}. They want to interview you, and will answer by "
                + $"{decides.ToString("d MMMM", CultureInfo.InvariantCulture)}.";
     }
 
@@ -392,20 +399,25 @@ public sealed partial class CareerGame
             var name = ClubName(o.ClubId);
             // a job that has gone was settled by FillVacancies, which tells you so itself
             if (Vacancy(o.ClubId) is not { } v) continue;
-            // the case for you against the manager they could get otherwise (CareerGame.JobCase)
-            if (Weigh(c, me, v, day).Clears)
+            // the case for you against the best of the others they could get (CareerGame.JobCase),
+            // and how the interview went, judged by what the board wants today
+            var weighed = Weigh(c, me, v, day);
+            var (points, said) = InterviewLanded(o.Id, v, weighed.Need, me);
+            var interview = said.Count == 0 ? "" : " " + string.Join(" ", said);
+            if (weighed.Score + weighed.Taste + points >= weighed.Bar)
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'open', kind = 'approach', expires = @expires, note = @note WHERE id = @id",
                     new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
                 Send(day, "job", $"{name} have offered you the job",
-                     $"{name} liked your application and would like you to take over. You have until {Iso(day.AddDays(JobOfferDays))} to answer.",
+                     $"{name} liked your application and would like you to take over.{interview} You have until {Iso(day.AddDays(JobOfferDays))} to answer.",
                      "job", o.Id, Importance.Alert, data: JobCard("offered", o.ClubId, o.Job, o.Id, null, day.AddDays(JobOfferDays)));
             }
             else
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'rejected', decides = @day WHERE id = @id", new { id = o.Id, day = Iso(day) });
                 Send(day, "job", $"{name} have turned you down",
-                     $"{name} have thanked you for your interest and will be looking elsewhere.", importance: Importance.Stop,
+                     $"{name} have thanked you for your interest and gone with {AsNamed(weighed.Rivals.FirstOrDefault()?.Name)}.{interview}",
+                     importance: Importance.Stop,
                      data: JobCard("refused", o.ClubId, o.Job));
             }
         }
@@ -481,6 +493,7 @@ public sealed partial class CareerGame
         // those of the club you have taken are yours (CareerGame.Draws)
         if (from != null) ReleaseDrawnTies(c.ClubId);
         ClaimDrawnTies(o.ClubId, day);
+        BoardStarts(day, "Your first day");
         // the coaching team the club has always had becomes a team of people you can change
         EnsureStaffAt(o.ClubId, day);
         // the deals you inherit are reviewed against your new club's place, not your old one's
@@ -680,6 +693,9 @@ public sealed partial class CareerGame
         JudgeNationalCampaigns(day);
         if (NationSackCheck(day)) return "Your country has sacked you.";
         OpenNationVacancies(day);
+        if (day.Day == 1) UpdateWatchList(day);
+        WatchedJobsOpened(day);
+        AnswerPitches(day);
         if (day.DayOfWeek == DayOfWeek.Monday)
         {
             if (SackCheck(day)) return "You have been sacked.";
@@ -743,6 +759,13 @@ public sealed partial class CareerGame
     /// <summary>Your standing, the jobs open to you, what is on the table, and the spells you have had.</summary>
     public JobsView Jobs()
     {
+        _memo = [];
+        try { return JobsNow(); }
+        finally { _memo = null; }
+    }
+
+    JobsView JobsNow()
+    {
         var c = Require();
         // only the clubs this screen mentions: the world has tens of thousands of them
         var wanted = Vacancies().Select(v => v.ClubId)
@@ -773,6 +796,7 @@ public sealed partial class CareerGame
                 Status: "rejected"))
             .ToList();
         var open = talking.Select(o => o.ClubId).ToHashSet();
+        var talkingOffer = talking.Where(o => o.Kind == "application").GroupBy(o => o.ClubId).ToDictionary(g => g.Key, g => (long?)g.First().Id);
 
         // the league the job is in is the one the vacancy was opened in, not the one the club is
         // in now: a club relegated since has already been moved, and naming its new division
@@ -787,23 +811,24 @@ public sealed partial class CareerGame
                 // the club's view of you, on the day it would answer if you applied today
                 var decides = DecidesOn(v, c.Date);
                 var weighed = Weigh(c, me, v, decides);
+                var sl = Shortlist(weighed, InterviewSoFar(talkingOffer.GetValueOrDefault(v.ClubId), v, weighed.Need, me),
+                    ReadFor(c, me, v, weighed).Sentence);
                 var (verdict, read, better) = Assess(weighed, v, c.Date);
                 return new VacancyView(v.ClubId, Name(v.ClubId),
                     v.CompetitionId is { } id ? leagues.GetValueOrDefault(id) : null,
                     names.GetValueOrDefault(v.ClubId).Nation, v.Reason, v.Closes, (int)v.Reputation,
-                    Within: v.Reputation <= CeilingFor(c), Talking: open.Contains(v.ClubId), Kind: v.Kind,
+                    Within: true, Talking: open.Contains(v.ClubId), Kind: v.Kind,
                     Confederation: ConfederationName(names.GetValueOrDefault(v.ClubId).Confederation ?? 0),
                     Verdict: verdict, Read: read, Factors: weighed.Factors, Decides: Iso(decides),
                     TurnedDownUntil: TurnedDownUntil(v.ClubId, c.Date) is { } until ? Iso(until) : null,
                     Opened: v.Opened, BetterFrom: better is { } b ? Iso(b) : null,
-                    Need: weighed.Need, NeedTitle: NeedWords(weighed.Need).Title, Wants: NeedWords(weighed.Need).Wants);
+                    Need: weighed.Need, NeedTitle: NeedWords(weighed.Need).Title, Wants: NeedWords(weighed.Need).Wants,
+                    Shortlist: sl,
+                    Interview: talkingOffer.GetValueOrDefault(v.ClubId));
             })
             .ToList();
 
-        var spells = _conn.Rows<(long Id, long Club, string Started, string? Ended, string? Why, string Kind)>("""
-            SELECT id, club_id, started, ended, why, kind FROM career_job ORDER BY started DESC, id DESC
-            """).Select(s => new SpellView(Name(s.Club), s.Started, s.Ended, s.Why ?? "",
-                s.Kind == "nation" ? InternationalRecord(s.Club, s.Started) : RecordIn(s.Club, s.Started, s.Ended), s.Kind, s.Club)).ToList();
+        var spells = SpellViews();
 
         var managing = Managing(c);
         var league = managing && _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @club", new { club = c.ClubId }) is { } lg
@@ -815,6 +840,13 @@ public sealed partial class CareerGame
             Board: (int)c.BoardConfidence, FormRead: me.FormRead, RecordRead: me.RecordRead, Biggest: me.Biggest,
             Refused: refused);
     }
+
+    /// <summary>Every job you have held, newest first, with your record in it.</summary>
+    List<SpellView> SpellViews() =>
+        _conn.Rows<(long Id, long Club, string Started, string? Ended, string? Why, string Kind)>("""
+            SELECT id, club_id, started, ended, why, kind FROM career_job ORDER BY started DESC, id DESC
+            """).Select(s => new SpellView(ClubName(s.Club), s.Started, s.Ended, s.Why ?? "",
+                s.Kind == "nation" ? InternationalRecord(s.Club, s.Started) : RecordIn(s.Club, s.Started, s.Ended), s.Kind, s.Club)).ToList();
 
     /// <summary>A club's place in its league this season, once it has played a few games; null before that or with no league.</summary>
     int? LeaguePlaceOf(long club, int season)

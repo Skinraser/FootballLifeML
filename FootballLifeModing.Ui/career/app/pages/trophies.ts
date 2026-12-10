@@ -142,7 +142,7 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
                     <tr>
                       <th class="comp"></th>
                       <th class="best-h">Best</th>
-                      @for (col of columns(); track col.key) { <th class="yr" [class.split]="col.label.includes('/')">{{ shortSeason(col.label) }}</th> }
+                      @for (col of columns(); track col.key) { <th class="yr" [class.span]="col.label.includes('/')">{{ shortSeason(col.label) }}</th> }
                     </tr>
                     <tr class="clubs">
                       <th class="comp"><small>Club</small></th><th></th>
@@ -234,7 +234,8 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
     .grid .comp b { display: block; font: 700 15px/1.2 var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .grid .comp small { display: block; font-size: 11px; color: var(--faint); font-weight: 400; }
     .yr { min-width: 40px; font: 700 12px var(--heading); color: var(--faint); white-space: nowrap; }
-    .yr.split { font-size: 11px; }
+    /* a season across two years ("29/30"); not .split, which the app uses for its two-panel screens */
+    .yr.span { font-size: 11px; }
     .best-h { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
     .clubs th { height: 26px; }
     .club-dot { display: inline-grid; place-items: center; opacity: .55; }

@@ -5,16 +5,17 @@ using FootballLifeModing.Engine.Sim;
 
 namespace FootballLifeModing.Engine;
 
-// How a club makes up its mind about a manager: the case for you, laid against the manager it
+// How a club makes up its mind about a manager: the case for you, laid against the managers it
 // could get otherwise.
 //
-// Nothing here is a roll. Your case is your reputation moved by what a board can read about you —
-// how your side is doing against what its squad promised, what you have won and how your name has
-// moved lately, how big a leap this job is from anything you have held, and whether you are out
-// of work or were lately shown the door. The club's bar is how big the job is: the manager it
-// would get anyway. It comes down as the job stays open, because a club still looking in its last
-// week takes a chance it would not take on the first day. Clear it and they offer you the job;
-// fall short and they do not, and the same situation always gets the same answer.
+// Nothing here is a roll, and there is no reputation number in it. Your case is the job's size
+// moved by what a board can read about you — whether anybody in its country has heard of you,
+// what you are known for against what it wants, how your side is doing against what its squad
+// promised, what you have won, how big a leap this job is from anything you have held, and whether
+// you are out of work or were lately shown the door. The bar is the best of the other names on
+// its shortlist (CareerGame.Shortlist). It comes down as the job stays open, because a club still
+// looking in its last week takes a chance it would not take on the first day. Clear it and they
+// offer you the job; fall short and they do not, and the same situation always gets the same answer.
 //
 // Each board also has a taste of its own, a few points either way that nobody tells you: fixed
 // for that club in that career, like a player's temperament, not drawn again on the day. It is
@@ -22,9 +23,6 @@ namespace FootballLifeModing.Engine;
 // almost always, and wrong only about a call that was close anyway.
 public sealed partial class CareerGame
 {
-    /// <summary>How far above the job's size the bar starts, and how far below it it ends.</summary>
-    const int BarAtOpening = 3, BarAtClosing = -5;
-
     /// <summary>The most a board's own taste moves its view of you, either way.</summary>
     const int Taste = 3;
 
@@ -43,15 +41,20 @@ public sealed partial class CareerGame
     /// What you bring, before any one job is looked at: the same for every club reading it today,
     /// so the market works it out once and weighs every job against it.
     /// </summary>
-    internal sealed record ManagerCase(int Reputation, int Form, string FormRead, int Record, string RecordRead,
-                                       int Biggest, int Availability, string AvailabilityRead, ManagerHistory History);
+    internal sealed record ManagerCase(int Form, string FormRead, int Record, string RecordRead,
+                                       int Biggest, int Availability, string AvailabilityRead, ManagerHistory History,
+                                       Fame Fame, IReadOnlyList<ManagerLabel> Labels);
 
     /// <summary>A club's view of you for one job.</summary>
     /// <param name="Score">Your case for this job, on the job-size scale, without the board's own taste.</param>
-    /// <param name="Bar">The manager it could get otherwise, on the day it would decide.</param>
+    /// <param name="Bar">The best of the other names on its list, on the day it would decide.</param>
     /// <param name="Need">What the club wants from its next manager (<see cref="ClubNeeds"/>).</param>
-    internal sealed record JobCase(int Score, int Bar, int Taste, IReadOnlyList<JobFactor> Factors, string Need = ClubNeeds.Steady)
+    /// <param name="Rivals">The other names on its list, strongest first (CareerGame.Shortlist).</param>
+    internal sealed record JobCase(int Score, int Bar, int Taste, IReadOnlyList<JobFactor> Factors, string Need,
+                                   IReadOnlyList<Rival> Rivals)
     {
+        /// <summary>The best rival's case, before the board's settling.</summary>
+        public int Best => Rivals.Count > 0 ? Rivals[0].Score : Bar;
         public bool Clears => Score + Taste >= Bar;
         public int Margin => Score - Bar;
     }
@@ -63,7 +66,7 @@ public sealed partial class CareerGame
         var (form, formRead) = FormCase(c);
         var (record, recordRead) = RecordCase(c);
         var biggest = _conn.Rows<(long Club, string Kind)>("SELECT club_id, kind FROM career_job")
-            .Select(j => StandingOf(j.Club, j.Kind)).DefaultIfEmpty((int)c.Reputation).Max();
+            .Select(j => StandingOf(j.Club, j.Kind)).DefaultIfEmpty(0).Max();
 
         var availability = 0;
         var reads = new List<string>();
@@ -83,8 +86,8 @@ public sealed partial class CareerGame
             reads.Add(sacked == 1 ? "You were sacked in the last two years" : $"You were sacked {sacked} times in the last two years");
         }
         var availabilityRead = reads.Count == 0 ? "In work, with no sacking against your name" : string.Join("; ", reads);
-        return new ManagerCase((int)c.Reputation, form, formRead, record, recordRead, biggest, availability, availabilityRead,
-            HistoryFor(c));
+        return new ManagerCase(form, formRead, record, recordRead, biggest, availability, availabilityRead,
+            HistoryFor(c), FameOf(c), LabelsOf(c));
     }
 
     /// <summary>
@@ -114,7 +117,7 @@ public sealed partial class CareerGame
         return (Math.Clamp(points, -8, 8), read);
     }
 
-    /// <summary>What you have won in the last three seasons, and how your name has moved since last season.</summary>
+    /// <summary>What you have won in the last three seasons, and how your last season went against what was asked.</summary>
     (int Points, string Read) RecordCase(Row c)
     {
         var from = c.SeasonYear - 2;
@@ -124,34 +127,31 @@ public sealed partial class CareerGame
             SELECT count(*) FROM career_cup_won w WHERE w.season >= @from
               AND w.club_id IN (SELECT club_id FROM career_job WHERE kind = 'club')
             """, new { from });
-        var climb = (int)_conn.ExecuteScalar<long>(
-            "SELECT coalesce(sum(delta), 0) FROM career_reputation WHERE season >= @from", new { from = c.SeasonYear - 1 });
+        // the last season seen through, against what its board asked
+        var last = SeasonsWithAsks(c.Date).LastOrDefault(s => s.Left == null && s.Target != null);
+        var against = last is { Target: { } t } ? Math.Clamp((int)(t - last.Position), -3, 3) : 0;
         var trophies = titles + cups;
-        var points = Math.Min(6, trophies * 3) + Math.Clamp(climb / 2, -4, 4);
+        var points = Math.Min(6, trophies * 3) + against;
         var won = trophies == 0 ? "No trophies in the last three seasons"
                 : trophies == 1 ? "A trophy in the last three seasons" : $"{trophies} trophies in the last three seasons";
-        var moving = climb >= 3 ? "and your name is rising" : climb <= -3 ? "and your name is slipping" : "and your name is holding steady";
-        return (Math.Clamp(points, -4, 10), $"{won}, {moving}");
+        var lately = last == null ? "and no full season behind you yet"
+                   : against >= 2 ? "and your last season went well beyond what was asked"
+                   : against >= 0 ? "and your last season did what was asked"
+                   : "and your last season fell short of what was asked";
+        return (Math.Clamp(points, -4, 10), $"{won}, {lately}");
     }
 
-    /// <summary>The bar a club sets on a day: the job's size, coming down as its month runs out.</summary>
-    internal static int BarOn(VacancyRow v, DateOnly day)
-    {
-        var opened = DateOnly.ParseExact(v.Opened, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-        var closes = DateOnly.ParseExact(v.Closes, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-        var span = Math.Max(1, closes.DayNumber - opened.DayNumber);
-        var through = Math.Clamp((day.DayNumber - opened.DayNumber) / (double)span, 0, 1);
-        return (int)v.Reputation + (int)Math.Round(BarAtOpening + (BarAtClosing - BarAtOpening) * through);
-    }
+    /// <summary>The bar a club sets on a day: the best of the other names, coming down as its month runs out.</summary>
+    internal static int BarOn(VacancyRow v, int best, DateOnly day) => best + Urgency(v, day);
 
     /// <summary>A board's own taste in you: fixed for that club in this career, never told to you.</summary>
     int TasteOf(Row c, long club) => Seeded.Rng(c.Seed, 36, club).Next(-Taste, Taste + 1);
 
     /// <summary>
     /// How a club sees you for its job, judged on <paramref name="decides"/>. Each factor counts as
-    /// much as the club's need says (CareerGame.ClubNeed); your reputation is weighed as how far it
-    /// is from the job's size, so a club that cares little about names neither rewards a big one
-    /// much nor holds a small one against you much.
+    /// much as the club's need says (CareerGame.ClubNeed). Whether its country knows you is weighed
+    /// against how big the job is: a club at the foot of a small league hires a man it has barely
+    /// heard of, one of the biggest in the world does not.
     /// </summary>
     internal JobCase Weigh(Row c, ManagerCase m, VacancyRow v, DateOnly decides)
     {
@@ -161,23 +161,21 @@ public sealed partial class CareerGame
         // a leap far past the biggest job you have held is a risk a board prices in
         var leap = size - m.Biggest;
         var level = leap > 15 ? -Math.Min(8, (leap - 15 + 1) / 2) : 0;
-        var gap = m.Reputation - size;
-        var own = OwnFactor(need, m.History, v);
+        var name = NameFactor(m.Fame, v, size);
+        var known = KnownFor(need, m.Labels);
         var factors = new List<(JobFactor F, double W)>
         {
-            (new("Reputation", gap >= 3 ? $"Your name ({m.Reputation}) is bigger than the job ({size})"
-                             : gap <= -3 ? $"Your name ({m.Reputation}) is smaller than the job ({size})"
-                             : $"Your name ({m.Reputation}) is about the size of the job ({size})", Tone(gap, 3)), w.Reputation),
+            (new("Your name", name.Read, Tone(name.Points, 2)), w.Reputation),
+            (new("Known for", known.Read, Tone(known.Points, 1)), w.Own),
             (new("Form", m.FormRead, Tone(m.Form, 2)), w.Form),
             (new("Record", m.RecordRead, Tone(m.Record, 2)), w.Record),
-            (new("Experience", level < 0 ? $"A big step up: the biggest job you have held is {m.Biggest}"
-                             : leap > 0 ? $"A step up from the biggest job you have held ({m.Biggest}), but not too far"
+            (new("Experience", level < 0 ? "A big step up from anything you have managed"
+                             : leap > 0 ? "A step up from anything you have managed, but not too far"
                              : "You have managed at this level before", level < 0 ? "bad" : leap > 0 ? "even" : "good"), w.Experience),
             (new("Availability", m.AvailabilityRead, Tone(m.Availability, 1)), w.Availability),
-            (new(own.Label, own.Read, Tone(own.Points, 1)), w.Own),
         };
-        var total = size + w.Reputation * gap + w.Form * m.Form + w.Record * m.Record + w.Experience * level
-                  + w.Availability * m.Availability + w.Own * own.Points;
+        var total = size + w.Reputation * name.Points + w.Own * known.Points + w.Form * m.Form + w.Record * m.Record
+                  + w.Experience * level + w.Availability * m.Availability;
         if (v.Kind == "club")
         {
             // a club in a lower division looks harder for somebody who knows its football
@@ -190,7 +188,108 @@ public sealed partial class CareerGame
         // what the club cares about most comes first, in the order above among equals
         var ordered = factors.Select((x, i) => (x, i)).OrderByDescending(t => t.x.W).ThenBy(t => t.i)
             .Select(t => t.x.F with { Weight = WeightWord(t.x.W) }).ToList();
-        return new JobCase((int)Math.Round(total), BarOn(v, decides), TasteOf(c, v.ClubId), ordered, need);
+        var rivals = RivalsFor(c, v, need);
+        var best = rivals.Count > 0 ? rivals[0].Score : size;
+        return new JobCase((int)Math.Round(total), BarOn(v, best, decides), TasteOf(c, v.ClubId), ordered, need, rivals);
+    }
+
+    /// <summary>
+    /// Whether the job's country knows you well enough for a job this size: a small club needs only to
+    /// have heard of you, the biggest want a name the whole country knows.
+    /// </summary>
+    (int Points, string Read) NameFactor(Fame fame, VacancyRow v, int size)
+    {
+        var (nation, _, country) = NationOfClub(v.ClubId);
+        // a club that has played your sides has watched you work itself, whatever its country has heard
+        var met = MetYourSides(v.ClubId);
+        var points = FameIn(fame, nation) + Math.Min(2.0, 0.6 * met);
+        // a small club needs only to have heard of you; one of the biggest wants a name its whole country knows
+        var needed = 0.4 + 9 * Math.Pow(size / 100.0, 3);
+        var score = (int)Math.Round(Math.Clamp((points - needed) * 2.5, -12, 6));
+        var level = FameLevel(points);
+        var own = FameLevel(fame.Country.GetValueOrDefault(nation));
+        var where = country.Length == 0 ? "there" : $"in {InSentenceCountry(country)}";
+        var how = level == 0 ? $"Nobody {where} has heard of you"
+                : own == 0 ? $"{FameWords[level]} {where}, " + (
+                    fame.World >= Math.Max(NearFame(fame, nation, Nation(nation).Confederation), TravelFame(fame)) ? "from the trophies the whole world saw"
+                    : NearFame(fame, nation, Nation(nation).Confederation) >= TravelFame(fame) ? "from what you did nearby"
+                    : $"from what reached them of your work in {InSentenceCountry(Nation(fame.Country.MaxBy(x => x.Value * TravelShare(FootballOf(fame, x.Key))).Key).Name)}")
+                : $"{FameWords[level]} {where}" + (FameWhy(fame.Facts.GetValueOrDefault(nation), country) is { Length: > 0 } why
+                    ? $" ({why.TrimEnd('.').ToLowerInvariant()})" : "");
+        if (met > 0) how += met == 1 ? ", and they have played your side once" : $", and they have played your sides {Counted(met)} times";
+        var against = score >= 2 ? ": more than a club this size looks for"
+                    : score <= -2 ? ": less than a club this size looks for" : ": about what a club this size looks for";
+        return (score, how + against);
+    }
+
+    Dictionary<long, int>? _metYourSides;
+
+    /// <summary>How many times a club has played a side of yours while it was yours.</summary>
+    internal int MetYourSides(long club)
+    {
+        if (_metYourSides == null)
+        {
+            _metYourSides = [];
+            foreach (var (mine, from, to) in _conn.Rows<(long Club, string Started, string? Ended)>(
+                         "SELECT club_id, started, ended FROM career_job WHERE kind = 'club'"))
+            foreach (var other in _conn.Rows<long>("""
+                         SELECT CASE WHEN home_club_id = @mine THEN away_club_id ELSE home_club_id END FROM fixture
+                         WHERE (home_club_id = @mine OR away_club_id = @mine) AND home_goals IS NOT NULL
+                           AND international_id IS NULL AND date > @from AND (@to IS NULL OR date <= @to)
+                         """, new { mine, from, to }))
+                _metYourSides[other] = _metYourSides.GetValueOrDefault(other) + 1;
+        }
+        return _metYourSides.GetValueOrDefault(club);
+    }
+
+    /// <summary>"the Netherlands", "Georgia": a country's name as it sits inside a sentence.</summary>
+    internal static string InSentenceCountry(string country) => country switch
+    {
+        "Netherlands" or "United States" or "Czech Republic" or "United Arab Emirates" or "Philippines" or "Faroe Islands"
+            or "Gambia" or "Republic of Ireland" or "Dominican Republic" or "Central African Republic" or "Comoros"
+            or "Maldives" or "Bahamas" or "Cayman Islands" => "the " + country,
+        _ => country,
+    };
+
+    /// <summary>The labels a club with a need looks for, and how much each counts.</summary>
+    internal static Dictionary<string, int> WantedLabels(string need) => need switch
+    {
+        ClubNeeds.Survival => new() { ["survival"] = 4, ["stays"] = 1 },
+        ClubNeeds.Promotion => new() { ["promotion"] = 4, ["title"] = 2, ["above"] = 2 },
+        ClubNeeds.Honours => new() { ["title"] = 4, ["cups"] = 2, ["continental"] = 3 },
+        ClubNeeds.Build => new() { ["above"] = 4, ["stays"] = 2, ["promotion"] = 1 },
+        ClubNeeds.Country => new() { ["international"] = 3, ["title"] = 2, ["cups"] = 1 },
+        _ => new() { ["stays"] = 3, ["above"] = 2, ["title"] = 1 },
+    };
+
+    /// <summary>What you are known for, against what the club wants: the labels it looks for, and the ones it holds against you.</summary>
+    static (int Points, string Read) KnownFor(string need, IReadOnlyList<ManagerLabel> labels)
+    {
+        var wanted = WantedLabels(need);
+        var patient = need is ClubNeeds.Build or ClubNeeds.Steady;
+        var points = 0;
+        var good = new List<string>();
+        var bad = new List<string>();
+        foreach (var l in labels)
+        {
+            if (wanted.TryGetValue(l.Key, out var p)) { points += p; good.Add(l.Title.ToLowerInvariant()); }
+            else if (l.Tone == "bad")
+            {
+                points -= l.Key switch
+                {
+                    "walked" or "moves" => patient ? 3 : 1,
+                    "short" => 3,
+                    _ => 4,
+                };
+                bad.Add(l.Title.ToLowerInvariant());
+            }
+        }
+        var what = NeedWords(need).Title.ToLowerInvariant();
+        var read = good.Count > 0 && bad.Count > 0 ? $"Known for what they want ({string.Join(", ", good)}), but also {string.Join(", ", bad)}"
+                 : good.Count > 0 ? $"Known for what they want: {string.Join(", ", good)}"
+                 : bad.Count > 0 ? $"Nothing they want you known for, and held against you: {string.Join(", ", bad)}"
+                 : $"Not known for what they want ({what})";
+        return (Math.Clamp(points, -8, 8), read);
     }
 
     static string Tone(int points, int threshold) => points >= threshold ? "good" : points <= -threshold ? "bad" : "even";
@@ -210,7 +309,7 @@ public sealed partial class CareerGame
             // the day the bar would be low enough, if it comes before the job closes
             var closes = DateOnly.ParseExact(v.Closes, "yyyy-MM-dd", CultureInfo.InvariantCulture);
             for (var d = today.AddDays(1); d.AddDays(DecideDays) <= closes; d = d.AddDays(1))
-                if (BarOn(v, d.AddDays(DecideDays)) <= j.Score)
+                if (BarOn(v, j.Best, d.AddDays(DecideDays)) <= j.Score)
                     return ("close", $"A close call against you today. Apply on {d.ToString("d MMMM", CultureInfo.InvariantCulture)} or later, "
                                      + "when they are running out of time, and it leans your way — or win your next few games.", d);
             return ("close", "A close call against you: a run of wins would tip it.", null);

@@ -47,7 +47,7 @@ public class JobCaseTests
         Assert.Equal("yes", small.Verdict);
         Assert.Equal("no", big.Verdict);
         Assert.NotNull(small.Factors);
-        Assert.Contains(small.Factors!, f => f.Label == "Reputation");
+        Assert.Contains(small.Factors!, f => f.Label == "Your name");
 
         game.Apply(clubs[4]);
         game.Apply(clubs[5]);
@@ -78,12 +78,13 @@ public class JobCaseTests
     [Fact]
     public void A_club_lowers_its_bar_as_its_month_runs_out()
     {
+        // the bar is the best name on its shortlist, settled for as the month runs out (CareerGame.Shortlist)
         var v = new CareerGame.VacancyRow(1, null, "2026-07-01", "2026-07-29", "between managers", 60, "club");
-        var first = CareerGame.BarOn(v, new DateOnly(2026, 7, 1));
-        var last = CareerGame.BarOn(v, new DateOnly(2026, 7, 28));
-        Assert.True(first > 60, $"a club on its first day wants better than its size; bar {first}");
-        Assert.True(last < 60, $"a club in its last days takes less than its size; bar {last}");
-        Assert.True(CareerGame.BarOn(v, new DateOnly(2026, 7, 15)) < first);
+        var first = CareerGame.BarOn(v, 60, new DateOnly(2026, 7, 1));
+        var last = CareerGame.BarOn(v, 60, new DateOnly(2026, 7, 28));
+        Assert.True(first > 60, $"a club on its first day wants better than its best other name; bar {first}");
+        Assert.True(last < 60, $"a club in its last days takes less than its best other name; bar {last}");
+        Assert.True(CareerGame.BarOn(v, 60, new DateOnly(2026, 7, 15)) < first);
     }
 
     [Fact]
@@ -205,8 +206,8 @@ public class JobCaseTests
         Assert.DoesNotContain(fight.Factors!, f => f.Label == "Continental nights");
 
         // and weighs the common ones differently: names matter little in a relegation fight
-        Assert.Equal("little", fight.Factors!.Single(f => f.Label == "Reputation").Weight);
-        Assert.Equal("most", title.Factors!.Single(f => f.Label == "Reputation").Weight);
+        Assert.Equal("little", fight.Factors!.Single(f => f.Label == "Your name").Weight);
+        Assert.Equal("most", title.Factors!.Single(f => f.Label == "Your name").Weight);
         Assert.Equal("most", fight.Factors!.Single(f => f.Label == "Availability").Weight);
         Assert.Equal("little", title.Factors!.Single(f => f.Label == "Availability").Weight);
 
