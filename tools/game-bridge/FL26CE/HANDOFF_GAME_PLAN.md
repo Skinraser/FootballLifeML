@@ -261,7 +261,18 @@ Four rows show at a time; neither list wraps round.
 
 So `counter_target` and `swarm_box` are **defensive** in this game, and there is no `swarm_ball`.
 
-Opponent route chosen, with the evidence: not investigated yet. The menus show only the pad side's tactics.
+Opponent route: **the database** (route 1), being proved. The menus show only the pad side's tactics.
+`_FL26AppWorld\common\etc\pesdb` has both tables (WESYS-wrapped, 12-byte records), and the game closes after
+every match, so each match is a fresh launch anyway.
+
+- `Tactics.bin`: tactic id (u32), team id (u32), 4 bytes of settings. Two records a team; the slot clubs'
+  tactic ids are 34383/34384 (71583) and 34385/34386 (71584).
+- Settings (u32): bits 0-3, 4-7, 8-11 are bars stored as value-1 (bits 4-7 fits `support_range`; the other two
+  are the line and compactness, order unknown). Bit 24 is the record's number. Bits 12, 13, 14, 15, 16, 18, 23,
+  25-30 vary between clubs: the two-way settings are among them (not told apart yet).
+- `TacticsFormation.bin`: tactic id (u32), role, 3 zero bytes, depth, width, slot (high nibble 0/1/2 = three
+  versions of the formation, low nibble 0-10 = player), 0. 33 records a tactic.
+- `discover_tactics_bits.ps1` (not run yet) settles the bits and whether the game obeys the files.
 
 Timings measured: first live run 2026-12-10, a career match with the pad on the away side: **181 s** (target 60),
 about 50 key calls at 3.5 s each. Possession, short passing, support range 5, defensive line 5 (from 8) and
