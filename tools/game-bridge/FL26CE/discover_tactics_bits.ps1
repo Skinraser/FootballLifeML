@@ -110,7 +110,7 @@ Copy-Item $tacticsPath, $formationPath $backup
 Say "originals backed up to $backup"
 # its own copy of the squad file: the run's status and result are written beside it, not where the app looks
 Copy-Item $squadSource "$work\squad.json" -Force
-$flag = "$RunnerDir\pause_at_menu.flag"; $noPlan = "$RunnerDir\no_game_plan.flag"
+$flag = "$RunnerDir\pause_at_menu.flag"
 $keyFile = "$RunnerDir\pause_keys.txt"; $shotFile = "$RunnerDir\pause_shot.txt"
 
 function Send-Menu([string]$keys, [string]$name) {
@@ -157,7 +157,6 @@ function Read-Walk([int]$k) {
 }
 
 try {
-  Set-Content $noPlan 'discovery run' -Encoding ASCII
   Copy-Item "$work\TacticsFormation.bin" $formationPath -Force
   foreach ($k in 1..4) {
     Say "launch $k of 4"
@@ -189,7 +188,7 @@ try {
 } finally {
   Copy-Item "$backup\Tactics.bin" $tacticsPath -Force
   Copy-Item "$backup\TacticsFormation.bin" $formationPath -Force
-  foreach ($f in $noPlan, $flag) { if (Test-Path $f) { Remove-Item $f } }
+  if (Test-Path $flag) { Remove-Item $flag }
   $same = (Get-FileHash $tacticsPath).Hash -eq (Get-FileHash "$backup\Tactics.bin").Hash -and (Get-FileHash $formationPath).Hash -eq (Get-FileHash "$backup\TacticsFormation.bin").Hash
   Say "originals put back: $same"
   Say 'finished'

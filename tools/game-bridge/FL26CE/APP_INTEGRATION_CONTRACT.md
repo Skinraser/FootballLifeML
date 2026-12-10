@@ -16,6 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\Games\spfl26\FL26CE\run_m
 * Poll `-Status` (JSON, rewritten at every step): `state` = starting | to_team_selection | writing_squads | selecting_teams |
   formation | game_plan | kickoff | waiting_match | collecting | done | failed, plus `message`, `updated_at`, `started_at`.
 * `game_plan`: each side of `squad.json` has a `game_plan` object (fields and values: `HANDOFF_GAME_PLAN.md`, sections 3, 5 and 6).
+  **Applied only while `menu_game_plan.flag` exists in the runner folder (off by default).**
   Only the pad side's is applied; the advanced instructions are not applied yet. Messages: `setting the game plan: …`, then
   `game plan set in N s` or `game plan not set, the game plays its own: <why> (N s)`. The match kicks off either way. If the
   kick-off tile cannot be found afterwards, `state` = kickoff asks the user to press it.

@@ -291,7 +291,7 @@ try {
     $gp = $null
     try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation; $gp = $sqf.$fmSide.game_plan } catch { $null = $_ }
     $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
-    $pickPlan = [bool]($gp -and $fmSide -and -not (Test-Path "$here\no_game_plan.flag"))                                        # the career's tactics, set in the menus like the formation
+    $pickPlan = [bool]($gp -and $fmSide -and (Test-Path "$here\menu_game_plan.flag"))      # off unless asked for: setting the career's tactics in the menus takes about 3 minutes
     # diagnostics: while pause_at_menu.flag exists the run stops at the match menu (before the kick-off key) and goes on when it is deleted
     $pauseFlag = Test-Path "$here\pause_at_menu.flag"
     if ($pickFormation -or $pickPlan -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }

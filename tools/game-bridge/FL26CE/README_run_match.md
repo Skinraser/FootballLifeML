@@ -100,6 +100,10 @@ The career's formation is the rule, so the game is set to it in its own menus be
 
 ## Game plan (2026-12-10)
 
+**Switched off.** The menu step runs only while `menu_game_plan.flag` exists in the runner folder. Without it the match
+starts as before and the game plays its own tactics. The faster route, writing `Tactics.bin`, is being worked out
+(`HANDOFF_GAME_PLAN.md`, section 6).
+
 - `squad.json` carries `game_plan` per side, translated from the career's instructions (`HANDOFF_GAME_PLAN.md`, section 5). After the formation, `select_game_plan.ps1` sets the pad side's ten settings in "Действия при атаке" and "Действия при защите" (screens: section 6), reading every value back. A `null` is skipped. Anything unrecognised is reported in the run state (`game_plan`) and the match still kicks off.
 - The menus leave the focus on "План игры", so `Set-KickOffFocus` moves to "Розыгрыш мяча" and checks it before the kick-off Enter (also after the formation step).
 - Not applied: the advanced instructions, and the opponent's tactics.
