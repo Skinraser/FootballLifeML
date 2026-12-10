@@ -310,7 +310,25 @@ try {
     }
     if ($pauseFlag -and $bcode -eq 0) {
       Set-State 'paused' 'stopped at the match menu for a look at the game (diagnostics); delete pause_at_menu.flag to go on'
-      $until = (Get-Date).AddMinutes(30); while ((Test-Path "$here\pause_at_menu.flag") -and (Get-Date) -lt $until) { Start-Sleep 2 }
+      # while stopped, the menus can be walked from outside (surveying a screen): pause_keys.txt holds menu keys ("Right,Enter", or
+      # "Shot" for a picture only), pause_shot.txt gets the screenshot taken after them. Only these key names are accepted.
+      $keyFile = "$here\pause_keys.txt"; $shotFile = "$here\pause_shot.txt"
+      foreach ($f in $keyFile, $shotFile) { if (Test-Path $f) { Remove-Item $f } }
+      $until = (Get-Date).AddMinutes(30)
+      while ((Test-Path "$here\pause_at_menu.flag") -and (Get-Date) -lt $until) {
+        if (Test-Path $keyFile) {
+          Start-Sleep -Milliseconds 300
+          $keys = @((Get-Content $keyFile -Raw) -split '[,\s]+' | Where-Object { $_ }); Remove-Item $keyFile
+          $bad = @($keys | Where-Object { $_ -notmatch '^(Up|Down|Left|Right|Enter|Esc|E|Q|Space|Shot)$' })
+          if ($bad.Count -or $keys.Count -gt 40) { Set-Content $shotFile "refused: $($bad -join ' ')" -Encoding UTF8 }
+          else {
+            try { Set-Content $shotFile (Send-Keys (@($keys | Where-Object { $_ -ne 'Shot' }) -join ',') 900) -Encoding UTF8 }
+            catch { Set-Content $shotFile "failed: $($_.Exception.Message)" -Encoding UTF8 }
+            $until = (Get-Date).AddMinutes(30)
+          }
+        }
+        Start-Sleep 1
+      }
       $matchStart = Get-Date
       $null = Send-Keys 'Enter' 1500
     }
