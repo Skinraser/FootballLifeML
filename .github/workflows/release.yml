@@ -1,7 +1,9 @@
 # Builds both desktop apps for Windows and publishes them as a GitHub release, which installed
-# copies update themselves from (Shell/AppUpdater.cs). Push a tag to release:
+# copies update themselves from (Shell/AppUpdater.cs). Two ways to release:
 #
-#   git tag v0.2.0 && git push origin v0.2.0
+#   - on GitHub: Actions → Release → Run workflow, type the version (0.2.0), Run. The release
+#     and its tag v0.2.0 are made on the branch's latest commit.
+#   - from a terminal: git tag v0.2.0 && git push origin v0.2.0
 #
 # Each app is its own Velopack package on its own channel (career, database), so both live in
 # the same release without their files colliding. The release notes are the commit subjects
@@ -11,6 +13,15 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, e.g. 0.2.0 (higher than the last one)'
+        required: true
+        type: string
+
+# one release at a time: a second waits for the first, so deltas are made against it
+concurrency: release
 
 permissions:
   contents: write
@@ -45,14 +56,32 @@ jobs:
 
       - name: Version and release notes
         shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          if [ -n "$INPUT_VERSION" ]; then
+            version="${INPUT_VERSION#v}"
+            tag="v$version"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "::error::$tag already exists: choose a higher version"
+              exit 1
+            fi
+            previous=$(git describe --tags --abbrev=0 --match 'v*' HEAD 2>/dev/null || true)
+          else
+            tag="$GITHUB_REF_NAME"
+            version="${tag#v}"
+            previous=$(git describe --tags --abbrev=0 --match 'v*' "$tag^" 2>/dev/null || true)
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$version' isn't a version like 0.2.0"
+            exit 1
+          fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
-          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          echo "TAG=$tag" >> "$GITHUB_ENV"
           {
             echo "## What changed"
             echo
-            git log ${previous:+$previous..}"$GITHUB_REF_NAME" --no-merges --pretty='- %s' | head -n 100
+            git log ${previous:+$previous..}HEAD --no-merges --pretty='- %s' | head -n 100
           } > notes.md
           cat notes.md
 
@@ -82,5 +111,5 @@ jobs:
         run: |
           for app in career database; do
             vpk upload github --repoUrl "$REPO_URL" --token "${{ secrets.GITHUB_TOKEN }}" -o releases/$app --channel $app \
-              --tag "$GITHUB_REF_NAME" --releaseName "FL26 $VERSION" --publish --merge
+              --tag "$TAG" --targetCommitish "$GITHUB_SHA" --releaseName "FL26 $VERSION" --publish --merge
           done
