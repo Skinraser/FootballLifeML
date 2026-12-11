@@ -2,8 +2,9 @@
 # for each of 4 launches it changes a different set of candidate bits in the two slot clubs' first tactic (app world), gives both
 # clubs a 5-3-2 in TacticsFormation.bin, starts the game up to the match menu, photographs the Game plan screens and closes the
 # game it started. Nothing is played and nothing is delivered to the career. The two files are put back at the end.
-#   discover_tactics_bits.ps1 [-GameDir <FL27>] [-Prepare]      -Prepare: only write the 4 variants and check them, no game
-param([string]$GameDir = 'C:\Games\SP Football Life 2027', [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [switch]$Prepare)
+#   discover_tactics_bits.ps1 [-GameDir <FL27>] [-Prepare] [-Only 2]
+#   -Prepare: only write the 4 variants and check them, no game.  -Only: which of the 4 launches to run (to repeat a failed one)
+param([string]$GameDir = 'C:\Games\SP Football Life 2027', [string]$RunnerDir = 'C:\Games\spfl26\FL26CE', [switch]$Prepare, [int[]]$Only = @(1, 2, 3, 4))
 $ErrorActionPreference = 'Stop'
 $tables = Join-Path $GameDir 'SiderAddons\livecpk\_FL26AppWorld\common\etc\pesdb'
 $work = "$RunnerDir\discover\tactics_bits"; New-Item -ItemType Directory -Force $work | Out-Null
@@ -158,7 +159,7 @@ function Read-Walk([int]$k) {
 
 try {
   Copy-Item "$work\TacticsFormation.bin" $formationPath -Force
-  foreach ($k in 1..4) {
+  foreach ($k in $Only) {
     Say "launch $k of 4"
     Copy-Item "$work\Tactics.$k.bin" $tacticsPath -Force
     Set-Content $flag 'discovery run' -Encoding ASCII

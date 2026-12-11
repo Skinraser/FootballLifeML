@@ -249,6 +249,10 @@ headings and has **not been seen** on these screens.
 
 Four rows show at a time; neither list wraps round.
 
+**Bits decoded from the test of 2026-12-11** (launches 1, 3, 4 plus the unchanged values 0x50ad6747):
+bits 0-3 compactness, 4-7 support_range, 8-11 defensive_line (each value-1); bit 30 build_up (1 = short);
+bit 29 defensive_style (1 = all-out defence). Still paired, launch 2 tells them apart: attacking_style and
+containment_area are bits 25/27; attacking_area and pressuring are bits 26/28; positioning is bit 16 or 23.
 **Advanced instructions** (`Дополнительные стили игры`): slots `Атака1`, `Атака2`, `Защита1`, `Защита2`, all
 `Выкл.`; Enter on a slot opens its list. The first visit shows a three-page help overlay (Enter each).
 
