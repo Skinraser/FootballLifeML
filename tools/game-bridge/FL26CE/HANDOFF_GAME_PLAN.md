@@ -268,15 +268,16 @@ for these ten. Where the advanced instructions are stored is not known, so they 
 **Advanced instructions in the running game's memory** (found 2026-12-11 with `discover_marking.ps1`; the pad side,
 at the match menu). The game's tables do not hold them.
 
-- One tactic preset is 0xA0 bytes, three in a row. With `base` = 0x38 bytes before the formation's 11 role bytes
-  (the formation: 11 roles, then 11 depth/width pairs, three versions of 33 bytes):
-  slots are pairs of u32 {instruction, target}: Defence1 at base+0x14, Defence2 at base+0x1C (Attack1 base+0x04 and
-  Attack2 base+0x0C by the same spacing, not checked).
+- A tactic record starts with the formation (three versions of 33 bytes: 11 roles, then 11 depth/width pairs) and
+  is 0xA0 bytes; three records a team, and the game keeps a second copy of them. In the record, slots are pairs of
+  u32 {instruction, target}: Defence1 at +0x7C, Defence2 at +0x84 (Attack1 +0x6C and Attack2 +0x74 by the same
+  spacing, not checked). Settings from +0x8C. The away side's records are 0x248 after the home side's (read from the
+  memory copy, not checked on the menu).
 - Instruction numbers seen: off 0, swarm box 11, deep line 12, tight marking 14, low flanks 16.
 - Target of tight marking: the opponent's formation place 0-10 (read 10 for their centre forward, 8 for a winger).
 - Writing {14, 10} into Defence2 showed on the menu as tight marking.
-- Not known yet: whether it acts in play, where the other side's preset is, whether the match takes another copy
-  at kick-off. Addresses move between launches: find the preset by the formation bytes the app wrote.
+- Not known yet: whether it acts in play, whether the match takes another copy at kick-off. Addresses move between
+  launches: `set_marking.ps1` finds the records by the formation bytes the app wrote (and writes Defence1).
 
 **Advanced instructions** (`Дополнительные стили игры`): slots `Атака1`, `Атака2`, `Защита1`, `Защита2`, all
 `Выкл.`; Enter on a slot opens its list. The first visit shows a three-page help overlay (Enter each).
