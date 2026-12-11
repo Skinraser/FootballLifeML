@@ -136,6 +136,40 @@ public class ConversationTests
     }
 
     [Fact]
+    public void Saying_where_you_will_finish_twice_is_one_line_on_the_season_screen_and_no_popups()
+    {
+        var (tmp, db, game, club) = Career();
+        using (tmp)
+        using (db)
+        {
+            foreach (var _ in new[] { 1, 2 })
+            {
+                var id = Asked(db, game, club, Speaker.Press, CareerGame.Topics.Table, "Is this squad good enough?",
+                    facts: "{\"place\":7,\"target\":3}");
+                game.Answer(id, "target");
+            }
+            var season = db.Connection.ExecuteScalar<long>("SELECT season FROM career_pledge LIMIT 1");
+            // held to 3rd: the press and the board do not ask again about it
+            Assert.True(game.HeldToFinish(club, season, 3));
+            Assert.False(game.HeldToFinish(club, season, 2));
+
+            db.Connection.Execute("""
+                INSERT INTO career_season (season, club_id, competition_id, position, points, board_confidence)
+                VALUES (@season, @club, 0, 2, 70, 50)
+                """, new { season, club });
+            var lines = game.SettleSeasonPledges(game.Current!, game.Current!.Date, season);
+
+            var line = Assert.Single(lines);
+            Assert.True(line.Kept);
+            Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_pledge WHERE status = 'open'"));
+            // judged here, nothing left for the weekly judging to send on its own
+            game.JudgePledges(game.Current!.Date);
+            Assert.Equal(0, db.Connection.ExecuteScalar<long>(
+                "SELECT count(*) FROM message WHERE json_extract(data, '$.card') = 'pledge'"));
+        }
+    }
+
+    [Fact]
     public void Asking_the_board_for_money_it_does_not_have_gets_you_nothing_but_a_worse_board()
     {
         var (tmp, db, game, club) = Career();

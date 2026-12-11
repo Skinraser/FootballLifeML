@@ -86,12 +86,8 @@ public sealed partial class CareerGame
                 _conn.Execute("UPDATE career_pledge SET status = 'void', judged = @day WHERE id = @id", new { id = p.Id, day = Iso(d) });
                 continue;
             }
-            var verdict = Verdict(c, d, p);
-            if (verdict is not { } kept) continue;
-            _conn.Execute("UPDATE career_pledge SET status = @status, judged = @day WHERE id = @id",
-                new { id = p.Id, day = Iso(d), status = kept ? PromiseStatus.Kept : PromiseStatus.Broken });
-            var effects = JsonSerializer.Deserialize<List<Effect>>(kept ? p.OnKept : p.OnBroken, TalkJson) ?? [];
-            var reactions = ApplyEffects(c, d, p.ClubId, effects, p.PlayerId);
+            if (Settle(c, d, p) is not { } judged) continue;
+            var (kept, reactions) = judged;
             var to = p.Audience == Audience.Fans ? "the supporters" : "the board";
             Send(d, p.Audience == Audience.Board ? "board" : "news",
                 kept ? $"You kept your word to {to}" : $"You broke your word to {to}",
@@ -100,6 +96,45 @@ public sealed partial class CareerGame
                 data: new { card = "pledge", to = p.Audience, detail = p.Detail, kept, made = p.Made, reactions });
         }
     }
+
+    /// <summary>Judges one promise if it can be judged today: writes the verdict and what it did.</summary>
+    (bool Kept, List<string> Reactions)? Settle(Row c, DateOnly d, PledgeRow p)
+    {
+        if (Verdict(c, d, p) is not { } kept) return null;
+        _conn.Execute("UPDATE career_pledge SET status = @status, judged = @day WHERE id = @id",
+            new { id = p.Id, day = Iso(d), status = kept ? PromiseStatus.Kept : PromiseStatus.Broken });
+        var effects = JsonSerializer.Deserialize<List<Effect>>(kept ? p.OnKept : p.OnBroken, TalkJson) ?? [];
+        return (kept, ApplyEffects(c, d, p.ClubId, effects, p.PlayerId));
+    }
+
+    /// <summary>What you are held to about where this season finishes, for the season's screen.</summary>
+    public sealed record SeasonPledge(string To, string Detail, bool Kept, IReadOnlyList<string> Reactions);
+
+    /// <summary>
+    /// The promises about where you would finish, judged as the season is written up and shown on
+    /// its screen rather than one popup each after it. The same words said twice are one line.
+    /// </summary>
+    internal List<SeasonPledge> SettleSeasonPledges(Row c, DateOnly d, long season)
+    {
+        var club = c.ClubId;
+        var judged = new List<SeasonPledge>();
+        foreach (var p in _conn.Rows<PledgeRow>($"""
+                     SELECT {PledgeColumns} FROM career_pledge
+                     WHERE status = 'open' AND kind = @kind AND season = @season AND club_id = @club ORDER BY id
+                     """, new { kind = PledgeKinds.Finish, season, club }))
+            if (Settle(c, d, p) is { } v)
+                judged.Add(new SeasonPledge(p.Audience, p.Detail, v.Kept, v.Reactions));
+        return judged.GroupBy(x => (x.To, x.Detail))
+            .Select(g => g.First() with { Reactions = g.SelectMany(x => x.Reactions).Distinct().ToList() })
+            .ToList();
+    }
+
+    /// <summary>Whether you are already held to finishing this high this season.</summary>
+    internal bool HeldToFinish(long club, long season, long place) =>
+        _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM career_pledge
+            WHERE status = 'open' AND kind = @kind AND club_id = @club AND season = @season AND target <= @place
+            """, new { kind = PledgeKinds.Finish, club, season, place }) > 0;
 
     /// <summary>Kept, broken, or not yet known.</summary>
     bool? Verdict(Row c, DateOnly d, PledgeRow p)

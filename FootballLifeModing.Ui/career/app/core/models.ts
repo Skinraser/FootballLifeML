@@ -365,6 +365,8 @@ export type MessageCard =
       target: number; targetText: string; champion: CardClub; championPoints: number;
       move: { up: boolean; to: string } | null; verdict: string; confidence: number; confidenceWas: number;
       objectives: { name: string; text: string; outcome: string | null; result: string | null }[];
+      /** What you said about where you would finish, judged with the season (older saves have none). */
+      pledges?: { to: 'fans' | 'board'; detail: string; kept: boolean; reactions: string[] }[];
     }
   | {
       card: 'movement';

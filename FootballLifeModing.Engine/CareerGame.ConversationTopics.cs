@@ -95,7 +95,9 @@ public sealed partial class CareerGame
         var played = MatchesPlayed(club, YourSeason(c));
         var target = LeagueTarget(c);
         var place = TablePlace(club);
-        if (target is { } t && place is { } at && played >= 6 && at >= t + 2 && !AskedLately(Topics.Table, null, d, 35))
+        // once you have said where you will finish, that is your answer until the season is out
+        if (target is { } t && place is { } at && played >= 6 && at >= t + 2 && !AskedLately(Topics.Table, null, d, 35)
+            && !HeldToFinish(club, YourSeason(c), t))
         {
             Ask(c, d, club, Speaker.Press, Topics.Table,
                 $"You are {Ordinal(at)}, and the board asked for {Ordinal((int)t)}. Is this squad good enough?",
@@ -105,7 +107,8 @@ public sealed partial class CareerGame
 
         // flying, and won the last one
         if (place is { } high && high <= 2 && played >= 8 && target is > 1 && last.Id != 0
-            && (last.Home == club ? last.Hg > last.Ag : last.Ag > last.Hg) && !AskedLately(Topics.Title, null, d, 60))
+            && (last.Home == club ? last.Hg > last.Ag : last.Ag > last.Hg) && !AskedLately(Topics.Title, null, d, 60)
+            && !HeldToFinish(club, YourSeason(c), 1))
         {
             Ask(c, d, club, Speaker.Press, Topics.Title,
                 $"{Ordinal(high)} after {played} games. Can {name} win the league?",
@@ -176,7 +179,7 @@ public sealed partial class CareerGame
         var target = LeagueTarget(c);
         var place = TablePlace(club);
         if (target is { } t && place is { } at && MatchesPlayed(club, YourSeason(c)) >= 8 && at >= t + 3
-            && c.BoardConfidence < 50 && !AskedLately(Topics.Target, null, d, 120))
+            && c.BoardConfidence < 50 && !AskedLately(Topics.Target, null, d, 120) && !HeldToFinish(club, YourSeason(c), t))
         {
             Ask(c, d, club, Speaker.Board, Topics.Target,
                 $"We asked for {Ordinal((int)t)} and we are {Ordinal(at)}. Where are we going to finish?",

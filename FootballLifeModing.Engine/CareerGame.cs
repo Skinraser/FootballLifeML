@@ -971,6 +971,17 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         BoardTo(day, confidence, move != null ? (move.Up ? $"Promoted to {move.To}" : $"Relegated to {move.To}") : $"The season: finished {Ordinal(place)}",
             $"the target was: {LowerFirst(text)}. {verdict}");
         SeasonAwards(c);
+        // and what you said about where you would finish, judged here and shown on this screen
+        // (CareerGame.Pledges), so the board's word on it comes after what it is about
+        var pledges = SettleSeasonPledges(c, day, ys);
+        if (pledges.Count > 0)
+        {
+            summary += " " + string.Join(" ", pledges.Select(p =>
+                $"You {(p.Kept ? "kept" : "broke")} your word to {(p.To == Audience.Fans ? "the supporters" : "the board")}: {p.Detail}."));
+            _conn.Execute("UPDATE career_season SET summary = @summary WHERE season = @s AND club_id = @club",
+                new { summary, s = ys, club = c.ClubId });
+            confidence = (int)Require().BoardConfidence;
+        }
         // the end of your season is where the calendar stops for it, whatever day the world is on
         Send(day, "board", $"The {YourSeasonLabel(c, ys)} season is over", summary, importance: Importance.Stop,
             data: new
@@ -981,6 +992,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 move = move is { } mv ? (object)new { up = mv.Up, to = mv.To } : null, verdict,
                 confidence, confidenceWas = (int)c.BoardConfidence,
                 objectives = Objectives(ys).Select(o => new { name = o.Name, text = o.Text, outcome = o.Outcome, result = o.ResultText }).ToList(),
+                pledges = pledges.Select(p => new { to = p.To, detail = p.Detail, kept = p.Kept, reactions = p.Reactions }).ToList(),
             });
         return summary;
     }

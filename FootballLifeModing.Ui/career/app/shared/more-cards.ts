@@ -277,6 +277,17 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
           }
         </div>
       }
+      @if (x.pledges?.length) {
+        <div class="list">
+          @for (w of x.pledges; track $index) {
+            <div class="mc-tile mc-row">
+              <div class="grow"><small>Your word · {{ w.to === 'fans' ? 'the supporters' : 'the board' }}</small><b class="sm-b">You said you would {{ w.detail }}.</b>
+                @if (w.reactions.length) {<small>{{ w.reactions.join(' ') }}</small>}</div>
+              <span class="pill" [class.win]="w.kept" [class.bad]="!w.kept">{{ w.kept ? 'Kept' : 'Broken' }}</span>
+            </div>
+          }
+        </div>
+      }
     }
 
     @if (movement(); as x) {
