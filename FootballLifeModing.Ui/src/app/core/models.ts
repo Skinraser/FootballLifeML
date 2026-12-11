@@ -31,6 +31,8 @@ export interface PublishState {
   error: string | null;
   /** The version published, once it is. */
   version: string | null;
+  /** A GitHub token was pasted and kept on this machine. */
+  tokenSaved: boolean;
 }
 
 export interface ImportIssue {

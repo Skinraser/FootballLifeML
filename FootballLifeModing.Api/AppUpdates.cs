@@ -88,11 +88,12 @@ public static class UpdateEndpoints
         if (app != ApiApp.Database) return;
         api.MapPost("/world/publish", (WorldPublishJob job, World w, PublishRequest r) =>
         {
+            if (r.Token != null) WorldPublishJob.SaveToken(r.Token);
             if (!job.Start(w, r.Notes)) throw new InvalidOperationException("the world is already being published");
             return Results.Accepted();
         });
         api.MapGet("/world/publish", (WorldPublishJob job) => job.State());
     }
 
-    public sealed record PublishRequest(string? Notes);
+    public sealed record PublishRequest(string? Notes, string? Token = null);
 }

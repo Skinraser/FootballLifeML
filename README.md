@@ -161,7 +161,7 @@ a read token for a private one.
 
 The **world** updates the same way, from the machine where it is edited: **Database → Publish the
 world** sends the database, the structures, additions, nation names and crests to the repository's
-`world` release (it needs the GitHub CLI, signed in). Installed apps download it in the background,
+`world` release (it needs the GitHub CLI and a token of an account that can write to the repository, pasted once in the panel). Installed apps download it in the background,
 offer it in the same popup, and install it as they start, keeping the world they had as a
 snapshot; careers take it at their own moments. See [docs/world-updates.md](docs/world-updates.md).
 

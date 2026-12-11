@@ -48,6 +48,7 @@ export class DatabasePage implements OnInit, OnDestroy {
   protected nationsFile = '';
   protected otherDatabase = '';
   protected publishNotes = '';
+  protected publishToken = '';
   protected readonly publishState = signal<PublishState | null>(null);
   /** The world's own updates on this copy: a device takes published worlds, the checkout publishes them. */
   protected readonly world = inject(Updates).world;
@@ -118,7 +119,10 @@ export class DatabasePage implements OnInit, OnDestroy {
   }
 
   protected async publish() {
-    if (await this.notify.guard(() => this.api.publishWorld(this.publishNotes.trim() || null))) this.watchPublish();
+    if (await this.notify.guard(() => this.api.publishWorld(this.publishNotes.trim() || null, this.publishToken.trim() || null))) {
+      this.publishToken = '';
+      this.watchPublish();
+    }
   }
 
   private watchPublish() {

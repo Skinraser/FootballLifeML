@@ -7,15 +7,26 @@ they take a new version of the app (README, *Releases and updates*).
 ## Publishing
 
 **Database → Publish the world**, on the machine where the world is edited. It needs the GitHub
-CLI, signed in once:
+CLI:
 
 ```bash
 brew install gh
 ```
 
-```bash
-gh auth login
-```
+and a GitHub account that can write to the repository. A Mac may hold several accounts, so the
+publish doesn't just take gh's active one; it writes with, in order:
+
+1. `FL26_PUBLISH_TOKEN`, when set;
+2. the token pasted in the Publish panel — kept in `~/.config/fl26/publish-token`, readable by
+   the user alone and never in the checkout; pasting an empty one keeps the saved one;
+3. gh's own account named like the repository's owner (`gh auth login` with that account adds it
+   without changing the active one);
+4. gh's active account.
+
+The account is checked for write access first; one that can't write stops the publish with its
+name, before anything is copied or uploaded. A classic token needs the `repo` scope (`public_repo`
+is enough for a public repository); a fine-grained one, **Contents: read and write** on the
+repository.
 
 Publishing (`Api.WorldPublishJob`):
 

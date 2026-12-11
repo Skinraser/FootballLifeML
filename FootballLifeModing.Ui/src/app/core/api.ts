@@ -44,7 +44,7 @@ export class Api {
   startImport = (folder: string, countryBin: string | null) => this.post<void>('/import', { folder, countryBin });
   importState = () => this.get<ImportState>('/import');
   snapshot = () => this.post<{ file: string }>('/snapshot');
-  publishWorld = (notes: string | null) => this.post<void>('/world/publish', { notes });
+  publishWorld = (notes: string | null, token: string | null) => this.post<void>('/world/publish', { notes, token });
   publishState = () => this.get<PublishState>('/world/publish');
   applyNations = (file: string | null) => this.post<{ changed: number }>('/nations/apply', { file });
   openDatabase = (path: string, create: boolean) => this.post<void>('/database/open', { path, create });

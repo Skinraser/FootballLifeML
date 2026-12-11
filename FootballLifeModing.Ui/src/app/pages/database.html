@@ -36,10 +36,14 @@
       } @else {
         <p class="muted">Sends this database, the structures, additions and nation names — and the crests, when they changed — to the
           repository's "world" release. Installed apps on other devices take it the next time they open, or within a few hours.
-          Needs the GitHub CLI, signed in (gh auth login).</p>
+          Needs the GitHub CLI (gh) and a token of a GitHub account that can write to the repository.</p>
         <mat-form-field>
           <mat-label>What changed (optional)</mat-label>
           <textarea matInput rows="2" [(ngModel)]="publishNotes"></textarea>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ publishState()?.tokenSaved ? 'GitHub token (saved — paste only to replace it)' : 'GitHub token of the repository\'s account' }}</mat-label>
+          <input matInput type="password" autocomplete="off" [(ngModel)]="publishToken" />
         </mat-form-field>
         <div class="row">
           <button matButton="filled" (click)="publish()" [disabled]="publishState()?.running">Publish</button>
