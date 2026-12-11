@@ -283,8 +283,11 @@ public sealed partial class CareerGame
 
         // what you are known for, against what they want and what they hold against a manager
         var wanted = WantedLabels(need);
-        var fits = me.Labels.Where(l => wanted.ContainsKey(l.Key)).OrderByDescending(l => wanted[l.Key]).ToList();
-        if (fits.Count > 0)
+        var earned = me.Labels.Where(l => wanted.ContainsKey(l.Key)).ToList();
+        var fits = earned.Where(l => WorthAt(l.Size, size) >= 0.5).OrderByDescending(l => wanted[l.Key]).ToList();
+        if (fits.Count == 0 && earned.Count > 0)
+            worries.Add((w.Own, $"what you are known for ({string.Join(", ", earned.Take(3).Select(f => f.Title.ToLowerInvariant()))}) was done in a smaller football than theirs"));
+        else if (fits.Count > 0)
             likes.Add((w.Own * 2, fits.Count == 1
                 ? $"“{fits[0].Title}” is what a club that wants to {NeedVerb(need)} looks for ({Lower(fits[0].Why).TrimEnd('.')})"
                 : $"you are known for what a club that wants to {NeedVerb(need)} looks for — {string.Join(", ", fits.Take(3).Select(f => f.Title.ToLowerInvariant()))}"));
@@ -356,8 +359,10 @@ public sealed partial class CareerGame
         }
 
         // the step up, and knowing the ground
-        var leap = size - me.Biggest;
-        if (leap > 15) worries.Add((w.Experience * 2, $"they are a bigger club than any you have managed"));
+        var leap = size - me.StepFrom;
+        if (StepPenalty(leap) < 0) worries.Add((w.Experience * 2, size > me.Biggest
+            ? "they are a bigger club than any you have managed"
+            : "your name has not caught up with the job you are in yet"));
         else if (leap <= 0 && size >= me.Biggest - 3 && w.Experience >= 1) likes.Add((w.Experience * 0.6, "you have managed a club this size before"));
         if (v.Kind == "club" && me.History.Countries.Contains(nation))
             likes.Add((1, $"you know {country}'s football from the inside"));

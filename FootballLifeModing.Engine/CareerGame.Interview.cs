@@ -95,7 +95,7 @@ public sealed partial class CareerGame
             row, clubs, expected, left, safety, upPlaces, upGap, cameDown, SeasonCalendar.Window(c.Date),
             Managing(c) ? ClubName(c.ClubId) : null, me.FormRead, me.Form, weeksOut,
             me.History, me.Labels, me.History.Countries.Contains(nation), me.History.Confederations.Contains(confederation),
-            FameLevel(FameIn(me.Fame, nation)), KnownFor(need, me.Labels).Points > 0,
+            FameLevel(FameIn(me.Fame, nation)), KnownFor(need, me.Labels, (int)v.Reputation).Points > 0,
             rivals.FirstOrDefault(), (int)v.Reputation - me.Biggest);
     }
 

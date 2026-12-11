@@ -29,6 +29,26 @@ public sealed partial class CareerGame
     /// <summary>Days a club will not read another application from you after turning you down.</summary>
     const int ReapplyDays = 21;
 
+    /// <summary>
+    /// How far above the job an honour was won in it still counts in full, and over how many more
+    /// points it fades to nothing: a Georgian title is a title to a Georgian club, a little to a
+    /// Bundesliga one and nothing to Boca (docs/reputation.md).
+    /// </summary>
+    const int HonoursGrace = 10, HonoursSpan = 25;
+
+    /// <summary>How far past the step you are measured from a job is free, and what each point past it costs.</summary>
+    const int FreeStep = 15;
+    const double StepCost = 0.75;
+    const int MostStepCost = 20;
+
+    /// <summary>How much an honour earned at a job of size <paramref name="earned"/> says to a job of <paramref name="size"/>.</summary>
+    internal static double WorthAt(int earned, int size) =>
+        earned <= 0 ? 1 : Math.Clamp(1 - (size - earned - HonoursGrace) / (double)HonoursSpan, 0, 1);
+
+    /// <summary>What a step up from the size you are read at to a job this size costs you, as a negative number of points.</summary>
+    internal static int StepPenalty(int leap) =>
+        leap > FreeStep ? -Math.Min(MostStepCost, (int)Math.Round((leap - FreeStep + 1) * StepCost)) : 0;
+
     /// <summary>How far past its bar you must be before a club comes to you, in work and out of it.</summary>
     const int ApproachMarginInWork = 6, ApproachMarginOutOfWork = 2;
 
@@ -41,8 +61,15 @@ public sealed partial class CareerGame
     /// What you bring, before any one job is looked at: the same for every club reading it today,
     /// so the market works it out once and weighs every job against it.
     /// </summary>
-    internal sealed record ManagerCase(int Form, string FormRead, int Record, string RecordRead,
-                                       int Biggest, int Availability, string AvailabilityRead, ManagerHistory History,
+    /// <param name="Trophies">The size of the job each trophy of the last three seasons was won in.</param>
+    /// <param name="Against">How your last season went against what its board asked, -3 to 3.</param>
+    /// <param name="StepFrom">
+    /// The size a board reads you at when it asks how big a step its job would be: your reputation,
+    /// lifted half way to the biggest job you have held. A board knows a manager can be in a job
+    /// bigger than his name — one move that came off is not yet a career at that level.
+    /// </param>
+    internal sealed record ManagerCase(int Form, string FormRead, IReadOnlyList<int> Trophies, int Against, string RecordRead,
+                                       int Biggest, int StepFrom, int Availability, string AvailabilityRead, ManagerHistory History,
                                        Fame Fame, IReadOnlyList<ManagerLabel> Labels);
 
     /// <summary>A club's view of you for one job.</summary>
@@ -64,7 +91,7 @@ public sealed partial class CareerGame
     {
         var day = c.Date;
         var (form, formRead) = FormCase(c);
-        var (record, recordRead) = RecordCase(c);
+        var (trophies, against, recordRead) = RecordCase(c);
         var biggest = _conn.Rows<(long Club, string Kind)>("SELECT club_id, kind FROM career_job")
             .Select(j => StandingOf(j.Club, j.Kind)).DefaultIfEmpty(0).Max();
 
@@ -86,7 +113,8 @@ public sealed partial class CareerGame
             reads.Add(sacked == 1 ? "You were sacked in the last two years" : $"You were sacked {sacked} times in the last two years");
         }
         var availabilityRead = reads.Count == 0 ? "In work, with no sacking against your name" : string.Join("; ", reads);
-        return new ManagerCase(form, formRead, record, recordRead, biggest, availability, availabilityRead,
+        var stepFrom = Math.Max((int)c.Reputation, ((int)c.Reputation + biggest + 1) / 2);
+        return new ManagerCase(form, formRead, trophies, against, recordRead, biggest, stepFrom, availability, availabilityRead,
             HistoryFor(c), FameOf(c), LabelsOf(c));
     }
 
@@ -118,27 +146,39 @@ public sealed partial class CareerGame
     }
 
     /// <summary>What you have won in the last three seasons, and how your last season went against what was asked.</summary>
-    (int Points, string Read) RecordCase(Row c)
+    (IReadOnlyList<int> Trophies, int Against, string Read) RecordCase(Row c)
     {
         var from = c.SeasonYear - 2;
-        var titles = (int)_conn.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_season WHERE position = 1 AND left_on IS NULL AND season >= @from", new { from });
-        var cups = (int)_conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM career_cup_won w WHERE w.season >= @from
+        var titles = _conn.Rows<long>(
+            "SELECT club_id FROM career_season WHERE position = 1 AND left_on IS NULL AND season >= @from", new { from });
+        var cups = _conn.Rows<long>("""
+            SELECT w.club_id FROM career_cup_won w WHERE w.season >= @from
               AND w.club_id IN (SELECT club_id FROM career_job WHERE kind = 'club')
             """, new { from });
+        var sizes = titles.Concat(cups).Select(ReputationOf).ToList();
         // the last season seen through, against what its board asked
         var last = SeasonsWithAsks(c.Date).LastOrDefault(s => s.Left == null && s.Target != null);
         var against = last is { Target: { } t } ? Math.Clamp((int)(t - last.Position), -3, 3) : 0;
-        var trophies = titles + cups;
-        var points = Math.Min(6, trophies * 3) + against;
+        var trophies = sizes.Count;
         var won = trophies == 0 ? "No trophies in the last three seasons"
                 : trophies == 1 ? "A trophy in the last three seasons" : $"{trophies} trophies in the last three seasons";
         var lately = last == null ? "and no full season behind you yet"
                    : against >= 2 ? "and your last season went well beyond what was asked"
                    : against >= 0 ? "and your last season did what was asked"
                    : "and your last season fell short of what was asked";
-        return (Math.Clamp(points, -4, 10), $"{won}, {lately}");
+        return (sizes, against, $"{won}, {lately}");
+    }
+
+    /// <summary>
+    /// Your record as a club of this size reads it: three points a trophy, each worth what the
+    /// football it was won in is worth to them, and your last season against its ask.
+    /// </summary>
+    static (int Points, string Read) RecordAt(ManagerCase m, int size)
+    {
+        var worth = m.Trophies.Sum(t => WorthAt(t, size));
+        var points = (int)Math.Round(Math.Min(6, worth * 3)) + m.Against;
+        var smaller = m.Trophies.Count > 0 && worth < m.Trophies.Count * 0.5;
+        return (Math.Clamp(points, -4, 10), smaller ? $"{m.RecordRead}; won in a smaller football than theirs" : m.RecordRead);
     }
 
     /// <summary>The bar a club sets on a day: the best of the other names, coming down as its month runs out.</summary>
@@ -158,23 +198,26 @@ public sealed partial class CareerGame
         var need = v.Need ?? NeedOf(c, v);
         var w = NeedTable[need];
         var size = (int)v.Reputation;
-        // a leap far past the biggest job you have held is a risk a board prices in
-        var leap = size - m.Biggest;
-        var level = leap > 15 ? -Math.Min(8, (leap - 15 + 1) / 2) : 0;
+        // a leap far past what you are read at is a risk a board prices in, and the further the dearer
+        var leap = size - m.StepFrom;
+        var level = StepPenalty(leap);
         var name = NameFactor(m.Fame, v, size);
-        var known = KnownFor(need, m.Labels);
+        var known = KnownFor(need, m.Labels, size);
+        var record = RecordAt(m, size);
         var factors = new List<(JobFactor F, double W)>
         {
             (new("Your name", name.Read, Tone(name.Points, 2)), w.Reputation),
-            (new("Known for", known.Read, Tone(known.Points, 1)), w.Own),
+            (new("Known for", known.Read, known.Tone), w.Own),
             (new("Form", m.FormRead, Tone(m.Form, 2)), w.Form),
-            (new("Record", m.RecordRead, Tone(m.Record, 2)), w.Record),
-            (new("Experience", level < 0 ? "A big step up from anything you have managed"
-                             : leap > 0 ? "A step up from anything you have managed, but not too far"
-                             : "You have managed at this level before", level < 0 ? "bad" : leap > 0 ? "even" : "good"), w.Experience),
+            (new("Record", record.Read, Tone(record.Points, 2)), w.Record),
+            (new("Experience", level < 0
+                    ? size <= m.Biggest ? "You have a job this size, but your name has not caught up with it yet"
+                      : "A big step up from anything you have managed"
+                    : size > m.Biggest ? "A step up from anything you have managed, but not too far"
+                    : "You have managed at this level before", level < 0 ? "bad" : size > m.Biggest ? "even" : "good"), w.Experience),
             (new("Availability", m.AvailabilityRead, Tone(m.Availability, 1)), w.Availability),
         };
-        var total = size + w.Reputation * name.Points + w.Own * known.Points + w.Form * m.Form + w.Record * m.Record
+        var total = size + w.Reputation * name.Points + w.Own * known.Points + w.Form * m.Form + w.Record * record.Points
                   + w.Experience * level + w.Availability * m.Availability;
         if (v.Kind == "club")
         {
@@ -262,17 +305,28 @@ public sealed partial class CareerGame
         _ => new() { ["stays"] = 3, ["above"] = 2, ["title"] = 1 },
     };
 
-    /// <summary>What you are known for, against what the club wants: the labels it looks for, and the ones it holds against you.</summary>
-    static (int Points, string Read) KnownFor(string need, IReadOnlyList<ManagerLabel> labels)
+    /// <summary>
+    /// What you are known for, against what the club wants: the labels it looks for, each worth what
+    /// the football it was earned in is worth to a club of <paramref name="size"/>, and the ones it
+    /// holds against you, which count wherever they happened.
+    /// </summary>
+    /// <returns>The points, the read, and its tone: never "good" on labels earned only in a smaller football.</returns>
+    internal static (int Points, string Read, string Tone) KnownFor(string need, IReadOnlyList<ManagerLabel> labels, int size)
     {
         var wanted = WantedLabels(need);
         var patient = need is ClubNeeds.Build or ClubNeeds.Steady;
-        var points = 0;
+        var points = 0.0;
         var good = new List<string>();
+        var small = new List<string>();
         var bad = new List<string>();
         foreach (var l in labels)
         {
-            if (wanted.TryGetValue(l.Key, out var p)) { points += p; good.Add(l.Title.ToLowerInvariant()); }
+            if (wanted.TryGetValue(l.Key, out var p))
+            {
+                var worth = WorthAt(l.Size, size);
+                points += p * worth;
+                (worth >= 0.5 ? good : small).Add(l.Title.ToLowerInvariant());
+            }
             else if (l.Tone == "bad")
             {
                 points -= l.Key switch
@@ -287,9 +341,14 @@ public sealed partial class CareerGame
         var what = NeedWords(need).Title.ToLowerInvariant();
         var read = good.Count > 0 && bad.Count > 0 ? $"Known for what they want ({string.Join(", ", good)}), but also {string.Join(", ", bad)}"
                  : good.Count > 0 ? $"Known for what they want: {string.Join(", ", good)}"
+                 : small.Count > 0 && bad.Count > 0 ? $"Known for what they want ({string.Join(", ", small)}) only in a smaller football than theirs, and held against you: {string.Join(", ", bad)}"
+                 : small.Count > 0 ? $"Known for what they want ({string.Join(", ", small)}), but in a smaller football than theirs"
                  : bad.Count > 0 ? $"Nothing they want you known for, and held against you: {string.Join(", ", bad)}"
                  : $"Not known for what they want ({what})";
-        return (Math.Clamp(points, -8, 8), read);
+        if (good.Count > 0 && small.Count > 0) read += $" (and {string.Join(", ", small)}, but in a smaller football)";
+        var total = Math.Clamp((int)Math.Round(points), -8, 8);
+        var tone = Tone(total, 1);
+        return (total, read, tone == "good" && good.Count == 0 ? "even" : tone);
     }
 
     static string Tone(int points, int threshold) => points >= threshold ? "good" : points <= -threshold ? "bad" : "even";

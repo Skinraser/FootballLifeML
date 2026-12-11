@@ -45,7 +45,8 @@ public sealed partial class CareerGame
         var size = (int)v.Reputation;
         var (nation, _, country) = NationOfClub(v.ClubId);
         var rivals = new List<Rival>();
-        int Leap(int from) => size - from > 15 ? (size - from - 15 + 1) / 2 : 0;
+        // the other names pay for a step up as you do (CareerGame.JobCase.StepPenalty)
+        int Leap(int from) => -StepPenalty(size - from);
 
         if (v.Kind == "nation")
         {

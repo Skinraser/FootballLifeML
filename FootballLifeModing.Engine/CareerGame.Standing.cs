@@ -23,7 +23,12 @@ public sealed partial class CareerGame
 
     /// <summary>Something the game says you are, earned from what you did; a bad one fades.</summary>
     /// <param name="Tone">"good", "bad" or "even".</param>
-    public sealed record ManagerLabel(string Key, string Title, string Why, string Tone, bool Fading = false);
+    /// <param name="Size">
+    /// The biggest job it was earned in, on the job-size scale: a title won in Georgia says less to
+    /// a club four rungs above Georgia than one won in Germany does (CareerGame.JobCase). 0 when it
+    /// is not tied to a club, which a board takes at its word.
+    /// </param>
+    public sealed record ManagerLabel(string Key, string Title, string Why, string Tone, bool Fading = false, int Size = 0);
 
     /// <summary>One season of your record, or one country's campaign, as a board reads it.</summary>
     /// <param name="Tone">"good", "bad", "even", or "now" for the season under way.</param>
@@ -482,51 +487,59 @@ public sealed partial class CareerGame
         var titles = done.Where(s => s.Position == 1).ToList();
         if (titles.Count > 0)
             labels.Add(new("title", titles.Count == 1 ? "Title winner" : "Wins titles",
-                string.Join(", ", titles.Select(t => $"{t.League} {LeagueSeasonLabel(t.Competition, (int)t.Season)}")) + ".", "good"));
+                string.Join(", ", titles.Select(t => $"{t.League} {LeagueSeasonLabel(t.Competition, (int)t.Season)}")) + ".", "good",
+                Size: titles.Max(t => ReputationOf(t.Club))));
 
         var cups = CupsWon(day);
         if (cups.Count > 0)
             labels.Add(new("cups", cups.Count == 1 ? "Cup winner" : "Cup manager",
-                cups.Count == 1 ? $"Won the {cups[0]}."
-                : $"{Cap(Counted(cups.Count))} cups: {string.Join(", ", cups.GroupBy(x => x).Select(g => g.Count() == 1 ? g.Key : $"{g.Key} {Times(g.Count())}"))}.",
-                "good"));
+                cups.Count == 1 ? $"Won the {cups[0].Name}."
+                : $"{Cap(Counted(cups.Count))} cups: {string.Join(", ", cups.GroupBy(x => x.Name).Select(g => g.Count() == 1 ? g.Key : $"{g.Key} {Times(g.Count())}"))}.",
+                "good", Size: cups.Max(x => ReputationOf(x.Club))));
 
-        var promotions = (int)_conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM career_division_move m
+        var promoted = _conn.Rows<long>("""
+            SELECT m.club_id FROM career_division_move m
             JOIN career_season s ON s.season = m.season AND s.club_id = m.club_id AND s.left_on IS NULL
             WHERE m.up = 1 AND coalesce(s.closed_on, '0') <= @day
-            """, new { day = Iso(day) });
+            """, new { day = Iso(day) }).ToList();
+        var promotions = promoted.Count;
         if (promotions > 0)
             labels.Add(new("promotion", promotions == 1 ? "Took a side up" : "Promotion specialist",
-                promotions == 1 ? "One promotion." : $"{Cap(Counted(promotions))} promotions.", "good"));
+                promotions == 1 ? "One promotion." : $"{Cap(Counted(promotions))} promotions.", "good",
+                Size: promoted.Max(ReputationOf)));
 
-        var survivals = done.Count(s => s.Asked?.StartsWith("Stay up", StringComparison.Ordinal) == true && s.Met == true);
+        var stayedUp = done.Where(s => s.Asked?.StartsWith("Stay up", StringComparison.Ordinal) == true && s.Met == true).ToList();
+        var survivals = stayedUp.Count;
         if (survivals > 0)
             labels.Add(new("survival", "Keeps sides up",
-                survivals == 1 ? "Kept a side up when it was in danger." : $"Kept sides up {Counted(survivals)} times.", "good"));
+                survivals == 1 ? "Kept a side up when it was in danger." : $"Kept sides up {Counted(survivals)} times.", "good",
+                Size: stayedUp.Max(s => ReputationOf(s.Club))));
 
         var above = done.Where(s => s.Target is { } t && s.Position <= t - 2).ToList();
         if (above.Count >= 2 || above.Count == 1 && done.Count <= 2)
             labels.Add(new("above", "Does more than asked",
                 string.Join(", ", above.Select(s => $"{Ordinal((int)s.Position)} when {Ordinal((int)s.Target!.Value)} was asked ({LeagueSeasonLabel(s.Competition, (int)s.Season)})")) + ".",
-                "good"));
+                "good", Size: above.Max(s => ReputationOf(s.Club))));
 
-        var europe = (int)_conn.ExecuteScalar<long>("""
-            SELECT count(DISTINCT e.edition || e.club_id) FROM career_cont_entry e
+        var abroad = _conn.Rows<(long Edition, long Club)>("""
+            SELECT DISTINCT e.edition, e.club_id FROM career_cont_entry e
             JOIN career_job j ON j.club_id = e.club_id AND j.kind = 'club'
             WHERE e.edition BETWEEN CAST(substr(j.started, 1, 4) AS INTEGER) AND CAST(substr(coalesce(j.ended, @day), 1, 4) AS INTEGER)
               AND e.edition <= CAST(substr(@day, 1, 4) AS INTEGER)
-            """, new { day = Iso(day) });
+            """, new { day = Iso(day) }).ToList();
+        var europe = abroad.Count;
         if (europe >= 2)
-            labels.Add(new("continental", "Continental nights", $"{Cap(Counted(europe))} seasons with a side on the continent.", "good"));
+            labels.Add(new("continental", "Continental nights", $"{Cap(Counted(europe))} seasons with a side on the continent.", "good",
+                Size: abroad.Max(x => ReputationOf(x.Club))));
 
         var spells = _conn.Rows<(long Club, string Started, string? Ended, string? Why, string Kind)>(
             "SELECT club_id, started, ended, why, kind FROM career_job WHERE started <= @day ORDER BY started", new { day = Iso(day) }).ToList();
         var clubSpells = spells.Where(s => s.Kind == "club").ToList();
-        var longest = clubSpells.Select(s => (s.Ended is { } e && OnDay(e) <= day ? OnDay(e) : day).DayNumber - OnDay(s.Started).DayNumber)
-            .DefaultIfEmpty(0).Max();
+        var lengths = clubSpells.Select(s => (s.Club, Days: (s.Ended is { } e && OnDay(e) <= day ? OnDay(e) : day).DayNumber - OnDay(s.Started).DayNumber)).ToList();
+        var longest = lengths.Select(x => x.Days).DefaultIfEmpty(0).Max();
         if (longest >= 3 * 365)
-            labels.Add(new("stays", "Stays", $"{Cap(Counted(longest / 365))} years at one club.", "good"));
+            labels.Add(new("stays", "Stays", $"{Cap(Counted(longest / 365))} years at one club.", "good",
+                Size: lengths.Where(x => x.Days >= 3 * 365).Max(x => ReputationOf(x.Club))));
         var short_ = clubSpells.Count(s => s.Ended is { } e && OnDay(e) <= day && OnDay(e).DayNumber - OnDay(s.Started).DayNumber < 365);
         if (short_ >= 2)
             labels.Add(new("moves", "Moves on quickly", $"{Cap(Counted(short_))} clubs left inside a year.", "bad"));
@@ -534,7 +547,8 @@ public sealed partial class CareerGame
         if (spells.Any(s => s.Kind == "nation"))
         {
             var countries = spells.Where(s => s.Kind == "nation").Select(s => ClubName(s.Club)).Distinct().ToList();
-            labels.Add(new("international", "International manager", $"Managed {string.Join(" and ", countries)}.", "even"));
+            labels.Add(new("international", "International manager", $"Managed {string.Join(" and ", countries)}.", "even",
+                Size: spells.Where(s => s.Kind == "nation").Max(s => StandingOf(s.Club, "nation"))));
         }
 
         var falls = done.Where(s => s.Target is { } t && s.Position >= t + 2 && SeasonOver((int)s.Season, s.Closed, null) >= day.AddYears(-3)).ToList();
@@ -585,10 +599,10 @@ public sealed partial class CareerGame
         .Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
         .OrderBy(s => SeasonOver((int)s.Season, s.Closed, s.Left)).ToList();
 
-    /// <summary>The cups your clubs won while they were yours, by name.</summary>
-    List<string> CupsWon(DateOnly day)
+    /// <summary>The cups your clubs won while they were yours, by name, with the club that won each.</summary>
+    List<(string Name, long Club)> CupsWon(DateOnly day)
     {
-        var names = new List<string>();
+        var names = new List<(string Name, long Club)>();
         foreach (var spell in _conn.Rows<(long Club, string Started, string? Ended)>(
                      "SELECT club_id, started, ended FROM career_job WHERE kind = 'club'"))
         {
@@ -599,7 +613,7 @@ public sealed partial class CareerGame
             {
                 // a cup is won at the end of its season: by New Year for a calendar-year league, in May for the rest
                 if (new DateOnly((int)season + 1, 1, 1) > day) continue;
-                names.Add(AllCups().FirstOrDefault(w => w.Cup.Id == cup)?.Cup.Name ?? cup);
+                names.Add((AllCups().FirstOrDefault(w => w.Cup.Id == cup)?.Cup.Name ?? cup, spell.Club));
             }
         }
         return names;

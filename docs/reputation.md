@@ -114,6 +114,34 @@ it narrows the same way when both are going against you. A club will approach yo
 three quarters of that reach above you, where before it was half of a flat twenty.
 `JobsView.Ceiling` and `ManagerView.Ceiling` carry the figure so the screens can say it.
 
+## What a club reads off your past (2026-12-11)
+
+The ceiling is shown but not enforced: any open job can be applied for, and the club decides
+(`CareerGame.JobCase`). Your case there starts at the job's own size, so two things in it keep a
+career from climbing faster than its name.
+
+**Honours count by where they were won.** Every good label (title winner, cup manager, continental
+nights, took a side up, …) and every trophy in *Record* carries the size of the biggest job it was
+earned at. A club of size `s` counts it in full up to 10 above that, and it fades to nothing over
+the next 25:
+
+```csharp
+worth = clamp(1 - (s - earned - 10) / 25, 0, 1)
+```
+
+A Georgian title won at a 45 counts fully to a 55, about half to a 67, and almost nothing to Boca
+at 77. Bad labels (sacked, walked out, falls short) count wherever they happened.
+
+**The step up is measured from your name, not only your last job.** A board reads you at
+`max(reputation, (reputation + biggest job held) / 2)`: one move that came off is not yet a career at
+that level. The first 15 points above that are free; past it each point costs 0.75, up to 20
+(it was 0.5, capped at 8). The other names on a shortlist pay for a step the same way.
+
+The case that showed it: a reputation of 59 after Dinamo Batumi (45) and a promotion with
+Heidenheim (76). Boca (77) said "they'll have you" on Georgian honours, and Como (89) leaned your
+way. Now both say no, while Köln, Wolfsburg and Málaga, a step from a promoted Bundesliga side,
+still say yes.
+
 ## The scale both numbers are on
 
 A club's standing and a manager's reputation are read on one 0–100 scale, and **that scale
