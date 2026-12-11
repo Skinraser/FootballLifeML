@@ -249,10 +249,22 @@ headings and has **not been seen** on these screens.
 
 Four rows show at a time; neither list wraps round.
 
-**Bits decoded from the test of 2026-12-11** (launches 1, 3, 4 plus the unchanged values 0x50ad6747):
-bits 0-3 compactness, 4-7 support_range, 8-11 defensive_line (each value-1); bit 30 build_up (1 = short);
-bit 29 defensive_style (1 = all-out defence). Still paired, launch 2 tells them apart: attacking_style and
-containment_area are bits 25/27; attacking_area and pressuring are bits 26/28; positioning is bit 16 or 23.
+**Settings bytes, all decoded** (test of 2026-12-11, four launches plus the unchanged 0x50ad6747):
+
+| Bits | Setting | Meaning |
+|---|---|---|
+| 0-3, 4-7, 8-11 | compactness, support_range, defensive_line | value - 1 |
+| 23 | positioning | 1 = flexible |
+| 25 | attacking_style | 1 = possession |
+| 26 | pressuring | 1 = conservative |
+| 27 | containment_area | 1 = wings |
+| 28 | attacking_area | 1 = centre |
+| 29 | defensive_style | 1 = all-out defence |
+| 30 | build_up | 1 = short |
+
+`set_tactics.ps1` writes both sides' `game_plan` this way before the game starts; the menu route below is not needed
+for these ten. Where the advanced instructions are stored is not known, so they are not applied.
+
 **Advanced instructions** (`Дополнительные стили игры`): slots `Атака1`, `Атака2`, `Защита1`, `Защита2`, all
 `Выкл.`; Enter on a slot opens its list. The first visit shows a three-page help overlay (Enter each).
 

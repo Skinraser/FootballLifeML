@@ -138,9 +138,11 @@ if (-not $NavigateOnly -and -not (Get-Process -Name $process -ErrorAction Silent
   if ($Squad) {
     Set-State 'launching' 'setting the crests and kits'
     try { Set-Looks (Get-Content $Squad -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { "crests and kits not set: $($_.Exception.Message)" }
-    # both sides' formations, into the world's tables, which the game reads as it starts. A problem here never stops the match.
+    # both sides' formations and game plans, into the world's tables, which the game reads as it starts. A problem here never stops the match.
     Set-State 'launching' 'setting the formations'
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\set_formations.ps1" -Tables (Join-Path $GameDir "SiderAddons\livecpk\$world\common\etc\pesdb") -Squad $Squad
+    Set-State 'launching' 'setting the tactics'
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\set_tactics.ps1" -Tables (Join-Path $GameDir "SiderAddons\livecpk\$world\common\etc\pesdb") -Squad $Squad
   }
   Set-State 'launching' 'starting the game'
   $sider = Join-Path $GameDir 'SiderAddons\sider.exe'

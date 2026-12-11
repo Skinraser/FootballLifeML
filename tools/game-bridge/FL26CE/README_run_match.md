@@ -99,6 +99,11 @@ The career's formation is the rule for **both sides**, written into the game's f
 - All the career's formations are written as they are (a flat 4-4-2 too).
 - Proved on the lineup screen with a hand-written 5-3-2 (2026-12-10); `set_formations.ps1` itself is checked on copies of the files only.
 - The old menu route (`select_formation.ps1`, row > 0) is no longer used by the app.
+## Tactics (2026-12-11)
+
+`launch_game.ps1` calls `set_tactics.ps1`, which writes both sides' `game_plan` into the app world's `Tactics.bin`
+(the first original is kept as `.original`; a null setting gets the world's own value back). No menu steps. The
+advanced instructions are not applied. The menu route below stays off unless `menu_game_plan.flag` exists.
 ## Game plan (2026-12-10)
 
 **Switched off.** The menu step runs only while `menu_game_plan.flag` exists in the runner folder. Without it the match
