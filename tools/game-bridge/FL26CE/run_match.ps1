@@ -27,7 +27,9 @@ $here = 'C:\Games\spfl26\FL26CE'
 $bridge = 'C:\Games\SP Football Life 2027\SiderAddons\bridge'
 $started = Get-Date
 
-function Write-Json($path, $obj) { $tmp = $path + '.tmp'; ($obj | ConvertTo-Json -Depth 12) | Set-Content -Path $tmp -Encoding UTF8; Move-Item -Force $tmp $path }
+function Write-Json($path, $obj) { $tmp = $path + '.tmp'; ($obj | ConvertTo-Json -Depth 12) | Set-Content -Path $tmp -Encoding UTF8
+  # the app reads the status file while this writes it: a move onto a file open elsewhere fails ("already exists"), so it is tried again
+  for ($i = 0; ; $i++) { try { Move-Item -Force $tmp $path -ErrorAction Stop; return } catch { if ($i -ge 30) { throw }; Start-Sleep -Milliseconds 100 } } }
 function Set-State($s, $m) {
   Write-Json $Status ([ordered]@{ state = $s; message = $m; updated_at = (Get-Date).ToString('o'); started_at = $started.ToString('o') })
 }
