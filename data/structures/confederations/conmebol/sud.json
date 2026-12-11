@@ -398,7 +398,9 @@
    "points": {},
    "tiebreakers": [],
    "draw": "fixed",
-   "draw_rules": [],
+   "draw_rules": [
+    "seeded_by_record"
+   ],
    "out": [
     {
      "who": "winners",
@@ -429,7 +431,9 @@
    "points": {},
    "tiebreakers": [],
    "draw": "seeded",
-   "draw_rules": [],
+   "draw_rules": [
+    "seeded_by_record"
+   ],
    "out": [
     {
      "who": "winners",

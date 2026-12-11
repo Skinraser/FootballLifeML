@@ -1405,8 +1405,7 @@
    "tiebreakers": [],
    "draw": "seeded",
    "draw_rules": [
-    "same_association_apart",
-    "banned_pairs"
+    "same_association_apart"
    ],
    "out": [
     {
@@ -1437,9 +1436,7 @@
    "points": {},
    "tiebreakers": [],
    "draw": "seeded",
-   "draw_rules": [
-    "banned_pairs"
-   ],
+   "draw_rules": [],
    "out": [
     {
      "who": "winners",
@@ -1470,8 +1467,7 @@
    "tiebreakers": [],
    "draw": "seeded",
    "draw_rules": [
-    "same_association_apart",
-    "banned_pairs"
+    "same_association_apart"
    ],
    "out": [
     {
@@ -1502,9 +1498,7 @@
    "points": {},
    "tiebreakers": [],
    "draw": "seeded",
-   "draw_rules": [
-    "banned_pairs"
-   ],
+   "draw_rules": [],
    "out": [
     {
      "who": "winners",
@@ -1535,8 +1529,7 @@
    "tiebreakers": [],
    "draw": "seeded",
    "draw_rules": [
-    "same_association_apart",
-    "banned_pairs"
+    "same_association_apart"
    ],
    "out": [
     {
@@ -1567,9 +1560,7 @@
    "points": {},
    "tiebreakers": [],
    "draw": "seeded",
-   "draw_rules": [
-    "banned_pairs"
-   ],
+   "draw_rules": [],
    "out": [
     {
      "who": "winners",
@@ -1600,8 +1591,7 @@
    "tiebreakers": [],
    "draw": "seeded",
    "draw_rules": [
-    "same_association_apart",
-    "banned_pairs"
+    "same_association_apart"
    ],
    "out": [
     {
@@ -1647,8 +1637,7 @@
    "draw": "pots",
    "draw_rules": [
     "same_association_apart",
-    "max_two_per_association",
-    "banned_pairs"
+    "max_two_per_association"
    ],
    "out": [
     {

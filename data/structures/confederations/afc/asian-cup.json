@@ -136,7 +136,19 @@
    "points": {},
    "tiebreakers": [],
    "draw_rules": [],
-   "notes": [],
+   "bracket": [
+    "1-3",
+    "1-3",
+    "1-3",
+    "1-3",
+    "1-2",
+    "1-2",
+    "2-2",
+    "2-2"
+   ],
+   "notes": [
+    "As at the 2024 Euro, 2023 AFCON and 2023 Asian Cup: four group winners against third-placed teams, two against runners-up, two pairs of runners-up; which groups meet is drawn, never two of one group"
+   ],
    "verify": []
   },
   {

@@ -390,6 +390,14 @@ public sealed class StageDef
     /// play-off tournament sends its two best-ranked teams straight to its two finals.
     /// </summary>
     public int? SeedsThrough { get; set; }
+    /// <summary>
+    /// A knockout round fed by a group stage, whose ties have a set shape: one per tie, the two
+    /// places that meet, "1-3" for a group winner against a third-placed team. Which teams of
+    /// those places meet is drawn, never two of one group. The 2026 World Cup's round of 32: four
+    /// "1-2", eight "1-3", four "2-2". Null: seeded on the places, the better half against the other.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Bracket { get; set; }
 
     // knockout ties
     public int Legs { get; set; } = 2;

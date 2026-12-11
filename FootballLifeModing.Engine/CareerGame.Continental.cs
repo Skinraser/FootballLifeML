@@ -676,6 +676,28 @@ public sealed partial class CareerGame
         {
             var rng = Seeded.Rng(Require().Seed, 51, HashOf(competition.Id + stage.Id));
             var strengths = Strengths(pool);
+            // a knockout's board: the round before's, or, out of a group stage or league phase,
+            // one seeded on where the teams finished (CareerGame.KnockoutSeeding)
+            var board = knockout ? bye != null ? bracket : BracketOrder(body, competition, stage, edition, pool) : null;
+            var placed = knockout && board == null && pool.Count % 2 == 0 ? PlacedSeeds(body, competition, stage, edition, pool) : null;
+            if (placed != null && stage.DrawRules.Contains("seeded_by_record"))
+            {
+                board = RankedBracket(placed);
+                strengths = placed.Select((s, i) => (s.Club, i)).ToDictionary(x => x.Club, x => (double)(placed.Count - x.i));
+            }
+            else if (placed != null && stage.Bracket is { Count: > 0 } shape && ShapedBracket(shape, placed, rng) is { } shaped)
+            {
+                board = shaped;
+                // each tie as the shape writes it: the better place named first (KnockoutMatches
+                // puts the weaker side first at a neutral ground, the seeded one at home elsewhere)
+                strengths = shaped.Select((c, i) => (c, i)).ToDictionary(x => x.c, x => x.i % 2 == 0 ^ stage.Neutral ? 1.0 : 0.0);
+            }
+            else if (placed != null)
+            {
+                board = PlacedBracket(placed, stage.Draw == "fixed", rng, AssociationOf(stage));
+                // the better placed counts as seeded: at home in the second leg
+                strengths = placed.Select((s, i) => (s.Club, i)).ToDictionary(x => x.Club, x => (double)(placed.Count - x.i));
+            }
             var matches = stage.Kind switch
             {
                 "groups" => FirstGroupsOf(competition, stage, edition, pool) is { } fixedGroups
@@ -688,7 +710,7 @@ public sealed partial class CareerGame
                         AssociationOf(stage), stage.DrawRules.Contains("banned_pairs") ? BannedPair : null)
                     : LeaguePhaseMatches(pool, stage, dates, rng),
                 "column_league" => ColumnLeagueMatches(body, competition, stage, edition, pool, dates, rng),
-                _ => KnockoutMatches(pool, stage, dates, rng, strengths, bye != null ? bracket : BracketOrder(body, competition, stage, edition, pool)),
+                _ => KnockoutMatches(pool, stage, dates, rng, strengths, board),
             };
             // each competition's days come from its own file, so a country in the World Cup's and
             // its continent's qualifiers at once, or a club in two cups, can be given two matches on
@@ -1174,16 +1196,20 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// A group stage's field, best seed first, for its pots: national teams by the ranking, clubs
-    /// by their association's rank and their place in it (<see cref="ColumnSeeding"/>), the holder
-    /// first where the file puts it in pot one.
+    /// A group stage's field, best seed first, for its pots. National teams by the world ranking
+    /// (the Copa América's guests from CONCACAF among the hosts' own), or a Nations League's own
+    /// ranking where the file says (seed_from). Clubs by their confederation's club ranking where
+    /// it keeps one (UEFA's and CAF's coefficients as the career counts them, CONMEBOL's and
+    /// CONCACAF's as published), the Club World Cup's by strength, and otherwise (the AFC, which
+    /// ranks only associations) by their association's rank and their place in it
+    /// (<see cref="ColumnSeeding"/>). The holder first where the file puts it in pot one.
     /// </summary>
     List<long> GroupSeeding(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, List<long> pool)
     {
         List<long> order;
         if (competition.Kind == "national_team")
         {
-            var rank = NationalTeamsOf(body).Select((t, i) => (t, i)).ToDictionary(x => x.t, x => x.i);
+            var rank = WorldNationalRanking().Select((t, i) => (t, i)).ToDictionary(x => x.t, x => x.i);
             order = pool.OrderBy(t => rank.GetValueOrDefault(t, int.MaxValue)).ToList();
             // pots by a Nations League's ranking (Euro qualifying), the rest after it as they were
             if (stage.SeedFrom is { Length: > 0 } from && TierRanking(body, competition, from, edition) is { Count: > 0 } ranked)
@@ -1195,7 +1221,21 @@ public sealed partial class CareerGame
         }
         else
         {
-            order = ColumnSeeding(body, competition, stage, edition, pool).Select(x => x.Club).ToList();
+            var columns = ColumnSeeding(body, competition, stage, edition, pool).Select(x => x.Club).ToList();
+            if (body.Kind == "world")
+            {
+                var strengths = Strengths(pool);
+                order = pool.OrderByDescending(c => strengths.GetValueOrDefault(c, DefaultStrength)).ThenBy(c => c).ToList();
+            }
+            else if (ClubRankingOrder(body, edition) is { Count: > 0 } clubs)
+            {
+                var at = clubs.Select((c, i) => (c, i)).GroupBy(x => x.c).ToDictionary(g => g.Key, g => g.First().i);
+                var column = columns.Select((c, i) => (c, i)).ToDictionary(x => x.c, x => x.i);
+                // a club the ranking does not have comes after those it does, as its association places it
+                order = pool.OrderBy(c => at.TryGetValue(c, out var i) ? i : int.MaxValue)
+                    .ThenBy(c => column.GetValueOrDefault(c, int.MaxValue)).ToList();
+            }
+            else order = columns;
             if (stage.DrawRules.Contains("holder_pot_one") && competition.Entry.Holders.Count > 0
                 && HolderOf(competition.Entry.Holders[0].Of, edition) is { } holder && order.Remove(holder))
                 order.Insert(0, holder);
@@ -1205,6 +1245,25 @@ public sealed partial class CareerGame
         if (missing.Count > 0)
             order.AddRange(Strengths(missing).OrderByDescending(x => x.Value).Select(x => x.Key));
         return order.Where(pool.Contains).ToList();
+    }
+
+    /// <summary>Every national team, best of the world ranking first.</summary>
+    List<long> WorldNationalRanking() => _conn.Rows<long>("""
+        SELECT c.id FROM club c LEFT JOIN career_nation_rating r ON r.club_id = c.id
+        WHERE c.kind = @kind ORDER BY coalesce(r.points, 0) DESC, c.name
+        """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation });
+
+    /// <summary>
+    /// A body's clubs by its club ranking as an edition begins, best first: the career's own count
+    /// where it keeps one (UEFA, CAF), else the file's published table. Empty without one.
+    /// </summary>
+    List<long> ClubRankingOrder(BodyStructure body, int edition)
+    {
+        var live = ClubCoefficientsBefore(body, edition);
+        if (live.Count > 0) return live.OrderByDescending(x => x.Value).Select(x => x.Key).ToList();
+        if (body.Rankings.FirstOrDefault(r => r.Of == "club" && r.Table.Count > 0) is not { } def) return [];
+        var (_, clubs, ranked) = PublishedClubs(body, def);
+        return ranked.Select(r => clubs.GetValueOrDefault(r.Row)).OfType<long>().Distinct().ToList();
     }
 
     /// <summary>
@@ -1259,27 +1318,33 @@ public sealed partial class CareerGame
     Func<long, List<long>, bool>? GroupApart(BodyStructure body, CompetitionDef competition, StageDef stage)
     {
         var rules = stage.DrawRules;
-        if (competition.Kind == "national_team")
+        var codes = ClubNations();
+        // a second team of one confederation (two for UEFA): national teams at the World Cup,
+        // clubs at the Club World Cup
+        Func<long, List<long>, bool>? confederations = null;
+        if (rules.Contains("confederations_apart"))
         {
-            if (!rules.Contains("confederations_apart")) return null;
             var conf = _conn.Rows<(long Team, long Conf)>("""
-                SELECT c.id, coalesce(n.confederation, 0) FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.kind = @kind
-                """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation }).ToDictionary(x => x.Team, x => x.Conf);
+                SELECT c.id, coalesce(n.confederation, 0) FROM club c JOIN nation n ON n.id = c.nation_id
+                """).ToDictionary(x => x.Team, x => x.Conf);
             var uefa = Array.IndexOf(FootballLifeModing.Domain.Schema.Schemas.Confederations, "UEFA");
-            return (team, group) =>
+            confederations = (team, group) =>
             {
                 var mine = conf.GetValueOrDefault(team);
                 return mine > 0 && group.Count(o => conf.GetValueOrDefault(o) == mine) >= (mine == uefa ? 2 : 1);
             };
         }
-        var most = rules.Contains("same_association_apart") || rules.Contains("same_association_apart_if_possible") ? 1
-            : rules.Contains("max_two_per_association") ? 2 : 0;
+        // associations UEFA does not draw together, national teams as much as clubs
         var banned = rules.Contains("banned_pairs");
-        if (most == 0 && !banned) return null;
-        var codes = ClubNations();
-        return (team, group) => codes.GetValueOrDefault(team) is { } code
-                                && ((most > 0 && group.Count(o => codes.GetValueOrDefault(o) == code) >= most)
-                                    || (banned && group.Any(o => codes.GetValueOrDefault(o) is { } other && BannedPair(code, other))));
+        var most = competition.Kind == "national_team" ? 0
+            : rules.Contains("same_association_apart") || rules.Contains("same_association_apart_if_possible") ? 1
+            : rules.Contains("max_two_per_association") ? 2 : 0;
+        if (confederations == null && most == 0 && !banned) return null;
+        return (team, group) =>
+            (confederations != null && confederations(team, group))
+            || (codes.GetValueOrDefault(team) is { } code
+                && ((most > 0 && group.Count(o => codes.GetValueOrDefault(o) == code) >= most)
+                    || (banned && group.Any(o => codes.GetValueOrDefault(o) is { } other && BannedPair(code, other)))));
     }
 
     /// <summary>
