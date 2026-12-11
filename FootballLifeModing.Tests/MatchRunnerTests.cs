@@ -196,6 +196,9 @@ public partial class CareerTests
                 int[] starting = [0, 16, 8, 10, 6, 22, 23, 19, 24, 27, 14];
                 Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
                 Assert.Equal(plan.Home.Players[0].Name, Name(0));
+                // the substitutes are the game's substitutes, in the career's order
+                var subs = plan.Home.Players.Skip(11).Take(RunnerSquad.BenchSlots.Length).Select(p => p.Name).ToList();
+                Assert.Equal(subs, RunnerSquad.BenchSlots.Take(subs.Count).Select(Name));
                 foreach (var slot in starting)
                 {
                     var id = home[slot].GetProperty("id").GetUInt32();

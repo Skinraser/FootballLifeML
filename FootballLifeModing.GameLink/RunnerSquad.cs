@@ -18,7 +18,7 @@ public static class RunnerSquad
 
     // The game puts the same slots of a fixed club on the pitch whoever is in them: the keeper's slot first, then ten outfield ones.
     // These are the slots of the Epitsentr / Chornomorets slot clubs, read off the game's own lineup screen on 2026-12-07 (the slot of
-    // each placeholder name "FL P000nn" is nn - 1, minus 30 for the second club; the bench slots were GK 3, CMF 9, LB 15, DMF 17).
+    // each placeholder name "FL P000nn" is nn - 1, minus 30 for the second club).
     // WHAT STANDS IN EACH SLOT DEPENDS ON THE FORMATION: the runner sets the career's formation in the game's own menu
     // (select_formation.ps1), and this table says where the game then puts each slot.
     static readonly int[] OutfieldSlots = [6, 8, 10, 14, 16, 19, 22, 23, 24, 27];
@@ -64,8 +64,9 @@ public static class RunnerSquad
 
     static (int Slot, int Position)[] LineupOf(GameFormation f) =>
         [(GkSlot, Positions.GK), .. OutfieldSlots.Select((s, i) => (s, f.Positions[i]))];
-    // the slots the game's substitutes came from, first: the second keeper goes in the first
-    static readonly int[] BenchSlots = [3, 9, 15, 17];
+    // the slots of the game's twelve substitutes, in the order its lineup screen lists them (the same for both slot clubs,
+    // read off that screen on 2026-12-10); the career's nine go first, in its order, the best of the reserves after them
+    public static readonly int[] BenchSlots = [2, 3, 4, 5, 12, 13, 15, 20, 21, 9, 17, 25];
     // where each position stands (x across, y up the pitch), by position number: how far a man is moved
     static readonly (int X, int Y)[] Spots =
         [(50, 6), (50, 24), (14, 28), (86, 28), (50, 44), (50, 54), (16, 60), (84, 60), (50, 66), (16, 78), (84, 78), (50, 76), (50, 84)];
