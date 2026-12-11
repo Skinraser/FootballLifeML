@@ -5,6 +5,9 @@
 # -WriteSquad <squad.json>: the squads and club names are written first, under the same lock, so nothing can move the cursor
 # between reaching team selection and the keys. Exit 4 when the squads could not be written (nothing sent).
 param([string]$Keys = '', [int]$DelayMs = 900, [string]$Shot = 'C:\Games\spfl26\FL26CE\shots\probe.png', [string]$WriteSquad = '')
+# run_match.ps1 and launch_game.ps1 call this in their own process (a new PowerShell compiling the code below cost about 2 s
+# a key press), so their 'Stop' must not reach in here: a failed log line never stops the keys
+$ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
 using System; using System.Runtime.InteropServices;

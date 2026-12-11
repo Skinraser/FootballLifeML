@@ -109,7 +109,7 @@ function Send-Keys([string]$keys) {
   $script:n++; $shot = ("$shotDir\screen_{0:000}.png" -f $script:n)
   if (Test-Path $shot) { Remove-Item $shot }
   if ($keys -eq '') { $keys = '""' }
-  & powershell -NoProfile -ExecutionPolicy Bypass -File "$RunnerDir\probe_keys.ps1" -Keys $keys -DelayMs $PauseMs -Shot $shot | Out-Null
+  try { & "$RunnerDir\probe_keys.ps1" -Keys $keys -DelayMs $PauseMs -Shot $shot | Out-Null } catch { $null = $_ }     # in this process: no PowerShell to start
   if (Test-Path $shot) { $shot }
 }
 # OCR a region given in 1600x900 screenshot coordinates
@@ -138,6 +138,9 @@ if (-not $NavigateOnly -and -not (Get-Process -Name $process -ErrorAction Silent
   if ($Squad) {
     Set-State 'launching' 'setting the crests and kits'
     try { Set-Looks (Get-Content $Squad -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { "crests and kits not set: $($_.Exception.Message)" }
+    # both sides' formations, into the world's tables, which the game reads as it starts. A problem here never stops the match.
+    Set-State 'launching' 'setting the formations'
+    & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\set_formations.ps1" -Tables (Join-Path $GameDir "SiderAddons\livecpk\$world\common\etc\pesdb") -Squad $Squad
   }
   Set-State 'launching' 'starting the game'
   $sider = Join-Path $GameDir 'SiderAddons\sider.exe'

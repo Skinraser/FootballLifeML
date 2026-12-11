@@ -89,15 +89,16 @@ With the game already running the name is not changed (the game reads it at its 
 - The stats page opens on the user's own team: `run_match.ps1` matches each page to the squad it fits best (home/away swapped when needed).
 - `collect_match_stats.ps1` tries the page read once more after exit 7 (keys lost or doubled).
 
-## Formation (2026-12-07)
+## Formation (2026-12-11)
 
-The career's formation is the rule, so the game is set to it in its own menus before kick-off:
+The career's formation is the rule for **both sides**, written into the game's files before it starts; nothing is set in the menus.
 
-- `squad.json` carries `formation {name, row, career}` per side: the row of the game's tactical scheme list (0 = its own 4-3-3 and nothing is done). The side with the pad gets the career's formation (mapped to the nearest game formation: 4-4-2 -> 4-2-2-2, 4-1-2-1-2 -> 4-3-1-2, 3-5-2 -> 3-2-3-2); the other side plays the game's 4-3-3 (only the pad's side can be edited).
-- `run_match.ps1` stops the key burst at the match menu, and `select_formation.ps1` goes "РџР»Р°РЅ РёРіСЂС‹" -> "Р“РѕС‚РѕРІС‹Рµ С‚Р°РєС‚РёРєРё" -> "РЎРјРµРЅР° С‚Р°РєС‚РёС‡РµСЃРєРѕР№ СЃС…РµРјС‹", presses Up x16 (the list does not wrap) and Down x row, checks the row by OCR, confirms, and returns to the match menu. If any screen is not recognised it backs out and the game keeps its 4-3-3 (logged in the run state).
-- `RunnerSquad.GameFormations` says which position each fixed slot takes in each of the game's 15 formations (read off the lineup screen); `Arrange` puts the career's XI into the slots by the nearest position.
-- `test_select_formation.ps1` (elevated, game at the match menu) tries the selection on its own. `discover_scheme_walk.ps1` photographs the whole list.
-
+- `squad.json` carries `formation {name, row: 0, career, places}` per side: `places` is 11 of `[position, depth, width]`, place 0 the keeper (`RunnerSquad.PlacesOf`).
+- `launch_game.ps1` calls `set_formations.ps1`, which writes them into both tactics of each slot club in the app world's `TacticsFormation.bin` (the first original is kept as `.original`). A failure is logged and the match goes on.
+- Which squad slot takes which place is the club's lineup order in `PlayerAssignment.bin` (`RunnerSquad.StartSlots`, `BenchSlots`); `Arrange` puts each man in the slot of his place.
+- All the career's formations are written as they are (a flat 4-4-2 too).
+- Proved on the lineup screen with a hand-written 5-3-2 (2026-12-10); `set_formations.ps1` itself is checked on copies of the files only.
+- The old menu route (`select_formation.ps1`, row > 0) is no longer used by the app.
 ## Game plan (2026-12-10)
 
 **Switched off.** The menu step runs only while `menu_game_plan.flag` exists in the runner folder. Without it the match

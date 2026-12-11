@@ -104,7 +104,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
             var shown = squad.Players.Take(Math.Min(RunnerSquad.SideSize, slots.Count)).ToList();
             if (squad.Players.Count > shown.Count) warnings.Add($"{squad.Club}: {squad.Players.Count - shown.Count} players left out (the runner takes {shown.Count})");
             if (shown.Count(p => p.Position == "GK") < 2) warnings.Add($"{squad.Club}: fewer than two goalkeepers");
-            map.AddRange(RunnerSquad.Arrange(squad, Math.Min(RunnerSquad.SideSize, slots.Count), RunnerSquad.FormationOf(plan, squad))
+            map.AddRange(RunnerSquad.Arrange(squad, Math.Min(RunnerSquad.SideSize, slots.Count))
                 .Select((p, i) => (Slot: i, Man: p)).Where(x => x.Man != null).Select(x => (slots[x.Slot], x.Man!.PlayerId, squad.ClubId)));
             return new Side(squad.Club, gameTeam, shown.Count, shown.Take(11).Select(p => p.Name).ToList());
         }

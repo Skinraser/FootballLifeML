@@ -99,7 +99,7 @@ function Send-Keys([string]$keys, [int]$delay = 1500) {
   $t = Get-Date
   if ($keys -eq '') { $keys = '""' }
   for ($try = 0; $try -lt 12; $try++) {           # the game can lose the foreground for a moment (notifications, a window in front): retry for about a minute
-    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null
+    try { & "$here\probe_keys.ps1" -Keys $keys -DelayMs $delay -Shot $shot | Out-Null } catch { $null = $_ }     # in this process: no PowerShell to start
     if ((Test-Path $shot) -and (Get-Item $shot).LastWriteTime -ge $t) { return $shot }
     # another window took the foreground (the user's chat, a notification): bring the game back before the next try
     try { $gp = Get-Process -Name 'FL_20*' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($gp) { [void](New-Object -ComObject WScript.Shell).AppActivate($gp.Id) } } catch { $null = $_ }
@@ -425,9 +425,9 @@ try {
   }
   if (-not $res) { Finish 6 "no full-time result within $MatchTimeoutMin min" $null }
 
-  # does the game still hold the abilities the app sent? (read-only, a second or two: the player table's address is cached)
+  # does the game still hold the abilities the app sent? (read-only, its answer goes to native_squad.log: not waited for)
   if ($SquadJson) {
-    try { $ab = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\native_squad.ps1" -SquadJson $SquadJson -ReadOnly; $ab | Select-Object -Last 3 | ForEach-Object { Write-Host "abilities at full time: $_" } } catch { $null = $_ }
+    try { $null = Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$here\native_squad.ps1`"", '-SquadJson', "`"$SquadJson`"", '-ReadOnly' } catch { $null = $_ }
   }
 
   # ---- 6. per-player stats
@@ -438,10 +438,21 @@ try {
   Set-State 'collecting' 'reading per-player stats from the post-match screen (controllers off in the game)'
   # no pause first: the collector exits 3 without pressing anything while the full-time menu is not up, and is retried
   $cj ="$here\run_match_collector.json"; $col = $null; $deadline = (Get-Date).AddSeconds(90); $unmuteAt = (Get-Date).AddSeconds(30)
+  # The collector photographs the player pages, then spends about 20 s reading the pictures. It flags the moment it has them
+  # (capture_done.flag), and the menu's side panels are read meanwhile.
+  $summary = $null; $flag = "$here\capture_done.flag"
   while ((Get-Date) -lt $deadline) {
     if (Test-Path $cj) { Remove-Item $cj -Force }
-    & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\collect_match_stats.ps1" -OutJson $cj -NoElevate | Out-Null
-    $code = $LASTEXITCODE
+    if (Test-Path $flag) { Remove-Item $flag -Force }
+    $cp = Start-Process powershell -NoNewWindow -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$here\collect_match_stats.ps1`"", '-OutJson', "`"$cj`"", '-NoElevate'
+    $null = $cp.Handle          # without this Windows PowerShell loses the exit code
+    while (-not $cp.HasExited -and -not (Test-Path $flag)) { Start-Sleep -Milliseconds 100 }
+    # the post-match menu's side panels: the team statistics and the timeline (cards, substitutions, goals); best effort
+    if (Test-Path $flag) {
+      try { . "$here\collect_summary.ps1"; $summary = Get-MatchSummary } catch { $summary = [ordered]@{ team_stats = $null; timeline = @(); warnings = @("summary failed: $($_.Exception.Message)") } }
+    }
+    $cp.WaitForExit()
+    $code = $cp.ExitCode
     if (Test-Path $cj) { $col = Get-Content $cj -Raw | ConvertFrom-Json }
     if ($code -ne 3) { break }
     # still no full-time menu: a screen may be waiting for a button, so the controller is given back (the collector keeps trying)
@@ -467,9 +478,6 @@ try {
       } else { $teams[0].players = $a0; $teams[1].players = $a1 }
     } catch { $null = $_ }     # name cleanup is best effort: keep the raw names
   }
-  # the post-match menu's side panels: the team statistics and the timeline (cards, substitutions, goals); best effort
-  $summary = $null
-  try { . "$here\collect_summary.ps1"; $summary = Get-MatchSummary } catch { $summary = [ordered]@{ team_stats = $null; timeline = @(); warnings = @("summary failed: $($_.Exception.Message)") } }
   # leave the game on the main menu so the next run can start at once (post-match menu: last tile = main menu)
   if (-not $NoReturnToMenu) {
     # no wait for the menu to load afterwards: the result goes to the app at once, and the next run reads the screen anyway

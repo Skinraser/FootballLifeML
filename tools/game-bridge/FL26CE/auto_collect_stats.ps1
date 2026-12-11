@@ -278,6 +278,8 @@ if ($exit -ne 0) { exit $exit }
 
 # ---------------- read the frames ----------------
 Log "captured $($frames.Count) frames in $([math]::Round((Elapsed),1)) s; reading..."
+# the screen is free from here on (only the saved pictures are read): run_match.ps1 waits for this to read the menu's panels
+try { Set-Content -Path (Join-Path $PSScriptRoot 'capture_done.flag') -Value (Get-Date).ToString('o') } catch { Log "flag not written: $($_.Exception.Message)" }
 . 'C:\Games\spfl26\FL26Reader\fl26_reader.ps1'
 Import-GlyphTemplates
 # the game's own rating of each player is the number at the right of the list's row (5.5, 6.0 ...), read by Windows OCR from the

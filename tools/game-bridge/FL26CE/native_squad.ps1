@@ -49,14 +49,16 @@ public class NativeSquad {
   bool RecOk(long rec) { if (RecId(rec) == 0) return false; var nm = Read(rec + 0x18, 0x3D); return nm != null && Printable(nm); }
 
   // scan writable committed regions for the pair (id,id); validate as a player record
-  public long FindSeed(uint id) {
-    byte[] pat = new byte[8]; BitConverter.GetBytes(id).CopyTo(pat, 0); BitConverter.GetBytes(id).CopyTo(pat, 4);
+  public long FindSeed(uint id) { return FindSeed(id, 0, long.MaxValue); }
+  public long FindSeed(uint id, long lo, long hi) {
     long addr = 0; MBI m; int chunk = 4 << 20; byte[] buf = new byte[chunk + 8];
     while (VirtualQueryEx(h, (IntPtr)addr, out m, (IntPtr)Marshal.SizeOf(typeof(MBI))) != IntPtr.Zero) {
       long b0 = (long)m.Base, sz = (long)m.Size; addr = b0 + sz; if (sz <= 0) break;
+      if (addr <= lo) continue; if (b0 >= hi) break;
       bool writable = (m.Prot & 0x04) != 0 || (m.Prot & 0x08) != 0 || (m.Prot & 0x40) != 0 || (m.Prot & 0x80) != 0;
       if (m.State != 0x1000 || !writable || (m.Prot & 0x100) != 0) continue;
       for (long off = 0; off < sz; off += chunk) {
+        if (b0 + off + chunk <= lo || b0 + off >= hi) continue;
         int n = (int)Math.Min(chunk + 8, sz - off); IntPtr rd;
         if (!ReadProcessMemory(h, (IntPtr)(b0 + off), buf, n, out rd) || (int)rd < 8) continue;
         int lim = (int)rd - 8;
@@ -79,7 +81,17 @@ public class NativeSquad {
     while (a <= b) { long mid = (a + b) / 2; long rec = TableLo + mid * STRIDE; uint v = RecId(rec); if (v == id) return rec; if (v == 0) return 0; if (v < id) a = mid + 1; else b = mid - 1; }
     return 0;
   }
-  public bool Locate(uint knownId) { long s = FindSeed(knownId); if (s == 0) return false; Bounds(s); return true; }
+  // The table moves by a few MB from one start of the game to the next: a window round the last run's address takes a second or
+  // two, the whole memory 40 s. Then the high addresses (where it has always been), and only then everything.
+  // Anywhere but the last resort, a find counts only if the run of records round it is a whole table.
+  public string Where = "";
+  bool TryRange(uint id, long lo, long hi) { long s = FindSeed(id, lo, hi); if (s == 0) return false; Bounds(s); return (TableHi - TableLo) / STRIDE >= 1000; }
+  public bool Locate(uint knownId) { return Locate(knownId, 0, 0); }
+  public bool Locate(uint knownId, long hintLo, long hintHi) {
+    if (hintLo > 0x10000000 && hintHi > hintLo && TryRange(knownId, hintLo - 0x10000000, hintHi + 0x10000000)) { Where = "near the last run's"; return true; }
+    if (TryRange(knownId, 0x7FF000000000L, long.MaxValue)) { Where = "in high memory"; return true; }
+    long s = FindSeed(knownId); if (s == 0) return false; Bounds(s); Where = "in a full scan"; return true;
+  }
   // a table found by an earlier run: trusted only if both ends and the record of knownId still read as player records (id,id)
   public bool UseTable(long lo, long hi, uint knownId) {
     if (lo <= 0 || hi <= lo || (hi - lo) % STRIDE != 0) return false;
@@ -91,22 +103,25 @@ public class NativeSquad {
   public int Pos(long rec) { return (int)((U32(rec - 0x20 + 4) >> 28) & 0xF); }
 
   static byte[] Padded(string s, int n) { byte[] r = new byte[n]; var b = Encoding.UTF8.GetBytes(s); int k = Math.Min(b.Length, n - 1); Array.Copy(b, r, k); return r; }
-  // write one player: name/short (UTF-8), position nibble, 25 abilities (7 bits each)
+  // write one player: name/short (UTF-8), position nibble, 25 abilities (7 bits each). The record's part holding them (from
+  // rec-0x20 to the end of the third name, rec+0xCF) is read once, changed here and written once: a call into the game for
+  // every field (about 60 a player) took about 6 s a side.
+  const int SPAN = 0x20 + 0x92 + 0x3D;
   public bool WritePlayer(long rec, string name, string shortName, int pos, int[] abil) {
-    bool ok = true;
-    ok &= Write(rec + 0x18, Padded(name, 0x3D));
-    ok &= Write(rec + 0x55, Padded(shortName, 0x3D));
-    ok &= Write(rec + 0x92, Padded(shortName, 0x3D));
     long D = rec - 0x20;
+    byte[] r = Read(D, SPAN); if (r == null) return false;
+    Padded(name, 0x3D).CopyTo(r, 0x20 + 0x18);
+    Padded(shortName, 0x3D).CopyTo(r, 0x20 + 0x55);
+    Padded(shortName, 0x3D).CopyTo(r, 0x20 + 0x92);
     if (abil != null && abil.Length == 25) {
       for (int i = 0; i < 25; i++) {
         uint val = (uint)Math.Max(0, Math.Min(127, abil[i]));
-        if (i == 0) { var cur = Read(D + 3, 1); byte nb = (byte)(((cur == null ? 0 : cur[0]) & 0x80) | (int)val); ok &= Write(D + 3, new byte[] { nb }); }
-        else { uint old = U32(D + ABIL[i][0]); uint mask = 0x7Fu << ABIL[i][1]; uint nv = (old & ~mask) | (val << ABIL[i][1]); ok &= Write(D + ABIL[i][0], BitConverter.GetBytes(nv)); }
+        if (i == 0) r[3] = (byte)((r[3] & 0x80) | (int)val);
+        else { uint old = BitConverter.ToUInt32(r, ABIL[i][0]); uint mask = 0x7Fu << ABIL[i][1]; BitConverter.GetBytes((old & ~mask) | (val << ABIL[i][1])).CopyTo(r, ABIL[i][0]); }
       }
     }
-    uint w = U32(D + 4); w = (w & 0x0FFFFFFF) | ((uint)(pos & 0xF) << 28); ok &= Write(D + 4, BitConverter.GetBytes(w));
-    return ok;
+    uint w = BitConverter.ToUInt32(r, 4); BitConverter.GetBytes((w & 0x0FFFFFFF) | ((uint)(pos & 0xF) << 28)).CopyTo(r, 4);
+    return Write(D, r);
   }
   // a whole side in compiled code (PowerShell calling in for every player took about 7 s a side): each player is written and
   // read back; returns null, or what went wrong.  abil holds 25 values a player, one player after another.
@@ -115,7 +130,11 @@ public class NativeSquad {
       long rec = FindRec(ids[p]); if (rec == 0) return "placeholder id " + ids[p] + " not in the table";
       int[] a = new int[25]; Array.Copy(abil, p * 25, a, 0, 25);
       if (!WritePlayer(rec, names[p], shorts[p], pos[p], a)) return "write failed for id " + ids[p];
-      string back = Str(rec + 0x18, 0x3D); int[] got = ReadAbil(rec);
+      byte[] r = Read(rec - 0x20, SPAN); if (r == null) return "verify failed for id " + ids[p] + ": not readable";
+      int n = 0; while (n < 0x3D && r[0x20 + 0x18 + n] != 0) n++;
+      string back = Encoding.UTF8.GetString(r, 0x20 + 0x18, n);
+      int[] got = new int[25]; got[0] = r[3] & 0x7F;
+      for (int i = 1; i < 25; i++) got[i] = (int)((BitConverter.ToUInt32(r, ABIL[i][0]) >> ABIL[i][1]) & 0x7F);
       if (back != Encoding.UTF8.GetString(Padded(names[p], 0x3D)).TrimEnd('\0')) return "verify failed for id " + ids[p] + ": '" + back + "'";
       for (int i = 0; i < 25; i++) if (got[i] != Math.Max(0, Math.Min(127, a[i]))) return "verify failed for id " + ids[p] + ": ability " + i;
     }
@@ -254,11 +273,12 @@ try {
   $cached = $false
   if ($cache -and $cache.tableLo -and $cache.tableHi) { $cached = $ns.UseTable([int64]$cache.tableLo, [int64]$cache.tableHi, [uint32]$HomeBaseId) }
   if (-not $cached) {
-    if (-not $ns.Locate([uint32]$HomeBaseId)) { L "player table not found through id $HomeBaseId"; exit 3 }
+    $hintLo = 0L; $hintHi = 0L; if ($cache -and $cache.tableLo -and $cache.tableHi) { $hintLo = [int64]$cache.tableLo; $hintHi = [int64]$cache.tableHi }
+    if (-not $ns.Locate([uint32]$HomeBaseId, $hintLo, $hintHi)) { L "player table not found through id $HomeBaseId"; exit 3 }
     Save-Cache @{ tableLo = $ns.TableLo; tableHi = $ns.TableHi }
   }
   $n = ($ns.TableHi - $ns.TableLo) / 380 + 1
-  $how = if ($cached) { 'from the last run' } else { 'scanned' }
+  $how = if ($cached) { 'from the last run' } else { 'found ' + $ns.Where }
   L ("player table 0x{0:X}..0x{1:X} ({2} records) {3} in {4:N1} s" -f $ns.TableLo, $ns.TableHi, $n, $how, ((Get-Date) - $t0).TotalSeconds)
   $rec = $ns.FindRec([uint32]$HomeBaseId); L ("placeholder 1 before: " + $ns.Describe($rec))
   # what each placeholder of the first club was before it is written over (its registered position): the game's own lineup follows its slots

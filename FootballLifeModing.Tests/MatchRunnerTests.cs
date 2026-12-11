@@ -1,4 +1,4 @@
-using Dapper;
+﻿using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Engine;
 using FootballLifeModing.Engine.Sim;
@@ -184,18 +184,18 @@ public partial class CareerTests
                 Assert.Equal(plan.MatchMinutes, rules.GetProperty("minutes").GetInt32());
                 Assert.Equal(plan.Leg, rules.GetProperty("leg").GetInt32());
                 Assert.Equal(plan.Carry, rules.GetProperty("aggregate_carry").GetInt32());
-                // the formation the runner sets in the game's menu: the career's for the side with the pad, the game's own 4-3-3 for the other
+                // each side's own formation, as eleven places for the game's table, and nothing left to set in the menus
                 foreach (var (side, squadOf) in new[] { ("home", plan.Home), ("away", plan.Away) })
                 {
-                    var wanted = side == squad.RootElement.GetProperty("user_side").GetString() ? RunnerSquad.GameFormationFor(squadOf.Formation) : RunnerSquad.GameFormations[0];
                     var shown = squad.RootElement.GetProperty(side).GetProperty("formation");
-                    Assert.Equal(wanted.Row, shown.GetProperty("row").GetInt32());
-                    Assert.Equal(wanted.Name, shown.GetProperty("name").GetString());
-                    Assert.Equal(squadOf.Formation, shown.GetProperty("career").GetString());
+                    Assert.Equal(0, shown.GetProperty("row").GetInt32());
+                    Assert.Equal(squadOf.Formation, shown.GetProperty("name").GetString());
+                    Assert.Equal(RunnerSquad.PlacesOf(squadOf.Formation).Select(p => $"{p.Position},{p.Depth},{p.Width}"),
+                        shown.GetProperty("places").EnumerateArray().Select(p => string.Join(",", p.EnumerateArray().Select(v => v.GetInt32()))));
                 }
-                int[] starting = [0, 16, 8, 10, 6, 22, 23, 19, 24, 27, 14];
-                Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name).Order(), starting.Select(Name).Order());
-                Assert.Equal(plan.Home.Players[0].Name, Name(0));
+                // our eleven are in the slots the game starts, each in his own place, and each id stands for the man in its slot
+                var starting = RunnerSquad.StartSlots;
+                Assert.Equal(plan.Home.Players.Take(11).Select(p => p.Name), starting.Select(Name));
                 // the substitutes are the game's substitutes, in the career's order
                 var subs = plan.Home.Players.Skip(11).Take(RunnerSquad.BenchSlots.Length).Select(p => p.Name).ToList();
                 Assert.Equal(subs, RunnerSquad.BenchSlots.Take(subs.Count).Select(Name));
@@ -206,11 +206,15 @@ public partial class CareerTests
                     var ours = db.Connection.ExecuteScalar<long>("SELECT player_id FROM game_link_player WHERE game_player_id = @id", new { id = (long)id });
                     Assert.Equal(plan.Home.Players.Single(p => p.Name == Name(slot)).PlayerId, ours);
                 }
-                // the nearest places: nobody up front is moved into the back three while a defender plays further on
-                var back = new[] { 16, 8, 10, 6 }.Select(s => home[s].GetProperty("pos").GetInt32()).ToList();
-                Assert.True(back.Count(p => p is >= Positions.CB and <= Positions.RB) >= 3, "defenders in the back four's slots: " + string.Join(",", back));
             }
 
+            // every formation of the career has its eleven places, the keeper's first, nobody on top of anybody
+            foreach (var formation in Formations.All)
+            {
+                var places = RunnerSquad.PlacesOf(formation.Name);
+                Assert.Equal((11, Positions.GK), (places.Length, places[0].Position));
+                Assert.Equal(11, places.Select(p => (p.Depth, p.Width)).Distinct().Count());
+            }
             var runner = new MatchRunner();
             File.WriteAllText(Path.Combine(runnerDir, "fail.txt"), "");
             runner.Start(config, fixture.Id);

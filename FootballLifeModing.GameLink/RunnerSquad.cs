@@ -16,54 +16,21 @@ public static class RunnerSquad
     /// <summary>The runner writes this many players a side.</summary>
     public const int SideSize = 30;
 
-    // The game puts the same slots of a fixed club on the pitch whoever is in them: the keeper's slot first, then ten outfield ones.
-    // These are the slots of the Epitsentr / Chornomorets slot clubs, read off the game's own lineup screen on 2026-12-07 (the slot of
-    // each placeholder name "FL P000nn" is nn - 1, minus 30 for the second club).
-    // WHAT STANDS IN EACH SLOT DEPENDS ON THE FORMATION: the runner sets the career's formation in the game's own menu
-    // (select_formation.ps1), and this table says where the game then puts each slot.
-    static readonly int[] OutfieldSlots = [6, 8, 10, 14, 16, 19, 22, 23, 24, 27];
-    const int GkSlot = 0;
+    // The game gives each place of a formation to a fixed squad slot of the club, whoever is in it: its own lineup order, as the
+    // world's PlayerAssignment table holds it (the same for both slot clubs). Place 0 is the keeper's. What stands in each
+    // place is written into the world's TacticsFormation table before the game starts (set_formations.ps1).
+    public static readonly int[] StartSlots = [0, 8, 10, 6, 16, 23, 19, 22, 14, 24, 27];
 
-    /// <summary>One row of the game's tactical scheme list: its row, its name, and the position each outfield slot (6 8 10 14 16 19 22 23 24 27) takes in it.</summary>
-    public sealed record GameFormation(int Row, string Name, int[] Positions);
+    /// <summary>A place of a formation as the game's table holds it: its position, how far up the pitch and how far across (52 the middle, more is further right).</summary>
+    public sealed record GamePlace(int Position, int Depth, int Width);
 
-    static GameFormation F(int row, string name, params int[] p) => new(row, name, p);
-    public static readonly IReadOnlyList<GameFormation> GameFormations =
-    [
-        F(0, "4-3-3", Positions.RB, Positions.CB, Positions.CB, Positions.RWF, Positions.LB, Positions.CMF, Positions.CMF, Positions.DMF, Positions.LWF, Positions.CF),
-        F(1, "4-2-3-1", Positions.RB, Positions.CB, Positions.CB, Positions.LMF, Positions.LB, Positions.DMF, Positions.RMF, Positions.DMF, Positions.AMF, Positions.CF),
-        F(2, "4-1-4-1", Positions.RB, Positions.CB, Positions.CB, Positions.AMF, Positions.LB, Positions.RMF, Positions.LMF, Positions.DMF, Positions.AMF, Positions.CF),
-        F(3, "4-3-2-1", Positions.RB, Positions.CB, Positions.CB, Positions.AMF, Positions.LB, Positions.CMF, Positions.CMF, Positions.DMF, Positions.AMF, Positions.CF),
-        F(4, "4-2-2-2", Positions.RB, Positions.CB, Positions.CB, Positions.LMF, Positions.LB, Positions.CMF, Positions.RMF, Positions.CMF, Positions.SS, Positions.CF),
-        F(5, "4-3-1-2", Positions.RB, Positions.CB, Positions.CB, Positions.AMF, Positions.LB, Positions.CMF, Positions.CMF, Positions.DMF, Positions.SS, Positions.CF),
-        F(6, "4-2-1-3", Positions.RB, Positions.CB, Positions.CB, Positions.RWF, Positions.LB, Positions.DMF, Positions.AMF, Positions.DMF, Positions.LWF, Positions.CF),
-        F(7, "4-1-2-3", Positions.RB, Positions.CB, Positions.CB, Positions.RWF, Positions.LB, Positions.AMF, Positions.AMF, Positions.DMF, Positions.LWF, Positions.CF),
-        F(8, "3-2-4-1", Positions.CB, Positions.CB, Positions.CB, Positions.AMF, Positions.DMF, Positions.RMF, Positions.LMF, Positions.DMF, Positions.AMF, Positions.CF),
-        F(9, "3-2-3-2", Positions.CB, Positions.CB, Positions.CB, Positions.AMF, Positions.DMF, Positions.RMF, Positions.LMF, Positions.DMF, Positions.SS, Positions.CF),
-        F(10, "3-3-2-2", Positions.CB, Positions.CB, Positions.CB, Positions.LMF, Positions.DMF, Positions.CMF, Positions.RMF, Positions.CMF, Positions.SS, Positions.CF),
-        F(11, "3-2-2-3", Positions.CB, Positions.CB, Positions.CB, Positions.RWF, Positions.CMF, Positions.RMF, Positions.LMF, Positions.CMF, Positions.LWF, Positions.CF),
-        F(12, "5-2-2-1", Positions.CB, Positions.CB, Positions.CB, Positions.RMF, Positions.RB, Positions.DMF, Positions.DMF, Positions.LB, Positions.LMF, Positions.CF),
-        F(13, "5-2-1-2", Positions.CB, Positions.CB, Positions.CB, Positions.AMF, Positions.RB, Positions.DMF, Positions.DMF, Positions.LB, Positions.SS, Positions.CF),
-        F(14, "5-3-2", Positions.CB, Positions.CB, Positions.CB, Positions.CMF, Positions.RB, Positions.DMF, Positions.CMF, Positions.LB, Positions.SS, Positions.CF),
-    ];
+    // the game's own usual depth for each position (GK CB LB RB DMF CMF LMF RMF AMF LWF RWF SS CF)
+    static readonly int[] DepthOf = [3, 10, 12, 12, 18, 25, 31, 31, 32, 36, 36, 39, 43];
 
-    /// <summary>The game formation a career formation is played as (the game has no flat 4-4-2 and no 4-1-2-1-2: the nearest are used).</summary>
-    public static GameFormation GameFormationFor(string careerFormation) => GameFormations[careerFormation switch
-    {
-        "4-4-2" => 4,        // 4-2-2-2
-        "4-2-3-1" => 1,
-        "4-1-2-1-2" => 5,    // 4-3-1-2
-        "3-5-2" => 9,        // 3-2-3-2
-        "5-3-2" => 14,
-        _ => 0,              // 4-3-3
-    }];
-
-    /// <summary>The formation the game plays for a side: the career's for the side the pad is given to (only that one can be set in the menu), the game's own 4-3-3 for the other.</summary>
-    public static GameFormation FormationOf(MatchPlan plan, MatchSquad squad) =>
-        (plan.UserIsHome ? plan.Home : plan.Away) == squad ? GameFormationFor(squad.Formation) : GameFormations[0];
-
-    static (int Slot, int Position)[] LineupOf(GameFormation f) =>
-        [(GkSlot, Positions.GK), .. OutfieldSlots.Select((s, i) => (s, f.Positions[i]))];
+    /// <summary>The career's formation as the game's eleven places, keeper first.</summary>
+    public static GamePlace[] PlacesOf(string formation) =>
+        (Formations.All.FirstOrDefault(f => f.Name == formation) ?? Formations.ByName(Formations.Default)).Slots
+            .Select(s => new GamePlace(s.Position, DepthOf[s.Position], Math.Clamp(s.X + 2, 8, 94))).ToArray();
     // the slots of the game's twelve substitutes, in the order its lineup screen lists them (the same for both slot clubs,
     // read off that screen on 2026-12-10); the career's nine go first, in its order, the best of the reserves after them
     public static readonly int[] BenchSlots = [2, 3, 4, 5, 12, 13, 15, 20, 21, 9, 17, 25];
@@ -73,33 +40,41 @@ public static class RunnerSquad
 
     /// <summary>
     /// Which of a club's slots each man goes into, so that the eleven we start are the eleven the
-    /// game starts: our keeper in its keeper's slot, the other ten in the places nearest their
-    /// own, then the bench and the rest. A slot with nobody for it is null.
+    /// game starts, each in his own place of the formation; then the bench and the rest. A slot
+    /// with nobody for it is null.
     /// </summary>
-    public static MatchSquadPlayer?[] Arrange(MatchSquad squad, int size, GameFormation? formation = null)
+    public static MatchSquadPlayer?[] Arrange(MatchSquad squad, int size)
     {
-        var Lineup = LineupOf(formation ?? GameFormations[0]);
+        var Lineup = PlacesOf(squad.Formation).Select((place, k) => (Slot: StartSlots[k], place.Position)).ToArray();
         var slots = new MatchSquadPlayer?[size];
         var men = squad.Players.Take(size).ToList();
-        if (size <= Lineup.Max(l => l.Slot))
+        if (size <= StartSlots.Max())
         {
             men.CopyTo(slots!);
             return slots;
         }
 
         var eleven = men.Take(Lineup.Length).ToList();
-        var keeper = eleven.FirstOrDefault(p => p.Position == Positions.Names[Positions.GK]) ?? eleven.FirstOrDefault();
-        if (keeper != null) slots[Lineup[0].Slot] = keeper;
-        var outfield = eleven.Where(p => p != keeper).ToList();
-        var places = Nearest(outfield, Lineup);
-        for (var i = 0; i < outfield.Count; i++) slots[Lineup[1 + places[i]].Slot] = outfield[i];
+        // the eleven come in the formation's own order, each named for his place: left stays left
+        if (eleven.Count == Lineup.Length && eleven.Select((p, i) => p.Position == Positions.Names[Lineup[i].Position]).All(same => same))
+        {
+            for (var i = 0; i < eleven.Count; i++) slots[Lineup[i].Slot] = eleven[i];
+        }
+        else
+        {
+            // a place was left empty: the keeper to the keeper's, the others to the places nearest their own
+            var keeper = eleven.FirstOrDefault(p => p.Position == Positions.Names[Positions.GK]) ?? eleven.FirstOrDefault();
+            if (keeper != null) slots[Lineup[0].Slot] = keeper;
+            var outfield = eleven.Where(p => p != keeper).ToList();
+            var places = Nearest(outfield, Lineup);
+            for (var i = 0; i < outfield.Count; i++) slots[Lineup[1 + places[i]].Slot] = outfield[i];
+        }
 
-        var starting = Lineup.Select(l => l.Slot).ToHashSet();
+        var starting = StartSlots.ToHashSet();
         var free = new Queue<int>(BenchSlots.Concat(Enumerable.Range(0, size).Where(i => !starting.Contains(i) && !BenchSlots.Contains(i))));
         foreach (var p in men.Skip(Lineup.Length)) slots[free.Dequeue()] = p;
         return slots;
     }
-
     /// <summary>An outfield place for each man, none shared, with the least movement in all.</summary>
     static int[] Nearest(List<MatchSquadPlayer> men, (int Slot, int Position)[] Lineup)
     {
@@ -162,8 +137,7 @@ public static class RunnerSquad
         {
             var size = Math.Min(SideSize, slots.Count);
             // the runner's clubs start fixed slots; the link's own slot clubs take the squad in order
-            var formation = FormationOf(plan, squad);
-            var men = config.Runner != null ? Arrange(squad, size, formation)
+            var men = config.Runner != null ? Arrange(squad, size)
                 : Enumerable.Range(0, size).Select(i => i < squad.Players.Count ? squad.Players[i] : null).ToArray();
             return new
             {
@@ -173,8 +147,8 @@ public static class RunnerSquad
                 crest = crestOf?.Invoke(squad.ClubId),
                 // the kit folder the world has for the club (League\Club in the kit library); the runner checks it exists
                 kit = squad.KitFolder,
-                // the formation the game has to play (its row in the tactical scheme list, 0 = its own 4-3-3, left alone); the runner sets it in the menu
-                formation = new { name = formation.Name, row = formation.Row, career = squad.Formation },
+                // the formation the game has to play: its places, written into the world before the game starts (row 0: nothing to set in the menus)
+                formation = new { name = squad.Formation, row = 0, career = squad.Formation, places = PlacesOf(squad.Formation).Select(p => new[] { p.Position, p.Depth, p.Width }) },
                 // the instructions in the game's own terms; null when the career gave none
                 game_plan = squad.Instructions == null ? null
                     : GamePlan.Of(squad.Instructions, (plan.UserIsHome ? plan.Home : plan.Away) == squad ? "user" : "manager", squad.ManagerStyle),
