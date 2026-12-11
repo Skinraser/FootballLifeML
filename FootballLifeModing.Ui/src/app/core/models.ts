@@ -24,6 +24,15 @@ export interface ImportState {
   log: string[];
 }
 
+/** Publishing the world to the GitHub release the devices update from. */
+export interface PublishState {
+  running: boolean;
+  log: string[];
+  error: string | null;
+  /** The version published, once it is. */
+  version: string | null;
+}
+
 export interface ImportIssue {
   id: number;
   kind: string;

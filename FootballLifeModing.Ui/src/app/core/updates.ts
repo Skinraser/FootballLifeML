@@ -16,18 +16,41 @@ export interface UpdateStatus {
   error?: string;
 }
 
+/** Where the world's update stands on this device (Api.WorldUpdateStatus). */
+export interface WorldUpdateStatus {
+  /** Whether this copy takes published worlds: an installed app does, the checkout that publishes them doesn't. */
+  enabled: boolean;
+  installed?: string;
+  state: 'none' | 'checking' | 'downloading' | 'ready' | 'needs-app' | 'error';
+  version?: string;
+  notes?: string;
+  progress: number;
+  size: number;
+  /** Edits made here since this world was published, which the new one replaces; null when that can't be told. */
+  localEdits?: number | null;
+  /** Why the last install didn't happen (the other app had the world open). */
+  error?: string;
+}
+
+/** What the popup offers: the app, the world, or both. */
+export interface UpdateOffer {
+  app: UpdateStatus | null;
+  world: WorldUpdateStatus | null;
+}
+
 /**
- * The app's updates. The desktop app looks for a new version on its own and downloads it in the
- * background; this asks it now and then how that is going, and once a version is downloaded,
- * shows the popup that restarts into it — never while the app is busy (a day being played) or
- * another popup is open, and only once a session for a version you said Later to.
+ * The app's updates and the world's. The desktop app looks for both on its own and downloads them
+ * in the background; this asks it now and then how that is going, and once something is
+ * downloaded, shows the popup that restarts into it — never while the app is busy (a day being
+ * played) or another popup is open, and only once a session for what you said Later to.
  */
 @Injectable({ providedIn: 'root' })
 export class Updates {
   private readonly http = inject(HttpClient);
   private readonly dialog = inject(MatDialog);
 
-  readonly status = signal<UpdateStatus | null>(null);
+  readonly app = signal<UpdateStatus | null>(null);
+  readonly world = signal<WorldUpdateStatus | null>(null);
   private laterFor: string | null = null;
   private showing = false;
 
@@ -38,34 +61,46 @@ export class Updates {
    */
   watch(busy: () => boolean = () => false, config: MatDialogConfig = {}) {
     const look = async () => {
-      try {
-        const s = await firstValueFrom(this.http.get<UpdateStatus>('/api/update'));
-        this.status.set(s);
-        if (s.state === 'ready' && s.version !== this.laterFor && !this.showing && !busy()
-            && !document.querySelector('.cdk-overlay-pane')) await this.offer(s, config);
-      } catch {
-        // the server is restarting, or an older one without updates: ask again later
-      }
+      const [app, world] = await Promise.all([this.get<UpdateStatus>('/api/update'), this.get<WorldUpdateStatus>('/api/world-update')]);
+      this.app.set(app);
+      this.world.set(world);
+      const offer: UpdateOffer = {
+        app: app?.state === 'ready' ? app : null,
+        // a world for a newer app comes with that app; one that is ready, on its own
+        world: world?.state === 'ready' || (world?.state === 'needs-app' && app?.state === 'ready') ? world : null,
+      };
+      if (!offer.app && offer.world?.state !== 'ready') return;
+      const key = `${offer.app?.version ?? ''}|${offer.world?.version ?? ''}`;
+      if (key === this.laterFor || this.showing || busy() || document.querySelector('.cdk-overlay-pane')) return;
+      await this.offer(offer, key, config);
     };
     setTimeout(look, 3000);
     setInterval(look, 30_000);
   }
 
-  private async offer(s: UpdateStatus, config: MatDialogConfig) {
+  private async get<T>(url: string): Promise<T | null> {
+    try {
+      return await firstValueFrom(this.http.get<T>(url));
+    } catch {
+      return null;   // the server is restarting, or an older one without it: asked again later
+    }
+  }
+
+  private async offer(offer: UpdateOffer, key: string, config: MatDialogConfig) {
     this.showing = true;
-    const ref = this.dialog.open<UpdateDialog, UpdateStatus, boolean>(UpdateDialog, {
-      data: s,
-      width: 'min(560px, 88vw)',
+    const ref = this.dialog.open<UpdateDialog, UpdateOffer, boolean>(UpdateDialog, {
+      data: offer,
+      width: 'min(580px, 88vw)',
       maxHeight: '82vh',
       autoFocus: 'first-tabbable',   // honours cdkFocusInitial: A restarts
       ...config,
     });
     const restart = await firstValueFrom(ref.afterClosed());
     this.showing = false;
-    if (!restart) this.laterFor = s.version ?? null;
+    if (!restart) this.laterFor = key;
   }
 
-  /** Installs the downloaded version: the app closes and opens again on it. */
+  /** Installs what is downloaded: the app closes and opens again with it. */
   apply() {
     return firstValueFrom(this.http.post('/api/update/apply', {}));
   }

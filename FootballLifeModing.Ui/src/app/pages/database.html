@@ -29,6 +29,29 @@
     </section>
 
     <section class="panel">
+      <div class="panel-head"><h2 class="title">Publish the world</h2></div>
+      @if (world()?.enabled) {
+        <p class="muted">This copy takes the published world and updates it on its own, so it doesn't publish one.
+          @if (world()?.installed) { It has world {{ world()?.installed }}. } @else { Its world wasn't installed from a published one yet. }</p>
+      } @else {
+        <p class="muted">Sends this database, the structures, additions and nation names — and the crests, when they changed — to the
+          repository's "world" release. Installed apps on other devices take it the next time they open, or within a few hours.
+          Needs the GitHub CLI, signed in (gh auth login).</p>
+        <mat-form-field>
+          <mat-label>What changed (optional)</mat-label>
+          <textarea matInput rows="2" [(ngModel)]="publishNotes"></textarea>
+        </mat-form-field>
+        <div class="row">
+          <button matButton="filled" (click)="publish()" [disabled]="publishState()?.running">Publish</button>
+          @if (publishState()?.version && !publishState()?.running) { <span class="muted small">World {{ publishState()?.version }} published</span> }
+        </div>
+        @if (publishState()?.running) { <mat-progress-bar mode="indeterminate" /> }
+        @for (line of publishState()?.log ?? []; track $index) { <div class="muted log">{{ line }}</div> }
+        @if (publishState()?.error) { <div class="log error">{{ publishState()?.error }}</div> }
+      }
+    </section>
+
+    <section class="panel">
       <div class="panel-head"><h2 class="title">Import NewLife</h2></div>
       <p class="muted">The release folder, with its unpacked parts and its zips. Every continent and the free agents go in at once.
         Country.bin from FL26 is optional; it only names the countries.</p>

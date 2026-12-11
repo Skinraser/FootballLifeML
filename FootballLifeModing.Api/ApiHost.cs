@@ -19,8 +19,12 @@ public enum ApiApp { Database, Career }
 
 /// <param name="SnapshotsDir">Where snapshots go; <see cref="AppPaths.SnapshotsDir"/> when null.</param>
 /// <param name="SavesDir">Where the saved careers live; <see cref="AppPaths.SavesDir"/> when null.</param>
+/// <param name="WorldFeed">Where published worlds come from; the GitHub release when null.</param>
+/// <param name="WorldUpdates">Whether this copy takes published worlds; <see cref="Api.WorldUpdates.EnabledHere"/> when null.</param>
+/// <param name="BadgesDir">Where the crests are; <see cref="AppPaths.BadgesDir"/> when null.</param>
 public sealed record ApiOptions(string Database, string StructuresDir, string Url, string? UiDir, string? SnapshotsDir = null,
-                                ApiApp App = ApiApp.Database, string? SavesDir = null);
+                                ApiApp App = ApiApp.Database, string? SavesDir = null, IWorldFeed? WorldFeed = null,
+                                bool? WorldUpdates = null, string? BadgesDir = null);
 
 /// <summary>
 /// The local HTTP API the Angular UI talks to, plus the built UI itself. Every handler goes
@@ -57,6 +61,12 @@ public static class ApiHost
         });
         builder.Services.AddSingleton(pad ?? new PadEvents());
         builder.Services.AddSingleton(updates ?? new NoUpdates());
+        // the world's own updates, on the devices that play it; on the machine that edits it, publishing
+        builder.Services.AddSingleton(sp => new WorldUpdates(
+            options.WorldFeed ?? new GithubWorldFeed(sp.GetRequiredService<IHttpClientFactory>().CreateClient(), GithubWorldFeed.DefaultRepository),
+            options.Database, options.BadgesDir ?? AppPaths.BadgesDir, options.WorldUpdates ?? WorldUpdates.EnabledHere));
+        builder.Services.AddHostedService(sp => sp.GetRequiredService<WorldUpdates>());
+        builder.Services.AddSingleton<WorldPublishJob>();
         builder.Services.AddSingleton<ImportJob>();
         builder.Services.AddSingleton<BadgeStore>();
         builder.Services.AddSingleton<BadgeFetcher>();
@@ -117,7 +127,7 @@ public static class ApiHost
         // both apps: the career draws the crests, and the database is where they are put right —
         // it is the app that knows a club by name and id, which is what a missing crest needs
         BadgeEndpoints.MapBadges(api);
-        UpdateEndpoints.MapUpdates(api);
+        UpdateEndpoints.MapUpdates(api, options.App);
         MapPad(api);
 
         // Angular's routes (/players, /squad, …) all load index.html

@@ -8,9 +8,10 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { Router } from '@angular/router';
 import { RECORD_PAGES } from '../app.routes';
 import { Api } from '../core/api';
-import { DatabaseInfo, ImportIssue, ImportState } from '../core/models';
+import { DatabaseInfo, ImportIssue, ImportState, PublishState } from '../core/models';
 import { Notify } from '../core/notify';
 import { Page, PageActions } from '../core/page';
+import { Updates } from '../core/updates';
 import { Column, DataList } from '../shared/data-list';
 
 const ISSUE_LABELS: Record<string, string> = {
@@ -46,6 +47,11 @@ export class DatabasePage implements OnInit, OnDestroy {
   protected countryBin = '';
   protected nationsFile = '';
   protected otherDatabase = '';
+  protected publishNotes = '';
+  protected readonly publishState = signal<PublishState | null>(null);
+  /** The world's own updates on this copy: a device takes published worlds, the checkout publishes them. */
+  protected readonly world = inject(Updates).world;
+  private publishPoll?: ReturnType<typeof setInterval>;
 
   protected readonly kinds = computed(() => (this.info()?.issueKinds ?? []).map(k => ({ ...k, label: ISSUE_LABELS[k.kind] ?? k.kind })));
   protected readonly issueColumns: Column<ImportIssue>[] = [
@@ -66,11 +72,15 @@ export class DatabasePage implements OnInit, OnDestroy {
     this.nationsFile = d?.nationsFile ?? '';
     const state = await this.api.importState();
     if (state.running) this.watchImport();
+    const publishing = await this.api.publishState();
+    this.publishState.set(publishing);
+    if (publishing.running) this.watchPublish();
   }
 
   ngOnDestroy() {
     this.page.clear(this.actions);
     clearInterval(this.poll);
+    clearInterval(this.publishPoll);
   }
 
   private async refresh() {
@@ -105,6 +115,25 @@ export class DatabasePage implements OnInit, OnDestroy {
 
   protected async snapshot() {
     await this.notify.guard(async () => this.notify.info(`Snapshot saved: ${(await this.api.snapshot()).file}`));
+  }
+
+  protected async publish() {
+    if (await this.notify.guard(() => this.api.publishWorld(this.publishNotes.trim() || null))) this.watchPublish();
+  }
+
+  private watchPublish() {
+    clearInterval(this.publishPoll);
+    this.publishPoll = setInterval(async () => {
+      const s = await this.api.publishState();
+      this.publishState.set(s);
+      if (s.running) return;
+      clearInterval(this.publishPoll);
+      if (s.error) this.notify.error(new Error(s.error));
+      else if (s.version) {
+        this.notify.info(`World ${s.version} published`);
+        this.publishNotes = '';
+      }
+    }, 1000);
   }
 
   protected async applyNations() {

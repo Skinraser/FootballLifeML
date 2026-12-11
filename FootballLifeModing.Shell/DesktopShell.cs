@@ -50,12 +50,16 @@ public static class DesktopShell
     public static void Run(ShellOptions o, string[] args)
     {
         // (each app's Main has called VelopackApp.Build().Run() before this: see AppUpdater)
+        WaitForThePreviousRun(args);
+        args = WithoutAfterPid(args).ToArray();
         AppPaths.SeedDataDir();
 
         var apiUrl = Environment.GetEnvironmentVariable("FL26_API_URL") ?? o.DefaultUrl;
         var uiUrl = Environment.GetEnvironmentVariable("FL26_UI_URL");
         var pad = new PadEvents();
         var db = Environment.GetEnvironmentVariable("FL26_DB") ?? AppPaths.DefaultDatabase;
+        // a world downloaded earlier goes in now, before anything has the database open
+        WorldUpdates.InstallPending(db, Path.GetDirectoryName(Path.GetFullPath(AppPaths.StructuresDir))!, AppPaths.BadgesDir, AppPaths.SnapshotsDir);
         // the updater closes the app to put a new version in place: the window when there is one, else the server
         PhotinoWindow? shownWindow = null;
         var created = false;
@@ -105,6 +109,32 @@ public static class DesktopShell
         using (new GamepadService(pad, action => { if (created) window.Invoke(action); }))
             window.WaitForClose();
         api.StopAsync().GetAwaiter().GetResult();
+    }
+
+    /// <summary>The argument a restart passes: the process to wait for, which still has the port and the database.</summary>
+    public const string AfterPid = "--after-pid";
+
+    public static IEnumerable<string> WithoutAfterPid(IEnumerable<string> args)
+    {
+        var skip = false;
+        foreach (var a in args)
+        {
+            if (skip) { skip = false; continue; }
+            if (a == AfterPid) { skip = true; continue; }
+            yield return a;
+        }
+    }
+
+    static void WaitForThePreviousRun(string[] args)
+    {
+        var at = Array.IndexOf(args, AfterPid);
+        if (at < 0 || at + 1 >= args.Length || !int.TryParse(args[at + 1], out var pid)) return;
+        try
+        {
+            using var previous = System.Diagnostics.Process.GetProcessById(pid);
+            previous.WaitForExit(TimeSpan.FromSeconds(60));
+        }
+        catch (ArgumentException) { }   // already gone
     }
 
     static string NotBuilt(ShellOptions o) => $"""

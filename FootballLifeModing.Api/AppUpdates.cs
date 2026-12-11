@@ -31,6 +31,9 @@ public interface IAppUpdates
 
     /// <summary>Installs the downloaded version and starts it again: the app closes.</summary>
     void ApplyAndRestart();
+
+    /// <summary>Closes the app and starts it again as it is: a downloaded world is installed as it starts.</summary>
+    void Restart();
 }
 
 /// <summary>An app that doesn't update itself: one run from a checkout.</summary>
@@ -39,6 +42,7 @@ public sealed class NoUpdates : IAppUpdates
     public UpdateStatus Status { get; } = new(AppVersion.Current, false, "none");
     public Task Check() => Task.CompletedTask;
     public void ApplyAndRestart() => throw new InvalidOperationException("this copy of the app wasn't installed, so it can't update itself");
+    public void Restart() => throw new InvalidOperationException("close the app and open it again to install the new world");
 }
 
 public static class AppVersion
@@ -51,9 +55,15 @@ public static class AppVersion
 
 public static class UpdateEndpoints
 {
-    public static void MapUpdates(RouteGroupBuilder api)
+    public static void MapUpdates(RouteGroupBuilder api, ApiApp app)
     {
         api.MapGet("/update", (IAppUpdates u) => u.Status);
+        api.MapGet("/world-update", (WorldUpdates w) => w.Status);
+        api.MapPost("/world-update/check", async (WorldUpdates w) =>
+        {
+            await w.Check();
+            return w.Status;
+        });
 
         api.MapPost("/update/check", async (IAppUpdates u) =>
         {
@@ -61,14 +71,28 @@ public static class UpdateEndpoints
             return u.Status;
         });
 
-        api.MapPost("/update/apply", async (IAppUpdates u, World w) =>
+        // the app's update and the world's, whichever are downloaded: a new app restarts into
+        // itself and installs the world as it starts; a world alone restarts the app as it is
+        api.MapPost("/update/apply", async (IAppUpdates u, WorldUpdates world, World w) =>
         {
-            if (u.Status.State != "ready") throw new InvalidOperationException("there is no downloaded update to install");
+            var appReady = u.Status.State == "ready";
+            if (!appReady && world.Status.State != "ready") throw new InvalidOperationException("there is no downloaded update to install");
             // whatever the database is in the middle of — a day of the world, a save — is finished
             // first: the app is about to close under it
             await w.Run(_ => 0, changesWorld: false);
-            u.ApplyAndRestart();
+            if (appReady) u.ApplyAndRestart();
+            else u.Restart();
             return Results.Accepted();
         });
+
+        if (app != ApiApp.Database) return;
+        api.MapPost("/world/publish", (WorldPublishJob job, World w, PublishRequest r) =>
+        {
+            if (!job.Start(w, r.Notes)) throw new InvalidOperationException("the world is already being published");
+            return Results.Accepted();
+        });
+        api.MapGet("/world/publish", (WorldPublishJob job) => job.State());
     }
+
+    public sealed record PublishRequest(string? Notes);
 }

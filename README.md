@@ -156,8 +156,14 @@ and never updates itself (`/api/update` says `installed: false`).
 
 An installed app has no checkout, so its structures, additions and `nations.csv` live in its data
 folder (`%APPDATA%\FL26Database`); the first run copies them there from the ones it was released
-with, and after that they are never overwritten. `FL26_UPDATE_REPO` points the updater at another
-repository, and `FL26_UPDATE_TOKEN` gives it a read token for a private one.
+with. `FL26_UPDATE_REPO` points the updater at another repository, and `FL26_UPDATE_TOKEN` gives it
+a read token for a private one.
+
+The **world** updates the same way, from the machine where it is edited: **Database → Publish the
+world** sends the database, the structures, additions, nation names and crests to the repository's
+`world` release (it needs the GitHub CLI, signed in). Installed apps download it in the background,
+offer it in the same popup, and install it as they start, keeping the world they had as a
+snapshot; careers take it at their own moments. See [docs/world-updates.md](docs/world-updates.md).
 
 ## Tests
 

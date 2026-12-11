@@ -17,7 +17,6 @@ namespace FootballLifeModing.Shell;
 /// </summary>
 public sealed class AppUpdater : IAppUpdates, IDisposable
 {
-    public const string Repository = "https://github.com/Skinraser/FootballLifeML";
     static readonly TimeSpan FirstLook = TimeSpan.FromSeconds(5);
     static readonly TimeSpan Every = TimeSpan.FromHours(3);
 
@@ -36,7 +35,7 @@ public sealed class AppUpdater : IAppUpdates, IDisposable
         _quit = quit;
         try
         {
-            var source = new GithubSource(Environment.GetEnvironmentVariable("FL26_UPDATE_REPO") ?? Repository,
+            var source = new GithubSource(GithubWorldFeed.DefaultRepository,
                 Environment.GetEnvironmentVariable("FL26_UPDATE_TOKEN"), prerelease: false);
             var manager = new UpdateManager(source);
             if (manager.IsInstalled) _manager = manager;
@@ -100,6 +99,25 @@ public sealed class AppUpdater : IAppUpdates, IDisposable
         _applying = true;
         // Update.exe waits for this process to end, swaps the files and starts the new version
         _manager.WaitExitThenApplyUpdates(_ready.TargetFullRelease, silent: false, restart: true);
+        _quit();
+    }
+
+    /// <summary>
+    /// Starts this app again as it is, once this one has closed (--after-pid): how a downloaded
+    /// world is installed, as the app starts, without a new version of the app.
+    /// </summary>
+    public void Restart()
+    {
+        var path = Environment.ProcessPath ?? throw new InvalidOperationException("can't tell how this app was started: close it and open it again");
+        var start = new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = false };
+        // run as `dotnet FL26Career.dll` (from Rider): the dll is the first argument
+        if (Path.GetFileNameWithoutExtension(path).Equals("dotnet", StringComparison.OrdinalIgnoreCase))
+            start.ArgumentList.Add(Environment.GetCommandLineArgs()[0]);
+        foreach (var a in DesktopShell.WithoutAfterPid(Environment.GetCommandLineArgs().Skip(1))) start.ArgumentList.Add(a);
+        start.ArgumentList.Add(DesktopShell.AfterPid);
+        start.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        System.Diagnostics.Process.Start(start);
+        _applying = true;
         _quit();
     }
 
