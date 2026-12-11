@@ -111,9 +111,15 @@ function windowsAround(year: number) {
               </span>
               @for (m of c.matches; track m.id) {
                 <span class="ev" [class]="'ev ' + (outcome(m) || 'next') + (national(m) ? ' nat' : '')" [style.--comp]="compColour(m)" [title]="title(m)">
-                  <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
-                  <span class="t">{{ opponent(m) }}</span>
-                  <span class="s">{{ m.homeGoals === null ? (home(m) ? 'H' : 'A') : yourScore(m) }}</span>
+                  <span class="comp">
+                    <fl-crest class="cbadge" [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? 'League'" />
+                    <span class="cn">{{ m.competition ?? 'League' }}</span>
+                  </span>
+                  <span class="vs">
+                    <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
+                    <span class="t">{{ opponent(m) }}</span>
+                    <span class="s">{{ m.homeGoals === null ? (home(m) ? 'H' : 'A') : yourScore(m) }}</span>
+                  </span>
                 </span>
               }
               @for (k of c.keys; track k.label) {
@@ -262,6 +268,11 @@ function windowsAround(year: number) {
     .ev { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
       font: 600 12px var(--body-font); background: rgba(255, 255, 255, .05); color: var(--text); white-space: nowrap; overflow: hidden;
       border-left: 3px solid var(--comp, #5aa9ff); flex: none; }
+    .ev:not(.key) { flex-direction: column; align-items: stretch; gap: 2px; }
+    .ev .comp { display: flex; align-items: center; gap: 4px; min-width: 0; font: 600 9.5px var(--body-font); color: var(--muted); }
+    .ev .cn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev .comp .cbadge { --crest-size: 11px; flex: none; }
+    .ev .vs { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .ev .badge { --crest-size: 18px; flex: none; }
     .ev .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ev .s { margin-left: auto; font: 800 12px var(--heading); font-variant-numeric: tabular-nums; }
