@@ -265,6 +265,19 @@ Four rows show at a time; neither list wraps round.
 `set_tactics.ps1` writes both sides' `game_plan` this way before the game starts; the menu route below is not needed
 for these ten. Where the advanced instructions are stored is not known, so they are not applied.
 
+**Advanced instructions in the running game's memory** (found 2026-12-11 with `discover_marking.ps1`; the pad side,
+at the match menu). The game's tables do not hold them.
+
+- One tactic preset is 0xA0 bytes, three in a row. With `base` = 0x38 bytes before the formation's 11 role bytes
+  (the formation: 11 roles, then 11 depth/width pairs, three versions of 33 bytes):
+  slots are pairs of u32 {instruction, target}: Defence1 at base+0x14, Defence2 at base+0x1C (Attack1 base+0x04 and
+  Attack2 base+0x0C by the same spacing, not checked).
+- Instruction numbers seen: off 0, swarm box 11, deep line 12, tight marking 14, low flanks 16.
+- Target of tight marking: the opponent's formation place 0-10 (read 10 for their centre forward, 8 for a winger).
+- Writing {14, 10} into Defence2 showed on the menu as tight marking.
+- Not known yet: whether it acts in play, where the other side's preset is, whether the match takes another copy
+  at kick-off. Addresses move between launches: find the preset by the formation bytes the app wrote.
+
 **Advanced instructions** (`Дополнительные стили игры`): slots `Атака1`, `Атака2`, `Защита1`, `Защита2`, all
 `Выкл.`; Enter on a slot opens its list. The first visit shows a three-page help overlay (Enter each).
 
