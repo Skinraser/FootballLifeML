@@ -41,7 +41,7 @@ public static class ApiHost
         return saves.All().FirstOrDefault() is { } last ? saves.PathOf(last.File) : world;
     }
 
-    public static WebApplication Build(ApiOptions options, PadEvents? pad = null)
+    public static WebApplication Build(ApiOptions options, PadEvents? pad = null, IAppUpdates? updates = null)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseUrls(options.Url);
@@ -56,6 +56,7 @@ public static class ApiHost
             Template = options.App == ApiApp.Career ? options.Database : null,
         });
         builder.Services.AddSingleton(pad ?? new PadEvents());
+        builder.Services.AddSingleton(updates ?? new NoUpdates());
         builder.Services.AddSingleton<ImportJob>();
         builder.Services.AddSingleton<BadgeStore>();
         builder.Services.AddSingleton<BadgeFetcher>();
@@ -116,6 +117,7 @@ public static class ApiHost
         // both apps: the career draws the crests, and the database is where they are put right —
         // it is the app that knows a club by name and id, which is what a missing crest needs
         BadgeEndpoints.MapBadges(api);
+        UpdateEndpoints.MapUpdates(api);
         MapPad(api);
 
         // Angular's routes (/players, /squad, …) all load index.html

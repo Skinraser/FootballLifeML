@@ -130,6 +130,35 @@ no longer fit, and the next run fetches the right ones. A club with no picture i
 from its initials, so nothing here has to succeed. The marks belong to the clubs; keeping a local
 copy by id is also what lets them be put into FL26 later.
 
+## Releases and updates
+
+Pushing a tag releases both apps for Windows:
+
+```bash
+git tag v0.2.0
+```
+
+```bash
+git push origin v0.2.0
+```
+
+The **Release** workflow (`.github/workflows/release.yml`) builds them with that version, packs
+each with [Velopack](https://velopack.io) on a channel of its own (`career`, `database`) and
+uploads them to a GitHub release of that tag, with the commit subjects since the tag before as its
+notes. The first time on a machine, run `FL26Career-career-Setup.exe` (and
+`FL26Database-database-Setup.exe`) from the release's files.
+
+An installed app looks for a newer release a few seconds after it opens and every three hours,
+downloads it in the background, and then shows **Update ready** with what changed: *Update and
+restart* closes it and opens the new version; *Later* installs it when you close the app. In the
+career it waits until no day is being played. A copy run from Rider or a checkout isn't installed
+and never updates itself (`/api/update` says `installed: false`).
+
+An installed app has no checkout, so its structures, additions and `nations.csv` live in its data
+folder (`%APPDATA%\FL26Database`); the first run copies them there from the ones it was released
+with, and after that they are never overwritten. `FL26_UPDATE_REPO` points the updater at another
+repository, and `FL26_UPDATE_TOKEN` gives it a read token for a private one.
+
 ## Tests
 
 ```bash

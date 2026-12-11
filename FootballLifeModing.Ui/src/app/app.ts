@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Pad, SECTIONS } from './core/pad';
 import { Page } from './core/page';
+import { Updates } from './core/updates';
 
 /** "A Edit · LT / RT Tabs" → [{ button: 'A', cls: 'a', text: 'Edit' }, { button: 'LT / RT', cls: 'wide', text: 'Tabs' }] */
 function parseHints(hints: string) {
@@ -53,5 +54,6 @@ export class App {
 
   constructor() {
     this.pad.start();
+    inject(Updates).watch();
   }
 }

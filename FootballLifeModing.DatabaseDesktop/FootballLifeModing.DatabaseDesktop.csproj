@@ -37,4 +37,9 @@
     <Touch Files="$(UiDir)dist\fl26-database\browser\index.html" />
   </Target>
 
+  <PropertyGroup>
+    <UiProject>fl26-database</UiProject>
+  </PropertyGroup>
+  <Import Project="..\FootballLifeModing.Shell\Publish.targets" />
+
 </Project>

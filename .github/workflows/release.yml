@@ -1,0 +1,86 @@
+# Builds both desktop apps for Windows and publishes them as a GitHub release, which installed
+# copies update themselves from (Shell/AppUpdater.cs). Push a tag to release:
+#
+#   git tag v0.2.0 && git push origin v0.2.0
+#
+# Each app is its own Velopack package on its own channel (career, database), so both live in
+# the same release without their files colliding. The release notes are the commit subjects
+# since the tag before.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  REPO_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: FootballLifeModing.Ui/package-lock.json
+
+      - name: Install the UI's packages
+        working-directory: FootballLifeModing.Ui
+        run: npm ci
+
+      - name: Install vpk
+        run: dotnet tool install -g vpk --version 1.2.161
+
+      - name: Version and release notes
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          {
+            echo "## What changed"
+            echo
+            git log ${previous:+$previous..}"$GITHUB_REF_NAME" --no-merges --pretty='- %s' | head -n 100
+          } > notes.md
+          cat notes.md
+
+      - name: Publish the apps
+        shell: bash
+        run: |
+          dotnet publish FootballLifeModing.CareerDesktop -c Release -r win-x64 --self-contained -p:Version=$VERSION -o publish/career
+          dotnet publish FootballLifeModing.DatabaseDesktop -c Release -r win-x64 --self-contained -p:Version=$VERSION -o publish/database
+
+      # the release before, so vpk can make delta packages: an update then downloads only what changed
+      - name: Download the previous release
+        shell: bash
+        run: |
+          vpk download github --repoUrl "$REPO_URL" --token "${{ secrets.GITHUB_TOKEN }}" --channel career -o releases/career || true
+          vpk download github --repoUrl "$REPO_URL" --token "${{ secrets.GITHUB_TOKEN }}" --channel database -o releases/database || true
+
+      - name: Pack
+        shell: bash
+        run: |
+          vpk pack -u FL26Career -v $VERSION -r win-x64 -p publish/career -e FL26Career.exe --packTitle "FL26 Career" \
+            --channel career --releaseNotes notes.md -o releases/career
+          vpk pack -u FL26Database -v $VERSION -r win-x64 -p publish/database -e FL26Database.exe --packTitle "FL26 Database" \
+            --channel database --releaseNotes notes.md -o releases/database
+
+      - name: Upload to the release
+        shell: bash
+        run: |
+          for app in career database; do
+            vpk upload github --repoUrl "$REPO_URL" --token "${{ secrets.GITHUB_TOKEN }}" -o releases/$app --channel $app \
+              --tag "$GITHUB_REF_NAME" --releaseName "FL26 $VERSION" --publish --merge
+          done

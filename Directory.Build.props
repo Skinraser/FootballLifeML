@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    The app's version. A build from Rider is 0.0.0-dev; the release workflow
+    (.github/workflows/release.yml) builds with -p:Version=<the tag>, and that is the version the
+    updater compares with what GitHub has.
+  -->
+  <PropertyGroup>
+    <Version>0.0.0-dev</Version>
+  </PropertyGroup>
+
+</Project>

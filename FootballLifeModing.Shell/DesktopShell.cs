@@ -49,11 +49,23 @@ public static class DesktopShell
 
     public static void Run(ShellOptions o, string[] args)
     {
+        // (each app's Main has called VelopackApp.Build().Run() before this: see AppUpdater)
+        AppPaths.SeedDataDir();
+
         var apiUrl = Environment.GetEnvironmentVariable("FL26_API_URL") ?? o.DefaultUrl;
         var uiUrl = Environment.GetEnvironmentVariable("FL26_UI_URL");
         var pad = new PadEvents();
         var db = Environment.GetEnvironmentVariable("FL26_DB") ?? AppPaths.DefaultDatabase;
-        var api = ApiHost.Build(new ApiOptions(db, AppPaths.StructuresDir, apiUrl, o.UiDir, App: o.App), pad);
+        // the updater closes the app to put a new version in place: the window when there is one, else the server
+        PhotinoWindow? shownWindow = null;
+        var created = false;
+        Microsoft.AspNetCore.Builder.WebApplication? host = null;
+        using var updates = new AppUpdater(() =>
+        {
+            if (shownWindow != null && created) shownWindow.Invoke(shownWindow.Close);
+            else host?.Lifetime.StopApplication();
+        });
+        var api = host = ApiHost.Build(new ApiOptions(db, AppPaths.StructuresDir, apiUrl, o.UiDir, App: o.App), pad, updates);
         api.Start();
 
         if (args.Contains("--no-window"))
@@ -88,7 +100,7 @@ public static class DesktopShell
 
         // The pad polls on a timer from the first 100 ms, and Photino only has a native window once WaitForClose starts its
         // message loop: an Invoke before that is an access violation. So the pad is ignored until the window says it exists.
-        var created = false;
+        shownWindow = window;
         window.RegisterWindowCreatedHandler((_, _) => created = true);
         using (new GamepadService(pad, action => { if (created) window.Invoke(action); }))
             window.WaitForClose();

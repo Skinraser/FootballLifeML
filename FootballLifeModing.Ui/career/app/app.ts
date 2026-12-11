@@ -7,6 +7,7 @@ import { Notify } from '@ui/core/notify';
 import { Pad } from '@ui/core/pad';
 import { Crest } from '@ui/shared/crest';
 import { Page } from '@ui/core/page';
+import { Updates } from '@ui/core/updates';
 import { CAREER_NAV, CLUB_SECTIONS, NATION_TEAM_PAGES, NavSection, RailItem, SHARED_TEAM_PAGES } from './app.routes';
 import { CareerApi } from './core/career-api';
 import { CareerState, Side } from './core/career-state';
@@ -302,6 +303,8 @@ export class App {
   constructor() {
     this.pad.start();
     this.pad.onStart = () => this.state.continue();
+    // a new version of the app, downloaded in the background: offered between days, never during one
+    inject(Updates).watch(() => this.state.busy(), { backdropClass: 'career-scrim', panelClass: 'career-dialog' });
     this.dialog.afterOpened.subscribe(() => this.dialogs.update(n => n + 1));
     this.dialog.afterAllClosed.subscribe(() => this.dialogs.set(0));
     // the bar's facts are as old as the career: they reload with it, like a screen does

@@ -57,6 +57,18 @@ public sealed class ApiTests : IAsyncLifetime
     async Task<JsonElement> Get(string url) => await _http.GetFromJsonAsync<JsonElement>(url, Json);
 
     [Fact]
+    public async Task A_copy_not_installed_says_so_and_has_nothing_to_install()
+    {
+        var status = await Get("/api/update");
+        Assert.False(status.GetProperty("installed").GetBoolean());
+        Assert.Equal("none", status.GetProperty("state").GetString());
+        Assert.Equal(AppVersion.Current, status.GetProperty("current").GetString());
+
+        var apply = await _http.PostAsync("/api/update/apply", null);
+        Assert.Equal(HttpStatusCode.BadRequest, apply.StatusCode);
+    }
+
+    [Fact]
     public async Task Records_are_listed_edited_checked_and_undone()
     {
         var best = (await Get("/api/players?limit=1"))[0];

@@ -48,6 +48,36 @@ public static class AppPaths
     public static string? NewLifeInCheckout =>
         Checkout is { } c ? Directory.GetDirectories(c, "NewLife-*").Order().LastOrDefault() : null;
 
+    /// <summary>
+    /// An installed app has no checkout, so its structures, additions and country names live in the
+    /// data folder. The first time it runs, they are copied there from the ones it was built with
+    /// (the release puts them in "seed" next to the app); after that they are never overwritten,
+    /// as they are the user's to edit. A copy run from a checkout uses the checkout's and needs none.
+    /// </summary>
+    public static void SeedDataDir()
+    {
+        var seed = Path.Combine(AppContext.BaseDirectory, "seed");
+        if (Checkout != null || !Directory.Exists(seed)) return;
+        Directory.CreateDirectory(DataDir);
+        foreach (var dir in Directory.GetDirectories(seed))
+        {
+            var target = Path.Combine(DataDir, Path.GetFileName(dir));
+            if (!Directory.Exists(target)) CopyDir(dir, target);
+        }
+        foreach (var file in Directory.GetFiles(seed))
+        {
+            var target = Path.Combine(DataDir, Path.GetFileName(file));
+            if (!File.Exists(target)) File.Copy(file, target);
+        }
+    }
+
+    static void CopyDir(string from, string to)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var file in Directory.GetFiles(from)) File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
+        foreach (var dir in Directory.GetDirectories(from)) CopyDir(dir, Path.Combine(to, Path.GetFileName(dir)));
+    }
+
     /// <summary>The database's built Angular app.</summary>
     public static string? DatabaseUiDir => UiDirOf("fl26-database");
 

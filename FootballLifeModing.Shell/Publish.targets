@@ -1,0 +1,26 @@
+<Project>
+
+  <!--
+    What a published desktop app (dotnet publish, as the release workflow runs it) carries besides
+    its code: its built Angular UI as wwwroot (AppPaths.UiDirOf finds it there), and the checkout's
+    structures, additions and country names as "seed", which an installed app copies into its data
+    folder the first time it runs (AppPaths.SeedDataDir). Set UiProject before importing this.
+  -->
+  <PropertyGroup>
+    <RepoDir>$(MSBuildThisFileDirectory)..\</RepoDir>
+  </PropertyGroup>
+
+  <Target Name="PublishUiAndSeed" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishedUi Include="$(RepoDir)FootballLifeModing.Ui\dist\$(UiProject)\browser\**\*" />
+      <SeedStructures Include="$(RepoDir)data\structures\**\*" />
+      <SeedAdditions Include="$(RepoDir)data\additions\**\*" />
+    </ItemGroup>
+    <Error Condition="'@(PublishedUi)' == ''" Text="The UI $(UiProject) isn't built: build without SkipUiBuild." />
+    <Copy SourceFiles="@(PublishedUi)" DestinationFiles="@(PublishedUi->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(SeedStructures)" DestinationFiles="@(SeedStructures->'$(PublishDir)seed\structures\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(SeedAdditions)" DestinationFiles="@(SeedAdditions->'$(PublishDir)seed\additions\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(RepoDir)data\nations.csv" DestinationFolder="$(PublishDir)seed" />
+  </Target>
+
+</Project>
