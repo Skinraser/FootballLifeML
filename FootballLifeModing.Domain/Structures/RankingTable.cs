@@ -19,7 +19,8 @@ public static class RankingTable
     /// </summary>
     public static List<RankedRow> Ranked(BodyStructure b, RankingDef r) => Ranked(r, Floor(b, r));
 
-    static List<RankedRow> Ranked(RankingDef r, Func<string, double>? floor)
+    /// <summary>The same, with each row's least total given by its association's code (null: none).</summary>
+    public static List<RankedRow> Ranked(RankingDef r, Func<string, double>? floor)
     {
         var rows = r.Table.Select((row, i) =>
         {

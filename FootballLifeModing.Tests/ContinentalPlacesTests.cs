@@ -254,6 +254,55 @@ public class ContinentalPlacesTests
         Assert.Equal([c2, c1], tsa);
     }
 
+    [Fact]
+    public void A_vacated_holders_place_goes_to_the_qualifier_with_the_best_club_coefficient()
+    {
+        // every champion straight into the groups, every runner-up into a qualifying round, and the
+        // title holder — TSA's champions, in through their league anyway — leaves its place to the
+        // qualifier with the best club coefficient, not to TSA's next club
+        using var w = MakeRanked("CH");
+        Body(w, b =>
+        {
+            var c = b.Competitions[0];
+            c.Stages.Insert(0, new StageDef
+            {
+                Id = "tcl-q", Name = "Qualifying", Kind = "knockout", Legs = 2, Clubs = 4,
+                Dates = [$"{Season}-07-20", $"{Season}-07-27"],
+                Out = [new Flow { Who = "winners", To = "tcl-grp" }],
+            });
+            c.Entry.Rows.Add(new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "N2", Stage = "tcl-q" }] });
+            c.Entry.Holders = [new HolderEntry { Of = "tcl", Place = "winner", Stage = "tcl-grp", Adds = true, VacatedFrom = ["tcl-q"] }];
+            b.Rankings.Add(new RankingDef
+            {
+                Id = "tbf-club", Name = "Club coefficient", Of = "club", Method = "uefa_club", Seasons = 1,
+                Columns = [new RankingColumn { Label = "last", Weight = 1 }],
+                Table =
+                [
+                    new RankingRow { Code = "TSA", Name = "TSA Club 2", Values = [1] },
+                    new RankingRow { Code = "TSB", Name = "TSB Club 2", Values = [10] },
+                    new RankingRow { Code = "TSD", Name = "TSD Club 2", Values = [50] },
+                ],
+            });
+        });
+        var game = Start(w);
+        // a season the career never played reads the clubs by strength: club 3 is champion, club 2 runner-up
+        var tsa3 = w.Tsa[3];
+        var tsd2 = w.Db.Connection.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'TSD Club 2'");
+        w.Db.Connection.Execute("INSERT INTO career_cont_won (edition, competition, club_id) VALUES (@e, 'tcl', @tsa3)", new { e = Fed, tsa3 });
+        var body = game.Bodies().Single();
+        game.BeginEdition(body, body.Competitions[0], Edition);
+
+        var groups = w.Db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Edition AND stage = 'tcl-grp'", new { Edition }).ToList();
+        var qualifying = w.Db.Connection.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @Edition AND stage = 'tcl-q'", new { Edition }).ToList();
+        Assert.Equal(5, groups.Count);
+        Assert.Contains(tsd2, groups);
+        Assert.DoesNotContain(w.Tsa[2], groups);
+        Assert.Equal(3, qualifying.Count);
+        Assert.DoesNotContain(tsd2, qualifying);
+    }
+
     /// <summary>
     /// TSE has no league: its one club, TSA Club 1, plays in TSA's. TSE's file is a cup that names
     /// it, and the body gives TSE a cup-winner place.

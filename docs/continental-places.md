@@ -123,6 +123,17 @@ Additions to the body file:
 - **`slots`: the body's vocabulary of place names**, each with a label and a **default source** (§2.2). For example, UEFA: `CH` Champions → table 1st, `N2`…`N6` → table k-th, `CW` Cup winners → the country's main cup winner. The engine's hard-coded meanings move into this list. A country that doesn't map a slot gets the default, so every file that works today keeps working unchanged.
 - **`passDown`: what happens to a place whose club is already in** (UEFA: the next club on the table; CONMEBOL: the best club not yet in; CAF: the cup runner-up, then the league). This is the default for every country of the body. A country can override it per place.
 - **`eligibility`:** whether a club relegated in the feeding season can enter (CONMEBOL: no), and whether reserve teams can (nobody). Today these aren't checked.
+- **A vacated holder's place** (since 2026-12-11, `HolderEntry.VacatedFrom`, `vacated_from` in the
+  file). A holder's place on top of the association's (`adds`) whose holder is in through its league
+  anyway is left empty. With `vacated_from` — a list of qualifying stages — the club entering one of
+  them with the best club coefficient as the edition began moves up into it, never past a club of
+  its own association entering a later round (UEFA: the Champions Path for the Champions League's
+  holder, both paths for the Europa League's, the main path for the Conference League holder's
+  Europa League place). Without it the place goes to the best club not yet in of the best-ranked
+  association, which is what gave England seven Champions League clubs in 2030/31. The club
+  coefficient is kept live like the association ranking (`CareerGame.ClubCoefficients`: the
+  file's seasons, by the database's club names, then one for every edition played) and is shown
+  on the career's World → Club coefficients tab.
 - **`caps`:** at most N clubs per association per competition, or across the body (AFC 6, ACLE 5; CAF 2 including the holder). This is a small rule run after holders, the one place where the body overrules what a country has filled.
 - **Which ranking, and how it rolls** (since 2026-11-26, `CareerGame.Coefficients`). The rank
   that hands out places is the career's live ranking: the file's published seasons, then a season

@@ -788,6 +788,12 @@
     "stage": "uel-lp",
     "by_region": false,
     "adds": true,
+    "vacated_from": [
+     "uel-q1",
+     "uel-q2",
+     "uel-q3-mp",
+     "uel-po"
+    ],
     "note": "If it also qualified for the UEL through its league, its place goes to the best club coefficient in the main path; if it qualified for the UCL, it chooses"
    }
   ],

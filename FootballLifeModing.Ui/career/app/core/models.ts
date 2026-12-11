@@ -334,7 +334,7 @@ export type MessageCard =
       team: { player: CardPlayer | null; club: CardClub; line: string; position: string }[];
     }
   | {
-      card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked';
+      card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked' | 'not-renewed';
       offerId: number | null; club: CardClub; job: 'club' | 'nation'; reason: string | null; until: string | null; why: string | null;
       /** How big the job is, and the biggest you have held: the card says which way the step goes, never the numbers. */
       standing: number; yours: number;
@@ -1596,6 +1596,35 @@ export interface CupPlaces {
   /** How many clubs of the association the competition takes. */
   count: number;
   entries: CupEntry[];
+}
+
+/** One club in a confederation's ranking of its clubs. */
+export interface ClubRankRow {
+  rank: number;
+  /** Null for a club of the published table the database does not have. */
+  clubId: number | null;
+  club: string;
+  code: string;
+  nation: string;
+  nationId: number;
+  values: number[];
+  total: number;
+  /** The total is its association's share (UEFA's 20%), not its own points. */
+  floored: boolean;
+  /** Places gained (+) or lost since the published ranking. */
+  moved: number;
+  yours: boolean;
+}
+
+export interface ClubRankingView {
+  bodyId: string;
+  bodyName: string;
+  rankingId: string;
+  name: string;
+  /** Counted from the career's matches; otherwise the file's table as published. */
+  live: boolean;
+  columns: string[];
+  rows: ClubRankRow[];
 }
 
 export interface NationRankingView {

@@ -167,44 +167,20 @@ public sealed partial class CareerGame
         var pushed = PushedClubs(day);
         var reputations = ClubStandings();
         var candidates = new List<(long Club, long Competition, int Behind, string Reason)>();
-        foreach (var league in WorldLeagues())
+        foreach (var run in ClubRuns(season))
         {
-            var live = Table(league.CompetitionId, season: season);
-            // a league a few weeks in has told you nothing yet about this season — but between one
-            // season and the next it is the one just finished that boards judge their managers on,
-            // which is when most of them go
-            var table = live.Count >= 4 && live.Max(r => r.Played) >= 6
-                ? live.Select(r => (r.ClubId, r.Position, r.Played, Final: false)).ToList()
-                : FinishedTable(league.CompetitionId);
-            if (table.Count < 4) continue;
-            // where each club was expected to finish, read from the strengths the season stored
-            // rather than from its squad: this runs over every league of the world each month,
-            // and loading a few thousand squads to do it would cost the season minutes
-            var strengths = Strengths(table.Select(r => r.ClubId));
-            var ranks = table.Select(r => r.ClubId).OrderByDescending(id => strengths.GetValueOrDefault(id))
-                .Select((id, i) => (id, rank: i + 1)).ToDictionary(x => x.id, x => x.rank);
-            foreach (var row in table)
-            {
-                // your own job is not in the world's gift, and a club already between managers
-                // cannot part with one
-                if (Managing(c) && row.ClubId == c.ClubId) continue;
-                if (already.Contains(row.ClubId)) continue;
-                var expected = ranks.GetValueOrDefault(row.ClubId, table.Count);
-                var behind = row.Position - expected;
-                // a board parts with its manager once the side is further below where its squad
-                // should be than that board will stand, and not while the man is new to it
-                // a board you have offered yourself to and that would have you stands less
-                if (behind < ClubPatience(c, row.ClubId) - (pushed.Contains(row.ClubId) ? PitchPush : 0)) continue;
-                if (StillNew(row.ClubId, day, NewManagerDays)) continue;
-                // the job is in the league the club plays in now, which after a season over may
-                // not be the one it finished in
-                var now = row.Final
-                    ? _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @id", new { id = row.ClubId }) ?? league.CompetitionId
-                    : league.CompetitionId;
-                candidates.Add((row.ClubId, now, behind, row.Final
-                    ? $"Finished {Ordinal(row.Position)} in the {league.Name}, with a squad built for {Ordinal(expected)}"
-                    : $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches, with a squad built for {Ordinal(expected)}"));
-            }
+            // your own job is not in the world's gift, and a club already between managers
+            // cannot part with one
+            if (Managing(c) && run.Club == c.ClubId) continue;
+            if (already.Contains(run.Club)) continue;
+            // a board parts with its manager once the side is further below where its squad
+            // should be than that board will stand, and not while the man is new to it
+            // a board you have offered yourself to and that would have you stands less
+            if (run.Behind < ClubPatience(c, run.Club) - (pushed.Contains(run.Club) ? PitchPush : 0)) continue;
+            if (StillNew(run.Club, day, NewManagerDays)) continue;
+            candidates.Add((run.Club, run.Competition, run.Behind, run.Final
+                ? $"Finished {Ordinal(run.Position)} in the {run.League}, with a squad built for {Ordinal(run.Expected)}"
+                : $"{Ordinal(run.Position)} in the {run.League} after {run.Played} matches, with a squad built for {Ordinal(run.Expected)}"));
         }
         if (candidates.Count == 0) return 0;
         // The whole world is looked at before any job is opened, and only then are they cut to
@@ -226,6 +202,48 @@ public sealed partial class CareerGame
             reason = t.Reason, reputation = reputations.GetValueOrDefault(t.Club, 40),
         }));
         return taken.Count;
+    }
+
+    /// <param name="Behind">Places below where its squad should have it: below 0 it is doing better.</param>
+    /// <param name="Competition">The league the club plays in now, which after a season over may not be the one it finished in.</param>
+    internal sealed record ClubRun(long Club, long Competition, string League, int Position, int Played, int Expected, bool Final)
+    {
+        public int Behind => Position - Expected;
+    }
+
+    /// <summary>
+    /// Every club of the world's leagues against where its squad should have it: the table as it
+    /// stands once a league is a few weeks in, and the season just finished before that. This goes
+    /// over every league of the world, so a caller reads it once.
+    /// </summary>
+    internal List<ClubRun> ClubRuns(int season)
+    {
+        var runs = new List<ClubRun>();
+        foreach (var league in WorldLeagues())
+        {
+            var live = Table(league.CompetitionId, season: season);
+            // a league a few weeks in has told you nothing yet about this season — but between one
+            // season and the next it is the one just finished that boards judge their managers on,
+            // which is when most of them go
+            var table = live.Count >= 4 && live.Max(r => r.Played) >= 6
+                ? live.Select(r => (r.ClubId, r.Position, r.Played, Final: false)).ToList()
+                : FinishedTable(league.CompetitionId);
+            if (table.Count < 4) continue;
+            // where each club was expected to finish, read from the strengths the season stored
+            // rather than from its squad: loading a few thousand squads would cost the season minutes
+            var strengths = Strengths(table.Select(r => r.ClubId));
+            var ranks = table.Select(r => r.ClubId).OrderByDescending(id => strengths.GetValueOrDefault(id))
+                .Select((id, i) => (id, rank: i + 1)).ToDictionary(x => x.id, x => x.rank);
+            List<long> finals = table.Where(r => r.Final).Select(r => r.ClubId).ToList();
+            var now = finals.Count == 0 ? [] : _conn.Rows<(long Id, long? Competition)>(
+                    "SELECT id, competition_id FROM club WHERE id IN @finals", new { finals })
+                .ToDictionary(x => x.Id, x => x.Competition);
+            foreach (var row in table)
+                runs.Add(new ClubRun(row.ClubId,
+                    row.Final ? now.GetValueOrDefault(row.ClubId) ?? league.CompetitionId : league.CompetitionId,
+                    league.Name, row.Position, row.Played, ranks.GetValueOrDefault(row.ClubId, table.Count), row.Final));
+        }
+        return runs;
     }
 
     /// <summary>
@@ -250,7 +268,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>A job nobody took: the club appoints somebody else, and anything you had in for it falls away.</summary>
-    void FillVacancies(DateOnly day)
+    void FillVacancies(DateOnly day, int season)
     {
         var gone = _conn.Rows<(long Club, string Name)>("""
             SELECT v.club_id, cl.name FROM career_vacancy v JOIN club cl ON cl.id = v.club_id WHERE v.closes <= @day
@@ -271,7 +289,12 @@ public sealed partial class CareerGame
             INSERT INTO career_manager_change (club_id, date) SELECT club_id, @day FROM career_vacancy WHERE closes <= @day
             ON CONFLICT(club_id) DO UPDATE SET date = excluded.date
             """, new { day = Iso(day) });
+        // whoever takes a job came from somewhere: the man doing best a step below it moves up, and
+        // the job he leaves falls open in turn (CareerGame.ManagerMoves)
+        var filled = _conn.Rows<(long Club, string Kind, long Reputation)>(
+            "SELECT club_id, kind, reputation FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
         _conn.Execute("DELETE FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
+        MoveManagersUp(day, season, filled);
     }
 
     // ---- being approached ----
@@ -683,7 +706,7 @@ public sealed partial class CareerGame
     internal string? JobsDay(DateOnly day, int season)
     {
         var before = OpenOfferIds();
-        FillVacancies(day);
+        FillVacancies(day, season);
         ExpireJobOffers(day);
         DecideApplications(day);
         if (day.Day == 1) OpenVacancies(day, season);
@@ -693,6 +716,9 @@ public sealed partial class CareerGame
         JudgeNationalCampaigns(day);
         if (NationSackCheck(day)) return "Your country has sacked you.";
         OpenNationVacancies(day);
+        // and the day after a qualifying campaign or a finals tournament, whether the association
+        // keeps its manager for the next one (CareerGame.ManagerMoves)
+        if (RenewNationalManagers(day)) return "Your country has not renewed your contract.";
         if (day.Day == 1) UpdateWatchList(day);
         WatchedJobsOpened(day);
         AnswerPitches(day);

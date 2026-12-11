@@ -27,7 +27,7 @@ const ordinal = (n: number) => {
 /** What each stage of a job is called on its card. */
 const JOB_STAGES: Record<Of<'job'>['stage'], [string, string]> = {
   approach: ['Wants to talk', 'info'], offered: ['Job offered', 'win'], refused: ['Turned down', 'bad'], withdrawn: ['Offer withdrawn', 'bad'],
-  filled: ['Job filled', 'draw'], appointed: ['New job', 'win'], resigned: ['Resigned', 'warn'], sacked: ['Sacked', 'bad'],
+  filled: ['Job filled', 'draw'], appointed: ['New job', 'win'], resigned: ['Resigned', 'warn'], sacked: ['Sacked', 'bad'], 'not-renewed': ['Not renewed', 'warn'],
 };
 
 /** What each stage of a move is called on its card. */

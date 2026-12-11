@@ -15,6 +15,7 @@ type Row<T> = T & { key: number };
 import { CareerPage } from '../shared/career-page';
 import { TeamLink } from '../shared/team-link';
 import { listKey, padFocus } from '../shared/pad-list';
+import { WORLD_TABS, WORLD_TAB_NAMES } from '../shared/world-tabs';
 
 /** 2026-11-04 → 4 Nov 2026: the lists carry two dates a row, so they leave the weekday out. */
 function shortDay(iso: string | null | undefined): string {
@@ -27,8 +28,6 @@ function fixed(v: number | undefined) {
   return v === undefined ? '' : v.toFixed(3);
 }
 
-/** The pages of the World section, in the order of its tabs. */
-const WORLD_TABS = ['/world', '/world/leagues', '/world/countries', '/world/confederations', '/world/rankings'];
 
 const KINDS: Record<string, string> = {
   league: 'League', cup: 'Cup', playoff: 'Play-off', super_cup: 'Super cup', continental: 'Continental',
@@ -832,7 +831,7 @@ export class WorldPage extends CareerPage {
   private readonly http = inject(HttpClient);
   private readonly sanitizer = inject(DomSanitizer);
 
-  protected override readonly tabs = ['Map', 'Leagues', 'Countries', 'Confederations', 'Rankings'];
+  protected override readonly tabs = WORLD_TAB_NAMES;
   protected readonly MAP = 0;
   protected readonly LEAGUES = 1;
   protected readonly COUNTRIES = 2;

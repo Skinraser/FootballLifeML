@@ -105,7 +105,7 @@ public sealed partial class CareerGame
     /// Settles a competition's field for one edition, from the body's ranking of its associations
     /// and the places those associations' leagues and cups gave out last season.
     /// </summary>
-    void BeginEdition(BodyStructure body, CompetitionDef competition, int edition)
+    internal void BeginEdition(BodyStructure body, CompetitionDef competition, int edition)
     {
         // FIFA's field is filled stage by stage, as each is drawn (Draw, FillWorldStage)
         if (body.Kind == "world") return;
@@ -214,9 +214,40 @@ public sealed partial class CareerGame
             // a place that comes on top of the association's (UEFA, CONMEBOL) is played for by
             // somebody else when its holder is in already; one that comes out of them (AFC, CAF)
             // simply goes back to the association, and the field is the right size without it
-            var takes = club is { } won && taken.Add(won) ? won : holder.Adds ? Spare() : null;
-            if (takes is { } c)
-                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = c });
+            if (club is { } won && taken.Add(won))
+                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = won });
+            // where the file says so, the place left behind goes to the best club already entering
+            // a qualifying round, which moves up into it (UEFA): no country gains a club by it
+            else if (holder.Adds && holder.VacatedFrom is { Count: > 0 } from && MoveUp(from) is { } up)
+                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = up });
+            else if (holder.Adds && Spare() is { } spare)
+                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = spare });
+        }
+
+        // the club with the best club coefficient as the edition began (CareerGame.ClubCoefficients)
+        // among those entering one of these stages, taken out of its round. A club never moves up
+        // past a club of its own association that enters a later round (UEFA's rule against
+        // leapfrogging). Without a club ranking, the best club of the best-ranked association.
+        long? MoveUp(List<string> stages)
+        {
+            var at = competition.Stages.Select((st, i) => (st.Id, i)).ToDictionary(x => x.Id, x => x.i);
+            var entering = rows
+                .Select(r => (Row: r, Stage: (string)((dynamic)r).stage, Club: (long)((dynamic)r).club))
+                .Where(x => at.ContainsKey(x.Stage) && x.Stage != competition.Stages.FirstOrDefault(st => st.Kind is "league_phase" or "groups")?.Id)
+                .ToList();
+            var nations = ClubNations();
+            var furthest = entering.GroupBy(x => nations.GetValueOrDefault(x.Club) ?? "")
+                .ToDictionary(g => g.Key, g => g.Max(x => at[x.Stage]));
+            var coefficient = ClubCoefficientsBefore(body, edition);
+            var rank = order.Select((code, i) => (code, i)).ToDictionary(x => x.code, x => x.i, StringComparer.OrdinalIgnoreCase);
+            var best = entering
+                .Where(x => stages.Contains(x.Stage) && at[x.Stage] >= furthest.GetValueOrDefault(nations.GetValueOrDefault(x.Club) ?? ""))
+                .OrderByDescending(x => coefficient.GetValueOrDefault(x.Club))
+                .ThenBy(x => rank.GetValueOrDefault(nations.GetValueOrDefault(x.Club) ?? "", int.MaxValue))
+                .FirstOrDefault();
+            if (best.Row == null) return null;
+            rows.Remove(best.Row);
+            return best.Club;
         }
 
         // the places a body hands out by a rule of its own rather than by an association's rank:
@@ -2218,8 +2249,13 @@ public sealed partial class CareerGame
         var c = Current;
         var national = found.Competition.Kind == "national_team";
         if (c == null || (national ? TournamentYear(found.Competition) : FirstYear(found.Competition)) is not { } fileYear) return null;
-        var edition = of ?? (_conn.ExecuteScalar<long?>(
-                                 "SELECT max(edition) FROM career_cont_entry WHERE competition = @competition", new { competition = wanted })
+        // the latest edition entered — but one still being played comes first, while the next has
+        // only its entries (the Nations League's next leagues set by hand before this one's finals)
+        var edition = of ?? (_conn.ExecuteScalar<long?>("""
+                                 SELECT coalesce(
+                                     (SELECT max(edition) FROM career_cont_match WHERE competition = @competition AND home_goals IS NULL),
+                                     (SELECT max(edition) FROM career_cont_entry WHERE competition = @competition))
+                                 """, new { competition = wanted })
                              is { } e ? (int)e : national ? Cycle.NextFrom(found.Competition, c.Date.Year) : c.Date.Year);
         var shift = edition - fileYear;
         var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club").ToDictionary(x => x.Id, x => x.Name);

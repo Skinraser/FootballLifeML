@@ -52,6 +52,7 @@ import {
   SeasonOutcomeView,
   NationChoice,
   NationRankingView,
+  ClubRankingView,
   FifaRankRow,
   OfferResult,
   OfferView,
@@ -278,6 +279,8 @@ export class CareerApi {
   worldCup = (id: string, season?: number) => this.get<CupView | null>('/world/cup', { id, season });
   /** The confederations' rankings of their associations, counting the seasons the career has played. */
   worldRankings = () => this.get<NationRankingView[]>('/world/rankings');
+  /** The confederations' rankings of their clubs: UEFA's and CAF's as the career has them, the rest as published. */
+  clubRankings = () => this.get<ClubRankingView[]>('/world/club-rankings');
   /** FIFA's ranking of every country, moved by the internationals the career has played. */
   fifaRanking = () => this.get<FifaRankRow[]>('/world/fifa-ranking');
   /** The world screen's lists: a line a league, and the world's clubs by strength. */

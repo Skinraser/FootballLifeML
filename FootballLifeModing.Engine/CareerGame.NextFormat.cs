@@ -101,10 +101,22 @@ public sealed partial class CareerGame
         return format;
     }
 
-    /// <summary>Whether an edition has entries in stages a format does not have: it was not played in that format.</summary>
-    bool PlayedOutside(CompetitionDef format, int edition, string id) =>
-        _conn.Rows<string>("SELECT DISTINCT stage FROM career_cont_entry WHERE competition = @id AND edition = @edition", new { id, edition })
-            .Any(stage => format.Stages.All(s => s.Id != stage));
+    /// <summary>
+    /// Whether an edition was not played in a format: it has entries in stages the format does not
+    /// have, or a group stage drawn into more groups than the format's. The second is how an edition
+    /// drawn in the old format with no League D left shows (a career whose file was given its next
+    /// format after drawing 2028-29 in four groups of the old one: 18, 18 and 19 in four groups each).
+    /// </summary>
+    bool PlayedOutside(CompetitionDef format, int edition, string id)
+    {
+        if (_conn.Rows<string>("SELECT DISTINCT stage FROM career_cont_entry WHERE competition = @id AND edition = @edition", new { id, edition })
+            .Any(stage => format.Stages.All(s => s.Id != stage)))
+            return true;
+        var drawn = _conn.Query<(string Stage, long Groups)>(
+            "SELECT stage, max(grp) FROM career_cont_match WHERE competition = @id AND edition = @edition AND grp IS NOT NULL GROUP BY stage",
+            new { id, edition });
+        return drawn.Any(d => format.Stages.FirstOrDefault(s => s.Id == d.Stage) is { Groups: { } groups } && d.Groups > groups);
+    }
 
     // ---- a group of pot rivals ----
 

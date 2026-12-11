@@ -106,6 +106,12 @@ public sealed partial class CareerGame
     {
         // a competition played in tiers keeps them from edition to edition, so what happened last
         // time decides who is in which league this time
+        // — unless its leagues are entered already (set by hand in a save: docs/structures-next-format.md),
+        // which are kept as they are
+        if (competition.Tiers && _conn.ExecuteScalar<long>(
+                "SELECT count(*) FROM career_cont_entry WHERE competition = @id AND edition = @edition AND stage IN @tiers",
+                new { id = competition.Id, edition, tiers = TiersOf(competition) }) > 0)
+            return [];
         if (competition.Tiers && TiersFromLastEdition(body, competition, edition) is { Count: > 0 } kept)
             return WithByes(body, competition, kept.SelectMany(t => t.Value.Select(club => (Stage: t.Key, Club: club))).ToList());
         var codes = _conn.Rows<(long Club, string Code)>("""

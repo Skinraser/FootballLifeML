@@ -679,7 +679,7 @@
     },
     {
      "code": "FRA",
-     "name": "Paris",
+     "name": "Paris Saint-Germain",
      "values": [
       19,
       19,
@@ -712,7 +712,7 @@
     },
     {
      "code": "ENG",
-     "name": "Man City",
+     "name": "Manchester City",
      "values": [
       27,
       33,
@@ -745,7 +745,7 @@
     },
     {
      "code": "GER",
-     "name": "Leverkusen",
+     "name": "Bayer Leverkusen",
      "values": [
       14,
       19,
@@ -756,7 +756,7 @@
     },
     {
      "code": "ESP",
-     "name": "Atleti",
+     "name": "Atlético Madrid",
      "values": [
       19,
       8,
@@ -767,7 +767,7 @@
     },
     {
      "code": "GER",
-     "name": "B. Dortmund",
+     "name": "Borussia Dortmund",
      "values": [
       10,
       18,
@@ -844,7 +844,7 @@
     },
     {
      "code": "GER",
-     "name": "Frankfurt",
+     "name": "Eintracht Frankfurt",
      "values": [
       28,
       16,
@@ -855,7 +855,7 @@
     },
     {
      "code": "ENG",
-     "name": "Tottenham",
+     "name": "Tottenham Hotspur",
      "values": [
       5,
       18,
@@ -866,7 +866,7 @@
     },
     {
      "code": "POR",
-     "name": "Porto",
+     "name": "FC Porto",
      "values": [
       10,
       18,
@@ -877,7 +877,7 @@
     },
     {
      "code": "ENG",
-     "name": "Man Utd",
+     "name": "Manchester United",
      "values": [
       18,
       19,
@@ -954,7 +954,7 @@
     },
     {
      "code": "ENG",
-     "name": "West Ham",
+     "name": "West Ham United",
      "values": [
       21,
       29,
@@ -1009,7 +1009,7 @@
     },
     {
      "code": "POR",
-     "name": "Braga",
+     "name": "SC Braga",
      "values": [
       16,
       7,
@@ -1031,7 +1031,7 @@
     },
     {
      "code": "NED",
-     "name": "AZ Alkmaar",
+     "name": "AZ",
      "values": [
       13,
       19,
@@ -1053,7 +1053,7 @@
     },
     {
      "code": "GER",
-     "name": "Leipzig",
+     "name": "RB Leipzig",
      "values": [
       17,
       18,
@@ -1130,7 +1130,7 @@
     },
     {
      "code": "GER",
-     "name": "Freiburg",
+     "name": "SC Freiburg",
      "values": [
       null,
       15,
@@ -1141,7 +1141,7 @@
     },
     {
      "code": "UKR",
-     "name": "Shakhtar",
+     "name": "Shakhtar Donetsk",
      "values": [
       6,
       11,
@@ -1163,7 +1163,7 @@
     },
     {
      "code": "DEN",
-     "name": "Copenhagen",
+     "name": "FC København",
      "values": [
       13,
       7,
@@ -1218,7 +1218,7 @@
     },
     {
      "code": "DEN",
-     "name": "Midtjylland",
+     "name": "FC Midtjylland",
      "values": [
       7,
       8,
@@ -1262,7 +1262,7 @@
     },
     {
      "code": "CRO",
-     "name": "GNK Dinamo",
+     "name": "Dinamo Zagreb",
      "values": [
       9,
       7,
@@ -1273,7 +1273,7 @@
     },
     {
      "code": "AUT",
-     "name": "Salzburg",
+     "name": "Red Bull Salzburg",
      "values": [
       17,
       9,
@@ -1361,7 +1361,7 @@
     },
     {
      "code": "SVK",
-     "name": "S. Bratislava",
+     "name": "Slovan Bratislava",
      "values": [
       6,
       12,
@@ -1383,7 +1383,7 @@
     },
     {
      "code": "SUI",
-     "name": "Basel",
+     "name": "FC Basel",
      "values": [
       12,
       17,
@@ -1405,7 +1405,7 @@
     },
     {
      "code": "ISR",
-     "name": "M. Tel-Aviv",
+     "name": "Maccabi Tel Aviv",
      "values": [
       9,
       2.5,
@@ -1449,7 +1449,7 @@
     },
     {
      "code": "ENG",
-     "name": "Newcastle",
+     "name": "Newcastle United",
      "values": [
       null,
       null,
@@ -1460,7 +1460,7 @@
     },
     {
      "code": "AUT",
-     "name": "SK Rapid",
+     "name": "Rapid Wien",
      "values": [
       4,
       2.5,
@@ -1504,7 +1504,7 @@
     },
     {
      "code": "BUL",
-     "name": "Ludogorets",
+     "name": "Ludogorets Razgrad",
      "values": [
       3,
       5,
@@ -1526,7 +1526,7 @@
     },
     {
      "code": "GER",
-     "name": "Stuttgart",
+     "name": "VfB Stuttgart",
      "values": [
       null,
       null,
@@ -1559,7 +1559,7 @@
     },
     {
      "code": "CYP",
-     "name": "Pafos",
+     "name": "Pafos FC",
      "values": [
       null,
       null,
@@ -1581,7 +1581,7 @@
     },
     {
      "code": "ENG",
-     "name": "Nott'm Forest",
+     "name": "Nottingham Forest",
      "values": [
       null,
       null,
@@ -1603,7 +1603,7 @@
     },
     {
      "code": "ENG",
-     "name": "Brighton",
+     "name": "Brighton & Hove Albion",
      "values": [
       null,
       null,
@@ -1614,7 +1614,7 @@
     },
     {
      "code": "ENG",
-     "name": "Leicester",
+     "name": "Leicester City",
      "values": [
       13,
       null,
@@ -1647,7 +1647,7 @@
     },
     {
      "code": "POL",
-     "name": "Raków",
+     "name": "Raków Częstochowa",
      "values": [
       2.5,
       2.5,
@@ -1669,7 +1669,7 @@
     },
     {
      "code": "POL",
-     "name": "Jagiellonia",
+     "name": "Jagiellonia Białystok",
      "values": [
       null,
       null,
@@ -1724,7 +1724,7 @@
     },
     {
      "code": "SUI",
-     "name": "Lugano",
+     "name": "FC Lugano",
      "values": [
       null,
       2,
@@ -1768,7 +1768,7 @@
     },
     {
      "code": "MDA",
-     "name": "Sheriff",
+     "name": "Sheriff Tiraspol",
      "values": [
       9,
       4,
@@ -1834,7 +1834,7 @@
     },
     {
      "code": "POR",
-     "name": "Vitória SC",
+     "name": "Vitória de Guimarães",
      "values": [
       null,
       2,
@@ -1856,7 +1856,7 @@
     },
     {
      "code": "GER",
-     "name": "Mainz",
+     "name": "Mainz 05",
      "values": [
       null,
       null,
@@ -1867,7 +1867,7 @@
     },
     {
      "code": "GER",
-     "name": "Heidenheim",
+     "name": "1. FC Heidenheim",
      "values": [
       null,
       null,
@@ -1878,7 +1878,7 @@
     },
     {
      "code": "GER",
-     "name": "Hoffenheim",
+     "name": "TSG Hoffenheim",
      "values": [
       null,
       null,
@@ -1889,7 +1889,7 @@
     },
     {
      "code": "GER",
-     "name": "Köln",
+     "name": "1. FC Köln",
      "values": [
       null,
       6,
@@ -1900,7 +1900,7 @@
     },
     {
      "code": "GER",
-     "name": "Wolfsburg",
+     "name": "VfL Wolfsburg",
      "values": [
       8,
       null,
@@ -1911,7 +1911,7 @@
     },
     {
      "code": "SVN",
-     "name": "Olimpija",
+     "name": "Olimpija Ljubljana",
      "values": [
       2,
       1.5,
@@ -2010,7 +2010,7 @@
     },
     {
      "code": "SWE",
-     "name": "Malmö",
+     "name": "Malmö FF",
      "values": [
       5,
       3,
@@ -2065,7 +2065,7 @@
     },
     {
      "code": "POR",
-     "name": "Paços Ferreira",
+     "name": "Paços de Ferreira",
      "values": [
       2.5,
       null,
@@ -2076,7 +2076,7 @@
     },
     {
      "code": "FIN",
-     "name": "KuPS Kuopio",
+     "name": "KuPS",
      "values": [
       2.5,
       2,
@@ -2098,7 +2098,7 @@
     },
     {
      "code": "ISR",
-     "name": "H. Beer-Sheva",
+     "name": "Hapoel Be'er Sheva",
      "values": [
       2.5,
       6,
@@ -2131,7 +2131,7 @@
     },
     {
      "code": "NED",
-     "name": "Utrecht",
+     "name": "FC Utrecht",
      "values": [
       null,
       null,
@@ -2142,7 +2142,7 @@
     },
     {
      "code": "NED",
-     "name": "Twente",
+     "name": "FC Twente",
      "values": [
       null,
       2.5,
@@ -2164,7 +2164,7 @@
     },
     {
      "code": "GIB",
-     "name": "L. Red Imps",
+     "name": "Lincoln Red Imps",
      "values": [
       2.5,
       1.5,
@@ -2175,7 +2175,7 @@
     },
     {
      "code": "BIH",
-     "name": "Zrinjski",
+     "name": "Zrinjski Mostar",
      "values": [
       null,
       2.5,
@@ -2186,7 +2186,7 @@
     },
     {
      "code": "BIH",
-     "name": "Borac",
+     "name": "Borac Banja Luka",
      "values": [
       1.5,
       1,
@@ -2219,7 +2219,7 @@
     },
     {
      "code": "SUI",
-     "name": "Servette",
+     "name": "Servette FC",
      "values": [
       1.5,
       null,
@@ -2230,7 +2230,7 @@
     },
     {
      "code": "KAZ",
-     "name": "Astana",
+     "name": "FK Astana",
      "values": [
       2,
       1.5,
@@ -2318,7 +2318,7 @@
     },
     {
      "code": "RUS",
-     "name": "Spartak Moskva",
+     "name": "Spartak Moscow",
      "values": [
       12,
       null,
@@ -2329,7 +2329,7 @@
     },
     {
      "code": "ISL",
-     "name": "Víkingur R.",
+     "name": "Víkingur Reykjavík",
      "values": [
       null,
       2,
@@ -2340,7 +2340,7 @@
     },
     {
      "code": "SCO",
-     "name": "Hearts",
+     "name": "Heart of Midlothian",
      "values": [
       null,
       4,
@@ -2417,7 +2417,7 @@
     },
     {
      "code": "ROU",
-     "name": "Univ. Craiova",
+     "name": "Universitatea Craiova",
      "values": [
       1.5,
       2.5,
@@ -2428,7 +2428,7 @@
     },
     {
      "code": "LVA",
-     "name": "Riga",
+     "name": "Riga FC",
      "values": [
       2.5,
       2,
@@ -2439,7 +2439,7 @@
     },
     {
      "code": "FRO",
-     "name": "Klaksvík",
+     "name": "KÍ Klaksvík",
      "values": [
       1,
       2,
@@ -2494,7 +2494,7 @@
     },
     {
      "code": "SUI",
-     "name": "Lausanne-Sport",
+     "name": "FC Lausanne-Sport",
      "values": [
       null,
       null,
@@ -2549,7 +2549,7 @@
     },
     {
      "code": "ARM",
-     "name": "Pyunik",
+     "name": "Pyunik Yerevan",
      "values": [
       null,
       4,
@@ -2615,7 +2615,7 @@
     },
     {
      "code": "CZE",
-     "name": "Bohemians Praha",
+     "name": "Bohemians 1905",
      "values": [
       null,
       null,
@@ -2648,7 +2648,7 @@
     },
     {
      "code": "GRE",
-     "name": "Aris T.",
+     "name": "Aris Thessaloniki",
      "values": [
       1.5,
       2,
@@ -2703,7 +2703,7 @@
     },
     {
      "code": "POL",
-     "name": "Śląsk",
+     "name": "Śląsk Wrocław",
      "values": [
       2,
       null,
@@ -2714,7 +2714,7 @@
     },
     {
      "code": "POL",
-     "name": "Pogoń",
+     "name": "Pogoń Szczecin",
      "values": [
       1.5,
       1.5,
@@ -2725,7 +2725,7 @@
     },
     {
      "code": "POL",
-     "name": "Lechia",
+     "name": "Lechia Gdańsk",
      "values": [
       null,
       1.5,
@@ -2747,7 +2747,7 @@
     },
     {
      "code": "MDA",
-     "name": "Petrocub",
+     "name": "Petrocub Hînceşti",
      "values": [
       1.5,
       2,
@@ -2769,7 +2769,7 @@
     },
     {
      "code": "MLT",
-     "name": "Hamrun Spartans ",
+     "name": "Ħamrun Spartans",
      "values": [
       null,
       2.5,
@@ -2780,7 +2780,7 @@
     },
     {
      "code": "LIE",
-     "name": "Vaduz",
+     "name": "FC Vaduz",
      "values": [
       1.5,
       2.5,
@@ -2791,7 +2791,7 @@
     },
     {
      "code": "DEN",
-     "name": "Silkeborg",
+     "name": "Silkeborg IF",
      "values": [
       null,
       4,
@@ -2802,7 +2802,7 @@
     },
     {
      "code": "DEN",
-     "name": "Nordsjælland",
+     "name": "FC Nordsjælland",
      "values": [
       null,
       null,
@@ -2813,7 +2813,7 @@
     },
     {
      "code": "DEN",
-     "name": "Aarhus",
+     "name": "AGF",
      "values": [
       1.5,
       null,
@@ -2824,7 +2824,7 @@
     },
     {
      "code": "DEN",
-     "name": "Viborg",
+     "name": "Viborg FF",
      "values": [
       null,
       2.5,
@@ -2835,7 +2835,7 @@
     },
     {
      "code": "DEN",
-     "name": "Randers",
+     "name": "Randers FC",
      "values": [
       7,
       null,
@@ -2923,7 +2923,7 @@
     },
     {
      "code": "LUX",
-     "name": "Diddeleng",
+     "name": "F91 Dudelange",
      "values": [
       1.5,
       2.5,
@@ -2945,7 +2945,7 @@
     },
     {
      "code": "RUS",
-     "name": "Zenit",
+     "name": "Zenit St. Petersburg",
      "values": [
       8,
       null,
@@ -2956,7 +2956,7 @@
     },
     {
      "code": "IRL",
-     "name": "St. Patrick's",
+     "name": "St Patrick's Athletic",
      "values": [
       null,
       2,
@@ -2967,7 +2967,7 @@
     },
     {
      "code": "MDA",
-     "name": "Milsami",
+     "name": "Milsami Orhei",
      "values": [
       1.5,
       1.5,
@@ -2989,7 +2989,7 @@
     },
     {
      "code": "EST",
-     "name": "Paide",
+     "name": "Paide Linnameeskond",
      "values": [
       1,
       2,
@@ -3011,7 +3011,7 @@
     },
     {
      "code": "MNE",
-     "name": "Budućnost",
+     "name": "Budućnost Podgorica",
      "values": [
       1.5,
       1.5,
@@ -3055,7 +3055,7 @@
     },
     {
      "code": "CYP",
-     "name": "Apollon",
+     "name": "Apollon Limassol",
      "values": [
       1.5,
       5,
@@ -3066,7 +3066,7 @@
     },
     {
      "code": "CYP",
-     "name": "Anorthosis",
+     "name": "Anorthosis Famagusta",
      "values": [
       5,
       null,
@@ -3077,7 +3077,7 @@
     },
     {
      "code": "CYP",
-     "name": "AEL",
+     "name": "AEL Limassol",
      "values": [
       2,
       null,
@@ -3110,7 +3110,7 @@
     },
     {
      "code": "ARM",
-     "name": "Ararat-Armenia",
+     "name": "Ararat-Armenia Yerevan",
      "values": [
       null,
       1.5,
@@ -3132,7 +3132,7 @@
     },
     {
      "code": "FRO",
-     "name": "H. Bóltfelag",
+     "name": "HB Tórshavn",
      "values": [
       2,
       1,
@@ -3143,7 +3143,7 @@
     },
     {
      "code": "SUI",
-     "name": "St. Gallen",
+     "name": "FC St. Gallen",
      "values": [
       null,
       null,
@@ -3154,7 +3154,7 @@
     },
     {
      "code": "SUI",
-     "name": "Zürich",
+     "name": "FC Zürich",
      "values": [
       null,
       3,
@@ -3165,7 +3165,7 @@
     },
     {
      "code": "SUI",
-     "name": "Luzern",
+     "name": "FC Luzern",
      "values": [
       2,
       null,
@@ -3176,7 +3176,7 @@
     },
     {
      "code": "AUT",
-     "name": "Wolfsberger",
+     "name": "Wolfsberger AC",
      "values": [
       null,
       2.5,
@@ -3187,7 +3187,7 @@
     },
     {
      "code": "LUX",
-     "name": "Differdange",
+     "name": "Differdange 03",
      "values": [
       null,
       1,
@@ -3198,7 +3198,7 @@
     },
     {
      "code": "BLR",
-     "name": "Dinamo-Minsk",
+     "name": "Dinamo Minsk",
      "values": [
       null,
       1.5,
@@ -3220,7 +3220,7 @@
     },
     {
      "code": "LTU",
-     "name": "Panevėžys",
+     "name": "FK Panevėžys",
      "values": [
       1.5,
       1,
@@ -3242,7 +3242,7 @@
     },
     {
      "code": "AZE",
-     "name": "Neftchi",
+     "name": "Neftçi",
      "values": [
       2.5,
       2,
@@ -3286,7 +3286,7 @@
     },
     {
      "code": "SCO",
-     "name": "St. Mirren",
+     "name": "St Mirren",
      "values": [
       null,
       null,
@@ -3319,7 +3319,7 @@
     },
     {
      "code": "BLR",
-     "name": "Neman",
+     "name": "Neman Grodno",
      "values": [
       null,
       null,
@@ -3341,7 +3341,7 @@
     },
     {
      "code": "FRO",
-     "name": "Víkingur",
+     "name": "Víkingur Gøta",
      "values": [
       null,
       1.5,
@@ -3374,7 +3374,7 @@
     },
     {
      "code": "MNE",
-     "name": "Sutjeska",
+     "name": "Sutjeska Nikšić",
      "values": [
       1.5,
       1.5,
@@ -3396,7 +3396,7 @@
     },
     {
      "code": "SVK",
-     "name": "DAC 1904",
+     "name": "DAC Dunajská Streda",
      "values": [
       1.5,
       2,
@@ -3418,7 +3418,7 @@
     },
     {
      "code": "ROU",
-     "name": "Sepsi",
+     "name": "Sepsi OSK",
      "values": [
       1.5,
       2,
@@ -3440,7 +3440,7 @@
     },
     {
      "code": "SWE",
-     "name": "Kalmar",
+     "name": "Kalmar FF",
      "values": [
       null,
       null,
@@ -3462,7 +3462,7 @@
     },
     {
      "code": "ISR",
-     "name": "Beitar",
+     "name": "Beitar Jerusalem",
      "values": [
       null,
       null,
@@ -3473,7 +3473,7 @@
     },
     {
      "code": "AZE",
-     "name": "Zire",
+     "name": "Zirə",
      "values": [
       null,
       1.5,
@@ -3495,7 +3495,7 @@
     },
     {
      "code": "BLR",
-     "name": "Torpedo-Belaz",
+     "name": "Torpedo-BelAZ Zhodino",
      "values": [
       1.5,
       null,
@@ -3506,7 +3506,7 @@
     },
     {
      "code": "GEO",
-     "name": "Dila",
+     "name": "Dila Gori",
      "values": [
       1,
       1,
@@ -3561,7 +3561,7 @@
     },
     {
      "code": "ISR",
-     "name": "M. Petah Tikva",
+     "name": "Maccabi Petah Tikva",
      "values": [
       null,
       null,
@@ -3572,7 +3572,7 @@
     },
     {
      "code": "BLR",
-     "name": "BATE",
+     "name": "BATE Borisov",
      "values": [
       1.5,
       1.5,
@@ -3583,7 +3583,7 @@
     },
     {
      "code": "MLT",
-     "name": "Gżira",
+     "name": "Gżira United",
      "values": [
       1.5,
       2,
@@ -3605,7 +3605,7 @@
     },
     {
      "code": "ISR",
-     "name": "M. Netanya",
+     "name": "Maccabi Netanya",
      "values": [
       null,
       1.5,
@@ -3616,7 +3616,7 @@
     },
     {
      "code": "ISR",
-     "name": "Ashdod",
+     "name": "MS Ashdod",
      "values": [
       1.5,
       null,
@@ -3638,7 +3638,7 @@
     },
     {
      "code": "HUN",
-     "name": "Paksi",
+     "name": "Paks",
      "values": [
       null,
       null,
@@ -3671,7 +3671,7 @@
     },
     {
      "code": "HUN",
-     "name": "Kecskemét",
+     "name": "Kecskeméti TE",
      "values": [
       null,
       null,
@@ -3704,7 +3704,7 @@
     },
     {
      "code": "UKR",
-     "name": "Polissya",
+     "name": "Polissia Zhytomyr",
      "values": [
       null,
       null,
@@ -3715,7 +3715,7 @@
     },
     {
      "code": "UKR",
-     "name": "Olexandriya",
+     "name": "FC Oleksandriia",
      "values": [
       null,
       null,
@@ -3726,7 +3726,7 @@
     },
     {
      "code": "UKR",
-     "name": "Kryvbas",
+     "name": "Kryvbas Kryvyi Rih",
      "values": [
       null,
       null,
@@ -3781,7 +3781,7 @@
     },
     {
      "code": "SRB",
-     "name": "Radnicki Niš",
+     "name": "Radnički Niš",
      "values": [
       null,
       1.5,
@@ -3792,7 +3792,7 @@
     },
     {
      "code": "ROU",
-     "name": "U. Cluj",
+     "name": "Universitatea Cluj",
      "values": [
       null,
       null,
@@ -3803,7 +3803,7 @@
     },
     {
      "code": "ROU",
-     "name": "Corvinul",
+     "name": "Corvinul Hunedoara",
      "values": [
       null,
       null,
@@ -3814,7 +3814,7 @@
     },
     {
      "code": "ROU",
-     "name": "Farul Constanța",
+     "name": "Farul Constanţa",
      "values": [
       null,
       null,
@@ -3825,7 +3825,7 @@
     },
     {
      "code": "GEO",
-     "name": "Iberia Tbilisi",
+     "name": "Iberia 1999 Tbilisi",
      "values": [
       null,
       1.5,
@@ -3847,7 +3847,7 @@
     },
     {
      "code": "AND",
-     "name": "At. Escaldes",
+     "name": "Atlètic Escaldes",
      "values": [
       null,
       1,
@@ -3880,7 +3880,7 @@
     },
     {
      "code": "ARM",
-     "name": "Urartu",
+     "name": "Urartu Yerevan",
      "values": [
       1,
       null,
@@ -3979,7 +3979,7 @@
     },
     {
      "code": "AZE",
-     "name": "Araz-Naxçıvan",
+     "name": "Araz Naxçıvan",
      "values": [
       null,
       null,
@@ -4001,7 +4001,7 @@
     },
     {
      "code": "AZE",
-     "name": "Gabala",
+     "name": "Qəbələ",
      "values": [
       null,
       1.5,
@@ -4023,7 +4023,7 @@
     },
     {
      "code": "RUS",
-     "name": "Lokomotiv Moskva",
+     "name": "Lokomotiv Moscow",
      "values": [
       3,
       null,
@@ -4034,7 +4034,7 @@
     },
     {
      "code": "RUS",
-     "name": "Rubin",
+     "name": "Rubin Kazan",
      "values": [
       2,
       null,
@@ -4045,7 +4045,7 @@
     },
     {
      "code": "RUS",
-     "name": "Sochi",
+     "name": "FC Sochi",
      "values": [
       2,
       null,
@@ -4067,7 +4067,7 @@
     },
     {
      "code": "MDA",
-     "name": "Zimbru",
+     "name": "Zimbru Chişinău",
      "values": [
       null,
       null,
@@ -4111,7 +4111,7 @@
     },
     {
      "code": "KAZ",
-     "name": "Ordabasy",
+     "name": "Ordabasy Shymkent",
      "values": [
       null,
       null,
@@ -4155,7 +4155,7 @@
     },
     {
      "code": "BIH",
-     "name": "Velež",
+     "name": "Velež Mostar",
      "values": [
       2,
       1.5,
@@ -4177,7 +4177,7 @@
     },
     {
      "code": "SVK",
-     "name": "Košice",
+     "name": "FC Košice",
      "values": [
       null,
       null,
@@ -4199,7 +4199,7 @@
     },
     {
      "code": "BUL",
-     "name": "Arda",
+     "name": "Arda Kardzhali",
      "values": [
       1.5,
       null,
@@ -4210,7 +4210,7 @@
     },
     {
      "code": "BUL",
-     "name": "Cherno More",
+     "name": "Cherno More Varna",
      "values": [
       null,
       null,
@@ -4221,7 +4221,7 @@
     },
     {
      "code": "BUL",
-     "name": "CSKA 1948",
+     "name": "CSKA 1948 Sofia",
      "values": [
       null,
       null,
@@ -4265,7 +4265,7 @@
     },
     {
      "code": "SMR",
-     "name": "Virtus",
+     "name": "Virtus Acquaviva",
      "values": [
       null,
       null,
@@ -4287,7 +4287,7 @@
     },
     {
      "code": "IRL",
-     "name": "Derry",
+     "name": "Derry City",
      "values": [
       null,
       1,
@@ -4320,7 +4320,7 @@
     },
     {
      "code": "LVA",
-     "name": "Liepāja",
+     "name": "FK Liepāja",
      "values": [
       1.5,
       1.5,
@@ -4342,7 +4342,7 @@
     },
     {
      "code": "ISL",
-     "name": "Akureyri",
+     "name": "Þór Akureyri",
      "values": [
       null,
       null,
@@ -4386,7 +4386,7 @@
     },
     {
      "code": "LUX",
-     "name": "Racing Union",
+     "name": "Racing Luxembourg",
      "values": [
       1,
       1.5,
@@ -4419,7 +4419,7 @@
     },
     {
      "code": "WAL",
-     "name": "Connah's Quay",
+     "name": "Connah's Quay Nomads",
      "values": [
       1.5,
       null,
@@ -4452,7 +4452,7 @@
     },
     {
      "code": "ALB",
-     "name": "Laç",
+     "name": "Laçi",
      "values": [
       2,
       1.5,
@@ -4463,7 +4463,7 @@
     },
     {
      "code": "LUX",
-     "name": "Fola",
+     "name": "Fola Esch",
      "values": [
       2.5,
       1,
@@ -4474,7 +4474,7 @@
     },
     {
      "code": "IRL",
-     "name": "Sligo",
+     "name": "Sligo Rovers",
      "values": [
       1,
       2,
@@ -4529,7 +4529,7 @@
     },
     {
      "code": "ARM",
-     "name": "Ararat-Yerevan",
+     "name": "Ararat Yerevan",
      "values": [
       1.5,
       1,
@@ -4540,7 +4540,7 @@
     },
     {
      "code": "LUX",
-     "name": "Progrès",
+     "name": "Progrès Niederkorn",
      "values": [
       null,
       null,
@@ -4551,7 +4551,7 @@
     },
     {
      "code": "WAL",
-     "name": "Bala",
+     "name": "Bala Town",
      "values": [
       1,
       1,
@@ -4562,7 +4562,7 @@
     },
     {
      "code": "LUX",
-     "name": "Swift Hesper",
+     "name": "Swift Hesperange",
      "values": [
       1,
       null,
@@ -4573,7 +4573,7 @@
     },
     {
      "code": "GIB",
-     "name": "Europa",
+     "name": "Europa FC",
      "values": [
       1,
       1,
@@ -4749,7 +4749,7 @@
     },
     {
      "code": "LVA",
-     "name": "Daugavpils",
+     "name": "BFC Daugavpils",
      "values": [
       null,
       null,
@@ -4782,7 +4782,7 @@
     },
     {
      "code": "WAL",
-     "name": "Haverfordwest",
+     "name": "Haverfordwest County",
      "values": [
       null,
       null,
@@ -4804,7 +4804,7 @@
     },
     {
      "code": "BLR",
-     "name": "Dynamo Brest",
+     "name": "Dinamo Brest",
      "values": [
       1.5,
       null,
@@ -4815,7 +4815,7 @@
     },
     {
      "code": "MKD",
-     "name": "Makedonija",
+     "name": "Makedonija Gjorče Petrov",
      "values": [
       null,
       1.5,
@@ -4859,7 +4859,7 @@
     },
     {
      "code": "FRO",
-     "name": "Runavík",
+     "name": "NSÍ Runavík",
      "values": [
       1,
       null,
@@ -4914,7 +4914,7 @@
     },
     {
      "code": "MLT",
-     "name": "Sliema",
+     "name": "Sliema Wanderers",
      "values": [
       null,
       null,
@@ -4958,7 +4958,7 @@
     },
     {
      "code": "EST",
-     "name": "Kalju",
+     "name": "Nõmme Kalju",
      "values": [
       null,
       null,
@@ -4980,7 +4980,7 @@
     },
     {
      "code": "EST",
-     "name": "Trans",
+     "name": "Narva Trans",
      "values": [
       null,
       null,
@@ -5002,7 +5002,7 @@
     },
     {
      "code": "MKD",
-     "name": "Rabotnicki",
+     "name": "Rabotnički",
      "values": [
       null,
       null,
@@ -5013,7 +5013,7 @@
     },
     {
      "code": "MKD",
-     "name": "Tikves",
+     "name": "Tikveš",
      "values": [
       null,
       null,
@@ -5057,7 +5057,7 @@
     },
     {
      "code": "LTU",
-     "name": "Šiauliai",
+     "name": "FA Šiauliai",
      "values": [
       null,
       null,
@@ -5068,7 +5068,7 @@
     },
     {
      "code": "NIR",
-     "name": "Dungannon",
+     "name": "Dungannon Swifts",
      "values": [
       null,
       null,
@@ -5079,7 +5079,7 @@
     },
     {
      "code": "GEO",
-     "name": "Spaeri",
+     "name": "Spaeri Tbilisi",
      "values": [
       null,
       null,
@@ -5090,7 +5090,7 @@
     },
     {
      "code": "WAL",
-     "name": "Caernarfon",
+     "name": "Caernarfon Town",
      "values": [
       null,
       null,
@@ -5101,7 +5101,7 @@
     },
     {
      "code": "BLR",
-     "name": "Gomel",
+     "name": "FC Gomel",
      "values": [
       null,
       1.5,
@@ -5112,7 +5112,7 @@
     },
     {
      "code": "SMR",
-     "name": "Folgore",
+     "name": "Folgore Falciano",
      "values": [
       1.5,
       null,
@@ -5156,7 +5156,7 @@
     },
     {
      "code": "BLR",
-     "name": "Isloch",
+     "name": "Isloch Minsk Raion",
      "values": [
       null,
       null,
@@ -5189,7 +5189,7 @@
     },
     {
      "code": "MNE",
-     "name": "FK Podgorica",
+     "name": "Podgorica",
      "values": [
       1,
       null,
@@ -5200,7 +5200,7 @@
     },
     {
      "code": "GEO",
-     "name": "Gagra",
+     "name": "SK Gagra",
      "values": [
       1,
       null,

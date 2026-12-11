@@ -28,8 +28,10 @@ changeover the last edition is read **by the rules it was played under**: the ol
 movements move the countries, and then a league the new format no longer has sends whoever is left
 in it to the new bottom league. Countries that took no part start at the bottom, as always.
 
-Which format an edition was played in is read off its entries, not only its year: an edition entered
-in a league the new format does not have (League D) was the old one's. So a career already under way
+Which format an edition was played in is read off its entries and its draw, not only its year: an
+edition entered in a league the new format does not have (League D), or drawn into more groups than
+the new format's (2028-29's leagues of 18 drawn in the old four groups, in a career whose own file
+was given the next format only after that draw), was the old one's. So a career already under way
 when the file was given its next format — one that began 2028-29 in the old format — finishes that
 edition in it and moves on with the one after.
 
@@ -55,6 +57,15 @@ edition in it and moves on with the one after.
 teams of each pot in order. Each team meets the other of its pot on the first and last match days,
 home and away, and the four others once in between — three home and three away in all, once a
 match day. A group of any other size plays a single round robin on the last match days it needs.
+
+## Leagues set by hand
+
+An edition whose leagues are already entered before it begins keeps them: the last edition's
+promotions and relegations add no one (`PlannedField`). This is how a save is repaired by hand — the
+Dinamo Batumi career (2026-12-11), whose 2030-31 edition was drawn 22/18/15 from a 2028-29 played in
+the old groups, had 2032-33 entered as 18/18/19: League A's 7th and 8th down to B, and Finland, North
+Macedonia, Slovenia and Bosnia (B's teams that stayed up through the B/C play-off) down to C. It is
+written into the save's database, not its structure files, which the general folder replaces.
 
 ## Not modelled
 

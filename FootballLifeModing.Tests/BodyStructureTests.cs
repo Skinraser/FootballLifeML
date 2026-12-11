@@ -178,7 +178,7 @@ public class BodyStructureTests
         var clubs = RankingTable.Ranked(uefaBody, Ranking("uefa", "uefa-club"));
         Assert.Equal(415, clubs.Count);
         Assert.Equal(("Bayern München", 147.5), (clubs[0].Row.Name, clubs[0].Total));
-        var podgorica = clubs.Single(x => x.Row.Name == "FK Podgorica");
+        var podgorica = clubs.Single(x => x.Row.Name == "Podgorica");
         Assert.True(podgorica.Floored);
         Assert.Equal(1.316, podgorica.Total);
 

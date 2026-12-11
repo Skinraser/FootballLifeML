@@ -133,6 +133,11 @@
           </div>
           <mat-checkbox [checked]="h.adds" (change)="set(h, 'adds', $event.checked)">On top of its association's places</mat-checkbox>
           <mat-checkbox [checked]="!!h.passesDown" (change)="set(h, 'passesDown', $event.checked)">Keeps the holder's place; its league place passes to the next club of its country</mat-checkbox>
+          @if (h.adds && !h.passesDown) {
+            <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>If the holder is in already, the best club entering these stages moves up</mat-label>
+              <input matInput [ngModel]="(h.vacatedFrom ?? []).join(', ')" (ngModelChange)="setVacated(h, $event)"
+                     placeholder="empty: the best club not in of the best-ranked association" /></mat-form-field>
+          }
           @if (body().kind === 'world') {
             <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>Winners of the last (editions)</mat-label>
               <input matInput type="number" min="1" [ngModel]="h.years ?? 1" (ngModelChange)="set(h, 'years', num($event, 1) ?? 1)" /></mat-form-field>

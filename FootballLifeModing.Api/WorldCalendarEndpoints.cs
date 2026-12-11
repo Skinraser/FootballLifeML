@@ -110,6 +110,8 @@ static class WorldCalendarEndpoints
 
         // the confederations' rankings of their associations, as the career has them now
         g.MapGet("/rankings", (World w) => w.Cached("rankings", () => w.Read(db => Game(w, db).NationRankings())));
+        // the confederations' rankings of their clubs: UEFA's and CAF's as the career has them, the rest as published
+        g.MapGet("/club-rankings", (World w) => w.Cached("club-rankings", () => w.Read(db => Game(w, db).ClubRankings())));
 
         // FIFA's ranking of the countries, every one, as the career's internationals have moved it
         g.MapGet("/fifa-ranking", (World w, string? confederation) =>

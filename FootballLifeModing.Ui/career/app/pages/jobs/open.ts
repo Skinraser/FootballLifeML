@@ -12,13 +12,23 @@ const NATIONS = 'National teams';
 
 function conf(v: Vacancy) { return v.confederation || 'Elsewhere'; }
 
+/** The country a job is in: a club's nation, or the country itself for its national team. */
+function country(v: Vacancy) { return v.nation || (v.kind === 'nation' ? v.club : '') || 'Elsewhere'; }
+
+/** A confederation's jobs a country at a time, A to Z, each country's likeliest first. */
+function byCountry(jobs: Vacancy[]) {
+  return [...new Set(jobs.map(country))].sort((a, b) => a.localeCompare(b))
+    .map(name => ({ name, jobs: ordered(jobs.filter(v => country(v) === name)) }));
+}
+
 function byConf(a: string, b: string) {
   const rank = (c: string) => { const i = CONFEDERATIONS.indexOf(c); return i < 0 ? CONFEDERATIONS.length : i; };
   return rank(a) - rank(b) || a.localeCompare(b);
 }
 
 /**
- * Every job open around the world as cards, a confederation at a time (LT / RT), likeliest first.
+ * Every job open around the world as cards, a confederation at a time (LT / RT) and a country at a
+ * time inside it, likeliest first.
  * Each card leads with your assistant's read and the five things the board weighs; A reads the
  * job, X applies for it, Y narrows the list to the jobs that will look at you.
  */
@@ -48,7 +58,9 @@ function byConf(a: string, b: string) {
               @if (g.name) {
                 <h3 class="conf">{{ g.name }}<small>{{ g.jobs.length }} open{{ g.nations && section() !== NATIONS ? ' · ' + g.nations + ' national' : '' }}</small></h3>
               }
-            @for (v of g.jobs; track v.clubId) {
+            @for (k of g.countries; track k.name) {
+              @if (k.name) { <h4 class="ctry">{{ k.name }}<small>{{ k.jobs.length }}</small></h4> }
+            @for (v of k.jobs; track v.clubId) {
               <button type="button" class="pc" data-card [attr.data-club]="v.clubId" [attr.data-first]="v.clubId === shown()[0]?.clubId ? '' : null"
                       [class.nation]="v.kind === 'nation'" [class.out]="!v.within" (focus)="flow.focused.set(v.clubId)" (click)="read(v)">
                 <div class="hd">
@@ -73,6 +85,7 @@ function byConf(a: string, b: string) {
                   }
                 </div>
               </button>
+            }
             }
             } @empty {
               <p class="empty">{{ emptyText() }}</p>
@@ -112,6 +125,9 @@ function byConf(a: string, b: string) {
     .conf { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 8px 0 -4px;
       font: 800 20px var(--heading); text-transform: uppercase; letter-spacing: .06em; }
     .conf:first-child { margin-top: 0; }
+    .ctry { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin: 4px 0 -6px; padding-bottom: 4px;
+      border-bottom: 1px solid var(--line); font: 700 15px var(--heading); color: var(--muted); }
+    .ctry small { font: 500 12px var(--body-font); color: var(--faint); }
     .conf small { font: 500 12.5px var(--body-font); text-transform: none; letter-spacing: 0; color: var(--faint); }
   `],
 })
@@ -148,16 +164,20 @@ export class JobsOpenPage extends JobsStep {
 
   /**
    * What the cards show, in blocks: All and National teams a confederation at a time under its
-   * heading, a confederation's own tab as one block. Each block likeliest first.
+   * heading, a confederation's own tab as one block. Inside a confederation the clubs go a country
+   * at a time (A to Z), each country likeliest first; the national teams, one to a country, are
+   * one list, likeliest first.
    */
   protected readonly groups = computed(() => {
     const s = this.section();
     const pool = s === NATIONS ? this.pool().filter(v => v.kind === 'nation') : this.pool();
-    if (s !== 'All' && s !== NATIONS) return [{ name: '', nations: 0, jobs: ordered(pool.filter(v => conf(v) === s)) }];
-    return [...new Set(pool.map(conf))].sort(byConf).map(name => {
-      const jobs = ordered(pool.filter(v => conf(v) === name));
-      return { name, nations: jobs.filter(v => v.kind === 'nation').length, jobs };
-    });
+    const split = (jobs: Vacancy[]) => s === NATIONS ? [{ name: '', jobs: ordered(jobs) }] : byCountry(jobs);
+    const block = (name: string, jobs: Vacancy[]) => {
+      const countries = split(jobs);
+      return { name, nations: jobs.filter(v => v.kind === 'nation').length, countries, jobs: countries.flatMap(k => k.jobs) };
+    };
+    if (s !== 'All' && s !== NATIONS) return [{ ...block('', pool.filter(v => conf(v) === s)), nations: 0 }];
+    return [...new Set(pool.map(conf))].sort(byConf).map(name => block(name, pool.filter(v => conf(v) === name)));
   });
 
   /** What an empty tab says. */

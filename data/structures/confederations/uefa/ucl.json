@@ -1290,6 +1290,12 @@
     "stage": "ucl-lp",
     "by_region": false,
     "adds": true,
+    "vacated_from": [
+     "ucl-q1",
+     "ucl-q2-cp",
+     "ucl-q3-cp",
+     "ucl-po-cp"
+    ],
     "note": "If it also qualified through its league, its place goes to the Champions Path club with the best club coefficient"
    },
    {
@@ -1298,7 +1304,16 @@
     "stage": "ucl-lp",
     "by_region": false,
     "adds": true,
-    "note": "If it also qualified through its league, its place goes to the best club coefficient of both paths, as the next club of its league"
+    "vacated_from": [
+     "ucl-q1",
+     "ucl-q2-cp",
+     "ucl-q2-lp",
+     "ucl-q3-cp",
+     "ucl-q3-lp",
+     "ucl-po-cp",
+     "ucl-po-lp"
+    ],
+    "note": "If it also qualified through its league, its place goes to the club with the best club coefficient of both paths, never past a club of its own association in a later round"
    }
   ],
   "extra": [

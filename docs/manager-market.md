@@ -64,6 +64,17 @@ so the European leagues, whose ids come first, do not take every place. A vacanc
 Your own club is never put on the market under you. It becomes a vacancy the moment you leave it,
 whether you resigned, were sacked, or walked out for somebody else.
 
+### Managers moving up (2026-12-11)
+
+Whoever fills a job came from somewhere (`CareerGame.ManagerMoves`). When a vacancy closes, the
+biggest jobs choose first, each taking the manager doing best a step below it: a club at least
+**four places above** where its squad should be, or a country with **half a disappointment of
+credit** from its campaigns, whose standing is below the job's and no more than 12 under it — the
+biggest of those, then the one furthest ahead. His job falls open in turn ("Their manager has left
+to take over …"), so a big job going starts a chain down the world that stops where nobody below
+is doing well enough. A manager in his first 90 days, a country playing a finals tournament, your
+own club and your own country are never taken; the caps (60 jobs, 12 countries) hold.
+
 ## Asking, and being asked
 
 A club decides on **your case against the best of its other names**, never on a roll
@@ -234,6 +245,21 @@ Replayed over a real career (three and a half years, 212 countries), the top see
 groups — Morocco at AFCON, Iran and Australia at the Asian Cup — and Spain missing the Euro as
 third seed cost their managers the job; a semi-final as favourite (England, France at the Euro) or
 a quarter-final as third seed (the Netherlands) did not.
+
+**A country's contract runs from campaign to campaign** (2026-12-11). The day a qualifying
+campaign or a finals tournament is judged — a continental championship, the World Cup, or the
+qualifying for either; not a Nations League — each association in it decides whether to keep its
+manager for the next one (`RenewNationalManagers`, `NotRenewed`). It lets him go when what it holds
+against him is **half its patience or more** — a missed qualification or a tournament exit well
+below the seeding usually is — and, once he has had the job **four years**, at any shortfall at
+all. One appointed within the last 90 days is not judged on it; one in the job when the career
+began was appointed up to four years before it, fixed per country (so they do not all reach their
+fourth year together). You are read the same way: the
+spell ends *contract not renewed*, which is not a sacking and costs no reputation.
+
+Read against a real save's verdicts (Dinamo Batumi, July 2030 to March 2031), sackings alone had
+opened six countries in five years; the half-patience rule alone would have let 10–19 managers go
+over those nine months (5–7 after each campaign), before the four-year rule adds any.
 
 **Nobody is sacked during a final tournament.** While a country is playing in a World Cup or a
 continental championship — from the tournament's first day to its last, if it has a match inside

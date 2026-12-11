@@ -337,6 +337,86 @@ public class NationalJobTests
         """, new { team, date, points });
 
     [Fact]
+    public void An_association_keeps_its_manager_after_a_campaign_unless_it_fell_well_short_or_his_time_is_up()
+    {
+        // a campaign that fell short by half its patience or more: the contract runs out
+        Assert.Null(CareerGame.NotRenewed(held: 0.3, patience: 1.25, years: 2));
+        Assert.NotNull(CareerGame.NotRenewed(held: 0.7, patience: 1.25, years: 2));
+        Assert.Null(CareerGame.NotRenewed(held: 0.7, patience: 1.75, years: 2));
+        // four years in, any shortfall at all ends it; a manager who has done what was asked stays
+        Assert.NotNull(CareerGame.NotRenewed(held: 0.2, patience: 1.5, years: 4.2));
+        Assert.Null(CareerGame.NotRenewed(held: 0.2, patience: 1.5, years: 3));
+        Assert.Null(CareerGame.NotRenewed(held: 0, patience: 1.5, years: 8));
+    }
+
+    [Fact]
+    public void A_country_whose_campaign_fell_short_lets_its_manager_go_the_day_after()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (_, other) = Teams(db);
+        Verdict(db, other, 0.3, date: "2026-07-12");
+        Assert.False(game.RenewNationalManagers(new DateOnly(2026, 7, 12)));
+        Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy WHERE kind = 'nation'"));
+
+        db.Connection.Execute("UPDATE career_nation_ask SET points = 0.9");
+        Assert.False(game.RenewNationalManagers(new DateOnly(2026, 7, 12)));
+        var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
+        Assert.Contains("not renewed", reason);
+        Assert.StartsWith("Went out of the Test Cup", reason);
+    }
+
+    [Fact]
+    public void A_country_s_manager_goes_after_four_years_at_the_first_shortfall()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (_, other) = Teams(db);
+        Verdict(db, other, 0.2, date: "2030-07-12");
+        game.RenewNationalManagers(new DateOnly(2030, 7, 12));
+        var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
+        Assert.Contains("separate ways", reason);
+    }
+
+    [Fact]
+    public void Your_country_can_let_your_contract_run_out()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (mine, _) = Teams(db);
+        game.AcceptJob(OfferTheCountry(db, mine));
+        Verdict(db, mine, 0.9, date: "2026-11-10");
+        Assert.True(game.RenewNationalManagers(new DateOnly(2026, 11, 10)));
+        Assert.Null(game.Jobs().Country);
+        Assert.Equal("contract not renewed",
+            db.Connection.QuerySingle<string>("SELECT why FROM career_job WHERE kind = 'nation'"));
+    }
+
+    [Fact]
+    public void A_bigger_job_takes_the_manager_doing_best_below_it_and_his_job_falls_open()
+    {
+        var (tmp, db, game, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (_, other) = Teams(db);
+        // Otherland's manager has earned credit with a campaign well beyond what was expected
+        Verdict(db, other, -1.0, date: "2026-07-12");
+        var standing = game.StandingOf(other, "nation");
+        var season = db.Connection.ExecuteScalar<int>("SELECT season FROM career");
+        game.MoveManagersUp(new DateOnly(2026, 7, 29), season, [(clubs[1], "club", standing + 5)]);
+        var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
+        Assert.Contains("left to take over", reason);
+
+        // a job no bigger than his own does not tempt him
+        db.Connection.Execute("DELETE FROM career_vacancy");
+        game.MoveManagersUp(new DateOnly(2026, 7, 29), season, [(clubs[1], "club", standing)]);
+        Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy"));
+    }
+
+    [Fact]
     public void Failing_to_qualify_as_a_favourite_is_a_failure_and_the_top_seeds_the_worst()
     {
         var top = CareerGame.QualifyingVerdict(seed: 1, places: 13, qualified: false, "WC qualifying").Points;

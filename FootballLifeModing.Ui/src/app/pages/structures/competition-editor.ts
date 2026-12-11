@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTabsModule } from '@angular/material/tabs';
-import { AccessRow, BodyData, BodyStructure, CompetitionDef } from '../../core/models';
+import { AccessRow, BodyData, BodyStructure, CompetitionDef, HolderEntry } from '../../core/models';
 import { allStages, codes, idTaken, num, renameCompetition } from './body-rules';
 import { TextList } from './text-list';
 
@@ -128,7 +128,13 @@ export class CompetitionEditor {
     this.edit(c => (c.pastWinners ??= []).push({ edition: new Date().getFullYear() - 1, club: '' }));
   }
 
-  protected addHolder() {
+  /** The stages a vacated holder's place takes its club from, typed as a list; empty clears it. */
+  protected setVacated(h: HolderEntry, text: string) {
+    const stages = text.split(',').map(x => x.trim()).filter(Boolean);
+    this.set(h, 'vacatedFrom', stages.length ? stages : undefined);
+  }
+
+    protected addHolder() {
     this.edit(c => c.entry.holders.push({ of: c.id, place: 'winner', stage: '', byRegion: false, adds: true, note: '' }));
   }
 

@@ -35,6 +35,14 @@ public static class ContinentalCheck
         foreach (var c in b.Competitions)
         foreach (var h in c.Entry.Holders.Where(h => h.PassesDown && !h.Adds))
             p.Add(new(c.Id, null, $"{c.Name}: a holder's place that passes its league place down has to come on top of the association's"));
+        foreach (var c in b.Competitions)
+        foreach (var h in c.Entry.Holders.Where(h => h.VacatedFrom is { Count: > 0 }))
+        {
+            if (!h.Adds || h.PassesDown)
+                p.Add(new(c.Id, null, $"{c.Name}: only a holder's place on top of the association's, that does not pass its league place down, can be left empty to move a qualifier up"));
+            foreach (var stage in h.VacatedFrom!.Where(st => c.Stages.All(x => x.Id != st)))
+                p.Add(new(c.Id, null, $"{c.Name}: a vacated holder's place moves a club up from '{stage}', which is not one of its stages"));
+        }
         return p;
     }
 

@@ -303,6 +303,15 @@ public sealed class HolderEntry
     /// </summary>
     public bool PassesDown { get; set; }
     /// <summary>
+    /// For a place that comes on top (<see cref="Adds"/>) whose holder is in already through its
+    /// league: the stages whose best entrant — by its association's rank, then its place in it —
+    /// moves up into the holder's place (UEFA: the Champions Path for the Champions League's
+    /// holder, both paths for the Europa League's). Empty: the place goes to the best club not in
+    /// yet of the best-ranked association.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? VacatedFrom { get; set; }
+    /// <summary>
     /// For FIFA's competitions: the winners of this many editions, the latest decided when the
     /// stage is drawn, each club once (the Club World Cup's four Champions League winners). With
     /// <see cref="Adds"/>, a place no new winner fills goes to the best club of the winner's

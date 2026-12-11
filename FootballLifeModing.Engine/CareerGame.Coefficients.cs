@@ -252,6 +252,15 @@ public sealed partial class CareerGame
     {
         var codes = ClubNations();
         var sums = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (club, points) in ClubRoundsReached(body, def, edition, only))
+            if (codes.TryGetValue(club, out var code)) sums[code] = sums.GetValueOrDefault(code) + points;
+        return sums;
+    }
+
+    /// <summary>The same season club by club: what each club scored for the furthest it got, summed over the competitions.</summary>
+    internal Dictionary<long, double> ClubRoundsReached(BodyStructure body, RankingDef def, int edition, string? only)
+    {
+        var sums = new Dictionary<long, double>();
         foreach (var competition in body.Competitions.Where(c => c.Kind == "club" && (only == null || c.Id == only)))
         {
             var best = new Dictionary<long, double>();
@@ -294,7 +303,7 @@ public sealed partial class CareerGame
                 }
             }
             foreach (var (club, points) in best)
-                if (codes.TryGetValue(club, out var code)) sums[code] = sums.GetValueOrDefault(code) + points;
+                sums[club] = sums.GetValueOrDefault(club) + points;
         }
         return sums;
     }
