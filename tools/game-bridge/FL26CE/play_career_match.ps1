@@ -90,5 +90,11 @@ if (($code -ne 0 -and $code -ne 7) -or -not (Test-Path $out)) {
 }
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deliver_result.ps1') -Result $out -Squad $Squad | Say
 $deliverCode = $LASTEXITCODE
+# the run's own reading (timeline and all) and the squads it was played with, kept for looking into afterwards
+try {
+  $keep = Join-Path (Split-Path $Squad) ('runs\' + (Get-Date).ToString('yyyyMMdd-HHmmss'))
+  New-Item -ItemType Directory -Force $keep | Out-Null
+  Copy-Item $out, $Squad $keep
+} catch { $null = $_ }
 Close-Game
 exit $deliverCode

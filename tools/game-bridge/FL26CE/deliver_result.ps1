@@ -87,8 +87,9 @@ try {
     function Line-Of($p, $id) { @($p | Where-Object { [long]$_.player -eq $id })[0] }
     $tlSubs = @(); $tlCards = @(); $tlGoals = @(); $unmatched = 0
     foreach ($ev in @($sum.timeline)) {
-      if ($null -eq $ev.minute) { $unmatched++; continue }
-      $m = [int]$ev.minute; $ls = @($ev.lines); $sd = [string]$ev.side
+      $ls = @($ev.lines); $sd = [string]$ev.side
+      if ($null -eq $ev.minute -and -not @($ls | Where-Object { $_.kind -eq 'ball' })) { $unmatched++; continue }
+      $m = $ev.minute; if ($null -ne $m) { $m = [int]$m }
       $up = @($ls | Where-Object { $_.kind -eq 'up' })[0]; $down = @($ls | Where-Object { $_.kind -eq 'down' })[0]; $ball = @($ls | Where-Object { $_.kind -eq 'ball' })[0]
       if ($ball) {
         $man = Find-Man $ball.name $sd
@@ -119,12 +120,42 @@ try {
     $tlCards = @($tlCards | Group-Object { "$($_.minute)|$($_.player)|$($_.type)" } | ForEach-Object { $_.Group[0] })
     foreach ($e in $tlCards) { $events += $e; $lc = Line-Of $players $e.player; if ($lc) { if ($e.type -eq 'yellow') { $lc.yellow++ } else { $lc.red++ } } }
     if ($tlGoals.Count -gt 0) {
-      if ($tlGoals.Count -eq ($s.home_score + $s.away_score)) {
+      $whole = $tlGoals.Count -eq ($s.home_score + $s.away_score) -and -not @($tlGoals | Where-Object { $null -eq $_.minute })
+      foreach ($t in $teams) { if (@($tlGoals | Where-Object { $_.team -eq $t.team }).Count -ne $t.score) { $whole = $false } }
+      if ($whole) {
         $events = @($events | Where-Object { $_.type -ne 'goal' }) + $tlGoals
-              } else { $tlNote = "the timeline showed $($tlGoals.Count) goals for a score of $($s.home_score)-$($s.away_score); the goal log's minutes were kept" }
+      } else {
+        $tlNote = "the timeline showed $($tlGoals.Count) goals for a score of $($s.home_score)-$($s.away_score); the goal log's minutes were kept"
+        # what the timeline did show still names those goals: each onto the logged goal of its team nearest in time, once
+        $taken = @{}
+        $logGoals = @($events | Where-Object { $_.type -eq 'goal' } | Sort-Object { $_.minute })
+        foreach ($tg in @($tlGoals | Sort-Object { $null -eq $_.minute })) {
+          $best = -1; $gap = 3
+          for ($i = 0; $i -lt $logGoals.Count; $i++) {
+            if ($taken[$i] -or $logGoals[$i].team -ne $tg.team) { continue }
+            if ($null -eq $tg.minute) { $best = $i; break }
+            $d = [math]::Abs($logGoals[$i].minute - $tg.minute); if ($d -lt $gap) { $gap = $d; $best = $i }
+          }
+          if ($best -ge 0) { $taken[$best] = $true; $logGoals[$best].player = $tg.player; $logGoals[$best].assist = $tg.assist }
+        }
+      }
     }
     if ($unmatched) { $tlNote = (($tlNote, "$unmatched timeline lines could not be matched to a player") -join '; ').Trim('; ') }
   }
+  # a goal still without a scorer would be shown as an own goal: the players' own tallies say who scored. With two or more such
+  # scorers their order is not known; only goals beyond the tallies stay unnamed (those are the own goals)
+  $guessed = 0
+  foreach ($t in $teams) {
+    $open = @($events | Where-Object { $_.type -eq 'goal' -and $_.team -eq $t.team -and $null -eq $_.player } | Sort-Object { $_.minute })
+    if (-not $open) { continue }
+    $left = @(foreach ($p in ($players | Where-Object { $_.team -eq $t.team -and $_.goals -gt 0 })) {
+      $named = @($events | Where-Object { $_.type -eq 'goal' -and $_.team -eq $t.team -and $_.player -eq $p.player }).Count
+      for ($i = $named; $i -lt $p.goals; $i++) { $p.player }
+    })
+    for ($i = 0; $i -lt [math]::Min($open.Count, $left.Count); $i++) { $open[$i].player = $left[$i] }
+    if ($left.Count -gt 0 -and (@($left | Select-Object -Unique).Count -gt 1 -or $open.Count -gt $left.Count)) { $guessed += [math]::Min($open.Count, $left.Count) }
+  }
+  if ($guessed) { $tlNote = (($tlNote, "$guessed goals were given to their scorers in an assumed order") -join '; ').Trim('; ') }
   $events = @($events | Sort-Object { $_.minute })
 
   $pkHome = $null; $pkAway = $null   # a plain $null: an empty $(if) is written as {}
