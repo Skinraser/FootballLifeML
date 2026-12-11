@@ -118,8 +118,8 @@ talks and before anybody else buys or sells (`ListingWeek`):
   (`ListedPlace`): he would start, or be the cover behind a starter (the best two of his line for
   every place the shape puts there, three keepers), and a first team already as big as a squad
   takes only a man who would start — the same reading as its own plan, so a man bought off one
-  list is not on the buyer's at the next. A man below 75 is bought at home, as in the rest of the
-  market; one of 75 or more anywhere. A club signs at most one man off the lists a week, and the
+  list is not on the buyer's at the next. Most of his suitors are found in his own country and some
+  abroad (see *Home and abroad* below). A club signs at most one man off the lists a week, and the
   buyer is any of the clubs that want him, not the strongest of them. It pays what is asked. Before
   this the buyer was one of the first twelve clubs below his level anywhere in the world, with no
   look at their squads: a club whose eleven stood just under a level and three was first in line
@@ -130,6 +130,18 @@ talks and before anybody else buys or sells (`ListingWeek`):
   below 75, one surplus). And a club
   out shopping in the ordinary way (`Sign`) looks at listed men first and buys one at his price,
   without the seller's protections — a club does not guard a man it has put up for sale.
+- **Home and abroad.** Most of what a club signs is from its own country, sixty to seventy in a
+  hundred. Each time it shops it looks abroad with a chance that grows with its level
+  (`AbroadShare`: an eighth at the bottom, a quarter in the middle, over half at the top), and only
+  while foreigners are fewer in its senior squad than clubs of its level hold at the start of a
+  career (`ForeignTarget`: about 12% for an eleven of 60, 16% at 66, 22% at 72, 35% at 78, 42%
+  past 80, read off the world's squads). Abroad it sees the men other clubs have put up for sale;
+  at home everybody. A man from another confederation is asked about half as often and ranked a
+  level lower. Without the ceiling a club abroad, where everyone it saw was for sale, always found
+  somebody and at home, where clubs guard their starters, often did not: four in five signings
+  crossed a border. A January window on a fresh world: before, 11,012 moves, 38% at home, a club
+  signing up to 65; after, 9,914 moves, 66.5% at home (80% below 60, 61–73% above), at most 9 a
+  club, the squads' foreign share 20.4% to 22.3%.
 - **Nobody came.** On the last Monday of a window a club decides whether to keep an unsold man or
   pay off half of what his contract still owes and let him go (`Listing.Releases`): only a club
   short of money or wage room, for a man whose wages count on its bill, who has had a window on the

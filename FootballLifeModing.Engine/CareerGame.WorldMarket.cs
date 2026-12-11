@@ -82,8 +82,8 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// How likely a signing is to come from abroad, for a club or a man of this level: about a
-    /// third in the middle of the world's football, from a sixth at the bottom, where a club knows
-    /// its own country and little else, to three in five at the top, where clubs scout everywhere
+    /// quarter in the middle of the world's football, from an eighth at the bottom, where a club knows
+    /// its own country and little else, to over half at the top, where clubs scout everywhere
     /// and the best men move furthest. A club that looks abroad sees the men other clubs have put
     /// up for sale there (<see cref="_foreignShelf"/>); at home it sees everybody.
     ///
@@ -95,13 +95,56 @@ public sealed partial class CareerGame
     internal static double AbroadShare(double level) =>
         Math.Clamp(AbroadMiddle + AbroadPerLevel * (level - AbroadMiddleLevel), AbroadLeast, AbroadMost);
 
-    const double AbroadMiddle = 0.35, AbroadPerLevel = 0.02, AbroadMiddleLevel = 65, AbroadLeast = 0.15, AbroadMost = 0.6;
+    const double AbroadMiddle = 0.28, AbroadPerLevel = 0.02, AbroadMiddleLevel = 65, AbroadLeast = 0.12, AbroadMost = 0.55;
 
     /// <summary>
     /// How much a club looks past its own confederation when it looks abroad: half as often as within
     /// it, and a level's worth less keen when it ranks what it finds (<see cref="FarAway"/>).
     /// </summary>
     const double FarAwayChance = 0.5, FarAway = 1.0;
+
+    /// <summary>
+    /// The share of a club's senior squad that may be from other countries before it stops looking
+    /// abroad, by the level of its eleven: what the world's squads hold when a career starts — about
+    /// one in eight at 60, one in six at 66, one in five at 72, a third at 78, two in five past 80.
+    /// It is what keeps the world's signings mostly local: a club under it looks abroad for a share
+    /// of what it signs (<see cref="AbroadShare"/>), one over it looks at home. Without it a club
+    /// abroad, where every man is one put up for sale, always found somebody, and at home, where a
+    /// club guards its starters, it often did not, so four in five signings came from abroad.
+    /// </summary>
+    internal static double ForeignTarget(double eleven) =>
+        Math.Clamp(ForeignAt66 * Math.Exp(ForeignGrowth * (eleven - 66)), ForeignLeast, ForeignMost);
+
+    const double ForeignAt66 = 0.16, ForeignGrowth = 0.055, ForeignLeast = 0.08, ForeignMost = 0.6;
+
+    /// <summary>Each club's senior players, and how many of them are from another country than its league's, read once for the day.</summary>
+    Dictionary<long, (int Seniors, int Foreign)> _foreigners = [];
+
+    void ReadForeigners() =>
+        _foreigners = _conn.Rows<(long Club, long Seniors, long Foreign)>("""
+            SELECT p.club_id, count(*), sum(coalesce(p.nation_id, -1) <> co.nation_id) FROM player p
+            JOIN club c ON c.id = p.club_id JOIN competition co ON co.id = c.competition_id
+            WHERE p.youth = 0 GROUP BY p.club_id
+            """).ToDictionary(x => x.Club, x => ((int)x.Seniors, (int)x.Foreign));
+
+    /// <summary>Whether a club has room in its squad for another man from abroad (<see cref="ForeignTarget"/>).</summary>
+    bool RoomForForeigner(long club, double eleven) =>
+        !_foreigners.TryGetValue(club, out var f) || f.Seniors == 0 || f.Foreign < ForeignTarget(eleven) * f.Seniors;
+
+    /// <summary>A man has moved: the two squads' counts of men from abroad follow him.</summary>
+    void CountMove(long player, long? from, long to)
+    {
+        var nation = _conn.ExecuteScalar<long?>("SELECT nation_id FROM player WHERE id = @player", new { player });
+        long? LeagueNation(long club) => _conn.ExecuteScalar<long?>(
+            "SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @club", new { club });
+        void Shift(long club, int by)
+        {
+            var f = _foreigners.GetValueOrDefault(club);
+            _foreigners[club] = (f.Seniors + by, f.Foreign + (nation != LeagueNation(club) ? by : 0));
+        }
+        Shift(to, 1);
+        if (from is { } seller) Shift(seller, -1);
+    }
 
     /// <summary>Each country's confederation, read once for the day.</summary>
     Dictionary<long, long> _confederationOf = [];
@@ -185,6 +228,7 @@ public sealed partial class CareerGame
             .ToDictionary(x => x.Player, x => x.Asking);
         // and the ones below world fame, for the clubs that look abroad for their next man
         ReadConfederations();
+        ReadForeigners();
         var foreign = _conn.Rows<(long Player, long Club, long? Nation, long Level, string BirthDate, long Position)>("""
             SELECT p.id, l.club_id, co.nation_id, p.level, p.birth_date, p.registered_position
             FROM career_world_listed l JOIN player p ON p.id = l.player_id AND p.club_id = l.club_id
@@ -299,7 +343,7 @@ public sealed partial class CareerGame
             var eleven = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
             var full = club.Squad.Count(p => p.Level >= eleven - FirstTeamBelow) >= WorldFullSquad;
             // and whether it looks abroad for him this time, or at home (AbroadShare)
-            var abroad = rng.NextDouble() < AbroadShare(eleven);
+            var abroad = RoomForForeigner(club.Club, eleven) && rng.NextDouble() < AbroadShare(eleven);
             Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy && going == null, replacing: going, abroad: abroad);
         }
         // and the ones with a youngster who is not getting a game send him out (CareerGame.Loans)
@@ -602,9 +646,13 @@ public sealed partial class CareerGame
         var homeConf = club.Nation is { } cn ? _confederationOf.GetValueOrDefault(cn) : 0;
         double Far(SquadPlayer p) => abroad && _foreignAt.TryGetValue(p.Id, out var f) && f.Nation is { } fn
                                      && _confederationOf.GetValueOrDefault(fn) != homeConf ? FarAway : 0;
+        var room = RoomForForeigner(club.Club, strength);
         var looked = abroad && _foreignShelf != null
             ? _foreignShelf.Within(positions, strength, below).Where(p => _foreignAt.TryGetValue(p.Id, out var f) && f.Nation != club.Nation)
-            : shelf.Within(positions, strength, below).Concat(above);
+            : shelf.Within(positions, strength, below).Concat(above)
+                // the men the whole world knows about are on every country's shelf, but a club with
+                // as many foreigners as it holds (ForeignTarget) takes none of them from abroad either
+                .Where(p => room || !(byClub.TryGetValue(at.GetValueOrDefault(p.Id), out var owner) && owner.Nation != club.Nation));
         var want = looked
             .Where(p => !sold.Contains(p.Id) && at.GetValueOrDefault(p.Id) != club.Club)
             // a man his club has put up for sale it does not need: none of what follows protects him
@@ -716,6 +764,7 @@ public sealed partial class CareerGame
         Move(p.Id, seller == 0 ? null : seller, club.Club, fee, wage, Contracts.Years(p.Age, rng), status,
              Contracts.ReleaseClause(value, rng), d);
         sold.Add(p.Id);
+        CountMove(p.Id, seller == 0 ? null : seller, club.Club);
         // the seller loses him from the side it is still trading with today, so the next club to
         // come in is weighed against the squad as it now is rather than as it was this morning
         if (seller != 0 && byClub.TryGetValue(seller, out var from))

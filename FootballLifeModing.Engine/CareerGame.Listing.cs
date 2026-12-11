@@ -246,6 +246,7 @@ public sealed partial class CareerGame
         var world = bidders.Values.OrderByDescending(b => b.Strength).ToList();
         var strengths = world.Select(b => b.Strength).ToArray();
         ReadConfederations();
+        ReadForeigners();
         var byNation = world.Where(b => b.Nation != null).GroupBy(b => b.Nation!.Value).ToDictionary(g => g.Key, g => g.ToList());
         var nationOf = _conn.Rows<(long Club, long? Nation)>("""
             SELECT c.id, co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id
@@ -294,6 +295,8 @@ public sealed partial class CareerGame
                     if (b.Nation == homeNation) continue;
                     // a club looks further for a man from its own part of the world (FarAwayChance)
                     if (b.Nation is { } bn && _confederationOf.GetValueOrDefault(bn) != homeConf && rng.NextDouble() >= FarAwayChance) continue;
+                    // and only while it has room for another man from abroad (ForeignTarget)
+                    if (!RoomForForeigner(b.Club, b.Strength)) continue;
                     if (Takes(b)) return b;
                 }
                 return null;
@@ -311,6 +314,7 @@ public sealed partial class CareerGame
             if (sold.Id > 0 && !BuyBackReason(sold.Level, level, free: false, wantedForLine: false)) continue;
             Move(x.Player, x.Club, buyer.Club, x.Asking, wage, Contracts.Years(age, rng), status, Contracts.ReleaseClause(value, rng), d);
             settling.Add(x.Player);
+            CountMove(x.Player, x.Club, buyer.Club);
             // the money it has spent is not there for the next man, and he is in its squad now
             buyer.Budget -= x.Asking;
             buyer.Room -= wage;

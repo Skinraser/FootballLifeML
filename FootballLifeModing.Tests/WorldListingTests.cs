@@ -123,9 +123,10 @@ public class WorldListingTests
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
-        var man = Spare(db, clubs[5], 1995, 60);
+        // far below every side in the league, so nobody has a place for him and the weeks go by: a
+        // man of 60 was in the weakest club's band, and it signed him whenever it was short
+        var man = Spare(db, clubs[5], 1995, 45);
         game.ReviewListings(new DateOnly(2027, 1, 4));
-        // nobody in this league buys a man that far below them, so the weeks go by
         var asked = new List<long>();
         foreach (var day in new[] { 4, 11, 18, 25 })
         {
@@ -142,8 +143,9 @@ public class WorldListingTests
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
-        var poor = Spare(db, clubs[5], 1995, 60);
-        var rich = Spare(db, clubs[6], 1995, 60);
+        // men nobody in the league would buy, so what becomes of them is their own club's call
+        var poor = Spare(db, clubs[5], 1995, 45);
+        var rich = Spare(db, clubs[6], 1995, 45);
         // one club's wage bill is well over its budget; the other has room
         db.Connection.Execute("UPDATE career_club SET wage_budget = 100000, wage_bill = 150000, balance = -5000000 WHERE club_id = @club", new { club = clubs[5] });
         db.Connection.Execute("UPDATE career_club SET wage_budget = 300000, wage_bill = 100000, balance = 50000000 WHERE club_id = @club", new { club = clubs[6] });
@@ -208,11 +210,12 @@ public class WorldListingTests
     }
 
     [Fact]
-    public void A_club_signs_one_man_off_the_lists_a_week_and_a_man_below_world_fame_is_bought_at_home()
+    public void A_club_signs_one_man_off_the_lists_a_week_and_one_full_of_foreigners_buys_none_from_abroad()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
+        // the club abroad still fields the men it had, every one of them a foreigner there now
         var (men, abroad) = ListedAtMidLevel(db, clubs);
         foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
 
@@ -221,5 +224,37 @@ public class WorldListingTests
         Assert.NotEmpty(moves);
         Assert.All(moves.GroupBy(m => (m.Date, m.To)), g => Assert.True(g.Count() == 1, $"{g.Key.To} signed {g.Count()} on {g.Key.Date}"));
         Assert.DoesNotContain(moves, m => m.To == abroad);
+    }
+
+    [Fact]
+    public void A_club_with_room_for_foreigners_buys_some_of_its_men_abroad()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var (men, abroad) = ListedAtMidLevel(db, clubs);
+        // the club abroad is made of its own country's men: it has room for some from elsewhere
+        db.Connection.Execute("""
+            UPDATE player SET nation_id = (SELECT nation_id FROM club WHERE id = @club) WHERE club_id = @club
+            """, new { club = abroad });
+        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+
+        var to = db.Connection.Query<long>("SELECT to_club_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
+        Assert.Contains(abroad, to);
+        // and most of them still stay in the country they were listed in
+        Assert.True(to.Count(t => t != abroad) > to.Count(t => t == abroad), string.Join(", ", to));
+    }
+
+    [Fact]
+    public void Bigger_clubs_hold_more_foreigners_and_look_abroad_more_often()
+    {
+        // what the world's squads hold at the start: about one in eight at 60, a sixth at 66, a third at 78
+        Assert.InRange(CareerGame.ForeignTarget(60), 0.10, 0.13);
+        Assert.InRange(CareerGame.ForeignTarget(66), 0.15, 0.17);
+        Assert.InRange(CareerGame.ForeignTarget(78), 0.28, 0.36);
+        // and the share of signings sought abroad: under a third in the middle, some even at the bottom
+        Assert.InRange(CareerGame.AbroadShare(65), 0.25, 0.35);
+        Assert.True(CareerGame.AbroadShare(55) < CareerGame.AbroadShare(65) && CareerGame.AbroadShare(65) < CareerGame.AbroadShare(80));
+        Assert.True(CareerGame.AbroadShare(40) >= 0.1);
     }
 }

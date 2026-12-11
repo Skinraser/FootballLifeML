@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managers as people</title>
+<meta name="claude:search" content="A gamepad-first mockup of six screens for a football career game: the club page's dugout card, a manager's profile, an ex-player manager's profile, a world list of managers, news items and the match-day opposition manager. Dark TV-style frames with button hints along the bottom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060c; --screen: #070a12; --bar: #0a0e19; --panel: #131a2a; --panel-2: #0e1422;
+  --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --fill: rgba(255,255,255,.04);
+  --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+  --accent: #f5b83d; --accent-ink: #1a1205; --accent-soft: rgba(245,184,61,.15); --accent-line: rgba(245,184,61,.55);
+  --good: #3dd9c1; --good-soft: rgba(61,217,193,.14); --info: #5aa9ff; --info-soft: rgba(90,169,255,.15);
+  --purple: #8b7cff; --purple-soft: rgba(139,124,255,.16); --danger: #ff5c6c; --danger-soft: rgba(255,92,108,.15);
+  --heading: 'Barlow Semi Condensed', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --card: linear-gradient(180deg, #131a2a 0%, #0e1422 100%);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--body); }
+.page { max-width: 1340px; margin: 0 auto; padding: 36px 30px 80px; }
+.page > h1 { font: 800 38px/1 var(--heading); margin: 0 0 8px; }
+.page > p.lede { color: var(--muted); max-width: 900px; margin: 0 0 14px; font-size: 15px; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 40px; }
+.rules div { background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+.rules b { display: block; color: var(--text); font: 700 16px var(--heading); margin-bottom: 3px; }
+
+.step-label { display: flex; align-items: baseline; gap: 12px; margin: 46px 0 10px; }
+.step-label .no { font: 800 15px var(--heading); color: var(--accent-ink); background: var(--accent); border-radius: 8px; padding: 2px 9px; }
+.step-label h2 { margin: 0; font: 700 24px var(--heading); }
+.step-label span { color: var(--faint); }
+.why { color: var(--muted); margin: 0 0 12px; max-width: 980px; }
+
+/* ------------------------------------------------ a TV frame: 1280 x 720 */
+.tv { width: 1280px; height: 720px; background: var(--screen); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.top { height: 58px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 26px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; align-items: center; gap: 10px; font: 600 15px var(--heading); color: var(--faint); letter-spacing: .02em; }
+.crumbs b { color: var(--text); font-size: 20px; }
+.crumbs i { font-style: normal; opacity: .5; }
+.money { margin-left: auto; display: flex; gap: 22px; }
+.money div { display: flex; flex-direction: column; align-items: flex-end; }
+.money small { font: 600 9.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.money b { font: 700 19px/1 var(--heading); }
+.money .gold { color: var(--accent); } .money .blue { color: var(--info); }
+.window { padding: 5px 11px; border-radius: 999px; background: var(--good-soft); color: var(--good); font: 600 12px var(--body); }
+
+.body { flex: 1; min-height: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.hints { height: 50px; flex: none; display: flex; align-items: center; gap: 22px; padding: 0 26px; border-top: 1px solid var(--line); background: var(--bar); color: var(--muted); font-size: 13.5px; }
+.hints .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; margin-right: 8px; border-radius: 50%;
+  font: 800 13px var(--body); color: #0b0f18; }
+.btn.a { background: #3ddc84; } .btn.b { background: #ff5c6c; } .btn.x { background: #5aa9ff; } .btn.y { background: #f5c63d; }
+.btn.sh { border-radius: 7px; background: #2a3247; color: var(--text); font-size: 11px; min-width: 34px; }
+
+.focus { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 7px rgba(245,184,61,.14), 0 14px 30px rgba(0,0,0,.4) !important; }
+.k { font: 600 10.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.n { font-family: var(--heading); font-variant-numeric: tabular-nums; }
+.muted { color: var(--faint); }
+.pos { display: inline-flex; justify-content: center; min-width: 40px; padding: 2px 6px; border-radius: 5px; background: #222b40; font: 700 11px var(--body); letter-spacing: .05em; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.card h3 { margin: 0; font: 700 20px var(--heading); }
+.flag { display: inline-block; width: 20px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 12px var(--body); background: var(--fill); border: 1px solid var(--line); color: var(--muted); }
+.chip.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.chip.bad { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.chip.gold { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+.chip.purple { background: var(--purple-soft); color: var(--purple); border-color: transparent; }
+.avatar { width: 92px; height: 92px; border-radius: 22px; display: grid; place-items: center; font: 800 36px var(--heading); color: var(--accent-ink);
+  background: linear-gradient(140deg, #f5b83d, #d0892a); flex: none; }
+.avatar.sm { width: 46px; height: 46px; border-radius: 12px; font-size: 18px; }
+.avatar.ex { background: linear-gradient(140deg, #8b7cff, #5a4fd0); color: #fff; }
+.avatar.made { background: linear-gradient(140deg, #3a4560, #252d42); color: var(--muted); }
+
+/* profile */
+.prof { display: grid; grid-template-columns: 380px 1fr; gap: 16px; flex: 1; min-height: 0; }
+.who { display: flex; gap: 16px; align-items: center; }
+.who h2 { margin: 0; font: 800 34px/1 var(--heading); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.facts div { display: flex; flex-direction: column; }
+.facts b { font: 700 17px var(--heading); }
+.style-box { border-radius: 14px; padding: 14px 16px; background: linear-gradient(160deg, rgba(90,169,255,.16), rgba(14,20,34,1) 70%); border: 1px solid var(--line); }
+.style-box h4 { margin: 2px 0 4px; font: 800 24px var(--heading); }
+.style-box p { margin: 0; color: var(--muted); }
+.tabs { display: flex; gap: 6px; }
+.tabs span { padding: 7px 14px; border-radius: 10px; color: var(--faint); font: 600 14px var(--heading); letter-spacing: .02em; }
+.tabs span.on { background: var(--accent-soft); color: var(--accent); }
+table.rec { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.rec th { text-align: left; font: 600 10.5px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.rec td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+table.rec tr.focus td { background: rgba(245,184,61,.07); }
+table.rec tr.before td { color: var(--faint); }
+
+/* club dugout */
+.club { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; flex: 1; }
+.dug { display: flex; gap: 14px; align-items: center; }
+.form { display: flex; gap: 4px; }
+.form i { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font: 700 11px var(--body); font-style: normal; }
+.form .w { background: var(--good-soft); color: var(--good); } .form .d { background: var(--fill); color: var(--muted); } .form .l { background: var(--danger-soft); color: var(--danger); }
+.meter { height: 8px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; }
+
+/* list */
+.lst { display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 46px 1.4fr 1.1fr .9fr 70px 1fr; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.2); border: 1px solid var(--line); }
+.row .nm b { display: block; font: 700 16px var(--heading); }
+.row .nm small { color: var(--faint); }
+.seg { display: flex; gap: 6px; }
+.seg span { padding: 6px 12px; border-radius: 9px; font: 600 13px var(--body); color: var(--faint); background: var(--fill); }
+.seg span.on { background: var(--accent); color: var(--accent-ink); }
+
+/* news */
+.inbox { display: grid; grid-template-columns: 420px 1fr; gap: 16px; flex: 1; min-height: 0; }
+.msg { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 2px; }
+.msg b { font: 700 15px var(--heading); }
+.msg small { color: var(--faint); }
+.read { padding: 24px 28px; }
+.read h2 { margin: 0 0 6px; font: 800 30px/1.05 var(--heading); }
+.read p { color: var(--muted); font-size: 15px; max-width: 640px; }
+.career { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Managers as people</h1>
+  <p class="lede">Every other dugout gets a man in it. At the career's start every club and national team gets a made-up manager, named from his country's names, with the style its squad suits (real managers may come later). From then on managers get older and retire, notable players who retire come back as managers a few years later, and a manager takes his style, his record and his name with him from job to job.</p>
+  <div class="rules">
+    <div><b>He is the style</b>Formation, instructions and transfer taste belong to the man. A sacking changes how a club plays, and a manager's next club starts playing his way.</div>
+    <div><b>Read, not managed</b>Other managers are people you look at, not people you control. Every screen is read-only and opens from where he already appears: club page, match day, news, jobs.</div>
+    <div><b>A record that moves him</b>His seasons are judged as yours are. Good ones get him bigger jobs, sackings drop him a level, and a long spell out of work ends in retirement.</div>
+    <div><b>Two kinds, one look</b>Made-up and ex-player managers look the same on screen. Only the ex-player's profile adds his playing career.</div>
+  </div>
+
+  <!-- =========================================================== 1 -->
+  <div class="step-label"><span class="no">1</span><h2>The club page's dugout</h2><span>where you first meet him</span></div>
+  <p class="why">Today's "Style" card on another club's page becomes the man: his name, age, how long he's been there, and how the board sees him. A on the card opens his profile. The board's patience is shown as a word, not a number, read from the same sum that decides sackings.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">World <i>›</i> Bundesliga <i>›</i> <b>FC Bayern München</b></div></div>
+    <div class="body">
+      <div class="club">
+        <div class="card focus">
+          <span class="k">The dugout</span>
+          <div class="dug">
+            <div class="avatar sm">LV</div>
+            <div><h3>Lukas Verbeeck</h3><span class="muted"><span class="flag" style="background:linear-gradient(90deg,#000 33%,#fdda24 33% 66%,#ef3340 66%)"></span>Belgium · 45 · former centre-back</span></div>
+          </div>
+          <div class="style-box"><span class="k">Plays</span><h4>Possession · 4-3-3</h4><p>Keeps the ball, plays out, squeezes the pitch up.</p></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">In charge since July 2024 · contract to 2032</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip gold">4 titles here</span><span class="chip good">Board: fully behind him</span></div>
+        </div>
+        <div class="card">
+          <span class="k">Season so far</span><h3>1st · 52 pts</h3>
+          <div class="form"><i class="w">W</i><i class="w">W</i><i class="d">D</i><i class="w">W</i><i class="l">L</i><i class="w">W</i></div>
+          <span class="muted">The board expects: win the league</span>
+          <div class="meter"><i style="width:84%;background:var(--good)"></i></div>
+        </div>
+        <div class="card">
+          <span class="k">Squad</span><h3>Strength 84.1 · 1st of 18</h3>
+          <span class="muted">Average age 26.8 · 27 players</span>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>His profile</span><span><span class="btn b">B</span>Back</span><span class="sp"></span><span><span class="btn sh">LT RT</span>Club pages</span></div>
+  </div>
+
+  <!-- =========================================================== 2 -->
+  <div class="step-label"><span class="no">2</span><h2>A manager's profile</h2><span>one page per man, three tabs</span></div>
+  <p class="why">Left: who he is and how his sides play. Right: one list at a time, switched with LT/RT. <b>Record</b> is every season he managed, as your own record is shown, with a short made-up past before the career greyed out (only the clubs and years). <b>Known for</b> uses the same labels you earn. <b>As a player</b> appears only for an ex-player.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">FC Bayern München <i>›</i> <b>Lukas Verbeeck</b></div></div>
+    <div class="body">
+      <div class="prof">
+        <div class="card">
+          <div class="who"><div class="avatar">LV</div><div><h2>Lukas<br>Verbeeck</h2><span class="muted"><span class="flag" style="background:linear-gradient(90deg,#000 33%,#fdda24 33% 66%,#ef3340 66%)"></span>Belgium</span></div></div>
+          <div class="facts">
+            <div><span class="k">Age</span><b>45</b></div>
+            <div><span class="k">Club</span><b>Bayern · since 2024</b></div>
+            <div><span class="k">Contract</span><b>to June 2032</b></div>
+            <div><span class="k">Was a player</span><b>Centre-back</b></div>
+          </div>
+          <div class="style-box"><span class="k">His style</span><h4>Possession · 4-3-3</h4><p>High press, high line, slow tempo, short passing. Buys passers and players who keep the ball.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip gold">Title winner</span><span class="chip info">Continental nights</span><span class="chip">Stays</span></div>
+        </div>
+        <div class="card">
+          <div class="tabs"><span class="on">Record</span><span>Known for</span><span>As a player</span></div>
+          <table class="rec">
+            <tr><th>Season</th><th>Club</th><th>League</th><th>Finished</th><th>Cups &amp; Europe</th><th>Verdict</th></tr>
+            <tr class="focus"><td class="n">2030/31</td><td>Bayern</td><td>Bundesliga</td><td class="n">1st</td><td>DFB-Pokal SF · UCL QF</td><td><span class="chip good">Champions</span></td></tr>
+            <tr><td class="n">2029/30</td><td>Bayern</td><td>Bundesliga</td><td class="n">2nd</td><td>UCL winners</td><td><span class="chip gold">Did the job</span></td></tr>
+            <tr><td class="n">2028/29</td><td>Bayern</td><td>Bundesliga</td><td class="n">1st</td><td>DFB-Pokal winners</td><td><span class="chip good">Champions</span></td></tr>
+            <tr><td class="n">2027/28</td><td>Bayern</td><td>Bundesliga</td><td class="n">1st</td><td>UCL SF</td><td><span class="chip good">Champions</span></td></tr>
+            <tr><td class="n">2026/27</td><td>Bayern</td><td>Bundesliga</td><td class="n">1st</td><td>UCL QF</td><td><span class="chip good">Champions</span></td></tr>
+            <tr class="before"><td class="n">2024–26</td><td>Bayern</td><td colspan="4">before the career</td></tr>
+            <tr class="before"><td class="n">2019–24</td><td>KAA Gent</td><td colspan="4">before the career</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn sh">LT RT</span>Record · Known for · As a player</span><span><span class="btn a">A</span>Open club</span><span><span class="btn b">B</span>Back</span><span class="sp"></span></div>
+  </div>
+
+  <!-- =========================================================== 3 -->
+  <div class="step-label"><span class="no">3</span><h2>An ex-player's profile</h2><span>the "As a player" tab</span></div>
+  <p class="why">A player from your world who retired in 2029 and took his first job in 2031. His style comes from how he played: a deep-lying playmaker leans to possession, a centre-back to a low block, a winger to wing play. Your former players get a line saying so, since they're the ones you'll recognise.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">SV Darmstadt 98 <i>›</i> <b>Marco Weißhaupt</b></div></div>
+    <div class="body">
+      <div class="prof">
+        <div class="card">
+          <div class="who"><div class="avatar ex">MW</div><div><h2>Marco<br>Weißhaupt</h2><span class="muted"><span class="flag" style="background:linear-gradient(180deg,#000 33%,#dd0000 33% 66%,#ffce00 66%)"></span>Germany</span></div></div>
+          <div class="facts">
+            <div><span class="k">Age</span><b>37</b></div>
+            <div><span class="k">Club</span><b>Darmstadt · since 2031</b></div>
+            <div><span class="k">Contract</span><b>to June 2033</b></div>
+            <div><span class="k">First job</span><b>Yes</b></div>
+          </div>
+          <div class="style-box"><span class="k">His style</span><h4>Possession · 4-3-3</h4><p>He was a passer himself, and he sets his sides up to keep the ball.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip purple">Played for you, 2027–29</span></div>
+        </div>
+        <div class="card">
+          <div class="tabs"><span>Record</span><span>Known for</span><span class="on">As a player</span></div>
+          <div style="display:flex;gap:28px">
+            <div><span class="k">Position</span><h3><span class="pos">CMF</span> Central midfielder</h3></div>
+            <div><span class="k">Best level</span><h3 class="n">81</h3></div>
+            <div><span class="k">Apps</span><h3 class="n">487</h3></div>
+            <div><span class="k">Caps</span><h3 class="n">23</h3></div>
+            <div><span class="k">Retired</span><h3>2029, aged 35</h3></div>
+          </div>
+          <table class="rec">
+            <tr><th>Years</th><th>Club</th><th>Apps</th><th>Goals</th><th>Honours</th></tr>
+            <tr><td class="n">2027–29</td><td>1. FC Heidenheim <span class="chip purple">yours</span></td><td class="n">71</td><td class="n">6</td><td>2. Bundesliga champions</td></tr>
+            <tr class="focus"><td class="n">2022–27</td><td>Eintracht Frankfurt</td><td class="n">168</td><td class="n">19</td><td>DFB-Pokal</td></tr>
+            <tr><td class="n">2018–22</td><td>SC Freiburg</td><td class="n">131</td><td class="n">11</td><td></td></tr>
+            <tr><td class="n">2013–18</td><td>Karlsruher SC</td><td class="n">117</td><td class="n">8</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn sh">LT RT</span>Record · Known for · As a player</span><span><span class="btn b">B</span>Back</span><span class="sp"></span></div>
+  </div>
+
+  <!-- =========================================================== 4 -->
+  <div class="step-label"><span class="no">4</span><h2>World › Managers</h2><span>a new tab next to Club coefficients</span></div>
+  <p class="why">One list, filtered by the segment at the top: <b>In work</b> (by club standing), <b>Out of work</b> (who a board might call next), and <b>Coming through</b> (retired players who'll be ready in a season or two). LB/RB moves between the segments; the list itself only goes up and down.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">World <i>›</i> <b>Managers</b></div></div>
+    <div class="body">
+      <div class="seg"><span>In work · 2,914</span><span class="on">Out of work · 186</span><span>Coming through · 41</span><span style="margin-left:auto;background:none" class="muted">Country: all</span></div>
+      <div class="lst">
+        <div class="row" style="background:none;border:none;padding:0 12px"><span></span><span class="k">Manager</span><span class="k">Last job</span><span class="k">Style</span><span class="k">Age</span><span class="k">Why he's free</span></div>
+        <div class="row focus"><div class="avatar sm">HA</div><div class="nm"><b>Henrik Albers</b><small>Germany</small></div><span>RB Leipzig · 2025–30</span><span>Gegenpress</span><span class="n">54</span><span class="chip bad">Sacked, Mar 2031</span></div>
+        <div class="row"><div class="avatar sm">SK</div><div class="nm"><b>Søren Kjeldsen</b><small>Denmark</small></div><span>Tottenham · 2025–29</span><span>Pragmatist</span><span class="n">57</span><span class="chip">Contract ran out</span></div>
+        <div class="row"><div class="avatar sm made">LA</div><div class="nm"><b>Luka Andrić</b><small>Croatia</small></div><span>NK Osijek · 2028–31</span><span>Counter-attack</span><span class="n">49</span><span class="chip bad">Sacked, Feb 2031</span></div>
+        <div class="row"><div class="avatar sm ex">JS</div><div class="nm"><b>Jonas Seidl</b><small>Austria</small></div><span>no job yet</span><span>Direct</span><span class="n">36</span><span class="chip purple">Ready this summer</span></div>
+        <div class="row"><div class="avatar sm made">RO</div><div class="nm"><b>Rui Oliveira</b><small>Portugal</small></div><span>Vitória SC · 2027–30</span><span>Wing play</span><span class="n">61</span><span class="chip">Left for a rest</span></div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn sh">LB RB</span>In work · Out of work · Coming through</span><span><span class="btn a">A</span>Profile</span><span><span class="btn y">Y</span>Country</span><span class="sp"></span></div>
+  </div>
+
+  <!-- =========================================================== 5 -->
+  <div class="step-label"><span class="no">5</span><h2>News</h2><span>the moves you'd want to hear about</span></div>
+  <p class="why">Inbox items, sent only for your own league, its top clubs, your former clubs and your former players. Everything else stays in the world list. A on a message opens the manager's profile.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">Inbox <i>›</i> <b>World</b></div></div>
+    <div class="body">
+      <div class="inbox">
+        <div class="lst">
+          <div class="msg focus"><small>2 Jun 2031 · your former player</small><b>Weißhaupt takes his first job, at Darmstadt</b></div>
+          <div class="msg"><small>28 May 2031 · Bundesliga</small><b>Leipzig appoint Luka Andrić after Albers's sacking</b></div>
+          <div class="msg"><small>21 May 2031 · Premier League</small><b>Jordi Puyalt retires at 67</b></div>
+          <div class="msg"><small>14 Mar 2031 · Bundesliga</small><b>Henrik Albers sacked by Leipzig</b></div>
+        </div>
+        <div class="card read">
+          <span class="k">Your former player</span>
+          <h2>Weißhaupt takes his first job, at Darmstadt</h2>
+          <p>Two years after he retired, Marco Weißhaupt, who played 71 times for you between 2027 and 2029, has been named manager of SV Darmstadt 98. He takes over a side 14th in the 2. Bundesliga.</p>
+          <div class="career"><span class="chip">Possession · 4-3-3</span><span class="chip">Contract to 2033</span></div>
+          <p class="muted">Darmstadt played a low block under his predecessor. Expect them to keep the ball more next season.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>His profile</span><span><span class="btn b">B</span>Back</span><span class="sp"></span></div>
+  </div>
+
+  <!-- =========================================================== 6 -->
+  <div class="step-label"><span class="no">6</span><h2>Match day</h2><span>the man in the other dugout</span></div>
+  <p class="why">The opposition report names him and his current shape. If he changed it after a bad run, the report says so, since that's what you'd prepare for.</p>
+  <div class="tv">
+    <div class="top"><div class="crumbs">Match day <i>›</i> <b>1. FC Heidenheim v FC Bayern München</b></div></div>
+    <div class="body">
+      <div class="club">
+        <div class="card focus">
+          <span class="k">Their manager</span>
+          <div class="dug"><div class="avatar sm">LV</div><div><h3>Lukas Verbeeck</h3><span class="muted">Possession · plays a 4-3-3</span></div></div>
+          <span class="muted">Unbeaten in his last 8 against sides from the bottom half. Has beaten you twice in 3 meetings.</span>
+        </div>
+        <div class="card"><span class="k">Opposition report</span><h3>Danger men</h3><span class="muted">…as today</span></div>
+        <div class="card"><span class="k">Your plan</span><h3>4-3-3 · Balanced</h3><span class="muted">…as today</span></div>
+      </div>
+    </div>
+    <div class="hints"><span><span class="btn a">A</span>His profile</span><span><span class="btn b">B</span>Back</span><span class="sp"></span><span><span class="btn sh">Start</span>Play</span></div>
+  </div>
+</div>
+</body>
+</html>

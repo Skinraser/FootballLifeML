@@ -82,7 +82,9 @@ public class FinanceObjectiveTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         game.Start("Manager", top[0], seed: 5);
-        SharedPhaseTests.PlayOut(game, top[0]);
+        // the board is held: a manager sacked before the end never has the books judged, and whether
+        // a seeded season ends in a sacking turns on everything else the world did
+        SharedPhaseTests.PlayOut(game, top[0], keepTheJob: db);
 
         var books = Books(game);
         // the point: a profit is a number that can be zero or below it, so the old "−1 means
