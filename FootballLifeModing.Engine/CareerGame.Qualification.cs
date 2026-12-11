@@ -52,15 +52,23 @@ public sealed partial class CareerGame
         public const string Down = "down";
     }
 
-    /// <summary>Every confederation's ranking of its associations, as it stands in the career.</summary>
-    public List<NationRankingView> NationRankings()
+    /// <summary>
+    /// Every confederation's ranking of its associations, as it stands in the career — or, with
+    /// <paramref name="nationId"/>, only the ranking that country is in, with only its row: what a
+    /// country's own screen shows, without working out the places of every other association.
+    /// With <paramref name="bodyId"/>, only that confederation's (a continental competition's screen).
+    /// </summary>
+    public List<NationRankingView> NationRankings(long? nationId = null, string? bodyId = null)
     {
+        var only = nationId is { } id0 ? NationCodeOf(id0) : null;
+        if (nationId != null && only == null) return [];
         var names = _conn.Rows<(string Code, string Name, long Id)>("SELECT code, name, id FROM nation WHERE code IS NOT NULL")
             .GroupBy(n => n.Code, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => (g.First().Name, g.First().Id), StringComparer.OrdinalIgnoreCase);
         var yours = YourNationCode();
         var views = new List<NationRankingView>();
-        foreach (var body in Bodies().Where(b => b.Kind == "confederation"))
+        foreach (var body in Bodies().Where(b => b.Kind == "confederation"
+                                                 && (bodyId == null || string.Equals(b.Id, bodyId, StringComparison.OrdinalIgnoreCase))))
         foreach (var def in body.Rankings.Where(r => r.Of == "association"))
         {
             var (columns, rows) = LiveAssociation(body, def);
@@ -74,16 +82,21 @@ public sealed partial class CareerGame
                 .ToList();
             var ranked = RankingTable.Ranked(live)
                 .Where(r => members == null || members.Contains(r.Row.Code, StringComparer.OrdinalIgnoreCase))
-                .Select((r, i) => new NationRankRow(i + 1, r.Row.Code,
-                    names.TryGetValue(r.Row.Code, out var n) ? n.Name : r.Row.Code,
-                    names.TryGetValue(r.Row.Code, out var id) ? id.Id : 0,
-                    r.Row.Values.Select(v => v ?? 0).ToList(), r.Total,
-                    was.TryGetValue(r.Row.Code, out var before) ? before - (i + 1) : 0,
-                    string.Equals(r.Row.Code, yours, StringComparison.OrdinalIgnoreCase),
-                    AssociationPlaces(body, cups, r.Row.Code)))
+                .Select((r, i) => (Ranked: r, At: i + 1))
+                .Where(x => only == null || string.Equals(x.Ranked.Row.Code, only, StringComparison.OrdinalIgnoreCase))
+                .Select(x => new NationRankRow(x.At, x.Ranked.Row.Code,
+                    names.TryGetValue(x.Ranked.Row.Code, out var n) ? n.Name : x.Ranked.Row.Code,
+                    names.TryGetValue(x.Ranked.Row.Code, out var id) ? id.Id : 0,
+                    x.Ranked.Row.Values.Select(v => v ?? 0).ToList(), x.Ranked.Total,
+                    was.TryGetValue(x.Ranked.Row.Code, out var before) ? before - x.At : 0,
+                    string.Equals(x.Ranked.Row.Code, yours, StringComparison.OrdinalIgnoreCase),
+                    AssociationPlaces(body, cups, x.Ranked.Row.Code)))
                 .ToList();
+            // one country: only the ranking it is in
+            if (only != null && ranked.Count == 0) continue;
             views.Add(new NationRankingView(body.Id, body.Name, def.Id, def.Name, def.Region, columns, ranked,
                 cups.Select(x => new ContinentalCompetitionRef(x.Id, x.Name, ShortName(x))).ToList()));
+            if (only != null) return views;
         }
         return views;
     }

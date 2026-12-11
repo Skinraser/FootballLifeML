@@ -534,8 +534,10 @@ export interface StageDef {
   tiebreakers: string[];
   draw: string;
   drawRules: string[];
-  /** Groups of two sizes: the teams of this stage of another competition go in the smaller ones. */
-  smallGroups?: { competition: string; stage: string; yearsBefore?: number | null } | null;
+  /** Groups of two sizes: the teams of these stages of another competition go in the smaller ones (stage: older files' one). */
+  smallGroups?: { competition: string; stage?: string; stages?: string[] | null; yearsBefore?: number | null } | null;
+  /** Groups of countries: the pots come from this tiered competition's overall ranking (Euro qualifying from the Nations League); none: the national-team ranking. */
+  seedFrom?: string | null;
   /** Groups: the file's own edition's groups as the real draw made them, by association code; later editions are drawn. */
   firstGroups?: string[][];
   out: Flow[];

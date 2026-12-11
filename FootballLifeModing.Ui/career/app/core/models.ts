@@ -1607,7 +1607,8 @@ export interface ClubRankRow {
   code: string;
   nation: string;
   nationId: number;
-  values: number[];
+  /** A season's points; null where the club did not play in the body's competitions that season. */
+  values: (number | null)[];
   total: number;
   /** The total is its association's share (UEFA's 20%), not its own points. */
   floored: boolean;
@@ -1955,6 +1956,8 @@ export interface CountryDivision {
   up: number;
   down: number;
   rows: SeasonOutcomeRow[];
+  /** How many clubs it has, for the pyramid. */
+  clubs?: number;
 }
 
 /** A season of a country: the year it starts in, and what the country calls it ("2026", "2026/27"). */

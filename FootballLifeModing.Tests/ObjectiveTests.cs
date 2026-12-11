@@ -160,7 +160,9 @@ public class ObjectiveTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         game.Start("Manager", top[0], seed: 21);
-        SharedPhaseTests.PlayOut(game, top[0]);
+        // the board is held: a sacking writes a different summary, and whether a seeded season ends
+        // in one turns on everything else the world did, the transfer lists included
+        SharedPhaseTests.PlayOut(game, top[0], keepTheJob: db);
 
         var league = game.Objectives()
             .Single(o => o.Kind == CareerGame.ObjectiveKinds.League && o.Outcome != CareerGame.ObjectiveOutcomes.Superseded);

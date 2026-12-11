@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day } from '../core/format';
-import { ClubRank, CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, StandingRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
+import { CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, StandingRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
 import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionOf } from '../shared/world-map';
 
 /** A row of the lists: DataList keys its rows by a number, the API by a competition id. */
@@ -403,21 +403,6 @@ const KINDS: Record<string, string> = {
           </div>
         </section>
 
-        <section class="panel">
-          <div class="head"><span class="label">World club ranking</span><span class="muted">squad strength</span></div>
-          <div class="elo">
-            @for (r of clubRanking(); track r.clubId) {
-              <div class="elo-row" [class.mine]="r.yours">
-                <span class="n rank">{{ r.rank }}</span>
-                <fl-crest kind="clubs" [id]="r.clubId" [flTeam]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
-                <span class="nm" [flTeam]="r.clubId">{{ r.club }}</span>
-                <span class="n val">{{ r.strength }}</span>
-              </div>
-            }
-            @if (clubRanking().length === 0) { <p class="empty-state">The world has not been rated yet.</p> }
-          </div>
-        </section>
-
         <section class="panel grow">
           <span class="label">Around the world</span>
           <div class="news">
@@ -591,12 +576,6 @@ const KINDS: Record<string, string> = {
     .cont .bar i { display: block; height: 100%; border-radius: 2px; }
     .cont .next { text-align: right; font-size: 11px; color: var(--faint); }
 
-    .elo { display: flex; flex-direction: column; gap: 7px; }
-    .elo-row { display: grid; grid-template-columns: 22px 16px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 13px; }
-    .elo-row .rank { color: var(--faint); }
-    .elo-row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .elo-row .val { text-align: right; }
-    .elo-row.mine { color: var(--accent); font-weight: 700; }
 
     .news { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; }
     .news .item { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
@@ -843,7 +822,6 @@ export class WorldPage extends CareerPage {
   // ------------------------------------------------------------------ the world's leagues and clubs
 
   protected readonly leagues = signal<WorldLeagueRow[]>([]);
-  protected readonly clubRanking = signal<ClubRank[]>([]);
   protected readonly region = signal<'all' | 'europe' | 'world'>('all');
   protected readonly regions = [
     { id: 'all' as const, k: 'All' }, { id: 'europe' as const, k: 'Europe' }, { id: 'world' as const, k: 'Rest of world' },
@@ -981,16 +959,16 @@ export class WorldPage extends CareerPage {
       .sort((a, b) => (a.kind === 'cup' ? 0 : 1) - (b.kind === 'cup' ? 0 : 1) || a.name.localeCompare(b.name));
   });
 
-  /** The open country's line in its confederation's ranking, with the places it buys. */
+  /**
+   * The open country's line in its confederation's ranking, with the places it buys: asked for
+   * that country alone when its card opens (below), not read out of every ranking of the world.
+   */
   protected readonly countryRank = computed(() => {
     const c = this.countryCard();
-    if (!c) return null;
-    for (const r of this.rankings()) {
-      const row = r.rows.find(x => (c.nationId && x.nationId === c.nationId) || x.nation === c.name);
-      if (row) return { body: r.bodyName, rank: row.rank, total: row.total, places: row.places ?? [] };
-    }
-    return null;
+    const held = this.countryRankHeld();
+    return c && held && held.nationId === c.nationId ? held.rank : null;
   });
+  private readonly countryRankHeld = signal<{ nationId: number; rank: { body: string; rank: number; total: number; places: CupPlaces[] } | null } | null>(null);
 
   protected placeText(p: CupPlaces) {
     return p.entries.map(e => `${e.label} → ${e.stage}`).join(' · ');
@@ -1159,6 +1137,16 @@ export class WorldPage extends CareerPage {
     inject(DestroyRef).onDestroy(() => window.removeEventListener('resize', this.onResize));
     // which of the five pages this is: the route says
     this.tab.set(inject(ActivatedRoute).snapshot.data['tab'] ?? 0);
+    // the open country's ranking line, on the Countries tab only, for that country only
+    effect(() => {
+      const nationId = this.tab() === this.COUNTRIES ? this.countryCard()?.nationId ?? null : null;
+      if (nationId == null || this.countryRankHeld()?.nationId === nationId) return;
+      void this.api.worldRankings({ nation: nationId }).then(all => {
+        const r = all.find(x => x.rows.length > 0);
+        const row = r?.rows[0];
+        this.countryRankHeld.set({ nationId, rank: r && row ? { body: r.bodyName, rank: row.rank, total: row.total, places: row.places ?? [] } : null });
+      }).catch(() => undefined);
+    });
     // the preview's table is read for the league pointed at, and only on the Leagues tab
     effect(() => {
       const r = this.tab() === this.LEAGUES ? this.previewLeague() : null;
@@ -1448,15 +1436,12 @@ export class WorldPage extends CareerPage {
   protected noop() {}
 
   protected override async load() {
-    // the right-hand column always wants the ranking and the news, whichever tab is open
-    if (this.rankings().length === 0) this.rankings.set(await this.api.worldRankings().catch(() => []));
+    // every confederation's ranking only on the Rankings tab; the other tabs ask for what they show
+    if (this.tab() === this.RANKINGS && this.rankings().length === 0) this.rankings.set(await this.api.worldRankings().catch(() => []));
     void this.api.inbox().then(list => this.news.set(
       list.filter(m => m.kind === 'news').slice(0, 6).map(m => ({ id: m.id, date: m.date, subject: m.subject })),
     )).catch(() => undefined);
-    void this.api.worldOverview(8).then(o => {
-      this.leagues.set(o.leagues);
-      this.clubRanking.set(o.you && !o.ranking.some(r => r.yours) ? [...o.ranking, o.you] : o.ranking);
-    }).catch(() => undefined);
+    void this.api.worldOverview(1).then(o => this.leagues.set(o.leagues)).catch(() => undefined);
     const view = await this.api.world();
     this.date.set(view.date);
     this.all.set(view.competitions.map((c, key) => ({ ...c, key })));

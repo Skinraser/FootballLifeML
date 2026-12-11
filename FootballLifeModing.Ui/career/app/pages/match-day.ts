@@ -413,7 +413,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
 
   /** Your bench, as the tactics screen has it named. */
   protected readonly bench = computed(() =>
-    (this.tactics()?.bench ?? []).slice(0, 9).map(p => `${p.position} ${p.name}`));
+    (this.tactics()?.bench ?? []).slice(0, 12).map(p => `${p.position} ${p.name}`));
 
   /** The men your scouts say to watch, from the opposition report. */
   protected readonly danger = computed(() =>

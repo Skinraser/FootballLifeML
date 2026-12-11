@@ -155,4 +155,71 @@ public class WorldListingTests
         Assert.Null(db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @poor", new { poor }));
         Assert.Equal(clubs[6], db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @rich", new { rich }));
     }
+
+    [Fact]
+    public void A_club_has_a_place_for_a_listed_man_only_as_a_starter_or_the_cover_behind_one()
+    {
+        var shape = Formations.ByName("4-4-2");
+        // an eleven and nobody behind it: a man a little below it is the cover it lacks
+        List<(int Position, int Level)> eleven =
+        [
+            (Positions.GK, 70), (Positions.LB, 70), (Positions.CB, 70), (Positions.CB, 70), (Positions.RB, 70), (Positions.LMF, 70),
+            (Positions.CMF, 70), (Positions.CMF, 70), (Positions.RMF, 70), (Positions.CF, 70), (Positions.CF, 70),
+        ];
+        Assert.True(CareerGame.ListedPlace(eleven, shape, Positions.CB, 65));
+        // two deep at centre-back already: a fifth below them is nobody's, one better than the cover is
+        var deep = eleven.Concat([(Positions.CB, 69), (Positions.CB, 69)]).ToList();
+        Assert.False(CareerGame.ListedPlace(deep, shape, Positions.CB, 65));
+        Assert.True(CareerGame.ListedPlace(deep, shape, Positions.CB, 70));
+        // a line the shape does not play has no place for anyone, however good
+        Assert.False(CareerGame.ListedPlace(eleven, shape, Positions.AMF, 80));
+        // a first team as big as a squad needs takes only a man who would start
+        var full = deep.Concat([(Positions.GK, 70), (Positions.LB, 70), (Positions.RB, 70), (Positions.LMF, 70), (Positions.RMF, 70),
+                                (Positions.CMF, 70), (Positions.CMF, 70), (Positions.CF, 70), (Positions.CF, 70), (Positions.GK, 66), (Positions.CMF, 66)]).ToList();
+        Assert.Equal(24, full.Count);
+        Assert.False(CareerGame.ListedPlace(full, shape, Positions.CF, 70));
+        Assert.True(CareerGame.ListedPlace(full, shape, Positions.CF, 71));
+    }
+
+    /// <summary>
+    /// Lists men at the strongest club just about at the level of the middle of the league, every
+    /// club with the money to buy them, and moves one of the clubs that could take them abroad.
+    /// </summary>
+    static (List<long> Men, long Abroad) ListedAtMidLevel(WorldDb db, List<long> clubs)
+    {
+        var level = (int)Math.Round(db.Connection.Query<long>(
+            "SELECT level FROM player WHERE club_id = @club ORDER BY level DESC LIMIT 11", new { club = clubs[4] }).Average(x => (double)x));
+        int[] positions = [Positions.GK, Positions.CB, Positions.LB, Positions.RB, Positions.CMF, Positions.DMF, Positions.LMF, Positions.RMF,
+                           Positions.CF, Positions.CF, Positions.CB, Positions.CMF];
+        var men = positions.Select((p, i) => Add(db, clubs[7], $"Listed {i}", 1999, level, p, "2028-06-30")).ToList();
+        db.Connection.Execute("""
+            INSERT INTO career_world_listed (player_id, club_id, since, reason, waiting, opening, asking, weeks)
+            VALUES (@man, @club, '2027-01-03', 'surplus', 0, 1000, 1000, 0)
+            """, men.Select(man => new { man, club = clubs[7] }));
+        db.Connection.Execute("UPDATE career_club SET transfer_budget = 100000000, wage_budget = 10000000, wage_bill = 0");
+        // the club just below them plays in another country now
+        var nation = db.Connection.ExecuteScalar<long>("INSERT INTO nation (name, confederation, game_id) SELECT 'Elsewhere', confederation, 99999 FROM nation LIMIT 1 RETURNING id");
+        var league = db.Connection.ExecuteScalar<long>(
+            "INSERT INTO competition (name, nation_id, source_name) VALUES ('Elsewhere League', @nation, 'Elsewhere League') RETURNING id", new { nation });
+        db.Connection.Execute("UPDATE club SET competition_id = @league, nation_id = @nation WHERE id = @club", new { league, nation, club = clubs[3] });
+        // and nobody is reviewed off the list before the bids
+        db.SetMeta("career_listing_review", "2027-01-01");
+        return (men, clubs[3]);
+    }
+
+    [Fact]
+    public void A_club_signs_one_man_off_the_lists_a_week_and_a_man_below_world_fame_is_bought_at_home()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var (men, abroad) = ListedAtMidLevel(db, clubs);
+        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+
+        var moves = db.Connection.Query<(string Date, long To)>(
+            "SELECT date, to_club_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
+        Assert.NotEmpty(moves);
+        Assert.All(moves.GroupBy(m => (m.Date, m.To)), g => Assert.True(g.Count() == 1, $"{g.Key.To} signed {g.Count()} on {g.Key.Date}"));
+        Assert.DoesNotContain(moves, m => m.To == abroad);
+    }
 }

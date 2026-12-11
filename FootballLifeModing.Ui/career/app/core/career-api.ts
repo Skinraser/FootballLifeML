@@ -278,7 +278,9 @@ export class CareerApi {
   worldOutcome = (id: string, season?: number) => this.get<SeasonOutcomeView>('/world/outcome', { id, season });
   worldCup = (id: string, season?: number) => this.get<CupView | null>('/world/cup', { id, season });
   /** The confederations' rankings of their associations, counting the seasons the career has played. */
-  worldRankings = () => this.get<NationRankingView[]>('/world/rankings');
+  /** Every confederation's ranking; or only the one a nation is in, with its row alone; or one body's. */
+  worldRankings = (q: { nation?: number | null; body?: string } = {}) =>
+    this.get<NationRankingView[]>('/world/rankings', { nation: q.nation ?? undefined, body: q.body });
   /** The confederations' rankings of their clubs: UEFA's and CAF's as the career has them, the rest as published. */
   clubRankings = () => this.get<ClubRankingView[]>('/world/club-rankings');
   /** FIFA's ranking of every country, moved by the internationals the career has played. */

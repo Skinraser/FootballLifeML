@@ -425,7 +425,7 @@ public sealed partial class CareerGame
             // the case for you against the best of the others they could get (CareerGame.JobCase),
             // and how the interview went, judged by what the board wants today
             var weighed = Weigh(c, me, v, day);
-            var (points, said) = InterviewLanded(o.Id, v, weighed.Need, me);
+            var (points, said) = InterviewLanded(o.Id, SceneFor(c, v, weighed.Need, me, weighed.Rivals));
             var interview = said.Count == 0 ? "" : " " + string.Join(" ", said);
             if (weighed.Score + weighed.Taste + points >= weighed.Bar)
             {
@@ -837,7 +837,8 @@ public sealed partial class CareerGame
                 // the club's view of you, on the day it would answer if you applied today
                 var decides = DecidesOn(v, c.Date);
                 var weighed = Weigh(c, me, v, decides);
-                var sl = Shortlist(weighed, InterviewSoFar(talkingOffer.GetValueOrDefault(v.ClubId), v, weighed.Need, me),
+                var sl = Shortlist(weighed, talkingOffer.GetValueOrDefault(v.ClubId) is { } offer
+                        ? InterviewSoFar(offer, SceneFor(c, v, weighed.Need, me, weighed.Rivals)) : 0,
                     ReadFor(c, me, v, weighed).Sentence);
                 var (verdict, read, better) = Assess(weighed, v, c.Date);
                 return new VacancyView(v.ClubId, Name(v.ClubId),

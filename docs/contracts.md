@@ -114,7 +114,20 @@ talks and before anybody else buys or sells (`ListingWeek`):
 - **Who comes.** Each week a listed man has the chance a man on your own list has (45%) that a
   club comes in: one whose eleven puts him in its band (further below it for a young man,
   `SquadAges.Allowance`), with the fee in its transfer budget and his wage in its wage room, and
-  not one that sold him lately without a reason to want him back. It pays what is asked. And a club
+  not one that sold him lately without a reason to want him back. It has to have a place for him
+  (`ListedPlace`): he would start, or be the cover behind a starter (the best two of his line for
+  every place the shape puts there, three keepers), and a first team already as big as a squad
+  takes only a man who would start — the same reading as its own plan, so a man bought off one
+  list is not on the buyer's at the next. A man below 75 is bought at home, as in the rest of the
+  market; one of 75 or more anywhere. A club signs at most one man off the lists a week, and the
+  buyer is any of the clubs that want him, not the strongest of them. It pays what is asked. Before
+  this the buyer was one of the first twelve clubs below his level anywhere in the world, with no
+  look at their squads: a club whose eleven stood just under a level and three was first in line
+  for every man of that level on every list, and SC Poltava (71.9) signed 47 men of 69 from four
+  continents in one January, three in four of whom its own plan listed again the next window.
+  On a 2031 save one window Monday went from 2,620 moves (a club signing up to 24, 2,336 of them
+  men below 75 crossing a border, 1,975 surplus at the buyer) to 1,065 (one a club, none abroad
+  below 75, one surplus). And a club
   out shopping in the ordinary way (`Sign`) looks at listed men first and buys one at his price,
   without the seller's protections — a club does not guard a man it has put up for sale.
 - **Nobody came.** On the last Monday of a window a club decides whether to keep an unsold man or

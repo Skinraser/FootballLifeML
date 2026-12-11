@@ -7,7 +7,7 @@ import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import {
   Award, CountryDivision, CountrySeason, CupPlaces, Fixture, LeaderRow, NationRankRow, PlaceMark, SeasonOutcomeRow,
-  StandingRow, WorldCompetition, WorldLeagueRow,
+  StandingRow, WorldCompetition,
 } from '../core/models';
 import { Column, DataList } from '@ui/shared/data-list';
 import { Bracket, cupBracket } from '../shared/bracket';
@@ -401,7 +401,6 @@ export class WorldCountryPage extends CareerPage {
   protected readonly mainSeason = signal(false);
   protected readonly bracketRounds = signal<ReturnType<typeof cupBracket>>([]);
   /** The clubs each league has, which the pyramid counts. */
-  private readonly leagues = signal<WorldLeagueRow[]>([]);
   private readonly ranking = signal<{ body: string; row: NationRankRow } | null>(null);
 
   protected readonly seasons = computed(() => this.country()?.seasons ?? []);
@@ -486,7 +485,7 @@ export class WorldCountryPage extends CareerPage {
 
   protected clubsOf(d: CountryDivision | undefined): number | null {
     if (!d) return null;
-    return this.leagues().find(l => l.competitionId === d.competitionId)?.clubs ?? null;
+    return d.clubs || null;
   }
 
   /** What a tier says under its name: who won it, or how far its season has got. */
@@ -537,9 +536,9 @@ export class WorldCountryPage extends CareerPage {
     if (this.season() === null) this.season.set(country.season);
     const world = await this.api.world({ scope });
     this.competitions.set(world.competitions);
-    // the pyramid counts clubs, and the ranking card says what the country's rank is worth
-    void this.api.worldOverview(1).then(o => this.leagues.set(o.leagues)).catch(() => undefined);
-    void this.api.worldRankings().then(all => {
+    // the ranking card says what the country's rank is worth: its own row, not every country's
+    if (country.nationId == null) this.ranking.set(null);
+    else void this.api.worldRankings({ nation: country.nationId }).then(all => {
       for (const r of all) {
         const row = r.rows.find(x => x.nation === country.name || x.nationId === country.nationId);
         if (row) { this.ranking.set({ body: r.bodyName, row }); return; }

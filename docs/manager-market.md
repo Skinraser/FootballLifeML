@@ -95,12 +95,19 @@ A club decides on **your case against the best of its other names**, never on a 
   opening and 6 below by the last day: a club still looking in its last week settles.
 - **Its own taste**, a few points either way, is fixed for that club in that career and never shown.
 - **The interview**: applying brings three questions — what the club wants, what worries it about
-  you (a sacking, walking out, a job too big, a country that has never heard of you), and why you
-  and not its front-runner. Each answer is a kind (a plan, your record, an ask, owning it, deflecting,
-  blaming, now, the long run) and is judged when the board decides, against what it wants and what it
-  knows of you: "blaming the board" never lands, "pointing at your record" lands only where you are
-  known. Together they move your case by up to 6 either way; a question left unanswered costs 2. The
-  answer message says how each landed.
+  you (a sacking, walking out, a job too big, a country that has never heard of you, the club you
+  would leave, or for a country the club you would keep), and why you and not its front-runner. They
+  are asked out of the situation on the day you apply: the place in the table, the gap to safety or to
+  the promotion places, the games left, whether the window is open, how your own side is doing, and
+  what the front-runner is (a man just sacked, a youth coach, a former national manager). The answers
+  offered are ones you could give honestly: your survival or promotion record is only offered if you
+  have one. Each answer is a kind (a plan, your record, an ask, owning it, deflecting, blaming, now, the
+  long run) and is judged when the board decides, against what it wants and what it knows of you
+  *then*: "blaming the board" never lands, "pointing at your record" lands only where you are known,
+  "two seasons to build" goes down worse at a side that has slipped below the drop since. Together
+  they move your case by up to 6 either way; a question left unanswered costs 2. The answer message
+  says how each landed and why, in the board's terms ("…was cold on asking for signings: the window is
+  shut and the fight is now").
 
 - **Applying** (`career_job_offer.kind = 'application'`) puts your name in. The club answers within
   a week, or the day before the job closes if that is sooner, and offers you the job if your case

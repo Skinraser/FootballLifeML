@@ -121,11 +121,20 @@ public sealed partial class CareerGame
     {
         var ids = body.Competitions.Where(c => c.Kind == "club").Select(c => c.Id).ToList();
         if (ids.Count == 0) return [];
-        return _conn.Rows<long>("""
+        // asked once for every access row of every association on the rankings screen, thousands
+        // of times a request: kept until this connection next writes anything (a result included),
+        // which total_changes() counts for nothing
+        var changes = _conn.ExecuteScalar<long>("SELECT total_changes()");
+        var key = string.Join(",", ids);
+        if (_playedEditions is { } p && p.Changes == changes && p.Editions.TryGetValue(key, out var kept)) return kept;
+        if (_playedEditions is not { } same || same.Changes != changes) _playedEditions = (changes, new Dictionary<string, List<int>>());
+        return _playedEditions.Value.Editions[key] = _conn.Rows<long>("""
             SELECT DISTINCT edition FROM career_cont_match
             WHERE competition IN @ids AND home_goals IS NOT NULL ORDER BY edition
             """, new { ids }).Select(e => (int)e).ToList();
     }
+
+    (long Changes, Dictionary<string, List<int>> Editions)? _playedEditions;
 
     /// <summary>
     /// What each association earned in one edition: two points a win and one a draw across the

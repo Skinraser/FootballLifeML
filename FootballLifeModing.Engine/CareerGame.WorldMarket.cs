@@ -80,6 +80,45 @@ public sealed partial class CareerGame
     /// <summary>The men who moved in the open window, read once for the day (<see cref="SettlingSince"/>).</summary>
     HashSet<long> _settling = [];
 
+    /// <summary>
+    /// How likely a signing is to come from abroad, for a club or a man of this level: about a
+    /// third in the middle of the world's football, from a sixth at the bottom, where a club knows
+    /// its own country and little else, to three in five at the top, where clubs scout everywhere
+    /// and the best men move furthest. A club that looks abroad sees the men other clubs have put
+    /// up for sale there (<see cref="_foreignShelf"/>); at home it sees everybody.
+    ///
+    /// Before, a man below <see cref="KnownAbroad"/> could be signed abroad only off another club's
+    /// list, by whichever club stood first in line anywhere, and three of every four moves crossed a
+    /// border; with that fixed, none of them did. Most of what a club signs is from its own country —
+    /// sixty to seventy in a hundred — and the rest from abroad.
+    /// </summary>
+    internal static double AbroadShare(double level) =>
+        Math.Clamp(AbroadMiddle + AbroadPerLevel * (level - AbroadMiddleLevel), AbroadLeast, AbroadMost);
+
+    const double AbroadMiddle = 0.35, AbroadPerLevel = 0.02, AbroadMiddleLevel = 65, AbroadLeast = 0.15, AbroadMost = 0.6;
+
+    /// <summary>
+    /// How much a club looks past its own confederation when it looks abroad: half as often as within
+    /// it, and a level's worth less keen when it ranks what it finds (<see cref="FarAway"/>).
+    /// </summary>
+    const double FarAwayChance = 0.5, FarAway = 1.0;
+
+    /// <summary>Each country's confederation, read once for the day.</summary>
+    Dictionary<long, long> _confederationOf = [];
+
+    void ReadConfederations() =>
+        _confederationOf = _conn.Rows<(long Nation, long Confederation)>("SELECT id, confederation FROM nation")
+            .ToDictionary(x => x.Nation, x => x.Confederation);
+
+    /// <summary>
+    /// The men below <see cref="KnownAbroad"/> whom clubs have put up for sale, laid out once for the
+    /// day for the clubs that look abroad (<see cref="AbroadShare"/>), with each man's club and country.
+    /// A club abroad buys a man who is for sale: it does not know the rest of a foreign squad well
+    /// enough to prise a man out of it, which is what <see cref="KnownAbroad"/> is for.
+    /// </summary>
+    Shelf? _foreignShelf;
+    Dictionary<long, (long Club, long? Nation)> _foreignAt = [];
+
     /// <summary>How much ahead of everybody else a listed man stands when a club ranks what it could sign.</summary>
     const double ListedFirst = 2.0;
 
@@ -144,6 +183,17 @@ public sealed partial class CareerGame
         // the players other clubs have put up for sale, and what they ask (CareerGame.Listing)
         _listedAsking = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed WHERE waiting = 0")
             .ToDictionary(x => x.Player, x => x.Asking);
+        // and the ones below world fame, for the clubs that look abroad for their next man
+        ReadConfederations();
+        var foreign = _conn.Rows<(long Player, long Club, long? Nation, long Level, string BirthDate, long Position)>("""
+            SELECT p.id, l.club_id, co.nation_id, p.level, p.birth_date, p.registered_position
+            FROM career_world_listed l JOIN player p ON p.id = l.player_id AND p.club_id = l.club_id
+            JOIN club c ON c.id = l.club_id JOIN competition co ON co.id = c.competition_id
+            WHERE l.waiting = 0 AND p.level < @known AND p.id NOT IN (SELECT player_id FROM loan)
+            """, new { known = KnownAbroad });
+        _foreignAt = foreign.ToDictionary(x => x.Player, x => (x.Club, x.Nation));
+        _foreignShelf = Shelve(foreign.Select(x => Known(x.Player, (int)x.Level, x.BirthDate, (int)x.Position, d)).ToList(),
+            foreign.ToDictionary(x => x.Player, x => x.Club));
         _settling = _conn.Rows<long>("SELECT DISTINCT player_id FROM transfer WHERE date >= @since",
             new { since = SettlingSince(d) }).ToHashSet();
         // and what each club has sold lately, so it does not simply buy a man back
@@ -223,6 +273,9 @@ public sealed partial class CareerGame
             foreach (var p in owner.Squad.Where(p => p.Level >= KnownAbroad))
                 at.TryAdd(p.Id, owner.Club);
         }
+        // and the men for sale abroad, for a club that looks there: who holds each of them
+        foreach (var (player, f) in _foreignAt)
+            if (f.Nation != nation) at.TryAdd(player, f.Club);
         // the day's signings, shared across every country trading today: a free agent the world
         // over can be wanted in two places at once and must not go to both
         var sold = taken;
@@ -245,7 +298,9 @@ public sealed partial class CareerGame
             // a first team as big as a squad needs takes only a man who would walk into its eleven
             var eleven = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
             var full = club.Squad.Count(p => p.Level >= eleven - FirstTeamBelow) >= WorldFullSquad;
-            Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy && going == null, replacing: going);
+            // and whether it looks abroad for him this time, or at home (AbroadShare)
+            var abroad = rng.NextDouble() < AbroadShare(eleven);
+            Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy && going == null, replacing: going, abroad: abroad);
         }
         // and the ones with a youngster who is not getting a game send him out (CareerGame.Loans)
         LoansIn(traders, at, held, sold, d, seed);
@@ -486,7 +541,7 @@ public sealed partial class CareerGame
     /// <summary>One club's go at the line it is shortest of, within what it can pay.</summary>
     void Sign(Trader club, Shelf shelf, Dictionary<long, long> at, Dictionary<long, Trader> byClub,
               Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng, bool upgradesOnly = false, bool lineFirst = true,
-              Going? replacing = null, bool talent = false)
+              Going? replacing = null, bool talent = false, bool abroad = false)
     {
         // a club with no room left in its wage budget can pay nobody, so it does not go looking: a
         // club over its budget is in the market every day for the line it is short of, and walking
@@ -543,7 +598,14 @@ public sealed partial class CareerGame
         var above = reaches && _veteranShelf != null
             ? _veteranShelf.Within(positions, strength + VeteranReach, VeteranReach).Where(p => p.Level > strength + 5 && Veteran(club, p))
             : [];
-        var want = shelf.Within(positions, strength, below).Concat(above)
+        // abroad, the men other clubs there have put up for sale; at home, everybody (AbroadShare)
+        var homeConf = club.Nation is { } cn ? _confederationOf.GetValueOrDefault(cn) : 0;
+        double Far(SquadPlayer p) => abroad && _foreignAt.TryGetValue(p.Id, out var f) && f.Nation is { } fn
+                                     && _confederationOf.GetValueOrDefault(fn) != homeConf ? FarAway : 0;
+        var looked = abroad && _foreignShelf != null
+            ? _foreignShelf.Within(positions, strength, below).Where(p => _foreignAt.TryGetValue(p.Id, out var f) && f.Nation != club.Nation)
+            : shelf.Within(positions, strength, below).Concat(above);
+        var want = looked
             .Where(p => !sold.Contains(p.Id) && at.GetValueOrDefault(p.Id) != club.Club)
             // a man his club has put up for sale it does not need: none of what follows protects him
             .Where(p => _listedAsking.ContainsKey(p.Id)
@@ -586,7 +648,13 @@ public sealed partial class CareerGame
                         || Cover(selling).CanSpare(p.Position, p.Level)))
             // a man openly for sale is the first a club looks at: he can be had
             .OrderByDescending(p => (_listedAsking.ContainsKey(p.Id) ? ListedFirst : 0) + Reach(p) + SquadAges.Lean(club.Squad, p.Age)
-                                             + style.Fit(p.Level, p.Age, p.Abilities) - AgeWeight(p.Age, p.Position)).Take(8).ToList();
+                                             + style.Fit(p.Level, p.Age, p.Abilities) - AgeWeight(p.Age, p.Position) - Far(p)).Take(8).ToList();
+        if (want.Count == 0 && abroad)
+        {
+            // nobody abroad it wants: it looks at home as it would have
+            Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly, lineFirst, replacing, talent);
+            return;
+        }
         if (want.Count == 0)
         {
             // nobody to be had for the line it is short of: it shops as it otherwise would

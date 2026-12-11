@@ -852,7 +852,7 @@ export class WorldBodyPage extends CareerPage {
     // a body's own competitions are the ones whose scope is the body itself
     this.comps.set(world.competitions.filter(c => c.bodyId === id && c.scopeId === c.bodyId));
     // the ranking only orders the Countries tab, so a failure to read it leaves that unranked
-    this.api.worldRankings().then(all => this.rankings.set(all.filter(r => r.bodyId === id)), () => this.rankings.set([]));
+    this.api.worldRankings({ body: id }).then(all => this.rankings.set(all.filter(r => r.bodyId === id)), () => this.rankings.set([]));
     const asked = this.competition() || this.picked();
     const open = this.comps().find(c => c.id === asked) ?? this.clubComps()[0] ?? this.comps()[0];
     if (open) await this.pick(open.id);

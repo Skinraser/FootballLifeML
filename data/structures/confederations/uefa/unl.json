@@ -528,10 +528,38 @@
      "places": [],
      "to": "unl-f",
      "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "unl-third",
+     "next": false
     }
    ],
    "dates": [
     "2027-06-04"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "unl-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "advance": 1,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-06-08"
    ],
    "notes": [],
    "verify": []
@@ -829,7 +857,7 @@
     ],
     "draw": "pots",
     "dates": [
-     "2028-09-07",
+     "2028-09-18",
      "2028-09-21",
      "2028-09-24",
      "2028-09-28",
@@ -857,7 +885,7 @@
     "points": {},
     "draw_rules": [],
     "notes": [
-     "Nineteen teams with Russia: one group of seven, which plays everybody once and starts a window earlier, and two of six",
+     "Nineteen teams with Russia: one group of seven, which plays everybody once on seven match days, five of them in the September-October window, and two of six",
      "Group winners are promoted; second and third play off against League B's fourth and fifth; nobody goes down"
     ]
    },
@@ -960,10 +988,37 @@
       "places": [],
       "to": "unl-f",
       "next": false
+     },
+     {
+      "who": "losers",
+      "places": [],
+      "to": "unl-third",
+      "next": false
      }
     ],
     "dates": [
      "2029-06-06"
+    ],
+    "notes": [],
+    "verify": []
+   },
+   {
+    "id": "unl-third",
+    "name": "Third place",
+    "kind": "final",
+    "clubs": 2,
+    "advance": 1,
+    "legs": 1,
+    "extra_time": true,
+    "away_goals": false,
+    "penalties": true,
+    "neutral": true,
+    "points": {},
+    "draw": "",
+    "draw_rules": [],
+    "out": [],
+    "dates": [
+     "2029-06-10"
     ],
     "notes": [],
     "verify": []
@@ -991,7 +1046,7 @@
    }
   ],
   "verify": [
-   "UEFA's format from 2028-29 (FIGC, 20 May 2026; Wikipedia's 2028-29 page): three leagues of 18, groups of six, six matches against five opponents, League C's group of seven starting a window earlier; quarter-finals and play-offs 19-27 March 2029, finals 4-12 June 2029",
+   "UEFA's format from 2028-29 (FIGC, 20 May 2026; Wikipedia's 2028-29 page): three leagues of 18, groups of six, six matches against five opponents; league phase in the FIFA windows of 18 September - 3 October (match days 1-4) and 13-21 November 2028 (5-6), quarter-finals and play-offs 19-27 March 2029, semi-finals, third place and final 4-12 June 2029. League C's group of seven (Russia making 55) needs a seventh match day: it starts at the opening of the September window",
    "Match days inside those windows are approximate; the play-off draw pairs the stronger half against the weaker by strength, which in practice is League A's teams against League B's"
   ],
   "tiers": true,

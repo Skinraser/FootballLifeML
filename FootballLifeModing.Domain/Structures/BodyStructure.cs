@@ -422,6 +422,15 @@ public sealed class StageDef
     /// </summary>
     public SmallGroups? SmallGroups { get; set; }
     /// <summary>
+    /// Groups of countries: the pots come from the overall ranking of this tiered competition of
+    /// the body (Euro qualifying's from the Nations League edition before it): league by league,
+    /// then group position, points, goal difference and goals — the league phase only, as UEFA's
+    /// interim ranking. Countries it did not rank come after, by the national-team ranking. Null:
+    /// the national-team ranking.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? SeedFrom { get; set; }
+    /// <summary>
     /// Groups: the groups of the file's own edition, by association code, one list per group, as
     /// the real draw made them (the 2026-27 Nations League). A column league: its grid, one list
     /// per column, club names from the top pot down (the 2026-27 ACL Elite). Later editions are
@@ -479,12 +488,24 @@ public sealed class TierBye
     public string Note { get; set; } = "";
 }
 
-/// <summary>Who goes in a stage's smaller groups: the teams in one stage of another competition (<see cref="StageDef.SmallGroups"/>).</summary>
+/// <summary>
+/// Who goes in a stage's smaller groups: the teams in stages of another competition (<see cref="StageDef.SmallGroups"/>) —
+/// Euro qualifying's four-team groups take every country with Nations League matches in March
+/// (quarter-finals and both play-offs), which is why those groups have no March match days.
+/// </summary>
 public sealed class SmallGroups
 {
     /// <summary>A competition of the same body.</summary>
     public string Competition { get; set; } = "";
+    /// <summary>One stage: how files written before <see cref="Stages"/> name it.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public string Stage { get; set; } = "";
+    /// <summary>The stages whose teams go in the smaller groups.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Stages { get; set; }
+    /// <summary>Every stage named, by either.</summary>
+    public IEnumerable<string> AllStages() =>
+        (Stages ?? []).Concat(Stage.Length > 0 ? [Stage] : []).Where(x => x.Length > 0).Distinct();
     /// <summary>Which of its editions, in years before this one's; null: the one the files' own years pair it with.</summary>
     public int? YearsBefore { get; set; }
 }

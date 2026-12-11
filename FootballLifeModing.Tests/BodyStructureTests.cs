@@ -70,7 +70,7 @@ public class BodyStructureTests
         var uefa = all.Single(b => b.Id == "uefa");
         var unl = uefa.Competitions.Single(c => c.Id == "unl");
         // four leagues, and the top one plays its own finals
-        Assert.Equal(["unl-a", "unl-b", "unl-c", "unl-d", "unl-po-ab", "unl-po-bc", "unl-sf", "unl-semi", "unl-f"],
+        Assert.Equal(["unl-a", "unl-b", "unl-c", "unl-d", "unl-po-ab", "unl-po-bc", "unl-sf", "unl-semi", "unl-third", "unl-f"],
             unl.Stages.Select(s => s.Id));
         // every league's movement is written down, play-offs included: UEFA's 2026-27 rules, which
         // lead to three leagues of 18 — B and C winners up, League A's two worst fourth-placed teams

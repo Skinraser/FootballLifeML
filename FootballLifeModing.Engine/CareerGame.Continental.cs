@@ -1001,7 +1001,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>A group stage's draw, for tests: <paramref name="pool"/> is best seed first, and <paramref name="small"/> are the teams for the smaller groups.</summary>
-    public static List<ContMatch> GroupDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, IReadOnlySet<long>? small = null,
+    public static List<ContMatch> GroupDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, IReadOnlyList<long>? small = null,
                                             Func<long, List<long>, bool>? apart = null) =>
         GroupMatches(pool, stage, dates, rng, small, apart);
 
@@ -1015,7 +1015,7 @@ public sealed partial class CareerGame
     /// second national team of its confederation); a pot no draw can keep apart is drawn without it.
     /// </summary>
     static List<ContMatch> GroupMatches(List<long> seeded, StageDef stage, List<DateOnly> dates, Random rng,
-                                        IReadOnlySet<long>? small = null, Func<long, List<long>, bool>? apart = null)
+                                        IReadOnlyList<long>? small = null, Func<long, List<long>, bool>? apart = null)
     {
         var groups = Math.Max(1, Math.Min(stage.Groups ?? 1, seeded.Count / 2));
         var buckets = Enumerable.Range(0, groups).Select(_ => new List<long>()).ToList();
@@ -1024,20 +1024,13 @@ public sealed partial class CareerGame
         var meetings = Math.Max(1, stage.Meetings ?? 2);
         int Room(int g) => size + (g < big ? 1 : 0);
         var rest = seeded.ToList();
-        if (small is { Count: > 0 } && big > 0)
+        // the named teams drawn into a bigger group: their rest days are put on the first match days (below)
+        var over = new HashSet<long>();
+        if (small is { Count: > 0 } && big > 0 && PotDraw(seeded, groups, big, small.ToHashSet(), apart, rng) is { } drawn)
         {
-            // groups of two sizes, the bigger ones first: the teams the file names go in the
-            // smaller ones, a pot at a time, so the best of them are in different groups
-            var named = seeded.Where(small.Contains).ToList();
-            var smallGroups = Enumerable.Range(big, groups - big).ToList();
-            for (var at = 0; at < named.Count; at += smallGroups.Count)
-            {
-                var open = smallGroups.Where(g => buckets[g].Count < Room(g)).ToList();
-                if (open.Count == 0) break;
-                DrawPot(named.Skip(at).Take(open.Count).ToList(), open);
-            }
-            var placed = buckets.SelectMany(b => b).ToHashSet();
-            rest = rest.Where(t => !placed.Contains(t)).ToList();
+            for (var g = 0; g < groups; g++) buckets[g].AddRange(drawn[g]);
+            over = drawn.Take(big).SelectMany(x => x).Where(small.Contains).ToHashSet();
+            rest = [];
         }
         // pot by pot: the groups with the fewest teams and room left each take one of the next best
         while (rest.Count > 0)
@@ -1094,10 +1087,90 @@ public sealed partial class CareerGame
             // a round robin, so every club of the group plays once on each match day — counting a
             // match at a time would put several of a club's matches on the same day and leave it
             // with nothing on another
-            foreach (var f in RoundRobin(clubs, meetings, rng, days))
+            var fixtures = RoundRobin(clubs, meetings, rng, days).ToList();
+            // a named team in a bigger group (no room in the smaller ones): the rounds it sits out
+            // come first, so its first match days are free all the same — a group of five has two
+            if (clubs.FirstOrDefault(over.Contains) is var busy && busy != 0)
+            {
+                var order = fixtures.Select(f => f.Round).Distinct()
+                    .OrderBy(r => fixtures.Any(f => f.Round == r && (f.Home == busy || f.Away == busy)) ? 1 : 0).ThenBy(r => r).ToList();
+                fixtures = fixtures.Select(f => { var i = order.IndexOf(f.Round); return f with { Round = i + 1, Date = days[i] }; })
+                    .OrderBy(f => f.Round).ToList();
+            }
+            foreach (var f in fixtures)
                 list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
         }
         return list;
+    }
+
+    /// <summary>
+    /// Groups of two sizes drawn as UEFA draws Euro qualifying: pots of as many teams as there are
+    /// groups, from <paramref name="seeded"/> best first, each group taking one team of every pot;
+    /// the last pot, of as many as there are bigger groups, only into those. The teams with other
+    /// matches on the first match days (<paramref name="busy"/>: the Nations League's March) go in
+    /// a smaller group, or one to a bigger group, which can rest a single team on both of its first
+    /// two match days. Drawn at random, team by team, stepping back where a choice leaves the rest
+    /// no way through. Null where it cannot be done (more busy teams than there is room for, or
+    /// pots that do not fit the groups): the ordinary draw is made instead.
+    /// </summary>
+    internal static List<List<long>>? PotDraw(List<long> seeded, int groups, int big, IReadOnlySet<long> busy,
+                                              Func<long, List<long>, bool>? apart, Random rng)
+    {
+        var size = seeded.Count / groups;
+        if (big <= 0 || size < 2 || seeded.Count != size * groups + big) return null;
+        var pots = Enumerable.Range(0, size + 1).Select(p => seeded.Skip(p * groups).Take(groups).ToList()).ToList();
+        var busyCount = seeded.Count(busy.Contains);
+        if (busyCount > (groups - big) * size + big) return null;
+        var buckets = Enumerable.Range(0, groups).Select(_ => new List<long>()).ToList();
+        // the order the teams are drawn in: pot by pot, each pot shuffled
+        var order = pots.SelectMany((pot, p) => pot.OrderBy(_ => rng.Next()).Select(t => (Team: t, Pot: p))).ToList();
+        var steps = 0;
+
+        bool Fits(long team, int pot, int g, bool keepApart) =>
+            buckets[g].Count == pot                                  // one of every pot, in turn
+            && (pot < size || g < big)                               // the last pot only into the bigger groups
+            && (!busy.Contains(team) || g >= big || !buckets[g].Any(busy.Contains))
+            && (!keepApart || apart == null || !apart(team, buckets[g]));
+
+        // whether the busy teams still to come can all be placed: pot by pot, those a smaller group
+        // has no place left for need a bigger group of their own, with no busy team yet and room
+        // in that pot
+        bool Room(int from)
+        {
+            var left = new int[pots.Count];
+            for (var i = from; i < order.Count; i++) if (busy.Contains(order[i].Team)) left[order[i].Pot]++;
+            var spare = Enumerable.Range(0, big).Where(g => !buckets[g].Any(busy.Contains)).ToList();
+            var need = 0;
+            for (var p = 0; p < pots.Count; p++)
+            {
+                if (left[p] == 0) continue;
+                var smallFree = p >= size ? 0 : Enumerable.Range(big, groups - big).Count(g => buckets[g].Count <= p);
+                var over = Math.Max(0, left[p] - smallFree);
+                if (over > spare.Count(g => buckets[g].Count <= p)) return false;
+                need += over;
+            }
+            return need <= spare.Count;
+        }
+
+        bool Place(int i, bool keepApart)
+        {
+            if (i == order.Count) return true;
+            if (++steps > 200_000) return false;
+            var (team, pot) = order[i];
+            foreach (var g in Enumerable.Range(0, groups).OrderBy(_ => rng.Next()))
+            {
+                if (!Fits(team, pot, g, keepApart)) continue;
+                buckets[g].Add(team);
+                if (Room(i + 1) && Place(i + 1, keepApart)) return true;
+                buckets[g].RemoveAt(buckets[g].Count - 1);
+            }
+            return false;
+        }
+
+        if (Place(0, true)) return buckets;
+        foreach (var b in buckets) b.Clear();
+        steps = 0;
+        return apart != null && Place(0, false) ? buckets : null;
     }
 
     /// <summary>
@@ -1112,6 +1185,13 @@ public sealed partial class CareerGame
         {
             var rank = NationalTeamsOf(body).Select((t, i) => (t, i)).ToDictionary(x => x.t, x => x.i);
             order = pool.OrderBy(t => rank.GetValueOrDefault(t, int.MaxValue)).ToList();
+            // pots by a Nations League's ranking (Euro qualifying), the rest after it as they were
+            if (stage.SeedFrom is { Length: > 0 } from && TierRanking(body, competition, from, edition) is { Count: > 0 } ranked)
+            {
+                var inPool = pool.ToHashSet();
+                var first = ranked.Where(inPool.Contains).ToList();
+                order = first.Concat(order.Except(first)).ToList();
+            }
         }
         else
         {
@@ -1125,6 +1205,28 @@ public sealed partial class CareerGame
         if (missing.Count > 0)
             order.AddRange(Strengths(missing).OrderByDescending(x => x.Value).Select(x => x.Key));
         return order.Where(pool.Contains).ToList();
+    }
+
+    /// <summary>
+    /// The overall ranking of a tiered competition of the body (the Nations League), in the
+    /// edition that goes with <paramref name="edition"/> of <paramref name="competition"/>: league
+    /// by league, best first, then group position, points, goal difference and goals scored —
+    /// from the league phase alone, as UEFA's interim ranking that seeds Euro qualifying. Russia,
+    /// in League D, comes in League D by its results there. Empty when that edition was not played.
+    /// </summary>
+    internal List<long> TierRanking(BodyStructure body, CompetitionDef competition, string from, int edition)
+    {
+        if (body.Competitions.FirstOrDefault(c => c.Id == from) is not { } other) return [];
+        var at = edition + (YearOf(other) - YearOf(competition) ?? 0);
+        // the leagues of the format that edition was played in (CareerGame.NextFormat)
+        var played = FormatOf(other, at);
+        var ranked = new List<long>();
+        foreach (var tier in TiersOf(played))
+            ranked.AddRange(ContinentalStandings(at, other.Id, tier)
+                .OrderBy(r => r.Position).ThenByDescending(r => r.Points)
+                .ThenByDescending(r => r.GoalsFor - r.GoalsAgainst).ThenByDescending(r => r.GoalsFor)
+                .Select(r => r.ClubId).Where(t => !ranked.Contains(t)));
+        return ranked;
     }
 
     /// <summary>
@@ -1214,17 +1316,23 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// The teams a group stage puts in its smaller groups (<see cref="StageDef.SmallGroups"/>):
-    /// those entered in a stage of another competition of the body, in the edition that goes with
-    /// this one. Null when the stage names none.
+    /// those entered in the named stages of another competition of the body, in the edition that
+    /// goes with this one. Null when the stage names none.
     /// </summary>
-    IReadOnlySet<long>? SmallGroupTeams(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    /// They come in the order the file names the stages, and that is the order they are given the
+    /// smaller groups' places when there are more of them than places (Euro qualifying with Russia
+    /// back has five groups of four for 24 teams): the Nations League quarter-finalists, who also
+    /// play the Finals in June, first.
+    IReadOnlyList<long>? SmallGroupTeams(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
     {
         if (stage.SmallGroups is not { } small) return null;
         var other = body.Competitions.FirstOrDefault(c => c.Id == small.Competition);
         if (other == null) return null;
         var at = small.YearsBefore is { } back ? edition - back : edition + (YearOf(other) - YearOf(competition) ?? 0);
-        return _conn.Rows<long>("SELECT club_id FROM career_cont_entry WHERE edition = @at AND competition = @c AND stage = @s",
-            new { at, c = other.Id, s = small.Stage }).ToHashSet();
+        return small.AllStages().SelectMany(s => _conn.Rows<long>(
+                "SELECT club_id FROM career_cont_entry WHERE edition = @at AND competition = @c AND stage = @s",
+                new { at, c = other.Id, s }))
+            .Distinct().ToList();
     }
 
     /// <summary>

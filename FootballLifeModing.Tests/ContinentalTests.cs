@@ -921,28 +921,66 @@ public class ContinentalTests
         }
     }
 
-    [Fact]
-    public void Named_teams_go_in_the_smaller_groups_and_play_only_the_last_match_days()
+    public static TheoryData<int> HundredSeeds() => new(Enumerable.Range(1, 100));
+
+    /// <summary>
+    /// Euro 2028 qualifying as UEFA seeded it (the 2026-27 Nations League's interim ranking), with
+    /// Russia added at the bottom of League D: pots of twelve and a fifth of seven, so seven groups
+    /// of five and five of four. Every group takes one team of each pot, the fifth pot only the
+    /// groups of five; the 24 with Nations League matches in March go in a group of four or one
+    /// to a group of five, and none of them plays on the two March match days.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(HundredSeeds))]
+    public void Euro_qualifying_is_drawn_from_its_pots_and_keeps_March_free_for_the_Nations_League(int seed)
     {
-        // Euro qualifying with Russia back: 55 teams in 12 groups, seven of five and five of four,
-        // and the eight Nations League quarter-finalists in the groups of four
-        var rng = new Random(5);
-        var pool = Enumerable.Range(1, 55).Select(i => (long)i).ToList();
-        var small = pool.Take(8).ToHashSet();
+        string[] ranked =
+        [
+            "ENG", "POR", "FRA", "GER", "ESP", "BEL", "NED", "NOR", "GRE", "ITA", "DEN", "CRO",
+            "WAL", "SRB", "TUR", "CZE", "SUI", "SWE", "AUT", "NIR", "SVN", "BIH", "HUN", "IRL",
+            "UKR", "SCO", "KVX", "POL", "ISR", "ROU", "GEO", "MKD", "MNE", "ALB", "ISL", "SVK",
+            "EST", "BLR", "FRO", "CYP", "FIN", "MDA", "ARM", "BUL", "KAZ", "LUX", "LVA", "SMR",
+            "MLT", "AZE", "LTU", "AND", "GIB", "LIE", "RUS",
+        ];
+        string[] march =
+        [
+            "FRA", "ESP", "ENG", "NOR", "POR", "NED", "GER", "BEL",                         // quarter-finals
+            "DEN", "CRO", "WAL", "SRB", "SVN", "BIH", "HUN", "IRL",                         // A/B play-offs
+            "ISR", "ROU", "GEO", "MKD", "EST", "BLR", "FRO", "CYP",                         // B/C play-offs
+        ];
+        var pool = Enumerable.Range(1, ranked.Length).Select(i => (long)i).ToList();
+        long Team(string code) => Array.IndexOf(ranked, code) + 1;
+        int Pot(long team) => (int)(team - 1) / 12;
+        var busy = march.Select(Team).ToList();
         var stage = new StageDef { Id = "gs", Kind = "groups", Groups = 12, Meetings = 2 };
         var dates = Enumerable.Range(0, 10).Select(i => new DateOnly(2027, 3, 1).AddDays(i * 30)).ToList();
-        var matches = CareerGame.GroupDraw(pool, stage, dates, rng, small);
+        var matches = CareerGame.GroupDraw(pool, stage, dates, new Random(seed), busy);
 
         var groups = matches.SelectMany(m => new[] { (m.Group, Team: m.Home), (m.Group, Team: m.Away) }).Distinct()
             .GroupBy(x => x.Group).ToDictionary(g => g.Key, g => g.Select(x => x.Team).ToList());
         Assert.Equal(12, groups.Count);
+        Assert.All(pool, t => Assert.Single(groups.Values, g => g.Contains(t)));
         Assert.Equal(7, groups.Values.Count(g => g.Count == 5));
         Assert.Equal(5, groups.Values.Count(g => g.Count == 4));
-        Assert.All(small, t => Assert.Equal(4, groups.Values.Single(g => g.Contains(t)).Count));
-        // a group of four plays its six rounds on the last six days, leaving the first four free
-        foreach (var g in groups.Where(g => g.Value.Count == 4))
-            Assert.All(matches.Where(m => m.Group == g.Key), m => Assert.True(m.Date >= dates[4], $"{m.Date} is before {dates[4]}"));
-        Assert.All(pool, t => Assert.Single(groups.Values, g => g.Contains(t)));
+        foreach (var g in groups.Values)
+        {
+            // one of each pot; the fifth (Malta to Russia) only in the groups of five
+            Assert.Equal(Enumerable.Range(0, g.Count).ToList(), g.Select(Pot).Order().ToList());
+            if (g.Count == 5) Assert.True(g.Count(busy.Contains) <= 1, "two of the Nations League's March teams in a group of five");
+        }
+        // nobody with Nations League matches in March plays on the first two match days
+        Assert.DoesNotContain(matches, m => m.Date < dates[2] && (busy.Contains(m.Home) || busy.Contains(m.Away)));
+        foreach (var g in groups)
+        {
+            var ms = matches.Where(m => m.Group == g.Key).ToList();
+            // a group of four plays its six rounds on the last six days; a group of five every pairing twice, two a match day
+            if (g.Value.Count == 4) Assert.All(ms, m => Assert.True(m.Date >= dates[4], $"{m.Date} is before {dates[4]}"));
+            else
+            {
+                Assert.Equal(20, ms.Count);
+                Assert.All(ms.GroupBy(m => m.Date), d => Assert.Equal(2, d.Count()));
+            }
+        }
     }
 
     [Theory]

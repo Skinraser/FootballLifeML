@@ -77,10 +77,21 @@ export class StageEditor {
     this.edit(s => { if (s.smallGroups) s.smallGroups.yearsBefore = years; });
   }
 
-  protected setSmall(key: 'competition' | 'stage', value: string) {
+  /** The smaller groups' stages, as typed: comma-separated, older files' single stage included. */
+  protected smallStagesText(): string {
+    const small = this.stage().smallGroups;
+    return small ? [...(small.stages ?? []), ...(small.stage ? [small.stage] : [])].join(', ') : '';
+  }
+
+  protected setSmall(key: 'competition' | 'stages', value: string) {
     this.edit(s => {
-      const next = { competition: s.smallGroups?.competition ?? '', stage: s.smallGroups?.stage ?? '', yearsBefore: s.smallGroups?.yearsBefore ?? null, [key]: value.trim() };
-      s.smallGroups = next.competition || next.stage ? next : null;
+      const stages = key === 'stages'
+        ? value.split(',').map(x => x.trim()).filter(x => x.length > 0)
+        : [...(s.smallGroups?.stages ?? []), ...(s.smallGroups?.stage ? [s.smallGroups.stage] : [])];
+      const competition = key === 'competition' ? value.trim() : s.smallGroups?.competition ?? '';
+      s.smallGroups = competition || stages.length > 0
+        ? { competition, stages, yearsBefore: s.smallGroups?.yearsBefore ?? null }
+        : null;
     });
   }
 

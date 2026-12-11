@@ -109,14 +109,18 @@
         <div class="flow">
           <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Teams of competition</mat-label>
             <input matInput [ngModel]="s.smallGroups?.competition ?? ''" (ngModelChange)="setSmall('competition', $event)" placeholder="none" /></mat-form-field>
-          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Stage</mat-label>
-            <input matInput [ngModel]="s.smallGroups?.stage ?? ''" (ngModelChange)="setSmall('stage', $event)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Stages</mat-label>
+            <input matInput [ngModel]="smallStagesText()" (ngModelChange)="setSmall('stages', $event)" placeholder="unl-sf, unl-po-ab" /></mat-form-field>
           @if (s.smallGroups) {
             <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Years before</mat-label>
               <input matInput type="number" min="0" [ngModel]="s.smallGroups.yearsBefore ?? null" (ngModelChange)="setSmallYears(num($event, 0, true))" placeholder="by the files" /></mat-form-field>
           }
         </div>
-        <p class="muted described">When the groups aren't all one size, the teams in that stage of another competition of this body go in the smaller ones, which play only the last match days (Euro qualifying's four-team groups and the Nations League quarter-finalists).</p>
+        <p class="muted described">When the groups aren't all one size, the teams in those stages of another competition of this body go in the smaller ones, which play only the last match days, or one to a bigger group, which rests it on its first two (Euro qualifying and every country with Nations League matches in March). The draw gives every group one team of each pot.</p>
+        <h3>Pots</h3>
+        <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>Seeded from competition</mat-label>
+          <input matInput [ngModel]="s.seedFrom ?? ''" (ngModelChange)="set(s, 'seedFrom', $event.trim() || null)" placeholder="the national-team ranking" /></mat-form-field>
+        <p class="muted described">A competition of this body played in leagues (the Nations League): the pots follow its overall ranking — league, then group position, points, goal difference, goals — in the edition that goes with this one.</p>
       }
 
       @if (isTable()) {

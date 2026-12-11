@@ -14,7 +14,8 @@ public sealed partial class CareerGame
 {
     static readonly string PositionColumns = string.Join(", ", Schemas.Positions.Select(p => "p." + Schemas.PositionColumn(p)));
     static readonly string AbilityColumns = string.Join(", ", Schemas.Abilities.Select(a => "p." + Schemas.ColumnOf(a)));
-    const int BenchSize = 9;
+    /// <summary>The substitutes named for a match: twelve, as FL26 expects.</summary>
+    internal const int BenchSize = 12;
 
     static readonly string[][] InjuryNames =
     [

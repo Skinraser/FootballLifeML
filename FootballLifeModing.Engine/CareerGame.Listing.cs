@@ -211,10 +211,20 @@ public sealed partial class CareerGame
     const double WorldListedBidChance = ListedBidChance;
 
     /// <summary>
-    /// A Monday of a window: for each listed man there is a chance a club that wants a player of his
-    /// kind comes in — one whose eleven puts him in its band (a younger man further below it), that
-    /// has the fee and the wage room, and that did not sell him itself lately without a reason to want
-    /// him back. It pays what is asked: the price is the club's answer already.
+    /// A Monday of a window: for each listed man there is a chance a club that wants him comes in —
+    /// one whose eleven puts him in its band (a younger man further below it), that has a place for
+    /// him (<see cref="Bidder.Wants"/>), the fee and the wage room, that has not already signed off
+    /// another club's list this week, and that did not sell him itself lately without a reason to
+    /// want him back. Most such clubs are found in his own country and some abroad, more of them
+    /// the better he is (<see cref="AbroadShare"/>), clubs of his own part of the world before
+    /// others. It pays what is asked: the price is the club's answer already.
+    ///
+    /// It used to take the first twelve clubs below his level that had the money, strongest first,
+    /// anywhere in the world, and ask nothing of their squads. Strengths run in fractions and levels
+    /// in whole numbers, so a club whose eleven stood just under a level and three was the first
+    /// suitor of every man of that level on every list in the world: in one January SC Poltava, at
+    /// 71.9, signed forty-seven men of 69 from four continents until their budget ran out, Carpi a
+    /// hundred and forty-five, and the next window each listed most of them again.
     /// </summary>
     void BidsForWorldListed(DateOnly d)
     {
@@ -228,80 +238,189 @@ public sealed partial class CareerGame
               AND l.player_id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
             """).Where(x => !settling.Contains(x.Player)).ToList();
         if (listed.Count == 0) return;
-        // every club that could buy, read once for the week and kept strongest first, so each listed
-        // man's suitors are a slice of it rather than a query of their own: eighteen thousand men are
-        // on the world's lists in a season, and asking the database for each took longer than the
-        // whole of the rest of a window
-        var clubs = _conn.Rows<(long Club, double Strength, long Room, long Budget)>("""
-                SELECT s.club_id, s.strength, k.wage_budget - k.wage_bill, k.transfer_budget FROM career_strength s
-                JOIN career_club k ON k.club_id = s.club_id JOIN club c ON c.id = s.club_id
-                WHERE c.kind = 0 AND c.parent_club_id IS NULL AND c.competition_id IS NOT NULL AND s.club_id <> @yours
-                """, new { yours })
-            // a club with no wage room can pay nobody, and is no suitor (ClubFinance.WageBudget)
-            .Where(x => x.Room > 0)
-            .Select(x => new Suitor(x.Club, x.Strength, x.Room, x.Budget)).OrderByDescending(x => x.Strength).ToList();
-        if (clubs.Count == 0) return;
+        var bidders = Bidders(yours);
+        if (bidders.Count == 0) return;
+        // every club that could buy, strongest first, and the same split by country, so each listed
+        // man's suitors are a slice of a list rather than a query of their own: eighteen thousand
+        // men are on the world's lists in a season
+        var world = bidders.Values.OrderByDescending(b => b.Strength).ToList();
+        var strengths = world.Select(b => b.Strength).ToArray();
+        ReadConfederations();
+        var byNation = world.Where(b => b.Nation != null).GroupBy(b => b.Nation!.Value).ToDictionary(g => g.Key, g => g.ToList());
+        var nationOf = _conn.Rows<(long Club, long? Nation)>("""
+            SELECT c.id, co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id
+            WHERE c.id IN (SELECT club_id FROM career_world_listed)
+            """).ToDictionary(x => x.Club, x => x.Nation);
+        // the strength from which a club is one of the world's best, always in the band of a man
+        // better than every side there is
+        var stars = world[Math.Min(StarBuyers, world.Count) - 1].Strength;
         foreach (var x in listed)
         {
             var rng = Seeded.Rng(c.Seed, 27, x.Player * 100_000 + d.DayNumber);
             if (rng.NextDouble() >= WorldListedBidChance) continue;
             var age = Domain.Model.PlayerItem.AgeAt(x.Birth, d);
+            var level = (int)x.Level;
+            var position = (int)x.Position;
             var below = 3 + SquadAges.Allowance(age);
-            var value = Economy.Value((int)x.Level, age);
-            string StatusAt(Suitor s) => x.Level >= s.Strength ? SquadStatus.Regular : age <= 20 ? SquadStatus.Youth : SquadStatus.Rotation;
-            // the clubs whose eleven puts him in their band — a younger man further below it — with the
-            // fee and the room for what he would be paid there. A man better than every side in the
-            // world is in the band of the best of them: being better than all of them does not leave
-            // him without a buyer
-            var lowest = Math.Min(x.Level - 5, clubs[Math.Min(StarBuyers, clubs.Count) - 1].Strength);
-            var suitors = new List<Suitor>();
-            for (var i = FirstAtOrBelow(clubs, x.Level + below); i < clubs.Count && clubs[i].Strength >= lowest && suitors.Count < Suitors; i++)
-                if (clubs[i].Club != x.Club && clubs[i].Budget >= x.Asking
-                    && WageOffered(x.Player, (int)x.Level, value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0, clubs[i].Club, d) <= clubs[i].Room)
-                    suitors.Add(clubs[i]);
-            if (suitors.Count == 0) continue;
-            var buyer = suitors[rng.Next(suitors.Count)];
+            var lowest = Math.Min(level - 5, stars);
+            var value = Economy.Value(level, age);
+            var homeNation = nationOf.GetValueOrDefault(x.Club);
+            string StatusAt(Bidder s) => level >= s.Strength ? SquadStatus.Regular : age <= 20 ? SquadStatus.Youth : SquadStatus.Rotation;
+            // a club comes for him if his level is in its band, it has the fee, a place for him and
+            // the wage he would earn there, and has not signed off a list yet this week. The squads
+            // and strengths move as clubs sign, so each is read off the club as it is now
+            long wage = 0;
+            bool Takes(Bidder b)
+            {
+                if (b.Club == x.Club || b.Signed || b.Budget < x.Asking || b.Room <= 0
+                    || b.Strength > level + below || b.Strength < lowest || !b.Wants(position, level)) return false;
+                wage = WageOffered(x.Player, level, value, StatusAt(b), x.Wage, b.Room, age, 0, b.Club, d);
+                return wage <= b.Room;
+            }
+            // most of what a club signs it finds at home; some of it abroad, more the better he is
+            // (AbroadShare). Whichever it is, the other is where he goes if nobody there wants him
+            Bidder? FromHome() => homeNation is { } n && byNation.TryGetValue(n, out var home)
+                ? home.OrderBy(_ => rng.Next()).FirstOrDefault(Takes) : null;
+            Bidder? FromAbroad()
+            {
+                // the clubs of the world whose strength puts him in their band, out of the list
+                // sorted this morning; a few of them, picked at random, are asked
+                int from = FirstAtOrBelow(strengths, level + below + StrengthDrift), to = FirstAtOrBelow(strengths, lowest - StrengthDrift - 0.001);
+                if (to <= from) return null;
+                var homeConf = homeNation is { } hn ? _confederationOf.GetValueOrDefault(hn) : 0;
+                for (var tries = 0; tries < AbroadAsked; tries++)
+                {
+                    var b = world[from + rng.Next(to - from)];
+                    if (b.Nation == homeNation) continue;
+                    // a club looks further for a man from its own part of the world (FarAwayChance)
+                    if (b.Nation is { } bn && _confederationOf.GetValueOrDefault(bn) != homeConf && rng.NextDouble() >= FarAwayChance) continue;
+                    if (Takes(b)) return b;
+                }
+                return null;
+            }
+            var buyer = rng.NextDouble() < AbroadShare(level) ? FromAbroad() ?? FromHome() : FromHome() ?? FromAbroad();
+            if (buyer == null) continue;
             var status = StatusAt(buyer);
-            // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
-            var wage = WageOffered(x.Player, (int)x.Level, value, status, x.Wage, buyer.Room, age, 0, buyer.Club, d);
-            if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club, buyer.Club).Goes) continue;
+            // whether he will come for it at all (CareerGame.Wishes)
+            if (!Goes(x.Player, level, age, buyer.Strength, wage, x.Club, buyer.Club).Goes) continue;
             // a club that sold him itself lately wants a reason to have him back (BuyBackReason)
             var sold = _conn.Rows<(long Id, long? Level)>("""
                 SELECT id, level FROM transfer WHERE from_club_id = @buyer AND player_id = @player AND date >= @since
                 ORDER BY date DESC LIMIT 1
                 """, new { buyer = buyer.Club, player = x.Player, since = Iso(d.AddYears(-BuyBackYears)) }).FirstOrDefault();
-            if (sold.Id > 0 && !BuyBackReason(sold.Level, (int)x.Level, free: false, wantedForLine: false)) continue;
+            if (sold.Id > 0 && !BuyBackReason(sold.Level, level, free: false, wantedForLine: false)) continue;
             Move(x.Player, x.Club, buyer.Club, x.Asking, wage, Contracts.Years(age, rng), status, Contracts.ReleaseClause(value, rng), d);
             settling.Add(x.Player);
-            // the money it has spent is not there for the next man it looks at this week
+            // the money it has spent is not there for the next man, and he is in its squad now
             buyer.Budget -= x.Asking;
             buyer.Room -= wage;
+            buyer.Add(position, level);
+            if (bidders.TryGetValue(x.Club, out var seller)) seller.Remove(position, level);
         }
     }
 
     /// <summary>How many of the world's strongest sides are always in the band of a man better than all of them.</summary>
     const int StarBuyers = 10;
 
-    /// <summary>A club that could buy a listed man this week, with what it has left to spend.</summary>
-    sealed class Suitor(long club, double strength, long room, long budget)
-    {
-        public long Club { get; } = club;
-        public double Strength { get; } = strength;
-        public long Room { get; set; } = room;
-        public long Budget { get; set; } = budget;
-    }
+    /// <summary>How many clubs abroad are asked about a listed man before he is left to his own country's.</summary>
+    const int AbroadAsked = 40;
 
-    /// <summary>The first of a list of clubs, strongest first, whose strength is at or below the bound.</summary>
-    static int FirstAtOrBelow(List<Suitor> clubs, double bound)
+    /// <summary>How far a club's strength may have moved since the morning's list was sorted: its band is tested again on the club itself.</summary>
+    const double StrengthDrift = 1.0;
+
+    /// <summary>The first of a list of strengths, strongest first, at or below the bound.</summary>
+    static int FirstAtOrBelow(double[] strengths, double bound)
     {
-        int low = 0, high = clubs.Count;
+        int low = 0, high = strengths.Length;
         while (low < high)
         {
             var mid = (low + high) / 2;
-            if (clubs[mid].Strength > bound) low = mid + 1;
+            if (strengths[mid] > bound) low = mid + 1;
             else high = mid;
         }
         return low;
+    }
+
+    /// <summary>
+    /// Every club but yours that could come in for a listed man this week: its senior squad as the
+    /// market reads it (position and level), the shape it plays, and what it has to spend. A club
+    /// with no wage room can pay nobody, and is no suitor (ClubFinance.WageBudget).
+    /// </summary>
+    Dictionary<long, Bidder> Bidders(long yours)
+    {
+        var money = _conn.Rows<(long Club, long? Nation, long Room, long Budget)>("""
+            SELECT k.club_id, co.nation_id, k.wage_budget - k.wage_bill, k.transfer_budget FROM career_club k
+            JOIN club c ON c.id = k.club_id JOIN competition co ON co.id = c.competition_id
+            WHERE c.kind = 0 AND c.parent_club_id IS NULL AND k.club_id <> @yours
+            """, new { yours }).ToDictionary(x => x.Club);
+        var squads = _conn.Rows<(long Club, long Position, long Level)>("""
+            SELECT p.club_id, p.registered_position, p.level FROM player p
+            LEFT JOIN player_growth g ON g.player_id = p.id
+            WHERE p.club_id IS NOT NULL AND p.youth = 0 AND coalesce(g.retired, 0) = 0
+              AND p.id NOT IN (SELECT player_id FROM loan)
+            """).GroupBy(x => x.Club).ToDictionary(g => g.Key, g => g.Select(x => ((int)x.Position, (int)x.Level)).ToList());
+        return money.Values
+            .Where(m => squads.ContainsKey(m.Club))
+            .ToDictionary(m => m.Club, m => new Bidder(m.Club, m.Nation, m.Room, m.Budget, squads[m.Club],
+                Formations.ByName(ShapeOf(m.Club))));
+    }
+
+    /// <summary>A club that could buy a listed man this week, with its squad and what it has left to spend.</summary>
+    internal sealed class Bidder(long club, long? nation, long room, long budget, List<(int Position, int Level)> squad, Formation shape)
+    {
+        public long Club { get; } = club;
+        public long? Nation { get; } = nation;
+        public long Room { get; set; } = room;
+        public long Budget { get; set; } = budget;
+        /// <summary>Whether it has signed a man off another club's list this week: one a week, as a club in the market makes one signing a day it trades.</summary>
+        public bool Signed { get; private set; }
+
+        readonly List<(int Position, int Level)> _squad = squad;
+        double? _strength;
+
+        /// <summary>The level of its best eleven, which is what the market weighs clubs by.</summary>
+        public double Strength => _strength ??= LineCover.Eleven(_squad.Select(p => p.Level));
+
+        public void Add(int position, int level)
+        {
+            _squad.Add((position, level));
+            _strength = null;
+            Signed = true;
+        }
+
+        public void Remove(int position, int level)
+        {
+            var i = _squad.FindIndex(p => p.Position == position && p.Level == level);
+            if (i < 0) return;
+            _squad.RemoveAt(i);
+            _strength = null;
+        }
+
+        /// <summary>
+        /// Whether it has a place for him (<see cref="ListedPlace"/>): what its own squad plan would
+        /// make of him once he came, so that a man bought off one list is not on its own at the next.
+        /// </summary>
+        public bool Wants(int position, int level) => ListedPlace(_squad, shape, position, level);
+    }
+
+    /// <summary>
+    /// Whether a club has a place for a man it could buy off another club's list. A first team as big
+    /// as a squad needs (<see cref="WorldFullSquad"/> within <see cref="FirstTeamBelow"/> of its
+    /// eleven) takes only a man who would start (<see cref="LineCover.WouldStart"/>); any other takes
+    /// one who would start or be the cover behind a starter — among the best two of his line for
+    /// every place the shape puts there, the best three of its keepers — which is how its own squad
+    /// plan reads a squad (Sim/SquadPlan.cs). A line the shape does not play has no place for anyone.
+    /// </summary>
+    internal static bool ListedPlace(IReadOnlyCollection<(int Position, int Level)> squad, Formation shape, int position, int level)
+    {
+        var line = LineCover.Of(position);
+        if (!LineCover.Wanted(shape).TryGetValue(line, out var wanted)) return false;
+        var eleven = LineCover.Eleven(squad.Select(p => p.Level));
+        if (squad.Count(p => p.Level >= eleven - FirstTeamBelow) >= WorldFullSquad)
+            return LineCover.WouldStart(squad, shape, position, level);
+        var deep = line == LineCover.Keeper ? 3 : 2 * wanted;
+        var behind = squad.Where(p => LineCover.Of(p.Position) == line).Select(p => p.Level).OrderDescending().Take(deep).ToList();
+        return behind.Count < deep || level > behind[^1];
     }
 
     // ---- nobody came ----

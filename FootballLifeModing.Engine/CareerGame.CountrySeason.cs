@@ -1,3 +1,4 @@
+using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Structures;
 
 namespace FootballLifeModing.Engine;
@@ -13,8 +14,9 @@ public sealed partial class CareerGame
 {
     /// <param name="Rows">As <see cref="SeasonOutcome(long, int?)"/> writes them, for this division alone.</param>
     /// <param name="Up">How many clubs go up out of it, and <paramref name="Down"/> how many go down.</param>
+    /// <param name="Clubs">How many clubs it has, for the country's pyramid.</param>
     public sealed record CountryDivision(long CompetitionId, string LeagueId, string Name, int Level, bool Finished,
-                                         int Up, int Down, IReadOnlyList<SeasonOutcomeRow> Rows);
+                                         int Up, int Down, IReadOnlyList<SeasonOutcomeRow> Rows, int Clubs = 0);
 
     /// <param name="Seasons">Every season the career has, newest first, so the screen can look back.</param>
     /// <param name="Seasons">Every season the career has, newest first, with the name this country gives each.</param>
@@ -40,16 +42,21 @@ public sealed partial class CareerGame
             .OrderBy(l => l.League.Level)
             .ThenBy(l => l.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        // the world's moves once, not once per division: every division of the country reads the
-        // same list, and working it out again for each is the same work over and over
-        var moves = leagues.Count == 0 ? [] : Moves(season);
+        // the country's moves once, not once per division: every division of the country reads the
+        // same list. This country's only — the world's took most of the screen's time
+        var moves = leagues.Count == 0 ? [] : Moves(season, country);
+        // the pyramid counts each division's clubs: this country's leagues only, not the world's
+        var ids = leagues.Select(l => l.CompetitionId).ToList();
+        var clubs = ids.Count == 0 ? [] : _conn.Rows<(long Competition, long Clubs)>(
+                "SELECT competition_id, count(*) FROM club WHERE competition_id IN @ids GROUP BY competition_id", new { ids })
+            .ToDictionary(x => x.Competition, x => (int)x.Clubs);
         var divisions = leagues.Select(l =>
         {
             var outcome = SeasonOutcome(l.CompetitionId, season, moves);
             return new CountryDivision(l.CompetitionId, l.League.Id, l.Name, l.League.Level, outcome.Finished,
                 outcome.Rows.Count(r => r.Kind == OutcomeKinds.Promotion),
                 outcome.Rows.Count(r => r.Kind == OutcomeKinds.Relegation),
-                outcome.Rows);
+                outcome.Rows, clubs.GetValueOrDefault(l.CompetitionId));
         }).ToList();
         var first = leagues.FirstOrDefault();
         // a country names its own seasons: Norway plays 2026, England 2026/27 (WorldCalendar)

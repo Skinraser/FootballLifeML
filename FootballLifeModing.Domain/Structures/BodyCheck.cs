@@ -253,14 +253,25 @@ public static class BodyCheck
             foreach (var dup in s.FirstGroups.SelectMany(x => x).GroupBy(x => x, StringComparer.OrdinalIgnoreCase).Where(x => x.Count() > 1))
                 Add($"{dup.Key} is in two of its first edition's groups");
         }
+        if (s.SeedFrom is { Length: > 0 } seedFrom)
+        {
+            if (s.Kind != "groups") Add("only groups are seeded from another competition");
+            if (b.Competitions.FirstOrDefault(o => o.Id == seedFrom) is not { } seeds)
+                Add($"its pots come from '{seedFrom}', which isn't a competition of {b.Name}");
+            else if (!seeds.Tiers) Add($"its pots come from {seeds.Name}, which isn't played in leagues");
+        }
         if (s.SmallGroups is { } small)
         {
             if (s.Kind != "groups") Add("only groups have smaller groups");
             if (small.YearsBefore is < 0) Add("its smaller groups' years before can't be negative");
             if (b.Competitions.FirstOrDefault(o => o.Id == small.Competition) is not { } other)
                 Add($"its smaller groups take the teams of '{small.Competition}', which isn't a competition of {b.Name}");
-            else if (other.Stages.All(o => o.Id != small.Stage))
-                Add($"its smaller groups take the teams of '{small.Stage}', which isn't a stage of {other.Name}");
+            else
+            {
+                if (!small.AllStages().Any()) Add("its smaller groups name no stage");
+                foreach (var st in small.AllStages().Where(st => other.Stages.All(o => o.Id != st)))
+                    Add($"its smaller groups take the teams of '{st}', which isn't a stage of {other.Name}");
+            }
         }
 
         if (knockout)

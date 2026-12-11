@@ -213,6 +213,17 @@ Euro qualifying is the first competition with **uneven groups** — 54 countries
 six of five and six of four, which is what UEFA really does, so the checker no longer insists a
 national-team group stage divides evenly.
 
+**The draw** (`seed_from` and `small_groups` in `euro-q.json`): the pots come from the 2026-27
+Nations League's interim ranking — league by league, then group position, points, goal difference
+and goals, from the league phase alone (`TierRanking`) — so pots of twelve, and with Russia, ranked
+inside League D, a fifth pot of seven: seven groups of five and five of four. Each group takes one
+team of every pot, the fifth only the groups of five (`PotDraw`, which steps back when a choice leaves
+the rest no way through). The 24 countries with **Nations League matches in March 2027** — eight
+quarter-finalists and the sixteen of the A/B and B/C play-offs — go in a four-team group, which plays
+only the last six match days, or one to a group of five, whose two rounds without it are put on the
+March match days: nobody plays both competitions in that window. UEFA's other conditions (hosts and
+Northern Ireland apart, prohibited pairs, winter venues, travel) are left out on purpose (2026-12-11).
+
 The Copa América brought the one new mechanism: a tournament that **invites another
 confederation's countries**. An entry row naming a confederation rather than a country takes that
 many of its best, which is how the six CONCACAF guests get in.

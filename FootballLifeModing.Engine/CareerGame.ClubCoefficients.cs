@@ -14,7 +14,8 @@ namespace FootballLifeModing.Engine;
 //   coefficient counts (a league-phase place, a round from the round of 16 on), at least
 //   uel_minimum / uecl_minimum for a club in that competition's league phase, and for a club whose
 //   season ended in the Conference League's qualifying, uecl_out_q1 … uecl_out_po. A club never has
-//   less than association_floor (20%) of its association's coefficient.
+//   less than association_floor (20%) of its association's coefficient. Only a club with points of
+//   its own in a season the ranking counts is ranked at all.
 //
 //   CAF (caf_club): the points for the furthest each club got, as its association ranking counts.
 //
@@ -29,7 +30,7 @@ public sealed partial class CareerGame
     /// <param name="Floored">The total is its association's share, not its own points.</param>
     /// <param name="Moved">Places gained (+) or lost since the file's ranking.</param>
     public sealed record ClubRankRow(int Rank, long? ClubId, string Club, string Code, string Nation, long NationId,
-                                     IReadOnlyList<double> Values, double Total, bool Floored, int Moved, bool Yours);
+                                     IReadOnlyList<double?> Values, double Total, bool Floored, int Moved, bool Yours);
 
     /// <param name="Live">Counted from the career's matches; otherwise the file's table as published.</param>
     public sealed record ClubRankingView(string BodyId, string BodyName, string RankingId, string Name, bool Live,
@@ -60,7 +61,7 @@ public sealed partial class CareerGame
                     var n = nations.TryGetValue(r.Row.Code, out var x) ? x : (r.Row.Code, 0L);
                     var moved = was.TryGetValue(Key(r.Row.Code, r.Row.Name), out var before) ? before - r.Rank : 0;
                     return new ClubRankRow(r.Rank, club, name, r.Row.Code, n.Item1, n.Item2,
-                        r.Row.Values.Select(v => v ?? 0).ToList(), r.Total, r.Floored, moved, club != null && club == mine);
+                        r.Row.Values.ToList(), r.Total, r.Floored, moved, club != null && club == mine);
                 }).ToList()));
         }
         return views;
@@ -72,7 +73,8 @@ public sealed partial class CareerGame
     (List<string> Columns, Dictionary<RankingRow, long?> Clubs, List<RankedRow> Ranked) PublishedClubs(BodyStructure body, RankingDef def)
     {
         var clubs = def.Table.ToDictionary(r => r, r => r.Name is { } n ? RankedClub(n, r.Code) : null, ReferenceEqualityComparer.Instance as IEqualityComparer<RankingRow>);
-        return (def.Columns.Select(c => c.Label).ToList(), clubs, RankingTable.Ranked(body, def));
+        // a club with nothing to its name is left off, as in the career's own rankings; it ranks last anyway
+        return (def.Columns.Select(c => c.Label).ToList(), clubs, RankingTable.Ranked(body, def).Where(r => r.Total > 0).ToList());
     }
 
     /// <summary>
@@ -90,44 +92,51 @@ public sealed partial class CareerGame
         var nations = ClubNations();
         var labels = def.Columns.Select(c => c.Label).ToList();
         // the file's rows, each with its club where the database has it; a club the file does not
-        // list joins with nothing for the seasons before the career
-        var byClub = new Dictionary<long, (RankingRow Row, List<double> Values)>();
-        var rows = new List<(long? Club, RankingRow Row, List<double> Values)>();
+        // list joins with nothing for the seasons before the career. A season is null where the
+        // club did not play in the body's competitions at all, which is not the same as playing
+        // and scoring nothing: only a club that played in one of the seasons counted is ranked.
+        var byClub = new Dictionary<long, (RankingRow Row, List<double?> Values)>();
+        var rows = new List<(long? Club, RankingRow Row, List<double?> Values)>();
         foreach (var row in def.Table)
         {
             var club = row.Name is { } n ? RankedClub(n, row.Code) : null;
-            var values = def.Columns.Select((_, i) => i < row.Values.Count ? row.Values[i] ?? 0 : 0).ToList();
+            var values = def.Columns.Select((_, i) => i < row.Values.Count ? row.Values[i] : null).ToList();
             if (club is { } id && byClub.ContainsKey(id)) continue;
             var entry = (club, new RankingRow { Code = row.Code, Name = row.Name }, values);
             rows.Add(entry);
             if (club is { } c) byClub[c] = (entry.Item2, values);
         }
-        var played = PlayedEditions(body).Where(e => before == null || e < before).ToList();
+        var ids = body.Competitions.Where(c => c.Kind == "club").Select(c => c.Id).ToList();
+        var played = editions.Where(e => before == null || e < before).ToList();
         foreach (var edition in played)
         {
             var season = def.Method == "caf_club" ? ClubRoundsReached(body, def, edition, null) : UefaClubSeason(body, def, edition);
+            // everybody who entered played the season, whatever they scored
+            foreach (var club in _conn.Rows<long>(
+                         "SELECT DISTINCT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @ids", new { edition, ids }))
+                season.TryAdd(club, 0);
             labels.Add(EditionLabel(body, edition));
             foreach (var (club, _) in season.Where(s => !byClub.ContainsKey(s.Key) && nations.ContainsKey(s.Key)))
             {
-                var values = Enumerable.Repeat(0.0, labels.Count - 1).ToList();
+                var values = Enumerable.Repeat<double?>(null, labels.Count - 1).ToList();
                 var row = new RankingRow { Code = nations[club], Name = ClubName(club) };
                 rows.Add((club, row, values));
                 byClub[club] = (row, values);
             }
             foreach (var (_, row, values) in rows)
-                values.Add(0);
+                values.Add(null);
             foreach (var (club, points) in season)
                 if (byClub.TryGetValue(club, out var r)) r.Values[^1] = Cut(points, def);
         }
         var keep = def.Seasons is { } s && s > 0 ? s : labels.Count;
         var drop = Math.Max(0, labels.Count - keep);
         foreach (var (_, row, values) in rows)
-            row.Values = values.Skip(drop).Select(v => (double?)v).ToList();
+            row.Values = values.Skip(drop).ToList();
         var columns = labels.Skip(drop).ToList();
-        var liveDef = LiveDef(def, columns, rows.Select(r => r.Row).ToList());
-        // a club whose seasons all fell out and that has no floor is no longer ranked
-        var ranked = RankingTable.Ranked(liveDef, ClubFloor(body, def, before))
-            .Where(r => r.Total > 0).ToList();
+        // a club with no points of its own in the window — no season played, or seasons played
+        // without scoring — is not ranked, floor or not
+        var liveDef = LiveDef(def, columns, rows.Where(r => r.Row.Values.Any(v => v > 0)).Select(r => r.Row).ToList());
+        var ranked = RankingTable.Ranked(liveDef, ClubFloor(body, def, before));
         var clubs = rows.ToDictionary(r => r.Row, r => r.Club, ReferenceEqualityComparer.Instance as IEqualityComparer<RankingRow>);
         return _liveClubs[key] = (columns, clubs, ranked);
     }

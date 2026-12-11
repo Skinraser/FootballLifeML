@@ -40,12 +40,12 @@ edition in it and moves on with the one after.
 | | 2026-27 (the file's format) | from 2028-29 (`next`) |
 |---|---|---|
 | Leagues | A, B, C of 16 (4 groups of 4); D of 7 (4 + 3) | A and B of 18, C of 19 (3 groups: 6, 6, 6; C 7, 6, 6) |
-| Group matches | double round robin | each team plays the other of its pot home and away and the other four once (`pot_rivals`); League C's seven play everybody once on seven match days, starting a window earlier |
+| Group matches | double round robin | each team plays the other of its pot home and away and the other four once (`pot_rivals`); League C's seven play everybody once on seven match days, five of them in the September–October window |
 | To the quarter-finals | A's winners and runners-up | A's winners, runners-up and two best third-placed |
 | Down | A's two worst fourth-placed | sixth in A and B |
 | Up | B's and C's winners, all of D | winners of B and C |
 | Play-offs (two legs) | A's two worst thirds and two best fourths v B's runners-up; B's fourths v C's runners-up | A's 4th and 5th v B's 2nd and 3rd; B's 4th and 5th v C's 2nd and 3rd (six ties each) |
-| Dates | Sept–Nov 2026; March 2027; June 2027 | Sept–Nov 2028 (C's group of seven from 7 Sept); 22–25 March 2029; 6–10 June 2029 |
+| Dates | Sept–Nov 2026; March 2027; June 2027 (third place on the day of the final) | 18 Sept–3 Oct and 13–21 Nov 2028 (FIFA windows; C's group of seven from 18 Sept, the others from 21 Sept); 19–27 March 2029; semi-finals, third place and final 4–12 June 2029 |
 
 2026-27 uses UEFA's transitional rules, so its promotions and relegations already leave 18, 18 and
 19 (19 because the world has Russia, which UEFA's 55 includes). Sources: FIGC, 20 May 2026; the

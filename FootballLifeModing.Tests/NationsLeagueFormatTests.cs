@@ -9,7 +9,7 @@ namespace FootballLifeModing.Tests;
 /// <summary>
 /// The real Nations League file, both its formats (docs/structures-next-format.md): 2026-27 is
 /// played in four leagues, and its promotions and relegations fill 2028-29's three — 18, 18 and,
-/// with Russia, 19 in League C, whose group of seven starts a window earlier.
+/// with Russia, 19 in League C, whose group of seven starts on the September window's first day, before the groups of six.
 /// </summary>
 public class NationsLeagueFormatTests
 {
@@ -87,6 +87,48 @@ public class NationsLeagueFormatTests
         w.Game = new CareerGame(w.Db, w.Structures);
     }
 
+    /// <summary>
+    /// The 24 countries with Nations League matches in March 2027 — quarter-finals and both
+    /// play-offs — go in Euro qualifying's four-team groups, or (55 with Russia: five such groups)
+    /// sit out a group of five's March match days: none of them plays both in that window.
+    /// </summary>
+    [Fact]
+    public void Nobody_plays_the_Nations_League_and_Euro_qualifying_in_March()
+    {
+        var w = NewWorld(withNext: true, "euro-q", "euro-po", "euro");
+        using var tmp = w.Tmp;
+        using var db = w.Db;
+        w.PlayUntil(new DateOnly(2027, 4, 5));
+
+        var march = db.Connection.Query<(string Competition, long Home, long Away)>("""
+            SELECT competition, home_club_id, away_club_id FROM career_cont_match
+            WHERE competition IN ('unl', 'euro-q') AND date BETWEEN '2027-03-15' AND '2027-04-05'
+            """).ToList();
+        var nl = march.Where(m => m.Competition == "unl").SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        Assert.Equal(24, nl.Count);
+        var euro = march.Where(m => m.Competition == "euro-q").SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        Assert.NotEmpty(euro);
+        Assert.Empty(nl.Intersect(euro));
+
+        // seeded by the Nations League's interim ranking: Russia, in League D, in the fifth pot of
+        // seven; every group has one of the first twelve, the five-team groups one of the last seven
+        var body = w.Game.Bodies().Single(b => b.Competitions.Any(c => c.Id == "euro-q"));
+        var ranking = w.Game.TierRanking(body, body.Competitions.Single(c => c.Id == "euro-q"), "unl", 2027);
+        Assert.Equal(55, ranking.Count);
+        var russia = db.Connection.ExecuteScalar<long>(
+            "SELECT c.id FROM club c JOIN nation n ON n.id = c.nation_id WHERE n.code = 'RUS' AND c.kind = @kind",
+            new { kind = Schemas.ClubKindNation });
+        Assert.True(ranking.IndexOf(russia) >= 48, $"Russia ranked {ranking.IndexOf(russia) + 1}");
+        var groups = db.Connection.Query<(long Group, long Team)>("""
+            SELECT grp, home_club_id FROM career_cont_match WHERE competition = 'euro-q' AND edition = 2027
+            UNION SELECT grp, away_club_id FROM career_cont_match WHERE competition = 'euro-q' AND edition = 2027
+            """).GroupBy(x => x.Group).Select(g => g.Select(x => x.Team).ToList()).ToList();
+        Assert.Equal(12, groups.Count);
+        Assert.All(groups, g => Assert.Single(g, t => ranking.IndexOf(t) < 12));
+        Assert.All(groups.Where(g => g.Count == 5), g => Assert.Single(g, t => ranking.IndexOf(t) >= 48));
+        Assert.Equal(7, groups.Count(g => g.Count == 5));
+    }
+
     sealed record World(TempDir Tmp, WorldDb Db, string Structures, CompetitionDef Unl, long Club)
     {
         public CareerGame Game { get; set; } = null!;
@@ -108,7 +150,7 @@ public class NationsLeagueFormatTests
             .ToDictionary(x => x.Stage, x => (int)x.N);
     }
 
-    static World NewWorld(bool withNext)
+    static World NewWorld(bool withNext, params string[] also)
     {
         var real = BodyStore.Load(WorldCalendarTests.RepoDir("data", "structures", "confederations", "uefa"));
         var unl = real.Competitions.Single(c => c.Id == "unl");
@@ -153,7 +195,7 @@ public class NationsLeagueFormatTests
         File.WriteAllText(Path.Combine(structures, "calendar.json"), """{"windows": [], "tournaments": []}""");
         var next = unl.Next;
         if (!withNext) unl.Next = null;
-        real.Competitions = [unl];
+        real.Competitions = [unl, .. real.Competitions.Where(c => also.Contains(c.Id))];
         BodyStore.Save(Path.Combine(Directory.CreateDirectory(Path.Combine(structures, "confederations")).FullName, "uefa"), real);
 
         var game = new CareerGame(db, structures);
@@ -171,6 +213,13 @@ public class NationsLeagueFormatTests
         w.PlayUntil(new DateOnly(2028, 11, 20));
         var Leagues = w.Leagues;
         var first = Leagues(2026);
+        // the Finals' losing semi-finalists meet for third place on the day of the final
+        var third = db.Connection.Query<(string Date, long? Goals)>(
+            "SELECT date, home_goals FROM career_cont_match WHERE competition = 'unl' AND edition = 2026 AND stage = 'unl-third'").ToList();
+        Assert.Single(third);
+        Assert.NotNull(third[0].Goals);
+        Assert.Equal(db.Connection.ExecuteScalar<string>(
+            "SELECT date FROM career_cont_match WHERE competition = 'unl' AND edition = 2026 AND stage = 'unl-f'"), third[0].Date);
         Assert.Equal(7, first.GetValueOrDefault("unl-d"));
         var next = Leagues(2028);
         Assert.Equal(18, next.GetValueOrDefault("unl-a"));

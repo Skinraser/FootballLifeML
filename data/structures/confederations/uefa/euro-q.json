@@ -46,10 +46,10 @@
    ],
    "draw": "pots",
    "dates": [
-    "2027-03-25",
-    "2027-03-28",
-    "2027-06-09",
-    "2027-06-12",
+    "2027-03-26",
+    "2027-03-29",
+    "2027-06-11",
+    "2027-06-14",
     "2027-09-23",
     "2027-09-26",
     "2027-09-30",
@@ -91,8 +91,8 @@
     }
    ],
    "notes": [
-    "Twelve groups, drawn 6 December 2026 in Belfast; played March to November 2027",
-    "The eight Nations League quarter-finalists go in the four-team groups, which play only the last match days"
+    "Twelve groups, drawn 6 December 2026 in Belfast; played March to November 2027. Seeded by the 2026-27 Nations League's interim ranking (league, then group position, points, goal difference, goals): pots of twelve, and with Russia (League D) a fifth pot of seven, so seven groups of five and five of four",
+    "Each group takes one team of every pot (the fifth pot only the groups of five). The 24 countries with Nations League matches in March — quarter-finalists and both promotion/relegation play-offs — go in a four-team group, which plays only the last match days, or one to a group of five, which rests it on both March match days: none of them plays both in that window"
    ],
    "legs": 1,
    "extra_time": false,
@@ -101,11 +101,20 @@
    "neutral": false,
    "points": {},
    "draw_rules": [],
-   "verify": [],
+   "verify": [
+    "Match days from UEFA's schedule: 26 and 29 March, 11-12 and 14-15 June, 23-25 and 26-28 September, 30 September - 2 October and 3-5 October, 11-13 and 14-16 November 2027; a match day spread over several days is played on its first",
+    "The four-team groups have no March match days; here they play the last six (September to November), which keeps them clear of the Nations League Finals in June too",
+    "UEFA's other draw conditions (hosts and Northern Ireland apart, prohibited pairs, winter venues, travel distances) are left out on purpose"
+   ],
    "small_groups": {
     "competition": "unl",
-    "stage": "unl-sf"
-   }
+    "stages": [
+     "unl-sf",
+     "unl-po-ab",
+     "unl-po-bc"
+    ]
+   },
+   "seed_from": "unl"
   }
  ],
  "verify": [

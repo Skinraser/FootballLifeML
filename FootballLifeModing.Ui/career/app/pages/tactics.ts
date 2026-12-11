@@ -19,7 +19,9 @@ type Man = SquadRow & { at: number | null; sub: number | null };
 /** Bench places are numbered from here, after the pitch's (the engine's own numbering). */
 const SUB = 100;
 /** How many sit on the bench (CareerGame.BenchSize). */
-const BENCH = 9;
+const BENCH = 12;
+/** The bench is shown as two rows of six, so the names still read. */
+const BENCH_ROW = 6;
 
 /** The three ways the canvas lets you look at the same eleven. */
 const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
@@ -344,8 +346,8 @@ const SET_PIECES: [string, string][] = [
     .ovr.b60 { background: rgba(255, 140, 90, .14); color: #ffa27a; }
 
     /* ------------------------------------------------------------ the bench */
-    .subs { display: grid; grid-template-columns: auto repeat(9, minmax(0, 1fr)); gap: 6px; align-items: stretch; margin-top: 10px; }
-    .subs > .label { align-self: center; padding-right: 4px; }
+    .subs { display: grid; grid-template-columns: auto repeat(6, minmax(0, 1fr)); gap: 6px; align-items: stretch; margin-top: 10px; }
+    .subs > .label { align-self: center; padding-right: 4px; grid-row: 1 / span 2; }
     .subd { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 6px; align-items: center;
       padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .03);
       color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; }
@@ -450,7 +452,7 @@ export class TacticsPage extends CareerPage {
   protected fitColour(fitness: number): string {
     return fitness >= 85 ? '#3DD9C1' : fitness >= 70 ? '#F5B83D' : '#FF8C97';
   }
-  /** The nine bench places, a gap as null. */
+  /** The twelve bench places, a gap as null. */
   protected readonly subs = computed<(SquadRow | null)[]>(() => {
     const s = this.t()?.subs ?? [];
     return Array.from({ length: BENCH }, (_, i) => s[i] ?? null);
@@ -762,24 +764,30 @@ export class TacticsPage extends CareerPage {
       if (score < bestScore) { bestScore = score; best = p.index; }
     }
     if (best !== null) this.focusSlot(best);
-    // down past the last line of the pitch: the bench, the place under where you are
-    else if (e.key === 'ArrowDown') this.focusSlot(SUB + Math.max(0, Math.min(BENCH - 1, Math.round((from.x - 4) / 92 * (BENCH - 1)))));
+    // down past the last line of the pitch: the bench's first row, the place under where you are
+    else if (e.key === 'ArrowDown') this.focusSlot(SUB + Math.max(0, Math.min(BENCH_ROW - 1, Math.round((from.x - 4) / 92 * (BENCH_ROW - 1)))));
   }
 
-  /** The bench row on the pad: left and right along it, up back to the pitch, A to fill a place. */
+  /** The bench on the pad: left and right along it, down to its second row, up to its first and then the pitch, A to fill a place. */
   protected subKey(e: KeyboardEvent, i: number) {
     if (e.key === 'Enter') { e.preventDefault(); this.openSlot(SUB + i); return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       this.focusSlot(SUB + Math.max(0, Math.min(BENCH - 1, i + (e.key === 'ArrowLeft' ? -1 : 1))));
+    } else if (e.key === 'ArrowUp' && i >= BENCH_ROW) {
+      e.preventDefault();
+      this.focusSlot(SUB + i - BENCH_ROW);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       // the lowest place on the pitch nearest above
-      const x = 4 + (i / (BENCH - 1)) * 92;
+      const x = 4 + (i / (BENCH_ROW - 1)) * 92;
       const spots = this.placed();
       const near = [...spots].sort((a, b) => (Math.abs(a.x - x) + (100 - a.y) * 0.5) - (Math.abs(b.x - x) + (100 - b.y) * 0.5))[0];
       if (near) this.focusSlot(near.index);
-    } else if (e.key === 'ArrowDown') e.preventDefault();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (i + BENCH_ROW < BENCH) this.focusSlot(SUB + i + BENCH_ROW);
+    }
   }
 
   /** A on a place: the squad column becomes the men for it, the best there first. */

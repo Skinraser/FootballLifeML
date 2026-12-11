@@ -4,7 +4,7 @@ using FootballLifeModing.Engine.Sim;
 namespace FootballLifeModing.Engine;
 
 /// <summary>
-/// The substitutes: the nine you name to sit behind the XI, for your club and for your country.
+/// The substitutes: the twelve you name to sit behind the XI (FL26 expects twelve), for your club and for your country.
 /// They are kept with the XI (career_lineup, career_nation_lineup), in the places from
 /// <see cref="BenchFrom"/> on, so whatever takes a man out of the XI — a sale, a loan, an injury in
 /// training — takes him off the bench too. A place you left empty, or whose man is hurt or banned

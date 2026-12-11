@@ -129,10 +129,10 @@ export class ClubRankingsPage extends CareerPage {
 
   /** Whole numbers where every value is one (CAF's points, CONCACAF's rating), else three decimals. */
   private readonly decimals = computed(() =>
-    this.rows().every(r => [...r.values, r.total].every(v => Math.abs(v - Math.round(v)) < 1e-6)) ? 0 : 3);
+    this.rows().every(r => [...r.values, r.total].every(v => v === null || Math.abs(v - Math.round(v)) < 1e-6)) ? 0 : 3);
 
   /** The best single season of the ranking: what the panel's bars are measured against. */
-  private readonly top = computed(() => Math.max(1, ...this.rows().flatMap(r => r.values)));
+  private readonly top = computed(() => Math.max(1, ...this.rows().flatMap(r => r.values.map(v => v ?? 0))));
 
   protected readonly columns = computed<Column<Row>[]>(() => {
     const cols = this.shown()?.columns ?? [];
@@ -162,11 +162,12 @@ export class ClubRankingsPage extends CareerPage {
 
   protected readonly id = (r: Row) => r.key;
 
-  protected num(v: number | undefined) {
-    return v === undefined ? '' : v.toFixed(this.decimals());
+  /** A number as the ranking prints it; a season not played is a dash. */
+  protected num(v: number | null | undefined) {
+    return v === undefined ? '' : v === null ? '–' : v.toFixed(this.decimals());
   }
 
-  protected pct(v: number | undefined) {
+  protected pct(v: number | null | undefined) {
     return Math.max(1, Math.min(100, ((v ?? 0) / this.top()) * 100));
   }
 
