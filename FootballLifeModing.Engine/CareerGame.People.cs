@@ -274,6 +274,9 @@ public sealed partial class CareerGame
         GrowthStep(d);
         WorldGrowthStep(d);
         ClubsSeasonEnd(d, calendarYear: false, world: true);
+        // the managers' summer: standing earned or lost, and the old and the unwanted stopping
+        // (CareerGame.ManagerPeople)
+        ManagersSummer(d, (int)Require().Season);
         // men leave the game over a summer and others come back into it
         FillStaffMarket(d);
     }

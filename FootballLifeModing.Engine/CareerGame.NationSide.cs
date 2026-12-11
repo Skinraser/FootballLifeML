@@ -1,6 +1,7 @@
 using Dapper;
 using FootballLifeModing.Engine.Sim;
 using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Schema;
 using FootballLifeModing.Domain.Structures;
 using Microsoft.Data.Sqlite;
 
@@ -68,24 +69,50 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// The competitions the country you manage is in: the qualifying it is playing and the
-    /// tournaments it has reached. A tournament is kept by the edition it was drawn in, which is
-    /// not always this season's (a World Cup qualified for over two years is played in the summer
-    /// after), so an edition still being played is the country's whatever year it carries.
+    /// The competitions the country you manage can play: first the ones it is in this season, by
+    /// the day it plays them, then every other one open to it — its confederation's and FIFA's —
+    /// so the Asian Cup is on the screen beside the World Cup whether or not it has been drawn.
+    /// A country's season is the confederations' July to June, and an edition's number is not
+    /// that season's (the Asian Cup of January 2031 is played in the season 2030/31), so what the
+    /// country is in is read by the days of its matches, not by the edition they carry.
     /// </summary>
     List<MyCompetitionView> NationCompetitions(long team, int season)
     {
+        var c = Require();
+        // the confederations' season holding the one asked for: a calendar-year league's 2031 is
+        // read as the July to June season it ends in or starts, whichever the date is in
+        var year = season == YourSeason(c) ? c.SeasonYear : season;
+        var from = Iso(SeasonCalendar.Start(year));
+        var to = Iso(SeasonCalendar.End(year));
         var national = NationalCompetitions().ToList();
         var ids = _conn.Rows<string>("""
             SELECT competition FROM (
-                SELECT competition, edition FROM career_cont_entry WHERE club_id = @team AND edition = @season
-                UNION
-                SELECT competition, edition FROM career_cont_match
-                WHERE (home_club_id = @team OR away_club_id = @team) AND (edition = @season OR home_goals IS NULL))
-            GROUP BY competition ORDER BY max(edition) DESC, competition
-            """, new { team, season });
+                SELECT competition, min(date) AS first FROM career_cont_match
+                WHERE (home_club_id = @team OR away_club_id = @team)
+                  AND (date BETWEEN @from AND @to OR home_goals IS NULL)
+                GROUP BY competition
+                UNION ALL
+                -- entered and not drawn yet: on the screen before its first match is
+                SELECT e.competition, @to FROM career_cont_entry e
+                WHERE e.club_id = @team AND e.edition >= @year
+                  AND NOT EXISTS (SELECT 1 FROM career_cont_match m
+                                  WHERE m.competition = e.competition AND m.edition = e.edition
+                                    AND (m.home_club_id = @team OR m.away_club_id = @team)))
+            GROUP BY competition ORDER BY min(first), competition
+            """, new { team, from, to, year });
+
+        // and the rest of what is open to it: its own confederation's competitions, then FIFA's
+        var confederation = _conn.ExecuteScalar<long?>(
+            "SELECT n.confederation FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.id = @team", new { team }) ?? 0;
+        var own = confederation > 0 && confederation < Schemas.Confederations.Length ? Schemas.Confederations[confederation] : null;
+        var open = national
+            .Where(x => x.Body.Kind == "world"
+                        || own != null && string.Equals(x.Body.Confederation, own, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(x => x.Body.Kind == "world" ? 1 : 0)
+            .Select(x => x.Competition.Id);
+
         var mine = new List<MyCompetitionView>();
-        foreach (var id in ids)
+        foreach (var id in ids.Concat(open).Distinct(StringComparer.Ordinal))
         {
             var found = national.FirstOrDefault(x => x.Competition.Id == id);
             if (found.Competition == null) continue;

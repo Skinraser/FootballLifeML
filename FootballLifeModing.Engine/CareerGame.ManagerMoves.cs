@@ -96,7 +96,7 @@ public sealed partial class CareerGame
                      data: JobCard("not-renewed", team, "nation", why: text));
                 mine = true;
             }
-            else OpenVacancyAt(team, day, $"{UpperFirst(line)}, and {why}", "nation");
+            else OpenVacancyAt(team, day, $"{UpperFirst(line)}, and {why}", "nation", "not renewed");
             vacant.Add(team);
         }
         return mine;
@@ -104,7 +104,8 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// The jobs just filled, each by the manager doing best a step below it, whose own job falls
-    /// open in turn. The biggest jobs choose first; a manager moves once.
+    /// open in turn, or failing him by the best of the men out of work (<see cref="HireFor"/>).
+    /// The biggest jobs choose first; a manager moves once.
     /// </summary>
     internal void MoveManagersUp(DateOnly day, int season, List<(long Club, string Kind, long Reputation)> filled)
     {
@@ -149,10 +150,14 @@ public sealed partial class CareerGame
                 .ThenBy(m => unchecked((ulong)m.Club * 0x9E3779B97F4A7C15UL))
                 .Where(m => !StillNew(m.Club, day, NewManagerDays) && (m.Kind == "club" || !InATournament(m.Club, day)))
                 .Select(m => ((long Club, string Kind)?)(m.Club, m.Kind)).FirstOrDefault();
-            if (pick is not { } p) continue;
-            OpenVacancyAt(p.Club, day, $"Their manager has left to take over {ClubName(job.Club)}", p.Kind);
-            taken.Add(p.Club);
-            if (p.Kind == "club") clubsOpen++; else nationsOpen++;
+            if (pick is { } p && ManagerAt(p.Club) is { } man)
+            {
+                Appoint(man.Id, job.Club, day);
+                OpenVacancyAt(p.Club, day, $"Their manager, {man.Name}, has left to take over {ClubName(job.Club)}", p.Kind);
+                taken.Add(p.Club);
+                if (p.Kind == "club") clubsOpen++; else nationsOpen++;
+            }
+            else Appoint(HireFor(job.Club, job.Kind, (int)job.Reputation, day), job.Club, day);
         }
     }
 

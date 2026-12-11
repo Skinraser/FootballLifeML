@@ -887,6 +887,25 @@ static class SchemaSql
         // took a job nobody else did — so a board judges a man on his own results, and gives
         // him time to have some, rather than on his predecessor's (Engine.CareerGame.Patience)
         yield return "CREATE TABLE IF NOT EXISTS career_manager_change (club_id INTEGER PRIMARY KEY, date TEXT NOT NULL)";
+        // the managers of the world as people (docs/managers.md, "The men themselves"): each with a
+        // name, a country, an age and a style that goes where he goes. club_id is the job he has
+        // now; out of work it is null, and retired he is kept for his record. player_id is the
+        // player he was, for the notable ones who came back as managers (Engine.CareerGame.ManagerPeople)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_manager (id INTEGER PRIMARY KEY, name TEXT NOT NULL, nation_id INTEGER,
+                                                       born INTEGER NOT NULL, style TEXT NOT NULL, reputation INTEGER NOT NULL,
+                                                       club_id INTEGER, status TEXT NOT NULL DEFAULT 'work',
+                                                       since TEXT, player_id INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_manager_club ON career_manager (club_id)";
+        // every job each of them has held since the career began, and how it ended: sacked, left
+        // (for a bigger job), not renewed, retired
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_manager_spell (id INTEGER PRIMARY KEY, manager_id INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                             started TEXT NOT NULL, ended TEXT, how TEXT, why TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_manager_spell_man ON career_manager_spell (manager_id)";
+        yield return "CREATE INDEX IF NOT EXISTS career_manager_spell_club ON career_manager_spell (club_id)";
         // what every country's association asks of it for each campaign, written a month before the
         // campaign and closed when it is over: what an association judges its manager on
         // (Engine.CareerGame.NationBoard)

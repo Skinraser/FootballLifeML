@@ -16,7 +16,7 @@ type Of<K extends MessageCard['card']> = Extract<MessageCard, { card: K }>;
 
 /** The kinds of card this component draws; message-card.ts draws the rest. */
 export const MORE_CARDS: string[] = [
-  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'talk', 'pledge', 'scout', 'staff', 'prize', 'reputation',
+  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'talk', 'pledge', 'scout', 'staff', 'prize', 'reputation', 'manager',
 ];
 
 const ordinal = (n: number) => {
@@ -77,6 +77,7 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
     case 'staff': return { lead: d.role, strong: `${d.quality}` };
     case 'prize': return { lead: '', strong: money(d.amount), tail: `${ordinal(d.place)} place` };
     case 'reputation': return { lead: 'Reputation', strong: `${d.to}`, tail: d.to === d.from ? 'holds' : `${d.to > d.from ? '+' : ''}${d.to - d.from}`, down: d.to < d.from };
+    case 'manager': return { lead: '', strong: d.why };
     default: return null;
   }
 }
@@ -385,6 +386,21 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       </div>
     }
 
+    @if (managerMove(); as x) {
+      <div class="panel-in mc-row person">
+        <span class="face h big-face">{{ initials(x.name) }}</span>
+        <div class="grow"><b class="h">{{ x.name }}</b><small>{{ [x.nation, x.age, x.stage === 'first' ? 'first job' : null].filter(present).join(' · ') }}</small></div>
+        <span class="pill" [class.win]="x.stage === 'appointed' || x.stage === 'first'" [class.bad]="x.stage === 'sacked'">{{ MANAGER_STAGES[x.stage] }}</span>
+        <fl-crest kind="clubs" [id]="x.club.id" [name]="x.club.name" style="--crest-size: 40px" />
+      </div>
+      <div class="mc-tiles two">
+        <div class="mc-tile"><small>His style</small><b class="h">{{ x.style }} · {{ x.formation }}</b></div>
+        <div class="mc-tile"><small>{{ x.stage === 'sacked' || x.stage === 'retired' ? 'Leaves' : 'Takes over' }}</small><b class="h">{{ x.club.name }}</b></div>
+        @if (x.asPlayer) { <div class="mc-tile"><small>As a player</small><b class="h">{{ x.asPlayer }}</b></div> }
+        @if (x.forYou) { <div class="mc-tile"><small>For you</small><b class="h">{{ x.forYou }}</b></div> }
+      </div>
+    }
+
     @if (prize(); as x) {
       <div class="mc-tiles two">
         <div class="mc-tile gold"><small>Prize money</small><b class="h">{{ money(x.amount) }}</b><small>{{ x.competition }} · {{ x.season }}</small></div>
@@ -503,6 +519,9 @@ export class MoreCards {
   protected readonly pledge = this.pick('pledge');
   protected readonly scout = this.pick('scout');
   protected readonly staff = this.pick('staff');
+  protected readonly managerMove = this.pick('manager');
+  protected readonly MANAGER_STAGES: Record<string, string> = { appointed: 'Appointed', first: 'First job', sacked: 'Sacked', retired: 'Retires' };
+  protected readonly present = (x: unknown) => x !== null && x !== undefined && x !== '';
   protected readonly prize = this.pick('prize');
   protected readonly reputation = this.pick('reputation');
 

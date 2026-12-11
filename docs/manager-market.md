@@ -3,14 +3,14 @@
 How a manager leaves one club for another: the jobs that fall open around the world, asking for
 one, being asked, resigning, and being sacked. Engine: `CareerGame.Jobs.cs`; screen: `/jobs`.
 
-## There are no other managers, only other names
+## The other managers are people now (2026-12-11)
 
-The database holds nations, competitions, clubs and players — nobody else. There is no table of
-managers and no real-world manager data behind one, so the market does not model other men losing
-and finding jobs, and it invents no named people. A vacancy is **a club between managers**, and a
-job nobody takes is filled by somebody unnamed when its month is up. The rival candidates on a
-shortlist (below) are described by what they did — "Tromsø's manager", "the man Sogndal let go" —
-read off real clubs and real seasons, never given a name.
+Every club and country has a manager of its own, a made-up man with a name, a country, an age, a
+standing and a style (docs/managers.md, "The men themselves"). A vacancy is still **a club between
+managers** for its month; when the month is up the job goes to a person: the man doing best a step
+below it, else the best of those out of work it is within reach of, else somebody new. The rival
+candidates on a shortlist (below) are still described by what they did rather than named — that
+screen has not been moved onto the people yet.
 
 ## How big a job is — and why you have no number (2026-12-10)
 

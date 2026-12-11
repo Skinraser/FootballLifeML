@@ -6,12 +6,13 @@ import { map } from 'rxjs';
 import { Crest } from '@ui/shared/crest';
 import { ratingClass } from '@ui/shared/data-list';
 import { day, money, ordinal, outcome, score } from '../core/format';
-import { Fixture, PitchView, SquadRow, TeamView } from '../core/models';
+import { Dugout, Fixture, PitchView, SquadRow, TeamView } from '../core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { confirm } from '../shared/dialogs';
 import { CareerPage } from '../shared/career-page';
 import { PlayerCardView } from '../shared/player-card';
 import { TeamLink } from '../shared/team-link';
+import { ManagerCard, openManager } from '../shared/manager-card';
 
 /** Keeper first, forwards last, as a squad list reads (CareerGame.Order). */
 const POSITIONS = ['GK', 'LB', 'CB', 'RB', 'DMF', 'CMF', 'LMF', 'RMF', 'AMF', 'LWF', 'RWF', 'SS', 'CF'];
@@ -41,7 +42,7 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
  */
 @Component({
   selector: 'fl-team',
-  imports: [Crest, MatButtonModule, PlayerCardView, TeamLink],
+  imports: [Crest, MatButtonModule, PlayerCardView, TeamLink, ManagerCard],
   template: `
     <div class="team">
       @if (t(); as t) {
@@ -100,6 +101,7 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
 
           <div class="side">
             <section class="panel scroll card"><fl-player-card [playerId]="selected()" /></section>
+            @if (dugout(); as d) { <section class="panel dugout"><fl-manager-card [dugout]="d" /></section> }
             <section class="panel scroll matches">
               <div class="panel-head"><h2 class="title">Matches</h2></div>
               @for (f of shown(); track f.id) {
@@ -132,9 +134,11 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
     @media (max-width: 1300px) { .hero .fact:nth-last-child(-n + 2) { display: none; } }
     .partial { margin-left: auto; font-size: 11px; color: var(--faint); padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .05); }
     .body { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; flex: 1 1 auto; min-height: 0; }
-    .side { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-    .side .card { flex: 3 1 0; }
-    .side .matches { flex: 2 1 0; gap: 6px; }
+    /* the player, the dugout and the matches: on a short window the column scrolls rather than squeeze any of them away */
+    .side { display: flex; flex-direction: column; gap: 18px; min-height: 0; overflow-y: auto; }
+    .side .card { flex: 3 0 0; min-height: 380px; }
+    .side .matches { flex: 2 0 0; gap: 6px; min-height: 240px; }
+    .side .dugout { flex: none; }
     table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.data th { text-align: left; font: 600 11px var(--body-font); color: var(--muted); padding: 6px 8px; cursor: pointer;
       position: sticky; top: 0; background: var(--panel); white-space: nowrap; }
@@ -167,7 +171,10 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
 export class TeamPage extends CareerPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  protected override readonly hints = 'A Open the player · X Offer yourself';
+  protected override readonly hints = 'A Open the player · Y The manager · X Offer yourself';
+  protected override readonly hasSecondary = true;
+  /** The man in its dugout; null for your own club. */
+  protected readonly dugout = signal<Dugout | null>(null);
   private readonly dialog = inject(MatDialog);
   /** Whether you can offer yourself to this club, or what it said when you did. */
   protected readonly pitch = signal<PitchView | null>(null);
@@ -210,10 +217,12 @@ export class TeamPage extends CareerPage {
   protected async load() {
     const id = this.id();
     if (!id) return;
-    const [team, rows, fixtures] = await Promise.all([
+    const [team, rows, fixtures, dugout] = await Promise.all([
       this.api.team(id), this.api.squad(id), this.api.fixtures({ clubId: id }).catch(() => [] as Fixture[]),
+      this.api.clubManager(id).catch(() => null),
     ]);
     if (id !== this.id()) return;
+    this.dugout.set(dugout);
     this.t.set(team);
     this.pitch.set(team && !team.yours ? await this.api.pitch(id).catch(() => null) : null);
     this.missing.set(!team);
@@ -304,6 +313,11 @@ export class TeamPage extends CareerPage {
 
   protected override primary() {
     void this.offer();
+  }
+
+  /** Y: the manager's own page. */
+  protected override secondary() {
+    openManager(this.router, this.dugout()?.managerId);
   }
 
   protected go(path: string) {

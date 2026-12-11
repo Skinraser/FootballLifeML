@@ -111,18 +111,6 @@ public sealed partial class CareerGame
         }).ToArray();
 
     /// <summary>
-    /// A club's manager as a screen shows him, or nothing at all for your own club: there the side
-    /// is set up the way you set it up, and the dugout is yours.
-    /// </summary>
-    public DugoutView? ManagerOf(long clubId)
-    {
-        // and nothing for the country you manage either: its dugout is yours too
-        if (Current is { } c && (MyClub(c) == clubId || c.NationClubId == clubId)) return null;
-        var style = StyleOf(clubId);
-        return new DugoutView(style.Name, style.How, ShapeOf(clubId), Of(style.Plan).Describe());
-    }
-
-    /// <summary>
     /// How short of his shape a club is, position by position: what the manager would go shopping
     /// for. A side set up with five at the back wants five defenders; the same squad under a
     /// manager who plays 4-4-2 is a defender over and a midfielder short.

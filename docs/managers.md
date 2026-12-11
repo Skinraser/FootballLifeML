@@ -138,25 +138,84 @@ what a transfer market mostly consists of.
   candidates; out in the world the pool is a whole country read at once, so there his eye comes down
   to the shape he needs and the age he leans towards.
 
+## The men themselves (2026-12-11)
+
+`CareerGame.ManagerPeople`, tables `career_manager` and `career_manager_spell`. Every manager is
+made up for now; real ones may come later for the top leagues of the bigger nations.
+
+- **The first day** (`CreateManagers`) — every club of the world's leagues and every country gets a
+  man, your own club and country apart. His name comes from his club's country (the same name pool
+  the academies use), his age from the size of the job (40s at a small club, 50s at a big one, older
+  at a country's), his standing is the club's, and his style is the one the squad was given above.
+  He has been there up to four years. A save from before this gets its men the first time it opens.
+- **The style is his.** `Appoint` writes his style for the club and drops the old man's shape, so a
+  club plays the new man's shape from his first match and shops for what it needs. Before this the
+  style belonged to the club and never changed.
+- **Leaving** (`ManagerLeaves`) — sacked (standing −6), not renewed, gone for a bigger job, or
+  retired. Each spell is kept with how and why it ended.
+- **Who takes a job** (`MoveManagersUp`, `HireFor`) — the man doing best a step below it moves up
+  as before, and now it is him who moves. Failing him, the biggest name out of work it is within
+  reach of: not more than 15 below the job, and not more than 8 above it, a bar that rises a point
+  for every month he has been out of work, and 20 further for a former player's first job. A
+  country leans to its own. Failing anybody, a man new
+  to the game, given the style his new squad suits.
+- **Standing** — earned at a bigger job (halfway to it on appointment) and moved every summer: a
+  fifth of the way to his job's standing, and up to four points for finishing above where his squad
+  should have been, or down for finishing below it.
+- **Stopping** (`ManagersSummer`, `Stops`) — at 75 whatever else; before that, from 58 on, his age
+  pulls him, a lack of drive pulls him earlier, and every year out of work past the first pulls
+  him hard. Fixed per man, so each in effect has an age he stops at. A man in work who stops leaves
+  a job in the news while there is room for it, otherwise filled the same day.
+- **Former players** (`PlayersIntoManagement`, called from `RetireAmong`) — a retiring player with a
+  peak of 78 or more and the drive for it (ambition, determination and professionalism averaging a
+  half or more) is a manager out of work from the day he stops. There is no waiting period: he can
+  be appointed that summer if a job within his reach opens. His standing is what his name is worth,
+  (peak − 62) × 2.2, so 35 for a peak of 78 and 57 for 88. His style is the one whose eye is for
+  what he was good at — a passer manages possession, a quick forward the counter.
+
 ## Where it is read
 
 - `StyleOf(clubId)` — the style itself, for the engine.
 - `ManagerOf(clubId)` — what a screen shows: the style's name, the sentence that says what it means,
-  the shape, and the instructions written out. **Your own club answers with nothing**: that dugout
-  is yours, and the side is set up the way you set it up.
+  the shape, the instructions written out and your staff's line on how to play him; and the man —
+  name, country, age, what he played, since when, titles and record at the club, the board's view
+  in a word, his record against you and the last meeting. **Your own club answers with nothing**:
+  that dugout is yours, and the side is set up the way you set it up. A club between managers
+  answers with the style alone.
 - `GET /api/career/fixtures/{id}` carries `homeManager` and `awayManager`, and the **Fixtures**
   screen draws the other dugout beside the match — before it, because it is worth knowing, and after
   it, because it is worth knowing then too.
 
+## On the screens (2026-12-11)
+
+The approved mockups (claude.ai artifact 37Rof9CutbH3muPfLF3jaU), built:
+
+- **A club's page** (`/team`) has *The dugout* under the player card: the man, how his sides play,
+  how long he has had the job, his record and titles there, his record against you and the board's
+  word. Y (or a click on his name) opens his page. On a short window the column scrolls.
+- **His page** (`/world/manager?id=…`, `ManagerProfile`) in the player page's layout: seasons,
+  trophies and his record against you across the top; *How he plays* (style, instructions as bars,
+  what he looks for); *His record* season by season with how it ended, a spell from before the
+  career as one greyed line; *Known for* (titles, cups, sackings, journeyman, stays, first job).
+  A former player has *As a player* too — position, best level, his clubs in the career and his
+  apps for each, *yours* where he played for you — and LT / RT switch the middle column to it.
+  X goes to his club.
+- **World › Managers** (`/world/managers`, `Managers()`), after Club coefficients: In work, Out of
+  work (why: sacked, not renewed, left) and Coming through (former players without a first job),
+  Y moves between them; the man pointed at opened out beside the list with his last five seasons.
+- **The inbox** (News) hears of a sacking or an appointment in your league, any change at a club
+  you used to manage, a former player of yours taking a job, and a well-known name (75+) retiring;
+  the card shows the man, his style and the club, and A opens his page. Nothing else in the world
+  is reported.
+- **Match day**: the work column opens with *The other dugout* — the opponent's man, his style and
+  shape, his record against you, the last meeting and the staff's line on how to play him.
+
+There are no manager contracts: where the mockups said "Contract to Jun 2032" the screens say how
+long he has been in charge and his record there.
+
 ## What it does not do yet
 
-- A manager never changes. Nobody is sacked, nobody is appointed, and a club that has been awful for
-  three seasons keeps the man who made it so. The world has no managers of its own to appoint
-  (docs/manager-market.md), so this would be the thing to build first.
 - A style never bends. He plays the same way at home to the bottom club and away to the champions,
   and the same way at 0-3 down. The instructions are his, not the game's; only the shape changes,
   and only when it has stopped working.
-- The style itself never changes once the career has begun: nobody is sacked or appointed. What
-  moves is the shape — after a run of bad results, and after signings that make another shape fit
-  the squad better.
-- He has no name. The screens say the style, not the man.
+- Nobody's career before the game began is known beyond how long he had been in his job.

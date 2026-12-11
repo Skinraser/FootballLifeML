@@ -201,6 +201,7 @@ public sealed partial class CareerGame
             club = t.Club, competition = t.Competition, opened = Iso(day), closes = Iso(day.AddDays(VacancyDays)),
             reason = t.Reason, reputation = reputations.GetValueOrDefault(t.Club, 40),
         }));
+        foreach (var t in taken) ManagerLeaves(t.Club, day, "sacked", t.Reason);
         return taken.Count;
     }
 
@@ -284,13 +285,9 @@ public sealed partial class CareerGame
                      $"{name} have given the job to someone else. Your interest in it has come to nothing.", importance: Importance.Stop,
                      data: JobCard("filled", club));
         }
-        // somebody unnamed takes each of them today, and is given his time like anybody else
-        _conn.Execute("""
-            INSERT INTO career_manager_change (club_id, date) SELECT club_id, @day FROM career_vacancy WHERE closes <= @day
-            ON CONFLICT(club_id) DO UPDATE SET date = excluded.date
-            """, new { day = Iso(day) });
         // whoever takes a job came from somewhere: the man doing best a step below it moves up, and
-        // the job he leaves falls open in turn (CareerGame.ManagerMoves)
+        // the job he leaves falls open in turn (CareerGame.ManagerMoves); failing him, one of the men
+        // out of work, or somebody new (CareerGame.ManagerPeople). Each is given his time like anybody else
         var filled = _conn.Rows<(long Club, string Kind, long Reputation)>(
             "SELECT club_id, kind, reputation FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
         _conn.Execute("DELETE FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
@@ -655,12 +652,17 @@ public sealed partial class CareerGame
         OpenVacancyAt(leaving, day, $"{ClubName(leaving)} are looking for a manager", kind);
     }
 
-    void OpenVacancyAt(long club, DateOnly day, string reason, string kind = "club") => _conn.Execute("""
-        INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation, kind)
-        SELECT id, competition_id, @opened, @closes, @reason, @reputation, @kind FROM club
-        WHERE id = @club AND (competition_id IS NOT NULL OR @kind = 'nation')
-        ON CONFLICT(club_id) DO NOTHING
-        """, new { club, opened = Iso(day), closes = Iso(day.AddDays(VacancyDays)), reason, kind, reputation = StandingOf(club, kind) });
+    /// <param name="how">How the man in the job, if there is one, leaves it: sacked, not renewed, left, retired.</param>
+    void OpenVacancyAt(long club, DateOnly day, string reason, string kind = "club", string how = "left")
+    {
+        _conn.Execute("""
+            INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation, kind)
+            SELECT id, competition_id, @opened, @closes, @reason, @reputation, @kind FROM club
+            WHERE id = @club AND (competition_id IS NOT NULL OR @kind = 'nation')
+            ON CONFLICT(club_id) DO NOTHING
+            """, new { club, opened = Iso(day), closes = Iso(day.AddDays(VacancyDays)), reason, kind, reputation = StandingOf(club, kind) });
+        ManagerLeaves(club, day, how, reason);
+    }
 
     /// <summary>
     /// Whether the board has seen enough. It only ever looks once your season has had time to

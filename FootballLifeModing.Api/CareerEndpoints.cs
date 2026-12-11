@@ -97,6 +97,10 @@ static class CareerEndpoints
             Get(w, c => side == "nation" ? c.NationSquadList() : c.SquadAsSeen(clubId)));
         // any club of the world: its name, league place, squad and money (CareerGame.Team)
         g.MapGet("/teams/{id:long}", (World w, long id) => Get(w, c => c.Team(id)));
+        // the world's managers: a club's man in its dugout, one man's page, and all of them (CareerGame.ManagerViews)
+        g.MapGet("/teams/{id:long}/manager", (World w, long id) => Get(w, c => c.ManagerOf(id)));
+        g.MapGet("/managers", (World w) => Get(w, c => c.Managers()));
+        g.MapGet("/managers/{id:long}", (World w, long id) => Get(w, c => c.ManagerProfile(id)));
         g.MapGet("/players/{id:long}", (World w, long id) => Get(w, c => c.Player(id)));
         g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));

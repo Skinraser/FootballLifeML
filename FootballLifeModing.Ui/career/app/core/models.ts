@@ -86,7 +86,47 @@ export interface MatchStats {
 }
 
 /** The man in the other dugout and how he sets a side up (CareerGame.Managers). */
-export interface Dugout { style: string; how: string; formation: string; plan: string }
+export interface Dugout {
+  style: string; how: string; formation: string; plan: string;
+  /** Your staff's line on how to play against him. */
+  read: string | null;
+  /** The man himself; null at a club between managers, and the rest of these with him. */
+  managerId: number | null; name: string | null; nationId: number | null; nation: string | null; age: number | null;
+  exPlayer: boolean; was: string | null; since: string | null; titlesHere: number;
+  board: string | null; boardTone: string | null; against: Wdl | null; lastTime: string | null; record: Wdl | null;
+}
+
+export interface Wdl { w: number; d: number; l: number }
+export interface Tag { label: string; tone: string }
+
+/** A season of a manager's record (CareerGame.ManagerViews). */
+export interface ManagerSeason {
+  season: string; clubId: number; club: string; league: string | null; finished: number | null; honours: string | null;
+  verdict: string; tone: string; beforeCareer: boolean;
+}
+
+export interface AsPlayer {
+  playerId: number; position: string; bestLevel: number; retiredAge: number | null; retiredOn: string | null;
+  lastClubId: number | null; lastClub: string | null; apps: number;
+  clubs: { years: string; clubId: number; club: string; apps: number; goals: number; yours: boolean }[];
+  playedForYou: string | null;
+}
+
+export interface ManagerProfile {
+  id: number; name: string; nationId: number | null; nation: string | null; age: number; status: 'work' | 'free' | 'retired';
+  clubId: number | null; club: string | null; since: string | null; outForMonths: number | null;
+  style: string; how: string; formation: string; plan: Instructions; looks: string[]; ageLean: string; styleNote: string | null;
+  seasons: number; trophies: number; against: Wdl | null; lastTime: string | null; board: string | null; boardTone: string | null;
+  knownFor: Tag[]; asPlayer: AsPlayer | null; recordHere: Wdl | null;
+  /** Season by season, newest first; what came before the career as one greyed line a club. */
+  record: ManagerSeason[];
+}
+
+export interface ManagerRow {
+  id: number; name: string; nationId: number | null; nation: string | null; age: number; exPlayer: boolean;
+  clubId: number | null; club: string | null; style: string; reputation: number; group: 'work' | 'free' | 'coming';
+  note: string | null; tone: string | null;
+}
 
 export interface MatchView {
   fixture: Fixture;
@@ -396,7 +436,12 @@ export type MessageCard =
   | { card: 'staff'; stage: 'joined' | 'left'; name: string; role: string; quality: number; wage: number; cost: number }
   | { card: 'prize'; competition: string; season: string; amount: number; place: number; of: number }
   | { card: 'reputation'; campaign: string; team: CardClub; from: number; to: number; standing: number }
-  | { card: 'campaign'; campaign: string; team: CardClub; detail: string; changed: string[] };
+  | { card: 'campaign'; campaign: string; team: CardClub; detail: string; changed: string[] }
+  | {
+      card: 'manager'; stage: 'appointed' | 'first' | 'sacked' | 'retired'; managerId: number; name: string;
+      nationId: number | null; nation: string | null; age: number; style: string; formation: string; exPlayer: boolean;
+      club: CardClub; why: string; asPlayer: string | null; forYou: string | null;
+    };
 
 /** One of your players as the dressing room sees him (CareerGame.CardMoodOf). */
 export interface CardMood {

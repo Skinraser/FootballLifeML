@@ -32,6 +32,7 @@ public sealed partial class CareerGame
                 new { ids })
             .ToDictionary(x => x.Id, x => DateOnly.TryParse(x.Until, out var u) ? Math.Max(0, (u.DayNumber - d.DayNumber) / 30.4) : 0);
         var gone = new List<(string Name, long Club, int Level, string Why, long Id, int Age, int Position)>();
+        var stopped = new List<(SquadPlayer Man, int Peak)>();
         using var tx = _conn.BeginTransaction();
         foreach (var p in old)
         {
@@ -45,7 +46,10 @@ public sealed partial class CareerGame
             if (p.ClubId != 0) LeaveClub(p.Id, p.ClubId, d, tx);
             MarkRetired(p.Id, p.Level, p.ClubId == 0 ? null : p.ClubId, d, tx);
             gone.Add((p.Name, p.ClubId, p.Level, why, p.Id, p.Age, p.Position));
+            stopped.Add((p, Math.Max(p.Level, peaks.GetValueOrDefault(p.Id, p.Level))));
         }
+        // the notable ones with the drive for it come back as managers (CareerGame.ManagerPeople)
+        PlayersIntoManagement(stopped, d, tx);
         tx.Commit();
         return gone;
     }

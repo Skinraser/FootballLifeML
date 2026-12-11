@@ -82,7 +82,8 @@ import {
   LoanResult,
   StaffScreen,
   TrainingView,
-  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView } from './models';
+  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView,
+  Dugout, ManagerRow, ManagerProfile } from './models';
 
 type Params = Record<string, string | number | boolean | null | undefined>;
 
@@ -165,6 +166,11 @@ export class CareerApi {
   squad = (clubId?: number, side?: 'club' | 'nation') => this.get<SquadRow[]>('/squad', { clubId, side });
   /** Any club of the world: its name, league place, squad and money (CareerGame.Team). */
   team = (id: number) => this.get<TeamView | null>(`/teams/${id}`);
+  /** A club's manager, or null for yours (CareerGame.ManagerViews). */
+  clubManager = (clubId: number) => this.get<Dugout | null>(`/teams/${clubId}/manager`);
+  /** Every manager in the world not yet retired. */
+  managers = () => this.get<{ rows: ManagerRow[] }>('/managers');
+  managerProfile = (id: number) => this.get<ManagerProfile | null>(`/managers/${id}`);
   /** What your squad has been doing on the ball; your own club only (docs/match-detail.md). */
   player = (id: number) => this.get<PlayerCard>(`/players/${id}`);
   release = (id: number) => this.post<boolean>(`/players/${id}/release`);

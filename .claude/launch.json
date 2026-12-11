@@ -519,6 +519,18 @@
       ],
       "port": 5311,
       "autoPort": false
+    },
+    {
+      "name": "managers-mockup",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5320",
+        "--directory",
+        "/private/tmp/claude-501/s/407086801648/scratchpad/appmock/site"
+      ],
+      "port": 5320
     }
   ]
 }

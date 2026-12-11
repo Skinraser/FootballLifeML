@@ -31,6 +31,8 @@ export const routes: Routes = [
   { path: 'world/confederations', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 3 } },
   { path: 'world/rankings', loadComponent: () => import('./pages/world').then(m => m.WorldPage), data: { tab: 4 } },
   { path: 'world/clubs', loadComponent: () => import('./pages/club-rankings').then(m => m.ClubRankingsPage) },
+  { path: 'world/managers', loadComponent: () => import('./pages/managers').then(m => m.ManagersPage) },
+  { path: 'world/manager', loadComponent: () => import('./pages/manager-profile').then(m => m.ManagerProfilePage) },
   { path: 'world/body', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   { path: 'world/country', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
   { path: 'transfer-centre', loadComponent: () => import('./pages/transfer-centre').then(m => m.TransferCentrePage) },
@@ -147,6 +149,7 @@ export const CAREER_NAV: NavSection[] = [
       { path: '/world/confederations', title: 'Confederations', icon: 'world' },
       { path: '/world/rankings', title: 'Rankings', icon: 'world' },
       { path: '/world/clubs', title: 'Club coefficients', icon: 'world' },
+      { path: '/world/managers', title: 'Managers', icon: 'world' },
     ],
   },
   {

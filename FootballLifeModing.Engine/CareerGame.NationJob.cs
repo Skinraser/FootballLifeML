@@ -86,7 +86,7 @@ public sealed partial class CareerGame
             if (v.Total < NationPatience(c, v.Team)) continue;
             // nobody changes manager in the middle of a World Cup or a continental championship
             if (InATournament(v.Team, day)) continue;
-            OpenVacancyAt(v.Team, day, v.Latest, "nation");
+            OpenVacancyAt(v.Team, day, v.Latest, "nation", "sacked");
             opened++;
         }
         return opened;

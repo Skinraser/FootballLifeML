@@ -46,7 +46,13 @@ public sealed record MatchStatsView(double HomePossession, int HomeShots, int Aw
 /// <param name="How">The sentence that says what that means.</param>
 /// <param name="Formation">The shape he sets up in.</param>
 /// <param name="Plan">His instructions, said the way the tactics screen says them.</param>
-public sealed record DugoutView(string Style, string How, string Formation, string Plan);
+/// <param name="Read">Your staff's line on how to play against him.</param>
+/// <param name="ManagerId">The man himself, where the club has one; the rest of his fields are null without him.</param>
+public sealed record DugoutView(string Style, string How, string Formation, string Plan, string? Read = null,
+                                long? ManagerId = null, string? Name = null, long? NationId = null, string? Nation = null, int? Age = null,
+                                bool ExPlayer = false, string? Was = null, string? Since = null, int TitlesHere = 0,
+                                string? Board = null, string? BoardTone = null, WdlView? Against = null, string? LastTime = null,
+                                WdlView? Record = null);
 
 public sealed record MatchView(FixtureView Fixture, IReadOnlyList<GoalView> Goals, double? HomeStrength, double? AwayStrength,
                                IReadOnlyList<PlayerLineView> Players, IReadOnlyList<EventView> Events, MatchStatsView? Stats = null,
