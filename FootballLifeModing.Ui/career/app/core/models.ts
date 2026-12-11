@@ -233,6 +233,14 @@ export interface PlayState {
 
 export interface ImportOutcome { file: string; imported: boolean; message: string; fixtureId: number | null }
 
+/** One of the other side's outfield starters, who can be marked tightly in FL26. */
+export interface MarkTarget {
+  playerId: number;
+  name: string;
+  position: string;
+  level: number;
+}
+
 export interface ExportReport {
   fixtureId: number;
   home: { club: string; gameTeam: number; players: number; xi: string[] };

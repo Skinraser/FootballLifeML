@@ -75,6 +75,17 @@ public static class RunnerSquad
         foreach (var p in men.Skip(Lineup.Length)) slots[free.Dequeue()] = p;
         return slots;
     }
+    /// <summary>
+    /// The other side's outfield starters with the place each stands in (1-10, as the game numbers them): who can be marked.
+    /// </summary>
+    public static IReadOnlyList<(int Place, MatchSquadPlayer Player)> Markable(MatchSquad opponent, int size = SideSize)
+    {
+        var slots = Arrange(opponent, size);
+        return Enumerable.Range(1, StartSlots.Length - 1)
+            .Where(place => StartSlots[place] < slots.Length && slots[StartSlots[place]] != null)
+            .Select(place => (place, slots[StartSlots[place]]!)).ToList();
+    }
+
     /// <summary>An outfield place for each man, none shared, with the least movement in all.</summary>
     static int[] Nearest(List<MatchSquadPlayer> men, (int Slot, int Position)[] Lineup)
     {
@@ -131,8 +142,13 @@ public static class RunnerSquad
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     /// <param name="crestOf">A club's crest picture (a png), when there is one, for the runner to put on its slot.</param>
-    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan, Func<long, string?>? crestOf = null)
+    /// <param name="mark">The opponent to put tight marking on, by our player id; ignored when he does not start.</param>
+    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan, Func<long, string?>? crestOf = null, long? mark = null)
     {
+        // marking is the user's side's alone: whom, and the place the game knows him by
+        var (own, other, otherSlots) = plan.UserIsHome ? (plan.Home, plan.Away, config.AwayPlayers) : (plan.Away, plan.Home, config.HomePlayers);
+        var target = Markable(other, Math.Min(SideSize, otherSlots.Count)).Where(x => x.Player.PlayerId == mark).Select(x => new { place = x.Place, name = x.Player.Name }).FirstOrDefault();
+
         object Side(MatchSquad squad, List<uint> slots)
         {
             var size = Math.Min(SideSize, slots.Count);
@@ -152,6 +168,8 @@ public static class RunnerSquad
                 // the instructions in the game's own terms; null when the career gave none
                 game_plan = squad.Instructions == null ? null
                     : GamePlan.Of(squad.Instructions, (plan.UserIsHome ? plan.Home : plan.Away) == squad ? "user" : "manager", squad.ManagerStyle),
+                // tight marking on one of the other side, set at the match menu (set_marking.ps1)
+                mark = squad == own ? target : null,
                 // a slot left unwritten keeps whoever the game had in it, so a short squad is
                 // filled out with stand-ins
                 players = men.Select((p, i) =>

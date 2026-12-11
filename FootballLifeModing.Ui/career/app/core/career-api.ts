@@ -32,6 +32,7 @@ import {
   CupDate,
   CupView,
   ExportReport,
+  MarkTarget,
   Fixture,
   GameLinkStatus,
   HomeView,
@@ -216,7 +217,9 @@ export class CareerApi {
   installGameLink = (gameDir: string, tablesDir: string) => this.post<{ log: string[]; warnings: string[] }>('/gamelink/install', { gameDir, tablesDir });
   installRunnerLink = (gameDir: string, runnerDir: string) => this.post<{ log: string[]; warnings: string[] }>('/gamelink/install-runner', { gameDir, runnerDir });
   forgetGameLink = () => this.post<boolean>('/gamelink/forget');
-  playMatch = (fixtureId: number) => this.post<ExportReport>(`/gamelink/play/${fixtureId}`);
+  playMatch = (fixtureId: number, mark?: number) => this.post<ExportReport>(`/gamelink/play/${fixtureId}${mark ? `?mark=${mark}` : ''}`);
+  /** Their outfield starters, the best first: who tight marking can be put on. */
+  markTargets = (fixtureId: number) => this.get<MarkTarget[]>(`/gamelink/marks/${fixtureId}`);
   exportMatch = (fixtureId: number) => this.post<ExportReport>(`/gamelink/export/${fixtureId}`);
   importResults = () => this.post<ImportOutcome[]>('/gamelink/import');
 

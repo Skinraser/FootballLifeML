@@ -104,6 +104,13 @@ The career's formation is the rule for **both sides**, written into the game's f
 `launch_game.ps1` calls `set_tactics.ps1`, which writes both sides' `game_plan` into the app world's `Tactics.bin`
 (the first original is kept as `.original`; a null setting gets the world's own value back). No menu steps. The
 advanced instructions are not applied. The menu route below stays off unless `menu_game_plan.flag` exists.
+## Tight marking (2026-12-11)
+
+The match day screen picks one of the opponent's outfield starters; `squad.json` then has `mark {place, name}` on the
+user's side. `run_match.ps1` holds the kick-off key, runs `set_marking.ps1` at the match menu (it writes Defence1 =
+tight marking on that place into the running game; log `set_marking.log`), then kicks off. A failure never stops the
+match. Checked on saved game memory only: not yet run in the game, and its effect in play has not been seen.
+
 ## Game plan (2026-12-10)
 
 **Switched off.** The menu step runs only while `menu_game_plan.flag` exists in the runner folder. Without it the match

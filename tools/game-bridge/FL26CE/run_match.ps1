@@ -291,12 +291,14 @@ try {
     # the career's formation: when the game's own 4-3-3 is not what the user's club plays, the burst stops at the match menu (without the kick-off key) and the formation is set in the game's menus first
     $fm = $null; $fmSide = ''
     $gp = $null
-    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation; $gp = $sqf.$fmSide.game_plan } catch { $null = $_ }
+    $mark = $null
+    try { $sqf = Get-Content $SquadJson -Raw -Encoding UTF8 | ConvertFrom-Json; $fmSide = [string]$sqf.user_side; $fm = $sqf.$fmSide.formation; $gp = $sqf.$fmSide.game_plan; $mark = $sqf.$fmSide.mark } catch { $null = $_ }
     $pickFormation = [bool]($fm -and [int]$fm.row -gt 0 -and $fmSide)
     $pickPlan = [bool]($gp -and $fmSide -and (Test-Path "$here\menu_game_plan.flag"))      # off unless asked for: setting the career's tactics in the menus takes about 3 minutes
     # diagnostics: while pause_at_menu.flag exists the run stops at the match menu (before the kick-off key) and goes on when it is deleted
     $pauseFlag = Test-Path "$here\pause_at_menu.flag"
-    if ($pickFormation -or $pickPlan -or $pauseFlag) { $seq = $seq -replace ',Enter$', '' }
+    # tight marking is written into the running game at the match menu, so the kick-off key waits for it
+    if ($pickFormation -or $pickPlan -or $pauseFlag -or $mark) { $seq = $seq -replace ',Enter$', '' }
     $matchStart = Get-Date
     # the controllers stay muted inside the game until the kick-off key has gone out
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\pad_mute.ps1" -On | Out-Null
@@ -326,6 +328,14 @@ try {
         if (Set-KickOffFocus) { $null = Send-Keys 'Enter' 1500 }
         else { Set-State 'kickoff' 'the kick-off tile was not found on the match menu: press it yourself' }
       }
+    }
+    if ($mark -and $bcode -eq 0) {
+      # a problem here never stops the match: without it you kick off unmarked
+      Set-State 'marking' "tight marking on $($mark.name)"
+      try { $mk = & powershell -NoProfile -ExecutionPolicy Bypass -File "$here\set_marking.ps1" -SquadJson $SquadJson; $mk | ForEach-Object { Write-Host $_ }; if ($LASTEXITCODE -ne 0) { Set-State 'marking' ("marking not set: " + ($mk -join ' ')) } }
+      catch { Set-State 'marking' "marking not set: $($_.Exception.Message)" }
+      # with menus walked or the diagnostic pause, their own code sends the kick-off key
+      if (-not ($pickFormation -or $pickPlan -or $pauseFlag)) { $matchStart = Get-Date; $null = Send-Keys 'Enter' 1500 }
     }
     if ($pauseFlag -and $bcode -eq 0) {
       Set-State 'paused' 'stopped at the match menu for a look at the game (diagnostics); delete pause_at_menu.flag to go on'

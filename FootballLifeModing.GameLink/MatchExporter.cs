@@ -46,12 +46,13 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
     public sealed record Side(string Club, uint GameTeam, int Players, IReadOnlyList<string> Xi);
     public sealed record Report(long FixtureId, Side Home, Side Away, string NextMatchFile, List<string> Warnings);
 
-    public Report Export(long fixtureId)
+    /// <param name="mark">The opponent to put tight marking on (the match runner only), by our player id.</param>
+    public Report Export(long fixtureId, long? mark = null)
     {
         var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
         var game = gameFor?.Invoke(db) ?? new CareerGame(db);
         var plan = game.MatchSquads(fixtureId);
-        if (config.Runner != null) return ForRunner(fixtureId, config, plan);
+        if (config.Runner != null) return ForRunner(fixtureId, config, plan, mark);
         var teams = PesDb.Load(config.TablesDir, "Team");
         var players = PesDb.Load(config.TablesDir, "Player");
         var warnings = new List<string>();
@@ -95,7 +96,7 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
     }
 
     /// <summary>The match runner's export: the squad file alone, and nothing into the game's files.</summary>
-    Report ForRunner(long fixtureId, GameLinkConfig config, MatchPlan plan)
+    Report ForRunner(long fixtureId, GameLinkConfig config, MatchPlan plan, long? mark)
     {
         var warnings = new List<string> { "Abilities go into the game's slots as the career has them (typical for the position where it has none), and your eleven play in the game's own 3-5-2" };
         var map = new List<(uint Game, long Player, long Club)>();
@@ -112,7 +113,9 @@ public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null
         var home = Fill(plan.Home, config.HomeTeam, config.HomePlayers);
         var away = Fill(plan.Away, config.AwayTeam, config.AwayPlayers);
         Directory.CreateDirectory(config.ExchangeDir);
-        var file = RunnerSquad.Write(fixtureId, config, plan, crestOf);
+        var file = RunnerSquad.Write(fixtureId, config, plan, crestOf, mark);
+        if (mark != null && !RunnerSquad.Markable(plan.UserIsHome ? plan.Away : plan.Home).Any(x => x.Player.PlayerId == mark))
+            warnings.Add("The man you chose to mark does not start, so nobody is marked");
         Remember(fixtureId, map);
         return new Report(fixtureId, home, away, file, warnings);
     }

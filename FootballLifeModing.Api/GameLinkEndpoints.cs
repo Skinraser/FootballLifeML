@@ -48,14 +48,23 @@ static class GameLinkEndpoints
         }));
 
         // exports the match and has the runner play it; the result comes in like any other
-        g.MapPost("/play/{fixtureId:long}", (World w, MatchRunner runner, BadgeStore badges, long fixtureId) => w.Run(db =>
+        g.MapPost("/play/{fixtureId:long}", (World w, MatchRunner runner, BadgeStore badges, long fixtureId, long? mark) => w.Run(db =>
         {
             runner.EnsureIdle();
             var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed yet");
             if (config.Runner == null) throw new InvalidOperationException("the link isn't set up for the match runner");
-            var report = Exporter(db, badges, w).Export(fixtureId);
+            var report = Exporter(db, badges, w).Export(fixtureId, mark);
             runner.Start(config, fixtureId);
             return report;
+        }));
+
+        // who of the other side can be given tight marking when you play: their outfield starters
+        g.MapGet("/marks/{fixtureId:long}", (World w, long fixtureId) => w.Run(db =>
+        {
+            var plan = new CareerGame(db, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template).MatchSquads(fixtureId);
+            return RunnerSquad.Markable(plan.UserIsHome ? plan.Away : plan.Home)
+                .Select(x => new { playerId = x.Player.PlayerId, name = x.Player.Name, position = x.Player.Position, level = x.Player.Level })
+                .OrderByDescending(x => x.level).ToList();
         }));
 
         g.MapPost("/import", async (World w, ResultWatcher watcher) => await watcher.Scan(force: true));

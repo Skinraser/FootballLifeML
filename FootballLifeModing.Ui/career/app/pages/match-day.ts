@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
-import { ExportReport, GameLinkStatus, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView } from '../core/models';
+import { ExportReport, GameLinkStatus, MarkTarget, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { ScoreData, ScoreDialog, ScoreResult, TalkData, TalkDialog } from '../shared/match-dialogs';
@@ -17,7 +17,7 @@ function ordinal(n: number) {
 
 const STAGES: Record<string, string> = {
   launching: 'Starting the game', opening_menu: 'Getting to Kick Off', starting: 'Starting', to_team_selection: 'Opening Kick Off', writing_squads: 'Writing the squads', selecting_teams: 'Selecting the teams',
-  kickoff: 'Kicking off', waiting_match: 'Play your match', collecting: 'Reading the stats', done: 'Handing the result over',
+  marking: 'Setting the marking', kickoff: 'Kicking off', waiting_match: 'Play your match', collecting: 'Reading the stats', done: 'Handing the result over',
   failed: 'The run failed',
 };
 
@@ -123,6 +123,15 @@ const STAGES: Record<string, string> = {
                     <span class="t"><b>{{ talk()?.said ? 'You have spoken to them' : 'A word before kick-off' }}</b>
                       <small>{{ talkLine() }}</small></span>
                     <span class="go"><kbd>Y</kbd>Team talk ›</span>
+                  </button>
+                }
+                <!-- one of theirs to mark tightly in FL26; each press moves to the next man, then back to nobody -->
+                @if (runner() && markTargets().length) {
+                  <button class="check" [class.done]="!!marked()" data-pad-row (keydown)="listKey($event)" (click)="nextMark()">
+                    <span class="tick">{{ marked() ? '✓' : '–' }}</span>
+                    <span class="t"><b>{{ marked() ? 'Tight marking on ' + marked()!.name : 'Nobody marked tightly' }}</b>
+                      <small>{{ marked() ? marked()!.position + ' · ' + marked()!.level + ' · from kick-off in FL26' : 'choose one of theirs to be marked in FL26' }}</small></span>
+                    <span class="go">Change ›</span>
                   </button>
                 }
               </div>
@@ -290,6 +299,17 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   protected readonly talk = signal<TalkOptionsView | null>(null);
   protected readonly busy = signal(false);
 
+  /** Who of theirs can be marked tightly in FL26, and the one chosen (null: nobody). */
+  protected readonly markTargets = signal<MarkTarget[]>([]);
+  protected readonly mark = signal<number | null>(null);
+  protected readonly marked = computed(() => this.markTargets().find(t => t.playerId === this.mark()) ?? null);
+
+  protected nextMark() {
+    const all = this.markTargets();
+    const at = all.findIndex(t => t.playerId === this.mark());
+    this.mark.set(all[at + 1]?.playerId ?? null);
+  }
+
   /** Your league's table, read for where the two sides stand. */
   protected readonly table = signal<StandingRow[]>([]);
 
@@ -306,6 +326,8 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     // where the two stand, for the line under the names (a league match only: a cup tie has no table)
     if (match.fixture.kind === 'league') void this.api.home().then(h => this.table.set(h.table)).catch(() => undefined);
     if (match.fixture.yours && match.fixture.homeGoals === null) void this.loadTalk(id);
+    if (link.installed && match.fixture.homeGoals === null) void this.api.markTargets(id).then(t => this.markTargets.set(t)).catch(() => this.markTargets.set([]));
+    else this.markTargets.set([]);
     if (link.play.running) this.watch();
     // the focus starts on what comes next: the report once it is played, else kicking off here
     padFocus(match.fixture.homeGoals !== null ? '.work [data-first]' : ['.work [data-way="watch"]:not(:disabled)', '.work [data-pad-row]:not(:disabled)']);
@@ -337,7 +359,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   protected async play(m: MatchView) {
     this.busy.set(true);
     await this.notify.guard(async () => {
-      this.exported.set(await this.api.playMatch(m.fixture.id));
+      this.exported.set(await this.api.playMatch(m.fixture.id, this.marked()?.playerId));
       this.link.set(await this.api.gameLink());
       this.watch();
     });

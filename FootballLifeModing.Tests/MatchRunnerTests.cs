@@ -208,6 +208,24 @@ public partial class CareerTests
                 }
             }
 
+            // tight marking: one of theirs by our id becomes the place the game knows him by, on your side only
+            var theirs = plan.UserIsHome ? plan.Away : plan.Home;
+            var markable = RunnerSquad.Markable(theirs);
+            Assert.Equal(Enumerable.Range(1, 10), markable.Select(x => x.Place));
+            var (place, man) = markable[^1];
+            Assert.Equal(theirs.Players[10].PlayerId, man.PlayerId);
+            new MatchExporter(db).Export(fixture.Id, man.PlayerId);
+            using (var squad = System.Text.Json.JsonDocument.Parse(File.ReadAllText(config.SquadFile)))
+            {
+                var (mine, other) = plan.UserIsHome ? ("home", "away") : ("away", "home");
+                var mark = squad.RootElement.GetProperty(mine).GetProperty("mark");
+                Assert.Equal((place, man.Name), (mark.GetProperty("place").GetInt32(), mark.GetProperty("name").GetString()!));
+                Assert.Equal(System.Text.Json.JsonValueKind.Null, squad.RootElement.GetProperty(other).GetProperty("mark").ValueKind);
+            }
+            // somebody who does not start is not marked, and you are told
+            Assert.Contains(new MatchExporter(db).Export(fixture.Id, theirs.Players[11].PlayerId).Warnings, w => w.Contains("nobody is marked"));
+            new MatchExporter(db).Export(fixture.Id);
+
             // every formation of the career has its eleven places, the keeper's first, nobody on top of anybody
             foreach (var formation in Formations.All)
             {
