@@ -9,7 +9,7 @@ namespace FootballLifeModing.GameLink;
 /// with the slot clubs, maps the game's player ids back to ours, and plays it as your result.
 /// A file that can't be used stays where it is, and the reason is reported.
 /// </summary>
-public sealed class ResultImporter(WorldDb db)
+public sealed class ResultImporter(WorldDb db, Func<WorldDb, CareerGame>? gameFor = null)
 {
     public sealed record Outcome(string File, bool Imported, string Message, long? FixtureId = null);
 
@@ -36,7 +36,8 @@ public sealed class ResultImporter(WorldDb db)
             if (map.Count > 0 && map.Values.First().Fixture != fixtureId)
                 return new Outcome(name, false, $"the last export was for another match ({map.Values.First().Fixture}); export this one and play it again", fixtureId);
 
-            var game = new CareerGame(db);
+            // the career with its structure files: without them a cup tie has no rules, and a shoot-out won leaves it with no winner
+            var game = gameFor?.Invoke(db) ?? new CareerGame(db);
             // the fixture's own two clubs (not its squads: the match may already be kept as a score)
             var clubs = db.Connection.Rows<(long Home, long Away)>("SELECT home_club_id, away_club_id FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
             if (clubs.Home == 0) return new Outcome(name, false, $"no fixture {fixtureId}", fixtureId);

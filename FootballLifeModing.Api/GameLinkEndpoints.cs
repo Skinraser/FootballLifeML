@@ -125,7 +125,7 @@ public sealed class ResultWatcher(World world) : BackgroundService
         {
             var config = GameLinkConfig.Load(db);
             if (config == null || new Engine.CareerGame(db).Info() is not { Started: true } || !Directory.Exists(config.ResultsDir)) return [];
-            var importer = new ResultImporter(db);
+            var importer = new ResultImporter(db, d => new CareerGame(d, world.PlayingDir).FromGeneral(world.Structures.Dir).FromWorld(world.Template));
             var done = new List<ResultImporter.Outcome>();
             foreach (var path in Directory.GetFiles(config.ResultsDir, "*.json").OrderBy(File.GetLastWriteTimeUtc))
             {

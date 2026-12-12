@@ -45,11 +45,11 @@ function Read-SelectedRow([System.Drawing.Bitmap]$bmp) {
 
 function Read-Names([System.Drawing.Bitmap]$bmp) {
   $rows = @{}
-  foreach ($w in (Get-Words $bmp 140 118 245 395 'en-US' 3 120 $false)) {
-    $i = [int][math]::Round(($w.Y - 131) / 28.0); if ($i -lt 0 -or $i -gt 13) { continue }
+  foreach ($w in (Get-Words $bmp 140 118 245 480 'en-US' 3 120 $false)) {
+    $i = [int][math]::Round(($w.Y - 131) / 28.0); if ($i -lt 0 -or $i -gt 16) { continue }
     if (-not $rows.ContainsKey($i)) { $rows[$i] = @() }; $rows[$i] += $w.Text
   }
-  0..13 | ForEach-Object { ($rows[$_] -join ' ').Trim() }
+  0..16 | ForEach-Object { ($rows[$_] -join ' ').Trim() }     # 11 starters and up to 6 substitutes (the sixth in extra time)
 }
 
 function Read-Team([System.Drawing.Bitmap]$bmp) { ((Get-Words $bmp 80 40 215 45 'en-US' 3 170 $true) | ForEach-Object { $_.Text }) -join ' ' }
