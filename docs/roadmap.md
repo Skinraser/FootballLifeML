@@ -151,14 +151,18 @@ money is its country's top division divided by the cube of the level rather than
 own; and the curve flattens below level 62, so the very bottom of the world is still worth more
 than it should be and bleeds slowly.
 
-Still missing on the board:
+~~Youth objectives, and boards that differ.~~ **Built 2026-12-13** ([board.md](board.md)): every
+board has a hidden character read off its club (careful, backed, develops, hungry, local, patient),
+which picks its asks (young players' minutes, money from sales, home players' minutes, the derby,
+the wage bill) and weights every ask Must, Should or Would like.
 
-- Youth objectives.
-- Promises made when you take a job ([manager-market.md](manager-market.md) has the job; the
-  interview does not exist).
+Still missing on the board, planned in [board.md](board.md):
+
+- The season meeting: arguing an objective down, or offering more for money or time.
 - Asking the board for money: a bigger transfer budget, moving money between transfer and wages.
-- Board demands: play the youth, sell before you buy, a style of football.
-- A board that raises its demands after a good start, or objectives you can argue down.
+- Board demands: play the youth, sell before you buy, a style of football; the January review.
+- Promises made when you take a job, alongside [manager-contracts.md](manager-contracts.md)'s terms
+  (the interview itself exists: [manager-market.md](manager-market.md)).
 
 ## 5. Transfers, the rest of them
 

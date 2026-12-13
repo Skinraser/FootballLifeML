@@ -107,7 +107,7 @@ import { listKey, padFocus } from '../shared/pad-list';
               <div class="box"><span class="rule bad"></span><div><b>If it is missed</b><small>{{ ifMissed(o) }}</small></div></div>
               <p class="note">Each objective was set from where your squad's strength ranked when the season began, and it is kept as it
                 was set: signing or selling a player afterwards does not move it. Every result moves confidence by how it compares with
-                what a squad like yours should take; the final league position counts most, and the cups a little.</p>
+                what a squad like yours should take; the final league position counts most, and every other ask by how hard the board pressed it.</p>
             } @else {
               <p class="quiet">Nothing to show until the board asks for something.</p>
             }
@@ -179,6 +179,7 @@ import { listKey, padFocus } from '../shared/pad-list';
     .pill { font: 700 11px var(--body-font); letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
     .pill.hot { background: var(--accent); color: var(--accent-ink); }
     .pill.info { background: rgba(90, 169, 255, .16); color: var(--info); }
+    .pill.mute { background: rgba(255, 255, 255, .08); color: var(--muted); }
     .detail h4 { margin: 0; font: 800 30px/1.1 var(--heading); }
     .quote { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text); }
     .said { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -222,7 +223,7 @@ export class ClubPage extends CareerPage {
     const s = this.standing(o);
     const p = this.priority(o);
     return { id: o.id, title: o.text, detail: s.line || o.name, status: s.status, colour: s.colour, progress: s.progress,
-      stripe: p.tone === 'hot' ? 'var(--accent)' : 'var(--info)' };
+      stripe: p.tone === 'hot' ? 'var(--accent)' : p.tone === 'info' ? 'var(--info)' : 'rgba(255, 255, 255, .3)' };
   }));
 
   /** Newest first, as the list reads. */
@@ -269,13 +270,30 @@ export class ClubPage extends CareerPage {
     return `conic-gradient(${confidenceColour(v)} 0 ${v}%, rgba(255,255,255,.08) ${v}% 100%)`;
   }
 
-  /** How hard the board presses an ask: the league and the money most; the cups and Europe a little either way. */
+  /** How hard the board presses an ask, as it wrote it down (docs/board.md). */
   protected priority(o: ObjectiveView) {
-    return o.kind === 'league' || o.kind === 'finance' ? { label: 'High', tone: 'hot' } : { label: 'Medium', tone: 'info' };
+    return o.weight === 'must' ? { label: 'Must', tone: 'hot' }
+      : o.weight === 'like' ? { label: 'Would like', tone: 'mute' } : { label: 'Should', tone: 'info' };
   }
 
   protected kindName(kind: string) {
-    return kind === 'league' ? 'League' : kind === 'cup' ? 'Cup' : kind === 'finance' ? 'Money' : 'Europe';
+    switch (kind) {
+      case 'league': return 'League';
+      case 'cup': return 'Cup';
+      case 'finance': return 'Money';
+      case 'continental': return 'Europe';
+      case 'youth': return 'Youth';
+      case 'sales': return 'Transfers';
+      case 'homegrown': return 'Home players';
+      case 'rival': return 'Derby';
+      case 'wages': return 'Wages';
+      default: return '';
+    }
+  }
+
+  /** What meeting or missing an ask moves confidence by: its weight. */
+  private worth(o: ObjectiveView) {
+    return o.weight === 'must' ? 'four' : o.weight === 'like' ? 'one' : 'two';
   }
 
   /** Where an ask stands: its word and colour, a line for the card, the three facts, and a bar when there is one to draw. */
@@ -316,12 +334,12 @@ export class ClubPage extends CareerPage {
   protected ifMet(o: ObjectiveView) {
     return o.kind === 'league'
       ? 'The league finish counts most of anything the board judges: finishing on the target holds confidence, and each place above it adds four.'
-      : 'Confidence up by two when it is judged — at the season’s end, or when a European run is over.';
+      : `Confidence up by ${this.worth(o)} when it is judged — at the season’s end, or when a European run is over.`;
   }
   protected ifMissed(o: ObjectiveView) {
     return o.kind === 'league'
       ? 'Down by four a place below it, the biggest fall of anything the board judges; going down costs twenty.'
-      : 'Confidence down by two when it is judged. The league finish weighs far more.';
+      : `Confidence down by ${this.worth(o)} when it is judged. The league finish weighs more.`;
   }
 
   /** Y: every letter the board has sent, each in full. */

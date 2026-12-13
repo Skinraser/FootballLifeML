@@ -551,7 +551,10 @@ static class SchemaSql
                                                          -- why this row exists, where it replaced another
                                                          reason TEXT,
                                                          -- null while the season runs, then 'met', 'missed' or 'superseded'
-                                                         outcome TEXT, result INTEGER, result_text TEXT, closed_on TEXT)
+                                                         outcome TEXT, result INTEGER, result_text TEXT, closed_on TEXT,
+                                                         -- how hard the board presses it: 'must', 'should' or 'like'
+                                                         -- (docs/board.md); null on a row written before weights
+                                                         weight TEXT)
             """;
         yield return "CREATE UNIQUE INDEX IF NOT EXISTS career_objective_one ON career_objective (season, club_id, kind, competition) WHERE outcome IS NOT 'superseded'";
 
@@ -930,6 +933,7 @@ static class SchemaSql
         yield return "CREATE INDEX IF NOT EXISTS career_nation_ask_open ON career_nation_ask (outcome)";
         foreach (var sql in Watching()) yield return sql;
         foreach (var sql in BoardMoves()) yield return sql;
+        foreach (var sql in BoardCharacter()) yield return sql;
     }
 
     /// <summary>
@@ -975,6 +979,21 @@ static class SchemaSql
                                                           what TEXT NOT NULL, why TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_confidence_club ON career_confidence (club_id, season)";
+    }
+
+    /// <summary>
+    /// What a board is like, a season at a time (docs/board.md): six leanings, each 0 to 1, read
+    /// from the club's facts on the day the season's objectives are written. Never shown; what the
+    /// board asks for and how it answers you are made from it.
+    /// </summary>
+    public static IEnumerable<string> BoardCharacter()
+    {
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_board (club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                     careful REAL NOT NULL, backed REAL NOT NULL, develops REAL NOT NULL,
+                                                     hungry REAL NOT NULL, local REAL NOT NULL, patient REAL NOT NULL,
+                                                     PRIMARY KEY (club_id, season))
+            """;
     }
 
     static string Column(FieldDef f)

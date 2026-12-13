@@ -24,9 +24,12 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// How far below the warning line a board lets its confidence in you fall, a turned crowd
-    /// counted in: eight for the hastiest board, fourteen for the most patient.
+    /// counted in: eight for the hastiest board, fourteen for the most patient, and then what its
+    /// character adds — a hungry board two less, a local one that develops its own up to two more
+    /// (docs/board.md). A season begun before boards had a character is read on temperament alone.
     /// </summary>
-    internal int BoardPatience(Row c, long club) => 8 + Temper(c, club, 7);
+    internal int BoardPatience(Row c, long club) =>
+        8 + Temper(c, club, 7) + (BoardCharacterOf(club, YourSeason(c))?.PatienceLean ?? 0);
 
     /// <summary>
     /// How many disappointments a country's association stands from its campaigns under one

@@ -198,8 +198,16 @@ asked for* — a row per objective with the ask, the reasoning under it, and its
 season has closed. `BoardView.Objectives` carries all of them, `BoardView.Expectation` and
 `TargetPosition` the league one's own words and number.
 
+## Weights, and the asks a board's character makes
+
+Since 2026-12-13 ([board.md](board.md)) every row carries a **weight** (Must, Should, Would like)
+that decides what meeting or missing it moves confidence by: 4, 2 or 1, in place of the flat ±2
+every objective beyond the league used to be worth. A board's hidden character, read from the club,
+decides the weights and adds asks of its own: young players' minutes, money from sales, home players'
+minutes, finishing above the derby rival, and the wage bill. They are written and judged by the same
+rule as everything on this page.
+
 ## What is not modelled yet
 
-Youth objectives (promised in [data-model.md](data-model.md) since the start), objectives you can
-negotiate with the board or argue down, and a board that raises its demands after a good start.
-They are in [roadmap.md](roadmap.md).
+Objectives you can negotiate with the board or argue down, a board that raises its demands after a
+good start, and asks that run over several seasons. They are parts 2 to 4 of [board.md](board.md).

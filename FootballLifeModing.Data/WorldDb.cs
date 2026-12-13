@@ -911,6 +911,11 @@ public sealed class WorldDb : IDisposable
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_vacancy'", transaction: tx) > 0
                 && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_vacancy') WHERE name = 'need'", transaction: tx) == 0)
                 _conn.Execute("ALTER TABLE career_vacancy ADD COLUMN need TEXT", transaction: tx);
+            // an objective's weight (docs/board.md), likewise without a version: a row written before
+            // weights leaves it null and reads as what it was worth then
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_objective'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_objective') WHERE name = 'weight'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE career_objective ADD COLUMN weight TEXT", transaction: tx);
             // the weeks' money by source (CareerGame.FinanceOutlook), likewise without a version:
             // a week written before these were kept leaves them null and is read as totals only
             foreach (var column in new[] { "in_gate", "in_tv", "in_commercial", "in_prize", "in_transfers", "out_wages", "out_running", "out_transfers" })

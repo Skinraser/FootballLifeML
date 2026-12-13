@@ -405,7 +405,7 @@ export type MessageCard =
     }
   | {
       card: 'objectives'; stage: 'season' | 'added' | 'revised'; label: string; transferBudget: number | null; was?: string;
-      items: { name: string; kind: string; text: string; detail: string }[];
+      items: { name: string; kind: string; text: string; detail: string; weight?: 'must' | 'should' | 'like' }[];
     }
   | {
       card: 'season'; label: string; place: number; of: number; group: string | null; points: number;
@@ -1111,7 +1111,7 @@ export interface PrizeLine { name: string; reached: string; amount: number }
  */
 export interface ObjectiveView {
   id: number;
-  kind: 'league' | 'cup' | 'continental' | 'finance';
+  kind: 'league' | 'cup' | 'continental' | 'finance' | 'youth' | 'sales' | 'homegrown' | 'rival' | 'wages';
   competition: string;
   name: string;
   target: number;
@@ -1122,6 +1122,8 @@ export interface ObjectiveView {
   outcome: 'met' | 'missed' | 'superseded' | null;
   result: number | null;
   resultText: string | null;
+  /** How hard the board presses it, and so what meeting or missing it is worth (docs/board.md). */
+  weight: 'must' | 'should' | 'like';
 }
 
 export interface BoardView {

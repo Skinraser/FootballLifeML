@@ -32,6 +32,37 @@ public sealed partial class CareerGame
 
         /// <summary>The books: what the board wants the season to do to the bank balance.</summary>
         public const string Finance = "finance";
+
+        // what a board asks for because of what it is like (docs/board.md, CareerGame.BoardAsks)
+
+        /// <summary>Minutes for the club's own young players.</summary>
+        public const string Youth = "youth";
+        /// <summary>Money from selling players.</summary>
+        public const string Sales = "sales";
+        /// <summary>A share of the season's minutes for players from the club's own country.</summary>
+        public const string HomeGrown = "homegrown";
+        /// <summary>Finishing above the club's derby rival.</summary>
+        public const string Rival = "rival";
+        /// <summary>The weekly wage bill kept under a figure.</summary>
+        public const string Wages = "wages";
+    }
+
+    /// <summary>How hard a board presses an ask, and what meeting or missing it is worth (docs/board.md).</summary>
+    public static class ObjectiveWeights
+    {
+        public const string Must = "must";
+        public const string Should = "should";
+        public const string Like = "like";
+
+        /// <summary>
+        /// A row's weight, and for a row written before weights the one it was worth then: the
+        /// league the most, everything else two either way.
+        /// </summary>
+        public static string Of(string kind, string? weight) =>
+            weight ?? (kind == ObjectiveKinds.League ? Must : Should);
+
+        /// <summary>What meeting it adds to the board's confidence, and missing it takes off.</summary>
+        public static int Worth(string weight) => weight switch { Must => 4, Like => 1, _ => 2 };
     }
 
     public static class ObjectiveOutcomes
@@ -45,12 +76,13 @@ public sealed partial class CareerGame
 
     internal sealed record ObjectiveRow(long Id, long Season, long ClubId, string Kind, string Competition, string Name,
                                         long Target, string Text, string Detail, string SetOn, string? Reason,
-                                        string? Outcome, long? Result, string? ResultText, string? ClosedOn);
+                                        string? Outcome, long? Result, string? ResultText, string? ClosedOn,
+                                        string? Weight = null);
 
     const string ObjectiveColumns =
         "id AS Id, season AS Season, club_id AS ClubId, kind AS Kind, competition AS Competition, name AS Name, " +
         "target AS Target, text AS Text, detail AS Detail, set_on AS SetOn, reason AS Reason, " +
-        "outcome AS Outcome, result AS Result, result_text AS ResultText, closed_on AS ClosedOn";
+        "outcome AS Outcome, result AS Result, result_text AS ResultText, closed_on AS ClosedOn, weight AS Weight";
 
     // ---- reading them ----
 
@@ -72,7 +104,7 @@ public sealed partial class CareerGame
 
     static ObjectiveView ToView(ObjectiveRow o) => new(
         o.Id, o.Kind, o.Competition, o.Name, o.Target, o.Text, o.Detail, o.SetOn, o.Reason,
-        o.Outcome, o.Result, o.ResultText);
+        o.Outcome, o.Result, o.ResultText, ObjectiveWeights.Of(o.Kind, o.Weight));
 
     // ---- writing them ----
 
@@ -101,14 +133,17 @@ public sealed partial class CareerGame
                 """, new { season, id = c.CompetitionId }) > 0;
             if (split) ReviseLeagueObjective(c, on, league);
         }
-        else
-        {
-            SetLeagueObjective(c, on, season);
-        }
+        var opened = false;
+        if (have.All(o => o.Kind != ObjectiveKinds.League))
+            opened = SetLeagueObjective(c, on, season);
 
         SetCupObjectives(c, on, season, have);
         SetContinentalObjectives(c, on, season, have);
         SetFinanceObjective(c, on, season, have);
+        // what this board asks for because of what it is like: written with the league, on the day
+        // the season is laid out or you walk in, so a season already running when boards got a
+        // character is left as it was asked and the next one has them (CareerGame.BoardAsks)
+        if (opened) SetBoardAsks(c, on, season);
 
         // A competition becomes yours in the middle of a season — the day the draw puts you in
         // Europe — and an objective that arrives unannounced is the thing this file exists to
@@ -149,15 +184,33 @@ public sealed partial class CareerGame
     }
 
     long Objective(Row c, DateOnly on, int season, string kind, string competition, string name,
-                   long target, string text, string detail, string? reason = null) =>
+                   long target, string text, string detail, string? reason = null, string? weight = null) =>
         _conn.ExecuteScalar<long>("""
-            INSERT INTO career_objective (season, club_id, kind, competition, name, target, text, detail, set_on, reason)
-            VALUES (@season, @club, @kind, @competition, @name, @target, @text, @detail, @on, @reason)
+            INSERT INTO career_objective (season, club_id, kind, competition, name, target, text, detail, set_on, reason, weight)
+            VALUES (@season, @club, @kind, @competition, @name, @target, @text, @detail, @on, @reason, @weight)
             RETURNING id
             """, new
         {
             season, club = c.ClubId, kind, competition, name, target, text, detail, on = Iso(on), reason,
+            weight = weight ?? WeightFor(kind, BoardCharacterOf(c.ClubId, season)),
         });
+
+    /// <summary>
+    /// How hard this board presses an ask of the four every club has. The league is always a Must;
+    /// the books are a Must to a careful board and Would like to a backed one; the cups and Europe
+    /// weigh more with a hungry one. A season with no character keeps what every ask was worth
+    /// before (docs/board.md).
+    /// </summary>
+    static string? WeightFor(string kind, BoardCharacter? b) => kind switch
+    {
+        ObjectiveKinds.League => ObjectiveWeights.Must,
+        _ when b == null => null,
+        ObjectiveKinds.Finance => b.Careful >= 0.5 ? ObjectiveWeights.Must
+                                : b.Backed >= 0.6 ? ObjectiveWeights.Like : ObjectiveWeights.Should,
+        ObjectiveKinds.Cup => b.Hungry >= 0.6 ? ObjectiveWeights.Should : ObjectiveWeights.Like,
+        ObjectiveKinds.Continental => b.Hungry >= 0.7 && b.Backed >= 0.4 ? ObjectiveWeights.Must : ObjectiveWeights.Should,
+        _ => null,
+    };
 
     // ---- the league ----
 
@@ -173,12 +226,17 @@ public sealed partial class CareerGame
     /// July, when nothing has been played.
     /// </para>
     /// </summary>
-    void SetLeagueObjective(Row c, DateOnly on, int season)
+    bool SetLeagueObjective(Row c, DateOnly on, int season)
     {
         var squads = Squads(c.CompetitionId, on);
-        if (squads.Count < 2) return;
+        if (squads.Count < 2) return false;
         var clubs = squads.Count;
-        var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, clubs);
+        var ranks = StrengthRanks(squads);
+        var rank = ranks.GetValueOrDefault(c.ClubId, clubs);
+        // what the board is like this season, read the day it first asks for anything, so every
+        // ask written after it — the cups, the books, Europe when it comes — is weighted by it
+        KeepBoardCharacter(c, c.ClubId, season, on, rank, clubs);
+        _askRanks = ranks;
         var (name, target, text, why) = LeagueTarget(c.CompetitionId, rank, clubs);
         long place = target;
         string? reason = null;
@@ -186,7 +244,11 @@ public sealed partial class CareerGame
             (place, text, why, reason) = here;
         Objective(c, on, season, ObjectiveKinds.League, c.CompetitionId.ToString(CultureInfo.InvariantCulture),
                   name, place, text, why, reason);
+        return true;
     }
+
+    /// <summary>The league's strength ranks as the league objective read them, for the asks written beside it.</summary>
+    Dictionary<long, int>? _askRanks;
 
     /// <summary>
     /// The first place that goes down in a league, from its own file; 0 where the file names none
@@ -477,7 +539,8 @@ public sealed partial class CareerGame
                 ObjectiveKinds.League => ((long?)leaguePlace, $"finished {Ordinal(leaguePlace)}"),
                 ObjectiveKinds.Cup => CupReached(season, o.Competition, c.ClubId),
                 ObjectiveKinds.Finance => FinanceReached(c.ClubId),
-                _ => ContinentalReached(season, o.Competition, c.ClubId),
+                ObjectiveKinds.Continental => ContinentalReached(season, o.Competition, c.ClubId),
+                _ => AskReached(c, season, o),
             };
             // null is "nothing to judge on" — a cup whose file has gone, or a competition the
             // club never played a match in. A number is always a real answer, and it has to be
@@ -487,8 +550,14 @@ public sealed partial class CareerGame
             // writes its season up in December, with the league phase still being played and the
             // knockouts in February. It is judged when the run ends (JudgeLateObjectives)
             if (o.Kind == ObjectiveKinds.Continental && StillInContinental(season, o.Competition, c.ClubId)) continue;
-            // a league is met by finishing at or above the place; a knockout by reaching the round
-            var met = o.Kind == ObjectiveKinds.League ? reached <= o.Target : reached >= o.Target;
+            // a league is met by finishing at or above the place; a knockout by reaching the round;
+            // the asks a board's character makes each say which way they are met (AskMet)
+            var met = o.Kind switch
+            {
+                ObjectiveKinds.League => reached <= o.Target,
+                ObjectiveKinds.Cup or ObjectiveKinds.Continental or ObjectiveKinds.Finance => reached >= o.Target,
+                _ => AskMet(o, reached),
+            };
             _conn.Execute("""
                 UPDATE career_objective SET outcome = @outcome, result = @result, result_text = @text, closed_on = @day
                 WHERE id = @id
@@ -616,7 +685,8 @@ public sealed partial class CareerGame
             if (!StillInContinental((int)early.Season, early.Competition, club)) continue;
             _conn.Execute("UPDATE career_objective SET outcome = NULL, result = NULL, result_text = NULL, closed_on = NULL WHERE id = @id",
                 new { id = early.Id });
-            BoardBy(day, 2, $"The {early.Name} run is still going", "judged too early; the board will judge it when the run ends");
+            BoardBy(day, ObjectiveWeights.Worth(ObjectiveWeights.Of(early.Kind, early.Weight)), $"The {early.Name} run is still going",
+                "judged too early; the board will judge it when the run ends");
         }
         var open = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
@@ -633,8 +703,9 @@ public sealed partial class CareerGame
             _conn.Execute("""
                 UPDATE career_objective SET outcome = @outcome, result = @reached, result_text = @what, closed_on = @day WHERE id = @id
                 """, new { id = o.Id, outcome = met ? ObjectiveOutcomes.Met : ObjectiveOutcomes.Missed, reached, what, day = Iso(day) });
-            // the same weight the season's write-up gives each objective beyond the league
-            BoardBy(day, met ? 2 : -2, $"{o.Text}: {(met ? "met" : "missed")}", $"{o.Name}: you {what}");
+            // the weight it was asked with, as the season's write-up gives each objective beyond the league
+            var worth = ObjectiveWeights.Worth(ObjectiveWeights.Of(o.Kind, o.Weight));
+            BoardBy(day, met ? worth : -worth, $"{o.Text}: {(met ? "met" : "missed")}", $"{o.Name}: you {what}");
             Send(day, "board", $"The board on the {o.Name}",
                 $"{o.Text}: {(met ? "met" : "missed")} — you {what}. "
                 + (met ? "The board is pleased with the run." : "The board had hoped for more from the run."),
@@ -660,9 +731,10 @@ public sealed partial class CareerGame
         var still = waiting.Count == 0 ? ""
             : $" The {string.Join(" and the ", waiting)} {(waiting.Count == 1 ? "is" : "are")} still being played: the board will judge {(waiting.Count == 1 ? "it" : "them")} when your run ends.";
         if (judged.Count == 0) return (still, confidence);
-        var met = judged.Count(o => o.Outcome == ObjectiveOutcomes.Met);
-        // the cups move the board, but nothing like the league does: a season is still its table
-        var moved = Math.Clamp(confidence + (met * 2) - ((judged.Count - met) * 2), 0, 100);
+        // each moves the board by the weight it was asked with: a Must four, a Should two, a Would
+        // like one. The league is judged on its own, bigger scale: a season is still its table
+        var moved = Math.Clamp(confidence + judged.Sum(o =>
+            (o.Outcome == ObjectiveOutcomes.Met ? 1 : -1) * ObjectiveWeights.Worth(ObjectiveWeights.Of(o.Kind, o.Weight))), 0, 100);
         var parts = judged.Select(o =>
             $"{o.Name}: {LowerFirst(o.Text)} — {(o.Outcome == ObjectiveOutcomes.Met ? "met" : "missed")}, you {o.ResultText}");
         return ($" Beyond the league — {string.Join("; ", parts)}.{still}", moved);
@@ -674,6 +746,8 @@ public sealed partial class CareerGame
 /// null while the season runs, then met, missed, or superseded where the competition changed
 /// shape under it and the board asked again.
 /// </summary>
+/// <paramref name="Weight"/> is how hard the board presses it — must, should or like — and decides what
+/// meeting or missing it is worth (docs/board.md).
 public sealed record ObjectiveView(long Id, string Kind, string Competition, string Name, long Target, string Text,
                                    string Detail, string SetOn, string? Reason, string? Outcome, long? Result,
-                                   string? ResultText);
+                                   string? ResultText, string Weight);

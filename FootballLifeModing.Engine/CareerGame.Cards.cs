@@ -129,7 +129,7 @@ public sealed partial class CareerGame
     internal object ObjectivesCard(string stage, string label, IEnumerable<ObjectiveView> asked, long? transferBudget = null) => new
     {
         card = "objectives", stage, label, transferBudget,
-        items = asked.Select(o => new { name = o.Name, kind = o.Kind, text = o.Text, detail = o.Detail }).ToList(),
+        items = asked.Select(o => new { name = o.Name, kind = o.Kind, text = o.Text, detail = o.Detail, weight = o.Weight }).ToList(),
     };
 
     /// <summary>A bid's card again, for a bid that has moved since it came in.</summary>
