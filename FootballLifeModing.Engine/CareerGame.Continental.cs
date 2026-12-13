@@ -219,7 +219,10 @@ public sealed partial class CareerGame
             // where the file says so, the place left behind goes to the best club already entering
             // a qualifying round, which moves up into it (UEFA): no country gains a club by it
             else if (holder.Adds && holder.VacatedFrom is { Count: > 0 } from && MoveUp(from) is { } up)
-                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = up });
+            {
+                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = up.Club });
+                Refill(from, up.Stage);
+            }
             else if (holder.Adds && Spare() is { } spare)
                 rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = spare });
         }
@@ -228,7 +231,23 @@ public sealed partial class CareerGame
         // among those entering one of these stages, taken out of its round. A club never moves up
         // past a club of its own association that enters a later round (UEFA's rule against
         // leapfrogging). Without a club ranking, the best club of the best-ranked association.
-        long? MoveUp(List<string> stages)
+        // and the round that club left is filled the same way from the rounds before it, on its own
+        // path, so it is the earliest round that ends up a club short. Left where it was, a play-off
+        // played with 23 clubs: a bye, one loser too few, and a Conference League of 35.
+        void Refill(List<string> stages, string gap)
+        {
+            var at = competition.Stages.Select((st, i) => (st, i)).ToDictionary(x => x.st.Id, x => (x.i, x.st.Path));
+            while (true)
+            {
+                var below = stages.Where(s => at.ContainsKey(s) && at[s].i < at[gap].i
+                                              && (at[s].Path == null || at[gap].Path == null || at[s].Path == at[gap].Path)).ToList();
+                if (below.Count == 0 || MoveUp(below) is not { } next) return;
+                rows.Add(new { edition, competition = competition.Id, stage = gap, club = next.Club });
+                gap = next.Stage;
+            }
+        }
+
+        (long Club, string Stage)? MoveUp(List<string> stages)
         {
             var at = competition.Stages.Select((st, i) => (st.Id, i)).ToDictionary(x => x.Id, x => x.i);
             var entering = rows
@@ -247,7 +266,7 @@ public sealed partial class CareerGame
                 .FirstOrDefault();
             if (best.Row == null) return null;
             rows.Remove(best.Row);
-            return best.Club;
+            return (best.Club, best.Stage);
         }
 
         // the places a body hands out by a rule of its own rather than by an association's rank:

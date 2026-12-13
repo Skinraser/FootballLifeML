@@ -303,6 +303,36 @@ public class ContinentalPlacesTests
         Assert.DoesNotContain(tsd2, qualifying);
     }
 
+    [Fact]
+    public void A_round_a_club_moved_up_out_of_is_filled_from_the_round_before_it()
+    {
+        // champions straight into the groups, runners-up into the second qualifying round, third
+        // places into the first; the holder is in already, so a runner-up moves into the groups
+        // and a third-placed club takes its place: the second round keeps its four clubs
+        using var w = MakeRanked("CH");
+        Body(w, b =>
+        {
+            var c = b.Competitions[0];
+            StageDef Round(string id, string to, string date) => new()
+            {
+                Id = id, Name = id, Kind = "knockout", Legs = 1, Clubs = 4, Dates = [date],
+                Out = [new Flow { Who = "winners", To = to }],
+            };
+            c.Stages.InsertRange(0, [Round("tcl-q1", "tcl-q2", $"{Season}-07-10"), Round("tcl-q2", "tcl-grp", $"{Season}-07-20")]);
+            c.Entry.Rows.Add(new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "N2", Stage = "tcl-q2" }] });
+            c.Entry.Rows.Add(new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "N3", Stage = "tcl-q1" }] });
+            c.Entry.Holders = [new HolderEntry { Of = "tcl", Place = "winner", Stage = "tcl-grp", Adds = true, VacatedFrom = ["tcl-q1", "tcl-q2"] }];
+        });
+        var game = Start(w);
+        w.Db.Connection.Execute("INSERT INTO career_cont_won (edition, competition, club_id) VALUES (@e, 'tcl', @tsa3)", new { e = Fed, tsa3 = w.Tsa[3] });
+        var body = game.Bodies().Single();
+        game.BeginEdition(body, body.Competitions[0], Edition);
+
+        long In(string stage) => w.Db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE edition = @Edition AND stage = @stage", new { Edition, stage });
+        Assert.Equal((5L, 4L, 3L), (In("tcl-grp"), In("tcl-q2"), In("tcl-q1")));
+    }
+
     /// <summary>
     /// TSE has no league: its one club, TSA Club 1, plays in TSA's. TSE's file is a cup that names
     /// it, and the body gives TSE a cup-winner place.
