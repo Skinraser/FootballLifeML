@@ -156,13 +156,15 @@ board has a hidden character read off its club (careful, backed, develops, hungr
 which picks its asks (young players' minutes, money from sales, home players' minutes, the derby,
 the wage bill) and weights every ask Must, Should or Would like.
 
-Still missing on the board, planned in [board.md](board.md):
+~~The board two ways.~~ **Built 2026-12-13** ([board.md](board.md), parts 2–5): a season meeting
+where each ask is accepted, argued down with a true reason, or traded for money or a season's grace;
+asking the board for money or to move it between transfers and wages; standing demands (young players
+every month, sell before you buy, a wage cap, keep the favourite) and a halfway review that raises or
+lowers the league ask; promises asked for before you sign, which a board can break.
 
-- The season meeting: arguing an objective down, or offering more for money or time.
-- Asking the board for money: a bigger transfer budget, moving money between transfer and wages.
-- Board demands: play the youth, sell before you buy, a style of football; the January review.
-- Promises made when you take a job, alongside [manager-contracts.md](manager-contracts.md)'s terms
-  (the interview itself exists: [manager-market.md](manager-market.md)).
+Still missing on the board: long-term asks (Europe within three seasons), style asks (goals scored or
+conceded), a style-of-football demand, and the promises moving into
+[manager-contracts.md](manager-contracts.md)'s terms flow when that is built.
 
 ## 5. Transfers, the rest of them
 

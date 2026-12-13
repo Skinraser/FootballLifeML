@@ -1,8 +1,13 @@
 # The board as somebody you deal with
 
-Status: **design 2026-12-13; part 1 built the same day** (board character, weights, new objectives).
-Code: `FootballLifeModing.Engine/CareerGame.BoardCharacter.cs`, `CareerGame.BoardAsks.cs`,
-`CareerGame.Objectives.cs`. No schema version: `career_board` and `career_objective.weight` are made on open, like the other unversioned additions. Tests: `BoardCharacterTests`. Mockups: screens 47–51 on the pad design file, beside Board 38
+Status: **design 2026-12-13; all five parts built the same day.** Part 1 (character, weights, new
+objectives): `CareerGame.BoardCharacter.cs`, `CareerGame.BoardAsks.cs`, `CareerGame.Objectives.cs`. Part 2 (the
+season meeting): `CareerGame.BoardMeeting.cs`. Part 3 (asking mid-season): `CareerGame.BoardAsk.cs`. Part 4
+(demands, the halfway review): `CareerGame.BoardDemands.cs`. Part 5 (promises before you sign):
+`CareerGame.JobPromises.cs`. Screens: Club → Board (X talks to the board), `shared/board-dialogs.ts`, and a
+terms step after "Take the job". No schema version: `career_board`, `career_meeting`, `career_meeting_answer`,
+`career_board_ask`, `career_demand`, `career_review`, `career_board_promise` and `career_objective.weight` are
+made on open, like the other unversioned additions. Tests: `BoardCharacterTests`, `BoardTwoWayTests`. Mockups: screens 47–51 on the pad design file, beside Board 38
 and Letters 39. Companion to [objectives.md](objectives.md) (how an ask is written and judged),
 [manager-contracts.md](manager-contracts.md) (your contract: wage, length, clauses, renewals) and
 [conversations.md](conversations.md) (what the board asks you between results).
@@ -94,7 +99,7 @@ about the bank, a local one about its own people.
 What is not here yet: **long-term asks** ("a European group stage within three seasons"),
 which need a row that outlives its season, and **style asks** (goals scored, goals conceded).
 
-## The season meeting (part 2)
+## The season meeting (part 2) — built
 
 Screens 47–50. The letter the board sends when the season begins (1 July, or 1 January in a
 calendar-year country) becomes a sitting, one ask at a time, one decision per screen:
@@ -112,11 +117,37 @@ calendar-year country) becomes a sitting, one ask at a time, one decision per sc
   careful one less and only from sales). Asking past that is refused with the reason. A target you
   bought becomes your objective, and missing it is your miss, not the squad's.
 
-Nothing is written down until the meeting ends; after that the existing rule holds. Each answer goes
-through `BoardBy` into the confidence ledger with its reason. Your assistant gives a read in words
-before you choose, and there are no ± marks ([conversations.md](conversations.md)).
+**As built.** The meeting opens the day the league ask is written (the season's first day, or the day
+you take a job) and sits until your first league match, at least a week; X on Club → Board opens it, and
+X inside ends it. Each answer is written at once rather than at the end: an ask that changes is superseded,
+like a league split, so the old row stays with the reason. What is not talked about stands.
 
-## Asking the board, mid-season (part 3)
+- **Reasons** are offered only when true today. League: the wage bill ranks below the target
+  (strength rises with the gap); a player good enough for the eleven sold for a fee since the ask; a
+  youth or home-players ask pulling against a top-half place. Cups and Europe: the league comes first.
+  The books: the wage bill above the wage budget. The excuse ("the squad isn't good enough") is always
+  there, and is heard as one.
+- **How a board hears it**: the reason's strength, plus what the board is like (a careful board hears
+  the wage bill, a developing one the academy, a hungry one hears excuses), plus its confidence in you,
+  less for a Must, more for a Would like. Yes from 0.7, yes at a price from 0.45 (a tenth of the
+  transfer budget stays in the bank, or the board remembers it), otherwise no. Arguing costs 1, a no 3.
+- **Easier** is a lower place (a tenth of the league), three per cent of income on the books, a quarter
+  fewer youth minutes, ten points fewer home minutes, two-fifths less from sales, five per cent more on
+  the wage bill; a round to reach or a rival to beat is pressed one weight less instead.
+- **Offering more for money** (league only, one or two places): the board names its price first and you
+  take it or leave it. The price is half the bank beyond two months of wages at most, and a share of
+  income of 3–10% from Backed and Careful, scaled by confidence; a careful board halves it and pays it
+  only once you have sold for half of it. Too little to matter, and it says there is nothing to find. A
+  bought place is a Must.
+- **Offering more for time**: this season's place eased, and next season's league ask at least one
+  place better than this one was (`career_board_promise`, applied when that ask is written). Only a
+  patient or developing board that is not hungry agrees.
+
+Each answer goes through `BoardBy` into the confidence ledger with its reason. Your assistant reads the
+reason and the board's mood, never its character, in words; there are no ± marks
+([conversations.md](conversations.md)).
+
+## Asking the board, mid-season (part 3) — built
 
 A conversation you start: more transfer budget, more wage budget, or moving money between the two.
 It's answered from the same three things as the meeting: what the club has, the board's confidence in
@@ -124,7 +155,16 @@ you, and its character. A yes can carry a condition (sell first, or a target rai
 soon after a no is remembered. Asking for a new contract goes through the same door
 ([manager-contracts.md](manager-contracts.md), renewals).
 
-## Demands and the January review (part 4)
+**As built** (X on Club → Board when the board is not sitting): three sizes of each ask. What the board
+finds without conditions is a share of the bank beyond two months of wages, 0–80% from Backed, Careful and
+confidence; a wage rise is weighed at a year of it, and a careful board halves what it gives for wages.
+Up to twice that, a careful or developing board says yes once you have sold for half of it (released the
+Monday your fees received reach it), and a hungry one says yes for a league place one better. Beyond it,
+or with confidence under 25, no; asking the same again within six weeks of a no is refused and costs 1.
+Moving money: a year of wages is what moves either way; a careful board with a heavy wage bill refuses to
+turn transfer money into wages.
+
+## Demands and the January review (part 4) — built
 
 - **Standing demands**, lighter than objectives, from the character: play the youth, sell before you
   buy (when the club is overdrawn), keep the wage bill under a cap, don't sell a named favourite.
@@ -134,7 +174,17 @@ soon after a no is remembered. Asking for a new contract goes through the same d
   it. Like a league split, the old row is kept and marked superseded, with the reason. You can push
   back, and a hungry board will push harder.
 
-## Taking a job (part 5)
+**As built.** Demands are written with the season's asks: *not a month without our young players on
+the pitch* (Develops ≥ 0.6, read on the 1st over the month before's league matches, three or more),
+*sell before you buy* (overdrawn, or Careful ≥ 0.85), *nobody on more than* the top wage plus a tenth
+(Careful ≥ 0.6), *don't sell* the club's own best senior player (Local or Develops ≥ 0.5). Breaking one
+costs 3 the week it happens, once; at the write-up the rest are kept. The review comes the first Monday
+with half the league played (eight matches at least), once a season, not in a split league: four places
+or a fifth of the league ahead, the board puts a raise to you for a week (half the gap, two-thirds for a
+hungry board); as far behind, a board that is not hungry lowers the ask at once. Pushing back works with a
+board that is not hungry and has confidence of 55 or more; otherwise the raise stands and costs 1.
+
+## Taking a job (part 5) — built
 
 Shared with [manager-contracts.md](manager-contracts.md), which owns the contract itself (wage,
 length, clauses, the haggle). The board's part comes as extra screens after the clauses and before
@@ -151,17 +201,32 @@ you sign:
 The character also feeds the contract terms: a careful board offers shorter deals and dear release
 clauses, and a club fighting relegation is the one that adds a relegation clause.
 
+**As built**, before the contracts plan's own screens exist: "Take the job" on a club offer opens the
+terms step (`JobTerms`): the league ask in the board's words, the other asks it is the kind of board to
+make with their weights, what it would insist on, and three promises to ask for — money for the first
+window (a quarter of the transfer budget, or 3% of income), a tenth more for wages, and time (no sacking
+in the first season). It agrees to 1 + a sixth of your margin over its other names (0–3), one more for a
+backed board, one less for a careful one; money it could not find today it refuses; a hungry board never
+promises time. Money is paid when the next window opens, or at once in one; if the bank cannot cover it
+then, the promise is broken: +5 confidence, no sacking for 90 days, and resigning in that time costs your
+name nothing. Promises from another club lapse when you take a job.
+
 ## On the screen
 
-Part 1 changes one thing you can see: each ask on **Club → Board** shows its weight (Must, Should,
-Would like) in place of the old High/Medium, and "If it is met / missed" says what that weight is
-worth. Nothing about the character is shown. Screens 47–51 are the mockups for parts 2 to 5;
+Each ask on **Club → Board** shows its weight (Must, Should, Would like), and "If it is met / missed"
+says what that weight is worth. While the board sits, a call above the asks says until when, and X opens
+the meeting; otherwise X opens *Talk to the board* (money, moving money, and the halfway review when one is
+on the table). Under the asks, *The board insists* lists the demands and how each stands, and the promises
+between you. Nothing about the character is shown. Screens 47–51 are the mockups for parts 2 to 5;
 screen 51 shows three Georgian clubs of similar strength asking for different things on the same day.
 
 ## Order of building
 
 1. **Character, weights and the new asks.** Built.
-2. The season meeting.
-3. Asking the board mid-season.
-4. Demands and the January review.
-5. Taking a job, alongside the contracts plan's terms screens.
+2. **The season meeting.** Built.
+3. **Asking the board mid-season.** Built.
+4. **Demands and the halfway review.** Built.
+5. **Taking a job.** Built as its own step; it moves into the contracts plan's terms flow, after the
+   clauses, when that is built.
+
+Not yet: long-term asks, style asks, and a world club's board having a character of its own.

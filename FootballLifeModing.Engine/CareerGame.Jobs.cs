@@ -523,7 +523,12 @@ public sealed partial class CareerGame
         // what the board expects of you here, asked on the day you walk in rather than whenever a
         // screen is next opened: a season taken over in January is read from the table as it
         // stands today (CareerGame.MidSeason)
-        if (Current is { } now) EnsureObjectives(now, day);
+        if (Current is { } now)
+        {
+            EnsureObjectives(now, day);
+            // and what it promised you before you signed becomes its word (CareerGame.JobPromises)
+            PromisesOnJoining(now, o, day);
+        }
         AutoPick();
         Send(day, "board", $"Welcome to {to}", $"The board welcomes {c.ManagerName} as the new manager of {to}.", data: JobCard("appointed", o.ClubId));
         return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
@@ -599,10 +604,14 @@ public sealed partial class CareerGame
         }
         if (!Managing(c)) throw new InvalidOperationException("you have no club to resign from");
         var club = ClubName(c.ClubId);
+        // a board that broke its word to you lately cannot hold the walk-out against you (CareerGame.JobPromises)
+        var wronged = BoardBrokeItsWord(c, c.Date);
         LeaveJob(c, c.Date, "resigned", "club");
-        ReputationResigned(c, c.Date, club);
+        if (!wronged) ReputationResigned(c, c.Date, club);
         Send(c.Date, "board", $"You have resigned as manager of {club}",
-             $"{c.ManagerName} has left {club} by mutual consent. You are out of work until another club comes for you.",
+             wronged
+                 ? $"{c.ManagerName} has left {club}, who broke their word to him. Nobody holds it against him. You are out of work until another club comes for you."
+                 : $"{c.ManagerName} has left {club} by mutual consent. You are out of work until another club comes for you.",
              data: JobCard("resigned", c.ClubId));
         return $"You have resigned as manager of {club}.";
     }
@@ -672,6 +681,8 @@ public sealed partial class CareerGame
     {
         var c = Require();
         if (!Managing(c) || c.BoardConfidence >= Board.WarningBelow) return false;
+        // time it promised you when you signed, or its word broken lately (CareerGame.JobPromises)
+        if (Sheltered(c, day)) return false;
         // The crowd does not sack anybody on its own, and it does not put you in danger either —
         // the board's own patience is still the only thing that decides whether you are in
         // trouble. What a turned ground does is make trouble you are already in worse, which is

@@ -705,8 +705,12 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // a window's news comes on its first day and on deadline day, its last, as in real life:
             // the window shuts that evening, so the day itself is still yours to do deals
             if (window != null && window != SeasonCalendar.Window(d.AddDays(-1)))
+            {
                 Send(d, "news", $"The {InSentence(window)} is open", "Clubs can sign players again.",
                     importance: Importance.Stop);
+                // and the money a board promised you when you took the job is found, or not (CareerGame.JobPromises)
+                KeepJobPromises(d);
+            }
             if (window != null && window != SeasonCalendar.Window(d.AddDays(1)))
                 Send(d, "news", $"Deadline day: the {InSentence(window)} closes tonight",
                     "Today is the last day to sign players until the next window.", importance: Importance.Stop);
@@ -737,6 +741,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // (docs/conversations.md)
                 JudgePledges(d);
                 ConversationsFor(d);
+                // and what the board insists on, the money it held back until you sold, and once half
+                // the league is played its second look at the league ask (docs/board.md)
+                WatchDemands(d);
+                ReleaseWaitingAsks(d);
+                HalfwayReview(d);
                 if (window != null)
                 {
                     // the clubs talk to the men whose deals are running down before anybody is
@@ -753,6 +762,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             }
             if (d.Day == 1)
             {
+                // a month without the club's own young players on the pitch, where the board said not to
+                WatchYouthMonth(d);
                 // the deals with a review in them are looked at against where the club stands,
                 // before the month's money is paid out of them (docs/sponsorship.md)
                 ReviewSponsorsMonthly(d);

@@ -1126,6 +1126,81 @@ export interface ObjectiveView {
   weight: 'must' | 'should' | 'like';
 }
 
+/** The season's meeting with the board (docs/board.md, part 2): whether it sits, until when, and each ask in it. */
+export interface BoardMeetingView {
+  open: boolean;
+  closes: string;
+  closed: string | null;
+  asks: MeetingAsk[];
+}
+
+export interface MeetingAsk {
+  ask: ObjectiveView;
+  answer: 'accepted' | 'argued' | 'offered' | null;
+  /** The board's answer: yes, yes at a price, no — or proposed, a trade it has priced for you to take or leave. */
+  verdict: 'yes' | 'price' | 'no' | 'proposed' | null;
+  said: string | null;
+  offered: number | null;
+  offeredTarget: number | null;
+  options: MeetingOption[];
+}
+
+export interface MeetingOption {
+  id: string;
+  kind: 'accept' | 'argue' | 'offer' | 'take' | 'leave';
+  label: string;
+  /** Your assistant's read, in words. */
+  read: string;
+}
+
+/** What you may ask the board for between meetings (part 3), and what you asked this season. */
+export interface BoardAskView {
+  transferBudget: number;
+  wageBudget: number;
+  wageBill: number;
+  options: BoardAskOption[];
+  asked: BoardAsked[];
+}
+
+export interface BoardAskOption {
+  kind: 'transfer' | 'wage' | 'towages' | 'totransfers';
+  label: string;
+  /** The amounts you can ask for; a week's for wages. */
+  amounts: number[];
+  read: string;
+}
+
+export interface BoardAsked {
+  date: string;
+  kind: string;
+  amount: number;
+  answer: 'yes' | 'no';
+  condition: 'sell' | 'target' | null;
+  status: 'done' | 'waiting' | 'refused' | 'lapsed';
+  said: string;
+}
+
+export interface BoardAskResult { answer: 'yes' | 'no'; condition: string | null; said: string }
+
+/** What the board insists on this season (part 4), its halfway review, and the promises between you. */
+export interface BoardWatchView {
+  demands: { kind: string; text: string; detail: string; status: 'open' | 'kept' | 'broken' | 'dropped'; closed: string | null; note: string | null }[];
+  review: { text: string; detail: string; status: 'proposed' | 'applied' | 'withdrawn'; decides: string; said: string | null } | null;
+  promises: { text: string; status: 'agreed' | 'set' | 'kept' | 'broken'; note: string | null }[];
+}
+
+/** A club job's board before you sign (part 5): what it will ask, what it insists on, the promises you may ask for. */
+export interface JobTermsView {
+  offerId: number;
+  clubId: number;
+  club: string;
+  league: string;
+  asks: { name: string; weight: 'must' | 'should' | 'like'; text: string; detail: string }[];
+  insists: string[];
+  promises: { kind: 'budget' | 'wages' | 'time'; text: string; amount: number; status: 'pending' | 'refused' | null; said: string | null }[];
+  read: string;
+}
+
 export interface BoardView {
   confidence: number;
   mood: string;

@@ -273,6 +273,17 @@ static class CareerEndpoints
         g.MapPost("/staff/{id:long}/sack", (World w, long id) => Run(w, c => c.Sack(id)));
 
         g.MapGet("/club", (World w, int? season) => Get(w, c => c.Club(season)));
+        // the board as somebody you deal with (docs/board.md): the season meeting, asking it for
+        // money, what it insists on and its halfway review
+        g.MapGet("/club/board/meeting", (World w) => Quiet(w, c => c.BoardMeeting()));
+        g.MapPost("/club/board/meeting/close", (World w) => Run(w, c => c.CloseMeeting()));
+        g.MapPost("/club/board/meeting/{objectiveId:long}/{option}", (World w, long objectiveId, string option) =>
+            Run(w, c => c.AnswerMeeting(objectiveId, option)));
+        g.MapGet("/club/board/ask", (World w) => Get(w, c => c.BoardAsks()));
+        g.MapPost("/club/board/ask", (World w, BoardAskRequest r) => Run(w, c => c.AskTheBoard(r.Kind, r.Amount)));
+        g.MapGet("/club/board/watch", (World w) => Get(w, c => c.BoardWatch()));
+        g.MapPost("/club/board/review/{answer}", (World w, string answer) =>
+            Run(w, c => new { message = c.AnswerReview(answer == "take") }));
         // the people who pay to be there (docs/fans.md)
         g.MapGet("/fans", (World w) => Get(w, c => c.Support()));
         // what the press, the board and your players ask you, and what you say (docs/conversations.md)
@@ -301,6 +312,10 @@ static class CareerEndpoints
         g.MapPost("/jobs/offers/{id:long}/decline", (World w, long id) => Run(w, c => new { message = c.DeclineJob(id) }));
         g.MapPost("/jobs/offers/{id:long}/withdraw", (World w, long id) => Run(w, c => new { message = c.WithdrawApplication(id) }));
         g.MapGet("/jobs/offers/{id:long}/interview", (World w, long id) => Get(w, c => c.Interview(id)));
+        // what a club's board will ask of you and promise you, before you sign (docs/board.md, part 5)
+        // a write: a club in a league whose books the career does not keep yet has them set up first
+        g.MapGet("/jobs/offers/{id:long}/terms", (World w, long id) => Run(w, c => c.JobTerms(id)));
+        g.MapPost("/jobs/offers/{id:long}/terms/{kind}", (World w, long id, string kind) => Run(w, c => c.AskJobPromise(id, kind)));
         g.MapPost("/jobs/offers/{id:long}/interview/{n:int}/{answer:int}", (World w, long id, int n, int answer) =>
             Quiet(w, c => c.AnswerInterview(id, n, answer)));
         g.MapGet("/manager/watching", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Watching(); }));
@@ -339,6 +354,8 @@ static class CareerEndpoints
 }
 
 public sealed record StartCareerRequest(string Manager, long ClubId);
+/// <param name="Kind">transfer, wage, towages or totransfers; <paramref name="Amount"/> a week's for wages.</param>
+public sealed record BoardAskRequest(string Kind, long Amount);
 /// <param name="Asking">What you want for him; null takes the price a club would ask.</param>
 public sealed record ListRequest(long? Asking);
 public sealed record TacticsRequest(string Formation, List<long?> Players, List<long?>? Bench = null);

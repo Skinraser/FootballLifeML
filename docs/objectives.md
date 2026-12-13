@@ -209,5 +209,7 @@ rule as everything on this page.
 
 ## What is not modelled yet
 
-Objectives you can negotiate with the board or argue down, a board that raises its demands after a
-good start, and asks that run over several seasons. They are parts 2 to 4 of [board.md](board.md).
+Asks that run over several seasons, and asks about how the side plays. Arguing an ask down, trading
+for it, and the halfway review are built ([board.md](board.md), parts 2 and 4): each changes an ask the
+way a league split does, superseding the row with the reason, so "written once, judged as written"
+still holds for the row that is judged.

@@ -83,7 +83,9 @@ import {
   StaffScreen,
   TrainingView,
   TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView,
-  Dugout, ManagerRow, ManagerProfile } from './models';
+  Dugout, ManagerRow, ManagerProfile,
+  BoardAskResult, BoardAskView, BoardMeetingView, BoardWatchView, JobTermsView,
+} from './models';
 
 type Params = Record<string, string | number | boolean | null | undefined>;
 
@@ -347,6 +349,17 @@ export class CareerApi {
   keepHim = (playerId: number) => this.post<{ message: string }>(`/loans/${playerId}/keep`, {});
 
   club = (season?: number) => this.get<ClubView | null>('/club', { season });
+  /** The board as somebody you deal with (docs/board.md): the season meeting, asking it, its demands and review. */
+  boardMeeting = () => this.get<BoardMeetingView | null>('/club/board/meeting');
+  answerMeeting = (objectiveId: number, option: string) =>
+    this.post<BoardMeetingView>(`/club/board/meeting/${objectiveId}/${encodeURIComponent(option)}`, {});
+  closeMeeting = () => this.post<BoardMeetingView | null>('/club/board/meeting/close', {});
+  boardAsks = () => this.get<BoardAskView | null>('/club/board/ask');
+  askTheBoard = (kind: string, amount: number) => this.post<BoardAskResult>('/club/board/ask', { kind, amount });
+  boardWatch = () => this.get<BoardWatchView | null>('/club/board/watch');
+  answerReview = (take: boolean) => this.post<{ message: string }>(`/club/board/review/${take ? 'take' : 'pushback'}`, {});
+  jobTerms = (offerId: number) => this.get<JobTermsView>(`/jobs/offers/${offerId}/terms`);
+  askJobPromise = (offerId: number, kind: string) => this.post<JobTermsView>(`/jobs/offers/${offerId}/terms/${kind}`, {});
   /** What the supporters make of you, and who has come (docs/fans.md). */
   fans = () => this.get<FansView | null>('/fans');
   setTicketPrice = (price: number) => this.put<{ message: string }>('/fans/ticket', { price });

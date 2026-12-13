@@ -1,7 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { day, money, ordinal } from '../core/format';
-import { ClubView, Message, ObjectiveView } from '../core/models';
+import { BoardMeetingView, BoardWatchView, ClubView, Message, ObjectiveView } from '../core/models';
+import { BoardMeetingData, BoardMeetingDialog, BoardTalkData, BoardTalkDialog } from '../shared/board-dialogs';
 import { BetweenJobs } from '../shared/between-jobs';
 import { BoardLettersData, BoardLettersDialog } from '../shared/board-letters';
 import { CareerPage } from '../shared/career-page';
@@ -54,6 +55,13 @@ import { listKey, padFocus } from '../shared/pad-list';
 
           <!-- middle: the asks, the one list that takes the focus -->
           <section class="mid">
+            @if (isNow() && meeting()?.open) {
+              <button type="button" class="call" (click)="primary()"><kbd>X</kbd><div><b>The board is sitting until {{ day(meeting()!.closes) }}</b>
+                <small>Take each ask as it is, argue it down, or offer more for something. Whatever is not talked about stands.</small></div></button>
+            } @else if (isNow() && watch()?.review?.status === 'proposed') {
+              <button type="button" class="call" (click)="primary()"><kbd>X</kbd><div><b>The board has put a new ask to you</b>
+                <small>{{ watch()!.review!.text }} — take it or push back by {{ day(watch()!.review!.decides) }}.</small></div></button>
+            }
             <div class="hdr">
               <span class="k">What the board asked for · Season {{ c.board.seasonLabel }}</span>
               <span class="spacer"></span>
@@ -79,6 +87,25 @@ import { listKey, padFocus } from '../shared/pad-list';
                 </p>
               }
             </div>
+            @if (isNow() && (watch()?.demands?.length || watch()?.promises?.length)) {
+              <div class="insists">
+                @if (watch()!.demands.length) {
+                  <span class="k">The board insists</span>
+                  @for (d of watch()!.demands; track $index) {
+                    <div class="dm" [title]="d.detail"><b>{{ d.text }}</b>
+                      <span [class]="'ds ' + d.status">{{ demandWord(d.status) }}</span>
+                      @if (d.note) { <small>{{ d.note }}</small> }</div>
+                  }
+                }
+                @if (watch()!.promises.length) {
+                  <span class="k">Promises between you</span>
+                  @for (p of watch()!.promises; track $index) {
+                    <div class="dm"><b>{{ p.text }}</b><span [class]="'ds ' + p.status">{{ promiseWord(p.status) }}</span>
+                      @if (p.note) { <small>{{ p.note }}</small> }</div>
+                  }
+                }
+              </div>
+            }
             @if (letters()[0]; as m) {
               <article class="paper" (click)="secondary()">
                 <span class="of">The latest from the board · {{ day(m.date) }}</span>
@@ -174,6 +201,18 @@ import { listKey, padFocus } from '../shared/pad-list';
     .paper .more { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--body-font); font-style: normal; color: #6b6355; }
     .paper .more kbd { background: #f5b83d; color: #1b1f2a; border-radius: 50%; }
 
+    .call { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--accent-line, rgba(245,184,61,.45));
+      background: rgba(245, 184, 61, .1); color: inherit; font: inherit; text-align: left; cursor: pointer; flex: none; }
+    .call kbd { background: var(--accent); color: var(--accent-ink); border-radius: 50%; }
+    .call b { display: block; font: 700 16px var(--heading); }
+    .call small { color: var(--muted); font-size: 12.5px; }
+    .insists { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line); max-height: 30%; overflow: auto; }
+    .dm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-size: 13.5px; }
+    .dm b { font: 600 14px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm small { grid-column: 1 / -1; color: var(--faint); font-size: 12px; }
+    .ds { font: 700 12px var(--heading); color: var(--info); }
+    .ds.kept, .ds.set { color: var(--good); } .ds.broken { color: var(--danger); } .ds.dropped { color: var(--faint); }
     .detail { gap: 14px; }
     .detail .tag { display: flex; align-items: center; gap: 10px; }
     .pill { font: 700 11px var(--body-font); letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
@@ -198,7 +237,7 @@ import { listKey, padFocus } from '../shared/pad-list';
   `,
 })
 export class ClubPage extends CareerPage {
-  protected override readonly hints = '▲ ▼ Objectives · Y Letters from the board · LT / RT Seasons';
+  protected override readonly hints = '▲ ▼ Objectives · X Talk to the board · Y Letters from the board · LT / RT Seasons';
   protected override readonly hasSecondary = true;
   private readonly dialog = inject(MatDialog);
   protected readonly listKey = listKey;
@@ -208,6 +247,9 @@ export class ClubPage extends CareerPage {
 
   protected readonly club = signal<ClubView | null>(null);
   protected readonly inbox = signal<Message[]>([]);
+  /** The season's meeting with the board, and what it insists on (docs/board.md); the season being played only. */
+  protected readonly meeting = signal<BoardMeetingView | null>(null);
+  protected readonly watch = signal<BoardWatchView | null>(null);
   protected readonly focused = signal<number | null>(null);
   /** The season on screen; null is the one being played. */
   private readonly season = signal<number | null>(null);
@@ -342,6 +384,31 @@ export class ClubPage extends CareerPage {
       : `Confidence down by ${this.worth(o)} when it is judged. The league finish weighs more.`;
   }
 
+  protected demandWord(s: string) {
+    return s === 'open' ? 'Watched' : s === 'kept' ? 'Kept' : s === 'broken' ? 'Broken' : 'Dropped';
+  }
+  protected promiseWord(s: string) {
+    return s === 'agreed' ? 'Agreed' : s === 'set' ? 'Asked of you' : s === 'kept' ? 'Kept' : 'Broken';
+  }
+
+  /** X: sit with the board while it sits; otherwise ask it for something, or answer its halfway review. */
+  protected override async primary() {
+    if (!this.isNow() || this.state.info()?.managing === false) return;
+    const m = this.meeting();
+    if (m?.open) {
+      const ref = openCareerDialog<BoardMeetingDialog, BoardMeetingData, boolean>(this.dialog, BoardMeetingDialog, { meeting: m },
+        { width: 'min(1100px, 94vw)', autoFocus: false });
+      await firstValue(ref.afterClosed());
+    } else {
+      const asks = await this.api.boardAsks();
+      if (!asks) return;
+      const ref = openCareerDialog<BoardTalkDialog, BoardTalkData, boolean>(this.dialog, BoardTalkDialog, { asks, watch: this.watch() },
+        { width: 'min(860px, 92vw)', autoFocus: false });
+      await firstValue(ref.afterClosed());
+    }
+    await this.state.changed();
+  }
+
   /** Y: every letter the board has sent, each in full. */
   protected override async secondary() {
     const letters = this.letters();
@@ -367,9 +434,13 @@ export class ClubPage extends CareerPage {
   }
 
   protected async load(take = false) {
-    const [club, inbox] = await Promise.all([this.api.club(this.season() ?? undefined), this.api.inbox()]);
+    const now = this.season() === null;
+    const [club, inbox, meeting, watch] = await Promise.all([this.api.club(this.season() ?? undefined), this.api.inbox(),
+      now ? this.api.boardMeeting() : Promise.resolve(null), now ? this.api.boardWatch() : Promise.resolve(null)]);
     this.club.set(club);
     this.inbox.set(inbox);
+    this.meeting.set(meeting);
+    this.watch.set(watch);
     this.focused.set(null);
     padFocus('.board-screen [data-obj]', { take });
   }

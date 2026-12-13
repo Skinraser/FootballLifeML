@@ -143,7 +143,14 @@ public sealed partial class CareerGame
         // what this board asks for because of what it is like: written with the league, on the day
         // the season is laid out or you walk in, so a season already running when boards got a
         // character is left as it was asked and the next one has them (CareerGame.BoardAsks)
-        if (opened) SetBoardAsks(c, on, season);
+        if (opened)
+        {
+            SetBoardAsks(c, on, season);
+            // and what it insists on through the season, and the sitting where you can talk the
+            // asks over before a ball is kicked (CareerGame.BoardDemands, CareerGame.BoardMeeting)
+            SetDemands(c, on, season);
+            OpenMeeting(c, on, season);
+        }
 
         // A competition becomes yours in the middle of a season — the day the draw puts you in
         // Europe — and an objective that arrives unannounced is the thing this file exists to
@@ -242,6 +249,20 @@ public sealed partial class CareerGame
         string? reason = null;
         if (ArrivingMidSeason(c, on, rank, clubs, name, target, DropFrom(c.CompetitionId)) is { } here)
             (place, text, why, reason) = here;
+        // a better place promised at last season's meeting for an easier one then: the board asks
+        // for at least that, whatever the squad says now (CareerGame.BoardMeeting)
+        else if (PromisedPlace(c.ClubId, season) is { } promised)
+        {
+            if (promised.Place < place)
+            {
+                place = promised.Place;
+                text = LeagueWords((int)place, rank, clubs, name, DropFrom(c.CompetitionId)).Text;
+            }
+            why = $"{why} {promised.Note}";
+            reason = "Promised at last season's meeting.";
+            _conn.Execute("UPDATE career_board_promise SET status = 'set', closed_on = @on WHERE club_id = @club AND season = @season AND kind = 'league' AND status = 'agreed'",
+                new { club = c.ClubId, season, on = Iso(on) });
+        }
         Objective(c, on, season, ObjectiveKinds.League, c.CompetitionId.ToString(CultureInfo.InvariantCulture),
                   name, place, text, why, reason);
         return true;
@@ -531,6 +552,10 @@ public sealed partial class CareerGame
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND outcome IS NULL
             """, new { season, club = c.ClubId });
+        // what the board insisted on and was never broken was kept (CareerGame.BoardDemands)
+        KeepDemands(c, day, season);
+        // and the time promised when you took the job has run (CareerGame.JobPromises)
+        KeepTimePromises(c, day, season);
         if (open.Count == 0) return;
         foreach (var o in open)
         {

@@ -994,6 +994,53 @@ static class SchemaSql
                                                      hungry REAL NOT NULL, local REAL NOT NULL, patient REAL NOT NULL,
                                                      PRIMARY KEY (club_id, season))
             """;
+        // the sitting at the start of a season: open from the day the board first asks until the
+        // first league match, or until you close it (docs/board.md, part 2)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_meeting (club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                       opened TEXT NOT NULL, closes TEXT NOT NULL, closed TEXT,
+                                                       PRIMARY KEY (club_id, season))
+            """;
+        // what you said to each ask in it: accepted, argued (with the reason given) or traded, the
+        // board's answer (yes, price, no), and the row that replaced the ask where it changed
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_meeting_answer (objective_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                              season INTEGER NOT NULL, answer TEXT NOT NULL, reason TEXT,
+                                                              verdict TEXT NOT NULL, said TEXT NOT NULL, date TEXT NOT NULL,
+                                                              replaced_by INTEGER, amount INTEGER, target INTEGER)
+            """;
+        // what you asked the board for between meetings, and what it said (part 3): a 'waiting'
+        // row is a yes that comes once you have sold what it asked you to
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_board_ask (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                         date TEXT NOT NULL, kind TEXT NOT NULL, amount INTEGER NOT NULL,
+                                                         answer TEXT NOT NULL, condition TEXT, sold_from INTEGER,
+                                                         status TEXT NOT NULL, said TEXT NOT NULL)
+            """;
+        // what the board insists on through a season, lighter than an objective, and broken the day
+        // it is broken (part 4)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_demand (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                      kind TEXT NOT NULL, target INTEGER, player_id INTEGER,
+                                                      text TEXT NOT NULL, detail TEXT NOT NULL, set_on TEXT NOT NULL,
+                                                      status TEXT NOT NULL DEFAULT 'open', closed_on TEXT, note TEXT)
+            """;
+        // the halfway review: a league ask the board would raise or lower, and whether it did
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_review (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                      objective_id INTEGER NOT NULL, target INTEGER NOT NULL,
+                                                      text TEXT NOT NULL, detail TEXT NOT NULL, date TEXT NOT NULL,
+                                                      decides TEXT NOT NULL, status TEXT NOT NULL, said TEXT)
+            """;
+        // what a board has promised you and you it: asked for before you sign (part 5), or a better
+        // place next season given for an easier one now (part 2). offer_id ties it to a job offer
+        // until you take the job.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_board_promise (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                             offer_id INTEGER, season INTEGER, kind TEXT NOT NULL,
+                                                             amount INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL,
+                                                             set_on TEXT NOT NULL, closed_on TEXT, text TEXT NOT NULL, note TEXT)
+            """;
     }
 
     static string Column(FieldDef f)

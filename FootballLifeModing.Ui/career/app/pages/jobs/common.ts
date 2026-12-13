@@ -2,7 +2,8 @@ import { Component, Directive, HostListener, Injectable, inject, input, signal }
 import { MatDialog } from '@angular/material/dialog';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
-import { JobOffer, JobsView, Vacancy } from '../../core/models';
+import { JobOffer, JobsView, JobTermsView, Vacancy } from '../../core/models';
+import { JobTermsAnswer, JobTermsData, JobTermsDialog } from '../../shared/board-dialogs';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
 import { ApplyDialog, ApplyData, InterviewData, InterviewDialog, OfferDialog, OfferData, OfferAnswer } from '../../shared/job-dialogs';
 import { CareerPage } from '../../shared/career-page';
@@ -81,7 +82,18 @@ export abstract class JobsStep extends CareerPage {
     if (!j || o.kind !== 'approach') return undefined;
     const ref = openCareerDialog<OfferDialog, OfferData, OfferAnswer>(this.dialog, OfferDialog, { offer: o, jobs: j },
       { width: 'min(880px, 92vw)', autoFocus: false });
-    const a = await firstValue(ref.afterClosed());
+    let a = await firstValue(ref.afterClosed());
+    // a club's board shows what it will ask of you and answers what you ask of it before you sign
+    // (docs/board.md, part 5); backing out of that leaves the offer on the table
+    if (a === 'take' && o.job === 'club') {
+      const got: { terms?: JobTermsView } = {};
+      await this.notify.guard(async () => { got.terms = await this.api.jobTerms(o.id); });
+      if (got.terms) {
+        const t = openCareerDialog<JobTermsDialog, JobTermsData, JobTermsAnswer>(this.dialog, JobTermsDialog, { terms: got.terms },
+          { width: 'min(1100px, 94vw)', autoFocus: false });
+        if ((await firstValue(t.afterClosed())) !== 'sign') a = undefined;
+      }
+    }
     if (a === 'take') await this.act(() => this.api.acceptJob(o.id));
     else if (a === 'decline') await this.act(() => this.api.declineJob(o.id));
     return a;
