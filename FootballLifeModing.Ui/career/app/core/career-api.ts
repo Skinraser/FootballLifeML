@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
-  WatchingClub, PitchView, InterviewView,
+  WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
   Award,
   WorldOverviewView,
@@ -374,6 +374,11 @@ export class CareerApi {
   /** Who pays to have their name on the club, and the proposals waiting for an answer. */
   sponsors = () => this.get<SponsorsView>('/club/sponsors');
   acceptSponsor = (id: number) => this.post<{ message: string }>(`/club/sponsors/${id}/accept`, {});
+  /** The clubs asking for a pre-season friendly, and the six on the dates now. */
+  friendlies = () => this.get<FriendliesView | null>('/friendlies');
+  pickFriendly = (date: string, offerId: number | null) => this.put<FriendliesView>(`/friendlies/${date}`, { offerId });
+  resetFriendlies = () => this.post<FriendliesView>('/friendlies/reset', {});
+  confirmFriendlies = () => this.post<{ message: string }>('/friendlies/confirm', {});
   manager = () => this.get<ManagerView>('/manager');
   /** Your trophies, and your best in every competition you have been in. */
   trophies = () => this.get<TrophiesView>('/manager/trophies');

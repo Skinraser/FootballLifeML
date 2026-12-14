@@ -689,9 +689,9 @@ public sealed partial class CareerGame
         // why it is counted after that gate and not before it (docs/fans.md). Counting it before
         // meant a weak side with a restless crowd could not survive a season at all.
         var crowd = MyClub(c) is { } at ? Sim.Fans.Pressure(Confidence(at)) : 0;
-        var played = _conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE season = @s AND home_goals IS NOT NULL
-              AND (home_club_id = @club OR away_club_id = @club)
+        var played = _conn.ExecuteScalar<long>($"""
+            SELECT count(*) FROM fixture f WHERE season = @s AND home_goals IS NOT NULL
+              AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
             """, new { s = YourSeason(c), club = c.ClubId });
         if (played < 8) return false;
         // A man who took the club over part-way through a season is judged against the season he
@@ -913,12 +913,12 @@ public sealed partial class CareerGame
     /// </summary>
     internal (int Played, int Won, int Drawn, int Lost) RecordIn(long club, string from, string? to)
     {
-        var r = _conn.Rows<(long Won, long Drawn, long Lost)>("""
+        var r = _conn.Rows<(long Won, long Drawn, long Lost)>($"""
             SELECT coalesce(sum((home_club_id = @club AND home_goals > away_goals) OR (away_club_id = @club AND away_goals > home_goals)), 0),
                    coalesce(sum(home_goals = away_goals), 0),
                    coalesce(sum((home_club_id = @club AND home_goals < away_goals) OR (away_club_id = @club AND away_goals < home_goals)), 0)
-            FROM fixture WHERE home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
-              AND date > @from AND (@to IS NULL OR date <= @to)
+            FROM fixture f WHERE home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+              AND date > @from AND (@to IS NULL OR date <= @to) AND {NotFriendly("f")}
             """, new { club, from, to }).First();
         return ((int)(r.Won + r.Drawn + r.Lost), (int)r.Won, (int)r.Drawn, (int)r.Lost);
     }

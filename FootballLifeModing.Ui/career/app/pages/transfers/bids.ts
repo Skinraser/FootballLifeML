@@ -39,6 +39,7 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
                   <div class="sub">{{ line(o) }}</div></div>
                 <div class="vb"><i [style.width.%]="bar(o)" [style.background]="o.fee >= o.value ? 'var(--good)' : 'var(--info)'"></i><u [style.left.%]="mark"></u></div>
                 <div class="lg"><span>the offer</span><span>the mark is his value, {{ money(o.value) }}</span></div>
+                @if (o.fans) { <p class="fans"><b>The supporters</b> {{ o.fans }}</p> }
                 <div class="ft">
                   @if (o.fee === o.value) { <span>Exactly his value</span> }
                   @else { <span>{{ o.fee > o.value ? 'Over' : 'Under' }} his value by <b [class.good]="o.fee > o.value" [class.bad]="o.fee < o.value">{{ money(abs(o.fee - o.value)) }}</b></span> }
@@ -54,7 +55,10 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
       }
     </div>
   `,
-  styles: [TX_STYLES, CARD_STYLES],
+  styles: [TX_STYLES, CARD_STYLES, `
+    .fans { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+    .fans b { margin-right: 4px; font: 600 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: #B3A8FF; }
+  `],
 })
 export class TransfersBidsPage extends TransferStep {
   protected override readonly hints = 'A Answer · Y His profile · B Back';

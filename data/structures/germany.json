@@ -130,8 +130,10 @@
         "relegation play-off v Bundesliga 16th: 27 May (at the 2. Bundesliga club) and 31 May 2027; dates from Wikipedia",
         "16th plays the 3. Liga's 3rd over two legs (28 May and 1 June 2027), modelled on the 3. Liga's play-off",
         "last match day 23 May 2027 from Wikipedia",
-        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played"
-      ]
+        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.22
     },
     {
       "id": "ger-3",
@@ -200,8 +202,10 @@
         "reserve teams (Hoffenheim II, VfB Stuttgart II in 2026/27) can't be promoted or play in the 2. Bundesliga play-off; if a reserve team is relegated when its first team drops to the 3. Liga it is forced down: not modelled",
         "relegation play-off v 2. Bundesliga 16th: 28 May and 1 June 2027 (Wikipedia)",
         "last match day",
-        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played"
-      ]
+        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.026
     },
     {
       "id": "ger-4n",
@@ -261,9 +265,11 @@
         "last match day not published in the sources read",
         "reserve teams can't be promoted to the 3. Liga",
         "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-30"
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-30",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "region": "nord"
+      "region": "nord",
+      "tv_of_top": 0.001
     },
     {
       "id": "ger-4no",
@@ -307,9 +313,11 @@
       "verify": [
         "the Nordost champion has the rotating direct promotion place in 2026/27 (Wikipedia, Berliner Zeitung); not confirmed on dfb.de",
         "last match day",
-        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "region": "nordost"
+      "region": "nordost",
+      "tv_of_top": 0.001
     },
     {
       "id": "ger-4w",
@@ -352,9 +360,11 @@
       "bottom": true,
       "verify": [
         "season ends 23 May 2027 (Wikipedia); winter break extended past carnival",
-        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "region": "west"
+      "region": "west",
+      "tv_of_top": 0.001
     },
     {
       "id": "ger-4sw",
@@ -397,9 +407,11 @@
       "bottom": true,
       "verify": [
         "last match day",
-        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "region": "suedwest"
+      "region": "suedwest",
+      "tv_of_top": 0.001
     },
     {
       "id": "ger-4by",
@@ -437,9 +449,11 @@
         "last match day",
         "reserve teams can't be promoted and can't enter the DFB-Pokal",
         "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
-        "the promotion play-off's final leg: 30 May 2027 (see Regionalliga Nord)"
+        "the promotion play-off's final leg: 30 May 2027 (see Regionalliga Nord)",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "region": "bayern"
+      "region": "bayern",
+      "tv_of_top": 0.001
     }
   ],
   "groups": [

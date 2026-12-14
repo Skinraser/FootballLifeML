@@ -113,7 +113,7 @@ public sealed partial class CareerGame
     OppositionNumbers SeasonNumbers(long club, int season)
     {
         var rows = _conn.Rows<(long Home, double Possession, long Shots, long ShotsAgainst, long Corners,
-                               long Fouls, double Xg, double XgAgainst, long Scored, long Conceded)>("""
+                               long Fouls, double Xg, double XgAgainst, long Scored, long Conceded)>($"""
             SELECT f.home_club_id = @club,
                    CASE WHEN f.home_club_id = @club THEN s.home_possession ELSE 100 - s.home_possession END,
                    CASE WHEN f.home_club_id = @club THEN s.home_shots ELSE s.away_shots END,
@@ -126,6 +126,7 @@ public sealed partial class CareerGame
                    CASE WHEN f.home_club_id = @club THEN f.away_goals ELSE f.home_goals END
             FROM fixture f JOIN match_stats s ON s.fixture_id = f.id
             WHERE f.season = @season AND f.home_goals IS NOT NULL AND (f.home_club_id = @club OR f.away_club_id = @club)
+              AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             """, new { club, season });
         if (rows.Count == 0) return new OppositionNumbers(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         double Per(Func<(long Home, double Possession, long Shots, long ShotsAgainst, long Corners, long Fouls,
@@ -139,11 +140,11 @@ public sealed partial class CareerGame
     List<DangerMan> DangerMen(long club, int season, IReadOnlyList<SquadPlayer> squad)
     {
         var rows = _conn.Rows<(long Player, string Name, long Position, string BirthDate, long Level, long Goals,
-                               long Assists, long Apps, double? Rating)>("""
+                               long Assists, long Apps, double? Rating)>($"""
             SELECT m.player_id, p.name, p.registered_position, p.birth_date, p.level,
                    sum(m.goals), sum(m.assists), count(*), avg(m.rating)
             FROM player_match m JOIN fixture f ON f.id = m.fixture_id JOIN player p ON p.id = m.player_id
-            WHERE f.season = @season AND m.club_id = @club
+            WHERE f.season = @season AND m.club_id = @club AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             GROUP BY m.player_id
             HAVING sum(m.goals) + sum(m.assists) > 0
             ORDER BY sum(m.goals) * 2 + sum(m.assists) DESC LIMIT 4
@@ -193,10 +194,10 @@ public sealed partial class CareerGame
     /// </summary>
     List<string> GoalsFrom(long club, int season)
     {
-        var rows = _conn.Rows<(long Position, long Goals)>("""
+        var rows = _conn.Rows<(long Position, long Goals)>($"""
             SELECT p.registered_position, sum(m.goals)
             FROM player_match m JOIN fixture f ON f.id = m.fixture_id JOIN player p ON p.id = m.player_id
-            WHERE f.season = @season AND m.club_id = @club AND m.goals > 0
+            WHERE f.season = @season AND m.club_id = @club AND m.goals > 0 AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             GROUP BY p.registered_position
             """, new { club, season });
         var total = rows.Sum(r => r.Goals);

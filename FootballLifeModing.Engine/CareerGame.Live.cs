@@ -27,6 +27,8 @@ public sealed partial class CareerGame
     {
         var state = MatchEngine.Start(fixtureId, SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []),
             SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []));
+        // the people in your ground, counted at kick-off (docs/fans.md)
+        state.Crowd = HomeCrowdFor(fixtureId);
         Store(state);
         return state;
     }

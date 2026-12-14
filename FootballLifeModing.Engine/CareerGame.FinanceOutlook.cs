@@ -53,8 +53,8 @@ public sealed partial class CareerGame
             """, new { club }).FirstOrDefault();
         var weekly = m.Wages + m.Running + m.Operating;
         var monthly = (m.Tv + m.Commercial) / 12;
-        var homes = _conn.Rows<string>("""
-            SELECT date FROM fixture WHERE home_club_id = @club AND home_goals IS NULL AND date > @today AND date <= @ends
+        var homes = _conn.Rows<string>($"""
+            SELECT date FROM fixture f WHERE home_club_id = @club AND home_goals IS NULL AND date > @today AND date <= @ends AND {NotFriendly("f")}
             """, new { club, today = Iso(c.Date), ends = Iso(ends) }).Select(DateOnly.Parse).ToList();
 
         // walk the days left, month by month, the way the calendar will pay them

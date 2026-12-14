@@ -135,8 +135,10 @@
         "the real play-off is a ladder: 4th v 5th (25 May 2027), the winner at 3rd (28 May), then the winner v Ligue 1's 16th over two legs (3 and 6 June); the catalog has no ladder, so semis1-final1 is used and its final stands for the two-legged barrage",
         "16th plays the relegation barrage against the Ligue 3 play-off winner over two legs (1 and 6 June 2027); modelled through Ligue 3's play-off 'against'",
         "tiebreakers: taken as the LFP order used for Ligue 1; Wikipedia's 2026-27 Ligue 2 page lists points, goal difference, goals scored, head-to-head goal difference, fair play",
-        "last match day: the LFP gives 'the weekend of 22 May 2027', one press source says 23 May"
-      ]
+        "last match day: the LFP gives 'the weekend of 22 May 2027', one press source says 23 May",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.1
     },
     {
       "id": "fra-3",
@@ -206,8 +208,10 @@
         "an earlier LFP article had Ligue 3's 3rd play Ligue 2's 16th directly, without the 3rd-6th play-offs; the FFF's later description is used",
         "relegated clubs go to the level-4 group by league history; the real allocation to National 1 groups is geographic",
         "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 Ligue 3 regulations",
-        "DNCG administrative relegations not modelled"
-      ]
+        "DNCG administrative relegations not modelled",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.005
     },
     {
       "id": "fra-4a",
@@ -251,8 +255,10 @@
       "verify": [
         "the former National 2, renamed National 1 for 2026/27; 3 groups, 30 match days (34 in group C)",
         "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
-        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations"
-      ]
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.0005
     },
     {
       "id": "fra-4b",
@@ -296,8 +302,10 @@
       "verify": [
         "the former National 2, renamed National 1 for 2026/27; 3 groups, 30 match days (34 in group C)",
         "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
-        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations"
-      ]
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.0005
     },
     {
       "id": "fra-4c",
@@ -343,8 +351,10 @@
         "17 clubs since UF Touraine was added on 20 Aug 2026 (CNOSF conciliation); the data has 16",
         "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
         "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations",
-        "16 clubs: UF Touraine left National 2 group C (2026-10-27)"
-      ]
+        "16 clubs: UF Touraine left National 2 group C (2026-10-27)",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.0005
     }
   ],
   "groups": [

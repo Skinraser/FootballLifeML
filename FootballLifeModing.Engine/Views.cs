@@ -10,7 +10,9 @@ public sealed record CareerInfo(bool Started, string? Manager = null, long? Club
                                 // a career waiting for its first job: the day you take over the club named above
                                 string? Arrives = null,
                                 // the country you manage beside the club, if you manage one: its team's id and name
-                                long? NationTeamId = null, string? NationTeam = null);
+                                long? NationTeamId = null, string? NationTeam = null,
+                                // clubs have asked for pre-season friendlies and the answer is still yours to give
+                                bool Friendlies = false);
 
 /// <summary>
 /// A match on a screen. <paramref name="Kind"/> says which competition it belongs to — league,
@@ -163,7 +165,9 @@ public sealed record ContractView(long Wage, string Starts, string Ends, long? R
 /// <summary>What he asks to sign: with you (a transfer) or again (a renewal).</summary>
 public sealed record TermsView(long Wage, int MaxYears, string Status, bool Renewal);
 
-public sealed record OfferView(long Id, string Date, long PlayerId, string Player, long BuyerId, string Buyer, long Fee, long Value, string Expires);
+/// <param name="Fans">What the supporters would make of the sale, when he is one of their favourites (docs/fans.md).</param>
+public sealed record OfferView(long Id, string Date, long PlayerId, string Player, long BuyerId, string Buyer, long Fee, long Value, string Expires,
+                               string? Fans = null);
 
 /// <summary>
 /// What came back when you asked a bidding club for more: "paid" (he has gone for it), "improved"

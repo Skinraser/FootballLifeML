@@ -93,15 +93,15 @@ public sealed partial class CareerGame
         if (FullyRecorded(club))
         {
             var range = new { from = Iso(d.AddDays(-PlayedOver)), to = Iso(d), club, playerId };
-            var matches = _conn.ExecuteScalar<long>("""
-                SELECT count(*) FROM fixture WHERE home_goals IS NOT NULL AND date > @from AND date <= @to
-                  AND (home_club_id = @club OR away_club_id = @club)
+            var matches = _conn.ExecuteScalar<long>($"""
+                SELECT count(*) FROM fixture f WHERE home_goals IS NOT NULL AND date > @from AND date <= @to
+                  AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
                 """, range);
             if (matches >= PlayedLeast)
             {
-                var minutes = _conn.ExecuteScalar<long?>("""
+                var minutes = _conn.ExecuteScalar<long?>($"""
                     SELECT sum(m.minute_off - m.minute_on) FROM player_match m JOIN fixture f ON f.id = m.fixture_id
-                    WHERE m.player_id = @playerId AND m.club_id = @club AND f.date > @from AND f.date <= @to
+                    WHERE m.player_id = @playerId AND m.club_id = @club AND f.date > @from AND f.date <= @to AND {NotFriendly("f")}
                     """, range) ?? 0;
                 return Math.Clamp(minutes / (matches * 90.0), 0, 1);
             }

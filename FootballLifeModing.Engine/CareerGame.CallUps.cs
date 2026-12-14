@@ -48,11 +48,11 @@ public sealed partial class CareerGame
             .GroupBy(x => x.Player).ToDictionary(g => g.Key, g => g.MaxBy(x => x.Season));
         var played = clubIds.Count == 0
             ? []
-            : _conn.Rows<(long Club, long Season, long Games)>("""
+            : _conn.Rows<(long Club, long Season, long Games)>($"""
                 SELECT club, season, count(*) FROM (
-                    SELECT home_club_id AS club, season FROM fixture WHERE home_goals IS NOT NULL AND home_club_id IN @clubIds
+                    SELECT home_club_id AS club, season FROM fixture f WHERE home_goals IS NOT NULL AND home_club_id IN @clubIds AND {NotFriendly("f")}
                     UNION ALL
-                    SELECT away_club_id, season FROM fixture WHERE home_goals IS NOT NULL AND away_club_id IN @clubIds)
+                    SELECT away_club_id, season FROM fixture f WHERE home_goals IS NOT NULL AND away_club_id IN @clubIds AND {NotFriendly("f")})
                 GROUP BY club, season
                 """, new { clubIds }).ToDictionary(x => (x.Club, x.Season), x => x.Games);
         var leagues = clubIds.Count == 0

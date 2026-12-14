@@ -531,6 +531,48 @@
         "/private/tmp/claude-501/s/407086801648/scratchpad/appmock/site"
       ],
       "port": 5320
+    },
+    {
+      "name": "fl26-career-matchnight",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/191624135101/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/191624135101/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5331",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5331,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-friendlies",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/622181020560/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/622181020560/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5341",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5341,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-mgrtab",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/204310965705/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/204310965705/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5351",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5351,
+      "autoPort": false
     }
   ]
 }

@@ -251,6 +251,10 @@ export interface LeagueStructure {
   closed?: boolean;
   /** The region this league is the league of, where its level is one league per region. */
   region?: string | null;
+  /** Below the top: its clubs' TV money as a share of a top-division club's (null: 1 / level³). */
+  tvOfTop?: number | null;
+  /** On a top division: what a relegated club is still paid, a share of a top-division club's TV money per season down. */
+  parachute?: number[] | null;
   verify: string[];
 }
 

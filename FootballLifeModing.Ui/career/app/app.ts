@@ -27,7 +27,7 @@ function parseHints(hints: string) {
 
 /**
  * The career's frame, as the design canvas draws it: a studio bar across the top with the club,
- * where it stands, the six sections and the one button that moves the career on; a row under it
+ * where it stands, the seven sections and the one button that moves the career on; a row under it
  * with the pages of the section you are in; the screen in the middle; and a wire along the
  * bottom with what the pad's buttons do and what the world has been doing.
  */
@@ -184,7 +184,7 @@ export class App {
   });
 
   /**
-   * The six sections, with a club's own screens dropped while you are between jobs: a section
+   * The seven sections, with a club's own screens dropped while you are between jobs: a section
    * left with nothing in it goes with them.
    */
   protected readonly sections = computed<NavSection[]>(() => {

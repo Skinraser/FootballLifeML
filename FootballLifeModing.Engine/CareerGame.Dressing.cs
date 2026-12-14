@@ -30,9 +30,9 @@ public sealed partial class CareerGame
 
     /// <summary>How many matches a club has played this season, which is what being left out is counted against.</summary>
     internal int MatchesPlayed(long clubId, long season) =>
-        (int)_conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE season = @season AND home_goals IS NOT NULL
-              AND (home_club_id = @clubId OR away_club_id = @clubId)
+        (int)_conn.ExecuteScalar<long>($"""
+            SELECT count(*) FROM fixture f WHERE season = @season AND home_goals IS NOT NULL
+              AND (home_club_id = @clubId OR away_club_id = @clubId) AND {NotFriendly("f")}
             """, new { season, clubId });
 
     /// <summary>
@@ -67,9 +67,9 @@ public sealed partial class CareerGame
         if (players.Count == 0) return [];
         var offered = Math.Max(1, MinutesOnOffer(clubId, season));
         var stats = SeasonStats(season, players);
-        var recent = _conn.Rows<long>("""
-            SELECT id FROM fixture WHERE season = @season AND home_goals IS NOT NULL
-              AND (home_club_id = @clubId OR away_club_id = @clubId)
+        var recent = _conn.Rows<long>($"""
+            SELECT id FROM fixture f WHERE season = @season AND home_goals IS NOT NULL
+              AND (home_club_id = @clubId OR away_club_id = @clubId) AND {NotFriendly("f")}
             ORDER BY date DESC, id DESC LIMIT @n
             """, new { season, clubId, n = RecentMatches }).ToList();
         var lately = recent.Count == 0 ? new Dictionary<long, long>()

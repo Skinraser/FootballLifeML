@@ -499,6 +499,10 @@ public sealed partial class CareerGame
             .Select(e => (e.Player, e.Name, e.Club, Why: WhyNotRenewed(e.Player, e.Club, e.Ends))).ToList();
         var known = famous.Select(e => $"{e.Name} ({ClubName(e.Club)}, {e.Why})").ToList();
         var leftIds = new List<long>();
+        // a favourite of your supporters going on a free, read before he goes (docs/fans.md)
+        var favourites = mine is { } yours
+            ? ending.Where(e => e.Club == yours).Select(e => FavouriteLeaving(e.Player, yours, d)).OfType<Departing>().ToList()
+            : [];
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var e in ending)
@@ -508,6 +512,7 @@ public sealed partial class CareerGame
             }
             tx.Commit();
         }
+        foreach (var gone in favourites) FansAfterDeparture(gone, 0, free: true, d);
         // and a man whose club turned down the move he wanted goes to the club that wanted him
         JoinSuitors(ending.Select(e => (e.Player, e.Club)), d);
         if (left.Count > 0)

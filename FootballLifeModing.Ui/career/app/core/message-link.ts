@@ -19,6 +19,8 @@ export function followLabel(m: Message): string | null {
 /** The screen a message belongs to: the one its subject is answered or read on. */
 function whereTo(m: Message): { label: string; path: string; query?: Record<string, unknown> } | null {
   const d = m.data;
+  if (m.linkKind === 'friendlies') return { label: 'Choose friendlies', path: '/fixtures', query: { friendlies: 1 } };
+  if (m.linkKind === 'fixtures') return { label: 'Fixtures', path: '/fixtures' };
   if (d?.card === 'manager') return { label: 'His profile', path: '/world/manager', query: { id: d.managerId } };
   if (m.kind === 'offer') return { label: 'Answer the bid', path: '/transfers', query: { tab: 'offers', player: m.linkId } };
   // a man asking to leave, or unhappy, is answered in the dressing room, not on the transfer screen

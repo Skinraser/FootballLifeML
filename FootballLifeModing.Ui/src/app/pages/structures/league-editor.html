@@ -572,6 +572,20 @@
             <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>Loss</mat-label>
               <input matInput type="number" min="0" max="5" [ngModel]="l.points.loss" (ngModelChange)="setPoints('loss', $event)" /></mat-form-field>
           </div>
+          <div class="box-head dates-head"><h3>Broadcasting</h3></div>
+          @if (l.level > 1) {
+            <div class="line">
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Share of a top-division club's TV money</mat-label>
+                <input matInput type="number" min="0" max="1" step="0.01" [placeholder]="'1 / level³ = ' + defaultTv()"
+                       [ngModel]="l.tvOfTop ?? null" (ngModelChange)="setTvOfTop($event)" /></mat-form-field>
+            </div>
+          } @else {
+            <div class="line">
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Parachute shares, first season down first</mat-label>
+                <input matInput placeholder="none, e.g. 0.35, 0.29" [ngModel]="(l.parachute ?? []).join(', ')"
+                       (change)="setParachute($any($event.target).value)" /></mat-form-field>
+            </div>
+          }
           <div class="box-head dates-head"><h3>Dates</h3></div>
           <div class="line">
             <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>First match day</mat-label>

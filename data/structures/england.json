@@ -56,11 +56,16 @@
         }
       ],
       "verify": [
-        "tiebreakers after goals_for"
+        "tiebreakers after goals_for",
+        "parachute: shares of a top-division club's broadcasting, approximate"
       ],
       "promotion": [],
       "playoffs": [],
-      "bottom": false
+      "bottom": false,
+      "parachute": [
+        0.35,
+        0.29
+      ]
     },
     {
       "id": "eng-2",
@@ -122,9 +127,11 @@
       "verify": [
         "play-off final date",
         "eliminator ties hosted by the higher-placed club (reported, not final)",
-        "tiebreakers after goals_for"
+        "tiebreakers after goals_for",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": false
+      "bottom": false,
+      "tv_of_top": 0.06
     },
     {
       "id": "eng-3",
@@ -185,9 +192,11 @@
       ],
       "verify": [
         "play-off final date",
-        "tiebreakers after goals_for"
+        "tiebreakers after goals_for",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": false
+      "bottom": false,
+      "tv_of_top": 0.014
     },
     {
       "id": "eng-4",
@@ -248,9 +257,11 @@
       ],
       "verify": [
         "play-off final date",
-        "tiebreakers after goals_for"
+        "tiebreakers after goals_for",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": false
+      "bottom": false,
+      "tv_of_top": 0.01
     },
     {
       "id": "eng-5",
@@ -311,9 +322,11 @@
         "last match day",
         "relegated places: 4 by the pyramid's numbers (2 down from League Two + 4 up from North/South), one source showed 3",
         "play-off dates",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": false
+      "bottom": false,
+      "tv_of_top": 0.002
     },
     {
       "id": "eng-6n",
@@ -364,9 +377,11 @@
       "relegation": [],
       "verify": [
         "dates",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": true
+      "bottom": true,
+      "tv_of_top": 0.0005
     },
     {
       "id": "eng-6s",
@@ -417,9 +432,11 @@
       "relegation": [],
       "verify": [
         "dates",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
       ],
-      "bottom": true
+      "bottom": true,
+      "tv_of_top": 0.0005
     }
   ],
   "groups": [

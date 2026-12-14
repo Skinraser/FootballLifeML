@@ -111,7 +111,7 @@ public sealed partial class CareerGame
     IEnumerable<Story> OneManShows(DateOnly d, long mine, long? homeNation)
     {
         var hauls = _conn.Rows<(string Player, string Club, long ClubId, long Goals, long Assists, long Fixture,
-                                double Strength, long? Nation)>("""
+                                double Strength, long? Nation)>($"""
             SELECT p.name, cl.name, m.club_id, m.goals, m.assists, m.fixture_id, s.strength, cl.nation_id
             FROM player_match m
             JOIN fixture f ON f.id = m.fixture_id
@@ -119,7 +119,7 @@ public sealed partial class CareerGame
             JOIN club cl ON cl.id = m.club_id
             JOIN career_strength s ON s.club_id = m.club_id
             WHERE f.date = @day AND m.club_id <> @mine AND cl.parent_club_id IS NULL
-              AND (m.goals >= @goals OR m.assists >= @assists)
+              AND (m.goals >= @goals OR m.assists >= @assists) AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             """, new { day = Iso(d), mine, goals = WorldNews.ManyGoals, assists = WorldNews.ManyAssists });
 
         foreach (var h in hauls)

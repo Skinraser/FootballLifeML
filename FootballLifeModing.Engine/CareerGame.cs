@@ -133,6 +133,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // first (CareerGame.Academy), and only then anybody made up (CareerGame.Youth)
         PromoteToFillSquads(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
         FillThinSquads(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
+        // how the season before really ended, and who really won what: the first season's places
+        // are handed out from it (CareerGame.RealPast), and the clubs it relegated are paid their
+        // parachutes from the first season's money
+        RecordRealPast(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1));
         // and every club of the world gets the money it earns and the bills it pays (docs/economy.md)
         PlanFinances(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
         var competitionId = _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @clubId", new { clubId })
@@ -157,9 +161,6 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             """, new { name = managerName.Trim(), clubId, competitionId, year, date = Iso(start), s, confidence = Board.StartConfidence, formation = Formations.Default }, tx);
         tx.Commit();
         SetWorldBegan(worldBegins);
-        // how the season before really ended, and who really won what: the first season's places
-        // are handed out from it (CareerGame.RealPast)
-        RecordRealPast(year);
         // the boys of 15 and 16 the world file leaves out of every academy (docs/youth.md)
         StartingAcademies(start);
         // every other club gets the manager its squad suits, and plays his shape until it stops
@@ -205,7 +206,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
-                                       "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size", "career" })
+                                       "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size",
+                                       "career_friendlies", "career_friendly_offer", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
         // the countries themselves are rows of the club table the career made; they go with it
         _conn.Execute("DELETE FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }, tx);
@@ -383,7 +385,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         return new CareerInfo(true, c.ManagerName, c.ClubId, names.Club, c.CompetitionId, names.Competition, names.Nation, c.GameDate,
             YourSeasonLabel(c, YourSeason(c)), unread, SeasonCalendar.Window(c.Date), (int)c.BoardConfidence, SeasonOverForNow(c), position,
             Managing(c), Arrives() is { } arrives ? Iso(arrives) : null,
-            c.NationClubId, c.NationClubId is { } nation ? ClubName(nation) : null);
+            c.NationClubId, c.NationClubId is { } nation ? ClubName(nation) : null, FriendliesToChoose(c));
     }
 
     /// <summary>Contracts for a running career that has none, with wage budgets that fit them.</summary>
@@ -440,7 +442,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // lines on Fixtures are read off it, wherever those clubs stand
         var shown = Table();
         return new HomeView(Info(), next, lastPlayed == null ? null : Match(lastPlayed.Id),
-            fixtures.Where(f => f.HomeGoals != null).TakeLast(5).Reverse().ToList(), shown, Inbox().Take(5).ToList(),
+            // the form line is competitive matches only: a pre-season friendly is no result
+            fixtures.Where(f => f.HomeGoals != null && f.Kind != Friendly).TakeLast(5).Reverse().ToList(), shown, Inbox().Take(5).ToList(),
             mine is null ? null : BoardOf(c), mine is { } club ? Finance(club) : null);
     }
 
@@ -800,6 +803,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // into Europe, or the day your league splits into groups and the old place stops
             // meaning anything (docs/objectives.md). It leaves at once when nothing is missing.
             EnsureObjectives(c, d);
+            // the clubs asking for a pre-season friendly, a few weeks before the first match that
+            // counts, and the assistant's pick taken for you if the first date comes unanswered
+            PreSeasonFriendlies(c, d);
             // a campaign of your country's that has just finished — a qualifying group, a finals
             // tournament — is written up the day it is over (CareerGame.NationReputation.cs)
             SettleNationalCampaigns(d);

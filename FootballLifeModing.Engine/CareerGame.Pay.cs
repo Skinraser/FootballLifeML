@@ -207,6 +207,7 @@ public sealed partial class CareerGame
     {
         var scales = new List<object>();
         var floors = new List<object>();
+        var tvOfTop = LeagueTvOfTop();
         foreach (var clubs in worth.Keys.GroupBy(c => league[c]))
         {
             var competition = clubs.Key;
@@ -223,7 +224,7 @@ public sealed partial class CareerGame
                 else
                 {
                     var money = MoneyOf(club);
-                    var football = ClubFinance.Of(worth[club], tier, pull > 0 ? pull : worth[club]).Scaled(money);
+                    var football = ClubFinance.Of(worth[club], tier, pull > 0 ? pull : worth[club], tvOfTop.GetValueOrDefault(competition)).Scaled(money);
                     income += football.Total + football.Tv * ClubFinance.PrizeOfTv + backing * Math.Min(1, money);
                 }
                 bill += natural.TryGetValue(club, out var squad) ? squad.Sum(m => m.Wage) : 0;

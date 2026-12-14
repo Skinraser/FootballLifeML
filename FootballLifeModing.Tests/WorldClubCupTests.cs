@@ -226,7 +226,7 @@ public class WorldClubCupTests
         Match("x-lp", 2, 0);        // a win
         Match("x-lp", 1, 1);        // a draw
         Match("x-kpo", 1, 0);       // a win
-        Match("x-r16", 1, 1, 1, 0); // won in extra time: a win
+        Match("x-r16", 2, 1, 1, 0); // won in extra time, which is in the score: a win
         Match("x-qf", 0, 0, 0, 0);  // lost on penalties: a draw
 
         var ranking = CwcRanking();

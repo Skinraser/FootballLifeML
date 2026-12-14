@@ -79,6 +79,36 @@ public class FinanceTests
     }
 
     [Fact]
+    public void A_league_named_in_its_file_takes_its_own_share_of_the_top_divisions_broadcasting()
+    {
+        var top = ClubFinance.Of(300_000_000, 1, 400_000_000);
+        long Share(double of) => Economy.Round(ClubFinance.TopTv(400_000_000) * of);
+        Assert.Equal(Economy.Round(ClubFinance.TopTv(400_000_000)), top.Tv);
+        // nothing named: an eighth at the second level, a twenty-seventh at the third
+        Assert.Equal(Share(1 / 8.0), ClubFinance.Of(300_000_000, 2, 400_000_000).Tv);
+        Assert.Equal(Share(1 / 27.0), ClubFinance.Of(300_000_000, 3, 400_000_000).Tv);
+        // a Championship at a sixteenth, a 2. Bundesliga at a fifth: the league's own deal, not the pyramid's
+        Assert.Equal(Share(0.06), ClubFinance.Of(300_000_000, 2, 400_000_000, 0.06).Tv);
+        Assert.Equal(Share(0.22), ClubFinance.Of(300_000_000, 2, 400_000_000, 0.22).Tv);
+        // a top division is the deal everybody else is measured against, whatever its file says
+        Assert.Equal(top.Tv, ClubFinance.Of(300_000_000, 1, 400_000_000, 0.5).Tv);
+        // and the gate and the sponsors do not move with it
+        Assert.Equal(top.Gate, ClubFinance.Of(300_000_000, 2, 400_000_000, 0.06).Gate);
+    }
+
+    [Fact]
+    public void A_parachute_pays_its_seasons_in_order_and_then_stops()
+    {
+        double[] england = [0.35, 0.29];
+        Assert.Equal(0.35, ClubFinance.ParachuteShare(england, 1));
+        Assert.Equal(0.29, ClubFinance.ParachuteShare(england, 2));
+        Assert.Equal(0, ClubFinance.ParachuteShare(england, 3));
+        // not down yet, or a top division that pays none
+        Assert.Equal(0, ClubFinance.ParachuteShare(england, 0));
+        Assert.Equal(0, ClubFinance.ParachuteShare(null, 1));
+    }
+
+    [Fact]
     public void A_global_name_out_earns_a_mid_table_side_by_far_more_than_its_squad_does()
     {
         // Liverpool and Everton in this database: squads of about €1.1bn and €290m, the same

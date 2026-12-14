@@ -33,6 +33,14 @@ public sealed partial class CareerGame
     void Move(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d)
     {
         var c = Require();
+        // a favourite of your supporters, read while he is still in the squad to be weighed (docs/fans.md)
+        var favourite = from is { } seller && seller != to ? FavouriteLeaving(playerId, seller, d) : null;
+        Moved(playerId, from, to, fee, wage, years, status, releaseClause, d, c);
+        if (favourite != null) FansAfterDeparture(favourite, fee, free: false, d);
+    }
+
+    void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c)
+    {
         using var tx = _conn.BeginTransaction();
         // what he was on before he moved, which is what comes off his old club's wage bill
         // (a man with no contract is on what his place in his squad would pay, as his club's bill has him: Uncontracted)
@@ -380,7 +388,9 @@ public sealed partial class CareerGame
             WHERE o.status = 'pending' AND p.club_id = @club ORDER BY o.date DESC
             """, new { club = MyClub(c) })
             .Select(o => new OfferView(o.Id, o.Date, o.Player, o.Name, o.Buyer, o.BuyerName, o.Fee,
-                FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires))
+                FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires,
+                // what the crowd would make of it, when he is one of theirs (docs/fans.md)
+                MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date) : null))
             .ToList();
     }
 

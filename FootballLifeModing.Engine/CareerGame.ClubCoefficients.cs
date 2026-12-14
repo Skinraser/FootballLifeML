@@ -176,14 +176,14 @@ public sealed partial class CareerGame
             // the league phase, then the last four rounds: never the knockout play-off between
             var counted = stages.Skip(Math.Max(phase + 1, stages.Count - 4)).Select(s => s.Id).Append(stages[phase].Id).ToList();
             var own = new Dictionary<long, double>();
-            foreach (var m in _conn.Rows<(long Home, long Away, long Hg, long Ag, long? Eh, long? Ea)>("""
-                         SELECT home_club_id, away_club_id, home_goals, away_goals, extra_home_goals, extra_away_goals
+            foreach (var m in _conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
+                         SELECT home_club_id, away_club_id, home_goals, away_goals
                          FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage IN @counted
                            AND home_goals IS NOT NULL
                          """, new { edition, competition = competition.Id, counted }))
             {
-                var home = m.Hg + (m.Eh ?? 0);
-                var away = m.Ag + (m.Ea ?? 0);
+                // the whole match counts, extra time already in its score
+                var (home, away) = (m.Hg, m.Ag);
                 own[m.Home] = own.GetValueOrDefault(m.Home) + (home > away ? win : home == away ? draw : 0);
                 own[m.Away] = own.GetValueOrDefault(m.Away) + (away > home ? win : home == away ? draw : 0);
             }

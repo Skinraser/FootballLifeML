@@ -75,6 +75,11 @@ public sealed class MatchState
     public long FixtureId { get; set; }
     /// <summary>A final at a neutral ground: neither side has the home crowd.</summary>
     public bool Neutral { get; set; }
+    /// <summary>
+    /// How much of the home edge the crowd gives, as a multiple of the ordinary one: 1 everywhere
+    /// but your own ground, where the people in it are counted (docs/fans.md, Fans.HomeCrowd).
+    /// </summary>
+    public double Crowd { get; set; } = 1;
     /// <summary>Whole minutes played.</summary>
     public int Minute { get; set; }
     /// <summary>The match clock in seconds.</summary>
@@ -398,7 +403,7 @@ public static class MatchEngine
         double Duel(bool home, double attack, double defend, double baseOdds, double plan = 0)
         {
             var gap = attack - defend;
-            var logit = baseOdds - Difficulty + Skill * DuelCap * Math.Tanh(gap / DuelCap) + plan + (s.Neutral ? 0 : home ? HomeEdge : -HomeEdge * 0.4)
+            var logit = baseOdds - Difficulty + Skill * DuelCap * Math.Tanh(gap / DuelCap) + plan + (s.Neutral ? 0 : (home ? HomeEdge : -HomeEdge * 0.4) * s.Crowd)
                         + 0.22 * (Men(home) - Men(!home))
                         // legs and concentration go in the last half hour, which favours whoever has the ball
                         + 0.16 * Math.Max(0, s.Clock / 60.0 - 60) / 30;

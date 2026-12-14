@@ -811,9 +811,10 @@ public class ContinentalTests
         foreach (var tie in semis.Matches.GroupBy(m => m.Tie))
         {
             var first = tie.OrderBy(m => m.Leg).First();
-            // extra time counts in the aggregate
-            var forHome = tie.Sum(m => m.HomeId == first.HomeId ? m.HomeGoals!.Value + m.ExtraHome : m.AwayGoals!.Value + m.ExtraAway);
-            var forAway = tie.Sum(m => m.HomeId == first.HomeId ? m.AwayGoals!.Value + m.ExtraAway : m.HomeGoals!.Value + m.ExtraHome);
+            // a score is the whole match: extra time is already in it, and never more than it
+            Assert.All(tie, m => Assert.True(m.ExtraHome <= m.HomeGoals && m.ExtraAway <= m.AwayGoals));
+            var forHome = tie.Sum(m => m.HomeId == first.HomeId ? m.HomeGoals!.Value : m.AwayGoals!.Value);
+            var forAway = tie.Sum(m => m.HomeId == first.HomeId ? m.AwayGoals!.Value : m.HomeGoals!.Value);
             var winner = tie.First().WinnerId;
             Assert.NotNull(winner);
             if (forHome != forAway)

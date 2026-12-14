@@ -34,9 +34,9 @@ public sealed partial class CareerGame
         }
 
         // a defeat in the last week
-        var last = _conn.Rows<(long Id, long Home, long Away, long Hg, long Ag, string Date)>("""
-            SELECT id, home_club_id, away_club_id, home_goals, away_goals, date FROM fixture
-            WHERE home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club) AND date > @since
+        var last = _conn.Rows<(long Id, long Home, long Away, long Hg, long Ag, string Date)>($"""
+            SELECT id, home_club_id, away_club_id, home_goals, away_goals, date FROM fixture f
+            WHERE home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club) AND date > @since AND {NotFriendly("f")}
             ORDER BY date DESC LIMIT 1
             """, new { club, since = Iso(d.AddDays(-7)) }).FirstOrDefault();
         if (last.Id != 0)
@@ -130,15 +130,15 @@ public sealed partial class CareerGame
     bool PlayedSinceAsked(string topic, long club) =>
         _conn.ExecuteScalar<string?>("SELECT max(date) FROM career_conversation WHERE topic = @topic AND club_id = @club",
             new { topic, club }) is not { } asked
-        || _conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE home_goals IS NOT NULL AND date > @asked
-              AND (home_club_id = @club OR away_club_id = @club)
+        || _conn.ExecuteScalar<long>($"""
+            SELECT count(*) FROM fixture f WHERE home_goals IS NOT NULL AND date > @asked
+              AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
             """, new { asked, club }) > 0;
 
     (long Id, DateOnly Date)? NextAgainst(long club, long other, DateOnly d, int days)
     {
-        var f = _conn.Rows<(long Id, string Date)>("""
-            SELECT id, date FROM fixture WHERE home_goals IS NULL AND date >= @today AND date <= @soon
+        var f = _conn.Rows<(long Id, string Date)>($"""
+            SELECT id, date FROM fixture f WHERE home_goals IS NULL AND date >= @today AND date <= @soon AND {NotFriendly("f")}
               AND ((home_club_id = @club AND away_club_id = @other) OR (home_club_id = @other AND away_club_id = @club))
             ORDER BY date LIMIT 1
             """, new { club, other, today = Iso(d), soon = Iso(d.AddDays(days)) }).FirstOrDefault();

@@ -99,11 +99,11 @@ public sealed partial class CareerGame
 
     /// <summary>Every finished match of a club between two days, from the leagues and cups, the continental nights and a country's friendlies.</summary>
     List<(string Date, long Home, long Away, long HomeGoals, long AwayGoals, string Competition)> MatchesOf(long club, string from, string? to) =>
-        _conn.Rows<(string Date, long Home, long Away, long HomeGoals, long AwayGoals, string Competition)>("""
+        _conn.Rows<(string Date, long Home, long Away, long HomeGoals, long AwayGoals, string Competition)>($"""
             SELECT f.date, f.home_club_id, f.away_club_id, f.home_goals, f.away_goals, coalesce(co.name, f.cup, 'League')
             FROM fixture f LEFT JOIN competition co ON co.id = f.competition_id
             WHERE (f.home_club_id = @club OR f.away_club_id = @club) AND f.home_goals IS NOT NULL
-              AND f.date >= @from AND (@to IS NULL OR f.date <= @to)
+              AND f.date >= @from AND (@to IS NULL OR f.date <= @to) AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             UNION ALL
             SELECT date, home_club_id, away_club_id, home_goals, away_goals, competition FROM career_cont_match
             WHERE (home_club_id = @club OR away_club_id = @club) AND home_goals IS NOT NULL
@@ -303,9 +303,9 @@ public sealed partial class CareerGame
         if (row.Name == null) return null;
         var peak = _conn.ExecuteScalar<long?>("SELECT peak FROM player_peak WHERE player_id = @player", new { player });
         var retired = _conn.Rows<(long? Club, string On)>("SELECT club_id, on_date FROM player_retired WHERE player_id = @player", new { player }).FirstOrDefault();
-        var clubs = _conn.Rows<(long Club, long Apps, long Goals, string From, string To)>("""
+        var clubs = _conn.Rows<(long Club, long Apps, long Goals, string From, string To)>($"""
             SELECT pm.club_id, count(*), coalesce(sum(pm.goals), 0), min(f.date), max(f.date)
-            FROM player_match pm JOIN fixture f ON f.id = pm.fixture_id WHERE pm.player_id = @player
+            FROM player_match pm JOIN fixture f ON f.id = pm.fixture_id WHERE pm.player_id = @player AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             GROUP BY pm.club_id ORDER BY max(f.date) DESC
             """, new { player }).ToList();
         var yours = _conn.Rows<(long Club, string Started, string? Ended)>("SELECT club_id, started, ended FROM career_job");
@@ -405,11 +405,11 @@ public sealed partial class CareerGame
     /// <summary>What a former player did for clubs of yours while you had them, if anything.</summary>
     (int Apps, int Goals, string Years)? PlayedForYou(long player)
     {
-        var r = _conn.Rows<(long Apps, long Goals, string? From, string? To)>("""
+        var r = _conn.Rows<(long Apps, long Goals, string? From, string? To)>($"""
             SELECT count(*), coalesce(sum(pm.goals), 0), min(f.date), max(f.date)
             FROM player_match pm JOIN fixture f ON f.id = pm.fixture_id
             JOIN career_job j ON j.club_id = pm.club_id AND f.date >= j.started AND (j.ended IS NULL OR f.date <= j.ended)
-            WHERE pm.player_id = @player
+            WHERE pm.player_id = @player AND ({NotFriendly("f")} OR f.international_id IS NOT NULL)
             """, new { player }).FirstOrDefault();
         return r.Apps == 0 || r.From == null ? null : ((int)r.Apps, (int)r.Goals, $"{r.From[..4]} and {r.To![..4]}");
     }

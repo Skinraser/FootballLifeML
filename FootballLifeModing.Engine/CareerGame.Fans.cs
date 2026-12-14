@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Engine.Sim;
@@ -24,7 +25,20 @@ public sealed partial class CareerGame
     /// <param name="City">Where you play, where the club's own name says so (Domain.Places).</param>
     public sealed record FansView(double Confidence, string Mood, long Ticket, long Going, int Capacity,
                                   string? City, string? Rival, long? RivalId, int Average, int Last, long Taken,
-                                  IReadOnlyList<GateView> Gates, IReadOnlyList<WantView> Wants);
+                                  IReadOnlyList<GateView> Gates, IReadOnlyList<WantView> Wants,
+                                  IReadOnlyList<MoodView>? History = null, IReadOnlyList<FavouriteView>? Favourites = null,
+                                  IReadOnlyList<JeeredView>? OnHim = null, IReadOnlyList<PriceView>? Prices = null);
+
+    /// <summary>One move of the mood: where it went, and what moved it.</summary>
+    /// <param name="Cause">match, week, price, departure or word (something you said in public).</param>
+    public sealed record MoodView(string Date, double Confidence, string Cause, string? Detail);
+
+    /// <summary>
+    /// What a ticket at one price would bring on an ordinary day — an ordinary visitor, no derby,
+    /// the mood as it is — and what the supporters would make of being asked it.
+    /// </summary>
+    /// <param name="Read">Their read of the price, in words; null at the going rate.</param>
+    public sealed record PriceView(long Ticket, int Crowd, long Gate, string? Read);
 
     /// <param name="Done">Whether it has happened yet; null while it is still open.</param>
     public sealed record WantView(string Text, string Detail, bool? Done);
@@ -70,13 +84,18 @@ public sealed partial class CareerGame
         ?? _conn.ExecuteScalar<double?>("SELECT confidence FROM career_fans WHERE club_id = @club", new { club })
         ?? Fans.Settled;
 
-    void SetConfidence(long club, double to, SqliteTransaction? tx = null)
+    /// <param name="cause">What moved them — match, week, price, departure or word — kept with the move for the season's line.</param>
+    /// <param name="detail">And in words: "Beat Kryvbas 2–0", "Sold Mudryk".</param>
+    void SetConfidence(long club, double to, DateOnly day, string cause, string? detail, SqliteTransaction? tx = null)
     {
         _confidence = Fans.Clamp(to);
         _conn.Execute("""
             INSERT INTO career_fans (club_id, confidence) VALUES (@club, @to)
             ON CONFLICT(club_id) DO UPDATE SET confidence = excluded.confidence
             """, new { club, to = _confidence }, tx);
+        _conn.Execute("""
+            INSERT INTO career_fans_log (club_id, date, confidence, cause, detail) VALUES (@club, @day, @to, @cause, @detail)
+            """, new { club, day = Iso(day), to = _confidence, cause, detail }, tx);
     }
 
     /// <summary>The supporters are no longer who they were: a new job means a new crowd.</summary>
@@ -86,14 +105,16 @@ public sealed partial class CareerGame
     /// What one of your results does to them. A win over somebody better is worth more than a win
     /// over somebody worse, and a derby is worth double either way — that is what a derby is.
     /// </summary>
-    internal void FansAfterMatch(long club, long opponent, int points, bool atHome, SqliteTransaction? tx = null)
+    /// <param name="score">The score from your side, "2–1", for the line under the season's mood.</param>
+    internal void FansAfterMatch(long club, long opponent, int points, bool atHome, DateOnly day, string score, SqliteTransaction? tx = null)
     {
         var yours = StandingOf(club, tx);
         var theirs = StandingOf(opponent, tx);
         var after = Fans.After(Confidence(club, tx), points, yours, theirs, IsDerby(club, opponent, tx));
         // and a defeat they were not expecting costs more than the result alone
         if (points == 0) after = Fans.AfterShock(after, yours, theirs, atHome);
-        SetConfidence(club, after, tx);
+        var said = points == 3 ? "Beat" : points == 1 ? "Drew with" : "Lost to";
+        SetConfidence(club, after, day, "match", $"{said} {ClubName(opponent)} {score}{(atHome ? "" : " away")}", tx);
     }
 
     /// <summary>And what the table does to them, read on a Monday like everything else weekly.</summary>
@@ -102,7 +123,8 @@ public sealed partial class CareerGame
         if (TablePlace(club) is not { } place) return;
         var expected = _conn.ExecuteScalar<long?>(
             "SELECT target FROM career_objective WHERE kind = 'league' ORDER BY season DESC LIMIT 1");
-        SetConfidence(club, Fans.AfterWeek(Confidence(club), place, (int)(expected ?? place)));
+        SetConfidence(club, Fans.AfterWeek(Confidence(club), place, (int)(expected ?? place)), Require().Date, "week",
+            expected is { } e ? $"{Ordinal(place)} in the table, against {Ordinal((int)e)} asked" : $"{Ordinal(place)} in the table");
     }
 
     int? TablePlace(long club)
@@ -193,7 +215,7 @@ public sealed partial class CareerGame
             INSERT INTO career_fans (club_id, confidence, ticket_price) VALUES (@club, @settled, @price)
             ON CONFLICT(club_id) DO UPDATE SET ticket_price = excluded.ticket_price
             """, new { club, settled = Fans.Settled, price });
-        SetConfidence(club, Fans.AfterPrice(Confidence(club), price, going));
+        SetConfidence(club, Fans.AfterPrice(Confidence(club), price, going), c.Date, "price", $"Tickets set at €{Money(price)}");
         return price > going
             ? $"Tickets are €{Money(price)}, against a going rate of €{Money(going)}. They will notice."
             : $"Tickets are €{Money(price)}. The going rate here is €{Money(going)}.";
@@ -228,6 +250,24 @@ public sealed partial class CareerGame
         return gate;
     }
 
+    /// <summary>
+    /// How much of the home edge your crowd gives you today (Fans.HomeCrowd): 1 at every ground but
+    /// yours, at a neutral one, and for a match of your country's. Worked out the way the gate is —
+    /// the mood, the visitors, the price and the derby — but read-only: the gate itself is written
+    /// when the match is kept.
+    /// </summary>
+    internal double HomeCrowdFor(long fixtureId)
+    {
+        var c = Current;
+        if (c == null || MyClub(c) is not { } club) return 1;
+        var f = _conn.Rows<(long Home, long Away)>("SELECT home_club_id, away_club_id FROM fixture WHERE id = @fixtureId",
+            new { fixtureId }).FirstOrDefault();
+        if (f.Home != club || NeutralGround(fixtureId)) return 1;
+        var fill = Fans.Fill(Reckoned(club), StandingOf(club), StandingOf(f.Away), TicketPrice(club), GoingRate(club),
+            IsDerby(club, f.Away));
+        return Fans.HomeCrowd(fill, Reckoned(club));
+    }
+
     // ---- the screen ----
 
     /// <summary>What the supporters make of you, what they are paying, and who has come.</summary>
@@ -249,10 +289,62 @@ public sealed partial class CareerGame
             .ToList();
         var rival = RivalOf(club);
         var city = _conn.ExecuteScalar<string?>("SELECT city FROM club WHERE id = @club", new { club });
+        var started = SeasonStartOf(c);
+        var history = _conn.Rows<MoodView>("""
+            SELECT date AS Date, confidence AS Confidence, cause AS Cause, detail AS Detail FROM career_fans_log
+            WHERE club_id = @club AND date >= @started ORDER BY id
+            """, new { club, started }).ToList();
         return new FansView(Confidence(club), Fans.Word(Confidence(club)), TicketPrice(club), GoingRate(club),
             capacity, city, rival is { } r ? ClubName(r) : null, rival,
             gates.Count == 0 ? 0 : (int)gates.Average(g => g.Crowd), gates.Count == 0 ? 0 : gates[0].Crowd,
-            gates.Sum(g => g.Gate), gates, Wants(club));
+            gates.Sum(g => g.Gate), gates, Wants(club), history, FavouritesOf(club, c.Date), JeeredAt(club), Prices(club, capacity));
+    }
+
+    /// <summary>The first day of the season you are in, which is where the mood's line starts.</summary>
+    string SeasonStartOf(Row c) =>
+        _conn.ExecuteScalar<string?>("SELECT min(date) FROM fixture WHERE season = @season AND (home_club_id = @club OR away_club_id = @club)",
+            new { season = YourSeason(c), club = c.ClubId }) is { } first
+            ? Iso(DateOnly.ParseExact(first, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(-45))
+            : Iso(c.Date.AddDays(-365));
+
+    /// <summary>
+    /// The steps a ticket can be set at from the pad: a twentieth of the going rate apart, or a
+    /// euro where a ticket only costs a few — a price is whole money, and in a small league a
+    /// twentieth of it rounds to nothing.
+    /// </summary>
+    internal static long PriceStep(long going) => Math.Max(1, (long)Math.Round(going * 0.05));
+
+    /// <summary>
+    /// What each price from well under the going rate to well over it would bring on an ordinary
+    /// day, so the price can be stepped through and the crowd seen to change before it is set.
+    /// </summary>
+    List<PriceView> Prices(long club, int capacity)
+    {
+        var going = GoingRate(club);
+        if (going <= 0) return [];
+        var confidence = Reckoned(club);
+        var flat = _conn.ExecuteScalar<long?>("SELECT gate_match FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        var yours = StandingOf(club);
+        var steps = new List<PriceView>();
+        var step = PriceStep(going);
+        // from about 30% under the going rate to 60% over it, which is past where the takings peak —
+        // and always at least a step either side, however few euros a ticket is
+        var low = Math.Max(1, Math.Min(going - step, (long)Math.Round(going * 0.7)));
+        var high = Math.Max(going + 2 * step, (long)Math.Round(going * 1.6));
+        for (var ticket = going - (going - low) / step * step; ticket <= high; ticket += step)
+        {
+            var n = (ticket - going) / step;
+            var fill = Fans.Fill(confidence, yours, yours, ticket, going, derby: false);
+            var gate = Economy.Round(flat * (fill / Fans.Ordinary) * (ticket / (double)going));
+            var cost = confidence - Fans.AfterPrice(confidence, ticket, going);
+            var read = n == 0 ? null
+                : cost >= 3 ? "They will hold this against you for a long time."
+                : cost >= 1.2 ? "They will notice, and they will say so."
+                : cost > 0 ? "A grumble, no more."
+                : "Welcome, though nobody will thank you for long.";
+            steps.Add(new PriceView(ticket, Fans.Crowd(capacity, fill), gate, read));
+        }
+        return steps;
     }
 
     /// <summary>
@@ -298,11 +390,11 @@ public sealed partial class CareerGame
         var wants = new List<WantView>();
 
         // 1. the ones you are supposed to beat
-        var slipped = _conn.ExecuteScalar<long>("""
+        var slipped = _conn.ExecuteScalar<long>($"""
             SELECT count(*) FROM fixture f
             JOIN career_strength me ON me.club_id = @club
             JOIN career_strength them ON them.club_id = CASE WHEN f.home_club_id = @club THEN f.away_club_id ELSE f.home_club_id END
-            WHERE f.season = @season AND f.home_goals IS NOT NULL
+            WHERE f.season = @season AND f.home_goals IS NOT NULL AND {NotFriendly("f")}
               AND (f.home_club_id = @club OR f.away_club_id = @club)
               AND them.strength < me.strength - 2
               AND ((f.home_club_id = @club AND f.home_goals < f.away_goals)
@@ -316,9 +408,9 @@ public sealed partial class CareerGame
         // 2. the derby
         if (RivalOf(club) is { } rival)
         {
-            var met = _conn.Rows<(long Home, long Hg, long Ag)>("""
+            var met = _conn.Rows<(long Home, long Hg, long Ag)>($"""
                 SELECT f.home_club_id, f.home_goals, f.away_goals FROM fixture f
-                WHERE f.season = @season AND f.home_goals IS NOT NULL
+                WHERE f.season = @season AND f.home_goals IS NOT NULL AND {NotFriendly("f")}
                   AND ((f.home_club_id = @club AND f.away_club_id = @rival)
                     OR (f.home_club_id = @rival AND f.away_club_id = @club))
                 """, new { club, rival, season = YourSeason(c) });

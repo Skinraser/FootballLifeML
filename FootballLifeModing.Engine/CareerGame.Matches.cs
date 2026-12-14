@@ -216,6 +216,10 @@ public sealed partial class CareerGame
         // result over a simulated one) is already in the players' seasons and is not added twice
         var fresh = _conn.Rows<(long Id, long Season)>("SELECT id, season FROM fixture WHERE id IN @ids AND home_goals IS NULL",
             new { ids = matches.Select(m => m.FixtureId).ToList() }, tx).ToDictionary(f => f.Id, f => f.Season);
+        // a club friendly of yours is kept as a match, and counts for no season, card or ban (CareerGame.Friendlies)
+        var friendlies = _conn.Rows<long>("SELECT id FROM fixture WHERE id IN @ids AND cup = @friendly AND international_id IS NULL",
+            new { ids = matches.Select(m => m.FixtureId).ToList(), friendly = Friendly }, tx).ToHashSet();
+        foreach (var id in friendlies) fresh.Remove(id);
         _conn.Execute("""
             UPDATE fixture SET home_goals = @h, away_goals = @a, played_by = @playedBy,
                                pens_home = @ph, pens_away = @pa
@@ -257,10 +261,11 @@ public sealed partial class CareerGame
         // (the few banned players are looked up and matched here: a statement over thousands of ids is slow)
         var played = matches.SelectMany(m => m.Result.Players.Select(p => p.PlayerId)).ToHashSet();
         var clubs = matches.SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        var competitive = matches.Where(m => !friendlies.Contains(m.FixtureId)).SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
         var served = _conn.Rows<(long Id, long Club)>("""
                 SELECT s.player_id, p.club_id FROM player_state s JOIN player p ON p.id = s.player_id WHERE s.banned > 0 AND p.club_id IS NOT NULL
                 """, transaction: tx)
-            .Where(b => clubs.Contains(b.Club) && !played.Contains(b.Id)).Select(b => new { id = b.Id }).ToList();
+            .Where(b => competitive.Contains(b.Club) && !played.Contains(b.Id)).Select(b => new { id = b.Id }).ToList();
         _conn.Execute("UPDATE player_state SET banned = banned - 1 WHERE player_id = @id AND banned > 0", served, tx);
         // every player's state in three batched statements
         var stamina = new Dictionary<long, int>();
@@ -269,6 +274,7 @@ public sealed partial class CareerGame
         var changes = matches.SelectMany(m =>
         {
             var injuryRng = Seeded.Rng(seed, 11, m.FixtureId);
+            var counts = !friendlies.Contains(m.FixtureId);
             return m.Result.Players.Select(p =>
             {
                 var injury = p.InjuryDays > 0 ? InjuryNames[p.InjuryDays <= 10 ? 0 : p.InjuryDays <= 30 ? 1 : 2][injuryRng.Next(4)] : null;
@@ -277,7 +283,7 @@ public sealed partial class CareerGame
                 return new
                 {
                     id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, 70)), rating = p.Rating,
-                    yellow = p.Red > 0 ? 0 : p.Yellow, red = p.Red, injury, until = injury == null ? null : Iso(day.AddDays(days)),
+                    yellow = !counts || p.Red > 0 ? 0 : p.Yellow, red = counts ? p.Red : 0, injury, until = injury == null ? null : Iso(day.AddDays(days)),
                     limit = MatchSim.YellowsForBan,
                 };
             }).ToList();
@@ -295,7 +301,7 @@ public sealed partial class CareerGame
             """, changes, tx);
         _conn.Execute("UPDATE player_state SET banned = banned + 1, yellows = yellows - @limit WHERE player_id = @id AND yellows >= @limit",
             changes.Where(x => x.yellow > 0), tx);
-        PayMatchday(matches, tx);
+        PayMatchday(matches.Where(m => !friendlies.Contains(m.FixtureId)).ToList(), tx);
         // and the rest of what the engine counted, for your own club alone (docs/match-detail.md)
         KeepMatchDetail(matches.Select(m => (m.FixtureId, m.Home, m.Away, m.Result)), tx);
         _conn.Execute("""
@@ -318,7 +324,7 @@ public sealed partial class CareerGame
     {
         var (c, f, squads) = YourMatch(fixtureId);
         var result = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            RngFor(fixtureId), rules: RulesFor(fixtureId), neutral: NeutralGround(fixtureId));
+            RngFor(fixtureId), rules: RulesFor(fixtureId), neutral: NeutralGround(fixtureId), crowd: HomeCrowdFor(fixtureId));
         return Finish(c, fixtureId, f, result, "sim", squads);
     }
 
@@ -337,7 +343,7 @@ public sealed partial class CareerGame
         var rng = RngFor(fixtureId);
         var rules = RulesFor(fixtureId);
         var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            rng, (game.HomeGoals, game.AwayGoals), rules, NeutralGround(fixtureId));
+            rng, (game.HomeGoals, game.AwayGoals), rules, NeutralGround(fixtureId), HomeCrowdFor(fixtureId));
         var result = game.Players is { Count: > 0 } ? FromGame(game, f, squads, rng, fitted) : fitted;
         // the game's own shoot-out, if it took one, stands over the one the sim took
         if (game.PkHome is { } pkHome && game.PkAway is { } pkAway && pkHome != pkAway)
@@ -366,7 +372,7 @@ public sealed partial class CareerGame
         var (c, f, squads) = YourMatch(fixtureId, allowPlayed: true);
         var rng = RngFor(fixtureId);
         var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
-            rng, (game.HomeGoals, game.AwayGoals), RulesFor(fixtureId), NeutralGround(fixtureId));
+            rng, (game.HomeGoals, game.AwayGoals), RulesFor(fixtureId), NeutralGround(fixtureId), HomeCrowdFor(fixtureId));
         var result = FromGame(game, f, squads, rng, fitted);
         var season = _conn.ExecuteScalar<long>("SELECT season FROM fixture WHERE id = @fixtureId", new { fixtureId });
         using var tx = _conn.BeginTransaction();
@@ -488,6 +494,8 @@ public sealed partial class CareerGame
     {
         // a match of your country's is not your club's board's business
         if (home != c.ClubId && away != c.ClubId) return;
+        // a friendly is nobody's business but the accountant's and the physio's (CareerGame.Friendlies)
+        if (IsClubFriendly(fixtureId)) { AfterFriendly(c, fixtureId, home, away, result, squads); return; }
         var (hg, ag) = (result.HomeGoals, result.AwayGoals);
         var yours = home == c.ClubId ? hg : ag;
         var theirs = home == c.ClubId ? ag : hg;
@@ -508,7 +516,10 @@ public sealed partial class CareerGame
         // and a promise about this match is judged the evening it is played (docs/conversations.md)
         JudgePledges(c.Date);
         // and what it did to the people who paid to watch it (docs/fans.md)
-        FansAfterMatch(c.ClubId, home == c.ClubId ? away : home, points, atHome: home == c.ClubId);
+        FansAfterMatch(c.ClubId, home == c.ClubId ? away : home, points, atHome: home == c.ClubId, c.Date, $"{yours}–{theirs}");
+        // and what the crowd made of the men in front of it: who they have turned on, and how the
+        // ground sent the side home (docs/fans.md)
+        FansOnThePlayers(c, fixtureId, home == c.ClubId && !NeutralGround(fixtureId), mine.Select(p => p.PlayerId).ToList());
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         var everyone = squads.Values.SelectMany(s => s).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());
@@ -635,7 +646,10 @@ public sealed partial class CareerGame
     FixtureView CupMatch(FixtureView f, string cupId, string? roundId, long? leg)
     {
         // a friendly of the country you manage, which is on the fixture list to be played on match day
-        if (cupId == Friendly) return f with { Competition = "Friendly", Kind = "international", BadgeKind = null, BadgeId = null };
+        // and your club's own pre-season friendlies, which are the club's (CareerGame.Friendlies)
+        if (cupId == Friendly)
+            return f with { Competition = "Friendly", Kind = NationsAmong([f.HomeId, f.AwayId]).Any() ? "international" : Friendly,
+                            BadgeKind = null, BadgeId = null };
         if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup)
         {
             var round = cup.Rounds.FirstOrDefault(r => r.Id == roundId);
@@ -1003,7 +1017,7 @@ public sealed partial class CareerGame
         var rows = players == null
             ? _conn.Rows<SeasonLineDb>($"""
                 SELECT {SeasonLineColumns}
-                FROM player_match m JOIN fixture f ON f.id = m.fixture_id WHERE f.season = @season GROUP BY m.player_id
+                FROM player_match m JOIN fixture f ON f.id = m.fixture_id WHERE f.season = @season AND {NotFriendly("f")} GROUP BY m.player_id
                 """, new { season })
             // from the players in, not from the season's matches in: the index on player_match's
             // player_id then reads a few hundred rows instead of six million. CROSS JOIN is what
@@ -1013,7 +1027,7 @@ public sealed partial class CareerGame
             : _conn.Rows<SeasonLineDb>($"""
                 SELECT {SeasonLineColumns}
                 FROM player_match m CROSS JOIN fixture f ON f.id = m.fixture_id
-                WHERE m.player_id IN @players AND f.season = @season GROUP BY m.player_id
+                WHERE m.player_id IN @players AND f.season = @season AND {NotFriendly("f")} GROUP BY m.player_id
                 """, new { season, players });
         return rows.ToDictionary(s => s.PlayerId, s => new SeasonLine((int)s.Apps, (int)s.Starts, (int)s.Minutes, (int)s.Goals, (int)s.Assists,
             (int)s.Yellow, (int)s.Red, s.Rating));

@@ -1,15 +1,12 @@
 import { Location } from '@angular/common';
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { money, reason, status } from '../core/format';
 import { DressingRoomPlayer, PlayerCard, PromiseView, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { firstValue, openCareerDialog } from '../shared/dialogs';
-import { NegotiationDialog, TalkData, TalkKind } from '../shared/negotiation-dialog';
-import { ReleaseData, ReleaseDialog, SellData, SellDialog, SellResult } from '../shared/squad-dialogs';
+import { PlayerActions } from '../shared/player-actions';
 import {
-  POSITION_PLURAL, SquadFlow, barColour, endingSoon, firstName, fitColour, initials, lastName, lineColour, monthYear, tier,
+  SquadFlow, barColour, endingSoon, firstName, fitColour, initials, lastName, lineColour, monthYear, tier,
 } from './squad-common';
 
 /** The abilities, in the groups a player's page reads them in. */
@@ -266,7 +263,7 @@ export class SquadPlayerPage extends CareerPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
-  private readonly dialog = inject(MatDialog);
+  private readonly doing = inject(PlayerActions);
 
   protected readonly money = money;
   protected readonly reason = reason;
@@ -317,18 +314,9 @@ export class SquadPlayerPage extends CareerPage {
   protected readonly acts = computed<Act[]>(() => {
     const p = this.card();
     if (!p || this.nation()) return [];
-    const k = p.contract;
-    const borrowed = !!this.row()?.loan?.startsWith('On loan from');
-    if (borrowed) return [{ key: 'back', label: 'Back to the squad', sub: `${this.row()!.loan}: he isn't yours to sell or release.` }];
-    const asking = this.listedAt();
-    return [
-      { key: 'renew', label: 'Offer a new contract', sub: k ? `Now ${money(k.wage)}/wk until ${monthYear(k.ends)}` : 'Talk terms with him' },
-      asking !== null
-        ? { key: 'sell', label: 'Change his price', sub: `Up for sale at ${money(asking)}; or take him off the list` }
-        : { key: 'sell', label: 'Put up for sale', sub: 'Name a price; clubs that want a player of his kind come to you' },
-      { key: 'loan', label: 'Loan him out', sub: 'Find him games somewhere else' },
-      { key: 'release', label: 'Release', sub: 'He leaves today on a free; no fee', danger: true },
-    ];
+    const loan = this.row()?.loan;
+    if (loan?.startsWith('On loan from')) return [{ key: 'back', label: 'Back to the squad', sub: `${loan}: he isn't yours to sell or release.` }];
+    return this.doing.acts(p, this.row(), this.listedAt());
   });
 
   protected pct(v: number): string {
@@ -412,55 +400,19 @@ export class SquadPlayerPage extends CareerPage {
   // ------------------------------------------------------------------ doing
 
   protected async act(key: string) {
-    switch (key) {
-      case 'renew': return this.talk('renew');
-      case 'loan': return this.talk('loan-out');
-      case 'sell': return this.sell();
-      case 'release': return this.release();
-      case 'back': return this.back();
-    }
-  }
-
-  private async talk(kind: TalkKind) {
     const p = this.card();
     if (!p) return;
-    const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(
-      this.dialog, NegotiationDialog, { kind, card: p, yourClub: this.state.info()?.club ?? null });
-    if (await firstValue(ref.afterClosed())) await this.reload();
-    this.focusAct(kind === 'renew' ? 'renew' : 'loan');
-  }
-
-  private async sell() {
-    const p = this.card();
-    if (!p) return;
-    await this.notify.guard(async () => {
-      const [quote, home] = await Promise.all([this.api.saleQuote(p.id), this.api.home().catch(() => null)]);
-      const ref = openCareerDialog<SellDialog, SellData, SellResult>(this.dialog, SellDialog,
-        { card: p, quote, budget: home?.finances?.transferBudget ?? null }, { width: 'min(720px, 92vw)', autoFocus: false });
-      const r = await firstValue(ref.afterClosed());
-      if (!r) return;
-      const done = 'unlist' in r ? await this.api.unlist(p.id) : await this.api.listForTransfer(p.id, r.list);
-      this.notify.info(done.message);
-      await this.reload();
-    });
-    this.focusAct('sell');
-  }
-
-  private async release() {
-    const p = this.card();
-    if (!p) return;
-    const left = this.rows().filter(r => r.position === p.position && r.id !== p.id).length;
-    const ref = openCareerDialog<ReleaseDialog, ReleaseData, boolean>(this.dialog, ReleaseDialog,
-      { card: p, line: POSITION_PLURAL[p.position] ?? 'Players of his position', left }, { width: 'min(640px, 92vw)', autoFocus: false });
-    if (!(await firstValue(ref.afterClosed()))) { this.focusAct('release'); return; }
-    await this.notify.guard(async () => {
-      await this.api.release(p.id);
-      this.notify.info(`${p.name} has left the club`);
+    if (key === 'back') return this.back();
+    const out = await this.doing.run(key, p, this.rows());
+    if (out === 'released') {
       this.flow.list.update(l => l.filter(id => id !== p.id));
       this.flow.focused.set(null);
       await this.state.refresh();
       void this.router.navigateByUrl('/squad');
-    });
+      return;
+    }
+    if (out === 'changed') await this.reload();
+    this.focusAct(key);
   }
 
   private async reload() {

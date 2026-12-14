@@ -118,9 +118,10 @@ A match that goes to extra time finishes at 120 minutes, so **the post-extra-tim
 result**; the ninety minutes are the footnote. Anywhere a tie is shown, the number in the score
 column includes extra time, marked `a.e.t.`, with the shoot-out beside it in brackets:
 `1–0 (a.e.t.)`, `2–2 (a.e.t., 6–5p)`, and over two legs `2–1 (3–2, a.e.t.)`
-(`career/app/core/cup-legs.ts`).
+(`career/app/core/cup-legs.ts` for the domestic cups, `career/app/pages/world-body.ts` for the
+continental ones).
 
-### The two tables do not agree, and that is known
+### The two tables keep extra time differently
 
 | | `career_cup_tie` (domestic cups) | `career_cont_match` (continental) |
 |---|---|---|
@@ -128,14 +129,20 @@ column includes extra time, marked `a.e.t.`, with the shoot-out beside it in bra
 | `extra_*` | **added** to the score | a **subset** of the score, there so it can be said |
 
 `PlayTieMatch` makes the first explicit — `(h, a) = (r.HomeGoals - extraHome, r.AwayGoals -
-extraAway)` — and `PlayWorldContinental` makes the second, with a comment saying so.
+extraAway)`. In the continental table every path writes the whole match: `PlayContinentalMatches`
+stores the score with its extra time in it, and `DecideTies`, when it plays out a tie still level
+after the last leg (a night of yours whose score was entered by hand, with no shoot-out on it),
+adds that extra time into the last leg's score as well as noting it apart. Nothing reading
+`career_cont_match` may add `extra_*` to the score: the coefficients, the club ranking, the
+world club cup's points, the trophy screen and the continental screen all read `home_goals` as
+it is, and the screen says `a.e.t.` beside it.
 
-Worse, the continental table uses **both** conventions in the same two columns: the path that
-plays a match stores the full score, while the path that settles a tie still level after both
-legs' ninety minutes writes its extra time to the last leg *additively*, without adding it to
-`home_goals`. A row cannot be told apart from the two, so nothing reading it can safely add
-extra time in: doing so double-counts the common case. Continental scores are therefore left
-alone until the engine settles on one convention, and only the domestic cups show `a.e.t.`.
+Saves from before this was settled are put right once on opening (`cont_extra_in_score` in
+`meta`, `WorldDb.PutContinentalExtraTimeInTheScore`). A tie played out after a level aggregate
+had its extra time written beside the score; it is found by being decided in extra time on a
+level aggregate, or by extra-time goals outnumbering a side's whole score, and moved into it. A
+leg whose extra time was level and went to penalties cannot be told from one goalless after
+ninety minutes, and is left alone: either way it reads as a draw.
 
 ## Calibration (per team per match)
 

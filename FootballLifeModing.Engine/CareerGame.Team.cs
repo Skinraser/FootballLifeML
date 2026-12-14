@@ -38,8 +38,9 @@ public sealed partial class CareerGame
     {
         if (FullyRecorded(clubId)) return true;
         var season = ClubSeason(clubId);
-        var played = _conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @clubId OR away_club_id = @clubId)
+        var played = _conn.ExecuteScalar<long>($"""
+            SELECT count(*) FROM fixture f WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @clubId OR away_club_id = @clubId)
+              AND {NotFriendly("f")}
             """, new { season, clubId });
         var starts = _conn.ExecuteScalar<long>("SELECT coalesce(sum(starts), 0) FROM player_season WHERE club_id = @clubId AND season = @season",
             new { clubId, season });

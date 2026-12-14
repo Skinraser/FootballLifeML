@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { reason, reasonShort, reasonTag, money, status } from '../core/format';
 import { DressingRoomView, PlayerCard, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { PlayerActions } from '../shared/player-actions';
 import {
   LINES, SquadFlow, barColour, endingSoon, firstName, fitColour, initials, lastName, lineColour, monthYear, shortName, tier,
 } from './squad-common';
@@ -266,8 +267,22 @@ const RADAR: [string, string[]][] = [
                 </div>
               }
 
+            </div>
+
+            <div class="man-foot">
               @if (listedAt(); as asking) { <div class="listed">Up for sale at <b>{{ money(asking) }}</b></div> }
-              <button class="btn-g his" (click)="open(p.id)"><span class="kbd">A</span> His page{{ nation() ? '' : ' and what you can do with him' }}</button>
+              @if (row()?.loan?.startsWith('On loan from')) { <div class="listed">{{ row()!.loan }}: he isn't yours to sell or release.</div> }
+              @if (acts().length) {
+                <div class="acts" role="group" aria-label="What you can do with him">
+                  @for (a of acts(); track a.key; let i = $index) {
+                    <button class="act" [class.danger]="a.danger" [attr.data-act]="a.key" [attr.title]="a.sub"
+                            (click)="act(a.key)" (keydown)="actKey($event, i)">
+                      <b>{{ a.short }}</b><small>{{ a.sub }}</small>
+                    </button>
+                  }
+                </div>
+              }
+              <button class="btn-g his" (click)="open(p.id)"><span class="kbd">A</span> His page</button>
             </div>
           } @else {
             <p class="empty-state">Choose a player from the list.</p>
@@ -278,7 +293,7 @@ const RADAR: [string, string[]][] = [
   `,
   styles: `
     :host { display: block; min-width: 0; height: 100%; contain: inline-size; }
-    .squad { display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
+    .squad { display: flex; flex-direction: column; gap: 18px; height: 100%; }
     .muted { color: var(--faint); font-size: 12px; }
     .small { font-size: 11px; }
     .label.hot { color: var(--pink); }
@@ -422,7 +437,16 @@ const RADAR: [string, string[]][] = [
     tbody tr:focus td { background: rgba(245, 184, 61, .13); }
     tbody tr:focus td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
     .listed { padding: 9px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 13px; }
-    .his { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .man-foot { flex: none; padding: 12px 22px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .act { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 12px; border-radius: 11px; text-align: left;
+      border: 1px solid var(--line-strong); background: var(--fill); color: var(--text); cursor: pointer; font: inherit; min-width: 0; }
+    .act b { font: 700 14.5px var(--heading); }
+    .act small { color: var(--faint); font-size: 11.5px; line-height: 1.3; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .act:hover { background: rgba(255, 255, 255, .08); }
+    .act:focus { outline: none; background: var(--accent-soft); border-color: var(--accent-line); }
+    .act.danger b { color: var(--danger); }
+    .his { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
     .kbd { font: 800 11px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
       background: #2bb673; color: #fff; }
     .btn-g { height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--fill);
@@ -431,6 +455,7 @@ const RADAR: [string, string[]][] = [
     .btn-g.danger { color: var(--pink); border-color: rgba(255, 92, 108, .35); }
 
     @media (max-width: 1500px) {
+      .squad { height: auto; min-height: 100%; }
       .body { flex-direction: column; }
       .man { flex: none; }
       .list { flex: none; height: 520px; }
@@ -438,13 +463,14 @@ const RADAR: [string, string[]][] = [
   `,
 })
 export class SquadPage extends CareerPage {
-  protected override readonly hints = 'A His page · Y Sort · LT / RT Groups';
+  protected override readonly hints = 'A His page · ▶ Actions · Y Sort · LT / RT Groups';
   protected override readonly tabs = GROUPS;
   protected override readonly hasSecondary = true;
   protected readonly groupNames = GROUPS;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly flow = inject(SquadFlow);
+  private readonly doing = inject(PlayerActions);
 
   protected readonly rows = signal<SquadRow[]>([]);
   protected readonly room = signal<DressingRoomView | null>(null);
@@ -517,6 +543,8 @@ export class SquadPage extends CareerPage {
 
   /** The country you manage on show: its call-ups, read like a club's squad (CareerState.side). */
   protected readonly nation = computed(() => this.state.side() === 'nation');
+  /** What you can do with the man on the card; a country has no contracts to offer or players to sell. */
+  protected readonly acts = computed(() => this.nation() ? [] : this.doing.acts(this.card(), this.row(), this.listedAt()));
   protected readonly cols = computed(() => this.nation() ? NATION_COLUMNS : COLUMNS);
   /** The column the list is sorted by; by position, keeper first, until you pick another. */
   protected readonly sort = this.flow.sort;
@@ -681,6 +709,7 @@ export class SquadPage extends CareerPage {
 
   protected rowKey(e: KeyboardEvent, i: number) {
     const l = this.list();
+    if (e.key === 'ArrowRight' && this.acts().length && this.card()?.id === l[i]?.id) { e.preventDefault(); this.focusAct(); return; }
     const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'PageDown' ? i + 10 : e.key === 'PageUp' ? i - 10 : null;
     if (e.key === 'Enter') { e.preventDefault(); this.open(l[i].id); return; }
     if (to === null) return;
@@ -699,6 +728,52 @@ export class SquadPage extends CareerPage {
       return !!el;
     };
     if (!go()) setTimeout(go);
+  }
+
+  // ------------------------------------------------------- the card's actions
+
+  /** ▲ ▼ ◀ ▶ move in the two columns of actions; ◀ from the left one, or B, goes back to his row. */
+  protected actKey(e: KeyboardEvent, i: number) {
+    const n = this.acts().length;
+    const left = i % 2 === 0;
+    let to: number | null = null;
+    if (e.key === 'ArrowLeft' && left || e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      if (this.picked() !== null) this.focusOn(this.picked()!, false);
+      return;
+    }
+    if (e.key === 'ArrowLeft') to = i - 1;
+    else if (e.key === 'ArrowRight' && left) to = i + 1;
+    else if (e.key === 'ArrowDown') to = i + 2;
+    else if (e.key === 'ArrowUp') to = i - 2;
+    if (e.key.startsWith('Arrow')) e.preventDefault();
+    if (to === null || to < 0 || to >= n) return;
+    this.focusAct(this.acts()[to].key);
+  }
+
+  private focusAct(key?: string) {
+    const go = () => {
+      const el = document.querySelector<HTMLElement>(key ? `fl-squad .act[data-act="${key}"]` : 'fl-squad .act');
+      el?.focus();
+      return !!el;
+    };
+    if (!go()) setTimeout(go, 30);
+  }
+
+  protected async act(key: string) {
+    const p = this.card();
+    if (!p) return;
+    const out = await this.doing.run(key, p, this.rows());
+    if (out === 'none') { this.focusAct(key); return; }
+    if (out === 'released') {
+      this.picked.set(null);
+      this.flow.focused.set(null);
+      this.card.set(null);
+    }
+    await this.load();
+    await this.state.refresh();
+    if (out === 'changed') this.focusAct(key);
   }
 
   /** His page, where the contract, the sale and the release are; ◀ ▶ there walks this list. */

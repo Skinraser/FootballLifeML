@@ -134,6 +134,21 @@ public sealed class LeagueStructure
     /// league of its own region. Null where the level is not split that way.
     /// </summary>
     public string? Region { get; set; }
+    /// <summary>
+    /// What this league's clubs take from broadcasting on average, as a share of what a club of
+    /// the country's top division takes (docs/economy.md). Real leagues differ a lot here: the
+    /// 2. Bundesliga gets about a fifth of the Bundesliga's money because the DFL shares one pot,
+    /// and the Championship about a sixteenth of the Premier League's. Null below the top:
+    /// <c>1 / level³</c>, an eighth at the second level. Ignored on a top division.
+    /// </summary>
+    public double? TvOfTop { get; set; }
+    /// <summary>
+    /// Parachute payments, on a top division: what a club relegated from it is still paid in each
+    /// season it spends below, as a share of a top-division club's broadcasting money, in order
+    /// from the first season down. [0.55, 0.45] pays 55% in the first season and 45% in the
+    /// second, then nothing. Null: no parachutes.
+    /// </summary>
+    public List<double>? Parachute { get; set; }
     public List<string> Verify { get; set; } = [];
 }
 

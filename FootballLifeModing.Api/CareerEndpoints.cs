@@ -298,6 +298,11 @@ static class CareerEndpoints
         g.MapGet("/club/finances/outlook", (World w) => Get(w, c => c.FinanceOutlook()));
         // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
         g.MapGet("/club/sponsors", (World w) => Get(w, c => c.Sponsors()));
+        // the clubs asking for a pre-season friendly, and the six you take (docs/pre-season.md)
+        g.MapGet("/friendlies", (World w) => Get(w, c => c.Friendlies()));
+        g.MapPut("/friendlies/{date}", (World w, string date, FriendlyPickRequest r) => Run(w, c => c.PickFriendly(date, r.OfferId)));
+        g.MapPost("/friendlies/reset", (World w) => Run(w, c => c.ResetFriendlies()));
+        g.MapPost("/friendlies/confirm", (World w) => Run(w, c => new { message = c.ConfirmFriendlies() }));
         g.MapPost("/club/sponsors/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptSponsor(id) }));
         // a season written up by an older build without its reputation line gets it on the way in
         g.MapGet("/manager", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Manager(); }));
@@ -367,6 +372,7 @@ public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Year
 /// <summary>What you want for a player another club has bid for.</summary>
 public sealed record CounterRequest(long Fee);
 public sealed record TicketRequest(long Price);
+public sealed record FriendlyPickRequest(long? OfferId);
 public sealed record SayRequest(string Choice);
 public sealed record SaveSearchRequest(string Name, SearchQuery Query);
 public sealed record LoanCounterRequest(int WageShare);

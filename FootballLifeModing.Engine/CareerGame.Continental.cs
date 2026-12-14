@@ -1988,13 +1988,16 @@ public sealed partial class CareerGame
                 UPDATE career_cont_match SET winner_club_id = @winner, decided_by = @decided
                 WHERE edition = @edition AND competition = @competition AND stage = @stage AND tie = @tie
                 """, new { edition, competition, stage, tie = group.Key, winner, decided }, tx);
-            // what extra time and the shoot-out added belongs to the leg they were played in
+            // what extra time and the shoot-out added belongs to the leg they were played in, and
+            // the leg's score is the whole match: extra time goes into it as well as being noted
+            // apart, the way a match whose extra time was played on the pitch is written
             if (decided != null && (extra.Home != 0 || extra.Away != 0 || pens.Home != 0 || pens.Away != 0))
             {
                 var last = group.OrderByDescending(t => t.Leg).First();
                 var atHome = last.Home == home;
                 _conn.Execute("""
-                    UPDATE career_cont_match SET extra_home_goals = @eh, extra_away_goals = @ea, pens_home = @ph, pens_away = @pa
+                    UPDATE career_cont_match SET home_goals = home_goals + @eh, away_goals = away_goals + @ea,
+                                                 extra_home_goals = @eh, extra_away_goals = @ea, pens_home = @ph, pens_away = @pa
                     WHERE edition = @edition AND competition = @competition AND stage = @stage AND tie = @tie AND leg = @leg
                     """, new
                 {

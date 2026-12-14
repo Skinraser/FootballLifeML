@@ -62,7 +62,11 @@
       "bottom": false,
       "verify": [
         "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
-        "matchday 1 is staggered 15-27 Aug 2026 (clubs with players in the World Cup semi-finals play later)"
+        "matchday 1 is staggered 15-27 Aug 2026 (clubs with players in the World Cup semi-finals play later)",
+        "parachute: shares of a top-division club's broadcasting, approximate"
+      ],
+      "parachute": [
+        0.15
       ]
     },
     {
@@ -127,8 +131,10 @@
         "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
         "play-off final is two-legged in reality (semis and final both home and away, 9-20 June 2027); the catalog has no semis2-final2, so semis2-final1 is used and 'final' is the second-leg date",
         "reserve teams (Real Sociedad B, Celta Fortuna) can't be promoted to LaLiga; their places pass to the next club, which the format can't express",
-        "relegated go to whichever Primera Federación group fits geographically (groups are redrawn each summer); here: the group each club played in last"
-      ]
+        "relegated go to whichever Primera Federación group fits geographically (groups are redrawn each summer); here: the group each club played in last",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.1
     },
     {
       "id": "esp-3a",
@@ -194,8 +200,10 @@
         "level after extra time in the play-off: the better-placed club goes through (no penalties)",
         "reserve teams can't be promoted if the first team is in Segunda (or relegated into it); their place passes to the next club",
         "matchday 1 played 27-31 Aug 2026; the RFEF calendar says 29-30 Aug, Wikipedia 28 Aug",
-        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names"
-      ]
+        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.008
     },
     {
       "id": "esp-3b",
@@ -261,8 +269,10 @@
         "level after extra time in the play-off: the better-placed club goes through (no penalties)",
         "reserve teams can't be promoted if the first team is in Segunda (or relegated into it); their place passes to the next club",
         "matchday 1 played 27-31 Aug 2026; the RFEF calendar says 29-30 Aug, Wikipedia 28 Aug",
-        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names"
-      ]
+        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.008
     },
     {
       "id": "esp-4a",
@@ -320,8 +330,10 @@
         "level after extra time in the play-off: the better-placed club goes through",
         "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
         "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
-      ]
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.001
     },
     {
       "id": "esp-4b",
@@ -379,8 +391,10 @@
         "level after extra time in the play-off: the better-placed club goes through",
         "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
         "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
-      ]
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.001
     },
     {
       "id": "esp-4c",
@@ -439,8 +453,10 @@
         "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
         "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
         "the data has 19 clubs for 18 places: one club is extra (perhaps a 2025/26 club that went down or up, e.g. Murcia B next to Murcia Imperial)",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
-      ]
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.001
     },
     {
       "id": "esp-4d",
@@ -498,8 +514,10 @@
         "level after extra time in the play-off: the better-placed club goes through",
         "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
         "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
-      ]
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.001
     },
     {
       "id": "esp-4e",
@@ -558,8 +576,10 @@
         "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
         "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
         "the data has 15 of the 18 clubs",
-        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
-      ]
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09",
+        "tv_of_top: share of a top-division club's broadcasting, approximate"
+      ],
+      "tv_of_top": 0.001
     }
   ],
   "groups": [],

@@ -33,9 +33,11 @@ worth €100m from one worth €100k.
 | **European prize money** | where the competition's file has a `prizes` block (UEFA's three cups and Super Cup): its published sums — a fee per round reached, wins and draws in the league phase, a share by final place and by standing, knock-out money, the title; elsewhere a share of what the competition's own entrants earn, per match, to both clubs | a round's fee when it is drawn, a result's when it is played, a place's when the stage is over |
 | **Transfer fees** | what the club is paid | on the day |
 
-Broadcast money falls away fast down a pyramid (it is divided by the cube of the level), because
-that is what really happens: England's second division earns a fraction of its first, and its
-fourth almost nothing.
+Broadcast money falls away fast down a pyramid, because that is what really happens, but not at
+the same rate everywhere: a league's structure file can name its share of the top division's deal
+(`tv_of_top`), and a top division can pay parachutes to the clubs it relegates (`parachute`). A
+league that names nothing takes `1 / level³`: an eighth at the second level. See
+"The 2026-12-13 broadcasting split" below.
 
 **What a squad trades on** is `ClubFinance.Trading`: `18.5 × squad value ^ 0.77`, and above a
 squad of €250m it is multiplied again by `(squad value ÷ €250m) ^ 0.6` (see "The 2026-11-10
@@ -294,11 +296,9 @@ the real ones do.
 
 ### What is still wrong
 
-- **Second divisions keep too much.** The Championship spends two thirds of what it earns. Its
-  broadcasting is a third of the top division's by the rule that divides by the cube of the
-  level, and against squad values that are now realistic that is too generous. A league's
-  television money wants to come from the league rather than from its country's top division
-  divided down.
+- ~~**Second divisions keep too much.**~~ Their broadcasting is settled: see "The 2026-12-13
+  broadcasting split" below. The rest of what they take over-earns, the gate and the sponsors,
+  comes from squad values (the league-money factor, below).
 - ~~**Young players are all priced the same.**~~ Settled. What a player can still become is now a
   number of its own, decided by the academy that raised him and discounted by how likely he is to
   reach it, and `Economy.Value` takes it as a third argument — see
@@ -592,3 +592,62 @@ take more than half of what it may spend on wages has them cut to that half. Wit
 the share of income a league pays at its going rate rose from 50% to 55% (`WageTarget`) and the
 wage budget from 55% to 62% (`ClubFinance.WageShare`): real clubs pay 50–75% of turnover in wages,
 and 55% leaves a typical club 10–15% of what it earns for fees and savings after its other costs.
+
+## The 2026-12-13 broadcasting split: a league's own deal, and parachutes
+
+Every league below the top took `1 / level³` of its top division's television money, the same
+eighth at the second level in every country. Real leagues are nothing like as alike. The DFL
+shares one pot, so the 2. Bundesliga takes about a fifth of what a Bundesliga club does. The
+Championship takes about a sixteenth of the Premier League, Serie B a sixteenth of Serie A, the
+Segunda a tenth of LaLiga. Measured over a season of the real world file, the Championship's clubs
+took €30m each from broadcasting, Serie B's €17m and the Segunda's €21m, against roughly €10m, €5m
+and €8m in reality.
+
+Two fields in the structure files, both editable on the league's *Points & tiebreakers* tab:
+
+- **`tv_of_top`**, on a league below the top: its clubs' broadcasting as a share of a top-division
+  club's. Named for England (0.06, 0.014, 0.01, 0.002, 0.0005 down to the National League North
+  and South), Germany (0.22, 0.026, 0.001), Spain (0.1, 0.008, 0.001), Italy (0.06, 0.006, 0.0005)
+  and France (0.1, 0.005, 0.0005), so no league takes more than the one above it. These are
+  approximate and marked to verify.
+  Everywhere else is still `1 / level³`.
+- **`parachute`**, on a top division: what a club it relegates is still paid, per season down, as
+  a share of a top-division club's broadcasting. England [0.35, 0.29], Spain [0.15], Italy [0.35].
+  The seasons down are counted from the last season the club finished in that division
+  (`career_league_final`), so the real season before the career counts too: the real past is
+  written before the first season's money is worked out, and a club relegated in the real 2025/26
+  takes its first parachute in 2026/27 and its second in 2027/28.
+
+A career already under way takes both fields like any other change to a country's file: the day
+that country settles its season it takes the general folder's version of its leagues
+(CareerGame.StructureRefresh), and the money for the next season is planned on 30 June from it.
+
+A parachute is paid as broadcasting (`tv_income`), and next season's budget for a club in its
+second season down takes the first season's parachute back out of what it earned. A league's merit
+money is now worked out from its middle club's television deal rather than the average, or three
+clubs on parachutes would double a second division's prize pool.
+
+The same season of England, Germany, Spain, Italy and France, before and after (each club's league
+as it played that season):
+
+| league | broadcasting a club, before | after | income a club, before | after |
+|---|---|---|---|---|
+| Championship | €29.8m | €16.0m (€9.1m without the parachutes) | €70.1m | €43.3m |
+| 2. Bundesliga | €12.4m | €13.8m | €37.5m | €33.4m |
+| Segunda | €21.1m | €10.9m | €51.5m | €32.9m |
+| Serie B | €17.1m | €5.3m | €40.1m | €21.1m |
+| Ligue 2 | €8.2m | €4.2m | €21.2m | €13.3m |
+
+The "before" is an older save, so the top divisions' figures differ for other reasons and are left
+out. In the first season West Ham, Burnley and Wolves, relegated in the real 2025/26, took about
+€67m each in broadcasting with their parachutes, against about €57m in reality, because the Premier
+League's own deal comes out a little high here. A Championship club without one takes less than a
+2. Bundesliga club (€9m against €14m), as in reality: the DFL shares one pot between its two
+divisions, the EFL has a small deal of its own. The Championship's clubs still earn more on the
+whole (€43m against €34m), from parachutes, gates and sponsors.
+
+Still wrong: second divisions' gate and sponsors are still worked out from what their squads are
+worth, and the Championship's €18m of sponsorship is about twice the real figure. That is the
+league-money factor on player values (above), which also fixes the bottom of the world spending
+more than it earns.
+

@@ -71,8 +71,7 @@ public sealed partial class CareerGame
                 if (rows.Count == 0)
                     rows = _conn.Rows<MatchRow>("""
                         SELECT NULL AS FixtureId, date AS Date, stage AS Stage, home_club_id AS Home, away_club_id AS Away,
-                               coalesce(home_goals, 0) + coalesce(extra_home_goals, 0) AS HomeGoals,
-                               coalesce(away_goals, 0) + coalesce(extra_away_goals, 0) AS AwayGoals,
+                               coalesce(home_goals, 0) AS HomeGoals, coalesce(away_goals, 0) AS AwayGoals,
                                pens_home AS PensHome, pens_away AS PensAway, leg AS Leg, home_goals IS NULL AS Unplayed
                         FROM career_cont_match WHERE edition = @season AND competition = @id
                           AND (home_club_id = @club OR away_club_id = @club) ORDER BY date, id

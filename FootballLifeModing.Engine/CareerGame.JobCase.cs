@@ -70,7 +70,7 @@ public sealed partial class CareerGame
     /// </param>
     internal sealed record ManagerCase(int Form, string FormRead, IReadOnlyList<int> Trophies, int Against, string RecordRead,
                                        int Biggest, int StepFrom, int Availability, string AvailabilityRead, ManagerHistory History,
-                                       Fame Fame, IReadOnlyList<ManagerLabel> Labels);
+                                       Fame Fame, IReadOnlyList<ManagerLabel> Labels, int Crowd = 0, string? CrowdRead = null);
 
     /// <summary>A club's view of you for one job.</summary>
     /// <param name="Score">Your case for this job, on the job-size scale, without the board's own taste.</param>
@@ -114,8 +114,24 @@ public sealed partial class CareerGame
         }
         var availabilityRead = reads.Count == 0 ? "In work, with no sacking against your name" : string.Join("; ", reads);
         var stepFrom = Math.Max((int)c.Reputation, ((int)c.Reputation + biggest + 1) / 2);
+        var (crowd, crowdRead) = CrowdCase(c);
         return new ManagerCase(form, formRead, trophies, against, recordRead, biggest, stepFrom, availability, availabilityRead,
-            HistoryFor(c), FameOf(c), LabelsOf(c));
+            HistoryFor(c), FameOf(c), LabelsOf(c), crowd, crowdRead);
+    }
+
+    /// <summary>
+    /// What the supporters at your club make of you — or, out of work, the ones at the club you
+    /// left in the last two years — as far as a club hiring hears of it (Fans.Heard). Only the
+    /// ends of the scale travel: a crowd that is merely patient is not news anywhere else.
+    /// </summary>
+    (int Points, string? Read) CrowdCase(Row c)
+    {
+        if (MyClub(c) is { } club) return Fans.Heard(Reckoned(club), ClubName(club), left: false);
+        var last = _conn.Rows<(long Club, double? Confidence)>("""
+            SELECT j.club_id, f.confidence FROM career_job j LEFT JOIN career_fans f ON f.club_id = j.club_id
+            WHERE j.kind = 'club' AND j.ended IS NOT NULL AND j.ended >= @from ORDER BY j.ended DESC LIMIT 1
+            """, new { from = Iso(c.Date.AddDays(-730)) }).FirstOrDefault();
+        return last.Confidence is { } was ? Fans.Heard(was, ClubName(last.Club), left: true) : (0, null);
     }
 
     /// <summary>
@@ -227,6 +243,13 @@ public sealed partial class CareerGame
             var lw = lower ? 1.0 : 0.5;
             factors.Add((new("Local knowledge", local.Read, Tone(local.Points, 1)), lw));
             total += lw * local.Points;
+            // and what the crowd you have, or the one you left, made of you (docs/fans.md): a few
+            // points either way, and nothing at all from a crowd that was merely patient
+            if (m.CrowdRead is { } crowd)
+            {
+                factors.Add((new("The supporters", crowd, Tone(m.Crowd, 1)), 1.0));
+                total += m.Crowd;
+            }
         }
         // what the club cares about most comes first, in the order above among equals
         var ordered = factors.Select((x, i) => (x, i)).OrderByDescending(t => t.x.W).ThenBy(t => t.i)
@@ -275,9 +298,9 @@ public sealed partial class CareerGame
             _metYourSides = [];
             foreach (var (mine, from, to) in _conn.Rows<(long Club, string Started, string? Ended)>(
                          "SELECT club_id, started, ended FROM career_job WHERE kind = 'club'"))
-            foreach (var other in _conn.Rows<long>("""
-                         SELECT CASE WHEN home_club_id = @mine THEN away_club_id ELSE home_club_id END FROM fixture
-                         WHERE (home_club_id = @mine OR away_club_id = @mine) AND home_goals IS NOT NULL
+            foreach (var other in _conn.Rows<long>($"""
+                         SELECT CASE WHEN home_club_id = @mine THEN away_club_id ELSE home_club_id END FROM fixture f
+                         WHERE (home_club_id = @mine OR away_club_id = @mine) AND home_goals IS NOT NULL AND {NotFriendly("f")}
                            AND international_id IS NULL AND date > @from AND (@to IS NULL OR date <= @to)
                          """, new { mine, from, to }))
                 _metYourSides[other] = _metYourSides.GetValueOrDefault(other) + 1;

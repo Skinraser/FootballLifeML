@@ -922,7 +922,52 @@ public sealed class WorldDb : IDisposable
                 if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_finance_week'", transaction: tx) > 0
                     && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_finance_week') WHERE name = @column", new { column }, tx) == 0)
                     _conn.Execute($"ALTER TABLE career_finance_week ADD COLUMN {column} INTEGER", transaction: tx);
+            // a continental score is the whole match, extra time in it (docs/match-engine.md), once
+            // per save and without a version, like the two above
+            if (_conn.ExecuteScalar<string?>("SELECT value FROM meta WHERE key = 'cont_extra_in_score'", transaction: tx) == null)
+            {
+                PutContinentalExtraTimeInTheScore(tx);
+                SetMeta("cont_extra_in_score", "1", tx);
+            }
             tx.Commit();
+        }
+    }
+
+    /// <summary>
+    /// Saves from before continental scores had one convention: a tie still level after its last
+    /// leg's ninety minutes, and played out afterwards, had its extra time written beside that leg's
+    /// score rather than into it. Such a leg is the last of its tie, has extra time, and is either
+    /// decided by extra time on a level aggregate (impossible had the goals been in the score) or
+    /// has more extra-time goals for a side than that side's whole score. A leg whose extra time
+    /// was level and then went to penalties cannot be told apart from one whose ninety minutes were
+    /// goalless, and is left as it is: either way it reads as a draw.
+    /// </summary>
+    void PutContinentalExtraTimeInTheScore(SqliteTransaction tx)
+    {
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_cont_match'", transaction: tx) == 0)
+            return;
+        var legs = _conn.Query<(long Id, long Edition, string Competition, string Stage, long Tie, long Leg, long Home, long Away,
+                                long Hg, long Ag, long Eh, long Ea, string? Decided)>("""
+            SELECT id, edition, competition, stage, tie, leg, home_club_id, away_club_id, home_goals, away_goals,
+                   coalesce(extra_home_goals, 0), coalesce(extra_away_goals, 0), decided_by
+            FROM career_cont_match
+            WHERE home_goals IS NOT NULL AND winner_club_id IS NOT NULL
+              AND (edition, competition, stage, tie) IN (SELECT edition, competition, stage, tie FROM career_cont_match
+                                                         WHERE winner_club_id IS NOT NULL
+                                                           AND coalesce(extra_home_goals, 0) + coalesce(extra_away_goals, 0) > 0)
+            """, transaction: tx).ToList();
+        foreach (var tie in legs.GroupBy(l => (l.Edition, l.Competition, l.Stage, l.Tie)))
+        {
+            var first = tie.OrderBy(l => l.Leg).First();
+            var last = tie.OrderByDescending(l => l.Leg).First();
+            if (last.Eh + last.Ea == 0) continue;
+            var forHome = tie.Sum(l => l.Home == first.Home ? l.Hg : l.Ag);
+            var forAway = tie.Sum(l => l.Home == first.Home ? l.Ag : l.Hg);
+            var beside = (last.Decided == "extra time" && forHome == forAway && last.Eh != last.Ea)
+                         || last.Eh > last.Hg || last.Ea > last.Ag;
+            if (!beside) continue;
+            _conn.Execute("UPDATE career_cont_match SET home_goals = home_goals + @Eh, away_goals = away_goals + @Ea WHERE id = @Id",
+                new { last.Id, last.Eh, last.Ea }, tx);
         }
     }
 

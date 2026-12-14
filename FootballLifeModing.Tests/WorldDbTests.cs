@@ -180,4 +180,35 @@ public class WorldDbTests
             Assert.Equal(db.Counts(), copy.Counts());
         }
     }
+
+    [Fact]
+    public void An_old_save_gets_continental_extra_time_put_into_the_score()
+    {
+        using var tmp = new TempDir();
+        var file = Path.Combine(tmp.Path, "world.fl26db");
+        using (var db = WorldDb.Open(file))
+        {
+            void Leg(long tie, long leg, long home, long away, long hg, long ag, long? eh, long? ea, string? decided) => db.Connection.Execute("""
+                INSERT INTO career_cont_match (edition, competition, stage, tie, leg, date, home_club_id, away_club_id,
+                                               home_goals, away_goals, extra_home_goals, extra_away_goals, winner_club_id, decided_by)
+                VALUES (2027, 'xcl', 'x-sf', @tie, @leg, '2027-04-01', @home, @away, @hg, @ag, @eh, @ea, 2, @decided)
+                """, new { tie, leg, home, away, hg, ag, eh, ea, decided });
+            // level after both legs' ninety minutes and played out afterwards: extra time written beside the score
+            Leg(1, 1, 1, 2, 1, 0, null, null, "extra time");
+            Leg(1, 2, 2, 1, 1, 0, 1, 0, "extra time");
+            // extra time played on the pitch: already in the score
+            Leg(2, 1, 1, 2, 0, 0, null, null, "extra time");
+            Leg(2, 2, 2, 1, 2, 1, 1, 0, "extra time");
+            db.Connection.Execute("DELETE FROM meta WHERE key = 'cont_extra_in_score'");
+        }
+        using (var db = WorldDb.Open(file))
+        {
+            var scores = db.Connection.Query<(long Tie, long Leg, long Hg, long Ag)>(
+                "SELECT tie, leg, home_goals, away_goals FROM career_cont_match ORDER BY tie, leg").ToList();
+            Assert.Equal([(1L, 1L, 1L, 0L), (1L, 2L, 2L, 0L), (2L, 1L, 0L, 0L), (2L, 2L, 2L, 1L)], scores);
+        }
+        // and only once
+        using (var db = WorldDb.Open(file))
+            Assert.Equal(2, db.Connection.ExecuteScalar<long>("SELECT home_goals FROM career_cont_match WHERE tie = 1 AND leg = 2"));
+    }
 }

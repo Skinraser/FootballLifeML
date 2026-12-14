@@ -138,7 +138,9 @@ public sealed partial class CareerGame
         var inEurope = _conn.ExecuteScalar<long>(
             "SELECT count(*) FROM career_cont_entry WHERE club_id = @club AND edition IN @years",
             new { club, years = new[] { season, season + 1 } }) > 0;
-        var appeal = Sponsorship.Appeal(standing, inEurope);
+        // and a ground that has turned is a worse advertisement than one that sings (docs/fans.md):
+        // the people a sponsor is buying are the ones who look at the shirt
+        var appeal = Sponsorship.Appeal(standing, inEurope) * Fans.Commercial(Reckoned(club));
         var (was, field) = LastFinishOf(club);
         // a club with no season behind it in the career is measured from where its squad ranks —
         // the place the board expects it to finish — so the review has something to move from in
@@ -178,6 +180,12 @@ public sealed partial class CareerGame
                      : one
                          ? $"The club's {names[0]} deal ran out with the season, and three companies want it for this one. "
                          : $"The {list} deals ran out with the season, and three companies want each of them. ")
+             + (Fans.Commercial(Reckoned(club)) switch
+             {
+                 < 0.97 => "The mood in the ground has not helped: a crowd that has turned is a worse advertisement, and the offers are lower for it. ",
+                 > 1.03 => "A ground this happy is worth something to them, and the offers say so. ",
+                 _ => "",
+             })
              + "They are shaped differently — one safe, one betting on you, one that gets you back to the table in a "
              + $"year. An empty slot pays nothing; if none is signed by {until.ToString("d MMMM", CultureInfo.InvariantCulture)}, "
              + "these go and new companies make offers. Answer them on Board & club.",

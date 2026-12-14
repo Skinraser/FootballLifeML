@@ -90,7 +90,7 @@ pushing.
 | You are out of work | the club knows you want a job: **your** side is weaker. It opens lower, not tighter |
 | The club is losing money | −0.10 on the wage. It will give you length instead |
 
-What can be argued over, each as one step on its own screen:
+What can be argued over, one step at a time in the terms popup (below, "What you see"):
 
 1. **Length.** Ask for a season more or a season less. A longer deal is security for you and a
    risk for the club, so it costs you wage: about 5% a season.
@@ -99,8 +99,10 @@ What can be argued over, each as one step on its own screen:
 3. **Release clause.** Off by default. Asking for one is asking to be cheap to leave, so a club
    that is keen sets it at about two years of your wages; one that is not sets it at four, or
    refuses.
-4. **Relegation clause.** Only clubs expected to finish in the bottom quarter put one in, and they
-   do it themselves. You can push to have it taken out, which costs you wage.
+4. **Relegation clause.** Only a club whose league objective is **Stay up** puts one in, and it
+   does so itself. A careful board (`BoardCharacter.Careful` ≥ 0.5, [board.md](board.md)) makes the
+   contract **end** on relegation; any other board **halves** the wage instead. You can push to have
+   the clause taken out, which costs you wage.
 
 Walking away from terms is turning the job down, with the usual 21 days before that club will talk
 to you again.
@@ -137,9 +139,12 @@ Leaving this way costs you no reputation. It is how managers move up.
 A sacking now costs the club the rest of your contract. Two things follow from that.
 
 **The board weighs the cost.** `BoardPatience` gains up to **+3** when the pay-off is a large share
-of the club's balance (from a quarter of it upwards), and so does `ClubPatience` for the world's
-own clubs. A poor club with its manager on a long deal waits longer than a rich one. Nothing is
-rolled; it is the same patience, made larger by money.
+of the club's balance (from a quarter of it upwards). A poor club with its manager on a long deal
+waits longer than a rich one. Nothing is rolled; it is the same patience, made larger by money.
+The board's character already moves the same patience by −2 to +2 (`PatienceLean`,
+[board.md](board.md)). **Together the two add no more than +3**, so a careful, poor board is slow
+to sack you but never unable to. `ClubPatience` for the world's clubs is unchanged, because their
+unnamed managers have no contracts (see the open questions).
 
 **You are paid off.** The pay-off is the wages left on the contract, as a **settlement**: half of
 what is owed, paid at once, the way most real exits are agreed. It goes into your earnings. A
@@ -196,21 +201,53 @@ cost of wage.
 
 - **Jobs → your career** gets a **contract card**: club, the day it ends, wage, release clause,
   relegation clause, the bonus and what it is for, and the board's stance on renewal in words.
-- **An offer** opens the terms as one decision per screen: length, wage, clauses, then sign.
-  The negotiation shows what the club wants **today** and how many more pushes it will take, and
-  never its floor ([negotiation.md](negotiation.md), "What you see").
+- **An offer** opens the terms in **one popup**, not new screens: the board plan's
+  `JobTermsDialog` (`shared/board-dialogs.ts`, opened from `pages/jobs/common.ts` `answer()` after
+  *Take the job*) grows the contract steps in front of its promises. Length, wage and the clauses
+  come first, then the board's promises (`JobTerms` / `AskJobPromise`, `CareerGame.JobPromises.cs`),
+  then signing. One thing in focus at a time. The negotiation shows what the club wants **today**
+  and how many more pushes it will take, and never its floor ([negotiation.md](negotiation.md),
+  "What you see").
 - **Messages:** a permission request and your board's answer, a renewal offered or declined, a
   contract with six months left, a pay-off.
 - **Manager screen:** career earnings and the deals signed, one line each.
 
-The terms screens are a big enough change to the Jobs pad to need a **mockup first**, before any
-code, as the other gamepad screens had.
+The contract steps in the popup need a **mockup first**, before any code, as the other gamepad
+screens had.
+
+**Pricing terms writes the club's books.** A club in a league the career does not keep books for
+yet reads as having no money, and its board then reads as very careful. So pricing an offer first
+calls `EnsureBooksFor(club, competition, day)`, as `JobTerms` does. Because that writes, terms are
+priced from a write endpoint, never from a read.
 
 ## Old saves
 
 A career opened with no contract gets one for its current spell: signed on the day the spell began,
 running to the end of the season two seasons after that (or, if that has passed, to the end of
 next season), at the wage the formula gives today, with no clauses.
+
+## Shared with the board plan
+
+The board's own plan (board character, objectives, the season-start meeting, promises) is a
+separate piece of work, and the two meet in five places:
+
+- **This plan owns the contract**: wage, length, clauses, pay-off, renewals, permission and
+  compensation, and the terms screens.
+- **The board plan owns the objectives and the promises** shown before you sign. They are extra
+  one-decision screens in **this** terms flow, after the clauses and before signing, not a flow of
+  their own.
+- **The bonus is for the league objective**, which the board plan always marks as a must. How heavy
+  an objective is (must / should / would like) is a different thing from the bonus's size here
+  (a quarter of a season's wages for a realistic one, half for a stretch).
+- **Asking for a new contract and asking for money are one conversation**, with the same rules.
+- **The board's hidden character shapes the offer.** A careful board offers shorter deals and dearer
+  release clauses, and a club fighting relegation adds the relegation clause. It also adds to the
+  same `BoardPatience` as the pay-off, with one cap for both (+3, set in "Being sacked").
+  Board character is kept per club and season in `career_board` (`BoardCharacterOf(club, season)`),
+  written for your own club only. Terms for a job elsewhere read that club's board with
+  `BoardCharacterToday(c, club, day)` (board-character branch), which stores nothing. The character
+  kept when you join is read the same way on the day the league objective is first written, so it is
+  the offer-day one unless the club's money, squad or academy changed in between.
 
 ## Order of building
 

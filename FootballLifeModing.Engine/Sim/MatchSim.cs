@@ -65,11 +65,14 @@ public static class MatchSim
     /// have a winner today plays extra time and, if that leaves it level, a shoot-out.
     /// </param>
     /// <param name="neutral">A final at a neutral ground, where the home side has no crowd behind it.</param>
-    public static SimResult Play(Side home, Side away, Random rng, (int Home, int Away)? score = null, TieRules? rules = null, bool neutral = false)
+    /// <param name="crowd">How much of the home edge the crowd gives: 1 but at your own ground (Fans.HomeCrowd).</param>
+    public static SimResult Play(Side home, Side away, Random rng, (int Home, int Away)? score = null, TieRules? rules = null, bool neutral = false,
+                                 double crowd = 1)
     {
         var players = PlayersOf(home, away);
         var state = MatchEngine.Start(0, home, away);
         state.Neutral = neutral;
+        state.Crowd = crowd;
         MatchEngine.Play(state, MatchEngine.FullTime, players, _ => rng);
         if (score is { } s) MatchEngine.ForceScore(state, s.Home, s.Away, players, rng);
         Decide(state, players, rng, rules, score != null);

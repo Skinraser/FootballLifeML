@@ -158,15 +158,15 @@ public sealed partial class CareerGame
                 clubs[code] = clubs.GetValueOrDefault(code) + 1;
 
         var earned = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
-        var matches = _conn.Rows<(string Stage, long Home, long Away, long Hg, long Ag, long? Eh, long? Ea)>("""
-            SELECT stage, home_club_id, away_club_id, home_goals, away_goals, extra_home_goals, extra_away_goals
+        var matches = _conn.Rows<(string Stage, long Home, long Away, long Hg, long Ag)>("""
+            SELECT stage, home_club_id, away_club_id, home_goals, away_goals
             FROM career_cont_match WHERE edition = @edition AND competition IN @ids AND home_goals IS NOT NULL
             """, new { edition, ids });
         foreach (var m in matches)
         {
             var qual = qualifying.Contains(m.Stage);
-            var home = m.Hg + (m.Eh ?? 0);
-            var away = m.Ag + (m.Ea ?? 0);
+            // the whole match counts, extra time already in its score
+            var (home, away) = (m.Hg, m.Ag);
             Give(m.Home, home > away, home == away);
             Give(m.Away, away > home, home == away);
             continue;

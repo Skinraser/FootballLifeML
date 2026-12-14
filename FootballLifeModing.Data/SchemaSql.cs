@@ -742,6 +742,22 @@ static class SchemaSql
                                                           ticket INTEGER NOT NULL, gate INTEGER NOT NULL,
                                                           derby INTEGER NOT NULL DEFAULT 0)
             """;
+        // Every move of the supporters' mood and what moved it (docs/fans.md): the season's line on
+        // Club → Supporters, and the reason under each turn of it. Your clubs only, like the rest.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_fans_log (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                        date TEXT NOT NULL, confidence REAL NOT NULL,
+                                                        -- match, week, price, departure, word
+                                                        cause TEXT NOT NULL, detail TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_fans_log_club ON career_fans_log (club_id, date)";
+        // The players your own crowd has turned on, and since when (docs/fans.md). A row is the
+        // state, kept so that one decent afternoon does not bring them round: they come back when
+        // he is near the others in his line again.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_fan_player (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                          since TEXT NOT NULL)
+            """;
 
         // What you were asked and what you said (docs/press.md). One a week at most, and only
         // when the week has given a reporter something to ask about.
@@ -909,6 +925,22 @@ static class SchemaSql
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_manager_spell_man ON career_manager_spell (manager_id)";
         yield return "CREATE INDEX IF NOT EXISTS career_manager_spell_club ON career_manager_spell (club_id)";
+        // a club's pre-season: when the invitations came, the first match they lead up to, and the
+        // day they were answered (Engine.CareerGame.Friendlies, docs/pre-season.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_friendlies (club_id INTEGER NOT NULL, season INTEGER NOT NULL, offered TEXT NOT NULL,
+                                                          first_match TEXT NOT NULL, answered TEXT, PRIMARY KEY (club_id, season))
+            """;
+        // and each club that asked, for which date and why: club_id 0 is a date nobody asked for.
+        // suggested is the assistant's pick, picked what is on the date now, fixture_id the match it became
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_friendly_offer (id INTEGER PRIMARY KEY, season INTEGER NOT NULL, club_id_for INTEGER NOT NULL,
+                                                              date TEXT NOT NULL, club_id INTEGER NOT NULL, region TEXT NOT NULL,
+                                                              home INTEGER NOT NULL, money INTEGER NOT NULL, reason TEXT NOT NULL,
+                                                              gives TEXT NOT NULL, suggested INTEGER NOT NULL, picked INTEGER NOT NULL,
+                                                              fixture_id INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_friendly_offer_fixture ON career_friendly_offer (fixture_id) WHERE fixture_id IS NOT NULL";
         // what every country's association asks of it for each campaign, written a month before the
         // campaign and closed when it is over: what an association judges its manager on
         // (Engine.CareerGame.NationBoard)

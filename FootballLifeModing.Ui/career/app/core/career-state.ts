@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Notify } from '@ui/core/notify';
 import { AlertsDialog } from '../shared/alerts-dialog';
+import { FriendliesDialog } from '../shared/friendlies-dialog';
 import { CareerApi } from './career-api';
 import { CareerInfo, ContinueResult, Message } from './models';
 
@@ -98,9 +99,10 @@ export class CareerState {
     const alerts = await this.api.alerts().catch(() => [] as Message[]);
     const news = this.news;
     this.news = [];
-    // the warnings first, because they are what stopped you; then the rest of the day's news
-    const items = [...alerts, ...news.filter(n => !alerts.some(a => a.id === n.id))];
-    if (items.length === 0) return;
+    // the warnings first, because they are what stopped you; then the rest of the day's news. The
+    // clubs asking for friendlies have a popup of their own, which follows
+    const items = [...alerts, ...news.filter(n => !alerts.some(a => a.id === n.id))].filter(n => n.linkKind !== 'friendlies');
+    if (items.length === 0) { void this.offerFriendlies(); return; }
     this.showing = true;
     const ref = this.dialog.open(AlertsDialog, {
       data: items,
@@ -123,7 +125,42 @@ export class CareerState {
         for (const n of items) if (!n.read && !alerts.some(a => a.id === n.id)) await this.api.read(n.id);
         await this.refresh();
         if (answered) this.version.update(v => v + 1);
+        void this.offerFriendlies();
       });
+    });
+  }
+
+  /** Left for later in this sitting: Fixtures opens it again, and the career no longer pushes it. */
+  private friendliesLater = false;
+
+  /** The pre-season popup, when clubs have asked and the answer is still yours (docs/pre-season.md). */
+  private async offerFriendlies() {
+    if (this.showing || this.friendliesLater || !this.info()?.friendlies) return;
+    await this.openFriendlies();
+  }
+
+  /** Opens the pre-season popup; it closes with true once the six are in Fixtures. */
+  async openFriendlies() {
+    if (this.showing) return;
+    const view = await this.api.friendlies().catch(() => null);
+    if (!view || view.answered) return;
+    this.showing = true;
+    const ref = this.dialog.open(FriendliesDialog, {
+      data: view,
+      width: 'min(1500px, 96vw)',
+      maxWidth: '96vw',
+      maxHeight: '92vh',
+      // the first date has the focus, as the pad expects
+      autoFocus: '[data-day="0"]',
+      // B is the popup's own: back to the dates, or later
+      disableClose: true,
+      backdropClass: 'career-scrim',
+      panelClass: 'career-dialog',
+    });
+    ref.afterClosed().subscribe(done => {
+      this.showing = false;
+      if (!done) this.friendliesLater = true;
+      void this.refresh().then(() => this.version.update(v => v + 1));
     });
   }
 

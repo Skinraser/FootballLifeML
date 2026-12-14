@@ -781,7 +781,7 @@ export class WorldBodyPage extends CareerPage {
     const notes: string[] = [];
     if (played && first && first.homeGoals !== null) {
       // the sides swap between the legs, so this match's home side was away in the first
-      notes.push(`agg ${m.homeGoals! + (m.extraHome ?? 0) + (first.homeId === m.homeId ? first.homeGoals! : first.awayGoals!)}–${m.awayGoals! + (m.extraAway ?? 0) + (first.homeId === m.homeId ? first.awayGoals! : first.homeGoals!)}`);
+      notes.push(`agg ${m.homeGoals! + (first.homeId === m.homeId ? first.homeGoals! : first.awayGoals!)}–${m.awayGoals! + (first.homeId === m.homeId ? first.awayGoals! : first.homeGoals!)}`);
     }
     if (m.pensHome !== null) notes.push(`${m.pensHome}–${m.pensAway} pens`);
     else if (m.decidedBy === 'penalties') notes.push('on penalties');
@@ -791,9 +791,9 @@ export class WorldBodyPage extends CareerPage {
       key: `${m.date}-${m.homeId}-${m.awayId}-${i}`,
       tag: group || matchday || leg,
       home: m.home, homeId: m.homeId, away: m.away, awayId: m.awayId,
-      // extra time is part of the score, said beside it as a.e.t.
-      score: !played ? 'v' : (m.extraHome ?? 0) + (m.extraAway ?? 0) > 0
-        ? `${m.homeGoals! + m.extraHome}–${m.awayGoals! + m.extraAway} a.e.t.` : `${m.homeGoals}–${m.awayGoals}`,
+      // a continental score is the whole match, extra time already in it; said beside it as a.e.t.
+      score: !played ? 'v'
+        : `${m.homeGoals}–${m.awayGoals}${(m.extraHome ?? 0) + (m.extraAway ?? 0) > 0 || m.decidedBy === 'extra time' && settles ? ' a.e.t.' : ''}`,
       played, winner, note,
     };
   }
@@ -841,7 +841,8 @@ export class WorldBodyPage extends CareerPage {
   }
 
   private aggregate(legs: ContMatch[], club: number) {
-    return legs.reduce((n, m) => n + (m.homeId === club ? (m.homeGoals ?? 0) + (m.extraHome ?? 0) : (m.awayGoals ?? 0) + (m.extraAway ?? 0)), 0);
+    // a continental score is the whole match, extra time already in it
+    return legs.reduce((n, m) => n + (m.homeId === club ? m.homeGoals ?? 0 : m.awayGoals ?? 0), 0);
   }
 
   protected override async load() {

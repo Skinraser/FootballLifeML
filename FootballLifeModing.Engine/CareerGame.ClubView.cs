@@ -134,8 +134,8 @@ public sealed partial class CareerGame
 
             // continental ties, a stage at a time
             // every tie of that spell, read once per screen and looked through for this club
-            var cont = Memo($"cont-{mine}-{from}", () => _conn.Rows<(long Edition, string Competition, string Stage, long Grp, long Home, long Away, long Hg, long Ag, long? Ehg, long? Eag, string Date)>("""
-                SELECT edition, competition, stage, grp, home_club_id, away_club_id, home_goals, away_goals, extra_home_goals, extra_away_goals, date
+            var cont = Memo($"cont-{mine}-{from}", () => _conn.Rows<(long Edition, string Competition, string Stage, long Grp, long Home, long Away, long Hg, long Ag, string Date)>("""
+                SELECT edition, competition, stage, grp, home_club_id, away_club_id, home_goals, away_goals, date
                 FROM career_cont_match
                 WHERE (home_club_id = @mine OR away_club_id = @mine)
                   AND home_goals IS NOT NULL AND date > @from AND date <= @to ORDER BY date
@@ -148,8 +148,9 @@ public sealed partial class CareerGame
                 var legs = tie.Select(m =>
                 {
                     var home = m.Home == mine;
-                    var f = (int)(home ? m.Hg + (m.Ehg ?? 0) : m.Ag + (m.Eag ?? 0));
-                    var a = (int)(home ? m.Ag + (m.Eag ?? 0) : m.Hg + (m.Ehg ?? 0));
+                    // a continental score is the whole match, extra time already in it
+                    var f = (int)(home ? m.Hg : m.Ag);
+                    var a = (int)(home ? m.Ag : m.Hg);
                     return (F: f, A: a, Home: home);
                 }).ToList();
                 var scores = string.Join(", ", legs.Select(l => $"{(l.F > l.A ? "won" : l.F < l.A ? "lost" : "drew")} {l.F}–{l.A} {(l.Home ? "at home" : "away")}"));
@@ -166,11 +167,11 @@ public sealed partial class CareerGame
             }
 
             // the league and cup games of a division you shared
-            var games = Memo($"games-{mine}-{from}", () => _conn.Rows<(long Home, long Away, long Hg, long Ag, string? League, string Date)>("""
+            var games = Memo($"games-{mine}-{from}", () => _conn.Rows<(long Home, long Away, long Hg, long Ag, string? League, string Date)>($"""
                 SELECT f.home_club_id, f.away_club_id, f.home_goals, f.away_goals, co.name, f.date FROM fixture f
                 LEFT JOIN competition co ON co.id = f.competition_id
                 WHERE (f.home_club_id = @mine OR f.away_club_id = @mine)
-                  AND f.home_goals IS NOT NULL AND f.cont_match_id IS NULL AND f.international_id IS NULL
+                  AND f.home_goals IS NOT NULL AND f.cont_match_id IS NULL AND f.international_id IS NULL AND {NotFriendly("f")}
                   AND f.date > @from AND f.date <= @to
                 """, new { mine, from, to })).Where(g => g.Home == club || g.Away == club).ToList();
             if (games.Count > 0)

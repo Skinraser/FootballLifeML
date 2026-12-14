@@ -278,7 +278,7 @@ public sealed partial class CareerGame
             {
                 case Audience.Fans:
                     if (Math.Abs(e.By) < 0.05) break;
-                    SetConfidence(club, Fans.Clamp(Confidence(club) + e.By));
+                    SetConfidence(club, Fans.Clamp(Confidence(club) + e.By), d, "word", UpperFirst(e.Why));
                     lines.Add($"{Words.Who(e.Who)} {Words.Verb(e.By, false, true)} — {e.Why}.");
                     break;
                 case Audience.Board:

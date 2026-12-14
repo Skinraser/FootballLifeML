@@ -83,6 +83,27 @@ The desktop shell reads the pad (SDL2) and streams presses to the page; the page
 while its window isn't the active one, so FL26 can use the pad at the same time. Without a pad,
 `POST /api/pad/press/{button}` (e.g. `RB`, `A`, `Down`) sends a press as if from one.
 
+### Designing a screen for the pad
+
+Every career screen has to work from a controller, but a pad screen is not a screen of big
+buttons:
+
+- **No big button blocks for choosing.** A choice between a few options is a compact list, a
+  row of options you step through with ◀ ▶, or a popup list — never a row of large cards or
+  tiles, each one an option, filling the screen.
+- **Selection is shown by focus, not by size.** The focused row or cell is outlined in the
+  accent colour; everything else stays the same size it would be with a mouse.
+- **The screen is for reading.** Most of the space shows information: tables, figures, dates,
+  names, comparisons. What the focused row means is shown beside it in full, so A is for doing
+  something, not for opening a page to look at it.
+- **Normal density.** Text and rows at the size of a sports game's menus on a TV, not enlarged
+  for touch. Mockups on a 1920×1080 frame use the 1280-wide design scaled 1.2×, not more.
+- Keep the app's own look, from
+  [FootballLifeModing.Ui/career/career.scss](FootballLifeModing.Ui/career/career.scss): the top
+  bar with the six sections and the gold Continue, the page row under it, rounded navy cards with
+  a coloured dot in the head, Inter for text and Barlow Semi Condensed for names and figures.
+  Mockups use it too; making a screen compact never means changing the style.
+
 ## Crests, league logos and flags
 
 They live in the repository, under `data/badges`, one PNG per our own id:

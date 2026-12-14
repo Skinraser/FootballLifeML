@@ -132,20 +132,41 @@ public static class ClubFinance
     /// country's pyramid (1 is the top), <paramref name="countryPull"/> the average squad value
     /// of that country's top division.
     /// </summary>
-    public static Income Of(long squadValue, int level, double countryPull)
+    /// <param name="tvOfTop">The league's broadcasting as a share of the top division's, where its
+    /// structure file names one (LeagueStructure.TvOfTop); null for <c>1 / level³</c>.</param>
+    public static Income Of(long squadValue, int level, double countryPull, double? tvOfTop = null)
     {
-        var tier = Math.Clamp(level, 1, 8);
-        var pull = Math.Max(0.05, countryPull / 1e6);
         return new Income(
             // the gate is not divided by the level: what a club takes at the turnstile is already
             // carried by what its squad is worth, and dividing by the level as well counted the
             // drop down a pyramid twice over
             Economy.Round(Trading(squadValue) * GateOfTrading),
-            // broadcasting falls away fast down a pyramid, because it really does: a country's
-            // second division earns a fraction of its first, and its fourth next to nothing
-            Economy.Round(TvScale * Math.Pow(pull, TvExponent) * 1e6 / Math.Pow(tier, 3)),
+            Economy.Round(TopTv(countryPull) * TvOfTop(level, tvOfTop)),
             Economy.Round(Trading(squadValue) * CommercialOfTrading));
     }
+
+    /// <summary>
+    /// What a club of a country's top division takes from broadcasting in a season, on average:
+    /// the deal its clubs share, before each club's share of it (<see cref="TvShare"/>).
+    /// </summary>
+    public static double TopTv(double countryPull) =>
+        TvScale * Math.Pow(Math.Max(0.05, countryPull / 1e6), TvExponent) * 1e6;
+
+    /// <summary>
+    /// A league's broadcasting as a share of its country's top division's. Broadcasting falls away
+    /// fast down a pyramid, because it really does, but not at the same rate everywhere: where the
+    /// structure file names the share it is that, and otherwise <c>1 / level³</c>: an eighth at the second level, a twenty-seventh at the third.
+    /// </summary>
+    public static double TvOfTop(int level, double? named = null) =>
+        level <= 1 ? 1.0 : named is > 0 ? Math.Min(1.0, named.Value) : 1.0 / Math.Pow(Math.Clamp(level, 1, 8), 3);
+
+    /// <summary>
+    /// What a club relegated from a top division is still paid from broadcasting in its
+    /// <paramref name="seasonsDown"/>th season below (1 is the first), as a share of a top-division
+    /// club's: the parachute its top division's file names (LeagueStructure.Parachute), or nothing.
+    /// </summary>
+    public static double ParachuteShare(IReadOnlyList<double>? parachute, int seasonsDown) =>
+        parachute == null || seasonsDown < 1 || seasonsDown > parachute.Count ? 0 : Math.Max(0, parachute[seasonsDown - 1]);
 
     /// <summary>
     /// What a player of a top division earns a week on average, from how strong it is (the mean

@@ -22,6 +22,8 @@ export interface CareerInfo {
   /** The country you manage beside the club, if you manage one: its team's id and its name. */
   nationTeamId: number | null;
   nationTeam: string | null;
+  /** Clubs have asked for pre-season friendlies, and the answer is still yours to give. */
+  friendlies?: boolean;
 }
 
 export interface Fixture {
@@ -491,7 +493,7 @@ export interface ContractView { wage: number; starts: string; ends: string; rele
 /** What he asks to sign: with you (a transfer) or again (a renewal). */
 export interface Terms { wage: number; maxYears: number; status: string; renewal: boolean }
 
-export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string }
+export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string; fans?: string | null }
 
 /** What a bidding club said when you asked it for more (CareerGame.CounterOffer). */
 export interface CounterResult { answer: 'paid' | 'improved' | 'withdrawn'; fee: number; message: string }
@@ -744,7 +746,21 @@ export interface FansView {
   gates: Gate[];
   /** What the supporters want, which is not what the board wants. */
   wants: Want[];
+  /** This season's mood, oldest first: each day something moved it, and what. */
+  history?: MoodPoint[] | null;
+  /** Up to three players the crowd has taken to (docs/fans.md). */
+  favourites?: FanFavourite[] | null;
+  /** Players the crowd has turned on for their form. */
+  onHim?: FanJeered[] | null;
+  /** What nearby ticket prices would bring on an ordinary day, with the assistant's read. */
+  prices?: TicketPrice[] | null;
 }
+
+/** cause: match, week, price, departure or word. */
+export interface MoodPoint { date: string; confidence: number; cause: string; detail: string | null }
+export interface FanFavourite { playerId: number; name: string; love: number; why: string }
+export interface FanJeered { playerId: number; name: string; since: string; form: number; line: number }
+export interface TicketPrice { ticket: number; crowd: number; gate: number; read: string | null }
 
 /** One thing the supporters are asking for. `done` is null while it is still open. */
 export interface Want { text: string; detail: string; done: boolean | null }
@@ -1878,7 +1894,7 @@ export interface ContMatch {
   /** The shoot-out, when it came to one; null when it didn't. */
   pensHome: number | null;
   pensAway: number | null;
-  /** Goals scored in extra time, kept apart from the ninety minutes'. */
+  /** Of the score, the goals scored in extra time: already in homeGoals/awayGoals, never added to them. */
   extraHome: number;
   extraAway: number;
   winnerId: number | null;
@@ -2292,4 +2308,42 @@ export interface NationBoardView {
   patience: number;
   since: string;
   objectives: NationObjective[];
+}
+
+/** A club asking for a pre-season friendly on one date (docs/pre-season.md). */
+export interface FriendlyOffer {
+  id: number;
+  clubId: number;
+  club: string;
+  league: string;
+  country: string;
+  /** near, country, continent or world. */
+  region: string;
+  home: boolean;
+  money: number;
+  reason: string;
+  /** fans, youth, money, test. */
+  gives: string[];
+  suggested: boolean;
+  picked: boolean;
+}
+
+export interface FriendlyDate {
+  date: string;
+  offers: FriendlyOffer[];
+}
+
+/** The pre-season: the free dates, who asked for each, and what is picked now. */
+export interface FriendliesView {
+  season: number;
+  firstMatch: string;
+  answered: boolean;
+  room: number;
+  regions: { id: string; name: string }[];
+  dates: FriendlyDate[];
+  picked: number;
+  money: number;
+  home: number;
+  away: number;
+  asked: number;
 }

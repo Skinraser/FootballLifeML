@@ -31,6 +31,9 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
         <fl-tab-bar [tabs]="compLabels()" [selected]="compIndex()" (pick)="pickComp($event)" />
         <span class="muted comp-note">Competition</span>
         <span class="spacer"></span>
+        @if (state.info()?.friendlies) {
+          <button type="button" class="chip warn friendlies-chip" (click)="state.openFriendlies()">Pre-season friendlies to choose</button>
+        }
         <span class="muted season-note">Season {{ state.info()?.season }} · {{ playedNote() }}</span>
         <span class="chip" [class.good]="link()?.installed" [class.warn]="!link()?.installed">
           {{ link()?.installed ? 'FL26 linked' : 'FL26 not linked' }}</span>
@@ -442,6 +445,8 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
 export class FixturesPage extends CareerPage {
   /** ?fixture=12 opens that match (from the calendar). */
   readonly fixture = input<string | undefined>();
+  /** ?friendlies=1 opens the pre-season popup (from the message that the clubs have asked). */
+  readonly friendlies = input<string | undefined>();
 
   protected override readonly hints = 'A Match report · ▲ ▼ Matches · LT / RT Competition · X Save the score · Y Export to FL26';
   protected readonly listKey = listKey;
@@ -471,13 +476,14 @@ export class FixturesPage extends CareerPage {
   /** Your season in six numbers, for the strip under the page head. */
   protected readonly tally = computed(() => {
     const club = this.state.teamId() ?? null;
-    const played = this.fixtures().filter(f => f.homeGoals !== null);
+    // a friendly is on the list, and counts for none of it
+    const played = this.fixtures().filter(f => f.homeGoals !== null && f.kind !== 'friendly');
     const gf = played.reduce((n, f) => n + (f.homeId === club ? f.homeGoals! : f.awayGoals!), 0);
     const ga = played.reduce((n, f) => n + (f.homeId === club ? f.awayGoals! : f.homeGoals!), 0);
     const r = played.map(f => outcome(f, club));
     return {
       w: r.filter(x => x === 'W').length, d: r.filter(x => x === 'D').length, l: r.filter(x => x === 'L').length,
-      gf, ga, left: this.fixtures().length - played.length,
+      gf, ga, left: this.fixtures().filter(f => f.homeGoals === null && f.kind !== 'friendly').length,
     };
   });
 
@@ -489,7 +495,7 @@ export class FixturesPage extends CareerPage {
 
   protected readonly record = computed(() => {
     const club = this.state.teamId() ?? null;
-    const r = this.fixtures().map(f => outcome(f, club)).filter(x => x);
+    const r = this.fixtures().filter(f => f.kind !== 'friendly').map(f => outcome(f, club)).filter(x => x);
     return `W${r.filter(x => x === 'W').length} D${r.filter(x => x === 'D').length} L${r.filter(x => x === 'L').length}`;
   });
 
@@ -598,6 +604,7 @@ export class FixturesPage extends CareerPage {
   protected compColour(f: Fixture): string {
     const name = f.competition ?? '';
     if (f.kind === 'international') return '#7FD18B';
+    if (f.kind === 'friendly') return '#8A94A8';
     if (name === this.state.info()?.competition) return '#5AA9FF';
     return f.stage ? '#8B7CFF' : '#F5B83D';
   }
@@ -625,7 +632,7 @@ export class FixturesPage extends CareerPage {
    */
   protected readonly race = computed(() => {
     const club = this.state.teamId();
-    const mine = this.fixtures().filter(f => f.homeGoals !== null && (f.homeId === club || f.awayId === club));
+    const mine = this.fixtures().filter(f => f.homeGoals !== null && f.kind !== 'friendly' && (f.homeId === club || f.awayId === club));
     const table = this.table();
     const size = table.length || 18;
     let points = 0;
@@ -704,6 +711,7 @@ export class FixturesPage extends CareerPage {
     if (current) await this.choose(current, true);
     const at = this.selected();
     padFocus([`.season-list [data-fx="${at}"]`, '.season-list [data-pad-row]']);
+    if (this.friendlies() && this.state.info()?.friendlies) void this.state.openFriendlies();
   }
 
   /** LT / RT: the competition the list shows, All first. */

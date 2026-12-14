@@ -111,6 +111,10 @@ public sealed partial class CareerGame
 
         // how big each league's clubs are, for their share of its broadcasting money (ClubFinance.TvShare)
         var meanRoot = worth.GroupBy(w => league[w.Key]).ToDictionary(g => g.Key, g => g.Average(w => Math.Sqrt(w.Value)));
+        // what each league's broadcasting is against its top division's, where its file says (LeagueStructure.TvOfTop)
+        var tvOfTop = LeagueTvOfTop();
+        // and what the clubs relegated from a top division are still paid, this season and the one gone
+        var parachutes = Parachutes(beginning, topFlights);
         var balances = _conn.Rows<(long Club, long Balance)>("SELECT club_id, balance FROM career_club")
             .ToDictionary(b => b.Club, b => b.Balance);
         // last season's takings stand for next season's (above),
@@ -131,8 +135,15 @@ public sealed partial class CareerGame
             var backing = nations.GetValueOrDefault(competition) is { } owned
                 ? ClubFinance.Backing(codes.GetValueOrDefault(owned), topFlights.Contains(competition)) : 0;
             var countryMoney = MoneyOf(club);
-            var football = ClubFinance.Of(w.Value, tier, pull).Scaled(countryMoney);
+            var football = ClubFinance.Of(w.Value, tier, pull, tvOfTop.GetValueOrDefault(competition)).Scaled(countryMoney);
             backing = Economy.Round(backing * Math.Min(1, countryMoney));
+            // a parachute is a share of what a top-division club takes from broadcasting, at the
+            // country's money like the rest. Last season's is taken back out of what the club
+            // earned, so a club in its second season down is not budgeted on its first's.
+            var topTv = ClubFinance.TopTv(pull) * Math.Min(1, countryMoney);
+            var (chuteNow, chuteGone) = parachutes.GetValueOrDefault(club);
+            var chute = Economy.Round(topTv * chuteNow);
+            var chuteBefore = Economy.Round(topTv * chuteGone);
             var income = football with
             {
                 Tv = Economy.Round(football.Tv * ClubFinance.TvShare(w.Value, meanRoot.GetValueOrDefault(competition))) + backing,
@@ -148,9 +159,10 @@ public sealed partial class CareerGame
                 // so neither a bonus earned nor a deal just signed is thrown away.
                 ? had - sponsorsPaid.GetValueOrDefault(club)
                       + Math.Max(sponsorsPaid.GetValueOrDefault(club), commercial.GetValueOrDefault(club))
+                      - Math.Min(chuteBefore, had) + chute
                 // and its sponsors pay what they have signed for, where they have signed
                 : income.Total - income.Commercial + commercial.GetValueOrDefault(club, income.Commercial)
-                  + Economy.Round(income.Tv * ClubFinance.PrizeOfTv);
+                  + Economy.Round(income.Tv * ClubFinance.PrizeOfTv) + chute;
             var bill = wages[club];
             var balance = balances.TryGetValue(club, out var money) ? money : Economy.Round(bill * (double)OpeningWeeksOfWages);
             return new
@@ -163,7 +175,7 @@ public sealed partial class CareerGame
                                       : ClubFinance.WageBudget(turnover, balance),
                 stadium = (long)ClubFinance.Capacity(w.Value),
                 gate = ClubFinance.GatePerMatch(income.Gate),
-                tv = income.Tv, commercial = commercial.GetValueOrDefault(club, income.Commercial),
+                tv = income.Tv + chute, commercial = commercial.GetValueOrDefault(club, income.Commercial),
                 bill, running = ClubFinance.Running(bill),
                 operating = ClubFinance.Operating(turnover) / 52,
             };
@@ -214,6 +226,44 @@ public sealed partial class CareerGame
         ? _conn.Rows<long>("SELECT club_id FROM career_division_move WHERE season = @gone AND applied_on IS NOT NULL",
             new { gone }).ToHashSet()
         : [];
+
+    /// <summary>
+    /// Each league's broadcasting as a share of its country's top division's, for the leagues whose
+    /// structure file names it (LeagueStructure.TvOfTop). The rest are left to ClubFinance.TvOfTop.
+    /// </summary>
+    Dictionary<long, double?> LeagueTvOfTop() =>
+        WorldLeagues().Where(l => l.League.TvOfTop is > 0).ToDictionary(l => l.CompetitionId, l => l.League.TvOfTop);
+
+    /// <summary>
+    /// The parachute shares (ClubFinance.ParachuteShare) of every club below a top division that
+    /// has been in one paying parachutes: for the season <paramref name="beginning"/> and for the
+    /// one before it, by how many seasons the club has been down. A club relegated at the end of
+    /// 2027/28 is in its first season down in 2028/29.
+    /// </summary>
+    Dictionary<long, (double Now, double Gone)> Parachutes(int beginning, HashSet<long> topFlights)
+    {
+        var rules = WorldLeagues().Where(l => l.League.Parachute is { Count: > 0 })
+            .ToDictionary(l => l.CompetitionId, l => (IReadOnlyList<double>)l.League.Parachute!);
+        var shares = new Dictionary<long, (double, double)>();
+        if (rules.Count == 0) return shares;
+        var now = _conn.Rows<(long Club, long Competition)>("SELECT id, competition_id FROM club WHERE competition_id IS NOT NULL")
+            .ToDictionary(x => x.Club, x => x.Competition);
+        // the last season each club finished in a top division that pays parachutes
+        foreach (var (club, competition, season) in _conn.Rows<(long Club, long Competition, long Season)>("""
+                     SELECT f.club_id, f.competition_id, f.season FROM career_league_final f
+                     WHERE f.competition_id IN @tops
+                       AND f.season = (SELECT max(g.season) FROM career_league_final g
+                                       WHERE g.club_id = f.club_id AND g.competition_id IN @tops)
+                     """, new { tops = rules.Keys.ToList() }))
+        {
+            // still up, or not in a league at all
+            if (!now.TryGetValue(club, out var here) || topFlights.Contains(here) || rules.ContainsKey(here)) continue;
+            var down = beginning - (int)season;
+            var share = (ClubFinance.ParachuteShare(rules[competition], down), ClubFinance.ParachuteShare(rules[competition], down - 1));
+            if (share.Item1 > 0 || share.Item2 > 0) shares[club] = share;
+        }
+        return shares;
+    }
 
     /// <summary>What each club took from football over the season so far: gate, broadcasting, sponsors, prize money.</summary>
     Dictionary<long, long> Earned() =>
@@ -419,9 +469,11 @@ public sealed partial class CareerGame
         if (table.Count == 0) return;
         // merit money comes out of the league's pool, so it is paid on the league's average deal: a
         // club's own share of the pool already carries how big it is, and where it finished is all
-        // the merit money is for
-        var tv = (long)_conn.Rows<long>("SELECT tv_income FROM career_club WHERE club_id IN @clubs",
-            new { clubs = table.Select(t => t.Club).ToList() }).DefaultIfEmpty(0).Average();
+        // the merit money is for. The middle club's deal rather than the average: a handful of clubs
+        // on parachutes from the division above would otherwise double a second division's pool.
+        var deals = _conn.Rows<long>("SELECT tv_income FROM career_club WHERE club_id IN @clubs ORDER BY tv_income",
+            new { clubs = table.Select(t => t.Club).ToList() }).ToList();
+        var tv = deals.Count == 0 ? 0 : deals[deals.Count / 2];
         var prizes = table
             .Select(t => new { club = t.Club, prize = ClubFinance.LeaguePrize(tv, t.Position, table.Count) })
             .Where(p => p.prize > 0).ToList();

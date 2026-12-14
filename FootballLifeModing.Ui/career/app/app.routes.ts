@@ -92,7 +92,7 @@ export interface RailItem extends Section {
 }
 
 /**
- * The six sections across the top bar, each with the pages that belong to it and the colour its
+ * The seven sections across the top bar, each with the pages that belong to it and the colour its
  * dot carries, as the design canvas draws them. The bar replaced a rail of sixteen screens: six
  * things to choose from, and the ones that matter to the screen you are on under it.
  */
@@ -119,7 +119,6 @@ export const CAREER_NAV: NavSection[] = [
       { path: '/tactics', title: 'Tactics', icon: 'tactics' },
       { path: '/dressing-room', title: 'Dressing room', icon: 'squad' },
       { path: '/development', title: 'Development', icon: 'development' },
-      { path: '/staff', title: 'Staff', icon: 'development' },
       { path: '/academy', title: 'Academy', icon: 'squad' },
     ],
   },
@@ -130,6 +129,19 @@ export const CAREER_NAV: NavSection[] = [
       { path: '/transfer-centre', title: 'Transfer Centre', icon: 'transfers' },
       { path: '/transfers', title: 'Transfers', icon: 'transfers' },
       { path: '/scouting', title: 'Scouting', icon: 'transfers' },
+    ],
+  },
+  {
+    // the club itself rather than the man in charge of it: who runs it, its money, its crowd, its staff
+    id: 'club', title: 'Club', colour: '#FFA27A',
+    pages: [
+      { path: '/club', title: 'Board', icon: 'club' },
+      // your country's board: there only while you manage one
+      { path: '/association', title: 'Association', icon: 'country' },
+      { path: '/club/finances', title: 'Finances', icon: 'club' },
+      { path: '/club/support', title: 'Supporters', icon: 'country' },
+      // the backroom: people the club employs and pays, weighed against the board's wage budget
+      { path: '/staff', title: 'Staff', icon: 'development' },
     ],
   },
   {
@@ -155,11 +167,6 @@ export const CAREER_NAV: NavSection[] = [
   {
     id: 'career', title: 'Career', colour: '#FF8C97',
     pages: [
-      { path: '/club', title: 'Board', icon: 'club' },
-      // your country's board: there only while you manage one
-      { path: '/association', title: 'Association', icon: 'country' },
-      { path: '/club/finances', title: 'Finances', icon: 'club' },
-      { path: '/club/support', title: 'Supporters', icon: 'country' },
       { path: '/manager', title: 'Manager', icon: 'manager' },
       { path: '/manager/trophies', title: 'Trophies', icon: 'manager' },
       { path: '/jobs', title: 'Jobs', icon: 'jobs' },

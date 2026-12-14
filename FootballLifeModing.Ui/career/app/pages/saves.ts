@@ -115,6 +115,16 @@ import { SaveInfo } from '../core/models';
               </div>
             }
 
+            @if (ending() === s.file) {
+              <div class="box warn">End the career of {{ s.manager }}? This save is closed for good. The world keeps the
+                transfers you made, and a snapshot of the database is taken first. Other saves are not affected.
+                <div class="warn-acts">
+                  <button class="ghost danger" (click)="end()" [disabled]="busy()">End it</button>
+                  <button class="ghost" (click)="ending.set(null)">Keep playing</button>
+                </div>
+              </div>
+            }
+
             @if (confirming() === s.file) {
               <div class="box warn">Delete “{{ s.name }}”? The career in it goes with it, and it cannot be undone.
                 <div class="warn-acts">
@@ -134,6 +144,9 @@ import { SaveInfo } from '../core/models';
                 <button class="ghost" (click)="startRename(s)" [disabled]="busy()">Rename</button>
                 <button class="ghost danger" (click)="remove(s)" [disabled]="busy() || s.open">Delete</button>
               </div>
+              @if (s.open && s.manager) {
+                <button class="ghost danger" (click)="ending.set(s.file)" [disabled]="busy()">End this career…</button>
+              }
             </div>
           } @else {
             <p class="empty-state">Pick a save to see what is in it.</p>
@@ -227,6 +240,8 @@ export class SavesPage implements OnInit {
   protected readonly renaming = signal<string | null>(null);
   protected readonly newName = signal('');
   protected readonly confirming = signal<string | null>(null);
+  /** The open save whose career you are about to end: asked once more before it goes. */
+  protected readonly ending = signal<string | null>(null);
 
   /** The API lists them most recently played first, so the first is the one to carry on with. */
   protected readonly latest = computed(() => this.saves()[0] ?? null);
@@ -307,6 +322,19 @@ export class SavesPage implements OnInit {
     this.busy.set(true);
     if (await this.notify.guard(() => this.api.deleteSave(file))) await this.load();
     this.confirming.set(null);
+    this.busy.set(false);
+  }
+
+  /** Retire the manager of the open save: the career is closed for good and you start again. */
+  protected async end() {
+    this.busy.set(true);
+    await this.notify.guard(async () => {
+      const r = await this.api.end();
+      this.notify.info(`Career ended. Snapshot: ${r.snapshot}`);
+      await this.state.changed();
+      this.router.navigateByUrl('/new');
+    });
+    this.ending.set(null);
     this.busy.set(false);
   }
 }

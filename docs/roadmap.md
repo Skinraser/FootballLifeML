@@ -245,12 +245,24 @@ belong in the country structure files, where no other game can follow:
 
 ## 7. Media, fans and the club
 
-~~Attendance, fan confidence and derbies.~~ **Built 2026-11-12** ([fans.md](fans.md), backend
-only — the screen is still to come): a club's gate was a season's takings over nineteen, paid out
+~~Attendance, fan confidence and derbies.~~ **Built 2026-11-12** ([fans.md](fans.md), screen
+**Club → Supporters**): a club's gate was a season's takings over nineteen, paid out
 whatever had happened. Your ground has people in it now, who come or stay away with the mood, the
 visitors, the price and whether it is the one match of the season. Confidence is 0–100 anchored so
 that 60 takes exactly the old money, derbies count double, and a rivalry is a club in your own
 city — or nobody at all, which is the ordinary case and is never papered over with an invented one.
+
+~~Fan confidence beyond the stadium, and fans who care about players.~~ **Built 2026-12-13**
+([fans.md](fans.md#beyond-the-stadium)): the crowd at your ground scales the home edge in the duels
+— calibrated to the empty-stadium seasons, where a little over half the edge survived — sends the
+side home a little taller or quieter, moves a sponsor's next offer and, at the ends of the scale,
+a club hiring you. A crowd has up to three favourites, read off years, the academy and stature;
+selling one costs goodwill, less if he asked to go, is past his best or fetched a fee they would
+have taken. And a man six matches into a real slump against the rest of his line is jeered at home
+until he is back near them. Every move of the mood is logged with what moved it, and the price is
+stepped on the pad with the crowd it would bring. The Supporters screen is reworked
+for the pad: the Board page's layout, with The crowd, Who wants a word and The club behind the team
+on LT / RT.
 
 ~~Press conferences.~~ **Built 2026-11-12** ([press.md](press.md)): three rooms hear the same
 sentence differently and no line pleases all of them, which is the whole feature. At most one a
@@ -286,8 +298,6 @@ Still missing:
 - Mixed granularity in a few places: the Australian and New Zealand sources name suburbs where the
   club names say the city, so Auckland and parts of Brisbane and Melbourne are split.
 - Anything you say being held against you later — a promise is a one-off effect.
-- Fan confidence reaching the players or the jobs market.
-- Fans turning on a player, or on a sale.
 - Season tickets, away followings, a ground that can be expanded, midweek against Saturday.
 
 ## 8. Match day

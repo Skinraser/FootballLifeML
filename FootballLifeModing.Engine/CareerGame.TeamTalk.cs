@@ -63,9 +63,9 @@ public sealed partial class CareerGame
         if (club == c.NationClubId) return CountryRoomFor(c, club, them, home);
         var squad = Squad(club, c.Date);
         var underdog = BestXi(club, squad).Strength < BestXi(them, Squad(them, c.Date)).Strength;
-        var last = _conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
-            SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture
-            WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+        var last = _conn.Rows<(long Home, long Away, long Hg, long Ag)>($"""
+            SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture f
+            WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
             ORDER BY date DESC, id DESC LIMIT @n
             """, new { season = YourSeason(c), club, n = FormMatches }).ToList();
         // +1 having won the lot, -1 having lost it; a draw is worth nothing either way
@@ -86,9 +86,9 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Form as the screen says it: "WWDLW", newest first, or nothing at all before a ball is kicked.</summary>
-    string FormLine(Row c, long club) => club == c.NationClubId ? CountryForm(club) : string.Concat(_conn.Rows<(long Home, long Away, long Hg, long Ag)>("""
-        SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture
-        WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+    string FormLine(Row c, long club) => club == c.NationClubId ? CountryForm(club) : string.Concat(_conn.Rows<(long Home, long Away, long Hg, long Ag)>($"""
+        SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture f
+        WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
         ORDER BY date DESC, id DESC LIMIT @n
         """, new { season = YourSeason(c), club, n = FormMatches })
         .Select(m =>

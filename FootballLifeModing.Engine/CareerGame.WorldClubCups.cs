@@ -308,8 +308,8 @@ public sealed partial class CareerGame
 
         var points = new Dictionary<long, double>();
         var reached = new Dictionary<long, HashSet<string>>();
-        var matches = _conn.Rows<(string Stage, long Home, long Away, long? Hg, long? Ag, long? Eh, long? Ea)>("""
-            SELECT stage, home_club_id, away_club_id, home_goals, away_goals, extra_home_goals, extra_away_goals
+        var matches = _conn.Rows<(string Stage, long Home, long Away, long? Hg, long? Ag)>("""
+            SELECT stage, home_club_id, away_club_id, home_goals, away_goals
             FROM career_cont_match WHERE competition = @competition AND edition = @edition
             """, new { competition = cup.Id, edition });
         foreach (var m in matches)
@@ -321,8 +321,8 @@ public sealed partial class CareerGame
                 set.Add(round);
             }
             if (m.Hg is not { } hg || m.Ag is not { } ag) continue;
-            var home = hg + (m.Eh ?? 0);
-            var away = ag + (m.Ea ?? 0);
+            // the whole match counts, extra time already in its score
+            var (home, away) = (hg, ag);
             points[m.Home] = points.GetValueOrDefault(m.Home) + (home > away ? win : home == away ? draw : 0);
             points[m.Away] = points.GetValueOrDefault(m.Away) + (away > home ? win : home == away ? draw : 0);
         }

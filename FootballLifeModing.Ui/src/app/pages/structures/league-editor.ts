@@ -637,6 +637,18 @@ export class LeagueEditor {
     this.changed.emit();
   }
 
+  // broadcasting (docs/economy.md)
+
+  protected defaultTv() { return (1 / Math.pow(Math.min(8, Math.max(1, this.league().level)), 3)).toFixed(3); }
+  protected setTvOfTop(v: string | number | null) {
+    const n = v === null || v === '' ? NaN : Number(v);
+    this.edit(l => (l.tvOfTop = Number.isFinite(n) && n > 0 ? Math.min(1, n) : null));
+  }
+  protected setParachute(v: string) {
+    const shares = v.split(/[,;\s]+/).map(Number).filter(n => Number.isFinite(n) && n > 0).map(n => Math.min(1, n));
+    this.edit(l => (l.parachute = shares.length ? shares : null));
+  }
+
   protected num(v: string | number, min: number) {
     const n = Number(v);
     return Number.isFinite(n) ? Math.max(min, Math.round(n)) : min;

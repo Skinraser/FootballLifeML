@@ -1,8 +1,11 @@
 # The people who pay to be there
 
-Status: 2026-11-12. Code: `FootballLifeModing.Engine/Sim/Fans.cs`,
-`FootballLifeModing.Engine/CareerGame.Fans.cs`. Schema 44. Part of [economy.md](economy.md).
-Screen: **Club → Supporters**.
+Status: 2026-12-13. Code: `FootballLifeModing.Engine/Sim/Fans.cs`,
+`FootballLifeModing.Engine/CareerGame.Fans.cs`, `FootballLifeModing.Engine/CareerGame.FanPlayers.cs`.
+Schema 44; the mood's log and the players they are on are tables made on every open. Part of
+[economy.md](economy.md). Screen: **Club → Supporters** (`career/app/pages/club-support.ts`;
+mockup: artboards 54–57, 54a and 54b on the "Squad and Tactics on a pad" design canvas,
+https://claude.ai/artifact/GZYdZ7xLpB6H7hjNpQPxoT).
 
 ## What this replaced
 
@@ -148,10 +151,134 @@ survive a season at all, which is how this was found.
 And a defeat nobody expected — at home, to a side well below you — costs more than the result
 alone. Losing at the champions is a Tuesday.
 
+## Beyond the stadium
+
+The mood used to reach the gate, the press and the sack. It reaches four more places now, and at
+the settled point every one of them is exactly what it was before, so nothing already calibrated
+moves until the supporters do.
+
+### The noise in the ground
+
+The home edge in the duels (`MatchEngine.HomeEdge`) was a constant. At your own ground it is now
+scaled by the crowd: how full it is and what mood it is in (`Fans.HomeCrowd`), worked out at
+kick-off the way the gate is. A settled ground of the ordinary size gives exactly the old edge; an
+empty one keeps 0.4 of it; a full, delighted one gives up to 1.15. Every other ground in the world
+keeps the old edge, because nobody counts its crowd.
+
+The calibration is the empty-stadium seasons of 2020–21: across 4,844 matches in eleven countries
+the home side's edge fell from 0.39 points a match to 0.22, a little over half of it surviving
+(Leeds and Northumbria, *Psychology of Sport and Exercise*). The engine has some home edge outside
+the duels already — with the duel edge at nothing a home side still takes 0.12 points a match more —
+so the duel edge has to fall further than the points do. Measured over 12,000 matches of equal
+sides:
+
+| duel edge | home points a match over the visitors |
+|---|---|
+| 1.0 (the ordinary crowd) | 0.29 |
+| 0.6 | 0.21 |
+| **0.4 (nobody there)** | **0.16 — 55% kept** |
+| 0.0 | 0.12 |
+
+Other studies found smaller drops, some none at all; the Leeds figure is the largest sample with
+points a match, which is what the engine is calibrated in.
+
+### The reception
+
+After a home match everybody who played gets a small move of morale from how the ground sent them
+off (`Fans.Reception`): at most 0.6 either way, scaled by the man's temperament as everything said
+to him is. A win is worth 2.2 to a man who played, so the reception is felt, not decisive.
+
+### Sponsors
+
+A sponsor is buying the people who look at the shirt. New offers for your club's slots are
+multiplied by `Fans.Commercial`: exactly 1 at settled, 0.85 at their angriest, 1.10 at their
+happiest. Deals already signed are signed. When the mood moved the offers the message says so.
+
+### The jobs market
+
+A club weighing you hears about the ends of the scale and nothing in between (`Fans.Heard`): a
+crowd that is behind you (70+) is worth two points on the job-size scale and one that would carry
+you out three; a turned one (under 35) costs two and one that wants you out three. It is the crowd
+at your club, or — out of work — at the club you left in the last two years, whose mood is still
+kept. It shows as **The supporters** among the factors, and only when it says something.
+
+## The players
+
+### Favourites
+
+A crowd has players it would not swap for anybody. How much it thinks of a man (`Fans.Love`,
+0–100) is read off what he has given the club, never drawn:
+
+| | |
+|---|---|
+| each season he has played for the club | 8, up to eight seasons |
+| one of their own | 25 |
+| the best player in the squad | 30; second or third 18; fourth or fifth 9 |
+| goals and assists, this season and last | one each, up to 20 |
+
+**One of their own** is a player the club made — generated in its academy or to fill its squad —
+who was never bought by it and was a teenager when he first played for it. The source data has no
+date a player joined, so seasons are counted from what the career has seen: a man's years before
+the career began are not his to count, and a squad starts with its stars as its only favourites:
+the best player in it is one from his first season, the next two once they have scored or made a
+few.
+
+At 38 a man is a favourite, and a crowd has three at most. Selling one costs goodwill on the day
+he goes (`Fans.AfterDeparture`): about a third of how far he is past 30, so 3 for a man just over
+the line and 17 for the one they come to watch. It is softened by what the supporters can see — he
+asked to leave (to 40%), he is 31 or older (60%; 34 or older 40%), the fee is well over his value
+(down to half) — and a favourite whose contract simply ran out costs half of what a sale does,
+because nobody chose to cash him in. A bid for a favourite carries your assistant's read of what
+the sale would do, in words and without a number.
+
+### The ones they turn on
+
+A crowd judges a man on his last six rated matches for the club this season, against the average
+of the others in his line — keepers against keepers, forwards against forwards — and turns on him
+when he has fallen 0.6 of a point below them over at least four. A favourite gets 0.85 before
+they do; a man bought in the last year for more than twice what the squad is worth a head gets
+0.4, because they know what was paid. A crowd is on two men at most, the worst first: past that
+it is the team they are angry with, not a man. A rating's own noise over six matches is about a seventh of
+a point, so this is a real slump, never a bad afternoon. Once they are on him they stay on him
+until he is back within a quarter of a point of where they turned (`career_fan_player`).
+
+While they are on him he is jeered at every home match he plays: −1.6 of morale on top of the
+reception, scaled by his temperament. Nothing else pays for it — leaving him out spares him, and
+playing him is your call. A message says when they turn on a man and when they come round.
+
+## The season's line
+
+Every move of the mood is written down with what moved it (`career_fans_log`): a match, the
+table on a Monday, the price, a favourite leaving, or something you said in public. The screen
+draws the season from it, under every home crowd.
+
+## The ticket on the pad
+
+The price is stepped rather than typed: a twentieth of the going rate a step, or a euro where a
+ticket costs only a few, from about 30% under the going rate to 60% over it. Each step carries
+what it would bring on an ordinary day — an ordinary visitor, no derby, the mood as it is — and
+the supporters' read of being asked it.
+
+## The screen
+
+Club → Supporters is laid out as the Board page is, with three tabs on LT / RT:
+
+- **The crowd.** Left: the mood as a ring, the season's line with every home crowd as a bar under
+  it, and what moved it, each with the mood it left (the Monday table moves are drawn, not
+  listed). Middle, the one list that takes the focus: the ticket, the favourites, anyone they are
+  on, and what they want. Right: the row you are on, in full. A on the ticket puts the stepper
+  there with the nearby prices; A sets it, B keeps the old one. Picking a row (a click, or the
+  focus) only shows it in full; Y, a button beside it, opens the player's profile. ◀ ▶ from the
+  list walks the season line a point at a time.
+- **Who wants a word.** The conversations, waiting ones first, with the one you are on and its
+  answers on the right (▶ into them, ▲ ▼ to pick, A to say it), and your word on the left.
+- **The club behind the team.** The staff you employ and the ground, a row at a time, with what
+  each does; Y, a button beside it, opens Staff.
+
 ## What is not modelled
 
 Attendance for anybody else. Season tickets, away followings, a ground that can be expanded.
-Fans turning on a player rather than on you, or on a sale: selling a favourite costs you nothing.
-Weather, kick-off times, a midweek crowd against a Saturday one. Cities, until somebody fills them in. And fan confidence does not reach
-the players or the jobs market — only the gate, the press and, once the board already doubts you,
-the sack.
+Weather, kick-off times, a midweek crowd against a Saturday one. Cities, until somebody fills them
+in. A player's years at a club before the career began. A favourite going out on loan, or a
+contract not renewed at another club's request. And a player the crowd has turned on is jeered
+only at home: your travelling supporters are a corner of somebody else's ground.

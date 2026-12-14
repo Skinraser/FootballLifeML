@@ -196,6 +196,163 @@ public static class Fans
     /// <summary>The crowd itself.</summary>
     public static int Crowd(int capacity, double fill) => (int)Math.Round(Math.Max(0, capacity) * fill);
 
+    // ---- the noise they make ----
+
+    /// <summary>
+    /// What is left of the crowd's part of the home edge with nobody in the ground. The
+    /// empty-stadium seasons of 2020–21 are the measurement: across 4,844 matches in eleven
+    /// countries the home side's edge fell from 0.39 points a match to 0.22 — a little over half
+    /// of it stayed, the part that is the pitch, the journey and the bed you slept in. The engine
+    /// has some of that already outside the duels (a side at home takes 0.12 points a match more
+    /// with no edge in them at all), so the duel edge falls further than the points do: at 0.4 of
+    /// it, 0.29 points a match comes down to 0.16 — 55% kept, measured over 12,000 matches.
+    /// </summary>
+    public const double EmptyGround = 0.4;
+
+    /// <summary>The loudest a ground gets, against a settled one of ordinary size.</summary>
+    public const double LoudestGround = 1.15;
+
+    /// <summary>
+    /// How much of the home side's edge a crowd gives it, as a multiple of what the engine has
+    /// always assumed: exactly 1 at <see cref="Settled"/> with the ordinary crowd in, so every
+    /// match already calibrated against real results still is. Fewer of them, or angrier ones,
+    /// and it falls toward what an empty ground leaves; a full ground behind you lifts it a little.
+    /// </summary>
+    /// <param name="fill">How full the ground is, 0–1.</param>
+    public static double HomeCrowd(double fill, double confidence)
+    {
+        var loud = Math.Max(0, fill) / Ordinary * Mood(confidence);
+        return Math.Clamp(EmptyGround + (1 - EmptyGround) * loud, EmptyGround, LoudestGround);
+    }
+
+    /// <summary>
+    /// What the reception at a home match does to the men who played in it, before their own
+    /// temperament scales it: a ground behind you sends you home a little taller, one that has
+    /// turned sends you home quieter. Small next to the result itself, which is what it should be.
+    /// </summary>
+    public static double Reception(double confidence) => Math.Clamp((confidence - Settled) / 40, -1, 1) * 0.6;
+
+    /// <summary>What being jeered by your own crowd does to a man's morale, on top of the reception.</summary>
+    public const double Jeered = -1.6;
+
+    // ---- the people who buy the shirt ----
+
+    /// <summary>
+    /// What the mood does to what a sponsor offers: a company is buying the people who look at the
+    /// shirt, and a ground that has turned is a worse advertisement than one that sings. Exactly 1
+    /// at <see cref="Settled"/>; a seventh off at their angriest, a tenth on at their happiest.
+    /// Deals already signed are signed — this reaches only the next offer.
+    /// </summary>
+    public static double Commercial(double confidence)
+    {
+        var c = Clamp(confidence);
+        return c >= Settled ? 1 + (c - Settled) / (Most - Settled) * 0.10 : 1 - (Settled - c) / Settled * 0.15;
+    }
+
+    // ---- what other clubs hear ----
+
+    /// <summary>Whether the crowd you have, or the one you left, is something a club hiring hears about.</summary>
+    /// <returns>Points on the job-size scale, and how your assistant would put it; 0 and null when it says nothing.</returns>
+    public static (int Points, string? Read) Heard(double confidence, string club, bool left) => Clamp(confidence) switch
+    {
+        >= 85 => (3, left ? $"The {club} supporters were sorry to see you go — they would have carried you out on their shoulders"
+                          : $"The {club} supporters would carry you out on their shoulders"),
+        >= 70 => (2, left ? $"You left {club} with the supporters behind you" : $"The {club} supporters are behind you"),
+        < WantYouOut => (-3, left ? $"The {club} supporters wanted you out, and everybody saw it" : $"The {club} supporters want you out, and everybody can see it"),
+        < Restless => (-2, left ? $"You left {club} with the crowd turned against you" : $"The crowd at {club} has turned against you"),
+        _ => (0, null),
+    };
+
+    // ---- the ones they care about ----
+
+    /// <summary>How much the supporters think of a player before he is one of theirs.</summary>
+    public const double Favourite = 38;
+
+    /// <summary>The most favourites a crowd has at once: a favourite is one of a few, or he is nobody's.</summary>
+    public const int MostFavourites = 3;
+
+    /// <summary>
+    /// How much the crowd thinks of one of your players, 0 to 100: the years he has given the
+    /// club, whether he is one of their own, and whether he is the one they come to watch.
+    /// Nothing about it is drawn — it is read off what he has done, where.
+    /// </summary>
+    /// <param name="seasons">Seasons he has played for the club, this one included.</param>
+    /// <param name="academy">Whether he came through the club's own youth side.</param>
+    /// <param name="rank">Where he stands in the squad, 1 being the best player in it.</param>
+    /// <param name="involved">Goals and assists for the club, this season and last.</param>
+    public static double Love(int seasons, bool academy, int rank, int involved)
+    {
+        var love = Math.Min(8, Math.Max(0, seasons)) * 8.0;
+        if (academy) love += 25;
+        love += rank switch { 1 => 30, <= 3 => 18, <= 5 => 9, _ => 0 };
+        love += Math.Min(20, Math.Max(0, involved));
+        return Math.Clamp(love, 0, 100);
+    }
+
+    /// <summary>
+    /// What letting a favourite go costs, felt the day he leaves rather than eased in like a
+    /// result. How loved he was sets it; three things soften it, each of them something the
+    /// supporters can see: he asked to go, he is at the end of his best years, or the fee is the
+    /// kind they would have taken themselves. Leaving on a free when his contract ran out costs
+    /// less than a sale — nobody chose to cash him in — but it is not nothing.
+    /// </summary>
+    /// <param name="fee">What was paid; 0 when he left on a free.</param>
+    /// <param name="value">What he was reckoned to be worth.</param>
+    public static double AfterDeparture(double confidence, double love, bool askedToGo, int age, long fee, long value, bool free)
+    {
+        if (love < Favourite) return confidence;
+        var hit = (love - 30) * 0.35;
+        if (askedToGo) hit *= 0.4;
+        hit *= age >= 34 ? 0.4 : age >= 31 ? 0.6 : 1;
+        if (!free && value > 0 && fee > value * 1.3)
+            hit *= Math.Max(0.5, 1 - (fee / (double)value - 1.3) * 0.4);
+        if (free) hit *= 0.5;
+        return Clamp(confidence - hit);
+    }
+
+    /// <summary>The assistant's read of what selling him would do, with no number in it.</summary>
+    public static string? DepartureRead(double love, bool askedToGo) => love < Favourite ? null
+        : askedToGo ? "The crowd love him, but they know he asked to go. They will be sorry rather than angry."
+        : love >= 75 ? "He is the one they come to watch. Selling him will not be forgiven quickly."
+        : "The crowd think a lot of him. They will not take this well.";
+
+    // ---- the ones they turn on ----
+
+    /// <summary>The matches a crowd judges a man on: his last six for the club.</summary>
+    public const int FormWindow = 6;
+
+    /// <summary>Fewer than this and they have not seen enough of him to turn.</summary>
+    public const int FormSeen = 4;
+
+    /// <summary>The most players a crowd is on at once: past that it is the team they are angry with, not a man.</summary>
+    public const int MostOnHim = 2;
+
+    /// <summary>
+    /// How far below the others in his line he has to fall, over his last six, before his own
+    /// supporters get on him. A favourite gets more rope; a big signing gets less, because they
+    /// know what was paid for him. A rating's own noise over six matches is about a seventh of a
+    /// point, so an ordinary player is only turned on for a real slump, never for a bad afternoon.
+    /// </summary>
+    public static double Patience(bool favourite, bool bigSigning) =>
+        favourite ? 0.85 : bigSigning ? 0.4 : 0.6;
+
+    /// <summary>How far back toward the others he has to come before they leave him alone again.</summary>
+    const double ForgivenWithin = 0.25;
+
+    /// <summary>
+    /// Whether the crowd is on him after this match. Once they have turned it takes more than one
+    /// decent afternoon to bring them round — they come back when he is near the others again,
+    /// not the moment he is above the line they turned at.
+    /// </summary>
+    /// <param name="gap">His average over his last six, less his line's for the club this season.</param>
+    /// <param name="already">Whether they were on him before this match.</param>
+    public static bool OnHim(double gap, int seen, bool favourite, bool bigSigning, bool already)
+    {
+        if (seen < FormSeen) return already;
+        var patience = Patience(favourite, bigSigning);
+        return already ? gap < -(patience - ForgivenWithin) : gap <= -patience;
+    }
+
     // ---- the one match of the season ----
     //
     // Who a club's rivals are is NOT decided here any more, and not decided at all unless the
