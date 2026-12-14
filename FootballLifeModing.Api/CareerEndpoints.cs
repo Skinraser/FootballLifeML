@@ -116,6 +116,9 @@ static class CareerEndpoints
             Run(w, c => side == "nation" ? c.AutoPickNation(r.Formation) : c.AutoPick(r.Formation)));
         g.MapPut("/tactics/instructions", (World w, InstructionsView i, string? side) =>
             Run(w, c => side == "nation" ? c.SetNationInstructions(i) : c.SetInstructions(i)));
+        // the captain and the set-piece takers: who could have each job, and naming one (or nobody, for the best on the pitch)
+        g.MapGet("/tactics/takers/{job}", (World w, string job, string? side) => Get(w, c => c.TakerChoice(job, side == "nation")));
+        g.MapPut("/tactics/takers/{job}", (World w, string job, TakerRequest r, string? side) => Run(w, c => c.SetTaker(job, r.PlayerId, side == "nation")));
 
         // a match you watch: it plays a few minutes at a time, and waits at half-time and at the end
         g.MapGet("/fixtures/{id:long}/live", (World w, long id) => Get(w, c => c.Live(id)));
@@ -365,6 +368,7 @@ public sealed record BoardAskRequest(string Kind, long Amount);
 public sealed record ListRequest(long? Asking);
 public sealed record TacticsRequest(string Formation, List<long?> Players, List<long?>? Bench = null);
 public sealed record AutoPickRequest(string? Formation);
+public sealed record TakerRequest(long? PlayerId);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);
 public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years);

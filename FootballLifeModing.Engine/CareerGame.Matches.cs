@@ -72,7 +72,7 @@ public sealed partial class CareerGame
             SELECT p.id, p.name, coalesce(p.club_id, 0), p.registered_position, p.level, p.birth_date, p.finishing,
                    p.injury_resistance, p.aggression, p.stamina, coalesce(s.fitness, 100), coalesce(s.form, 6.5),
                    s.injured_until, coalesce(s.banned, 0), coalesce(s.morale, {Sim.Morale.Settled}), {PositionColumns}, {AbilityColumns},
-                   s.injury
+                   s.injury, p.skill_captaincy, p.skill_penalty_specialist
             FROM player p {(free ? "LEFT " : "")}JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id
             WHERE p.youth = {(youth ? 1 : 0)} AND ({where})
             """, args);
@@ -94,7 +94,9 @@ public sealed partial class CareerGame
                 // and why he cannot play, when he cannot, in the same words the squad screen uses
                 injured ? $"{(r.IsDBNull(first + abilities.Length) ? "Injured" : r.GetString(first + abilities.Length))}, out until {r.GetString(12)}"
                 : banned > 0 ? $"Banned for {(banned == 1 ? "1 match" : $"{banned} matches")}"
-                : null));
+                : null,
+                Captaincy: !r.IsDBNull(first + abilities.Length + 1) && r.GetInt64(first + abilities.Length + 1) != 0,
+                PenaltySpecialist: !r.IsDBNull(first + abilities.Length + 2) && r.GetInt64(first + abilities.Length + 2) != 0));
         }
         return list;
     }
@@ -132,7 +134,7 @@ public sealed partial class CareerGame
         var xi = LineupOf(clubId, squad);
         var named = clubId == MyClub(c) ? SavedBench(false) : clubId == c.NationClubId ? SavedBench(true) : [];
         var bench = FillBench(xi, squad, named);
-        return new Side(xi, bench, clubId == MyClub(c) ? MyPlan() : clubId == c.NationClubId ? NationPlan() : StyleOf(clubId).Plan);
+        return Prepared(new Side(xi, bench, clubId == MyClub(c) ? MyPlan() : clubId == c.NationClubId ? NationPlan() : StyleOf(clubId).Plan), clubId);
     }
 
     List<long?> SavedLineup()
@@ -494,6 +496,8 @@ public sealed partial class CareerGame
     {
         // a match of your country's is not your club's board's business
         if (home != c.ClubId && away != c.ClubId) return;
+        // whatever the match was, the side played its shape for ninety minutes (CareerGame.MatchDay)
+        DrilledInMatch(c.ClubId, c.Formation, c.Date);
         // a friendly is nobody's business but the accountant's and the physio's (CareerGame.Friendlies)
         if (IsClubFriendly(fixtureId)) { AfterFriendly(c, fixtureId, home, away, result, squads); return; }
         var (hg, ag) = (result.HomeGoals, result.AwayGoals);

@@ -154,7 +154,7 @@ public sealed partial class CareerGame
         var plan = MyPlan();
         var subs = FillBench(lineup, squad, SavedBench(false)).Select(p => SquadRowOf(p, x, null)).ToList();
         return new TacticsView(c.Formation, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(strength, 1), bench, rank,
-            squads.Count, Of(plan), Shape(lineup, plan), subs);
+            squads.Count, Of(plan), Shape(lineup, plan), subs, SetPiecesOf(lineup, NamedFor(false)), Drills(club, c.Date));
     }
 
     /// <summary>

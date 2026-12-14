@@ -63,7 +63,7 @@ import {
   ScorerRow,
   SquadRow,
   StandingRow,
-  Tactics,
+  Tactics, TakerChoice, TakerJob,
   TransferRecord,
   TransferCentreQuery,
   TransferCentreView,
@@ -198,6 +198,11 @@ export class CareerApi {
     this.post<Tactics>(`/tactics/auto${side === 'nation' ? '?side=nation' : ''}`, { formation });
   setInstructions = (i: Instructions, side?: 'club' | 'nation') =>
     this.put<Tactics>(`/tactics/instructions${side === 'nation' ? '?side=nation' : ''}`, i);
+  /** The captain and the set-piece takers: who could have a job, and naming one (null: the best on the pitch). */
+  takerChoice = (job: TakerJob, side?: 'club' | 'nation') =>
+    this.get<TakerChoice>(`/tactics/takers/${job}${side === 'nation' ? '?side=nation' : ''}`);
+  setTaker = (job: TakerJob, playerId: number | null, side?: 'club' | 'nation') =>
+    this.put<Tactics>(`/tactics/takers/${job}${side === 'nation' ? '?side=nation' : ''}`, { playerId });
 
   live = (id: number) => this.get<LiveView>(`/fixtures/${id}/live`);
   advance = (id: number, minutes: number) => this.post<LiveView>(`/fixtures/${id}/live/advance?minutes=${minutes}`);

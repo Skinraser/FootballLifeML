@@ -42,6 +42,9 @@ public sealed partial class CareerGame
         // your instructions can have changed since kick-off: the country's own when it is the country's match
         var plan = YourSideIn(c, f) == c.NationClubId ? NationPlan() : MyPlan();
         if (yoursIsHome) state.HomePlan = plan; else state.AwayPlan = plan;
+        // and the captain and takers you name during it count from the next minute
+        var named = NamedFor(YourSideIn(c, f) == c.NationClubId);
+        if (yoursIsHome) state.HomeNamed = named; else state.AwayNamed = named;
         var rules = RulesFor(fixtureId);
         var to = Math.Min(state.Minute + Math.Clamp(minutes, 1, 120), Stop(state.Minute, state.Minutes));
         MatchEngine.Play(state, to, Known(squads), m => Seeded.Rng(c.Seed, 20 + m, fixtureId),

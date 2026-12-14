@@ -966,6 +966,24 @@ static class SchemaSql
         foreach (var sql in Watching()) yield return sql;
         foreach (var sql in BoardMoves()) yield return sql;
         foreach (var sql in BoardCharacter()) yield return sql;
+        foreach (var sql in MatchDay()) yield return sql;
+    }
+
+    /// <summary>
+    /// Match day (docs/match-engine.md): the captain and set-piece takers you named, one row for
+    /// your club (nation 0) and one for the country you manage (nation 1), a null leaving the job
+    /// to whoever is best on the pitch; and how well each club you have run knows each shape, 0–1.
+    /// </summary>
+    public static IEnumerable<string> MatchDay()
+    {
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_set_pieces (nation INTEGER PRIMARY KEY, captain INTEGER, penalties INTEGER,
+                                                          free_kicks INTEGER, corners INTEGER)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_drill (club_id INTEGER NOT NULL, formation TEXT NOT NULL, value REAL NOT NULL,
+                                                     PRIMARY KEY (club_id, formation))
+            """;
     }
 
     /// <summary>

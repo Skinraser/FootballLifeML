@@ -683,7 +683,7 @@ public sealed partial class CareerGame
         var inXi = xi.Filled.Select(x => x.Player.Id).ToHashSet();
         var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
         var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
-        return new Side(xi, bench, StyleOf(club).Plan);
+        return Prepared(new Side(xi, bench, StyleOf(club).Plan), club);
     }
 
     /// <summary>

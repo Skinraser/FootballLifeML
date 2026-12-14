@@ -11,7 +11,11 @@ public sealed record SquadPlayer(long Id, string Name, long ClubId, int Position
                                  int InjuryResistance = 1, int Aggression = 60, int Stamina = 70, double Fitness = 100, double Form = 6.5,
                                  bool Available = true, PlayerAbilities? Abilities = null, double Morale = Sim.Morale.Settled,
                                  /// <summary>Why he cannot play, when he cannot: the injury and when he is back, or the ban.</summary>
-                                 string? Out = null)
+                                 string? Out = null,
+                                 /// <summary>The game's Captaincy skill: a captain who has it steadies the side (docs/match-engine.md).</summary>
+                                 bool Captaincy = false,
+                                 /// <summary>The game's Penalty Specialist skill.</summary>
+                                 bool PenaltySpecialist = false)
 {
     /// <summary>
     /// Tired players play below their level: from a fitness under 90, a level for every 25 points

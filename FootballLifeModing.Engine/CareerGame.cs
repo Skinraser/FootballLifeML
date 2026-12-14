@@ -191,7 +191,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // the coaching team your club has always had, and the men out of work you can hire
         EnsureStaffAt(clubId, start);
         FillStaffMarket(start);
-        AutoPick();
+        // and the side begins in the shape the club played, the one its players know (CareerGame.MatchDay)
+        AutoPick(ShapeOf(clubId));
         return Info();
     }
 
@@ -207,7 +208,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
                                        "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size",
-                                       "career_friendlies", "career_friendly_offer", "career" })
+                                       "career_friendlies", "career_friendly_offer", "career_set_pieces", "career_drill", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
         // the countries themselves are rows of the club table the career made; they go with it
         _conn.Execute("DELETE FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }, tx);
@@ -737,6 +738,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 SettleMorale(d);
                 // and the managers whose shape is not working try another (docs/managers.md)
                 ReviewShapes(d, c.Season);
+                // and a week on the training ground in the shape you play (CareerGame.MatchDay)
+                if (MyClub(c) is { } drilling) DrilledInTraining(drilling, c.Formation, d);
                 // and where the table leaves the supporters, read weekly like everything else
                 if (MyClub(c) is { } supported) FansAfterWeek(supported);
                 // and what you said that had to come true, then the week's questions: a reporter,

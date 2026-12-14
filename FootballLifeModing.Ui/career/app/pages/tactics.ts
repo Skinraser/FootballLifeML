@@ -5,12 +5,16 @@ import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
 import { ordinal, reason } from '../core/format';
 import {
-  Dugout, INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, Instructions, PlayerCard, SquadRow, Tactics,
+  Dugout, INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, Instructions, SquadRow, Tactics, TakerJob,
 } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { openCareerDialog } from '../shared/dialogs';
 import { TacticsPlanData, TacticsPlanDialog } from '../shared/tactics-plan';
+import { TakerData, TakerDialog } from '../shared/taker-dialog';
+
+/** The jobs in the order the left panel lists them. */
+const TAKER_JOBS: TakerJob[] = ['captain', 'penalties', 'free_kicks', 'corners'];
 
 /** A man on the list down the right: the place he is in, or null for one who is not playing. */
 /** A man of the squad: the place on the pitch he plays in, or the bench place he sits in. */
@@ -28,14 +32,6 @@ const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
   { id: 'ko', label: 'Kick-off' },
   { id: 'in', label: 'In possession' },
   { id: 'out', label: 'Out of possession' },
-];
-
-/** Which ability names a set-piece job is picked by, and what the job is called. */
-const SET_PIECES: [string, string][] = [
-  ['Penalties', 'Finishing'],
-  ['Free kicks', 'Curl'],
-  ['Corners', 'Lofted Pass'],
-  ['Long throws', 'Kicking Power'],
 ];
 
 /**
@@ -75,11 +71,19 @@ const SET_PIECES: [string, string][] = [
           </section>
 
           <section class="panel">
-            <span class="label">Set pieces</span>
-            <p class="muted small">Picked by what they are best at, not by a list you keep.</p>
-            @for (r of setPieces(); track r.key) {
-              <div class="role-line"><span class="muted">{{ r.key }}</span><b>{{ r.who }}</b></div>
+            <div class="head">
+              <span class="label">Captain and set pieces</span>
+              <span class="muted">A to choose</span>
+            </div>
+            @for (r of t.setPieces?.lines ?? []; track r.job; let ri = $index) {
+              <button class="role-line" tabindex="-1" [attr.data-role]="ri" (keydown)="roleKey($event, ri)" (click)="taker(r.job)"
+                      [attr.aria-label]="r.title + ', ' + (r.name ?? 'nobody')">
+                <span class="muted">{{ r.title }}</span>
+                <span class="who"><b>{{ r.name ?? '—' }}</b><small [class.warn]="!!r.note">{{ r.note ?? r.why }}</small></span>
+                <span class="tag" [class.gold]="r.chosen">{{ r.chosen ? 'chosen' : 'auto' }}</span>
+              </button>
             }
+            <p class="muted small">Auto: the best on the pitch when it happens. A man you choose takes it while he is on; off, the next best does.</p>
           </section>
 
           <section class="panel scout">
@@ -124,7 +128,7 @@ const SET_PIECES: [string, string][] = [
             } @else {
               <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span>
             }
-            <button class="plan-btn" tabindex="-1" (click)="plan()"><span class="kb y">Y</span> {{ t.formation }} · the plan</button>
+            <button class="plan-btn" tabindex="-1" (click)="plan()"><span class="kb y">Y</span> {{ t.formation }}@if (t.drill?.[t.formation]; as d) { · drilled {{ d }}% } @else { · the plan }</button>
           </div>
 
           <div class="pitch" aria-label="Pitch">
@@ -145,6 +149,7 @@ const SET_PIECES: [string, string][] = [
                   <span class="inner">
                     @if (s.player) { <span class="n">{{ s.player.level }}</span> } @else { <span class="plus">+</span> }
                   </span>
+                  @if (s.player && s.player.id === captainId()) { <span class="armband" aria-label="Captain">C</span> }
                 </button>
                 <span class="name">{{ s.player ? surname(s.player.name) : 'Empty' }}</span>
                 <span class="role" [style.color]="roleColour(s)">{{ s.position }}@if (s.levelThere != null && s.player) { <span> · {{ s.levelThere }}</span> }</span>
@@ -318,8 +323,19 @@ const SET_PIECES: [string, string][] = [
     .legend { display: flex; gap: 18px; align-items: center; padding: 12px 6px 0; font-size: 12px; color: var(--faint); }
     .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
-    .role-line { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
-    .role-line b { font-weight: 600; }
+    .role-line { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px;
+      border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .role-line:hover { background: rgba(255, 255, 255, .04); }
+    .role-line:focus { outline: none; border-color: var(--accent) !important; background: rgba(245, 184, 61, .1); box-shadow: none !important; }
+    .role-line .who { min-width: 0; display: flex; flex-direction: column; }
+    .role-line .who b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .role-line .who small { font-size: 11px; color: var(--faint); }
+    .role-line .who small.warn { color: var(--accent); }
+    .role-line .tag { padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--fill); color: var(--muted); font: 600 11px var(--body-font); }
+    .role-line .tag.gold { background: linear-gradient(180deg, var(--accent-2), var(--accent-lip)); color: var(--accent-ink); border-color: transparent; }
+    .spot .disc { position: relative; }
+    .armband { position: absolute; right: -6px; top: -4px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+      font: 800 11px var(--body-font); background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 2px #0e2a21; }
 
     /* ------------------------------------------------------------ the squad */
     .squad-col { overflow: hidden; }
@@ -391,7 +407,7 @@ const SET_PIECES: [string, string][] = [
 })
 export class TacticsPage extends CareerPage {
   protected readonly reason = reason;
-  protected override readonly hints = 'A Who plays here · X Confirm XI · Y The plan · View Auto-pick · LT / RT Phase';
+  protected override readonly hints = 'A Who plays here · ◀ from the keeper Captain and set pieces · X Confirm XI · Y The plan · View Auto-pick · LT / RT Phase';
   protected override readonly tabs = PHASES.map(p => p.label);
   protected override readonly hasSecondary = true;
   protected override readonly hasThird = true;
@@ -413,7 +429,6 @@ export class TacticsPage extends CareerPage {
   private readonly dug = signal<Dugout | null>(null);
   private readonly them = signal<SquadRow[]>([]);
   private readonly their = signal<{ name: string; ha: string } | null>(null);
-  private readonly cards = signal<PlayerCard[]>([]);
 
   protected readonly dugout = this.dug.asReadonly();
   protected readonly opponent = this.their.asReadonly();
@@ -567,22 +582,8 @@ export class TacticsPage extends CareerPage {
     return { Goalkeepers: '#F5B83D', Defenders: '#8CC4FF', Midfielders: '#6FE6D3', Forwards: '#FF8C97' }[line] ?? '#8A94A8';
   }
 
-  /** Who takes what, picked by the ability the job asks for rather than by a list you keep. */
-  protected readonly setPieces = computed(() => {
-    const cards = this.cards();
-    if (!cards.length) return [];
-    const best = (ability: string) => {
-      const ranked = cards
-        .map(c => ({ name: c.name, value: c.abilities.find(a => a.label === ability)?.value ?? 0 }))
-        .sort((a, b) => b.value - a.value);
-      return ranked[0]?.value ? ranked[0].name : '—';
-    };
-    const captain = [...cards].sort((a, b) => b.level - a.level || b.age - a.age)[0];
-    return [
-      { key: 'Captain', who: captain ? captain.name : '—' },
-      ...SET_PIECES.map(([key, ability]) => ({ key, who: best(ability) })),
-    ];
-  });
+  /** Who wears the armband in the XI as it stands. */
+  protected readonly captainId = computed(() => this.t()?.setPieces?.lines.find(l => l.job === 'captain')?.playerId ?? null);
 
   // ------------------------------------------------------------------- doing
 
@@ -610,14 +611,6 @@ export class TacticsPage extends CareerPage {
     if (!document.querySelector('.cdk-overlay-pane') && this.slot() === null
         && !(document.activeElement as HTMLElement | null)?.closest('fl-tactics')) this.focusSlot(this.here());
     void this.loadScout();
-    void this.loadCards();
-  }
-
-  /** The XI's own cards, for the set-piece takers; quietly, because the pitch is the screen. */
-  private async loadCards() {
-    const ids = (this.t()?.slots ?? []).map(s => s.player?.id).filter((id): id is number => id != null);
-    const cards = await Promise.all(ids.map(id => this.api.player(id).catch(() => null)));
-    this.cards.set(cards.filter((c): c is PlayerCard => c != null));
   }
 
   private async loadScout() {
@@ -660,7 +653,6 @@ export class TacticsPage extends CareerPage {
   private async save(formation: string, players: (number | null)[], bench?: (number | null)[]) {
     await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.side(), bench)));
     this.slot.set(null);
-    void this.loadCards();
   }
 
   protected async formation(f: string) {
@@ -670,7 +662,6 @@ export class TacticsPage extends CareerPage {
   protected async auto() {
     await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation, this.state.side())));
     this.slot.set(null);
-    void this.loadCards();
   }
 
   /** X: the XI is right. */
@@ -764,8 +755,33 @@ export class TacticsPage extends CareerPage {
       if (score < bestScore) { bestScore = score; best = p.index; }
     }
     if (best !== null) this.focusSlot(best);
+    // left past the keeper: the captain and the set pieces
+    else if (e.key === 'ArrowLeft') this.focusRole(0);
     // down past the last line of the pitch: the bench's first row, the place under where you are
     else if (e.key === 'ArrowDown') this.focusSlot(SUB + Math.max(0, Math.min(BENCH_ROW - 1, Math.round((from.x - 4) / 92 * (BENCH_ROW - 1)))));
+  }
+
+  /** The captain and set-piece rows on the pad: up and down the list, right back to the pitch, A to choose. */
+  protected roleKey(e: KeyboardEvent, i: number) {
+    const n = this.t()?.setPieces?.lines.length ?? 0;
+    if (e.key === 'Enter') { e.preventDefault(); const r = this.t()?.setPieces?.lines[i]; if (r) this.taker(r.job); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.focusRole(Math.max(0, Math.min(n - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); this.focusSlot(this.here() >= SUB ? 0 : this.here()); }
+  }
+
+  private focusRole(i: number) {
+    document.querySelector<HTMLElement>(`fl-tactics .role-line[data-role="${i}"]`)?.focus();
+  }
+
+  /** A on a job: who could have it, as a popup. */
+  protected taker(job: TakerJob) {
+    const ref = openCareerDialog<TakerDialog, TakerData, Tactics | undefined>(
+      this.dialog, TakerDialog, { job, side: this.state.side() }, { width: 'min(1120px, 94vw)', autoFocus: false });
+    ref.afterClosed().subscribe(t => {
+      if (t) this.t.set(t);
+      const at = TAKER_JOBS.indexOf(job);
+      setTimeout(() => this.focusRole(Math.max(0, at)), 30);
+    });
   }
 
   /** The bench on the pad: left and right along it, down to its second row, up to its first and then the pitch, A to fill a place. */

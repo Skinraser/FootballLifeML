@@ -206,7 +206,28 @@ public sealed record TacticsView(string Formation, IReadOnlyList<string> Formati
                                  IReadOnlyList<SquadRow> Bench, int StrengthRank, int Clubs, InstructionsView Instructions,
                                  IReadOnlyList<LabelValue> Shape,
                                  /// <summary>The bench, in order: the men you named, the places you left filled with the best left.</summary>
-                                 IReadOnlyList<SquadRow>? Subs = null);
+                                 IReadOnlyList<SquadRow>? Subs = null,
+                                 /// <summary>Who has the armband and each set piece in the XI as it stands.</summary>
+                                 SetPiecesView? SetPieces = null,
+                                 /// <summary>How well the side knows each shape, in percent; null for a country.</summary>
+                                 IReadOnlyDictionary<string, int>? Drill = null);
+
+/// <param name="Job">captain, penalties, free_kicks or corners.</param>
+/// <param name="Chosen">Whether he is the man you named; otherwise he is the best on the pitch for it.</param>
+/// <param name="Why">The one thing that says why him: the skill, or the number.</param>
+/// <param name="Note">Something to know, such as the man you named not being in the eleven.</param>
+public sealed record SetPieceLine(string Job, string Title, long? PlayerId, string? Name, bool Chosen, string Why, string? Note = null);
+
+public sealed record SetPiecesView(IReadOnlyList<SetPieceLine> Lines);
+
+/// <param name="Values">The numbers in the order of the popup's columns.</param>
+/// <param name="Skill">He has the skill the job asks for (Captaincy, Penalty Specialist).</param>
+/// <param name="Auto">He is the one the job falls to when nobody is named.</param>
+public sealed record TakerCandidate(long Id, string Name, string Position, IReadOnlyList<int> Values, bool Skill, bool Chosen, bool Auto);
+
+/// <param name="Next">For the armband: who takes it when the captain comes off.</param>
+public sealed record TakerChoiceView(string Job, string Title, IReadOnlyList<string> Columns, IReadOnlyList<TakerCandidate> Eleven,
+                                     long? Chosen, long? Auto, string? Next);
 
 /// <param name="Level">What you RECKON he is, not what he is: your guess narrows as he is watched.</param>
 /// <param name="LevelRead">How that reads — "68" for a man you know, "61–75" for one you do not.</param>

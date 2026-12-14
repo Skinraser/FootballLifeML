@@ -78,6 +78,27 @@ ball (or the one it's meant for) and the opponent who meets him there.
   last half hour. No side ever has more than 11 on the pitch: the old engine could fill one
   injury several times over.
 
+### Captain, takers and a shape the side knows
+
+- **Takers.** On the Tactics screen you can name a captain and the men who take the penalties,
+  free kicks and corners (`CareerGame.MatchDay`, table `career_set_pieces`, one row for the club
+  and one for the country). A man you name takes the job while he is on the pitch. If he is off,
+  or you named nobody, the job goes to the best man on the pitch for it. That is the same rule
+  every club in the world plays by. The Penalty Specialist skill adds 6 to a penalty and, in a
+  shoot-out, to the chance of scoring.
+- **Captain.** If the man wearing the armband has the game's Captaincy skill, the side tires 10%
+  more slowly and fouls 10% less rashly. Without the skill the armband changes nothing. If you
+  take the armband from a man, he loses 3 morale, plus 1.5 for each season he has been at the
+  club (up to six). The new captain gains 3.
+- **Familiarity.** Defenders and midfielders lose up to 4 points, in proportion to how much of
+  the shape the side has still to learn. Keepers and forwards don't lose any. A club the computer
+  runs knows its shape fully, unless its manager or its shape is newer than the career. In that
+  case it starts at 60% and learns the shape over eight weeks. Your club begins knowing the shape
+  it played before you came (`career_drill`). A new shape starts from the share of places it has
+  in common with the best shape the side knows. Each match played in a shape closes 15% of what
+  is left to learn, and each week of training closes 6%. Shapes the side doesn't play lose 1
+  point a match, down to 30%. A country is not tracked.
+
 ## Every match in the world
 
 Every match is played by this engine: your own, every other league's, the domestic cups, the

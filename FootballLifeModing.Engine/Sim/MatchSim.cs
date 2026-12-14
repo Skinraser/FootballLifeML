@@ -49,6 +49,21 @@ public sealed record SimResult(int HomeGoals, int AwayGoals, IReadOnlyList<SimGo
 public sealed record Side(Lineup Lineup, IReadOnlyList<SquadPlayer> Bench, TeamPlan Plan)
 {
     public Side(Lineup lineup, IReadOnlyList<SquadPlayer> bench) : this(lineup, bench, TeamPlan.Default) { }
+
+    /// <summary>Who the manager named for the armband and the set pieces; whoever is left out is picked on the pitch.</summary>
+    public SetPieces Named { get; init; } = SetPieces.Auto;
+
+    /// <summary>How well the side knows the shape it plays, 0–1 (CareerGame.Drill): 1 is drilled.</summary>
+    public double Drill { get; init; } = 1;
+}
+
+/// <summary>
+/// The captain and the set-piece takers a manager named. A man named takes it while he is on the
+/// pitch; off it, or when nobody was named, the best on the pitch for the job does.
+/// </summary>
+public sealed record SetPieces(long? Captain = null, long? Penalties = null, long? FreeKicks = null, long? Corners = null)
+{
+    public static readonly SetPieces Auto = new();
 }
 
 /// <summary>
@@ -101,7 +116,7 @@ public static class MatchSim
         return MatchEngine.Result(state, players, rng);
     }
 
-    static Dictionary<long, SquadPlayer> PlayersOf(Side home, Side away) =>
+    internal static Dictionary<long, SquadPlayer> PlayersOf(Side home, Side away) =>
         home.Lineup.Filled.Select(x => x.Player).Concat(home.Bench)
             .Concat(away.Lineup.Filled.Select(x => x.Player)).Concat(away.Bench)
             .GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());

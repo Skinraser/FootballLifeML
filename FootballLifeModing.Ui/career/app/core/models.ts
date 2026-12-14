@@ -568,6 +568,36 @@ export interface Tactics {
 export interface TransferTarget {
   id: number;
   name: string;
+  /** Who has the armband and each set piece in the XI as it stands. */
+  setPieces?: { lines: SetPieceLine[] } | null;
+  /** How well the side knows each shape, in percent; none for a country. */
+  drill?: Record<string, number> | null;
+}
+
+export type TakerJob = 'captain' | 'penalties' | 'free_kicks' | 'corners';
+
+/** One job on the Tactics screen: the man who has it, and whether you named him or it fell to him. */
+export interface SetPieceLine {
+  job: TakerJob;
+  title: string;
+  playerId: number | null;
+  name: string | null;
+  chosen: boolean;
+  /** The skill or the number that says why him. */
+  why: string;
+  note?: string | null;
+}
+
+/** The popup for one job: the eleven, best for it first. */
+export interface TakerChoice {
+  job: TakerJob;
+  title: string;
+  columns: string[];
+  eleven: { id: number; name: string; position: string; values: number[]; skill: boolean; chosen: boolean; auto: boolean }[];
+  chosen: number | null;
+  auto: number | null;
+  /** For the armband: who takes it when the captain comes off. */
+  next: string | null;
   position: string;
   age: number;
   level: number;

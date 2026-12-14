@@ -43,13 +43,17 @@ interface Row { key: InstructionKey | 'formation' | 'counter'; title: string; ch
           @if (r.key === 'formation') {
             <span class="forms">
               @for (f of t().formations; track f) {
-                <span class="form" [class.sel]="f === t().formation" (click)="pick(r, $index, $event)">
+                <span class="form" [class.sel]="f === t().formation" [class.cur]="f === data.tactics.formation && f !== t().formation" (click)="pick(r, $index, $event)">
                   <svg viewBox="0 0 56 70" aria-hidden="true">
                     <rect x="1" y="1" width="54" height="68" rx="4" />
                     <path d="M1 35h54" class="half" />
                     @for (d of shapeDots(f); track $index) { <circle [attr.cx]="d.x" [attr.cy]="d.y" r="2.8" /> }
                   </svg>
                   <span class="n">{{ f }}</span>
+                  @if (t().drill?.[f]; as d) {
+                    <span class="fam" [attr.aria-label]="d + '% drilled'"><i [style.width.%]="d" [style.background]="d >= 75 ? 'var(--good)' : d >= 40 ? 'var(--accent)' : 'var(--pink)'"></i></span>
+                    <span class="pc">{{ d }}%</span>
+                  }
                 </span>
               }
             </span>
@@ -97,6 +101,10 @@ interface Row { key: InstructionKey | 'formation' | 'counter'; title: string; ch
     .form.sel { background: rgba(245, 184, 61, .12); border-color: var(--accent-line); }
     .form.sel svg circle { fill: var(--accent); }
     .form.sel .n { color: var(--accent); font-weight: 700; }
+    .form.cur { box-shadow: 0 0 0 2px var(--accent-line); }
+    .fam { width: 44px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+    .fam i { display: block; height: 100%; border-radius: 2px; }
+    .pc { font: 700 11px var(--heading); color: var(--faint); }
 
     .seg { display: flex; align-items: center; gap: 6px; }
     .seg .arrow { font-style: normal; font-size: 13px; color: var(--faint); width: 22px; text-align: center; }
@@ -116,7 +124,7 @@ export class TacticsPlanDialog extends PadDialog {
   private readonly api = inject(CareerApi);
   private readonly notify = inject(Notify);
   private readonly ref = inject(MatDialogRef<TacticsPlanDialog, Tactics>);
-  private readonly data = inject<TacticsPlanData>(MAT_DIALOG_DATA);
+  protected readonly data = inject<TacticsPlanData>(MAT_DIALOG_DATA);
 
   protected readonly t = signal<Tactics>(this.data.tactics);
   protected readonly on = signal(0);
@@ -139,11 +147,15 @@ export class TacticsPlanDialog extends PadDialog {
     const up = t.slots.filter(s => ['CF', 'SS', 'LWF', 'RWF'].includes(s.position)).length;
     const shape = `${back} at the back, ${up} ahead of the midfield`;
     const miss = t.slots.filter(s => !s.player).length;
+    // how well they know it: a shape not learned costs the defenders and midfielders a little (MatchEngine.Unlearned)
+    const d = t.drill?.[t.formation];
+    const drilled = d == null ? '' : d >= 95 ? ' They know it by heart.'
+      : ` ${d}% drilled: about ${((100 - d) * 0.04).toFixed(1)} off each defender and midfielder until it is learned, by playing it and training in it.`;
     return miss
       ? `${shape}. ${miss} place${miss === 1 ? '' : 's'} still empty — the engine fills them with whoever is left.`
       : this.data.side === 'nation'
         ? `${shape}. Strength ${t.strength}; ${ordinal(t.strengthRank)} in the world.`
-        : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.`;
+        : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.${drilled}`;
   });
 
   constructor() {

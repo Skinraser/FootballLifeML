@@ -305,10 +305,11 @@ Still missing:
 The manager's instructions are team-wide (`Sim/TeamPlan.cs`: mentality, pressing, line, tempo,
 width, passing, counter). Missing:
 
-- Player roles and duties, not just a position in a formation.
 - Opposition instructions and specific marking.
-- A captain, and chosen set-piece and penalty takers (today the engine picks the best ability).
-- Tactical familiarity: a side that has drilled a shape plays it better.
+
+Done: a captain and chosen set-piece and penalty takers, and familiarity with a formation
+(docs/match-engine.md, "Captain, takers and a shape the side knows"). Left out on purpose: player
+roles (FL26 keeps a playing style per position, not per role) and half-time team talks.
 
 ## 9. Pre-season
 

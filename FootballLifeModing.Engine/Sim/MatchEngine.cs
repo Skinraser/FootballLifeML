@@ -97,6 +97,12 @@ public sealed class MatchState
     public string Restart { get; set; } = MatchEngine.Kickoff;
     public TeamPlan HomePlan { get; set; } = TeamPlan.Default;
     public TeamPlan AwayPlan { get; set; } = TeamPlan.Default;
+    /// <summary>The captain and set-piece takers each manager named (Side.Named).</summary>
+    public SetPieces HomeNamed { get; set; } = SetPieces.Auto;
+    public SetPieces AwayNamed { get; set; } = SetPieces.Auto;
+    /// <summary>How well each side knows the shape it plays, 0–1 (Side.Drill).</summary>
+    public double HomeDrill { get; set; } = 1;
+    public double AwayDrill { get; set; } = 1;
     public List<LiveLine> Lines { get; set; } = [];
     public List<long> HomeBench { get; set; } = [];
     public List<long> AwayBench { get; set; } = [];
@@ -168,9 +174,32 @@ public static class MatchEngine
     const double FoulPerDuel = 0.18;
     const double YellowPerFoul = 0.155, StraightRed = 0.0015;
 
+    /// <summary>
+    /// A captain with the Captaincy skill on the pitch: his side's tiredness weighs a tenth less
+    /// and its fouls are a tenth less rash. Small on purpose: an armband is not a player.
+    /// </summary>
+    internal const double SteadyTiring = 0.9, SteadyTemper = 0.9;
+
+    /// <summary>What the Penalty Specialist skill adds to a man's finishing from the spot.</summary>
+    internal const double SpecialistBonus = 6;
+
+    /// <summary>
+    /// What a shape the side does not know costs each of its defenders and midfielders, in levels,
+    /// at no familiarity at all (Side.Drill); in proportion above that.
+    /// </summary>
+    internal const double Unlearned = 4;
+
+    /// <summary>The places a shape is learned in: the back line and the midfield, not the keeper and the forwards.</summary>
+    static bool Learning(int position) => position is Positions.CB or Positions.LB or Positions.RB or Positions.DMF or Positions.CMF
+        or Positions.LMF or Positions.RMF or Positions.AMF;
+
     public static MatchState Start(long fixtureId, Side home, Side away)
     {
-        var s = new MatchState { FixtureId = fixtureId, HomePlan = home.Plan, AwayPlan = away.Plan };
+        var s = new MatchState
+        {
+            FixtureId = fixtureId, HomePlan = home.Plan, AwayPlan = away.Plan,
+            HomeNamed = home.Named, AwayNamed = away.Named, HomeDrill = Math.Clamp(home.Drill, 0, 1), AwayDrill = Math.Clamp(away.Drill, 0, 1),
+        };
         foreach (var (side, isHome) in new[] { (home, true), (away, false) })
         {
             foreach (var (player, slot) in side.Lineup.Filled)
@@ -632,7 +661,7 @@ public static class MatchEngine
 
         void SetPieceCross(bool home, bool corner, Random rng)
         {
-            var taker = Best(home, p => p.SetPiece);
+            var taker = corner ? Taker(home, n => n.Corners, l => Now(l).SetPiece) : Taker(home, n => n.FreeKicks, l => Now(l).SetPiece);
             // some corners are played short, which is the same as having the ball out wide
             if (corner && rng.NextDouble() < 0.18)
             {
@@ -646,7 +675,7 @@ public static class MatchEngine
         void FreeKickNearGoal(bool home, Random rng)
         {
             Tick(30);
-            var taker = Best(home, p => p.SetPiece);
+            var taker = Taker(home, n => n.FreeKicks, l => Now(l).SetPiece);
             if (rng.NextDouble() < 0.1) Shot(home, "free-kick", taker, null, rng);
             else SetPieceCross(home, corner: false, rng);
         }
@@ -654,7 +683,7 @@ public static class MatchEngine
         void PenaltyKick(bool home, Random rng)
         {
             Tick(60);
-            var taker = Best(home, p => p.SetPiece * 0.5 + p.Shooting * 0.5);
+            var taker = Taker(home, n => n.Penalties, PenaltyWorth);
             Shot(home, "penalty", taker, null, rng);
         }
 
@@ -689,6 +718,7 @@ public static class MatchEngine
             {
                 "header" or "corner" => p.Aerial,
                 "long" or "free-kick" => kind == "long" ? p.LongShooting : p.SetPiece,
+                "penalty" => p.Shooting + (players.GetValueOrDefault(shooter.PlayerId)?.PenaltySpecialist == true ? SpecialistBonus : 0),
                 _ => p.Shooting,
             };
             var keeper = Keeper(!home);
@@ -786,7 +816,8 @@ public static class MatchEngine
             var plan = Plan(foulingHome);
             var f = Now(fouler);
             // his temper next to his own level, so a higher division doesn't foul more just because its numbers are bigger
-            var temper = Math.Clamp(1 + (f.Aggression - (players.GetValueOrDefault(fouler.PlayerId)?.Level ?? 65)) * 0.025, 0.5, 1.8);
+            var temper = Math.Clamp(1 + (f.Aggression - (players.GetValueOrDefault(fouler.PlayerId)?.Level ?? 65)) * 0.025, 0.5, 1.8)
+                         * (Steadied(foulingHome) ? SteadyTemper : 1);
             var rate = FoulPerDuel * temper * plan.FoulRate * (foulingHome ? 0.94 : 1.06)
                        * (1 + (Now(fouled).Carrying - f.Tackling) * 0.015) * (tactical ? 2.2 : 1);
             if (rng.NextDouble() >= Math.Clamp(rate, 0, 0.5)) return false;
@@ -942,14 +973,44 @@ public static class MatchEngine
             if (_now.TryGetValue(l, out var known)) return known;
             var p = players.GetValueOrDefault(l.PlayerId);
             // legs going during the match, on the same scale as Fatigue
-            var tired = Math.Max(0, l.FitnessOn - l.Fitness) * 0.035;
+            // a captain who has it in him keeps heads up as legs go (Steadied)
+            var tired = Math.Max(0, l.FitnessOn - l.Fitness) * 0.035 * (Steadied(l.Home) ? SteadyTiring : 1);
+            // a shape the side has not learned costs its defenders and midfielders, who have to know where to stand
+            var unlearned = Learning(l.Position) ? (1 - (l.Home ? s.HomeDrill : s.AwayDrill)) * Unlearned : 0;
             var now = p == null
-                ? new Playing(PlayerAbilities.Typical(l.Position, Lineup.Empty), tired)
+                ? new Playing(PlayerAbilities.Typical(l.Position, Lineup.Empty), tired + unlearned)
                 : new Playing(p.Abilities ?? PlayerAbilities.Typical(p.Position, p.Level),
-                              p.Penalty(l.Position) + p.Fatigue - p.FormBonus - p.MoraleBonus + tired);
+                              p.Penalty(l.Position) + p.Fatigue - p.FormBonus - p.MoraleBonus + tired + unlearned);
             _now[l] = now;
             return now;
         }
+
+        /// <summary>
+        /// The side's captain on the pitch: the man the manager named while he is on it; otherwise
+        /// the best player on it with the Captaincy skill, and failing that simply the best player.
+        /// </summary>
+        LiveLine? Captain(bool home)
+        {
+            var on = On(home);
+            if ((home ? s.HomeNamed : s.AwayNamed).Captain is { } named && on.FirstOrDefault(l => l.PlayerId == named) is { } him) return him;
+            return on.OrderByDescending(l => players.GetValueOrDefault(l.PlayerId)?.Captaincy == true)
+                     .ThenByDescending(l => players.GetValueOrDefault(l.PlayerId)?.Level ?? 0).FirstOrDefault();
+        }
+
+        /// <summary>Whether the side has a captain on the pitch with the Captaincy skill: it tires less in the head and fouls less rashly.</summary>
+        bool Steadied(bool home) => Captain(home) is { } c && players.GetValueOrDefault(c.PlayerId)?.Captaincy == true;
+
+        /// <summary>The man for a set piece: the one named while he is on the pitch, otherwise the best on it for the job.</summary>
+        LiveLine? Taker(bool home, Func<SetPieces, long?> named, Func<LiveLine, double> how)
+        {
+            if (named(home ? s.HomeNamed : s.AwayNamed) is { } id && On(home).FirstOrDefault(l => l.PlayerId == id && l.Position != Positions.GK) is { } him)
+                return him;
+            return On(home).Where(l => l.Position != Positions.GK).OrderByDescending(how).FirstOrDefault();
+        }
+
+        /// <summary>How good a man is at a penalty: his kicking and finishing, and the Penalty Specialist skill.</summary>
+        double PenaltyWorth(LiveLine l) =>
+            Now(l).SetPiece * 0.5 + Now(l).Shooting * 0.5 + (players.GetValueOrDefault(l.PlayerId)?.PenaltySpecialist == true ? SpecialistBonus : 0);
 
         /// <summary>The player on the ball in a third: defenders and keeper at the back, midfielders in the middle, the forwards up top.</summary>
         LiveLine? Carrier(bool home, int zone, Random rng) =>
@@ -975,9 +1036,6 @@ public static class MatchEngine
                 * (aerial ? Math.Pow(Math.Max(1, Now(l).AerialDefending - 40) / 30, 2) : 1), rng, l => l.Position != Positions.GK);
 
         LiveLine? Keeper(bool home) => On(home).FirstOrDefault(l => l.Position == Positions.GK);
-
-        LiveLine? Best(bool home, Func<Playing, double> how) =>
-            On(home).Where(l => l.Position != Positions.GK).OrderByDescending(l => how(Now(l))).FirstOrDefault();
 
         string Name(LiveLine l) => players.GetValueOrDefault(l.PlayerId)?.Name ?? "A player";
     }
@@ -1212,14 +1270,16 @@ public static class MatchEngine
 
     /// <summary>Who takes the kicks: the men on the pitch, the best finishers first, the keeper last.</summary>
     static List<LiveLine> Takers(MatchState s, bool home) =>
-        s.OnPitch(home).OrderBy(l => l.Position == Positions.GK ? 1 : 0)
+        s.OnPitch(home).OrderBy(l => l.PlayerId == (home ? s.HomeNamed : s.AwayNamed).Penalties ? 0 : 1)
+            .ThenBy(l => l.Position == Positions.GK ? 1 : 0)
             .ThenByDescending(l => AttackWeight(l.Position, 3)).ToList();
 
     static bool Kick(LiveLine? taker, LiveLine? keeper, IReadOnlyDictionary<long, SquadPlayer> players, Random rng)
     {
         var finishing = taker == null ? 60 : players.GetValueOrDefault(taker.PlayerId)?.Finishing ?? 60;
         var stopping = keeper == null ? 60 : players.GetValueOrDefault(keeper.PlayerId)?.Level ?? 60;
-        var p = 0.76 + (finishing - 70) * 0.004 - (stopping - 70) * 0.003;
+        var specialist = taker != null && players.GetValueOrDefault(taker.PlayerId)?.PenaltySpecialist == true ? SpecialistBonus * 0.004 : 0;
+        var p = 0.76 + (finishing - 70) * 0.004 - (stopping - 70) * 0.003 + specialist;
         return rng.NextDouble() < Math.Clamp(p, 0.5, 0.92);
     }
 

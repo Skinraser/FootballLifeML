@@ -118,7 +118,7 @@ public sealed partial class CareerGame
         var plan = NationPlan();
         var subs = FillBench(lineup, squad, SavedBench(true)).Select(p => rows[p.Id]).ToList();
         return new TacticsView(lineup.Formation.Name, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(lineup.Strength, 1),
-            bench, rank, ranking.Count, Of(plan), Shape(lineup, plan), subs);
+            bench, rank, ranking.Count, Of(plan), Shape(lineup, plan), subs, SetPiecesOf(lineup, NamedFor(true)));
     }
 
     /// <summary>Sets the country's shape and XI (player ids by slot; null leaves a slot to the best left).</summary>
