@@ -1304,6 +1304,8 @@ export interface ManagerLabel { key: string; title: string; why: string; tone: '
 export interface RecordLine {
   season: string; clubId: number; job: string; league: string; asked: string; finished: string;
   beyond: string; verdict: string; tone: 'good' | 'bad' | 'even' | 'now'; kind: 'club' | 'nation';
+  /** The country the club plays in (or the country itself): Known for lists your seasons there under it. */
+  nationId: number;
 }
 
 export interface ManagerView {

@@ -32,8 +32,9 @@ public sealed partial class CareerGame
 
     /// <summary>One season of your record, or one country's campaign, as a board reads it.</summary>
     /// <param name="Tone">"good", "bad", "even", or "now" for the season under way.</param>
+    /// <param name="NationId">The country the club plays in, or the country itself: what Where you are known lists it under.</param>
     public sealed record RecordLine(string Season, long ClubId, string Job, string League, string Asked, string Finished,
-                                    string Beyond, string Verdict, string Tone, string Kind = "club");
+                                    string Beyond, string Verdict, string Tone, string Kind = "club", long NationId = 0);
 
     static readonly string[] FameWords = ["Unknown", "Heard of", "Getting known", "Known", "Well known"];
 
@@ -681,7 +682,14 @@ public sealed partial class CareerGame
                 lines.Add((OnDay(ended), new RecordLine(OnDay(ended).Year.ToString(CultureInfo.InvariantCulture), spell.Team, country, "National team",
                     "—", "—", $"Sacked on {OnDay(ended).ToString("d MMMM yyyy", CultureInfo.InvariantCulture)}", "Sacked", "bad", "nation")));
         }
-        return lines.OrderByDescending(l => l.When).Select(l => l.Line).ToList();
+        var nations = new Dictionary<long, long>();
+        long NationOfTeam(long team)
+        {
+            if (!nations.TryGetValue(team, out var n))
+                nations[team] = n = _conn.ExecuteScalar<long?>("SELECT nation_id FROM club WHERE id = @team", new { team }) ?? 0;
+            return n;
+        }
+        return lines.OrderByDescending(l => l.When).Select(l => l.Line with { NationId = NationOfTeam(l.Line.ClubId) }).ToList();
     }
 
     static string Short(string asked) => asked.Length > 40 ? asked[..40].TrimEnd() + "…" : asked;
