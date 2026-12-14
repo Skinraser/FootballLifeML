@@ -65,9 +65,9 @@ public class NationalReputationTests
         // half a club season: four either way, six only for winning a finals tournament
         Assert.InRange(move.Delta, -4, 6);
         Assert.Contains("seeded", move.Detail);
-        // and the news says so, so the inbox and the manager screen agree
-        Assert.True(db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM message WHERE subject LIKE 'Little Cup%reputation%'") == 1);
+        // and the news writes the campaign up once, so the inbox and the manager screen agree
+        Assert.Equal(1, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM message WHERE subject LIKE '%Little Cup% with %'"));
 
         // the day loop runs every day; a campaign already written is never written again
         game.SettleNationalCampaigns(DateOnly.Parse(game.Info().Date!).AddDays(3));

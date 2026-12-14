@@ -31,7 +31,8 @@ public sealed partial class CareerGame
     /// <summary>How the board's settling moves the bar: above the best rival at first, below him by the end.</summary>
     const int UrgencyAtOpening = 2, UrgencyAtClosing = -6;
 
-    Dictionary<(long Club, int Day), List<Rival>>? _rivals;
+    /// <summary>A day's shortlists, one per job: a club whose job opens again the same day, at another size or need, draws a new one.</summary>
+    Dictionary<(long Club, string Opened, double Size, string Need, int Day), List<Rival>>? _rivals;
 
     /// <summary>
     /// The three other names a board would put on its list, strongest first. Read off the country's
@@ -40,7 +41,7 @@ public sealed partial class CareerGame
     internal List<Rival> RivalsFor(Row c, VacancyRow v, string need)
     {
         _rivals ??= [];
-        var key = (v.ClubId, c.Date.DayNumber);
+        var key = (v.ClubId, v.Opened, v.Reputation, need, c.Date.DayNumber);
         if (_rivals.TryGetValue(key, out var kept)) return kept;
         var size = (int)v.Reputation;
         var (nation, _, country) = NationOfClub(v.ClubId);

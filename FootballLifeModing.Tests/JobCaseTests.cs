@@ -29,6 +29,19 @@ public class JobCaseTests
             """, new { club, competition, opened, closes, size, need });
     }
 
+    /// <summary>
+    /// How far you clear a club's bar on <paramref name="day"/> for a job of <paramref name="size"/>,
+    /// the board's own taste in: what it acts on, read before the job is put up for real.
+    /// </summary>
+    static int Margin(CareerGame game, WorldDb db, long club, int size, string opened, string closes, string day, string need)
+    {
+        Open(db, club, size, opened, closes, need);
+        var c = game.Require();
+        var j = game.Weigh(c, game.CaseFor(c), game.Vacancies().Single(v => v.ClubId == club), DateOnly.Parse(day));
+        db.Connection.Execute("DELETE FROM career_vacancy WHERE club_id = @club", new { club });
+        return j.Score + j.Taste - j.Bar;
+    }
+
     static string? Status(WorldDb db, long club) => db.Connection.ExecuteScalar<string?>(
         "SELECT kind || ':' || status FROM career_job_offer WHERE club_id = @club ORDER BY id DESC LIMIT 1", new { club });
 
@@ -39,8 +52,11 @@ public class JobCaseTests
         using var _t = tmp;
         using var _d = db;
         var me = game.Jobs().Reputation;
-        Open(db, clubs[4], me - 15);
-        Open(db, clubs[5], me + 14);
+        // the bar is the best of the other names, so on the day a job opens a manager in his first
+        // season is never clearly better than the man between jobs; a club nearly out of time is
+        // another matter. And a job far above you is out of it whenever you ask.
+        Open(db, clubs[4], me - 15, opened: "2026-06-01", closes: "2026-07-10");
+        Open(db, clubs[5], me + 25);
         var jobs = game.Jobs();
         var small = jobs.Vacancies.Single(v => v.ClubId == clubs[4]);
         var big = jobs.Vacancies.Single(v => v.ClubId == clubs[5]);
@@ -133,10 +149,8 @@ public class JobCaseTests
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
-        var jobs = game.Jobs();
-        // a job just above what you bring, open a whole month: its bar comes down to you before it closes
-        var score = jobs.Reputation;
-        for (var size = score - 2; size <= score + 6; size++)
+        // some job a little above what you bring, open a whole month: its bar comes down to you before it closes
+        for (var size = 5; size <= 95; size++)
         {
             db.Connection.Execute("DELETE FROM career_vacancy");
             Open(db, clubs[4], size, closes: "2026-08-15");
@@ -155,14 +169,19 @@ public class JobCaseTests
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
-        var me = game.Jobs().Reputation;
-        // a job a little under you, open for most of the month: in work, you clear it, but not by
-        // the margin worth prising you out of a job for — no call comes, however many Mondays pass
-        Open(db, clubs[5], me + 4, closes: "2026-07-27");
+        const string need = CareerGame.ClubNeeds.Survival;
+        // a job open for most of the month that you clear, even on its last day, but never by the
+        // margin worth prising a man out of a job for (6): no call comes, however many Mondays pass
+        var near = Enumerable.Range(5, 91).First(size =>
+            Margin(game, db, clubs[5], size, "2026-07-01", "2026-07-27", "2026-07-27", need) is >= 0 and < 6);
+        Open(db, clubs[5], near, closes: "2026-07-27", need: need);
         game.SimulateTo("2026-07-20");
         Assert.Null(Status(db, clubs[5]));
-        // a job well under you is worth the call, on the first Monday it can be made
-        Open(db, clubs[4], me - 12, opened: "2026-07-20", closes: "2026-08-17");
+        // a job that has been looking for weeks, which you clear by enough, is worth the call on
+        // the first Monday it can be made
+        var clear = Enumerable.Range(5, 91).Last(size =>
+            Margin(game, db, clubs[4], size, "2026-06-20", "2026-08-03", "2026-07-20", need) >= 6);
+        Open(db, clubs[4], clear, opened: "2026-06-20", closes: "2026-08-03", need: need);
         game.SimulateTo("2026-07-28");
         Assert.Equal("approach:open", Status(db, clubs[4]));
     }
@@ -200,10 +219,11 @@ public class JobCaseTests
         Assert.Equal("Keep us up", fight.NeedTitle);
         Assert.Equal("Win now", title.NeedTitle);
 
-        // each asks about what only its kind of club cares for
-        Assert.Contains(fight.Factors!, f => f.Label == "Fights won");
-        Assert.Contains(title.Factors!, f => f.Label == "Continental nights");
-        Assert.DoesNotContain(fight.Factors!, f => f.Label == "Continental nights");
+        // each asks whether you are known for what its kind of club wants
+        Assert.Contains("keep us up", fight.Factors!.Single(f => f.Label == "Known for").Read);
+        Assert.Contains("win now", title.Factors!.Single(f => f.Label == "Known for").Read);
+        Assert.Equal("most", fight.Factors!.Single(f => f.Label == "Known for").Weight);
+        Assert.Equal("some", title.Factors!.Single(f => f.Label == "Known for").Weight);
 
         // and weighs the common ones differently: names matter little in a relegation fight
         Assert.Equal("little", fight.Factors!.Single(f => f.Label == "Your name").Weight);

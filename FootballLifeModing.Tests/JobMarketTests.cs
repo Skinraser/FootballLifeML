@@ -188,7 +188,7 @@ public class JobMarketTests
     }
 
     [Fact]
-    public void A_job_too_big_for_you_will_not_take_your_application()
+    public void A_job_far_too_big_for_you_takes_your_application_and_turns_it_down()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
@@ -198,10 +198,14 @@ public class JobMarketTests
             INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation)
             VALUES (@club, @competition, '2026-07-01', '2026-07-29', 'between managers', 95)
             """, new { club = clubs[5], competition });
-        var refused = Assert.Throws<InvalidOperationException>(() => game.Apply(clubs[5]));
-        Assert.Contains("reach", refused.Message);
-        // and the screen says as much before you try
-        Assert.False(game.Jobs().Vacancies.Single(v => v.ClubId == clubs[5]).Within);
+        // any job takes an application, however far above you; the screen says before you try how it will go
+        var job = game.Jobs().Vacancies.Single(v => v.ClubId == clubs[5]);
+        Assert.Equal("no", job.Verdict);
+        Assert.Contains("well short", job.Read);
+        game.Apply(clubs[5]);
+        game.SimulateTo("2026-07-09");
+        Assert.Equal("rejected", db.Connection.ExecuteScalar<string>(
+            "SELECT status FROM career_job_offer WHERE club_id = @club ORDER BY id DESC LIMIT 1", new { club = clubs[5] }));
     }
 
     [Fact]
