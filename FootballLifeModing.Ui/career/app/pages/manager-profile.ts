@@ -147,6 +147,7 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
               <h3 class="room-h">At {{ m.club }}</h3>
               <div class="lines">
                 <div><span>In charge since</span><b>{{ monthYear(m.since) }}</b></div>
+                @if (m.contractEnds) { <div><span>Contract to</span><b>{{ monthYear(m.contractEnds) }}</b></div> }
                 <div><span>Record here</span><b>{{ wdl(m.recordHere) }}</b></div>
                 @if (m.board) { <div><span>The board</span><b [class]="m.boardTone ?? ''">{{ m.board }}</b></div> }
               </div>

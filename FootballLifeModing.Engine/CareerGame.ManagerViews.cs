@@ -289,7 +289,8 @@ public sealed partial class CareerGame
             style.Name, style.How, style.Formation, Of(style.Plan), LooksFor(style), style.AgeTilt switch { <= -1.5 => "builds with young players", <= -0.5 => "leans young", >= 1 => "buys experience", >= 0.5 => "leans experienced", _ => "no age preference" },
             player == null ? null : $"He played the game this way himself, and sets his sides up to.",
             rows.Count(r => !r.BeforeCareer), trophies, against.Record, against.Last, board, boardTone, known, player,
-            current.Club == 0 ? null : RecordOf(current.Club, current.Started, null), rows);
+            current.Club == 0 ? null : RecordOf(current.Club, current.Started, null), rows,
+            m.Status == "work" ? _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id }) : null);
     }
 
     /// <summary>The abilities a style looks for, by name, in the order he weighs them (ManagerStyles.All).</summary>
@@ -524,13 +525,14 @@ public sealed record AsPlayerView(long PlayerId, string Position, int BestLevel,
                                   string? LastClub, int Apps, List<AsPlayerClubView> Clubs, string? PlayedForYou);
 
 /// <param name="OutForMonths">For a man out of work: how long.</param>
+/// <param name="ContractEnds">The last day of his contract at a club; none at a country, whose contracts run campaign to campaign.</param>
 /// <param name="StyleNote">A line under the style for a man whose style came from how he played.</param>
 public sealed record ManagerProfileView(long Id, string Name, long? NationId, string? Nation, int Age, string Status,
                                         long? ClubId, string? Club, string? Since, int? OutForMonths,
                                         string Style, string How, string Formation, InstructionsView Plan, List<string> Looks, string AgeLean,
                                         string? StyleNote, int Seasons, int Trophies, WdlView? Against, string? LastTime,
                                         string? Board, string? BoardTone, List<TagView> KnownFor, AsPlayerView? AsPlayer, WdlView? RecordHere,
-                                        List<ManagerSeasonView> Record);
+                                        List<ManagerSeasonView> Record, string? ContractEnds = null);
 
 /// <param name="Group">work, free or coming.</param>
 public sealed record ManagerRowView(long Id, string Name, long? NationId, string? Nation, int Age, bool ExPlayer, long? ClubId, string? Club,

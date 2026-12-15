@@ -71,6 +71,7 @@ public sealed partial class CareerGame
             .ToDictionary(x => x.Club, x => x.Date);
         // a club between managers has nobody in the dugout: its job goes to somebody when its month is up
         var vacant = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
+        var calendarClubs = CalendarYearClubs();
         using var tx = _conn.BeginTransaction();
         var names = new NamePool(_conn, tx);
         foreach (var (club, nation, kind) in jobs)
@@ -89,7 +90,7 @@ public sealed partial class CareerGame
             BeginSpell(id, club, since, tx);
             if (!national)
                 _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
-                    new { id, ends = Iso(RunningContractEnd(OnDay(since), day, WorldContractSeasons(standing, standing, 0))) }, tx);
+                    new { id, ends = Iso(RunningContractEnd(calendarClubs.Contains(club), OnDay(since), day, WorldContractSeasons(standing, standing, 0))) }, tx);
         }
         tx.Commit();
     }
@@ -102,16 +103,73 @@ public sealed partial class CareerGame
     static int WorldContractSeasons(int standing, int reputation, int ahead) =>
         Math.Clamp(2 + (standing >= 70 ? 1 : 0) + (reputation >= standing + 10 ? 1 : 0) + Math.Sign(ahead / 2), 1, 4);
 
-    /// <summary>The summer a world manager's contract of so many seasons from a day is looked at: the 30 June it runs to.</summary>
-    static DateOnly WorldContractEnd(DateOnly day, int seasons) =>
-        new(day.Month >= 7 ? day.Year + seasons : day.Year + seasons - 1, 6, 30);
+    /// <summary>
+    /// The last day of a world manager's contract of so many seasons from a day: the end of the
+    /// season his club is playing — 31 December in a calendar-year country, 30 June elsewhere — or
+    /// of the next one when the current one is all but over, and so many seasons on from there.
+    /// </summary>
+    internal static DateOnly WorldContractEnd(bool calendar, DateOnly day, int seasons)
+    {
+        var end = calendar ? new DateOnly(day.Year, 12, 31) : new DateOnly(day.Month >= 7 ? day.Year + 1 : day.Year, 6, 30);
+        if (end.DayNumber - day.DayNumber < 90) end = end.AddYears(1);
+        return end.AddYears(Math.Max(1, seasons) - 1);
+    }
 
     /// <summary>A contract signed on a day in the past, renewed on the same terms until it runs past today.</summary>
-    static DateOnly RunningContractEnd(DateOnly signed, DateOnly today, int seasons)
+    static DateOnly RunningContractEnd(bool calendar, DateOnly signed, DateOnly today, int seasons)
     {
-        var end = WorldContractEnd(signed, seasons);
+        var end = WorldContractEnd(calendar, signed, seasons);
         while (end < today) end = end.AddYears(seasons);
         return end;
+    }
+
+    /// <summary>
+    /// The world managers' contracts at their clubs' season end (<see cref="ClubsSeasonEnd"/>, which
+    /// says whose season it is): a man whose contract runs out now is renewed if his side did what its
+    /// squad should, and let go if it finished well below that. A contract from a save before world
+    /// contracts is written, running from when he took over.
+    /// </summary>
+    internal void WorldContractsDue(DateOnly d, int season)
+    {
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_manager") == 0) return;
+        var runs = ClubRuns(season).GroupBy(r => r.Club).ToDictionary(g => g.Key, g => g.First().Behind);
+        var standings = ClubStandings();
+        var calendarClubs = CalendarYearClubs();
+        var men = _conn.Rows<(long Id, long Club, string? Ends, long Reputation, string Name)>(
+                "SELECT m.id, m.club_id, m.contract_ends, m.reputation, m.name FROM career_manager m JOIN club k ON k.id = m.club_id " +
+                "WHERE m.status = 'work' AND k.kind <> @nation", new { nation = Schemas.ClubKindNation })
+            .Where(x => Turning(x.Club)).ToList();
+        var expiring = new List<(long Club, string Name)>();
+        foreach (var m in men)
+        {
+            var standing = standings.GetValueOrDefault(m.Club, (int)m.Reputation);
+            var calendar = calendarClubs.Contains(m.Club);
+            if (m.Ends == null)
+            {
+                var since = _conn.ExecuteScalar<string?>("SELECT started FROM career_manager_spell WHERE manager_id = @id AND club_id = @club AND ended IS NULL",
+                    new { id = m.Id, club = m.Club }) ?? Iso(d);
+                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
+                    new { id = m.Id, ends = Iso(RunningContractEnd(calendar, OnDay(since), d.AddDays(1), WorldContractSeasons(standing, (int)m.Reputation, 0))) });
+                continue;
+            }
+            if (OnDay(m.Ends) > d.AddDays(31)) continue;
+            var behind = runs.GetValueOrDefault(m.Club);
+            if (behind >= WorldLetGoBehind) expiring.Add((m.Club, m.Name));
+            else
+                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
+                    new { id = m.Id, ends = Iso(WorldContractEnd(calendar, d, WorldContractSeasons(standing, (int)m.Reputation, -behind))) });
+        }
+        var room = MostVacancies - (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
+        foreach (var (club, name) in expiring)
+        {
+            ManagerLeaves(club, d, "not renewed", "His contract was not renewed");
+            if (room > 0)
+            {
+                OpenVacancyAt(club, d, $"Their manager, {name}, has left at the end of his contract", "club");
+                room--;
+            }
+            else Appoint(HireFor(club, "club", StandingOf(club, "club"), d), club, d);
+        }
     }
 
     long AddManager(string name, long? nation, int born, string style, int reputation, SqliteTransaction tx, long? player = null) =>
@@ -170,6 +228,8 @@ public sealed partial class CareerGame
     internal void Appoint(long manager, long club, DateOnly day)
     {
         var m = ManagerById(manager) ?? throw new InvalidOperationException($"no manager {manager}");
+        var national = ClubKindOf(club) == "nation";
+        var calendar = !national && OnCalendarYear(club);
         using var tx = _conn.BeginTransaction();
         if (m.ClubId is { } old && m.Status == "work")
             _conn.Execute("""
@@ -193,7 +253,7 @@ public sealed partial class CareerGame
                 new { manager, r = (int)Math.Round((m.Reputation + standing) / 2.0) }, tx);
         // his contract: looked at in the summer it runs to (CareerGame.Contract, world managers)
         _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @manager",
-            new { manager, ends = ClubKindOf(club) == "nation" ? null : Iso(WorldContractEnd(day, WorldContractSeasons(standing, (int)m.Reputation, 0))) }, tx);
+            new { manager, ends = national ? null : Iso(WorldContractEnd(calendar, day, WorldContractSeasons(standing, (int)m.Reputation, 0))) }, tx);
         _conn.Execute("INSERT OR REPLACE INTO career_style (club_id, style) VALUES (@club, @style)", new { club, style = m.Style }, tx);
         // he starts in his own shape; the last man's changes went with him
         _conn.Execute("DELETE FROM career_shape WHERE club_id = @club", new { club }, tx);
@@ -325,31 +385,6 @@ public sealed partial class CareerGame
             }
             tx.Commit();
         }
-        // contracts that run out this summer: renewed for a man whose side did what its squad
-        // should, let go for one well below it (CareerGame.Contract, world managers)
-        var going = stopping.Select(x => x.Man.Id).ToHashSet();
-        var expiring = new List<(WorldManager Man, long Club)>();
-        foreach (var m in men)
-        {
-            if (m.Status != "work" || m.ClubId is not { } club || going.Contains(m.Id) || nations.ContainsKey(club)) continue;
-            var ends = _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id = m.Id });
-            var standing = standings.GetValueOrDefault(club, (int)m.Reputation);
-            if (ends == null)
-            {
-                // a save from before world contracts: running from when he took over
-                var since = _conn.ExecuteScalar<string?>("SELECT started FROM career_manager_spell WHERE manager_id = @id AND club_id = @club AND ended IS NULL",
-                    new { id = m.Id, club }) ?? Iso(d);
-                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
-                    new { id = m.Id, ends = Iso(RunningContractEnd(OnDay(since), d, WorldContractSeasons(standing, (int)m.Reputation, 0))) });
-                continue;
-            }
-            if (OnDay(ends) > d.AddDays(31)) continue;
-            var behind = runs.GetValueOrDefault(club);
-            if (behind >= WorldLetGoBehind) expiring.Add((m, club));
-            else
-                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
-                    new { id = m.Id, ends = Iso(WorldContractEnd(d, WorldContractSeasons(standing, (int)m.Reputation, -behind))) });
-        }
         var room = MostVacancies - (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
         foreach (var (m, why) in stopping)
         {
@@ -366,16 +401,6 @@ public sealed partial class CareerGame
                 room--;
             }
             else Appoint(HireFor(club, kind, StandingOf(club, kind), d), club, d);
-        }
-        foreach (var (m, club) in expiring)
-        {
-            ManagerLeaves(club, d, "left", "His contract was not renewed");
-            if (room > 0)
-            {
-                OpenVacancyAt(club, d, $"Their manager, {m.Name}, has left at the end of his contract", "club");
-                room--;
-            }
-            else Appoint(HireFor(club, "club", StandingOf(club, "club"), d), club, d);
         }
     }
 

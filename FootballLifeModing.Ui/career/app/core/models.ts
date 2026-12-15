@@ -127,6 +127,8 @@ export interface ManagerProfile {
   knownFor: Tag[]; asPlayer: AsPlayer | null; recordHere: Wdl | null;
   /** Season by season, newest first; what came before the career as one greyed line a club. */
   record: ManagerSeason[];
+  /** The last day of his contract at a club; none at a country (campaign to campaign). */
+  contractEnds: string | null;
 }
 
 export interface ManagerRow {

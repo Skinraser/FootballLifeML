@@ -366,33 +366,28 @@ A manager owing his club money for walking out. Gardening leave. A national mana
   contract or a renewal. Asking for it out works when the board's goodwill is 2 or more. Relegation
   sets the end to the day it is confirmed, and you leave free the next day.
 - **World managers**: two seasons, +1 at a club of standing 70+, +1 for a man 10 above the club,
-  ±1 after a season two places either side of expectation; one to four. Looked at in the summer
-  their contract runs to (30 June for every club); let go at three places or more below
-  expectation, otherwise renewed. Old saves get a contract running from the man's spell start.
+  ±1 after a season two places either side of expectation; one to four. A contract runs to his own
+  league's season end, 31 December in a calendar-year country and 30 June elsewhere, and is looked
+  at in that club's season-end work (`ClubsSeasonEnd` → `WorldContractsDue`): let go at three
+  places or more below expectation ("Contract not renewed" on his record), otherwise renewed. Old
+  saves get a contract running from the man's spell start. His profile shows "Contract to".
 
 ## Open after building (2026-12-15)
 
-Questions:
+Settled:
 
-- **Turning an offer down** fixes "run" for the board, but you can still ask for a new contract
-  later and be offered one. Should a no from you be final?
-- **World managers at calendar-year clubs** have their contracts looked at on 30 June, mid-season
-  for them. Should those be looked at in their own close season instead?
-- **Show world managers' contract ends** on their profile ("Contract to Jun 2029")?
-- **A club your board refused permission to** doesn't come back. Should it try again in the summer,
-  when your board can't refuse?
-- **The contract card and popup** were built in the app's existing styles without a mockup. Draw
-  them on the canvas (55/56) if you want to review the layout.
+- **Asking again after turning an offer down** stays allowed.
+- **World contracts follow each league's calendar** (31 December or 30 June).
+- **World managers' profiles show the contract's end.**
+- **Calendar-year order checked** (`CalendarContractOrderTests`): the board speaks in the last
+  year, the season is written up on its last match day in November, and you leave free on
+  1 January.
+- **Old saves** keep the two seasons from the spell's start.
 
-Issues and gaps:
+Still open:
 
-- **Not played through in the running app.** It is covered by unit tests (stance, length answer,
-  expiry, early ask, decline) and a full build.
-- **Hysteresis is confidence plus the season's verdict only.** The design's other triggers (a
-  trophy, relegation becoming certain, the board's character turning) are not read on the 1st.
-- **Permission uses fixed lines** (confidence 80, top three, 120 days), not the board's character.
-- **Order at a calendar-year season's end is not tested**: whether the verdict (offer, clause) comes
-  before or after the contract's last day.
-- **Old saves** get a contract of two seasons from when the spell began. For a long spell that can
-  mean an end within months and a board that starts reading it at once.
-- **Asking** is a button on the contract card, not a row in the board talk as the design said.
+- **What moves the board's stance** besides confidence and the season's verdict: to discuss.
+- **Permission** uses fixed lines, not the board's character: to discuss.
+- **The contract card and popup**, and asking from the card rather than the board talk: you're
+  checking them.
+- **Not played through in the running app.**

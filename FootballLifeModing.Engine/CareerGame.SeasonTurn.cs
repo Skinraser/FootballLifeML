@@ -95,6 +95,9 @@ public sealed partial class CareerGame
             // money out of what it earned over the one just gone (docs/economy.md). The season it
             // keeps is the one that ended: 2026/27 on 30 June 2027, 2027 on 31 December 2027.
             PlanFinances(d, calendarYear ? d.Year : d.Year - 1);
+            // and the world's managers whose contracts end with this season: renewed or let go
+            // (CareerGame.ManagerPeople, docs/manager-contracts.md)
+            WorldContractsDue(d, calendarYear ? d.Year : d.Year - 1);
         }
         finally
         {
