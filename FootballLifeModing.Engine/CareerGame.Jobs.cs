@@ -790,7 +790,8 @@ public sealed partial class CareerGame
         ExpireJobOffers(day);
         DecideApplications(day);
         // your contract: run out, read by the board, an offer waiting on you (CareerGame.Contract)
-        if (ContractDay(day) is { } ended) return ended;
+        // (its message stops the calendar itself; the rest of the day's market still runs)
+        ContractDay(day);
         if (day.Day == 1) OpenVacancies(day, season);
         // a country's association decides the day after a campaign is over, or on the first day
         // after the tournament it was waiting out (CareerGame.NationReputation, CareerGame.Patience)
