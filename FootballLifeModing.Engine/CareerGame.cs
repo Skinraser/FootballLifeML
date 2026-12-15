@@ -999,7 +999,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             $"the target was: {LowerFirst(text)}. {verdict}");
         // and your contract, read with how the season went: an offer, a wait settled, or the
         // relegation clause (CareerGame.Contract)
-        ContractVerdict(c, day, met: move is { Up: true } || (move == null && place <= target), relegated: move is { Up: false });
+        ContractVerdict(c, day, met: move is { Up: true } || (move == null && place <= target), relegated: move is { Up: false }, promoted: move is { Up: true });
         SeasonAwards(c);
         // and what you said about where you would finish, judged here and shown on this screen
         // (CareerGame.Pledges), so the board's word on it comes after what it is about

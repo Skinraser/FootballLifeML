@@ -933,6 +933,7 @@ public sealed class WorldDb : IDisposable
                      {
                          ("career_job_offer", "contract_seasons", "INTEGER"), ("career_job_offer", "contract_said", "TEXT"),
                          ("career_job_offer", "relegation", "TEXT"), ("career_manager", "contract_ends", "TEXT"),
+                         ("career_manager_contract", "events", "TEXT"),
                      })
                 if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = @table", new { table }, tx) > 0
                     && _conn.ExecuteScalar<long>($"SELECT count(*) FROM pragma_table_info('{table}') WHERE name = @column", new { column }, tx) == 0)

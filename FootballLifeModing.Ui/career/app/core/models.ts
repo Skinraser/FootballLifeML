@@ -1263,6 +1263,8 @@ export interface JobTermsView {
   read: string;
   /** The contract that comes with the job: the board's length, where it stands after yours, its words, its clause. */
   contract: JobContractView | null;
+  /** Your board's words when it will not let you go now: a fight against the drop, or a race on a knife-edge. */
+  blocked: string | null;
 }
 
 export interface JobContractView { board: number; seasons: number; said: string; clause: string | null; clauseCanGo: boolean }

@@ -1110,7 +1110,7 @@ static class SchemaSql
                                                                 relegation TEXT, ended TEXT, why TEXT,
                                                                 stance TEXT NOT NULL DEFAULT 'none', stance_since TEXT,
                                                                 offer_seasons INTEGER, offer_said TEXT, counter_seasons INTEGER,
-                                                                reminded INTEGER NOT NULL DEFAULT 0, asked_on TEXT, ask_again TEXT)
+                                                                reminded INTEGER NOT NULL DEFAULT 0, asked_on TEXT, ask_again TEXT, events TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_manager_contract_job ON career_manager_contract (job_id)";
         // what a match of yours meant beyond its score (Engine.CareerGame.History, docs/history.md):

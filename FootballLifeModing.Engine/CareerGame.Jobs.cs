@@ -322,20 +322,10 @@ public sealed partial class CareerGame
             .Select(x => x.v).FirstOrDefault();
         if (pick == null) return;
         var name = ClubName(pick.ClubId);
-        // a club job while you hold one: your board is asked first (CareerGame.Contract)
-        var permission = pick.Kind == "club" ? PermissionToTalk(c, pick.ClubId, day) : (Granted: true, Said: "");
-        if (!permission.Granted)
-        {
-            var blocked = Offer(pick, "approach", day, decides: day, expires: day, note: permission.Said);
-            _conn.Execute("UPDATE career_job_offer SET status = 'blocked' WHERE id = @blocked", new { blocked });
-            Send(day, "job", $"Your board would not let {name} talk to you", permission.Said, data: JobCard("blocked", pick.ClubId, pick.Kind));
-            return;
-        }
         var id = Offer(pick, "approach", day, decides: day, expires: day.AddDays(JobOfferDays),
             note: $"{name} would like you to take over.");
         Send(day, "job", $"{name} want to talk to you",
              $"{name} are looking for a manager — {pick.Reason} — and have asked whether you would take the job. " +
-             (permission.Said.Length > 0 ? permission.Said + " " : "") +
              $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert,
              data: JobCard("approach", pick.ClubId, pick.Kind, id, pick.Reason, day.AddDays(JobOfferDays)));
     }
@@ -474,17 +464,7 @@ public sealed partial class CareerGame
             var weighed = Weigh(c, me, v, day);
             var (points, said) = InterviewLanded(o.Id, SceneFor(c, v, weighed.Need, me, weighed.Rivals));
             var interview = said.Count == 0 ? "" : " " + string.Join(" ", said);
-            var allowed = o.Job == "club" ? PermissionToTalk(c, o.ClubId, day) : (Granted: true, Said: "");
-            if (weighed.Score + weighed.Taste + points >= weighed.Bar && !allowed.Granted)
-            {
-                // they wanted you; your board would not let them have you (CareerGame.Contract)
-                _conn.Execute("UPDATE career_job_offer SET status = 'blocked', decides = @day, note = @note WHERE id = @id",
-                    new { id = o.Id, day = Iso(day), note = allowed.Said });
-                Send(day, "job", $"Your board would not let {name} talk to you",
-                     $"{name} liked your application.{interview} {allowed.Said}", importance: Importance.Stop,
-                     data: JobCard("blocked", o.ClubId, o.Job));
-            }
-            else if (weighed.Score + weighed.Taste + points >= weighed.Bar)
+            if (weighed.Score + weighed.Taste + points >= weighed.Bar)
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'open', kind = 'approach', expires = @expires, note = @note WHERE id = @id",
                     new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
@@ -526,6 +506,15 @@ public sealed partial class CareerGame
         var c = Require();
         var o = JobOffer(offerId) ?? throw new InvalidOperationException("no such offer");
         if (o.Status != "open" || o.Kind != "approach") throw new InvalidOperationException("that offer is no longer open");
+        // the choice is yours; your board can still hold you to your contract when it is a season
+        // on a knife-edge (CareerGame.Contract, ReleaseRefused)
+        if (o.Job == "club" && ReleaseRefused(c, c.Date) is { } refused)
+        {
+            _conn.Execute("UPDATE career_job_offer SET status = 'blocked', note = @refused WHERE id = @offerId", new { offerId, refused });
+            Send(c.Date, "job", $"Your board will not let you go to {ClubName(o.ClubId)}", refused, importance: Importance.Stop,
+                data: JobCard("blocked", o.ClubId, o.Job));
+            return refused;
+        }
         return o.Job == "nation" ? TakeTheCountry(c, o) : TakeTheClub(c, o);
     }
 

@@ -28,7 +28,7 @@ const ordinal = (n: number) => {
 const JOB_STAGES: Record<Of<'job'>['stage'], [string, string]> = {
   approach: ['Wants to talk', 'info'], offered: ['Job offered', 'win'], refused: ['Turned down', 'bad'], withdrawn: ['Offer withdrawn', 'bad'],
   filled: ['Job filled', 'draw'], appointed: ['New job', 'win'], resigned: ['Resigned', 'warn'], sacked: ['Sacked', 'bad'], 'not-renewed': ['Not renewed', 'warn'],
-  blocked: ['Permission refused', 'warn'], expired: ['Contract ended', 'info'], 'contract-offer': ['New contract offered', 'win'],
+  blocked: ['Held to contract', 'warn'], expired: ['Contract ended', 'info'], 'contract-offer': ['New contract offered', 'win'],
   'contract-better': ['Offer improved', 'win'], 'contract-withdrawn': ['Offer withdrawn', 'bad'], 'contract-wait': ['Wait for the summer', 'warn'],
   'contract-run': ['Not renewing', 'bad'], 'contract-remind': ['Waiting on you', 'warn'], 'contract-relegation': ['Clause triggered', 'bad'],
 };

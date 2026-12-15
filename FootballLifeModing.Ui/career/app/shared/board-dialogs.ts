@@ -333,6 +333,7 @@ export type JobTermsAnswer = 'sign' | undefined;
         }
       </div>
       <div class="main">
+        @if (t.blocked) { <div class="paper"><small>Your board</small><p>“{{ t.blocked }}”</p></div> }
         <div class="tag"><fl-crest kind="clubs" [id]="t.clubId" [name]="t.club" /><span class="k">Your contract</span></div>
         @if (t.contract; as k) {
           <div class="paper"><small>The board · {{ seasonsWord(k.seasons) }}{{ k.clause ? ' · ' + k.clause : '' }}</small><p>“{{ k.said }}”</p></div>
@@ -367,7 +368,7 @@ export type JobTermsAnswer = 'sign' | undefined;
         </div>
         <p class="quiet">A promise the board breaks lets you walk out without it costing your name. A contract that runs out costs you nothing.</p>
         <div class="btns">
-          <button type="button" class="btn primary" (click)="main()"><kbd>X</kbd>Sign</button>
+          <button type="button" class="btn primary" [disabled]="!!terms().blocked" (click)="main()"><kbd>X</kbd>Sign</button>
           <button type="button" class="btn" (click)="ref.close()"><kbd>B</kbd>Back</button>
         </div>
       </div>
@@ -434,7 +435,7 @@ export class JobTermsDialog extends PadDialog {
   }
 
   protected padHints() { return '▲ ▼ Choose · ◀ ▶ Length · A Ask for it · X Sign · B Back'; }
-  protected main() { this.ref.close('sign'); }
+  protected main() { if (!this.terms().blocked) this.ref.close('sign'); }
 }
 
 function seasonsWord(n: number) { return n === 1 ? 'one season' : `${['', 'one', 'two', 'three', 'four', 'five'][n] ?? n} seasons`; }

@@ -39,18 +39,18 @@ public sealed partial class CareerGame
     /// <summary>Days before the end that an offer still unanswered is put to you once more.</summary>
     const int RemindDays = 92;
 
-    /// <summary>Days before the end when another club may talk to you without asking your board.</summary>
+    /// <summary>Days before the end when your board can no longer hold you to your contract.</summary>
     const int FreeToTalkDays = 183;
 
     internal sealed record MgrContractRow(long Id, long JobId, long ClubId, string Signed, string Expires, long Seasons, string? Relegation,
                                        string? Ended, string? Why, string Stance, string? StanceSince, long? OfferSeasons,
-                                       string? OfferSaid, long Reminded, string? AskedOn, string? AskAgain);
+                                       string? OfferSaid, long Reminded, string? AskedOn, string? AskAgain, string? Events = null);
 
     const string MgrContractColumns = """
         SELECT id AS Id, job_id AS JobId, club_id AS ClubId, signed AS Signed, expires AS Expires, seasons AS Seasons,
                relegation AS Relegation, ended AS Ended, why AS Why, stance AS Stance, stance_since AS StanceSince,
                offer_seasons AS OfferSeasons, offer_said AS OfferSaid, reminded AS Reminded, asked_on AS AskedOn,
-               ask_again AS AskAgain FROM career_manager_contract
+               ask_again AS AskAgain, events AS Events FROM career_manager_contract
         """;
 
     /// <summary>The contract you are on at your club, if you have one.</summary>
@@ -278,7 +278,14 @@ public sealed partial class CareerGame
         EnsureContract(c, day);
         if (OpenContract() is not { } k) return null;
         if (string.CompareOrdinal(k.Expires, Iso(day)) < 0) return ContractRunsOut(c, k, day);
-        if (day.Day == 1) ReviewContract(c, k, day, verdict: null);
+        // something happened that the board reads at once (a trophy, a promise judged, relegation certain)
+        var events = ContractEvents(c, k);
+        if (k.Events != events)
+        {
+            _conn.Execute("UPDATE career_manager_contract SET events = @events WHERE id = @id", new { id = k.Id, events });
+            if (k.Events != null) ReviewContract(c, k, day, verdict: null, cause: Changed(k.Events, events));
+        }
+        else if (day.Day == 1) ReviewContract(c, k, day, verdict: null);
         k = OpenContract()!;
         if (k.Stance == ContractStances.Offer && k.Reminded == 0
             && DateOnly.ParseExact(k.Expires, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber - day.DayNumber <= RemindDays)
@@ -296,20 +303,32 @@ public sealed partial class CareerGame
     /// or on the day your season is judged with how it went (<paramref name="verdict"/>: met, missed,
     /// or relegated). It moves its stance only on a real change, and says so when it does.
     /// </summary>
-    internal void ReviewContract(Row c, MgrContractRow k, DateOnly day, string? verdict)
+    internal void ReviewContract(Row c, MgrContractRow k, DateOnly day, string? verdict, string? cause = null)
     {
         if (k.ClubId != c.ClubId) return;
         var months = ContractMonthsLeft(k.Expires, day);
-        var conf = (int)c.BoardConfidence;
-        var window = conf >= 80 ? EarlyMgrRenewalMonths : MgrRenewalMonths;
-        if (verdict == null && months > window && k.Stance == ContractStances.None) return;
+        // its confidence, and what it weighs beside it (ContractLean)
+        var lean = ContractLean(c, k, day);
+        if (verdict == "promoted") lean.Add((10, "Promotion has earned you the board's trust."));
+        var conf = (int)c.BoardConfidence + lean.Sum(l => l.Points);
+        // a trophy or promotion makes a board talk earlier than it otherwise would
+        var window = cause == "trophy" || verdict == "promoted" ? 24 : conf >= 80 ? EarlyMgrRenewalMonths : MgrRenewalMonths;
+        if (months > window && k.Stance == ContractStances.None) return;
         var (_, onCourse, _) = LeagueAskOf(c, k.ClubId);
         var now = k.Stance;
         string next;
-        if (verdict != null)
+        // the words for a change: the event, or the strongest thing pushing the way it moved
+        string Why(bool up) => lean.Where(l => up ? l.Points > 0 : l.Points < 0).OrderByDescending(l => Math.Abs(l.Points))
+            .Select(l => " " + l.Said).FirstOrDefault() ?? "";
+        if (cause == "relegation" || verdict == "relegated")
+        {
+            // going down: the board lets the contract run unless it badly wants you to bring it back up
+            next = conf >= RunBackLine && now != ContractStances.Run ? ContractStances.Wait : ContractStances.Run;
+        }
+        else if (verdict != null)
         {
             // the season's verdict settles a board that was waiting, and can change one that was not
-            var met = verdict == "met";
+            var met = verdict is "met" or "promoted";
             next = now switch
             {
                 ContractStances.Wait or ContractStances.None when months <= window || now == ContractStances.Wait =>
@@ -341,9 +360,9 @@ public sealed partial class CareerGame
             {
                 SetStance(k, next, day, seasons, said);
                 ContractNews(day, k, "offer", "The board offers you a new contract",
-                    $"{said} Answer it from your contract on the Jobs screen, or name a length of your own.", Importance.Stop);
+                    $"{said}{Why(true)} Answer it from your contract on the Jobs screen, or name a length of your own.", Importance.Stop);
             }
-            else if (verdict == "met" && seasons > (k.OfferSeasons ?? 0))
+            else if ((verdict is "met" or "promoted" || cause == "trophy") && seasons > (k.OfferSeasons ?? 0))
             {
                 SetStance(k, next, day, seasons, $"After the season, the board improves its offer. {said}");
                 ContractNews(day, k, "better", "The board improves its offer",
@@ -357,11 +376,130 @@ public sealed partial class CareerGame
             ContractNews(day, k, now == ContractStances.Offer ? "withdrawn" : "wait",
                 now == ContractStances.Offer ? "The board takes back its offer" : "The board will talk about your future in the summer",
                 now == ContractStances.Offer
-                    ? "With the way things have gone, the board has taken its offer off the table. It will decide when the season is judged."
-                    : "The board wants to see how the season ends before it talks about a new contract.");
+                    ? $"With the way things have gone, the board has taken its offer off the table.{Why(false)} It will decide when the season is judged."
+                    : $"The board wants to see how the season ends before it talks about a new contract.{Why(false)}");
         else if (next == ContractStances.Run)
             ContractNews(day, k, "run", "The board will let your contract run out",
-                $"The board does not intend to offer you a new contract. Yours ends on {LongDay(k.Expires)}.", Importance.Stop);
+                (cause == "relegation" || verdict == "relegated" ? "With the club going down, the board will not offer you a new contract. "
+                    : $"The board does not intend to offer you a new contract.{Why(false)} ") + $"Yours ends on {LongDay(k.Expires)}.", Importance.Stop);
+    }
+
+    // ---- what moves the board, besides its confidence ----
+
+    /// <summary>
+    /// What the board weighs on top of its confidence when it reads your contract, each with the
+    /// words it would give: trophies won here, promises to it kept or broken, its own character
+    /// turning, and, slower, the crowd, the side's recent form and the season's other objectives.
+    /// </summary>
+    internal List<(int Points, string Said)> ContractLean(Row c, MgrContractRow k, DateOnly day)
+    {
+        var club = k.ClubId;
+        var season = YourSeason(c);
+        var lean = new List<(int, string)>();
+        // trophies won since the contract was signed
+        var won = Titles(club, k.Signed, null);
+        if (won.Count > 0)
+            lean.Add((Math.Min(12, 8 * won.Count), $"The board has not forgotten the {won[^1].Name}."));
+        // promises between you and the board, kept or broken, since the contract was signed
+        var pledges = _conn.Rows<(string Status, long N)>("""
+            SELECT status, count(*) FROM career_pledge WHERE club_id = @club AND audience = 'board' AND judged >= @signed
+              AND status IN ('kept', 'broken') GROUP BY status
+            """, new { club, signed = k.Signed }).ToDictionary(x => x.Status, x => (int)x.N);
+        var demands = _conn.Rows<(string Status, long N)>("""
+            SELECT status, count(*) FROM career_demand WHERE club_id = @club AND closed_on >= @signed
+              AND status IN ('kept', 'broken') GROUP BY status
+            """, new { club, signed = k.Signed }).ToDictionary(x => x.Status, x => (int)x.N);
+        var kept = 4 * pledges.GetValueOrDefault("kept") + 3 * demands.GetValueOrDefault("kept");
+        var broken = 6 * pledges.GetValueOrDefault("broken") + 5 * demands.GetValueOrDefault("broken");
+        if (kept - broken != 0)
+            lean.Add((Math.Clamp(kept - broken, -10, 10), kept > broken
+                ? "You have kept your word to the board, and it notices."
+                : "The board remembers the promises you did not keep."));
+        // the board itself turning: a tighter purse, more patience, a hunger the side is not feeding
+        if (BoardCharacterOf(club, season) is { } now && BoardCharacterOf(club, season - 1) is { } before)
+        {
+            if (now.Careful - before.Careful >= 0.2) lean.Add((-6, "Money is tighter at the club, and the board is wary of commitments."));
+            if (now.Patient - before.Patient >= 0.2) lean.Add((4, "The board has grown more patient with its plans."));
+            if (now.Hungry - before.Hungry >= 0.2 && !LeagueAskOf(c, club).OnCourse)
+                lean.Add((-4, "The board wants more than the side is giving it."));
+        }
+        // the crowd: 60 is settled
+        if (_conn.ExecuteScalar<double?>("SELECT confidence FROM career_fans WHERE club_id = @club", new { club }) is { } fans
+            && (int)Math.Round((fans - 60) / 4) is var crowd and not 0)
+            lean.Add((Math.Clamp(crowd, -6, 6), crowd > 0 ? "The supporters are behind you." : "The supporters have turned against you."));
+        // the side's form: points a game over its last eight league matches
+        var last = _conn.Rows<(long Home, long HomeGoals, long AwayGoals)>("""
+            SELECT home_club_id, home_goals, away_goals FROM fixture
+            WHERE competition_id = @league AND season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+            ORDER BY date DESC LIMIT 8
+            """, new { league = c.CompetitionId, season, club });
+        if (last.Count >= 5)
+        {
+            var points = last.Sum(f =>
+            {
+                var (mine, theirs) = f.Home == club ? (f.HomeGoals, f.AwayGoals) : (f.AwayGoals, f.HomeGoals);
+                return mine > theirs ? 3 : mine == theirs ? 1 : 0;
+            });
+            var form = (int)Math.Round(((double)points / last.Count - 1.4) * 5);
+            if (form != 0)
+                lean.Add((Math.Clamp(form, -6, 6), form > 0 ? "The side is in good form." : "The side's form worries the board."));
+        }
+        // the season's other objectives, as far as they have been judged
+        var others = _conn.Rows<(string Outcome, long N)>($"""
+            SELECT outcome, count(*) FROM career_objective WHERE season = @season AND club_id = @club AND kind <> '{ObjectiveKinds.League}'
+              AND outcome IN ('{ObjectiveOutcomes.Met}', '{ObjectiveOutcomes.Missed}') GROUP BY outcome
+            """, new { season, club }).ToDictionary(x => x.Outcome, x => (int)x.N);
+        var objectives = 3 * others.GetValueOrDefault(ObjectiveOutcomes.Met) - 4 * others.GetValueOrDefault(ObjectiveOutcomes.Missed);
+        if (objectives != 0)
+            lean.Add((Math.Clamp(objectives, -6, 6), objectives > 0 ? "The board's other targets for the season are being met." : "The board's other targets for the season have been missed."));
+        return lean;
+    }
+
+    /// <summary>Whether your side can no longer stay up: it cannot reach the points the last safe club already has.</summary>
+    internal bool RelegationCertain(Row c)
+    {
+        var league = c.CompetitionId;
+        var drop = DropFrom(league);
+        if (drop <= 1) return false;
+        var season = YourSeason(c);
+        var table = Table(league, season: season);
+        if (table.FirstOrDefault(r => r.ClubId == c.ClubId) is not { } me || me.Position < drop) return false;
+        var remaining = (int)_conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM fixture WHERE competition_id = @league AND season = @season AND home_goals IS NULL
+              AND (home_club_id = @club OR away_club_id = @club)
+            """, new { league, season, club = c.ClubId });
+        var safe = table.FirstOrDefault(r => r.Position == drop - 1)?.Points ?? 0;
+        return me.Points + 3 * remaining < safe;
+    }
+
+    /// <summary>
+    /// The things that make a board read your contract the day they happen rather than on the 1st:
+    /// a trophy, a promise judged, the board's character for a new season, relegation becoming
+    /// certain. Kept as one line, so a change in it is the event.
+    /// </summary>
+    string ContractEvents(Row c, MgrContractRow k)
+    {
+        var club = k.ClubId;
+        var trophies = Titles(club, k.Signed, null).Count;
+        var judged = _conn.ExecuteScalar<long>("""
+            SELECT (SELECT count(*) FROM career_pledge WHERE club_id = @club AND audience = 'board' AND judged >= @signed AND status IN ('kept', 'broken'))
+                 + (SELECT count(*) FROM career_demand WHERE club_id = @club AND closed_on >= @signed AND status IN ('kept', 'broken'))
+            """, new { club, signed = k.Signed });
+        var character = BoardCharacterOf(club, YourSeason(c)) is { } b ? $"{b.Careful:0.0}/{b.Patient:0.0}/{b.Hungry:0.0}" : "-";
+        return $"t{trophies}|j{judged}|b{character}|r{(RelegationCertain(c) ? 1 : 0)}";
+    }
+
+    /// <summary>What changed between two event lines: a trophy, relegation, or anything else the board reads.</summary>
+    static string Changed(string before, string now)
+    {
+        var a = before.Split('|');
+        var b = now.Split('|');
+        if (a.Length == 4 && b.Length == 4)
+        {
+            if (a[3] != b[3] && b[3] == "r1") return "relegation";
+            if (a[0] != b[0]) return "trophy";
+        }
+        return "event";
     }
 
     const string DeclinedSaid = "You have told the board you will see your contract out.";
@@ -398,7 +536,7 @@ public sealed partial class CareerGame
     /// The season of your club has been judged: the board reads your contract with how it went, and a
     /// relegation clause, where the contract has one, ends it.
     /// </summary>
-    internal void ContractVerdict(Row c, DateOnly day, bool met, bool relegated)
+    internal void ContractVerdict(Row c, DateOnly day, bool met, bool relegated, bool promoted = false)
     {
         if (!Managing(c)) return;
         EnsureContract(c, day);
@@ -413,7 +551,7 @@ public sealed partial class CareerGame
                 $"Your contract at {ClubName(k.ClubId)} ends with relegation. You leave when the season is over.", Importance.Stop);
             return;
         }
-        ReviewContract(Require(), k, day, met ? "met" : "missed");
+        ReviewContract(Require(), k, day, promoted ? "promoted" : relegated ? "relegated" : met ? "met" : "missed");
     }
 
     // ---- answering it ----
@@ -621,24 +759,63 @@ public sealed partial class CareerGame
 
     // ---- another club wanting you while you are in a job ----
 
+    /// <summary>Points either side of a line that make a race a coin toss.</summary>
+    const int KnifeEdge = 3;
+
     /// <summary>
-    /// Whether your board lets a club talk to you. In the last six months, or with a contract it is
-    /// letting run out, nobody needs to ask. Otherwise it says yes unless it is delighted with you and
-    /// the club is in a race at the top with the end of the season near.
+    /// Whether your board holds you to your contract when you want to take another club's job, and
+    /// what it says. Clubs come to you and the choice is yours; the board stands in the way only when
+    /// the season is on a knife-edge: a fight against the drop, or a race for the title, promotion or
+    /// a continental place that the club wants and is within a few points of either way. In the last
+    /// six months of a contract, with one it is letting run out, or between seasons, it cannot.
     /// </summary>
-    internal (bool Granted, string Said) PermissionToTalk(Row c, long asking, DateOnly day)
+    internal string? ReleaseRefused(Row c, DateOnly day)
     {
-        if (!Managing(c)) return (true, "");
+        if (!Managing(c)) return null;
         EnsureContract(c, day);
-        if (OpenContract() is not { } k) return (true, "");
+        if (OpenContract() is not { } k) return null;
         var left = DateOnly.ParseExact(k.Expires, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber - day.DayNumber;
-        if (left <= FreeToTalkDays || k.Stance == ContractStances.Run)
-            return (true, "Your contract is close enough to its end that they did not need anyone's permission.");
-        var place = LeaguePlaceOf(c.ClubId, YourSeason(c));
-        var runIn = SeasonEndOn(c.ClubId, day).DayNumber - day.DayNumber <= 120;
-        if (c.BoardConfidence >= 80 && runIn && place is <= 3)
-            return (false, $"{ClubName(asking)} asked {ClubName(c.ClubId)} for permission to speak to you. Your board refused while the club is in the race at the top.");
-        return (true, $"Your board has given {ClubName(asking)} permission to speak to you.");
+        if (left <= FreeToTalkDays || k.Stance == ContractStances.Run) return null;
+        var league = c.CompetitionId;
+        var season = YourSeason(c);
+        var table = Table(league, season: season);
+        if (table.FirstOrDefault(r => r.ClubId == c.ClubId) is not { } me) return null;
+        var remaining = (int)_conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM fixture WHERE competition_id = @league AND season = @season AND home_goals IS NULL
+              AND (home_club_id = @club OR away_club_id = @club)
+            """, new { league, season, club = c.ClubId });
+        // a season not yet a third played, or already over, is not one to be held to
+        if (remaining == 0 || me.Played < 6 || me.Played < (me.Played + remaining) / 3) return null;
+        int PointsAt(int position) => table.FirstOrDefault(r => r.Position == position)?.Points ?? 0;
+        var club = ClubName(c.ClubId);
+
+        var drop = DropFrom(league);
+        if (drop > 1 && (me.Position >= drop || me.Points - PointsAt(drop) <= KnifeEdge))
+            return $"{club} are fighting to stay up, and the board will not let its manager walk out in the middle of it. " +
+                   "Your contract stands until the season is over.";
+
+        var (ask, _, _) = LeagueAskOf(c, c.ClubId);
+        var hungry = BoardFor(c, c.ClubId, day).Hungry >= 0.5;
+        var structure = WorldLeagues().FirstOrDefault(l => l.CompetitionId == league);
+        var lines = new List<(int Line, string Race)> { (1, "the title race") };
+        if (structure?.League.Promotion.SelectMany(m => m.Places).DefaultIfEmpty(0).Max() is > 0 and var up)
+            lines.Add((up, "the promotion race"));
+        if (structure != null)
+            foreach (var g in QualificationPlaces(structure.League.Id).Where(m => m.Way == null && m.Group == null).GroupBy(m => m.Short))
+                lines.Add((g.Max(m => m.Position), $"the race for the {g.Key}"));
+        foreach (var (line, race) in lines.OrderBy(l => l.Line))
+        {
+            if (line >= table.Count) continue;
+            var wanted = hungry || (ask != null && ask.Target <= line);
+            if (!wanted) continue;
+            var close = me.Position <= line
+                ? me.Points - PointsAt(line + 1) <= KnifeEdge
+                : PointsAt(line) - me.Points <= KnifeEdge;
+            if (close)
+                return $"{club} are in {race}, a few points either way with {remaining} matches left, and the board will not let you go now. " +
+                       "Your contract stands until the season is over.";
+        }
+        return null;
     }
 }
 

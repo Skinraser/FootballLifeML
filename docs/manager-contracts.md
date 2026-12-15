@@ -353,15 +353,29 @@ A manager owing his club money for walking out. Gardening leave. A national mana
   45; a wait turns to run below 30, to an offer at 60 and on course; run back to an offer at 65.
   At the season's verdict a waiting board offers if the target was met (confidence ≥ 40) or at 55
   if it was not, and otherwise lets it run. A delighted board (≥ 80) starts reading 18 months out.
+- **What moves the stance** besides confidence (`ContractLean`, added to confidence for every read):
+  trophies won since signing (+8 each, up to +12), promises to the board and its demands kept or
+  broken (±, up to 10), the board's character turning between seasons (purse tighter −6, more
+  patient +4, hungrier while off course −4), the crowd (±6 around 60), the last eight league
+  matches' form (±6), and the season's other objectives as judged (±6). A trophy, a promise
+  judged, a new season's character or relegation becoming certain makes the board read it that
+  day (`ContractEvents`); a trophy or promotion opens talk up to 24 months out. Relegation
+  (certain, or at the verdict) withdraws an offer and lets the contract run unless the board is
+  very keen; promotion counts as a met season with +10. The board's messages give the strongest
+  reason.
 - **Turning an offer down** fixes the stance at "run" for the rest of that contract (−2 confidence).
   Signing is +2.
 - **Asking yourself** is a button on the contract card (Jobs → Your career), not a row in the board
   talk. A no (more than 18 months left, confidence below 55, or off course) holds until the
   season's end.
-- **Permission**: needed only for club approaches more than six months before your end with a
-  stance other than "run"; refused only when the board is delighted (≥ 80), the club is top three
-  and the season has 120 days or fewer left. A refused application or approach becomes a
-  "blocked" offer and a message.
+- **Approaches come to you** (changed 2026-12-15): no permission step. You decide; your board
+  can hold you to your contract when you take the job (`ReleaseRefused`), only on a knife-edge,
+  with a third of the season played and the season not over:
+  - a fight against the drop: in the drop places, or three points or fewer above them;
+  - a race it wants (a hungry board, or a league ask at or above that line) for the title,
+    promotion or a continental place, three points or fewer either side of the line.
+  Never in the last six months, nor with a contract it is letting run out. The job terms popup
+  shows the board's words and Sign is off; the offer is filed as "blocked".
 - **Relegation clause**: put in by a careful board (≥ 0.5) whose league ask is "Stay up", on a first
   contract or a renewal. Asking for it out works when the board's goodwill is 2 or more. Relegation
   sets the end to the day it is confirmed, and you leave free the next day.
@@ -386,8 +400,7 @@ Settled:
 
 Still open:
 
-- **What moves the board's stance** besides confidence and the season's verdict: to discuss.
-- **Permission** uses fixed lines, not the board's character: to discuss.
+- **The lean's sizes** (how much a trophy or the crowd weighs) are first guesses: to tune in play.
 - **The contract card and popup**, and asking from the card rather than the board talk: you're
   checking them.
 - **Not played through in the running app.**

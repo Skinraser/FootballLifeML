@@ -141,3 +141,89 @@ public class ManagerContractTests
         Assert.Equal(CareerGame.ContractStances.Run, game.OpenContract()!.Stance);
     }
 }
+
+/// <summary>
+/// Clubs come to you and the choice is yours; your board holds you to your contract only on a
+/// knife-edge: a fight against the drop, or a race it wants that is a few points either way.
+/// </summary>
+public class ReleaseTests
+{
+    static (IDisposable Tmp, FootballLifeModing.Data.WorldDb Db, CareerGame Game, long League, long Season) Career()
+    {
+        var year = DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        var (tmp, db, structures, mine) = CalendarYearStartTests.World(year);
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", mine, seed: 7);
+        var league = db.Connection.ExecuteScalar<long>("SELECT id FROM competition WHERE name = 'Home League'");
+        var season = db.Connection.ExecuteScalar<long>("SELECT max(season) FROM fixture WHERE competition_id = @league", new { league });
+        return (tmp, db, game, league, season);
+    }
+
+    /// <summary>Every club level: the first half of the season played, each match a draw.</summary>
+    static void HalfDrawn(FootballLifeModing.Data.WorldDb db, long league, long season)
+    {
+        var ids = db.Connection.Query<long>("SELECT id FROM fixture WHERE competition_id = @league AND season = @season ORDER BY date, id",
+            new { league, season }).ToList();
+        db.Connection.Execute("UPDATE fixture SET home_goals = 1, away_goals = 1 WHERE id IN @ids", new { ids = ids.Take(ids.Count / 2).ToList() });
+    }
+
+    [Fact]
+    public void Between_seasons_and_early_on_the_board_lets_you_go()
+    {
+        var (tmp, db, game, _, _) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        Assert.Null(game.ReleaseRefused(game.Require(), DateOnly.Parse(game.Require().GameDate)));
+    }
+
+    [Fact]
+    public void In_a_title_race_the_board_wants_it_holds_you_to_your_contract_until_the_last_six_months()
+    {
+        var (tmp, db, game, league, season) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        HalfDrawn(db, league, season);
+        // the board asks for the title
+        db.Connection.Execute("UPDATE career_objective SET target = 1 WHERE kind = 'league'");
+        var today = DateOnly.Parse(game.Require().GameDate);
+        var k = game.OpenContract()!;
+        db.Connection.Execute("UPDATE career_manager_contract SET expires = @e WHERE id = @id", new { id = k.Id, e = today.AddYears(2).ToString("yyyy-MM-dd") });
+        var refused = game.ReleaseRefused(game.Require(), today);
+        Assert.NotNull(refused);
+        Assert.Contains("title race", refused);
+
+        // with six months or less left it cannot
+        db.Connection.Execute("UPDATE career_manager_contract SET expires = @e WHERE id = @id", new { id = k.Id, e = today.AddMonths(5).ToString("yyyy-MM-dd") });
+        Assert.Null(game.ReleaseRefused(game.Require(), today));
+    }
+}
+
+/// <summary>What moves the board's stance besides its confidence (docs/manager-contracts.md).</summary>
+public class ContractCauseTests
+{
+    [Fact]
+    public void The_crowd_behind_you_counts_and_going_down_ends_the_talk()
+    {
+        var year = DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        var (tmp, db, structures, mine) = CalendarYearStartTests.World(year);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", mine, seed: 7);
+        var today = DateOnly.Parse(game.Require().GameDate);
+        var k = game.OpenContract()!;
+        db.Connection.Execute("UPDATE career_manager_contract SET expires = @e WHERE id = @id", new { id = k.Id, e = today.AddMonths(8).ToString("yyyy-MM-dd") });
+
+        // confidence just short of an offer; a crowd firmly behind you tips it
+        db.Connection.Execute("UPDATE career SET board_confidence = 50");
+        db.Connection.Execute("INSERT OR REPLACE INTO career_fans (club_id, confidence) VALUES (@mine, 90)", new { mine });
+        var lean = game.ContractLean(game.Require(), game.OpenContract()!, today);
+        Assert.Contains(lean, l => l.Points > 0 && l.Said.Contains("supporters"));
+        game.ReviewContract(game.Require(), game.OpenContract()!, today, verdict: null);
+        Assert.Equal(CareerGame.ContractStances.Offer, game.OpenContract()!.Stance);
+
+        // relegation: the offer goes and the board lets the contract run
+        game.ReviewContract(game.Require(), game.OpenContract()!, today, verdict: "relegated");
+        Assert.Equal(CareerGame.ContractStances.Run, game.OpenContract()!.Stance);
+    }
+}

@@ -92,7 +92,7 @@ public sealed partial class CareerGame
             var had = asked.FirstOrDefault(a => a.Kind == p.Kind);
             return new JobPromiseOption(p.Kind, p.Text, p.Amount, had?.Status, had?.Note);
         }).ToList();
-        return new JobTermsView(offerId, club, ClubName(club), league, asks, insists, options, read, JobContract(c, o));
+        return new JobTermsView(offerId, club, ClubName(club), league, asks, insists, options, read, JobContract(c, o), ReleaseRefused(c, c.Date));
     }
 
     /// <summary>
@@ -268,7 +268,7 @@ public sealed partial class CareerGame
 /// <param name="Read">Your assistant's read of how much the club wants you, in words.</param>
 public sealed record JobTermsView(long OfferId, long ClubId, string Club, string League, IReadOnlyList<JobAskView> Asks,
                                   IReadOnlyList<string> Insists, IReadOnlyList<JobPromiseOption> Promises, string Read,
-                                  JobContractView? Contract = null);
+                                  JobContractView? Contract = null, string? Blocked = null);
 
 /// <summary>An ask the board will make in your first season, how hard it will press it, and in what words.</summary>
 public sealed record JobAskView(string Name, string Weight, string Text, string Detail);
