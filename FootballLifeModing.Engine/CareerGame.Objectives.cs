@@ -546,8 +546,9 @@ public sealed partial class CareerGame
     /// one is judged on the place it actually asked for — the whole league's, or the group's where
     /// the league split and the board asked again — so the answer is to the question that was put.
     /// </summary>
-    internal void JudgeObjectives(Row c, DateOnly day, int season, int leaguePlace)
+    internal HashSet<long> JudgeObjectives(Row c, DateOnly day, int season, int leaguePlace)
     {
+        var closed = new HashSet<long>();
         var open = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND outcome IS NULL
@@ -556,7 +557,7 @@ public sealed partial class CareerGame
         KeepDemands(c, day, season);
         // and the time promised when you took the job has run (CareerGame.JobPromises)
         KeepTimePromises(c, day, season);
-        if (open.Count == 0) return;
+        if (open.Count == 0) return closed;
         foreach (var o in open)
         {
             var (answer, what) = o.Kind switch
@@ -591,7 +592,29 @@ public sealed partial class CareerGame
                 id = o.Id, outcome = met ? ObjectiveOutcomes.Met : ObjectiveOutcomes.Missed,
                 result = reached, text = what, day = Iso(day),
             });
+            closed.Add(o.Id);
         }
+        return closed;
+    }
+
+    /// <summary>
+    /// Whether a club's run in a domestic cup is still going: it has a tie not yet decided, or it
+    /// won its last tie and that was not the final. Out of it, or holding the trophy, it is over.
+    /// A club with no tie yet (it comes in at a later round) has not started, so it is still going.
+    /// </summary>
+    internal bool StillInCup(int season, string cup, long club)
+    {
+        var def = AllCups().FirstOrDefault(w => w.Cup.Id == cup)?.Cup;
+        if (def is not { Rounds.Count: > 0 }) return false;
+        var ties = _conn.Rows<(long Round, long? Winner)>("""
+            SELECT round_no, winner_club_id FROM career_cup_tie
+            WHERE season = @season AND cup = @cup AND (home_club_id = @club OR away_club_id = @club)
+            ORDER BY round_no DESC
+            """, new { season, cup, club });
+        if (ties.Count == 0) return true;
+        if (ties.Any(t => t.Winner == null)) return true;
+        var last = ties[0];
+        return last.Winner == club && last.Round < def.Rounds.Count - 1;
     }
 
     /// <summary>
@@ -690,8 +713,10 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// Judges the European objectives a season's write-up left open because the run was still going,
-    /// on the day it ends, and tells you what the board made of it. A run that somehow never ends is
+    /// Judges a cup or European objective the day the run ends — knocked out, or the trophy lifted —
+    /// rather than waiting for the season's write-up, and tells you what the board made of it. The
+    /// write-up then lists it without moving the board for it again (ObjectiveVerdict). A European
+    /// run that outlived its season's write-up is judged the same way; one that somehow never ends is
     /// judged as it stands once its season is two behind.
     /// </summary>
     internal void JudgeLateObjectives(DateOnly day)
@@ -713,16 +738,21 @@ public sealed partial class CareerGame
             BoardBy(day, ObjectiveWeights.Worth(ObjectiveWeights.Of(early.Kind, early.Weight)), $"The {early.Name} run is still going",
                 "judged too early; the board will judge it when the run ends");
         }
+        // between jobs there is no board to answer to; the open rows of a club you left stay as they are
+        if (!Managing(c)) return;
         var open = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
-            WHERE club_id = @club AND kind = '{ObjectiveKinds.Continental}' AND outcome IS NULL
-              AND season IN (SELECT season FROM career_season WHERE club_id = @club)
-            """, new { club });
+            WHERE club_id = @club AND kind IN ('{ObjectiveKinds.Cup}', '{ObjectiveKinds.Continental}') AND outcome IS NULL
+              AND (season >= @since OR season IN (SELECT season FROM career_season WHERE club_id = @club))
+            """, new { club, since = now - 1 });
         if (open.Count == 0) return;
         foreach (var o in open)
         {
-            if (StillInContinental((int)o.Season, o.Competition, club) && o.Season >= now - 1) continue;
-            var (answer, what) = ContinentalReached((int)o.Season, o.Competition, club);
+            var cup = o.Kind == ObjectiveKinds.Cup;
+            var going = cup ? StillInCup((int)o.Season, o.Competition, club) : StillInContinental((int)o.Season, o.Competition, club);
+            // a run still going waits; a European one a season behind waits too, a cup one is the write-up's
+            if (going && (cup || o.Season >= now - 1)) continue;
+            var (answer, what) = cup ? CupReached((int)o.Season, o.Competition, club) : ContinentalReached((int)o.Season, o.Competition, club);
             if (answer is not { } reached) continue;
             var met = reached >= o.Target;
             _conn.Execute("""
@@ -739,7 +769,9 @@ public sealed partial class CareerGame
     }
 
     /// <summary>What the board makes of a season's objectives beyond the league: a line, and a nudge.</summary>
-    internal (string Line, int Confidence) ObjectiveVerdict(Row c, int season, int confidence)
+    /// <paramref name="judgedNow"/> are the ones the write-up itself closed: only they move the board
+    /// here, since a run judged the day it ended (JudgeLateObjectives) already moved it then.
+    internal (string Line, int Confidence) ObjectiveVerdict(Row c, int season, int confidence, IReadOnlySet<long> judgedNow)
     {
         var judged = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
@@ -758,7 +790,7 @@ public sealed partial class CareerGame
         if (judged.Count == 0) return (still, confidence);
         // each moves the board by the weight it was asked with: a Must four, a Should two, a Would
         // like one. The league is judged on its own, bigger scale: a season is still its table
-        var moved = Math.Clamp(confidence + judged.Sum(o =>
+        var moved = Math.Clamp(confidence + judged.Where(o => judgedNow.Contains(o.Id)).Sum(o =>
             (o.Outcome == ObjectiveOutcomes.Met ? 1 : -1) * ObjectiveWeights.Worth(ObjectiveWeights.Of(o.Kind, o.Weight))), 0, 100);
         var parts = judged.Select(o =>
             $"{o.Name}: {LowerFirst(o.Text)} — {(o.Outcome == ObjectiveOutcomes.Met ? "met" : "missed")}, you {o.ResultText}");

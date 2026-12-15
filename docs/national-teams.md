@@ -164,6 +164,25 @@ The Asian Cup runs 7 January to 5 February 2027, inside the first career season,
 the first real test and should be the one built against; AFCON moved to June-July and sits in the
 close season like the Euro.
 
+### Draw days (2026-12-15)
+
+An edition's opening stage — a qualifying campaign's groups, a Nations League's leagues, a finals
+tournament whose field is not sent in by qualifying — is drawn **three months before its first
+match** (`NationalDrawLeadDays`), or on the stage's own `draw_date` in its file (yyyy-MM-dd, moved
+with the edition like its dates). The edition's field is settled that day by the same rules and
+ranking as before, the matches are laid out on their own days, and they are on the competition's
+screens and, for the country you manage, on your fixture list and in the inbox ("…: the draw")
+from then on. Before this the stage was drawn and played on its first match day, so a qualifier
+appeared in the calendar the day it was played and the simulation never showed it coming.
+
+A stage whose field or pots are not settled by its draw day waits for its first match day as
+before: one fed by a round of this edition (a finals tournament by its qualifying, the Gold Cup's
+prelims by the Nations League), one with places filled from another competition's results or by
+holders, one whose smaller groups' teams are not known yet, and one whose own last edition (a
+tiered competition's promotions) or the competition it is seeded from still has a match before the
+stage begins. Later rounds are drawn as soon as the rounds feeding them are over, as before.
+A match drawn for a date in next season's months is filed under next season on your fixture list.
+
 ### The AFC and CAF competitions
 
 **Built, 2026-10-28.** Almost none of this needed new engine code, which was the point of making a

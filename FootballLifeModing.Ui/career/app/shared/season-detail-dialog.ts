@@ -109,6 +109,7 @@ export interface SeasonDetailData { row: HonourRow; index: number }
       <button matButton="outlined" [disabled]="index() >= row.seasons.length - 1" (click)="index.set(index() + 1)">‹ {{ older()?.season ?? 'Earlier' }}</button>
       <button matButton="outlined" [disabled]="index() <= 0" (click)="index.set(index() - 1)">{{ newer()?.season ?? 'Later' }} ›</button>
       <span class="grow"></span>
+      @if (row.kind === 'league') { <button matButton="outlined" [mat-dialog-close]="e">Season review</button> }
       <button matButton="filled" mat-dialog-close cdkFocusInitial>Close</button>
     </mat-dialog-actions>
   `,

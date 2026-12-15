@@ -245,6 +245,11 @@ A draw is a constraint problem. One solver with backtracking handles every draw:
   rule), resolved when the tie is played.
 - **Seeded randomness:** draws use the career seed, so a season replays the same way in tests.
 - **Draw days are calendar events,** and the inbox reports your club's draw.
+- **Opening stages are drawn ahead (2026-12-15):** a fortnight before an edition's first night
+  (`ClubDrawLeadDays`), or on the stage's `draw_date`, but never back across 1 July or 1 January
+  — the season's turn is when the places, the rankings and your fixture list move on. A stage
+  fed by this edition's rounds, by holders or by extra places still waits for its first night;
+  FIFA's club competitions too. National teams draw three months ahead (docs/national-teams.md).
 
 ### 6. Calendar
 

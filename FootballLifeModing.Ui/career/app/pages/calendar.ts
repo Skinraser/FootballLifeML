@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
-import { CupDate, Fixture, Message } from '../core/models';
+import { CupDate, Fixture } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { RunToData, RunToDialog } from '../shared/run-to-dialog';
@@ -31,7 +31,6 @@ interface Cell {
   /** Your matches that day: the league one, and a cup tie or a European night. */
   matches: Fixture[];
   league: number;
-  messages: number;
   keys: KeyDate[];
 }
 
@@ -76,7 +75,7 @@ function windowsAround(year: number) {
 
 /**
  * The season as a calendar: a month at a time (LT / RT), your matches with their results, the
- * transfer windows, the dates the career acts on its own, and what reached your inbox. A day opens
+ * transfer windows, and the dates the career acts on its own. A day opens
  * on the right; a match opens on Fixtures.
  */
 @Component({
@@ -129,7 +128,6 @@ function windowsAround(year: number) {
                 </span>
               }
               @if (!c.matches.length && !c.keys.length && c.league) { <span class="league">League matches · {{ c.league }}</span> }
-              @if (c.messages) { <span class="msgs">● {{ c.messages }} message{{ c.messages === 1 ? '' : 's' }}</span> }
             </button>
           }
         </div>
@@ -170,13 +168,6 @@ function windowsAround(year: number) {
               </div>
             }
 
-            @for (msg of d.messages; track msg.id) {
-              <div class="box event" [style.--rule]="'var(--purple)'">
-                <span class="rule"></span>
-                <div class="body"><div class="kind">Inbox · {{ msg.kind }}</div><div class="title">{{ msg.subject }}</div><div class="sub">{{ msg.body }}</div></div>
-              </div>
-            }
-
             @if (d.others.length) {
               <div class="box others">
                 <div class="kind">Around the league</div>
@@ -188,7 +179,7 @@ function windowsAround(year: number) {
               </div>
             }
 
-            @if (!d.cell.matches.length && !d.cell.keys.length && !d.messages.length && !d.others.length) {
+            @if (!d.cell.matches.length && !d.cell.keys.length && !d.others.length) {
               <div class="box quiet">Nothing scheduled. The squad follows the week's training plan.</div>
             }
 
@@ -264,7 +255,6 @@ function windowsAround(year: number) {
     .day-top { display: flex; align-items: center; gap: 6px; width: 100%; }
     .num { font: 700 15px var(--heading); font-variant-numeric: tabular-nums; color: var(--muted); }
     .today-chip { font: 700 9px var(--body-font); letter-spacing: .08em; padding: 1px 5px; border-radius: 4px; background: var(--info); color: #0b1220; }
-    .msgs { font-size: 11px; color: var(--purple); }
     .ev { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
       font: 600 12px var(--body-font); background: rgba(255, 255, 255, .05); color: var(--text); white-space: nowrap; overflow: hidden;
       border-left: 3px solid var(--comp, #5aa9ff); flex: none; }
@@ -406,7 +396,6 @@ export class CalendarPage extends CareerPage {
 
   protected readonly mine = signal<Fixture[]>([]);
   protected readonly all = signal<Fixture[]>([]);
-  protected readonly messages = signal<Message[]>([]);
   /** The cup rounds you are in that haven't been drawn yet, so the day is still worth marking. */
   protected readonly cups = signal<CupDate[]>([]);
   /** The first of the month shown. */
@@ -534,8 +523,6 @@ export class CalendarPage extends CareerPage {
     for (const f of this.mine()) byDate.set(f.date, [...(byDate.get(f.date) ?? []), f]);
     const league = new Map<string, number>();
     for (const f of this.all()) if (!f.yours) league.set(f.date, (league.get(f.date) ?? 0) + 1);
-    const inbox = new Map<string, number>();
-    for (const m of this.messages()) inbox.set(m.date, (inbox.get(m.date) ?? 0) + 1);
     // a cup round you are in but haven't been drawn for is still a day to keep free
     const pencilled = new Map<string, KeyDate[]>();
     for (const c of this.cups())
@@ -553,7 +540,6 @@ export class CalendarPage extends CareerPage {
         iso: key, day: d.getDate(), inMonth: d.getMonth() === first.getMonth(), today: key === today, past: key < today,
         pending: !!heading && key > today && key < heading, target: key === heading,
         window: inWindow(d), matches, league: league.get(key) ?? 0,
-        messages: inbox.get(key) ?? 0,
         keys: [...keyDates(d, calendarYear), ...(pencilled.get(key) ?? [])],
       };
     });
@@ -577,7 +563,6 @@ export class CalendarPage extends CareerPage {
       weekday: d.toLocaleDateString('en-GB', { weekday: 'long' }),
       label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }),
       others: this.all().filter(f => f.date === cell.iso && !f.yours),
-      messages: this.messages().filter(m => m.date === cell.iso),
     };
   });
 
@@ -612,7 +597,7 @@ export class CalendarPage extends CareerPage {
 
   /**
    * While time moves on, each day done reloads your own matches — a short list — so a result shows
-   * on its day as soon as it is played. The rest of the page (the league's matches, the inbox) is
+   * on its day as soon as it is played. The rest of the page (the league's matches, the cup rounds) is
    * loaded once the run stops, as before: loading it every day cost more than the football.
    */
   private readonly daily = effect(() => {
@@ -645,13 +630,12 @@ export class CalendarPage extends CareerPage {
   protected async load() {
     // the league going on around you and the cup rounds to pencil in are the club's; a country has neither
     const club = this.clubTeam() != null;
-    const [mine, all, messages, cups] = await Promise.all([
-      this.mineNow(), club ? this.api.fixtures({ all: true }) : Promise.resolve([]), this.api.inbox(),
+    const [mine, all, cups] = await Promise.all([
+      this.mineNow(), club ? this.api.fixtures({ all: true }) : Promise.resolve([]),
       club ? this.api.cupDates() : Promise.resolve([]),
     ]);
     this.mine.set(mine);
     this.all.set(all);
-    this.messages.set(messages);
     this.cups.set(cups);
     if (!this.opened) {
       this.opened = true;

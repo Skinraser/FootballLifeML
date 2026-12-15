@@ -105,7 +105,12 @@ export interface Tag { label: string; tone: string }
 export interface ManagerSeason {
   season: string; clubId: number; club: string; league: string | null; finished: number | null; honours: string | null;
   verdict: string; tone: string; beforeCareer: boolean;
+  /** The cups and continental campaigns his club played that season: won, or the round it went out in. */
+  runs: Run[] | null;
 }
+
+/** One cup or continental campaign: what it came to ("Won", "Round of 16"). */
+export interface Run { competition: string; reached: string; won: boolean; kind: 'cup' | 'continental' }
 
 export interface AsPlayer {
   playerId: number; position: string; bestLevel: number; retiredAge: number | null; retiredOn: string | null;
@@ -141,6 +146,8 @@ export interface MatchView {
   /** Null for your own club: that dugout is yours. */
   homeManager: Dugout | null;
   awayManager: Dugout | null;
+  /** What the match meant beyond its score, for your side (docs/history.md); none for anybody else's. */
+  notes?: HistoryNote[] | null;
 }
 
 /** Each instruction is an index into its list of choices (INSTRUCTION_CHOICES). */
@@ -353,7 +360,10 @@ export type MessageCard =
       stats: { possession: number[]; shots: number[]; onTarget: number[]; xg: number[]; corners: number[] } | null;
       best: { id: number; name: string; pos: string; rating: number; goals: number; assists: number } | null;
       confidence: number; confidenceWas: number; mood: string;
+      /** What it meant beyond the score (docs/history.md); older saves have none. */
+      history?: { kind: string; text: string; good: boolean }[];
     }
+  | { card: 'history'; fixtureId: number; club: CardClub; items: { kind: string; text: string; good: boolean; playerId: number | null }[] }
   | { card: 'confidence'; confidence: number; confidenceWas: number; mood: string; warningBelow: number }
   | { card: 'medical'; players: { player: CardPlayer | null; what: string | null; days: number; until: string | null; banned: number; fit?: boolean }[] }
   | { card: 'finance'; month: string; balance: number; taken: number; spent: number; wages: number; wageBudget: number; transferBudget: number }
@@ -417,6 +427,8 @@ export type MessageCard =
       objectives: { name: string; text: string; outcome: string | null; result: string | null }[];
       /** What you said about where you would finish, judged with the season (older saves have none). */
       pledges?: { to: 'fans' | 'board'; detail: string; kept: boolean; reactions: string[] }[];
+      /** What the season review is opened with (older saves have neither). */
+      season?: number; clubId?: number;
     }
   | {
       card: 'movement';
@@ -593,20 +605,6 @@ export interface TakerChoice {
   auto: number | null;
   /** For the armband: who takes it when the captain comes off. */
   next: string | null;
-  position: string;
-  age: number;
-  level: number;
-  clubId: number | null;
-  club: string | null;
-  nation: string | null;
-  value: number;
-  shortlisted: boolean;
-  /** How his level reads: "68" for a man you know, "61–75" for one you do not (docs/scouting.md). */
-  levelRead: string;
-  /** 0–100, how well you know him. */
-  known: number;
-  /** And that in the words a scout would use. */
-  word: string;
 }
 
 export interface TransferTarget {
@@ -1595,6 +1593,9 @@ export interface JobsView {
   biggest: number;
   /** Applications turned down by clubs that will not read you again yet. */
   refused: JobOffer[] | null;
+  /** Whether clubs, and countries, may come to you with their jobs: off, only those you told you would listen do. */
+  lookingForClub: boolean;
+  lookingForNation: boolean;
 }
 
 export interface HomeView {
@@ -2392,4 +2393,74 @@ export interface FriendliesView {
   home: number;
   away: number;
   asked: number;
+}
+
+// ---- history (docs/history.md) ----
+
+/** One thing a match meant beyond its score: a run, a debut, a first goal, a record. */
+export interface HistoryNote {
+  /** run, ended, scoring, debut, start, goal, record */
+  kind: string;
+  text: string;
+  /** Good news for your side. */
+  good: boolean;
+  /** Big enough to have gone out as news. */
+  news: boolean;
+  playerId: number | null;
+}
+
+/** One of a club's records since the career began. */
+export interface ClubRecord {
+  /** win, defeat, unbeaten, winning, crowd, scorer, apps, season */
+  key: string;
+  title: string;
+  value: string;
+  holder: string | null;
+  date: string | null;
+  playerId: number | null;
+  fixtureId: number | null;
+  /** A run still going. */
+  live: boolean;
+}
+
+export interface ClubRecords {
+  clubId: number;
+  club: string;
+  /** The day the career's world began, which every record is counted from. */
+  since: string;
+  matches: number;
+  records: ClubRecord[];
+}
+
+export interface ReviewPlayer { award: string; playerId: number; name: string; value: string; detail: string | null }
+export interface ReviewMatch { fixtureId: number; date: string; opponent: string; for: number; against: number; home: boolean }
+
+/** A season of yours, looked back on. */
+export interface SeasonReview {
+  season: number;
+  label: string;
+  clubId: number;
+  club: string;
+  league: string;
+  position: number;
+  teams: number;
+  points: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  /** What the board was told when the league ended. */
+  verdict: string | null;
+  move: string | null;
+  finished: boolean;
+  competitions: { competition: string; result: string; won: boolean }[];
+  players: ReviewPlayer[];
+  debuts: { playerId: number; name: string; age: number; apps: number; goals: number }[];
+  runs: string[];
+  bestWin: ReviewMatch | null;
+  worstDefeat: ReviewMatch | null;
+  averageCrowd: number | null;
+  highestCrowd: number | null;
+  records: ClubRecord[];
 }

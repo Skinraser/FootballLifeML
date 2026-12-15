@@ -62,6 +62,18 @@ function ordinal(n: number) {
           <button class="ghost back" (click)="back()">Back to the fixtures</button>
         </section>
 
+        <!-- what it meant beyond the score: runs, firsts, records (docs/history.md) -->
+        @if (m.notes?.length) {
+          <section class="panel meant">
+            <div class="head-row"><span class="k gold">What it meant</span><span class="muted">Since the career began · gold made the news</span></div>
+            <div class="notes">
+              @for (n of m.notes; track $index) {
+                <span class="note" [class.bad]="!n.good" [class.news]="n.news"><i></i><b>{{ noteKind(n.kind) }}</b>{{ n.text }}</span>
+              }
+            </div>
+          </section>
+        }
+
         <!-- the ninety minutes, as they went -->
         <section class="panel strip">
           <div class="head-row"><span class="k">The ninety minutes</span>
@@ -178,6 +190,16 @@ function ordinal(n: number) {
     .result.L { background: rgba(255, 107, 122, .15); color: #FF8C97; }
     .board .back { position: absolute; right: 18px; top: 16px; }
 
+    .meant { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px 18px; border-color: var(--accent-line); }
+    .notes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 13px;
+      background: rgba(255, 255, 255, .04); border: 1px solid var(--line); color: var(--text-2); }
+    .note i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--good); }
+    .note.bad i { background: var(--loss); }
+    .note b { font: 700 10px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .note.news { background: var(--accent-soft); border-color: var(--accent-line); }
+    .note.news b { color: var(--accent); }
+
     .strip { flex: none; gap: 10px; }
     .legend { display: flex; gap: 16px; margin-left: auto; font-size: 11px; color: var(--muted); }
     .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
@@ -287,6 +309,11 @@ export class MatchReportPage extends CareerPage {
   @HostListener('document:keydown.escape')
   protected onEscape() {
     this.back();
+  }
+
+  /** What a note is, as its tag says it. */
+  protected noteKind(kind: string): string {
+    return ({ run: 'Run', ended: 'Ended', scoring: 'Scoring', debut: 'Debut', start: 'First start', goal: 'First goal', record: 'Record' } as Record<string, string>)[kind] ?? kind;
   }
 
   /** The line under the clubs' names: who scored, and when. */

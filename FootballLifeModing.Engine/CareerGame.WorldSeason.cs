@@ -467,32 +467,13 @@ public sealed partial class CareerGame
         });
     }
 
-    /// <summary>Every club meets every other <paramref name="meetings"/> times, on the dates given.</summary>
+    /// <summary>
+    /// Every club meets every other <paramref name="meetings"/> times, on the dates given; each pass
+    /// through the clubs drawn in its own order (FixtureGenerator.Rounds).
+    /// </summary>
     static IEnumerable<PlannedFixture> RoundRobin(IReadOnlyList<long> clubs, int meetings, Random rng, IReadOnlyList<DateOnly> dates)
     {
-        var teams = clubs.OrderBy(_ => rng.Next()).Select(c => (long?)c).ToList();
-        if (teams.Count % 2 == 1) teams.Add(null);
-        var n = teams.Count;
-        var single = new List<List<(long Home, long Away)>>();
-        for (var round = 0; round < n - 1; round++)
-        {
-            var pairs = new List<(long Home, long Away)>();
-            for (var i = 0; i < n / 2; i++)
-            {
-                var a = teams[i];
-                var b = teams[n - 1 - i];
-                if (a == null || b == null) continue;
-                pairs.Add(round % 2 == 0 ^ i == 0 ? (a.Value, b.Value) : (b.Value, a.Value));
-            }
-            single.Add(pairs);
-            var last = teams[n - 1];
-            teams.RemoveAt(n - 1);
-            teams.Insert(1, last);
-        }
-        // the second meeting turns the first one round, the third repeats the first, and so on
-        var all = Enumerable.Range(0, meetings)
-            .SelectMany(m => single.Select(r => m % 2 == 1 ? r.Select(p => (Home: p.Away, Away: p.Home)).ToList() : r))
-            .ToList();
+        var all = FixtureGenerator.Rounds(clubs, meetings, rng);
         for (var i = 0; i < all.Count && i < dates.Count; i++)
             foreach (var p in all[i])
                 yield return new PlannedFixture(i + 1, dates[i], p.Home, p.Away);

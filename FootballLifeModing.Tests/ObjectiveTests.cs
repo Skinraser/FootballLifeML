@@ -153,6 +153,39 @@ public class ObjectiveTests
     }
 
     [Fact]
+    public void A_cup_run_is_judged_the_day_it_ends_not_at_the_write_up()
+    {
+        var (tmp, db, structures, _, clubs) = WorldSeasonTests.World(WorldSeasonTests.Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        var mine = clubs[^1];
+        game.Start("Manager", mine, seed: 8);
+        var cup = game.Objectives().Single(o => o.Kind == CareerGame.ObjectiveKinds.Cup);
+        var day = DateOnly.Parse($"{WorldSeasonTests.Season}-09-20");
+
+        // through the first round, as it was drawn: the run is still going and nothing is judged
+        Assert.Equal(1, db.Connection.Execute("""
+            UPDATE career_cup_tie SET home_goals = 2, away_goals = 0, winner_club_id = @club
+            WHERE season = @season AND cup = 'test-cup' AND round_no = 0 AND (home_club_id = @club OR away_club_id = @club)
+            """, new { season = WorldSeasonTests.Season, club = mine }));
+        game.JudgeLateObjectives(day);
+        Assert.Null(game.Objectives().Single(o => o.Id == cup.Id).Outcome);
+
+        // out in the second: judged that day, with the board's word on it, long before the season ends
+        db.Connection.Execute("""
+            INSERT INTO career_cup_tie (season, cup, round, round_no, slot, date, home_club_id, away_club_id,
+                                        home_goals, away_goals, winner_club_id)
+            VALUES (@season, 'test-cup', 'second', 1, 0, @date, @club, @other, 0, 1, @other)
+            """, new { season = WorldSeasonTests.Season, date = $"{WorldSeasonTests.Season}-09-20", club = mine, other = clubs[1] });
+        game.JudgeLateObjectives(day);
+        var judged = game.Objectives().Single(o => o.Id == cup.Id);
+        Assert.Equal(CareerGame.ObjectiveOutcomes.Missed, judged.Outcome);
+        Assert.Equal(1, judged.Result);
+        Assert.Contains(game.Inbox(), m => m.Kind == "board" && m.Subject.Contains(cup.Name, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void The_season_is_judged_against_what_was_asked_not_against_the_squad_as_it_ends()
     {
         var (tmp, db, structures, top) = SharedPhaseTests.World();

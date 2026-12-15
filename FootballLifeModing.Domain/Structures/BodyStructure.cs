@@ -457,6 +457,14 @@ public sealed class StageDef
     public List<Flow> Out { get; set; } = [];
     /// <summary>Match dates of this edition (each leg or matchday), as yyyy-MM-dd.</summary>
     public List<string> Dates { get; set; } = [];
+    /// <summary>
+    /// The day an edition's opening stage is drawn, as yyyy-MM-dd, moved with the edition as its
+    /// dates are. Null: a set lead before its first match day — three months for national teams,
+    /// two weeks for clubs (CareerGame.Continental, DrawOpeningStagesAhead). Ignored for a stage
+    /// that is not among the first to be played.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? DrawDate { get; set; }
     public string? Venue { get; set; }
     public List<string> Notes { get; set; } = [];
     public List<string> Verify { get; set; } = [];

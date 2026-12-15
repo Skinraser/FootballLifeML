@@ -311,6 +311,10 @@ static class CareerEndpoints
         g.MapGet("/manager", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Manager(); }));
         g.MapGet("/manager/trophies", (World w) => Get(w, c => c.Trophies()));
         g.MapGet("/manager/trophies/season", (World w, string reference, long club) => Get(w, c => c.SeasonDetail(reference, club)));
+        // a season of yours looked back on, and a club's records since the career began (docs/history.md)
+        g.MapGet("/season/review", (World w, int season, long? club) =>
+            Get(w, c => c.SeasonReview(season, club) ?? throw new KeyNotFoundException($"no season {season} of yours there")));
+        g.MapGet("/club/records", (World w, long? club) => Get(w, c => c.ClubRecords(club)));
 
         // the manager market: the jobs open around the world, the ones you are talking to clubs
         // about, and leaving the one you have
@@ -332,6 +336,8 @@ static class CareerEndpoints
         g.MapPost("/manager/pitch/{clubId:long}", (World w, long clubId) => Run(w, c => new { message = c.OfferYourself(clubId) }));
         g.MapPost("/manager/watching/{clubId:long}", (World w, long clubId, bool? interested) =>
             Run(w, c => new { message = c.LetKnow(clubId, interested ?? true) }));
+        // whether clubs, or countries, may come to you with their jobs
+        g.MapPost("/jobs/looking", (World w, string job, bool on) => Run(w, c => c.SetLooking(job, on)));
         g.MapPost("/jobs/resign", (World w, string? job) => Run(w, c => new { message = c.Resign(job ?? "club") }));
 
         // the country you manage, if you manage one: where it stands, its squad and its matches

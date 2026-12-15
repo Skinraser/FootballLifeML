@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
+  ClubRecords, SeasonReview,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
   Award,
@@ -389,6 +390,9 @@ export class CareerApi {
   trophies = () => this.get<TrophiesView>('/manager/trophies');
   /** One season of one competition under you: its matches, record and scorers. */
   seasonDetail = (reference: string, club: number) => this.get<SeasonDetailView>('/manager/trophies/season', { reference, club });
+  /** A season of yours looked back on, and a club's records since the career began (docs/history.md). */
+  seasonReview = (season: number, club?: number) => this.get<SeasonReview>('/season/review', club ? { season, club } : { season });
+  clubRecords = (club?: number) => this.get<ClubRecords>('/club/records', club ? { club } : {});
 
   /** The clubs keeping an eye on you, and letting one know you would be interested. */
   watching = () => this.get<WatchingClub[]>('/manager/watching');
@@ -408,6 +412,7 @@ export class CareerApi {
   acceptJob = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/accept`, {});
   declineJob = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/decline`, {});
   withdrawApplication = (id: number) => this.post<{ message: string }>(`/jobs/offers/${id}/withdraw`, {});
+  setLooking = (job: 'club' | 'nation', on: boolean) => this.post<JobsView>(`/jobs/looking?job=${job}&on=${on}`, {});
   resign = (job: 'club' | 'nation' = 'club') => this.post<{ message: string }>(`/jobs/resign?job=${job}`, {});
 
   country = () => this.get<CountryView | null>('/country');

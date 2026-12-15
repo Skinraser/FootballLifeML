@@ -24,6 +24,7 @@ export function chipOf(m: Message): { lead: string; strong: string; tail?: strin
     case 'bid': return { lead: '', strong: money(d.fee), tail: `of ${money(d.value)} value` };
     case 'loan': return { lead: 'Pay', strong: `${d.wageShare}%`, tail: 'of his wages' };
     case 'match': return d.best ? { lead: 'Best player', strong: `${d.best.name} ${d.best.rating.toFixed(1)}` } : null;
+    case 'history': return d.items[0] ? { lead: '', strong: d.items[0].text.length > 40 ? d.items[0].text.slice(0, 38) + '…' : d.items[0].text } : null;
     case 'confidence': return { lead: 'Confidence', strong: `${d.confidence}`, tail: d.mood };
     case 'medical': {
       const ban = d.players.find(p => p.banned > 0);
@@ -143,6 +144,9 @@ const SHAPES: Record<string, [string, string]> = {
             </div>
           }
         </div>
+      }
+      @if (x.history?.length) {
+        <div class="history">@for (n of x.history; track $index) { <span [class.bad]="!n.good"><i></i>{{ n.text }}</span> }</div>
       }
       <div class="mc-tiles two">
         @if (x.best; as p) {
@@ -351,6 +355,10 @@ const SHAPES: Record<string, [string, string]> = {
 
     @if (more()) { <fl-more-cards [message]="m" (answered)="answered.emit()" /> }
 
+    @if (history(); as x) {
+      <div class="history big">@for (n of x.items; track $index) { <span [class.bad]="!n.good"><i></i>{{ n.text }}</span> }</div>
+    }
+
     @if (showText()) { <p class="text">{{ m.body }}</p> }
 
     @if (actions(); as a) {
@@ -430,6 +438,9 @@ export class MessageCardView {
     if (d.card === 'dressing') return d.stage === 'unhappy' || d.stage === 'asked';
     return ['bid', 'loan', 'suitor', 'confidence', 'sponsor', 'season', 'reputation'].includes(k);
   });
+
+  /** A night worth remembering: runs, debuts, records (docs/history.md). */
+  protected readonly history = this.pick('history');
 
   /** The kinds drawn by the second card component (more-cards.ts). */
   protected readonly more = computed(() => MORE_CARDS.includes(this.data()?.card ?? ''));

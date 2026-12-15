@@ -1000,6 +1000,12 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS career_watch (club_id INTEGER PRIMARY KEY, since TEXT NOT NULL,
                                                      need TEXT, interest INTEGER NOT NULL DEFAULT 0)
             """;
+        // whether you want clubs and countries to come to you with their jobs: one row, absent until
+        // you first change it, which reads as looking for both
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_looking (id INTEGER PRIMARY KEY CHECK (id = 1),
+                                                       club INTEGER NOT NULL DEFAULT 1, nation INTEGER NOT NULL DEFAULT 1)
+            """;
         // the questions of an application's interview, each with its answers as JSON
         // ([{"Text": "...", "Kind": "plan"}]) and the one you gave
         yield return """
@@ -1091,6 +1097,15 @@ static class SchemaSql
                                                              offer_id INTEGER, season INTEGER, kind TEXT NOT NULL,
                                                              amount INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL,
                                                              set_on TEXT NOT NULL, closed_on TEXT, text TEXT NOT NULL, note TEXT)
+            """;
+        // what a match of yours meant beyond its score (Engine.CareerGame.History, docs/history.md):
+        // a run reached or ended, a debut, a first goal, a record broken. Written the evening it is
+        // played, because the totals it is read from move on with every match after it.
+        yield return """
+            CREATE TABLE IF NOT EXISTS match_note (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                   club_id INTEGER NOT NULL, n INTEGER NOT NULL, kind TEXT NOT NULL,
+                                                   text TEXT NOT NULL, good INTEGER NOT NULL, news INTEGER NOT NULL DEFAULT 0,
+                                                   player_id INTEGER, PRIMARY KEY (fixture_id, club_id, n))
             """;
     }
 

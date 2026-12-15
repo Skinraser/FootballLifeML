@@ -79,9 +79,8 @@ Two queries a day, both bounded by the matches actually played that day:
 
 ## What is not modelled
 
-Runs — unbeaten, winless, a club that has not scored since October — which need history rather
-than a day. Titles won, clubs relegated and cups lifted, which the career knows about and does not
-report. Record transfers. A manager sacked at a big club, though the manager market has it. A
-teenager scoring on debut, which would need an age and a first appearance rather than a goal
-count. And nothing is ever followed up: a shock on Saturday has no consequence anybody mentions
+Runs and a teenager scoring on his debut are now in the round-up ([history.md](history.md),
+2026-12-15). Still not: titles won, clubs relegated and cups lifted, which the career knows about
+and does not report. Record transfers. A manager sacked at a big club, though the manager market
+has it. And nothing is ever followed up: a shock on Saturday has no consequence anybody mentions
 again.

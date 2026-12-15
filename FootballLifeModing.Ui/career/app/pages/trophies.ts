@@ -1,12 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
-import { HonourEntry, HonourRow, TrophiesView, TrophyView } from '../core/models';
+import { ClubRecords, HonourEntry, HonourRow, TrophiesView, TrophyView } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { padFocus, sectionStep } from '../shared/pad-list';
 import { PageHead } from '../shared/page-head';
 import { openCareerDialog } from '../shared/dialogs';
 import { SeasonDetailData, SeasonDetailDialog } from '../shared/season-detail-dialog';
+import { ReviewSeason, SeasonReviewData, SeasonReviewDialog } from '../shared/season-review-dialog';
 
 /** The four kinds of competition, as the screen heads them, in the order it shows them. */
 const KINDS: { kind: HonourRow['kind']; title: string; colour: string }[] = [
@@ -77,6 +78,31 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
             <div class="total"><b>{{ finals() }}</b><small>Runners-up</small></div>
             <div class="total"><b>{{ years().length }}</b><small>Seasons</small></div>
           </div>
+
+          <!-- the club's records since the career began (docs/history.md); ◀ ▶ the clubs you have managed -->
+          @if (records(); as rc) {
+            <section class="panel recs" tabindex="0" data-read (keydown)="recordsKey($event)">
+              <div class="rec-head">
+                <span class="label strong">Club records</span>
+                <span class="faint">{{ rc.club }} · since the career began, {{ since(rc.since) }} · {{ rc.matches }} matches</span>
+                @if (clubs().length > 1) {
+                  <span class="club-tabs">@for (c of clubs(); track c.id) {
+                    <button type="button" tabindex="-1" [class.on]="c.id === rc.clubId" (click)="showRecords(c.id)"><fl-crest kind="clubs" [id]="c.id" [name]="c.name" style="--crest-size: 14px" />{{ c.name }}</button>
+                  }</span>
+                }
+              </div>
+              <div class="rec-grid">
+                @for (r of rc.records; track r.key) {
+                  <div class="rec" [class.live]="r.live" [class.bad]="r.key === 'defeat'">
+                    <small>{{ r.title }}</small>
+                    <b>{{ recordFigure(r.key, r.value) }}</b>
+                    <span>{{ recordLine(r) }}</span>
+                    @if (r.live) { <em>Still going</em> }
+                  </div>
+                } @empty { <p class="muted">Nothing played yet to set a record.</p> }
+              </div>
+            </section>
+          }
 
           <!-- the cabinet, confederation by confederation and country by country: what you have won,
                and, with the tick, every trophy there is still to win -->
@@ -192,6 +218,22 @@ const yearOf = (season: string) => parseInt(season.slice(0, 4), 10);
     .total small { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); }
     .total.all { --c: var(--accent); background: linear-gradient(180deg, rgba(245, 184, 61, .12), transparent), var(--panel); }
 
+    .recs .rec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .recs .label.strong { color: var(--text); }
+    .recs .faint { font-size: 12px; color: var(--faint); }
+    .club-tabs { margin-left: auto; display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+    .club-tabs button { display: flex; align-items: center; gap: 6px; font: 600 11px var(--body-font); padding: 6px 12px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--muted); cursor: pointer; }
+    .club-tabs button.on { background: rgba(255, 255, 255, .1); color: var(--text); }
+    .rec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .rec { display: flex; flex-direction: column; gap: 4px; min-height: 88px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .rec small { font: 600 10px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .rec b { font: 700 26px/1.05 var(--heading); }
+    .rec span { font-size: 12px; color: var(--muted); }
+    .rec.live { border-color: var(--accent-line); background: var(--accent-soft); }
+    .rec.live em { font: 700 10px var(--body-font); font-style: normal; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
+    .rec.bad b { color: #FF8C97; }
     .cab-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .tick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
     .tick input { accent-color: var(--accent); width: 16px; height: 16px; }
@@ -312,11 +354,85 @@ export class TrophiesPage extends CareerPage {
       || b.latest - a.latest || a.area.localeCompare(b.area));
   });
 
+  /** ?review=<season>&club=<id>: the season-end card's Season review, opened over the cabinet. */
+  readonly review = input<string | undefined>();
+  readonly club = input<string | undefined>();
+
+  /** The clubs you have managed, newest first, for the records panel. */
+  protected readonly clubs = computed(() => {
+    const seen = new Map<number, { id: number; name: string; since: string }>();
+    for (const e of this.rows().flatMap(r => r.seasons))
+      if (!seen.has(e.clubId) || seen.get(e.clubId)!.since < e.since) seen.set(e.clubId, { id: e.clubId, name: e.club, since: e.since });
+    return [...seen.values()].sort((a, b) => b.since.localeCompare(a.since));
+  });
+  protected readonly records = signal<ClubRecords | null>(null);
+
+  protected showRecords(club?: number) {
+    void this.api.clubRecords(club).then(r => this.records.set(r)).catch(() => undefined);
+  }
+
+  /** ◀ ▶ on the records panel: the other clubs you have managed. */
+  protected recordsKey(e: KeyboardEvent) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const list = this.clubs();
+    const at = list.findIndex(c => c.id === this.records()?.clubId);
+    const next = list[at + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (!next) return;
+    e.preventDefault();
+    e.stopPropagation();
+    this.showRecords(next.id);
+  }
+
+  protected since(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  /** The big figure of a record: "5–0", "14", "21,480". */
+  protected recordFigure(key: string, value: string) {
+    return key === 'win' || key === 'defeat' ? value.split(' ')[0] : value.replace(/ (matches|goals)$/, '');
+  }
+
+  /** The line under it: who, against whom, when. */
+  protected recordLine(r: ClubRecords['records'][number]) {
+    const when = r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? this.since(r.date) : r.date;
+    switch (r.key) {
+      case 'win': case 'defeat': return [r.value.split(' ').slice(1).join(' '), when].filter(Boolean).join(' · ');
+      case 'unbeaten': case 'winning': return ['matches', r.live ? null : when].filter(Boolean).join(' · ');
+      case 'crowd': return [r.holder, when].filter(Boolean).join(' · ');
+      case 'scorer': return `goals · ${r.holder}`;
+      case 'season': return [r.holder, r.date].filter(Boolean).join(' · ');
+      default: return r.holder ?? '';
+    }
+  }
+
+  /** Every league season of yours, newest first: what the season review walks with LT RT. */
+  protected reviewSeasons(): ReviewSeason[] {
+    return this.rows().filter(r => r.kind === 'league').flatMap(r => r.seasons)
+      .map(e => ({ season: Number(e.ref.split(':')[2]), clubId: e.clubId, since: e.since }))
+      .filter(x => !isNaN(x.season))
+      .sort((a, b) => b.season - a.season || b.since.localeCompare(a.since))
+      .map(({ season, clubId }) => ({ season, clubId }));
+  }
+
+  /** The season review of one season, over the cabinet. */
+  protected openReview(season: number, club: number) {
+    const seasons = this.reviewSeasons();
+    let index = seasons.findIndex(s => s.season === season && s.clubId === club);
+    if (index < 0) { seasons.unshift({ season, clubId: club }); index = 0; }
+    openCareerDialog<SeasonReviewDialog, SeasonReviewData, void>(this.dialog, SeasonReviewDialog, { seasons, index },
+      { width: 'min(1240px, 94vw)', maxWidth: '94vw', maxHeight: '92vh', panelClass: ['career-dialog', 'stop-card'] });
+  }
+
   /** Opens a season of a competition: its matches, record, players and table. */
   protected open(row: HonourRow, entry: HonourEntry) {
-    openCareerDialog<SeasonDetailDialog, SeasonDetailData, void>(this.dialog, SeasonDetailDialog,
+    const ref = openCareerDialog<SeasonDetailDialog, SeasonDetailData, HonourEntry | undefined>(this.dialog, SeasonDetailDialog,
       { row, index: Math.max(0, row.seasons.indexOf(entry)) },
       { width: 'min(1120px, 94vw)', maxWidth: '94vw', maxHeight: '90vh', panelClass: ['career-dialog', 'stop-card'] });
+    // a league season's Season review button closes the detail with the season it was on
+    ref.afterClosed().subscribe(e => {
+      const season = e ? Number(e.ref.split(':')[2]) : NaN;
+      if (e && !isNaN(season)) this.openReview(season, e.clubId);
+    });
   }
   protected readonly rows = computed(() => this.t()?.competitions ?? []);
 
@@ -454,6 +570,9 @@ export class TrophiesPage extends CareerPage {
 
   protected async load() {
     this.t.set(await this.api.trophies());
+    this.showRecords(this.records()?.clubId);
     padFocus(['.grid-panel button.c', '.trophies [data-read]']);
+    const season = Number(this.review()), club = Number(this.club());
+    if (season && club) this.openReview(season, club);
   }
 }

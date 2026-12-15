@@ -119,16 +119,25 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
             }
 
             @case (1) {
-              <!-- the path: every job, newest first -->
+              <!-- the path: every job, newest first, with what it won on its row -->
               <section class="mid">
                 <div class="hdr"><span class="k">Every job, newest first</span></div>
                 <div class="asks" data-pad-list [attr.data-tab]="tab()">
                   @for (p of path(); track p.key) {
-                    <button type="button" class="ob" data-pad-row [class.nt]="p.spell.kind === 'nation'" [class.on]="$index === pathAt()"
+                    <button type="button" class="ob job" data-pad-row [class.nt]="p.spell.kind === 'nation'" [class.on]="$index === pathAt()"
                             (focus)="pathFocus.set($index)" (click)="pathFocus.set($index)" (keydown)="rowKey($event, p.spell.clubId)">
                       <span class="pri" [style.background]="p.colour"></span>
-                      <div><b>{{ p.spell.club }}</b><small>{{ p.span }} · {{ p.league }}</small></div>
-                      <span class="st"><b>{{ p.games }} <small class="unit">games</small></b><span class="pill">{{ p.win }}% won · best {{ p.best }}</span></span>
+                      <div>
+                        <b>{{ p.spell.club }}</b>
+                        <small>{{ p.years }} · {{ p.seasons.length }} {{ p.seasons.length === 1 ? 'season' : 'seasons' }} · {{ p.league }}</small>
+                        <span class="hon">
+                          @for (h of p.honours; track $index) { <span class="hchip" [class]="'hchip ' + h.kind">{{ h.text }}</span> }
+                          @if (!p.honours.length) { <span class="hchip none">No trophies</span> }
+                        </span>
+                      </div>
+                      <span class="st"><b>{{ p.games }} <small class="unit">games</small></b>
+                        <small class="sub">{{ p.win }}% won · best {{ p.best }}</small>
+                        <span class="pill" [class]="'pill ' + p.endTone">{{ p.ending }}</span></span>
                     </button>
                   } @empty {
                     <p class="quiet">Your first job is the one you are in.</p>
@@ -137,49 +146,55 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                 @if (strip(); as st) {
                   <span class="spacer"></span>
                   <section class="pn line-card">
-                    <span class="k">The career on one line</span>
-                    <div class="strip">
+                    <div class="hdr"><span class="k">Your career, year by year</span><span class="spacer"></span>
+                      <span class="legend"><i class="lg-bar"></i>a job <i class="lg-cup"></i>a trophy won</span></div>
+                    <div class="tl" [style.height.px]="st.lanes * 34 + 6">
+                      @for (y of st.ticks; track y.year) { <span class="tick" [style.left.%]="y.left"></span> }
                       @for (b of st.bars; track $index) {
-                        <span [style.left.%]="b.left" [style.width.%]="b.width" [style.top.px]="b.lane * 16" [style.background]="b.colour"
-                              [class.lane]="st.lanes > 1" [title]="b.name">{{ b.name }}</span>
+                        <span class="bar" [class.on]="b.index === pathAt()" [style.left.%]="b.left" [style.width.%]="b.width"
+                              [style.top.px]="b.lane * 34" [style.background]="b.colour" [title]="b.name + ' · ' + b.years">
+                          <b>{{ b.name }}</b><small>{{ b.years }}</small></span>
+                      }
+                      @for (c of st.cups; track $index) {
+                        <span class="cup" [style.left.%]="c.left" [style.top.px]="c.lane * 34 - 5" [title]="c.text"></span>
                       }
                     </div>
-                    <div class="strip-key">@for (y of st.years; track y) { <span>{{ y }}</span> }</div>
+                    <div class="years">@for (y of st.ticks; track y.year) { <span [style.left.%]="y.left">{{ y.year }}</span> }</div>
                   </section>
                 }
               </section>
 
               <section class="pn detail">
                 @if (pathShown(); as p) {
-                  <div class="tag"><span class="pill" [class]="'pill ' + (p.spell.ended ? (p.spell.why.startsWith('sacked') ? 'bad' : '') : 'now')">{{ p.spell.ended ? cap(p.spell.why) : 'In the job' }}</span>
-                    <span class="k">{{ p.seasons.length }} {{ p.seasons.length === 1 ? 'season' : 'seasons' }}</span></div>
+                  <div class="tag"><span class="pill" [class]="'pill ' + p.endTone">{{ p.ending }}</span>
+                    <span class="k">{{ p.seasons.length }} {{ p.seasons.length === 1 ? 'season' : 'seasons' }} · {{ p.league }}</span></div>
                   <h4>{{ p.spell.club }}</h4>
-                  <p class="said">{{ longDay(p.spell.started) }} – {{ p.spell.ended ? longDay(p.spell.ended) : 'now' }} · {{ p.league }}</p>
+                  <p class="said">{{ longDay(p.spell.started) }} – {{ p.spell.ended ? longDay(p.spell.ended) : 'now' }}
+                    · {{ p.games }} games, {{ p.spell.record.won }} won, {{ p.spell.record.drawn }} drawn, {{ p.spell.record.lost }} lost ({{ p.win }}%)</p>
                   <div class="facts">
-                    <div><small>Games</small><b>{{ p.games }}</b></div>
-                    <div><small>Win %</small><b class="good">{{ p.win }}</b></div>
-                    <div><small>Best finish</small><b class="accent">{{ p.best }}</b></div>
+                    <div><small>Titles</small><b [class.accent]="p.titles > 0">{{ p.titles }}</b></div>
+                    <div><small>Cups won</small><b [class.accent]="p.cups > 0">{{ p.cups }}</b></div>
+                    <div><small>Best finish</small><b>{{ p.best }}</b></div>
                   </div>
-                  <div class="wdl">
-                    <span class="w" [style.width.%]="share(p.spell.record.won, p.games)"></span>
-                    <span class="d" [style.width.%]="share(p.spell.record.drawn, p.games)"></span>
-                    <span class="l" [style.width.%]="share(p.spell.record.lost, p.games)"></span>
+                  <span class="k">Season by season</span>
+                  <div class="seasons-list">
+                    @for (r of p.rows; track $index) {
+                      <div class="srow" [class.gold]="r.gold">
+                        <span class="sy">{{ r.season }}</span>
+                        <div class="sm">
+                          <div class="sl"><b>{{ r.place }}</b><span class="muted">{{ r.league }}{{ r.asked !== '—' ? ' · asked ' + r.asked : '' }}</span></div>
+                          @if (r.cups.length) {
+                            <div class="sc">@for (c of r.cups; track $index) {
+                              <span class="hchip" [class]="'hchip ' + (c.won ? 'cup' : 'ran')">{{ c.text }}</span>
+                            }</div>
+                          }
+                        </div>
+                        <span class="pill" [class]="'pill ' + r.tone">{{ r.verdict }}</span>
+                      </div>
+                    } @empty {
+                      <p class="quiet">No season here has been written up yet.</p>
+                    }
                   </div>
-                  <div class="wdl-key"><span>{{ p.spell.record.won }} won</span><span>{{ p.spell.record.drawn }} drawn</span><span>{{ p.spell.record.lost }} lost</span></div>
-                  @if (p.seasons.length) {
-                    <table class="mini">
-                      <thead><tr><th>Season</th><th>Asked</th><th>Finished</th><th class="r">The board read</th></tr></thead>
-                      <tbody>
-                        @for (r of p.seasons; track $index) {
-                          <tr><td class="n">{{ r.season }}</td><td>{{ cap(r.asked) }}</td><td class="n">{{ r.finished }}</td>
-                            <td class="r"><span class="pill" [class]="'pill ' + r.tone">{{ r.verdict }}</span></td></tr>
-                        }
-                      </tbody>
-                    </table>
-                  }
-                  @if (p.won.length) {
-                    <div class="box"><span class="rule good"></span><div><b>Won here</b><small>{{ p.won.join(' · ') }}</small></div></div>
-                  }
                   @if (p.spell.clubId > 0) { <p class="note">A opens {{ p.spell.club }}.</p> }
                 }
               </section>
@@ -359,12 +374,41 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
     .mini td { padding: 8px; border-top: 1px solid var(--line); }
     .mini td.n { font: 700 15px var(--heading); }
     .mini .r { text-align: right; }
-    .line-card { flex: none; gap: 10px; }
-    .strip { position: relative; height: 30px; flex: none; }
-    .strip span { position: absolute; height: 30px; box-sizing: border-box; border-radius: 6px; padding: 0 8px; display: flex; align-items: center;
-      font: 700 12px var(--body-font); color: #0b1220; white-space: nowrap; overflow: hidden; }
-    .strip span.lane { height: 14px; font-size: 10px; border-radius: 4px; }
-    .strip-key { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+    .line-card { flex: none; gap: 10px; overflow: visible; }
+    .legend { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--faint); }
+    .legend i { display: inline-block; margin-left: 8px; }
+    .lg-bar { width: 18px; height: 8px; border-radius: 3px; background: #5aa9ff; }
+    .lg-cup { width: 9px; height: 9px; transform: rotate(45deg); background: var(--accent); }
+    .tl { position: relative; flex: none; }
+    .tl .tick { position: absolute; top: -4px; bottom: -4px; width: 1px; background: rgba(255, 255, 255, .08); }
+    .tl .bar { position: absolute; height: 30px; box-sizing: border-box; border-radius: 7px; padding: 0 9px; display: flex; align-items: center;
+      gap: 6px; color: #0b1220; white-space: nowrap; overflow: hidden; opacity: .78; }
+    .tl .bar.on { opacity: 1; box-shadow: 0 0 0 2px var(--text); }
+    .tl .bar b { font: 700 12.5px var(--heading); overflow: hidden; text-overflow: ellipsis; }
+    .tl .bar small { font: 600 11px var(--body-font); opacity: .75; }
+    .tl .cup { position: absolute; width: 11px; height: 11px; margin-left: -6px; transform: rotate(45deg); background: var(--accent);
+      border: 2px solid #121a2c; z-index: 2; }
+    .years { position: relative; height: 14px; flex: none; }
+    .years span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--faint); }
+    .years span:first-child { transform: none; }
+    .ob.job { align-items: start; }
+    .ob.job .pri { height: 100%; min-height: 38px; }
+    .ob .st .sub { font-size: 12px; color: var(--muted); }
+    .hon { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .hchip { font: 600 11.5px var(--body-font); padding: 2px 8px; border-radius: 6px; white-space: nowrap; background: rgba(255, 255, 255, .06); color: var(--muted); }
+    .hchip.cup { background: rgba(245, 184, 61, .16); color: var(--accent); }
+    .hchip.up { background: rgba(61, 217, 193, .14); color: #6fe6d3; }
+    .hchip.ran { background: rgba(140, 196, 255, .1); color: #8cc4ff; }
+    .hchip.none { background: none; padding-left: 0; color: var(--faint); }
+    .seasons-list { display: flex; flex-direction: column; gap: 6px; }
+    .srow { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 9px 12px;
+      border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid var(--line); }
+    .srow.gold { border-color: rgba(245, 184, 61, .4); background: rgba(245, 184, 61, .06); }
+    .srow .sy { font: 700 15px var(--heading); color: var(--muted); padding-top: 1px; }
+    .srow .sl { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .srow .sl b { font: 800 17px var(--heading); white-space: nowrap; }
+    .srow .sl .muted { font-size: 12.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .srow .sc { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   `,
 })
 export class ManagerPage extends CareerPage {
@@ -443,31 +487,41 @@ export class ManagerPage extends CareerPage {
 
   /**
    * Every job you have held, newest first, with the one you are in at the top. The spells the
-   * career keeps carry the record; the record's lines say where each one finished and what it won.
+   * career keeps carry the record; the record's lines say where each season finished, what the
+   * cups and Europe came to, and what was won.
    */
   protected readonly path = computed(() => {
     const m = this.m();
     if (!m) return [];
     return (m.spells ?? []).map((sp, i) => {
       const played = sp.record.played;
-      const lines = this.record().filter(r => r.clubId === sp.clubId);
+      const lines = this.record().filter(r => r.clubId === sp.clubId && (r.tone !== 'now' || !sp.ended));
+      const rows = lines.map(r => this.seasonRead(r));
       const finishes = sp.kind === 'club'
         ? m.seasons.filter(s => s.club === sp.club && !s.left).map(s => s.position) : [];
-      const won = [
-        ...lines.filter(r => r.kind === 'club' && r.finished === '1st' && r.tone !== 'now' && r.verdict !== 'Left mid-season')
-          .map(r => `${r.league} ${r.season}`),
-        ...lines.flatMap(r => (r.beyond.match(/Won the [^·]+/g) ?? []).map(w => `${w.slice(8).trim()} ${r.season}`)),
+      const titles = rows.filter(r => r.title).length;
+      const cups = rows.reduce((n, r) => n + r.cups.filter(c => c.won).length, 0);
+      const ups = rows.filter(r => r.up).length;
+      const honours: { kind: string; text: string }[] = [
+        ...rows.filter(r => r.title).map(r => ({ kind: 'cup', text: `Champions ${r.season}` })),
+        ...rows.flatMap(r => r.cups.filter(c => c.won).map(c => ({ kind: 'cup', text: `${c.name} ${r.season}` }))),
+        ...rows.filter(r => r.up).map(r => ({ kind: 'up', text: `Promoted ${r.season}` })),
       ];
+      const why = sp.why ?? '';
       return {
         key: sp.club + sp.started,
+        index: i,
         spell: sp,
-        span: `${this.dayMonth(sp.started)} – ${sp.ended ? this.dayMonth(sp.ended) : 'now'}`,
+        years: this.yearSpan(sp.started, sp.ended),
         league: sp.kind === 'nation' ? 'National team' : lines[0]?.league ?? '',
         games: played,
         win: this.share(sp.record.won, played),
         best: finishes.length ? ordinal(Math.min(...finishes)) : '—',
-        seasons: lines.filter(r => r.tone !== 'now' || !sp.ended),
-        won,
+        seasons: lines,
+        rows,
+        titles, cups, ups, honours,
+        ending: sp.ended ? this.cap(why) : 'In the job',
+        endTone: !sp.ended ? 'now' : why.startsWith('sacked') ? 'bad' : '',
         colour: !sp.ended ? '#F5B83D' : sp.kind === 'nation' ? '#9B7BFF' : ['#5AA9FF', '#3DD9C1', '#FF8C97', '#8B7CFF'][i % 4],
       };
     });
@@ -476,27 +530,66 @@ export class ManagerPage extends CareerPage {
   protected readonly pathShown = computed(() => this.path()[this.pathAt()] ?? null);
 
   /**
-   * The whole career as one line of years, each job a bar from its first day to its last; jobs
-   * held at once (a country and a club) go on lanes of their own.
+   * One season as the path reads it: where it finished in words, whether it was a title or a
+   * promotion, and each cup or continental run, won or how far it went.
+   */
+  protected seasonRead(r: RecordLine) {
+    const done = r.tone !== 'now' && r.verdict !== 'Left mid-season' && r.verdict !== 'Sacked' && r.verdict !== 'Walked out';
+    const title = r.kind === 'club' && done && r.finished === '1st';
+    const up = r.verdict === 'Went up';
+    const down = r.verdict === 'Went down';
+    const cups = (r.beyond ?? '').split(' · ').map(x => x.trim()).filter(Boolean).flatMap(x => {
+      if (x.startsWith('Won the ')) { const name = x.slice(8); return [{ won: true, name, text: 'Won the ' + name }]; }
+      const at = x.indexOf(': ');
+      if (at > 0) return [{ won: false, name: x.slice(0, at), text: `${x.slice(0, at)} · ${x.slice(at + 2)}` }];
+      return [];
+    });
+    const place = r.kind === 'nation' ? (r.finished === '—' ? r.asked : r.finished)
+      : title ? '1st · Champions' : up ? `${r.finished} · Promoted` : down ? `${r.finished} · Relegated` : r.finished;
+    return { season: r.season, league: r.league, asked: r.asked, place, verdict: r.verdict, tone: r.tone, title, up, cups,
+      gold: title || cups.some(c => c.won) };
+  }
+
+  /** "2026 – 2028", or "2026" for a job that began and ended in one year, "2029 – now" for the one you are in. */
+  protected yearSpan(from: string, to: string | null) {
+    const a = from.slice(0, 4), b = to ? to.slice(0, 4) : 'now';
+    return a === b ? a : `${a} – ${b}`;
+  }
+
+  /**
+   * The whole career on a line of years: each job a bar from its first day to its last, labelled
+   * with its club and years; jobs held at once (a country and a club) on lanes of their own; a gold
+   * mark at the end of each season that won something; a tick at every new year.
    */
   protected readonly strip = computed(() => {
     const path = this.path();
-    if (path.length < 2) return null;
+    if (!path.length) return null;
     const today = this.state.info()?.date ?? new Date().toISOString().slice(0, 10);
     const t = (iso: string) => new Date(iso + 'T12:00:00').getTime();
-    const from = Math.min(...path.map(p => t(p.spell.started)));
-    const to = Math.max(t(today), ...path.map(p => t(p.spell.ended ?? today)));
-    const span = Math.max(1, to - from);
+    const firstYear = Math.min(...path.map(p => +p.spell.started.slice(0, 4)));
+    const lastYear = Math.max(+today.slice(0, 4), ...path.map(p => +(p.spell.ended ?? today).slice(0, 4)));
+    const from = t(`${firstYear}-01-01`), to = t(`${lastYear + 1}-01-01`);
+    const span = to - from;
+    const pos = (ms: number) => Math.max(0, Math.min(100, ((ms - from) / span) * 100));
     const ends: number[] = [];
+    const lanes = new Map<number, number>();
     const bars = [...path].reverse().map(p => {
       const a = t(p.spell.started), b = t(p.spell.ended ?? today);
       let lane = ends.findIndex(e => e <= a);
       if (lane === -1) { lane = ends.length; ends.push(b); } else ends[lane] = b;
-      return { name: p.spell.club, colour: p.colour, lane, left: ((a - from) / span) * 100, width: Math.max(1.5, ((b - a) / span) * 100) };
+      lanes.set(p.index, lane);
+      return { index: p.index, name: p.spell.club, years: p.years, colour: p.colour, lane, left: pos(a), width: Math.max(1.5, pos(b) - pos(a)) };
     });
-    const first = new Date(from).getFullYear(), last = new Date(to).getFullYear();
-    const years = Array.from({ length: last - first + 1 }, (_, k) => first + k);
-    return { bars, lanes: ends.length, years };
+    // a season's honours fall at its end: May for a season across two years, November for a calendar year
+    const seasonEnd = (label: string) => /^\d{4}\/\d{2}$/.test(label) ? t(`${+label.slice(0, 4) + 1}-05-31`)
+      : /^\d{4}$/.test(label) ? t(`${label}-11-30`) : null;
+    const cups = path.flatMap(p => p.rows.filter(r => r.gold).map(r => {
+      const at = seasonEnd(r.season);
+      const what = [r.title ? 'Champions' : '', ...r.cups.filter(c => c.won).map(c => c.name)].filter(Boolean).join(', ');
+      return at === null ? null : { left: pos(at), lane: lanes.get(p.index) ?? 0, text: `${r.season}: ${what}` };
+    }).filter(c => c !== null));
+    const ticks = Array.from({ length: lastYear - firstYear + 1 }, (_, k) => ({ year: firstYear + k, left: pos(t(`${firstYear + k}-01-01`)) }));
+    return { bars, cups, ticks, lanes: Math.max(1, ends.length) };
   });
 
   // ---------------------------------------------------------------- known for

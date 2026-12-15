@@ -79,6 +79,7 @@ public sealed partial class CareerGame
         if (open >= MostNationVacancies) return 0;
         var already = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
         var opened = 0;
+        HashSet<long>? waiting = null;
         foreach (var v in NationVerdicts(day, c).OrderByDescending(r => r.Total - NationPatience(c, r.Team)).ThenBy(r => r.Team))
         {
             if (open + opened >= MostNationVacancies) break;
@@ -86,6 +87,8 @@ public sealed partial class CareerGame
             if (v.Total < NationPatience(c, v.Team)) continue;
             // nobody changes manager in the middle of a World Cup or a continental championship
             if (InATournament(v.Team, day)) continue;
+            // nor before finals he has taken it to
+            if ((waiting ??= WaitingForFinals(day)).Contains(v.Team)) continue;
             OpenVacancyAt(v.Team, day, v.Latest, "nation", "sacked");
             opened++;
         }
@@ -103,6 +106,8 @@ public sealed partial class CareerGame
         if (run.Team == 0 || run.Total < NationPatience(c, team)) return false;
         // the association waits for the end of a tournament its side is playing in, and judges it then
         if (InATournament(team, day)) return false;
+        // and you take a side you qualified to its finals
+        if (WaitingForFinals(day).Contains(team)) return false;
         var name = ClubName(team);
         ReputationSackedByNation(c, day, name);
         LeaveJob(c, day, "sacked", "nation");

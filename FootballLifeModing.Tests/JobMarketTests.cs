@@ -68,6 +68,40 @@ public class JobMarketTests
     }
 
     [Fact]
+    public void A_manager_not_looking_for_a_club_is_called_only_by_a_club_he_told()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        game.Resign();
+        var day = new DateOnly(2026, 7, 6);
+        // a second job open, at a club you told you would listen to
+        db.Connection.Execute("""
+            INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation)
+            SELECT id, competition_id, '2026-07-01', '2026-07-29', 'between managers', 40 FROM club WHERE id = @club
+            """, new { club = clubs[^1] });
+        db.Connection.Execute("INSERT INTO career_watch (club_id, since, interest) VALUES (@club, '2026-07-01', 1)", new { club = clubs[^1] });
+        List<long> MayCall()
+        {
+            var c = game.Require();
+            return game.MayCall(c, game.CaseFor(c), day).Jobs.Select(v => v.ClubId).ToList();
+        }
+
+        Assert.True(game.Jobs().LookingForClub);
+        Assert.Contains(clubs[0], MayCall());
+        Assert.Contains(clubs[^1], MayCall());
+
+        var jobs = game.SetLooking("club", false);
+        Assert.False(jobs.LookingForClub);
+        Assert.True(jobs.LookingForNation);
+        Assert.DoesNotContain(clubs[0], MayCall());
+        Assert.Contains(clubs[^1], MayCall());
+
+        Assert.True(game.SetLooking("club", true).LookingForClub);
+        Assert.Contains(clubs[0], MayCall());
+    }
+
+    [Fact]
     public void Your_old_clubs_matches_are_no_longer_yours_once_you_leave()
     {
         var (tmp, db, game, clubs) = Career();

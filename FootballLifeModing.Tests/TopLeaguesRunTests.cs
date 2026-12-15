@@ -445,7 +445,12 @@ public class TopLeaguesRunTests
                 report.Append($"    {a.Name,-24} {a.Date} {names.GetValueOrDefault(a.From ?? 0, "free"),-22} -> {names.GetValueOrDefault(a.To ?? 0),-22} {a.Fee,12:N0}"
                             + $" | {b.Date} -> {names.GetValueOrDefault(b.To ?? 0),-22} {b.Fee,12:N0}{(b.To == a.From ? "  BACK" : "")}\n");
             File.WriteAllText(path, report.ToString());
-        if (Environment.GetEnvironmentVariable("FL26_KEEP") is { Length: > 0 } keep) db.Connection.Execute("VACUUM INTO @keep", new { keep });
+        if (Environment.GetEnvironmentVariable("FL26_KEEP") is { Length: > 0 } keep)
+        {
+            // kept after every season, the last one written over the one before
+            File.Delete(keep);
+            db.Connection.Execute("VACUUM INTO @keep", new { keep });
+        }
 
             if (season < seasons - 1 && game.Info().SeasonOver) game.NextSeason();
         }

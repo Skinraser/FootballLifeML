@@ -858,7 +858,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlayTiesDueOn(d);
         DrawAhead(d);
         played += PlayContinentalDay(d);
-        // a European run that outlived your season's write-up is judged the day it ends
+        // a cup or European run is judged the day it ends, not at the write-up
         JudgeLateObjectives(d);
         // and what the cup ties settled today pay (CareerGame.CupMoney)
         PayCupMoney();
@@ -949,7 +949,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // whole point of writing it down. Where the league split the board asked again at the
         // time, so the row waiting here is already the group's one (docs/objectives.md).
         EnsureObjectives(c, c.Date);
-        JudgeObjectives(c, c.Date, ys, place);
+        var judgedNow = JudgeObjectives(c, c.Date, ys, place);
         var asked = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND kind = '{ObjectiveKinds.League}'
@@ -973,7 +973,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             : place <= target ? "The board is happy: you met their target." : "The board is disappointed: you missed their target.";
         var where = mine.Group is { Length: > 0 } ending ? $" of the {ending}" : "";
         // and the cups and Europe have their own answers, which move the board a little
-        var (beyond, afterCups) = ObjectiveVerdict(c, ys, confidence);
+        var (beyond, afterCups) = ObjectiveVerdict(c, ys, confidence, judgedNow);
         confidence = afterCups;
         var summary = $"{champion.Club} are champions with {champion.Points} points. "
                     + $"You finished {Ordinal(place)}{where} with {mine.Points} points; the target was: {text}. {verdict}{beyond}";
@@ -1012,6 +1012,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             data: new
             {
                 card = "season", label = YourSeasonLabel(c, ys), place, of = group.Count, group = mine.Group, points = mine.Points,
+                // what the season review is opened with (CareerGame.SeasonReview)
+                season = ys, clubId = c.ClubId,
                 won = mine.Won, drawn = mine.Drawn, lost = mine.Lost, goalsFor = mine.GoalsFor, goalsAgainst = mine.GoalsAgainst,
                 target, targetText = text, champion = CardClubOf(champion.ClubId), championPoints = champion.Points,
                 move = move is { } mv ? (object)new { up = mv.Up, to = mv.To } : null, verdict,

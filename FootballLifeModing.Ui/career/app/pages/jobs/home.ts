@@ -16,6 +16,16 @@ import { JOB_STYLES, JobsBar, JobsStep, boardWord, dayMonth, daysTo, ordered, ve
     <div class="tx">
       <fl-jobs-bar [crumbs]="['Jobs']" [jobs]="jobs()" />
       @if (jobs(); as j) {
+        <div class="looking" aria-label="Open to offers">
+          <span class="k">Open to offers</span>
+          @for (k of kinds; track k.job) {
+            <button type="button" class="look" [attr.data-look]="k.job" (click)="toggle(k.job)">
+              <b>{{ k.label }}</b>
+              <span class="pill" [class.good]="on(j, k.job)" [class.mute]="!on(j, k.job)">{{ on(j, k.job) ? 'Looking' : 'Not looking' }}</span>
+            </button>
+          }
+          <small>{{ lookingLine(j) }}</small>
+        </div>
         <div class="home">
           <button type="button" class="hub open" data-first (click)="go('/jobs/open')">
             @if (fresh(); as n) { <span class="badge info">{{ n }} new this week</span> }
@@ -87,6 +97,13 @@ import { JOB_STYLES, JobsBar, JobsStep, boardWord, dayMonth, daysTo, ordered, ve
     </div>
   `,
   styles: [TX_STYLES, CARD_STYLES, JOB_STYLES, `
+    .looking { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .looking .k { margin-right: 4px; }
+    .looking small { color: var(--faint); font-size: 13px; margin-left: 6px; }
+    .look { display: inline-flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--line); color: var(--text); font: inherit; cursor: pointer; }
+    .look b { font: 700 15px var(--heading); }
+    .look:hover, .look:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
     .home { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
     .press { grid-column: 4; grid-row: 1 / span 2; }
     .hub { position: relative; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 18px; min-height: 0; overflow: hidden;
@@ -150,6 +167,10 @@ export class JobsHomePage extends JobsStep {
     return `${s.length === 1 ? 'One spell' : s.length + ' spells'}: ${names.slice(-4).join(', ')}.`;
   });
   protected readonly stories = computed(() => ordered(this.jobs()?.vacancies ?? []).slice(0, 2));
+  protected readonly kinds = [
+    { job: 'club' as const, label: 'Club jobs' },
+    { job: 'nation' as const, label: 'National teams' },
+  ];
   private first = true;
 
   protected async load() {
@@ -158,6 +179,25 @@ export class JobsHomePage extends JobsStep {
     this.watching.set(watching);
     this.pitches.set(pitches);
     if (this.first) { this.first = false; padFocus('.tx [data-first]'); }
+  }
+
+  protected on(j: JobsView, job: 'club' | 'nation'): boolean {
+    return job === 'club' ? j.lookingForClub : j.lookingForNation;
+  }
+
+  /** What the switches mean today. */
+  protected lookingLine(j: JobsView): string {
+    if (j.lookingForClub && j.lookingForNation) return 'Clubs and countries with a job open may call you.';
+    if (!j.lookingForClub && !j.lookingForNation) return 'Nobody calls — only a club you told you would listen to. You can always apply.';
+    return j.lookingForClub ? 'Clubs may call you; no country will.' : 'Countries may call you; only clubs you told you would listen to will.';
+  }
+
+  /** A on a switch: looking, or not. */
+  protected async toggle(job: 'club' | 'nation') {
+    const j = this.jobs();
+    if (!j) return;
+    await this.notify.guard(async () => this.jobs.set(await this.api.setLooking(job, !this.on(j, job))));
+    requestAnimationFrame(() => padFocus(`.tx [data-look="${job}"]`, { take: true }));
   }
 
   protected names(ws: WatchingClub[]): string {

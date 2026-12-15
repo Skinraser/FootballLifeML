@@ -1,6 +1,13 @@
 # Your contract
 
-Status: **design draft, 2026-12-10.** Nothing here is built. It extends the manager market
+Status: **design, updated 2026-12-15.** Nothing here is built yet; step 1 is next (see "Order of
+building").
+
+**No manager wages for now (decided 2026-12-15).** The contract is its length, its end and how it
+ended; there is no wage. So everything priced in your wages waits with it: the wage itself, the
+sacking pay-off and its patience, career earnings, haggling over the wage, compensation and release
+clauses measured in wages, and the bonus. Those sections are kept below as the design for when
+wages come in, each marked *(with wages)*. It extends the manager market
 ([manager-market.md](manager-market.md)): today a job is a spell (`career_job`: club, started,
 ended, why) and nothing else. You are paid nothing, owe nothing, a sacking costs the club nothing,
 and leaving a club you are doing well at is free for whoever wants you.
@@ -15,9 +22,11 @@ In real football a manager's contract decides most of how he moves:
   and no walking out;
 - a manager who is doing well is offered a **new deal**, and one who has outgrown his club asks for one.
 
-None of this needs other managers to exist. Every rule below is about you and the club you are at,
-or the club that wants you. The somebody unnamed who fills the world's other jobs stays exactly as
-he is.
+The world's other jobs are held by real people now (`career_manager`,
+[managers.md](managers.md)): they are sacked, move up a step when a bigger job opens
+(`MoveManagersUp`), and retire. **Your contract comes first.** Their jobs get contracts in step 5:
+until then a world manager moves up without his club being paid, and a world club sacks without a
+pay-off, exactly as today.
 
 The rule of the rest of the career holds here too: nothing is rolled.
 Every answer comes from the club's situation, its board's mood and its money, and the reason is
@@ -38,20 +47,47 @@ writes a new row and closes the old one, so the history of your deals is kept.
 | `bonus` | a lump sum for meeting the board's main objective of the season ([objectives.md](objectives.md)) |
 | `ended`, `why` | `expired`, `renewed`, `sacked`, `resigned`, `bought out`, `relegation` |
 
-**Length.** Offered as one, two or three seasons:
+**Length.** One to four seasons, never a fixed number. The same reading decides a first contract
+and every renewal; it starts at two seasons and each thing the board can see moves it:
 
-- a club's first offer is **two seasons**;
-- **three** for a manager whose case clears its bar by a wide margin, which is what a club does
-  to keep a man it got cheaply;
-- **one** for a long step up (a job more than 15 above the biggest you have held, the same
-  *experience* factor as in `CareerGame.JobCase`), or a club in a relegation fight looking for
-  someone to get it to the summer.
+| | |
+|---|---|
+| A patient board, or one building through its academy | **+1**: it plans in years |
+| A thin bank against the wages | **−1**: it will not tie itself down |
+| A hungry board after a trophy with you, or the objective met | **+1**; the same board after a failed season, **−1** |
+| You are bigger than the club (your reputation 10+ above its standing) | **+1**: a long deal keeps others off |
+| A long step up for you (the *experience* factor of `CareerGame.JobCase`) | **−1**: a first chance, not a promise |
+| Seasons with you already, still on course | **+1** from the third |
+| The club fighting to stay up, or the season's objective in doubt | **−1**: to the summer and then see |
+| Taken over mid-season | the rest of this season counts as a season |
 
-A national job runs **to the end of the next finals tournament** the country is in the running
-for, which is how associations do it. The association's verdict on that campaign decides whether a
-new contract is offered ([manager-market.md](manager-market.md), "A country's board").
+The board's character is read with `BoardCharacterToday` ([board.md](board.md)) and never named:
+the offer says what the board means in its own words (*"The board wants you here while the
+academy's players come through"*, *"The board will commit to you to the end of next season"*).
 
-## What you are paid
+**Choosing it yourself.** Every offer, a first contract or a renewal, comes with the board's
+length, and you can answer with your own: **one to five seasons**. A long one is security; a short
+one leaves you free sooner. The board has a range it will sign, around its own reading:
+
+| | how much longer it will go | how much shorter |
+|---|---|---|
+| As a rule | 1 season | 2 seasons |
+| A thin bank, or a failed season | none | 2 seasons |
+| It badly wants you (you are bigger than the club, or it is delighted) | 2 seasons | 1 season |
+| You are bigger than the club and it fears losing you | 2 seasons | none: it will not let you go cheaply |
+
+Inside the range it agrees, in its own words. Outside it, it names the nearest length it would
+sign and why (*"The board will not go beyond two seasons with the bank as it is"*), and you take
+that, take its first offer, or turn the contract down. It is one answer, not a haggle: asking again
+for the same gets the same reply. The range is never shown, only what the board says.
+
+A national job already works this way and needs nothing new: an association keeps its manager,
+you included, from campaign to campaign, and decides the day after each qualifying campaign or
+tournament is judged whether to keep him for the next (`RenewNationalManagers`,
+`CareerGame.ManagerMoves.cs`). The contract card shows it in those words. A national job has no
+wage row: an association's pay is not worth an invented number.
+
+## What you are paid *(with wages)*
 
 The club pays you, the way it pays its staff ([training-and-staff.md](training-and-staff.md), "What
 staff are paid"): from the average wage of its best-paid eighteen players, rising more slowly than
@@ -134,7 +170,10 @@ on."*
 
 Leaving this way costs you no reputation. It is how managers move up.
 
-## Being sacked
+## Being sacked *(with wages)*
+
+Without wages a sacking ends the contract and costs nobody anything, as today. With them:
+
 
 A sacking now costs the club the rest of your contract. Two things follow from that.
 
@@ -143,27 +182,43 @@ of the club's balance (from a quarter of it upwards). A poor club with its manag
 waits longer than a rich one. Nothing is rolled; it is the same patience, made larger by money.
 The board's character already moves the same patience by −2 to +2 (`PatienceLean`,
 [board.md](board.md)). **Together the two add no more than +3**, so a careful, poor board is slow
-to sack you but never unable to. `ClubPatience` for the world's clubs is unchanged, because their
-unnamed managers have no contracts (see the open questions).
+to sack you but never unable to. `ClubPatience` for the world's clubs is unchanged until their
+managers have contracts (step 5).
 
 **You are paid off.** The pay-off is the wages left on the contract, as a **settlement**: half of
-what is owed, paid at once, the way most real exits are agreed. It goes into your earnings. A
+what is owed, paid at once, the way most real exits are agreed. Half is the same share as letting a
+member of staff or a player go early (`Contracts.PayOff`), so the club's books treat all three alike. It goes into your earnings. A
 national association pays nothing; its contracts are built to end with a campaign.
 
 ## The end of a contract
 
 ### Renewal
 
-From **twelve months before** it runs out, the board looks at your contract each month, as it
-looks at a player's:
+The board has a **stance** on your contract, not a monthly routine. From twelve months before it
+runs out (eighteen for a delighted board, which moves early to keep a man), it reads your contract
+on the 1st of each month, **silently**, and holds one of four stances:
 
-- **It offers a new deal** when its confidence is at least *satisfied* and the season's main
-  objective is on course. The offer is two seasons, at a wage read from the club's wages and your
-  reputation **today**. A manager who has grown since he signed is offered more without having to ask.
-- **It waits** when it is unsure. The board says so in words (*"The board will talk about your
-  future in the summer"*), and the offer comes or does not with the season's verdict.
-- **It lets the contract run down** when confidence is low but not low enough to sack you. You are
-  told in the spring, as clubs do.
+- **Not yet**: nothing to say.
+- **Offer**: a new contract, its length read from the table above on that day.
+- **Wait for the summer**: unsure, so the season's verdict decides. On the day the season's
+  objectives are judged ([objectives.md](objectives.md)) a waiting board moves to an offer or to
+  letting it run, and says which.
+- **Let it run**: confidence is low but not low enough to sack you. The contract ends on its day.
+
+**You only hear when something changes.** A message comes when the stance moves (an offer made, an
+offer withdrawn, a wait, a decision to let it run), when an offer gets better because the season
+did (a trophy, the objective met early: a longer deal), and once if an offer is still unanswered
+when the contract enters its last three months. Nothing else: no popup on the 1st of each month.
+
+**It moves only on a real change.** Each stance has a margin around it, so a board does not flip
+between offer and wait on a point of confidence. It takes a fall of ten points past the line, the
+season's objective going from on course to lost (or the other way), a trophy, relegation becoming
+certain, or the board's character turning at a new season.
+
+**An offer stays open** until you answer it, the board withdraws it, or the contract's last day.
+You take it, answer with a length of your own (above), or turn it down, from the message or the
+contract card. Turning it down is letting the
+contract run: you leave free on its last day.
 
 You can also **ask** for a new contract: a conversation with the board ([conversations.md](conversations.md)), answered from the same factors. Asking too early (more than 18 months
 left), or from a weak position, is turned down and remembered for a season.
@@ -189,7 +244,7 @@ Resigning gives up whatever is left of the contract: nobody pays you anything. T
 stays as it is today. There is no fee for you to pay. In real life a manager who walks out can owe
 his club, but you have no money for the career to take, and the lost wages are the price.
 
-## Bonuses
+## Bonuses *(with wages)*
 
 One bonus per season, for the board's **main** objective ([objectives.md](objectives.md)): the
 title, promotion, survival, a European place. It is paid on the day the objective is judged and
@@ -208,6 +263,9 @@ cost of wage.
   then signing. One thing in focus at a time. The negotiation shows what the club wants **today**
   and how many more pushes it will take, and never its floor ([negotiation.md](negotiation.md),
   "What you see").
+- **A renewal offer** opens a small popup from its message or the contract card: the board's
+  length, a length of your own (one to five, left and right on the pad), and take or turn down.
+  A first contract's length is the first step of the terms popup, before the board's promises.
 - **Messages:** a permission request and your board's answer, a renewal offered or declined, a
   contract with six months left, a pay-off.
 - **Manager screen:** career earnings and the deals signed, one line each.
@@ -251,13 +309,18 @@ separate piece of work, and the two meet in five places:
 
 ## Order of building
 
-1. **The contract exists**, with its wage paid on the club's bill, shown on the contract card,
-   ending on expiry, and the pay-off on a sacking (board patience included).
-2. **Renewals**: the board's monthly look, its offer, asking for one, running down.
-3. **Terms** on an offer: the haggle over length and wage. Mockup first.
+1. **The contract exists.** Its length read from the board and the situation, its end date, the
+   contract card, an end by sacking, resignation or move, and **the board's stance** on renewing it
+   (offer, wait, let it run), told to you only when it changes, with an offer you can take, answer
+   with your own length (one to five seasons), or turn down. No wage, no pay-off. Asking for one yourself is step 2.
+2. **Renewals you take part in**: asking for a new contract (the board conversation), the board
+   waiting or letting it run down, and leaving free when it does.
+3. **Terms** on an offer: length, wage and clauses as steps in the board's `JobTermsDialog`, before
+   its promises. Mockup first.
 4. **Getting you out**: permission, compensation, release clauses, approaches that check the new
    club's budget.
-5. **Clauses and bonuses**: relegation clause, the objective bonus, the national cycle.
+5. **Clauses, bonuses and the world's contracts**: relegation clause, the objective bonus, and
+   contracts for the world's managers, so that moving one up pays his club and sacking one costs it.
 
 Each step can be played on its own, and step 1 already changes something real: a sacking costs money.
 
@@ -266,14 +329,13 @@ Each step can be played on its own, and step 1 already changes something real: a
 - **Earnings as a figure only**, or something to spend? This draft keeps them a record, like
   trophies. Spending them (a house, a coaching badge that widens your reach) would be a game of its
   own.
-- **A club's own unnamed manager.** Should the world's clubs pay notional pay-offs too, so a
-  sacking costs Batumi as much as it would cost you? It would make the world's money more honest,
-  but it adds an invented number to every vacancy.
+- **The world's managers' contracts** (step 5): the world now has its managers as people, so
+  their contracts are no longer invented numbers on nobody. Whether a sacking at Batumi should cost
+  Batumi what it would cost you is the question left; this design says yes, in step 5.
 - **Coaching licences** (UEFA Pro and the rest) are what really stops a young manager walking into
   a top-flight job. They are left out here, because reach already does that job.
 
 ## What is not modelled
 
 Agents. Image rights. Staff you bring with you: the club's backroom stays its own, as it does today.
-A manager owing his club money for walking out. Gardening leave. Contracts of the world's unnamed
-managers.
+A manager owing his club money for walking out. Gardening leave. A national manager's wage.

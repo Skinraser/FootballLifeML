@@ -45,7 +45,7 @@ public sealed partial class CareerGame
     string? WasA(long? player)
     {
         if (player is not { } id) return null;
-        var position = _conn.ExecuteScalar<long?>("SELECT position FROM player WHERE id = @id", new { id });
+        var position = _conn.ExecuteScalar<long?>("SELECT registered_position FROM player WHERE id = @id", new { id });
         return position is { } p && p >= 0 && p < Positions.Names.Length ? $"was a {Positions.Names[p]}" : "a former player";
     }
 
@@ -202,6 +202,40 @@ public sealed partial class CareerGame
             .OrderByDescending(t => t.Date).ToList();
     }
 
+    /// <summary>
+    /// What a club's cups and continental campaigns came to in a season: each one it played, won or
+    /// how far it got, as the objectives read a run (CupReached, ContinentalReached).
+    /// </summary>
+    List<RunView> RunsOf(long club, int season)
+    {
+        var runs = new List<RunView>();
+        foreach (var cup in _conn.Rows<string>("""
+                     SELECT DISTINCT cup FROM career_cup_tie WHERE season = @season AND (home_club_id = @club OR away_club_id = @club)
+                     """, new { season, club }))
+        {
+            var (reached, what) = CupReached(season, cup, club);
+            if (reached == null || what.Length == 0) continue;
+            runs.Add(new RunView(CompetitionLabel(cup), Short(what), what.StartsWith("won the", StringComparison.Ordinal), "cup"));
+        }
+        foreach (var competition in _conn.Rows<string>("""
+                     SELECT DISTINCT competition FROM career_cont_match
+                     WHERE edition IN @editions AND (home_club_id = @club OR away_club_id = @club) AND home_goals IS NOT NULL
+                     """, new { editions = new[] { season, season + 1 }, club }))
+        {
+            var (reached, what) = ContinentalReached(season, competition, club);
+            if (reached == null || what.Length == 0) continue;
+            runs.Add(new RunView(CompetitionLabel(competition), Short(what), what.StartsWith("won the", StringComparison.Ordinal), "continental"));
+        }
+        return runs;
+
+        // "won the Georgian Cup" → "Won"; "went out in the round of 16" → "Round of 16"; "lost the Super Cup" → "Lost"
+        static string Short(string what) =>
+            what.StartsWith("won the", StringComparison.Ordinal) ? "Won"
+            : what.StartsWith("lost the", StringComparison.Ordinal) ? "Lost"
+            : what.StartsWith("went out in the ", StringComparison.Ordinal) ? UpperFirst(what["went out in the ".Length..])
+            : UpperFirst(what);
+    }
+
     // ---- his page ----
 
     /// <summary>A manager's own page: who he is, how he plays, his record season by season, what he is known for, and the player he was.</summary>
@@ -238,7 +272,7 @@ public sealed partial class CareerGame
                     : final.League != null && final.Position == 1 ? ("Champions", "good")
                     : lastOfSpell && s.Ended == null && final.League == null ? ("In charge", "") : ("", "");
                 rows.Add(new ManagerSeasonView(SeasonLabel(season), s.Club, club, final.League, final.League == null ? null : (int)final.Position,
-                    honours.Count == 0 ? null : string.Join(" · ", honours), verdict, tone, false));
+                    honours.Count == 0 ? null : string.Join(" · ", honours), verdict, tone, false, RunsOf(s.Club, season)));
             }
             if (string.CompareOrdinal(s.Started, careerStart) < 0)
                 rows.Add(new ManagerSeasonView(s.Started[..4] == careerStart[..4] ? s.Started[..4] : $"{s.Started[..4]}–{careerStart[2..4]}", s.Club, club, null, null, null, "before the career", "", true));
@@ -299,7 +333,7 @@ public sealed partial class CareerGame
     /// <summary>The player a former player was: his position and best, when he stopped, where he played and what he did for you.</summary>
     AsPlayerView? AsPlayer(long player, WorldManager m)
     {
-        var row = _conn.Rows<(string Name, long Position)>("SELECT name, position FROM player WHERE id = @player", new { player }).FirstOrDefault();
+        var row = _conn.Rows<(string Name, long Position)>("SELECT name, registered_position FROM player WHERE id = @player", new { player }).FirstOrDefault();
         if (row.Name == null) return null;
         var peak = _conn.ExecuteScalar<long?>("SELECT peak FROM player_peak WHERE player_id = @player", new { player });
         var retired = _conn.Rows<(long? Club, string On)>("SELECT club_id, on_date FROM player_retired WHERE player_id = @player", new { player }).FirstOrDefault();
@@ -476,8 +510,12 @@ public sealed record WdlView(int W, int D, int L);
 public sealed record TagView(string Label, string Tone);
 
 /// <param name="BeforeCareer">A spell, or the part of one, from before the career began: only its years are known.</param>
+/// <param name="Runs">The cups and continental campaigns the club played that season: won, or the round it went out in.</param>
 public sealed record ManagerSeasonView(string Season, long ClubId, string Club, string? League, int? Finished, string? Honours,
-                                       string Verdict, string Tone, bool BeforeCareer);
+                                       string Verdict, string Tone, bool BeforeCareer, List<RunView>? Runs = null);
+
+/// <summary>One cup or continental campaign: its name, what it came to ("Won", "Round of 16"), and which kind it is.</summary>
+public sealed record RunView(string Competition, string Reached, bool Won, string Kind);
 
 public sealed record AsPlayerClubView(string Years, long ClubId, string Club, int Apps, int Goals, bool Yours);
 

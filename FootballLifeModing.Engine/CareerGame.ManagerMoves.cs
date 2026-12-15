@@ -70,12 +70,15 @@ public sealed partial class CareerGame
         var changes = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_manager_change")
             .ToDictionary(x => x.Club, x => x.Date);
         var vacant = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
+        var waiting = WaitingForFinals(day);
         var mine = false;
         foreach (var (team, line) in closed)
         {
             if (vacant.Contains(team)) continue;
             // a country still playing in another tournament decides once it is out of it
             if (InATournament(team, day)) continue;
+            // one that has qualified keeps its manager for the finals and decides after them
+            if (waiting.Contains(team)) continue;
             var yours = team == c.NationClubId;
             var since = yours ? NationSince() : changes.GetValueOrDefault(team);
             // one appointed for this campaign is not judged on it; one in the job when the career

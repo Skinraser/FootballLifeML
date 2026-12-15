@@ -637,6 +637,18 @@ public sealed partial class CareerGame
         // only three below its eleven: the world's best keepers are 83 to 85, so a side whose
         // eleven is 85 could otherwise never find one
         var below = forLine != null ? LineCover.StarterBelow : 3.0;
+        // a club short of a keeper good enough to start for it takes one clearly better than the
+        // one it has, where nobody that good can be had: a side of foreign imports in India or
+        // Malaysia, rated in the seventies, kept the 54 the source data gave it in goal season
+        // after season because no keeper of 66 was for sale anywhere it looked, and conceded two
+        // goals a match it should not have (docs/match-engine.md)
+        var keeperBar = strength - LineCover.StarterBelow;
+        if (forLine == LineCover.Keeper && replacing == null)
+        {
+            var best = club.Squad.Where(p => p.Position == Positions.GK).Select(p => p.Level).DefaultIfEmpty(0).Max();
+            keeperBar = Math.Min(keeperBar, Math.Max(best + KeeperGain, strength - KeeperReach));
+            below = strength - keeperBar;
+        }
         // a club that can draw a veteran above its band looks there too (Veteran)
         var reaches = _bankrolled.Contains(club.Club) || _topFlights.Contains(club.Competition);
         var above = reaches && _veteranShelf != null
@@ -683,7 +695,7 @@ public sealed partial class CareerGame
                 // bought to take a departing man's place: as good as him, near enough, or young
                 // enough to become it
                 ? p.Level >= r.Level - SuccessorBelow || p.Age <= TalentAge + 2 && Reach(p) >= r.Level
-                : p.Level >= strength - LineCover.StarterBelow))
+                : p.Level >= (forLine == LineCover.Keeper ? keeperBar : strength - LineCover.StarterBelow)))
             // bought for what he will be: young, and good enough one day to start here
             .Where(p => !talent || p.Age <= TalentAge && Reach(p) >= strength - TalentShort)
             // nobody sells a man it cannot spare: one whose line would be left with fewer starters
@@ -862,6 +874,12 @@ public sealed partial class CareerGame
 
     /// <summary>How far below a side's starters a keeper can be and still count as one of its two.</summary>
     const int KeeperBelow = 6;
+
+    /// <summary>
+    /// How much better than its best keeper a club short of one wants his replacement to be, where
+    /// none good enough to start for it can be found; and how far below its eleven it looks at most.
+    /// </summary>
+    const int KeeperGain = 3, KeeperReach = 20;
 
     /// <summary>The lines of a club's shape it has too few starters for (Sim/LineCover.cs).</summary>
     List<int> ShortLines(Trader club) => Cover(club).Short();

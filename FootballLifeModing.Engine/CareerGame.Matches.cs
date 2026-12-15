@@ -422,6 +422,9 @@ public sealed partial class CareerGame
                     gs.HomeFouls, gs.AwayFouls, gs.HomeXg, gs.AwayXg }, tx);
         _conn.Execute("UPDATE fixture SET played_by = 'fl26-detail' WHERE id = @fixtureId", new { fixtureId }, tx);
         tx.Commit();
+        // the game's lines are the match now, and what it meant follows them (docs/history.md)
+        if (Current is { } kept && (f.Home == kept.ClubId || f.Away == kept.ClubId) && !IsClubFriendly(fixtureId))
+            KeepMatchNotes(fixtureId, kept.ClubId);
         return Match(fixtureId);
     }
     MatchView Finish(Row c, long fixtureId, (long Home, long Away) f, SimResult result, string playedBy, Dictionary<long, List<SquadPlayer>> squads)
@@ -524,6 +527,8 @@ public sealed partial class CareerGame
         // and what the crowd made of the men in front of it: who they have turned on, and how the
         // ground sent the side home (docs/fans.md)
         FansOnThePlayers(c, fixtureId, home == c.ClubId && !NeutralGround(fixtureId), mine.Select(p => p.PlayerId).ToList());
+        // and what it meant beyond the score: a run, a debut, a record (docs/history.md)
+        var notes = HistoryAfter(c, fixtureId);
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         var everyone = squads.Values.SelectMany(s => s).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());
@@ -554,6 +559,7 @@ public sealed partial class CareerGame
                 rating = Math.Round(best.Rating, 1), goals = best.Goals, assists = best.Assists,
             },
             confidence, confidenceWas = (int)c.BoardConfidence, mood = Board.Mood(confidence),
+            history = notes.Select(n => new { kind = n.Kind, text = n.Text, good = n.Good }).ToList(),
         };
         Send(c.Date, "match", $"{word}: {ClubName(home)} {hg}–{ag} {ClubName(away)}",
             $"{(points == 3 ? "A good day" : points == 1 ? "A point" : "A day to forget")} against {opponent}." +
@@ -696,6 +702,8 @@ public sealed partial class CareerGame
     /// <summary>
     /// A club's cup ties and European nights that are matches of its own — the ones you play
     /// rather than watch. They are rows of <c>fixture</c>, so they have a report behind them.
+    /// With them, the ones of next season already drawn: a qualifying group drawn in June for
+    /// September (CareerGame.Continental, DrawOpeningStagesAhead).
     /// </summary>
     public List<FixtureView> YourCupFixtures(long clubId)
     {
@@ -706,9 +714,10 @@ public sealed partial class CareerGame
                    f.played_by AS PlayedBy, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
                    f.pens_home AS PensHome, f.pens_away AS PensAway
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
-            WHERE f.season IN @s AND f.cup IS NOT NULL AND (f.home_club_id = @clubId OR f.away_club_id = @clubId)
+            WHERE (f.season IN @s OR f.season = @next AND f.home_goals IS NULL)
+              AND f.cup IS NOT NULL AND (f.home_club_id = @clubId OR f.away_club_id = @clubId)
             ORDER BY f.date, f.id
-            """, new { s = MySeasons(c), clubId })
+            """, new { s = MySeasons(c), next = MySeasons(c).Max() + 1, clubId })
             .Select(f => CupMatch(
                 new FixtureView(f.Id, (int)f.Round, f.Date, f.HomeId, f.Home, f.AwayId, f.Away,
                     (int?)f.HomeGoals, (int?)f.AwayGoals, f.PlayedBy, true, null, f.Cup, WorldCalendar.Cup, null,
@@ -805,7 +814,9 @@ public sealed partial class CareerGame
                    away_fouls AS AwayFouls, home_xg AS HomeXg, away_xg AS AwayXg
             FROM match_stats WHERE fixture_id = @fixtureId
             """, new { fixtureId }).FirstOrDefault()?.View();
-        return new MatchView(named, goals, hs, aws, lines, events, stats, ManagerOf(f.HomeId), ManagerOf(f.AwayId));
+        // what it meant beyond the score, for your side (docs/history.md)
+        var notes = MyClub(c) is { } own && (f.HomeId == own || f.AwayId == own) ? NotesOf(fixtureId, own) : [];
+        return new MatchView(named, goals, hs, aws, lines, events, stats, ManagerOf(f.HomeId), ManagerOf(f.AwayId), notes);
     }
 
     /// <summary>The league table: points, goal difference, goals scored, then name.</summary>

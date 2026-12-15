@@ -123,6 +123,10 @@ A club decides on **your case against the best of its other names**, never on a 
   would have to prise you out of, 2 when you are free; 2 less for a club that has been watching you,
   4 less if you let it know you would listen — and once per opening. Watching clubs ask first, then
   the biggest.
+- **Looking or not** (`career_looking`, the Jobs screen): two switches, club jobs and national teams,
+  both on until you change them. Switched off, no club (or country) with a job open calls you —
+  only a club you told you would listen to, or offered yourself to, since that is you asking. You
+  can still apply for any job yourself.
 - **Clubs watching you** (`career_watch`, `CareerGame.Watching.cs`): on the first of each month,
   the clubs around the size of jobs you have held, in countries that have at least heard of you, are
   weighed as if their job opened that morning; the six that would take you once their search had run
@@ -267,6 +271,15 @@ spell ends *contract not renewed*, which is not a sacking and costs no reputatio
 Read against a real save's verdicts (Dinamo Batumi, July 2030 to March 2031), sackings alone had
 opened six countries in five years; the half-patience rule alone would have let 10–19 managers go
 over those nine months (5–7 after each campaign), before the four-year rule adds any.
+
+**A manager who qualifies takes his side to the finals** (2026-12-15). Once a country is entered
+in a World Cup or a continental championship at a stage its qualifiers go to — not a play-off still
+to win — its association neither sacks him nor lets his contract run out until that tournament is
+over (`WaitingForFinals`); the qualifying campaign's verdict still counts, and it decides after the
+finals, on all of it. Only he can end it before then, by leaving for a bigger job (*moving up*,
+below) — or, if it is you, by resigning. Read against the Dinamo Batumi save, the day Euro 2032
+qualifying was judged had let England, Spain, France, the Netherlands, Italy, Portugal, Croatia and
+Norway go with the rest.
 
 **Nobody is sacked during a final tournament.** While a country is playing in a World Cup or a
 continental championship — from the tournament's first day to its last, if it has a match inside

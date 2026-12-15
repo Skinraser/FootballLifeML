@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dapper;
 using FootballLifeModing.Domain.Structures;
 using FootballLifeModing.Data;
@@ -428,6 +429,15 @@ public sealed partial class CareerGame
         DrawStagesAhead(day, ContinentalCompetitions(), FirstYear,
             (competition, edition, fileYear) => Schedule(competition, edition - fileYear, ClosedDays()),
             _ => [day.Year, day.Year - 1]);
+        // and an edition's opening stage a fortnight before its first night, not on it — after the
+        // day's football, so the places it is filled from have the day's results in them
+        DrawOpeningStagesAhead(day, ContinentalCompetitions(), FirstYear,
+            (competition, edition, fileYear) => Schedule(competition, edition - fileYear, ClosedDays()),
+            _ => [day.Year, day.Year + 1], club: true,
+            (body, competition, _, edition, _) =>
+            {
+                if (!EditionStarted(edition, competition.Id)) BeginEdition(body, competition, edition);
+            });
         return played;
     }
 
@@ -502,6 +512,145 @@ public sealed partial class CareerGame
             if (!Cycle.Plays(other, edition) || firstYear(other) is not { } otherYear) return false;
             if (!StageDrawn(edition, other.Id, round.Id) || !StagePlayedOut(edition, other.Id, round.Id)) return false;
             return schedule(other, edition, otherYear).TryGetValue(round.Id, out var days) && days.Count > 0 && days[^1] < first;
+        }
+    }
+
+    /// <summary>How long before its first match day a national edition's opening stage is drawn, when its file gives no day.</summary>
+    internal const int NationalDrawLeadDays = 90;
+    /// <summary>How long before its first night a club edition's opening stage is drawn, when its file gives no day.</summary>
+    internal const int ClubDrawLeadDays = 14;
+
+    /// <summary>
+    /// The day an edition's opening stage is drawn: its file's draw_date moved to the edition, or
+    /// <paramref name="lead"/> days before its first match day — never later than that day itself.
+    /// A club draw stays on the same side of 1 July or 1 January as its first night: the season's
+    /// turn is when the places, the rankings and your fixture list move on, and a field settled
+    /// the week before would be last season's.
+    /// </summary>
+    internal static DateOnly DrawDayOf(StageDef stage, DateOnly first, int shift, int lead, bool club)
+    {
+        var day = ParseDate(stage.DrawDate) is { } given ? WorldCalendar.AddYears(given, shift) : first.AddDays(-lead);
+        if (club)
+        {
+            var turn = first.Month >= 7 ? new DateOnly(first.Year, 7, 1) : new DateOnly(first.Year, 1, 1);
+            if (day < turn) day = turn;
+        }
+        return day < first ? day : first;
+    }
+
+    /// <summary>
+    /// The opening stages of the editions to come, drawn on their draw day rather than on their
+    /// first match day: the groups of a World Cup qualifying campaign are known months before its
+    /// first match, and sit in the calendar and on the competition's screens until then. The
+    /// edition's field is settled that day, by the same rules and ranking as on its first day.
+    /// A stage whose field is not settled by then — teams sent in by a round still to come, places
+    /// filled from another competition's results or by holders, the edition before or the
+    /// competition it is seeded from still being played — is drawn on its first match day as before.
+    /// </summary>
+    /// <param name="club">Club competitions: the shorter lead, and the season's turn kept (<see cref="DrawDayOf"/>).</param>
+    /// <param name="begin">Settles an edition's field before its opening stage is drawn, as the first day would.</param>
+    void DrawOpeningStagesAhead(DateOnly day, IEnumerable<(BodyStructure Body, CompetitionDef Competition)> competitions,
+                                Func<CompetitionDef, int?> firstYear,
+                                Func<CompetitionDef, int, int, Dictionary<string, List<DateOnly>>> schedule,
+                                Func<CompetitionDef, IEnumerable<int>> editions, bool club,
+                                Action<BodyStructure, CompetitionDef, StageDef, int, Dictionary<string, List<DateOnly>>> begin)
+    {
+        foreach (var (body, competition) in competitions)
+        {
+            if (firstYear(competition) is not { } fileYear) continue;
+            // FIFA's club competitions fill each stage from the winners of the day (FillWorldStage)
+            if (club && body.Kind == "world") continue;
+            foreach (var edition in editions(competition))
+            {
+                if (!Cycle.Plays(competition, edition)) continue;
+                var days = schedule(competition, edition, fileYear);
+                if (days.Count == 0) continue;
+                var opening = days.Values.Min(d => d[0]);
+                // on or after its first day the first day's own draw has it (PlayContinentalDay, PlayNationalCupDay)
+                if (day >= opening || BeganBeforeTheCareer(days)) continue;
+                foreach (var stage in competition.Stages)
+                {
+                    if (!days.TryGetValue(stage.Id, out var dates) || dates[0] != opening) continue;
+                    var lead = club ? ClubDrawLeadDays : NationalDrawLeadDays;
+                    if (day < DrawDayOf(stage, opening, edition - fileYear, lead, club)) continue;
+                    if (StageDrawn(edition, competition.Id, stage.Id)) continue;
+                    if (!ReadyToDrawAhead(body, competition, stage, edition, opening, club)) continue;
+                    begin(body, competition, stage, edition, days);
+                    Draw(body, competition, stage, dates, edition);
+                    TellTheDrawAhead(competition, stage, edition, day);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Whether an opening stage's field can be settled before its first day (<see cref="DrawOpeningStagesAhead"/>).
+    /// </summary>
+    bool ReadyToDrawAhead(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, DateOnly first, bool club)
+    {
+        // places filled from outside the stages — extra places, holders of other trophies — are
+        // only settled on the stage's first day (FillExtraPlaces, BeginEdition)
+        if (competition.Entry.Extra.Any(x => x.Stage == stage.Id) || competition.Entry.Holders.Any(h => h.Stage == stage.Id))
+            return false;
+        var stages = StagesOf(body);
+        var sources = new HashSet<string>(StringComparer.Ordinal) { competition.Id };
+        foreach (var from in stages.Values)
+        foreach (var flow in from.Stage.Out)
+        {
+            if (Target(body, stages, flow.To) is not { } to || to.Competition.Id != competition.Id || to.Stage.Id != stage.Id) continue;
+            // teams this edition's rounds send in (CFU Club Shield to the Caribbean Cup) are known
+            // only when those are played: the stage waits for them as before
+            if (!flow.Next) return false;
+            // the edition before's regional cups that give places in this one have to be over
+            sources.Add(from.Competition.Id);
+        }
+        if (stage.SeedFrom is { Length: > 0 } seed) sources.Add(seed);
+        if (stage.SmallGroups is { } small)
+        {
+            sources.Add(small.Competition);
+            // the teams that go in the smaller groups are not known yet (the Nations League's
+            // quarter-finalists, before its league phase is over)
+            if (SmallGroupTeams(body, competition, stage, edition) is { Count: 0 }) return false;
+        }
+        // nothing the field or the pots are read from — the competition's own last edition (a
+        // tiered one's promotions), the one it is seeded from, the cups that send teams in — is
+        // still to be played before this stage begins. Every confederation runs a "wcq", so a
+        // national competition is looked for among the body's own countries' matches.
+        var teams = club ? null : NationalTeamsOf(body);
+        return _conn.ExecuteScalar<long>($"""
+            SELECT count(*) FROM career_cont_match
+            WHERE competition IN @sources AND home_goals IS NULL AND date < @first
+              {(teams == null ? "" : "AND home_club_id IN @teams")}
+            """, new { sources = sources.ToList(), first = Iso(first), teams }) == 0;
+    }
+
+    /// <summary>
+    /// The inbox hears an opening stage's draw for your club or your country: who you have, and
+    /// the first match. Drawn on its first day, the match is the news; drawn months ahead, this is.
+    /// </summary>
+    void TellTheDrawAhead(CompetitionDef competition, StageDef stage, int edition, DateOnly day)
+    {
+        var c = Current;
+        if (c == null) return;
+        foreach (var side in new[] { MyClub(c), c.NationClubId }.OfType<long>().Distinct())
+        {
+            var mine = _conn.Rows<(string Date, long Home, long Away, long Group)>("""
+                SELECT date, home_club_id, away_club_id, grp FROM career_cont_match
+                WHERE edition = @edition AND competition = @competition AND stage = @stage
+                  AND (home_club_id = @side OR away_club_id = @side)
+                ORDER BY date, id
+                """, new { edition, competition = competition.Id, stage = stage.Id, side }).ToList();
+            if (mine.Count == 0) continue;
+            var them = mine.Select(m => m.Home == side ? m.Away : m.Home).Distinct().Select(ClubName).ToList();
+            var first = mine[0];
+            var when = DateOnly.ParseExact(first.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture)
+                .ToString("d MMMM yyyy", CultureInfo.InvariantCulture);
+            var opener = first.Home == side ? $"at home to {ClubName(first.Away)}" : $"away to {ClubName(first.Home)}";
+            var where = stage.Kind == "groups" && first.Group > 0 ? $"Group {(char)('A' + first.Group - 1)}, with " : "drawn against ";
+            var list = them.Count == 1 ? them[0] : string.Join(", ", them.Take(them.Count - 1)) + " and " + them[^1];
+            Send(day, "news", $"{competition.Name}: the draw",
+                $"The draw for the {stage.Name.ToLowerInvariant()} of the {competition.Name} has been made. "
+                + $"{ClubName(side)}: {where}{list}. The first match is {opener} on {when}.");
         }
     }
 
@@ -1823,6 +1972,13 @@ public sealed partial class CareerGame
     /// goes into the fixture list with no score, and the stage waits for it
     /// (<see cref="SettleContinentalMatch"/>).
     /// </summary>
+    /// <summary>
+    /// The season of yours a match is filed under on your fixture list, from its date: this one,
+    /// or the next once that has begun — a qualifier drawn in June for September is next season's.
+    /// Reads <c>m.date</c>, <c>@season</c> and <c>@nextOpens</c> (<see cref="YourSeasonOpens"/>).
+    /// </summary>
+    const string SeasonOfMatch = "CASE WHEN m.date >= @nextOpens THEN @season + 1 ELSE @season END";
+
     void ScheduleYourNights(int edition, string competition, string stage)
     {
         var c = Current;
@@ -1832,14 +1988,14 @@ public sealed partial class CareerGame
         // — and only a club you are actually running: between jobs, or before your first one
         // begins, its European nights are the world's to play like anybody else's
         foreach (var side in new[] { MyClub(c), c.NationClubId }.OfType<long>())
-            _conn.Execute("""
+            _conn.Execute($"""
                 INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, cup_round, cont_match_id, leg)
-                SELECT @season, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
+                SELECT {SeasonOfMatch}, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
                 FROM career_cont_match m
                 WHERE m.edition = @edition AND m.competition = @competition AND m.stage = @stage
                   AND (m.home_club_id = @club OR m.away_club_id = @club)
                   AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
-                """, new { season = c.Season, edition, competition, stage, club = side });
+                """, new { season = c.Season, nextOpens = Iso(YourSeasonOpens(c, c.SeasonYear + 1)), edition, competition, stage, club = side });
     }
 
     /// <summary>

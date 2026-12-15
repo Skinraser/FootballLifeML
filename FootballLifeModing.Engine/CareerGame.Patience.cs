@@ -1,5 +1,7 @@
 using System.Globalization;
 using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Structures;
 using FootballLifeModing.Engine.Sim;
 
 namespace FootballLifeModing.Engine;
@@ -53,6 +55,37 @@ public sealed partial class CareerGame
                 SELECT count(*) FROM career_cont_match
                 WHERE (home_club_id = @team OR away_club_id = @team) AND date BETWEEN @from AND @to
                 """, new { team, from = t.From, to = t.To }) > 0);
+    }
+
+    /// <summary>
+    /// The countries that have qualified for finals still to come: entered in a World Cup or a
+    /// continental championship, at a stage its qualifiers go to (<see cref="FinalsPlaces"/>, so
+    /// not a play-off still to win), whose last day has not passed. A manager who took his side
+    /// there takes it to the finals: his association neither sacks him nor lets his contract run
+    /// out before they are judged. Only he can end it before then, by leaving for another job.
+    /// </summary>
+    internal HashSet<long> WaitingForFinals(DateOnly day)
+    {
+        var teams = new HashSet<long>();
+        var seen = new HashSet<(string, string, int)>();
+        foreach (var (body, competition) in NationalCompetitions().Where(x => IsQualifying(x.Competition)))
+        {
+            if (FinalsFor(body, competition) is not { } fin || TournamentYear(fin.Competition) is not { } finYear) continue;
+            var places = FinalsPlaces(body, competition).Select(BareStage).ToList();
+            if (places.Count == 0) continue;
+            for (var edition = day.Year - 1; edition <= day.Year + 4; edition++)
+            {
+                if (!Cycle.Plays(fin.Competition, edition)) continue;
+                var days = TournamentSchedule(fin.Competition, edition - finYear).Values.SelectMany(d => d).ToList();
+                if (days.Count == 0 || day > days.Max()) continue;
+                // two qualifying campaigns can feed one finals (each confederation's World Cup qualifying)
+                foreach (var stage in places.Where(p => seen.Add((fin.Competition.Id, p, edition))))
+                    teams.UnionWith(_conn.Rows<long>("""
+                        SELECT club_id FROM career_cont_entry WHERE competition = @competition AND edition = @edition AND stage = @stage
+                        """, new { competition = fin.Competition.Id, edition, stage }));
+            }
+        }
+        return teams;
     }
 
     /// <summary>A board's temperament: 0 the hastiest, <paramref name="span"/> − 1 the most patient.</summary>

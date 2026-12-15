@@ -58,7 +58,8 @@ public sealed record DugoutView(string Style, string How, string Formation, stri
 
 public sealed record MatchView(FixtureView Fixture, IReadOnlyList<GoalView> Goals, double? HomeStrength, double? AwayStrength,
                                IReadOnlyList<PlayerLineView> Players, IReadOnlyList<EventView> Events, MatchStatsView? Stats = null,
-                               DugoutView? HomeManager = null, DugoutView? AwayManager = null);
+                               DugoutView? HomeManager = null, DugoutView? AwayManager = null,
+                               IReadOnlyList<CareerGame.HistoryNote>? Notes = null);
 
 /// <summary>The manager's instructions, each one an index into its list of choices.</summary>
 public sealed record InstructionsView(int Mentality, int Pressing, int Line, int Tempo, int Width, int Passing, bool Counter)
@@ -426,12 +427,15 @@ public sealed record SpellRecord(int Played, int Won, int Drawn, int Lost)
 /// <param name="RecordRead">What you have won lately and how your name is moving.</param>
 /// <param name="Biggest">The biggest job you have held.</param>
 /// <param name="Refused">Applications turned down by a club that will not read you again yet.</param>
+/// <param name="LookingForClub">Whether clubs may come to you with their jobs; off, only those you told you would listen do.</param>
+/// <param name="LookingForNation">The same for countries.</param>
 public sealed record JobsView(bool Managing, string? Club, int Reputation, string? UnemployedSince,
                               IReadOnlyList<VacancyView> Vacancies, IReadOnlyList<JobOfferView> Talking,
                               IReadOnlyList<SpellView> Spells, string? Country = null, int Ceiling = 0,
                               long? ClubId = null, int ClubSize = 0, int? ClubPlace = null, string? League = null,
                               int Board = 50, string? FormRead = null, string? RecordRead = null, int Biggest = 0,
-                              IReadOnlyList<JobOfferView>? Refused = null);
+                              IReadOnlyList<JobOfferView>? Refused = null,
+                              bool LookingForClub = true, bool LookingForNation = true);
 
 /// <param name="Window">The international window open today, if one is; null the rest of the year.</param>
 /// <param name="Since">The day you took the country.</param>

@@ -391,6 +391,18 @@ public sealed partial class CareerGame
         DrawStagesAhead(day, competitions, TournamentYear,
             (competition, edition, fileYear) => TournamentSchedule(competition, edition - fileYear),
             competition => Enumerable.Range(day.Year - Math.Max(1, Cycle.Span(competition)), Math.Max(1, Cycle.Span(competition)) + 1));
+        // the groups of a campaign still to begin are drawn months ahead, as the real draws are, so
+        // its matches are in the calendar long before the first of them (rather than on its day)
+        DrawOpeningStagesAhead(day, competitions, TournamentYear,
+            (competition, edition, fileYear) => TournamentSchedule(competition, edition - fileYear),
+            _ => [day.Year, day.Year + 1], club: false,
+            (body, competition, stage, edition, schedule) =>
+            {
+                // as on the first day: the edition's places, even when another competition has sent
+                // teams in already (the Nations League to the Gold Cup's prelims)
+                if (!EditionStarted(edition, competition.Id) || stage.Id == FirstStage(schedule))
+                    BeginNationalEdition(body, competition, edition);
+            });
         // a tournament's squads are picked when its first match comes round, not in a window
         if (Calendar().Tournaments.FirstOrDefault(t =>
                 string.CompareOrdinal(t.From, Iso(day)) <= 0 && string.CompareOrdinal(Iso(day), t.To) <= 0) is { } tournament)

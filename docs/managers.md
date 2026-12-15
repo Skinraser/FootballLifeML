@@ -125,7 +125,11 @@ what a transfer market mostly consists of.
   day it can trade, and only for a man good enough to start, looking as far down as a starter may be
   (six below its eleven, not the usual three: the world's best keepers are 83–85, so a side whose
   eleven is 85 could otherwise never find one); if nobody is to be had it shops as it otherwise
-  would. A club never sells a man whose line it would leave short — whether he stays at the end of
+  would. A world club short of a keeper takes one three levels better than its best where no
+  starter can be had, looking at most twenty below its eleven (`KeeperGain`, `KeeperReach`): the
+  source data gives sides of foreign imports in India, Hong Kong, Malaysia and Vietnam keepers
+  fifteen levels below them, none better was ever for sale where they looked, and they kept them
+  season after season, conceding goals no real side does (docs/match-engine.md). A club never sells a man whose line it would leave short — whether he stays at the end of
   his contract is a matter of talks he has a say in (docs/contracts.md) — and never keeps fewer than two keepers fit for its first team (within twelve levels of
   its eleven; the academy's boys do not count). Counting them was how Real Madrid, with four academy
   keepers rated 53–70, sold Lunin in July, lost Courtois to retirement in June and played a 57 in
@@ -139,6 +143,9 @@ what a transfer market mostly consists of.
   to the shape he needs and the age he leans towards.
 
 ## The men themselves (2026-12-11)
+
+> Planned 2026-12-15: the standing number below goes, and the world's managers are read the way
+> you are, by record, where known and known for. See [manager-standing.md](manager-standing.md).
 
 `CareerGame.ManagerPeople`, tables `career_manager` and `career_manager_spell`. Every manager is
 made up for now; real ones may come later for the top leagues of the bigger nations.

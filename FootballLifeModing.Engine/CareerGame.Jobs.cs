@@ -308,23 +308,7 @@ public sealed partial class CareerGame
         // one conversation at a time: a club will not talk to a manager who is already talking
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE status = 'open' AND kind = 'approach'") > 0) return;
         var me = CaseFor(c);
-        // the longer you are out of work the further down you will look, as a manager does: a
-        // career with nothing near its last job would otherwise never be offered anything
-        var weeksOut = c.UnemployedSince is { } since
-            ? Math.Max(0, (c.Date.DayNumber - DateOnly.ParseExact(since, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber) / 7)
-            : 0;
-        var floor = me.Biggest - 30 - weeksOut * 3;
-        // a club that has already talked to you about this job, either way, does not ask again
-        var asked = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_job_offer")
-            .ToLookup(x => x.Club, x => x.Date);
-        var watching = WatchList();
-        // a club you offered yourself to that said it would keep you in mind counts as one you told
-        foreach (var club in PushedClubs(day)) watching[club] = true;
-        var candidates = Vacancies()
-            .Where(v => v.Reputation >= floor || watching.ContainsKey(v.ClubId))
-            .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
-            .Where(v => !asked[v.ClubId].Any(d => string.CompareOrdinal(d, v.Opened) >= 0))
-            .ToList();
+        var (candidates, watching) = MayCall(c, me, day);
         if (candidates.Count == 0) return;
         // a club asks when you clear its bar by enough to be worth the call: by more when you are
         // in a job, which it would have to prise you out of, than when you are free. A club that
@@ -344,6 +328,62 @@ public sealed partial class CareerGame
              $"{name} are looking for a manager — {pick.Reason} — and have asked whether you would take the job. " +
              $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert,
              data: JobCard("approach", pick.ClubId, pick.Kind, id, pick.Reason, day.AddDays(JobOfferDays)));
+    }
+
+    /// <summary>
+    /// The open jobs whose club may call you this week, before any of them has weighed you: near
+    /// enough the size of what you have held, not yours already, not asked before, and of a kind
+    /// you said you are looking for. With them, the clubs watching you and whether you told them.
+    /// </summary>
+    internal (List<VacancyRow> Jobs, Dictionary<long, bool> Watching) MayCall(Row c, ManagerCase me, DateOnly day)
+    {
+        // the longer you are out of work the further down you will look, as a manager does: a
+        // career with nothing near its last job would otherwise never be offered anything
+        var weeksOut = c.UnemployedSince is { } since
+            ? Math.Max(0, (c.Date.DayNumber - DateOnly.ParseExact(since, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber) / 7)
+            : 0;
+        var floor = me.Biggest - 30 - weeksOut * 3;
+        // a club that has already talked to you about this job, either way, does not ask again
+        var asked = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_job_offer")
+            .ToLookup(x => x.Club, x => x.Date);
+        var watching = WatchList();
+        // a club you offered yourself to that said it would keep you in mind counts as one you told
+        foreach (var club in PushedClubs(day)) watching[club] = true;
+        // a manager who has said he is not looking is not called — except by a club he told he
+        // would listen to, or one he offered himself to, which is him asking
+        var looking = Looking();
+        var candidates = Vacancies()
+            .Where(v => (v.Kind == "nation" ? looking.Nation : looking.Club) || watching.GetValueOrDefault(v.ClubId))
+            .Where(v => v.Reputation >= floor || watching.ContainsKey(v.ClubId))
+            .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
+            .Where(v => !asked[v.ClubId].Any(d => string.CompareOrdinal(d, v.Opened) >= 0))
+            .ToList();
+        return (candidates, watching);
+    }
+
+    /// <summary>Whether you want clubs, and countries, to come to you with their jobs. Both until you say otherwise.</summary>
+    internal (bool Club, bool Nation) Looking()
+    {
+        var row = _conn.Rows<(long Club, long Nation)>("SELECT club, nation FROM career_looking WHERE id = 1");
+        return row.Count == 0 ? (true, true) : (row[0].Club != 0, row[0].Nation != 0);
+    }
+
+    /// <summary>
+    /// Tells the market whether you are looking for a club job, or a national one. Not looking,
+    /// nobody calls you about one — only a club you told you would listen to, or offered yourself
+    /// to. You can still apply for any job yourself.
+    /// </summary>
+    public JobsView SetLooking(string job, bool on)
+    {
+        if (job is not ("club" or "nation")) throw new InvalidOperationException("job is club or nation");
+        Require();
+        var (club, nation) = Looking();
+        if (job == "club") club = on; else nation = on;
+        _conn.Execute("""
+            INSERT INTO career_looking (id, club, nation) VALUES (1, @club, @nation)
+            ON CONFLICT(id) DO UPDATE SET club = excluded.club, nation = excluded.nation
+            """, new { club = club ? 1 : 0, nation = nation ? 1 : 0 });
+        return Jobs();
     }
 
     long Offer(VacancyRow v, string kind, DateOnly date, DateOnly decides, DateOnly expires, string? note) =>
@@ -871,6 +911,7 @@ public sealed partial class CareerGame
         var spells = SpellViews();
 
         var managing = Managing(c);
+        var looking = Looking();
         var league = managing && _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @club", new { club = c.ClubId }) is { } lg
             ? leagues.GetValueOrDefault(lg) : null;
         return new JobsView(managing, managing ? ClubName(c.ClubId) : null, (int)c.Reputation, c.UnemployedSince,
@@ -878,7 +919,7 @@ public sealed partial class CareerGame
             ClubId: managing ? c.ClubId : null, ClubSize: managing ? StandingOf(c.ClubId, "club") : 0,
             ClubPlace: managing ? LeaguePlaceOf(c.ClubId, c.SeasonYear) : null, League: league,
             Board: (int)c.BoardConfidence, FormRead: me.FormRead, RecordRead: me.RecordRead, Biggest: me.Biggest,
-            Refused: refused);
+            Refused: refused, LookingForClub: looking.Club, LookingForNation: looking.Nation);
     }
 
     /// <summary>Every job you have held, newest first, with your record in it.</summary>

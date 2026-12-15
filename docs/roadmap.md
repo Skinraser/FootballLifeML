@@ -365,7 +365,8 @@ Keeping it for everybody was never on: the world writes 222,000 player-match row
 your side writes forty. The world's own tier was cut to what actually happened at the same time:
 50.8 MB of player_match became 14.5 MB with goals, assists and cards untouched. What is still to
 do in §11 is season reviews and all-time records.
-- Season reviews and all-time records.
+- ~~Season reviews and all-time records.~~ **Built 2026-12-15** ([history.md](history.md)): runs,
+  debuts and first goals, club records since the career began, and the season review popup.
 
 ## From real life, worth stealing
 

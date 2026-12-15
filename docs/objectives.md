@@ -158,7 +158,15 @@ place is read from (`SettleYourSeason`). Only a group of your own league superse
 
 ## How they are judged
 
-On the day the season is written up, `JudgeObjectives` marks every open row:
+**A cup or European run is judged the day it ends**, not at the write-up: knocked out, or the
+trophy lifted, and `JudgeLateObjectives` (every day) closes the objective that day, moves the board
+by its weight and sends the board's word on it. `StillInCup` says a domestic run is going while the
+club has a tie undecided, has won its last tie short of the final, or has not played yet (it comes in
+at a later round). The write-up lists those already closed but does not move the board for them a
+second time. (Until 2026-12-14 a cup was only judged at the write-up, so a DFB-Pokal lost in the
+second round stayed open until May.)
+
+On the day the season is written up, `JudgeObjectives` marks every row still open:
 
 - **a league** is met by finishing at or above its place;
 - **the books** by the season's profit reaching the number asked for. That number can be zero or

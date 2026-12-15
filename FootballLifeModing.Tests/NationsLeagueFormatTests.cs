@@ -48,7 +48,8 @@ public class NationsLeagueFormatTests
         var w = NewWorld(withNext: true);
         using var tmp = w.Tmp;
         using var db = w.Db;
-        w.PlayUntil(new DateOnly(2030, 6, 30));
+        // before the edition's draw, three months ahead of its September start (DrawOpeningStagesAhead)
+        w.PlayUntil(new DateOnly(2030, 5, 1));
         var codes = w.Unl.Entry.Rows.SelectMany(r => r.Members).ToList();
         var stages = new[] { "unl-a", "unl-b", "unl-c" };
         var club = db.Connection.Query<(string Code, long Club)>(

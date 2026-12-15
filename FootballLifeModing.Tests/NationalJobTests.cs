@@ -381,6 +381,26 @@ public class NationalJobTests
     }
 
     [Fact]
+    public void A_country_that_qualified_keeps_its_manager_until_its_finals_are_over()
+    {
+        var (tmp, db, _) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, StructureTests.RepoFile("data", "structures"));
+        // 1 is through to the Euro's group stage; 2 is only in its play-offs
+        db.Connection.Execute("""
+            INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES
+                (2028, 'euro', 'euro-gs', 1), (2028, 'euro-q', 'euro-po-f', 2)
+            """);
+        var autumn = game.WaitingForFinals(new DateOnly(2027, 11, 20));
+        Assert.Contains(1L, autumn);
+        Assert.DoesNotContain(2L, autumn);
+        Assert.Contains(1L, game.WaitingForFinals(new DateOnly(2028, 7, 9)));
+        // once the final has been played the association judges the tournament, and him with it
+        Assert.DoesNotContain(1L, game.WaitingForFinals(new DateOnly(2028, 7, 10)));
+    }
+
+    [Fact]
     public void Your_country_can_let_your_contract_run_out()
     {
         var (tmp, db, game, _) = World();

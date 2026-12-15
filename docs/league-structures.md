@@ -62,6 +62,11 @@ otherwise.
 ```
 
 - **`places`** is an inclusive range of final league positions.
+- **`rounds`** above 1 does not repeat the first pass in the same order. Every later pass plays the
+  same pairings in an order drawn for it, as real leagues do (`FixtureGenerator.Rounds`): the second
+  and fourth swap every venue, nobody plays three running at home or away where the size allows it,
+  and a pair never meets in two rounds running. The same holds for groups and tournaments that
+  meet more than once.
 - **Play-off `format`** names a reusable bracket:
   - `eliminator2-semis2-final1`: 5v8 and 6v7 one-off, then two-legged semis against 3 and 4, then a one-off final.
   - `semis2-final1`: 3v6 and 4v5 over two legs, then a one-off final.

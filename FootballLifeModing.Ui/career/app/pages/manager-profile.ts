@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { Crest } from '@ui/shared/crest';
-import { INSTRUCTION_CHOICES, InstructionKey, ManagerProfile } from '../core/models';
+import { INSTRUCTION_CHOICES, InstructionKey, ManagerProfile, ManagerSeason } from '../core/models';
 import { ordinal } from '../core/format';
 import { CareerPage } from '../shared/career-page';
 import { TeamLink } from '../shared/team-link';
@@ -102,28 +102,41 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
             </section>
           } @else {
             <section class="card">
-              <h3>His record</h3>
-              <table class="rec">
-                <thead><tr><th>Season</th><th>Club</th><th>League</th><th>Finished</th><th>Won</th><th>The board said</th></tr></thead>
-                <tbody>
-                  @for (r of rows(); track $index) {
-                    <tr [class.before]="r.beforeCareer">
-                      <td class="n">{{ r.season }}</td>
-                      <td><span class="crest-line"><fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" style="--crest-size: 18px" />
-                        <a [flTeam]="r.clubId">{{ r.club }}</a></span></td>
-                      @if (r.beforeCareer) { <td colspan="4">before the career</td> }
-                      @else {
-                        <td>{{ r.league ?? '—' }}</td>
-                        <td class="n">{{ r.finished ? ordinal(r.finished) : '—' }}</td>
-                        <td class="muted">{{ r.honours ?? '' }}</td>
-                        <td>@if (r.verdict) { <span class="tag" [class]="'tag ' + r.tone">{{ r.verdict }}</span> }</td>
-                      }
-                    </tr>
-                  } @empty {
-                    <tr><td colspan="6" class="muted">He has not managed a club yet.</td></tr>
+              <div class="rec-h"><h3>His career, job by job</h3>
+                <span class="muted">{{ m.seasons }} {{ m.seasons === 1 ? 'season' : 'seasons' }} · {{ m.trophies }} {{ m.trophies === 1 ? 'trophy' : 'trophies' }}</span></div>
+              @for (j of jobs(); track $index) {
+                <article class="job" [class.now]="j.now" [class.old]="j.beforeOnly">
+                  <header class="job-h">
+                    <fl-crest kind="clubs" [id]="j.clubId" [name]="j.club" style="--crest-size: 30px" />
+                    <div class="job-t">
+                      <a [flTeam]="j.clubId">{{ j.club }}</a>
+                      <small>{{ j.years }}{{ j.count ? ' · ' + j.count + (j.count === 1 ? ' season' : ' seasons') : '' }}{{ j.league ? ' · ' + j.league : '' }}</small>
+                    </div>
+                    @if (j.ending) { <span class="tag" [class]="'tag ' + j.endTone">{{ j.ending }}</span> }
+                  </header>
+                  @if (j.won.length) {
+                    <div class="won">@for (w of j.won; track $index) { <span class="hchip cup">{{ w }}</span> }</div>
                   }
-                </tbody>
-              </table>
+                  @for (r of j.seasons; track $index) {
+                    <div class="srow" [class.gold]="r.gold">
+                      <span class="sy n">{{ r.season }}</span>
+                      <span class="sf">
+                        @if (r.finished) { <b [class.champ]="r.finished === 1">{{ r.finished === 1 ? '1st · Champions' : ordinal(r.finished) }}</b> }
+                        @else { <b class="dim">{{ r.verdict === 'In charge' ? 'under way' : '—' }}</b> }
+                        <small>{{ r.left ? 'the club’s place; he had left' : r.league ?? '' }}</small>
+                      </span>
+                      <span class="runs">
+                        @for (x of r.runs ?? []; track $index) {
+                          <span class="hchip" [class]="'hchip ' + (x.won ? 'cup' : 'ran')">{{ x.won ? 'Won the ' + x.competition : x.competition + ' · ' + x.reached }}</span>
+                        } @empty { @if (r.finished) { <span class="none">no cup run</span> } }
+                      </span>
+                    </div>
+                  }
+                  @if (j.before) { <p class="before">{{ j.before }}</p> }
+                </article>
+              } @empty {
+                <p class="muted">He has not managed a club yet.</p>
+              }
             </section>
           }
 
@@ -205,6 +218,32 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
     .lines > div > span { color: var(--muted); }
     .lines b { text-align: right; }
     .lines b.good { color: var(--good); } .lines b.warn { color: var(--accent); } .lines b.bad { color: var(--danger); }
+    .rec-h { display: flex; align-items: baseline; gap: 12px; }
+    .rec-h .muted { margin-left: auto; }
+    .job { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--line); flex: none; }
+    .job.now { border-color: rgba(245, 184, 61, .45); }
+    .job.old { opacity: .7; }
+    .job-h { display: flex; align-items: center; gap: 12px; }
+    .job-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .job-t a { font: 700 18px var(--heading); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .job-t small { color: var(--faint); font-size: 12.5px; }
+    .won { display: flex; flex-wrap: wrap; gap: 5px; }
+    .hchip { font: 600 11.5px var(--body-font); padding: 2px 8px; border-radius: 6px; white-space: nowrap; background: rgba(255, 255, 255, .06); color: var(--muted); }
+    .hchip.cup { background: rgba(245, 184, 61, .16); color: var(--accent); }
+    .hchip.ran { background: rgba(140, 196, 255, .1); color: #8cc4ff; }
+    .srow { display: grid; grid-template-columns: 64px 190px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px;
+      border-top: 1px solid var(--line); font-size: 13px; }
+    .srow.gold { background: rgba(245, 184, 61, .06); border-radius: 8px; }
+    .srow .sy { font: 700 14px var(--heading); color: var(--muted); }
+    .srow .sf { display: flex; flex-direction: column; min-width: 0; }
+    .srow .sf b { font: 800 15px var(--heading); }
+    .srow .sf b.champ { color: var(--accent); }
+    .srow .sf b.dim { color: var(--faint); font-weight: 600; }
+    .srow .sf small { color: var(--faint); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .srow .runs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .srow .none { color: var(--faint); font-size: 12px; }
+    .before { margin: 0; font-size: 12.5px; color: var(--faint); font-style: italic; }
     ${MANAGER_STYLES}
     @media (max-width: 1300px) { .cols { grid-template-columns: 300px minmax(0, 1fr); } .cols > .card:last-child { grid-column: 1 / -1; } }
   `,
@@ -228,6 +267,53 @@ export class ManagerProfilePage extends CareerPage {
   /** The middle column: his record, or the player he was. */
   protected readonly showPlayer = computed(() => this.tabs[this.tab()] === 'As a player');
   protected readonly rows = computed(() => this.m()?.record ?? []);
+
+  /**
+   * His record a job at a time, newest first: the club, the years, how it ended, what was won
+   * there, and each season under it with its league finish and every cup and continental run.
+   * Rows come newest first, a spell's seasons together; a part from before the career closes it.
+   */
+  protected readonly jobs = computed(() => {
+    const m = this.m();
+    if (!m) return [];
+    const groups: ManagerSeason[][] = [];
+    for (const r of m.record) {
+      const last = groups[groups.length - 1];
+      // a new job starts where the club changes, or after the before-the-career line that opened the last one
+      if (!last || last[last.length - 1].clubId !== r.clubId || last[last.length - 1].beforeCareer) groups.push([r]);
+      else last.push(r);
+    }
+    const endings = new Set(['Sacked', 'Left for a bigger job', 'Not renewed', 'Retired']);
+    return groups.map((g, i) => {
+      const seasons = g.filter(r => !r.beforeCareer);
+      const early = g.find(r => r.beforeCareer);
+      const newest = g[0];
+      const now = i === 0 && m.status === 'work' && m.clubId === newest.clubId;
+      const firstYear = (early ?? seasons[seasons.length - 1]).season.slice(0, 4);
+      const lastLabel = seasons[0]?.season ?? early?.season ?? '';
+      const lastYear = /^\d{4}[/–]\d{2}$/.test(lastLabel) ? '20' + lastLabel.slice(5) : lastLabel.slice(-4);
+      const years = now ? `${firstYear} – now` : firstYear === lastYear ? firstYear : `${firstYear} – ${lastYear}`;
+      const ending = now ? 'In charge' : endings.has(newest.verdict) || (newest.verdict && newest.verdict !== 'Champions' && newest.verdict !== 'In charge' && !newest.beforeCareer)
+        ? newest.verdict : '';
+      const won = seasons.flatMap(r => [
+        ...(r.finished === 1 && r.league ? [`${r.league} ${r.season}`] : []),
+        ...(r.runs ?? []).filter(x => x.won).map(x => `${x.competition} ${r.season}`),
+      ]);
+      return {
+        clubId: newest.clubId, club: newest.club, now, years, ending,
+        endTone: now ? 'good' : newest.tone === 'bad' ? 'bad' : newest.tone === 'info' ? 'info' : '',
+        league: seasons.find(r => r.league)?.league ?? null,
+        count: seasons.length,
+        // a season he left before its end: the finish and the runs are the club's, not his
+        seasons: seasons.map(r => ({ ...r, gold: r.finished === 1 || (r.runs ?? []).some(x => x.won),
+          left: !!r.verdict && r.verdict !== 'Champions' && r.verdict !== 'In charge' })),
+        won,
+        beforeOnly: seasons.length === 0,
+        before: early ? (seasons.length ? `Before the career he had been there since ${early.season.slice(0, 4)}: only the years are known.`
+          : `${early.season}, before the career: only the years are known.`) : null,
+      };
+    });
+  });
 
   protected readonly bars = computed(() => {
     const p = this.m()?.plan;

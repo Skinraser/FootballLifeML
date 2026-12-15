@@ -29,6 +29,9 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   if (d?.card === 'job' && (d.stage === 'approach' || d.stage === 'offered' || d.stage === 'refused')) return { label: 'Talks', path: '/jobs/talking' };
   if (m.linkKind === 'job' || d?.card === 'job') return { label: 'Jobs', path: '/jobs' };
   if (d?.card === 'match' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };
+  if (d?.card === 'history' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };
+  // the season's end opens its review, over the trophy cabinet (docs/history.md)
+  if (d?.card === 'season' && d.season && d.clubId) return { label: 'Season review', path: '/manager/trophies', query: { review: d.season, club: d.clubId } };
   // a sponsor's proposal, review or clause is answered and read on the club's Finances screen
   if (m.kind === 'sponsor' || m.kind === 'finance') return { label: 'Club finances', path: '/club/finances' };
   if (d?.card === 'intake' || (d?.card === 'move' && (d.stage === 'promoted' || d.stage === 'youthReleased'))) return { label: 'Academy', path: '/academy' };

@@ -169,7 +169,7 @@ ninety minutes, and is left alone: either way it reads as a draw.
 
 | | Engine, equal sides | Real squads, AI styles (Championship pairs) | World season, real career | Real |
 |---|---|---|---|---|
-| Goals | 1.34 | 1.5–1.75 | 1.72 | 1.3–1.65 |
+| Goals | 1.34 | 1.5–1.75 | 1.45 | 1.3–1.65 |
 | Shots / on target | 11.9 / 4.1 | 13–15 / 4.5–5 | 12.7 / – | 12.5–13.5 / 4.3–4.7 |
 | xG | 1.43 | 1.6–1.8 | 1.57 | ≈ goals |
 | Corners / fouls | 5.0 / 12.0 | 5.2 / 11–12 | – / 12.8 | 5 / 11–12 |
@@ -177,9 +177,20 @@ ninety minutes, and is left alone: either way it reads as a draw.
 | Home win / draw | 42 / 24 % | | 45 / 21 % | 44 / 26 % |
 | Ball in play | 54 min | 53 min | | 54–56 min |
 
-- **The whole world** scores 3.4 goals a match, a little above top leagues (2.6–3.3). The lower
-  divisions pull it up: many of their clubs have keepers far below the rest of the side, and
-  matches with such a keeper average 4.6. Goals run about 9% above xG for the same reason.
+- **The whole world** (measured 2026-12-14 on a five-season world save, about 77,000 league
+  matches a season) scores 2.9 goals a league match, 2.88–2.95 every season, and goals come to
+  1.01 of xG. Top divisions 3.02, the fourth level 2.79; domestic cups 2.98, continental matches
+  3.2. The old figure of 3.4, and 4.6 where a side's keeper was far below it, predate clubs
+  keeping their keepers.
+- **A few countries still score too much in their first seasons**: India 5.0, Hong Kong 4.5,
+  Vietnam 4.3, Cambodia 4.5, with goals up to 1.5 of xG. The source data gives their sides of
+  foreign imports local keepers up to fifteen levels below them (617 of the world's 4,834 clubs
+  start with their best keeper ten or more below their eleven). The world market now signs such a
+  club a better keeper even where none good enough to start can be had (docs/managers.md, *Every
+  line covered*); India came down from 4.0 to 3.05 in a season. Where the best shooters' finishing
+  is level with the keepers' shot-stopping, as in Hong Kong and Vietnam, every chance is worth
+  about half as much again as its xG whatever the keepers' levels: the shot sets the usual gap at
+  thirteen (`Shot`), and nothing narrows it there.
 - **The AI styles** together score 2.8 a match between equal synthetic sides, against 2.7 for two
   default sides.
 - **Strength and the result.** In this database a division is about three levels below the one

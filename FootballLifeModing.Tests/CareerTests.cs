@@ -84,6 +84,54 @@ public partial class CareerTests
         Assert.All(fixtures, f => Assert.InRange(f.Date, new DateOnly(2026, 8, 8), new DateOnly(2027, 5, 31)));
     }
 
+    [Theory]
+    [InlineData(20, 2)]
+    [InlineData(18, 2)]
+    [InlineData(9, 2)]
+    [InlineData(10, 4)]
+    [InlineData(12, 3)]
+    [InlineData(4, 2)]
+    [InlineData(5, 2)]
+    [InlineData(16, 3)]
+    public void Later_passes_are_drawn_in_their_own_order(int count, int meetings)
+    {
+        for (var seed = 0; seed < 30; seed++) LaterPasses(count, meetings, seed);
+    }
+
+    static void LaterPasses(int count, int meetings, int seed)
+    {
+        var clubs = Enumerable.Range(1, count).Select(i => (long)i).ToList();
+        var rounds = FixtureGenerator.Rounds(clubs, meetings, new Random(seed));
+        var perPass = count % 2 == 0 ? count - 1 : count;
+        Assert.Equal(perPass * meetings, rounds.Count);
+        Assert.All(rounds.SelectMany(r => r).GroupBy(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away))),
+            g => Assert.Equal(meetings, g.Count()));
+        // every return leg swaps the venue of the meeting before it
+        for (var m = 1; m < meetings; m += 2)
+        {
+            var before = rounds.Skip((m - 1) * perPass).Take(perPass).SelectMany(r => r).ToHashSet();
+            Assert.All(rounds.Skip(m * perPass).Take(perPass).SelectMany(r => r),
+                p => Assert.Contains((p.Away, p.Home), before));
+        }
+        // the second pass is not the first one played again in the same order
+        var firstOrder = rounds.Take(perPass).Select(r => r.Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away))).ToHashSet()).ToList();
+        var secondOrder = rounds.Skip(perPass).Take(perPass).Select(r => r.Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away))).ToHashSet()).ToList();
+        Assert.True(Enumerable.Range(0, perPass).Count(i => firstOrder[i].SetEquals(secondOrder[i])) <= perPass / 3,
+            $"seed {seed}: the second pass keeps the first one's order");
+        // nobody meets the same club in two rounds running, and no club plays four running at home or away
+        for (var i = 1; i < rounds.Count; i++)
+            Assert.Empty(rounds[i].Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away)))
+                .Intersect(rounds[i - 1].Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away)))));
+        foreach (var club in clubs)
+        {
+            var venues = rounds.Select(r => r.Any(p => p.Home == club) ? 'H' : r.Any(p => p.Away == club) ? 'A' : '-')
+                .Where(v => v != '-').ToList();
+            var longest = 1;
+            for (int i = 1, run = 1; i < venues.Count; i++) longest = Math.Max(longest, run = venues[i] == venues[i - 1] ? run + 1 : 1);
+            Assert.True(longest <= 3, $"seed {seed}: club {club} plays {longest} running at one venue");
+        }
+    }
+
     [Fact]
     public void Best_eleven_puts_players_in_their_positions()
     {

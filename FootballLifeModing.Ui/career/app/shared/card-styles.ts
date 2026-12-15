@@ -79,6 +79,14 @@ export const CARD_STYLES = `
     .meter .track em { position: absolute; right: 0; top: -4px; width: 2px; height: 16px; background: var(--text); }
     .mc-note { display: flex; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--info-soft); font-size: 13px; color: var(--muted); }
     .mc-note.bad { background: var(--danger-soft); }
+    /* what a match meant beyond its score (docs/history.md): one line each, a dot for good or bad */
+    .history { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+    .history span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 12.5px;
+      background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--text-2); }
+    .history span i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); flex: none; }
+    .history span.bad i { background: var(--loss); }
+    .history.big { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .history.big span { font-size: 14px; padding: 8px 14px 8px 12px; }
     .mc-note b { color: var(--text); }
     .board { padding: 18px 20px; border-radius: 14px; background: var(--inset); border: 1px solid var(--line); }
     .mc-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }

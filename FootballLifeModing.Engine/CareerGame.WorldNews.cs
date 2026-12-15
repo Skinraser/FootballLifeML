@@ -1,5 +1,6 @@
 using Dapper;
 using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Model;
 using FootballLifeModing.Engine.Sim;
 
 namespace FootballLifeModing.Engine;
@@ -22,7 +23,7 @@ public sealed partial class CareerGame
     /// <param name="Yours">It happened in your own country.</param>
     /// <param name="Player">The man whose afternoon it was, for a haul.</param>
     readonly record struct Story(int Weight, string Text, long Fixture, bool Haul, bool Yours,
-                                 string? Player = null, int Goals = 0, int Assists = 0, bool Cup = false);
+                                 string? Player = null, int Goals = 0, int Assists = 0, bool Cup = false, string? Label = null);
 
     /// <summary>
     /// The day's news from everywhere else. Run once a day after the world has played, inside the
@@ -37,6 +38,9 @@ public sealed partial class CareerGame
         var stories = new List<Story>();
         stories.AddRange(Results(d, mine, home));
         stories.AddRange(OneManShows(d, mine, home));
+        // and what needs history rather than a day: runs, and a boy scoring on his debut (docs/history.md)
+        stories.AddRange(WorldRuns(d, mine, home));
+        stories.AddRange(DebutGoals(d, mine, home));
         if (stories.Count == 0) return;
 
         // one match, one line: a hat-trick in a 4-0 was being reported twice, once as the haul and
@@ -149,8 +153,8 @@ public sealed partial class CareerGame
         if (f.Hg is not { } hg || f.Ag is not { } ag) return null;
         var (competition, _) = CardCompetitionOf(s.Fixture);
         var home = CardClubOf(f.Home);
-        var label = s.Haul ? (s.Goals >= WorldNews.ManyGoals ? (s.Goals == 3 ? "Hat-trick" : $"{s.Goals} goals") : $"{s.Assists} assists")
-            : Math.Abs(hg - ag) >= 4 ? "Thrashing" : s.Cup ? "Cup shock" : "Upset";
+        var label = s.Label ?? (s.Haul ? (s.Goals >= WorldNews.ManyGoals ? (s.Goals == 3 ? "Hat-trick" : $"{s.Goals} goals") : $"{s.Assists} assists")
+            : Math.Abs(hg - ag) >= 4 ? "Thrashing" : s.Cup ? "Cup shock" : "Upset");
         return new
         {
             fixtureId = s.Fixture, home, away = CardClubOf(f.Away), homeGoals = hg, awayGoals = ag,
@@ -158,6 +162,103 @@ public sealed partial class CareerGame
             haul = s.Haul ? new { name = s.Player, goals = s.Goals, assists = s.Assists } : null,
         };
     }
+
+    /// <summary>
+    /// The runs the day's results started counting or brought to an end, for clubs you would have
+    /// heard of. Their results over the last year and a bit are read in one go through the date
+    /// index — a run longer than that is rare enough to be counted short.
+    /// </summary>
+    IEnumerable<Story> WorldRuns(DateOnly d, long mine, long? homeNation)
+    {
+        var sides = _conn.Rows<(long Fixture, long Club, double Strength, long? Nation, string Name, long Opponent)>("""
+            SELECT f.id, f.home_club_id, s.strength, c.nation_id, c.name, f.away_club_id FROM fixture f
+            JOIN club c ON c.id = f.home_club_id JOIN career_strength s ON s.club_id = f.home_club_id
+            WHERE f.date = @day AND f.home_goals IS NOT NULL AND c.parent_club_id IS NULL AND f.international_id IS NULL
+            UNION ALL
+            SELECT f.id, f.away_club_id, s.strength, c.nation_id, c.name, f.home_club_id FROM fixture f
+            JOIN club c ON c.id = f.away_club_id JOIN career_strength s ON s.club_id = f.away_club_id
+            WHERE f.date = @day AND f.home_goals IS NOT NULL AND c.parent_club_id IS NULL AND f.international_id IS NULL
+            """, new { day = Iso(d) })
+            .Where(x => x.Club != mine)
+            .Select(x => (x.Fixture, x.Club, x.Name, x.Opponent, Standing: Standing(x.Strength), Yours: homeNation != null && x.Nation == homeNation))
+            .Where(x => WorldNews.WorthWatching(x.Standing, x.Standing, x.Yours))
+            .ToList();
+        if (sides.Count == 0) yield break;
+        var clubs = sides.Select(x => x.Club).ToHashSet();
+        var played = _conn.Rows<(long Id, long Home, long Away, long Hg, long Ag)>($"""
+            SELECT id, home_club_id, away_club_id, home_goals, away_goals FROM fixture f
+            WHERE f.date > @from AND f.date <= @day AND f.home_goals IS NOT NULL AND {NotFriendly("f")} AND f.international_id IS NULL
+              AND (f.home_club_id IN (SELECT value FROM json_each(@ids)) OR f.away_club_id IN (SELECT value FROM json_each(@ids)))
+            ORDER BY f.date, f.id
+            """, new { from = Iso(d.AddDays(-430)), day = Iso(d), ids = SqlExtensions.IdList(clubs) });
+        var byClub = new Dictionary<long, List<(int For, int Against)>>();
+        var lastOf = new Dictionary<long, long>();
+        foreach (var f in played)
+        {
+            lastOf[f.Home] = f.Id;
+            lastOf[f.Away] = f.Id;
+            if (clubs.Contains(f.Home)) (byClub.TryGetValue(f.Home, out var h) ? h : byClub[f.Home] = []).Add(((int)f.Hg, (int)f.Ag));
+            if (clubs.Contains(f.Away)) (byClub.TryGetValue(f.Away, out var a) ? a : byClub[f.Away] = []).Add(((int)f.Ag, (int)f.Hg));
+        }
+        foreach (var x in sides)
+        {
+            // today's match has to be the run's latest: a friendly counts for no run
+            if (!byClub.TryGetValue(x.Club, out var results) || results.Count < 2 || lastOf.GetValueOrDefault(x.Club) != x.Fixture) continue;
+            var now = History.Runs(results);
+            var before = History.Runs(results.Take(results.Count - 1).ToList());
+            // the longest thing to say about the club today, said once
+            var said = History.Kinds
+                .Select(k => now[k] == 0 && History.WorldEndIsNews(k, before[k])
+                    ? (Kind: k, Length: before[k], Ended: true)
+                    : History.WorldMilestone(k, now[k]) ? (Kind: k, Length: now[k], Ended: false) : (Kind: k, Length: 0, Ended: false))
+                .Where(s => s.Length > 0)
+                .OrderByDescending(s => s.Ended).ThenByDescending(s => s.Length).FirstOrDefault();
+            if (said.Length == 0) continue;
+            var opponent = ClubName(x.Opponent);
+            yield return new Story(History.RunWeight(said.Length, said.Ended, x.Standing),
+                said.Ended ? History.Ended(said.Kind, x.Name, said.Length, opponent) : History.Reached(said.Kind, x.Name, said.Length),
+                x.Fixture, Haul: false, x.Yours,
+                Label: said.Ended ? "Run over" : History.Line(said.Kind, said.Length));
+        }
+    }
+
+    /// <summary>
+    /// A boy scoring on his first appearance in senior football. Everybody's season is kept at
+    /// every club (player_season), so a first appearance anywhere is a total of one; and only a
+    /// made-up boy, or a real one too young to have played before the career, can be making his.
+    /// </summary>
+    IEnumerable<Story> DebutGoals(DateOnly d, long mine, long? homeNation)
+    {
+        var began = DateOnly.Parse(CareerBegan());
+        var boys = _conn.Rows<(string Player, string Birth, long Generated, string Club, long ClubId, long Goals, long Fixture,
+                               double Strength, long? Nation, long Apps)>($"""
+            SELECT p.name, p.birth_date, coalesce(p.generated, 0), cl.name, m.club_id, m.goals, m.fixture_id, s.strength, cl.nation_id,
+                   (SELECT sum(apps) FROM player_season x WHERE x.player_id = m.player_id)
+            FROM player_match m
+            JOIN fixture f ON f.id = m.fixture_id
+            JOIN player p ON p.id = m.player_id
+            JOIN club cl ON cl.id = m.club_id
+            JOIN career_strength s ON s.club_id = m.club_id
+            WHERE f.date = @day AND m.club_id <> @mine AND cl.parent_club_id IS NULL AND m.goals > 0
+              AND {NotFriendly("f")} AND f.international_id IS NULL
+            """, new { day = Iso(d), mine });
+        foreach (var b in boys)
+        {
+            if (b.Apps != 1) continue;
+            var age = PlayerItem.AgeAt(b.Birth, d);
+            if (age > History.Youngster) continue;
+            if (b.Generated == 0 && PlayerItem.AgeAt(b.Birth, began) > History.UnplayedBefore) continue;
+            var standing = Standing(b.Strength);
+            var yours = homeNation != null && b.Nation == homeNation;
+            if (!WorldNews.WorthWatching(standing, standing, yours)) continue;
+            if (Against(b.Fixture, b.ClubId) is not { } game) continue;
+            yield return new Story(History.DebutGoalWeight(age, standing),
+                $"{b.Player}, {age}, scored {(b.Goals > 1 ? TimesWord(b.Goals) : "")}{(b.Goals > 1 ? " " : "")}on his debut for {b.Club} against {game.Opponent} ({game.For}–{game.Against}).",
+                b.Fixture, Haul: true, yours, b.Player, (int)b.Goals, 0, Label: "Debut goal");
+        }
+    }
+
+    static string TimesWord(long n) => n switch { 2 => "twice", 3 => "three times", 4 => "four times", _ => $"{n} times" };
 
     /// <summary>Who they played and what it finished, from the fixture the haul was in.</summary>
     (string Opponent, int For, int Against)? Against(long fixtureId, long club)

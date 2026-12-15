@@ -141,13 +141,13 @@ public sealed partial class CareerGame
                 WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.home_goals IS NULL AND m.date >= @today
                   AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
                 """, new { team, today = c.GameDate }) == 0) return;
-        _conn.Execute("""
+        _conn.Execute($"""
             INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, cup_round, cont_match_id, leg)
-            SELECT @season, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
+            SELECT {SeasonOfMatch}, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
             FROM career_cont_match m
             WHERE (m.home_club_id = @team OR m.away_club_id = @team) AND m.home_goals IS NULL AND m.date >= @today
               AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
-            """, new { season = c.Season, team, today = c.GameDate });
+            """, new { season = c.Season, nextOpens = Iso(YourSeasonOpens(c, c.SeasonYear + 1)), team, today = c.GameDate });
     }
 
     /// <summary>
