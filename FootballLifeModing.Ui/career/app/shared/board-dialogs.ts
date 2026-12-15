@@ -238,7 +238,9 @@ export interface BoardTalkData { asks: BoardAskView; watch: BoardWatchView | nul
       <div class="btns"><button type="button" class="btn" (click)="ref.close(true)"><kbd>B</kbd>Close</button></div>
     </div>
   `,
-  styles: POPUP_STYLES + BOARD_STYLES,
+  // Not the meeting's exact styles: two components with identical inline styles stall the production
+  // build (@angular/build 21.2), which writes its output and then never exits.
+  styles: POPUP_STYLES + BOARD_STYLES + `:host { --board-dialog: talk; }`,
 })
 export class BoardTalkDialog extends PadDialog {
   private readonly d = inject<BoardTalkData>(MAT_DIALOG_DATA);
