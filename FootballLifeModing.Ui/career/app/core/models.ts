@@ -563,11 +563,6 @@ export interface Tactics {
   shape: { label: string; value: number }[];
   /** The bench in order: the men you named, the places you left filled with the best left. */
   subs?: SquadRow[];
-}
-
-export interface TransferTarget {
-  id: number;
-  name: string;
   /** Who has the armband and each set piece in the XI as it stands. */
   setPieces?: { lines: SetPieceLine[] } | null;
   /** How well the side knows each shape, in percent; none for a country. */
@@ -598,6 +593,25 @@ export interface TakerChoice {
   auto: number | null;
   /** For the armband: who takes it when the captain comes off. */
   next: string | null;
+  position: string;
+  age: number;
+  level: number;
+  clubId: number | null;
+  club: string | null;
+  nation: string | null;
+  value: number;
+  shortlisted: boolean;
+  /** How his level reads: "68" for a man you know, "61–75" for one you do not (docs/scouting.md). */
+  levelRead: string;
+  /** 0–100, how well you know him. */
+  known: number;
+  /** And that in the words a scout would use. */
+  word: string;
+}
+
+export interface TransferTarget {
+  id: number;
+  name: string;
   position: string;
   age: number;
   level: number;
