@@ -361,3 +361,9 @@ two minds), from factors only (CareerGame.Pitch):
   already within three places of their patience: they part with him that day and offer you the job.
 
 One offer per club per six months; at most three waiting at once. The Watching screen lists them.
+
+**Your club contract** (2026-12-15, docs/manager-contracts.md). A club job now runs to a contract's
+end: the day after it, you leave free with no reputation lost and the club goes on the market. While
+you hold a job, a club that approaches you or offers you the job after an application needs your
+board's permission more than six months from your end; a delighted board in a title run-in refuses,
+and the offer is filed as *blocked*.

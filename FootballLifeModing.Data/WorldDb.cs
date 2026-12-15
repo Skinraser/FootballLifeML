@@ -927,6 +927,16 @@ public sealed class WorldDb : IDisposable
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_friendlies'", transaction: tx) > 0
                 && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_friendlies') WHERE name = 'rules'", transaction: tx) == 0)
                 _conn.Execute("ALTER TABLE career_friendlies ADD COLUMN rules INTEGER NOT NULL DEFAULT 0", transaction: tx);
+            // a contract's terms agreed before you sign (docs/manager-contracts.md), and when a world
+            // manager's contract runs out, likewise without a version
+            foreach (var (table, column, type) in new[]
+                     {
+                         ("career_job_offer", "contract_seasons", "INTEGER"), ("career_job_offer", "contract_said", "TEXT"),
+                         ("career_job_offer", "relegation", "TEXT"), ("career_manager", "contract_ends", "TEXT"),
+                     })
+                if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = @table", new { table }, tx) > 0
+                    && _conn.ExecuteScalar<long>($"SELECT count(*) FROM pragma_table_info('{table}') WHERE name = @column", new { column }, tx) == 0)
+                    _conn.Execute($"ALTER TABLE {table} ADD COLUMN {column} {type}", transaction: tx);
             // a continental score is the whole match, extra time in it (docs/match-engine.md), once
             // per save and without a version, like the two above
             if (_conn.ExecuteScalar<string?>("SELECT value FROM meta WHERE key = 'cont_extra_in_score'", transaction: tx) == null)

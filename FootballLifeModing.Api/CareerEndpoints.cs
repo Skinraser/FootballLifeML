@@ -328,6 +328,14 @@ static class CareerEndpoints
         // a write: a club in a league whose books the career does not keep yet has them set up first
         g.MapGet("/jobs/offers/{id:long}/terms", (World w, long id) => Run(w, c => c.JobTerms(id)));
         g.MapPost("/jobs/offers/{id:long}/terms/{kind}", (World w, long id, string kind) => Run(w, c => c.AskJobPromise(id, kind)));
+        // your contract (docs/manager-contracts.md): read it, ask for a new one, answer an offer
+        g.MapGet("/jobs/contract", (World w) => Get(w, c => c.Contract()));
+        g.MapPost("/jobs/contract/ask", (World w) => Run(w, c => c.AskForContract()));
+        g.MapPost("/jobs/contract/propose/{seasons:int}", (World w, int seasons) => Run(w, c => c.ProposeContractLength(seasons)));
+        g.MapPost("/jobs/contract/take/{seasons:int}", (World w, int seasons) => Run(w, c => new { message = c.TakeContract(seasons) }));
+        g.MapPost("/jobs/contract/decline", (World w) => Run(w, c => new { message = c.DeclineContract() }));
+        g.MapPost("/jobs/offers/{id:long}/contract/{seasons:int}", (World w, long id, int seasons) => Run(w, c => c.ProposeJobContract(id, seasons)));
+        g.MapPost("/jobs/offers/{id:long}/clause-off", (World w, long id) => Run(w, c => c.AskJobClauseOff(id)));
         g.MapPost("/jobs/offers/{id:long}/interview/{n:int}/{answer:int}", (World w, long id, int n, int answer) =>
             Quiet(w, c => c.AnswerInterview(id, n, answer)));
         g.MapGet("/manager/watching", (World w) => Quiet(w, c => { c.FirstWatchList(); return c.Watching(); }));

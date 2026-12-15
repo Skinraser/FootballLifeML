@@ -394,7 +394,9 @@ export type MessageCard =
       team: { player: CardPlayer | null; club: CardClub; line: string; position: string }[];
     }
   | {
-      card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked' | 'not-renewed';
+      card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked' | 'not-renewed'
+        | 'blocked' | 'expired' | 'contract-offer' | 'contract-better' | 'contract-withdrawn' | 'contract-wait' | 'contract-run'
+        | 'contract-remind' | 'contract-relegation';
       offerId: number | null; club: CardClub; job: 'club' | 'nation'; reason: string | null; until: string | null; why: string | null;
       /** How big the job is, and the biggest you have held: the card says which way the step goes, never the numbers. */
       standing: number; yours: number;
@@ -1257,7 +1259,32 @@ export interface JobTermsView {
   insists: string[];
   promises: { kind: 'budget' | 'wages' | 'time'; text: string; amount: number; status: 'pending' | 'refused' | null; said: string | null }[];
   read: string;
+  /** The contract that comes with the job: the board's length, where it stands after yours, its words, its clause. */
+  contract: JobContractView | null;
 }
+
+export interface JobContractView { board: number; seasons: number; said: string; clause: string | null; clauseCanGo: boolean }
+
+/** Your contract and where the board stands on renewing it (docs/manager-contracts.md). */
+export interface ManagerContractView {
+  clubId: number | null;
+  club: string | null;
+  signed: string | null;
+  expires: string | null;
+  seasons: number;
+  relegation: string | null;
+  monthsLeft: number | null;
+  stance: 'none' | 'offer' | 'wait' | 'run';
+  stanceWords: string | null;
+  offerSeasons: number | null;
+  offerSaid: string | null;
+  canAsk: boolean;
+  askRead: string | null;
+  /** How a national job of yours runs, in words. */
+  nation: string | null;
+}
+
+export interface ContractAnswer { seasons: number; agreed: boolean; said: string }
 
 export interface BoardView {
   confidence: number;
@@ -1596,6 +1623,8 @@ export interface JobsView {
   /** Whether clubs, and countries, may come to you with their jobs: off, only those you told you would listen do. */
   lookingForClub: boolean;
   lookingForNation: boolean;
+  /** Your contract, when you hold a job. */
+  contract: ManagerContractView | null;
 }
 
 export interface HomeView {

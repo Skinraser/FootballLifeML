@@ -217,8 +217,9 @@ The approved mockups (claude.ai artifact 37Rof9CutbH3muPfLF3jaU), built:
 - **Match day**: the work column opens with *The other dugout* — the opponent's man, his style and
   shape, his record against you, the last meeting and the staff's line on how to play him.
 
-There are no manager contracts: where the mockups said "Contract to Jun 2032" the screens say how
-long he has been in charge and his record there.
+World managers have contracts with no wage (docs/manager-contracts.md): a club renews or lets one
+run out in the summer it ends, from how the side did against its squad. The screens still say how
+long he has been in charge rather than when his contract ends.
 
 ## What it does not do yet
 

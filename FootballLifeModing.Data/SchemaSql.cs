@@ -518,7 +518,8 @@ static class SchemaSql
                                                          -- the day the offer is off the table
                                                          expires TEXT NOT NULL, status TEXT NOT NULL, note TEXT,
                                                          -- which kind of job is being talked about: 'club' or 'nation'
-                                                         job TEXT NOT NULL DEFAULT 'club')
+                                                         job TEXT NOT NULL DEFAULT 'club',
+                                                         contract_seasons INTEGER, contract_said TEXT, relegation TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_job_offer_status ON career_job_offer (status, decides)";
         // every job you have held, so a manager's record is his spells' and not his club's
@@ -914,7 +915,7 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS career_manager (id INTEGER PRIMARY KEY, name TEXT NOT NULL, nation_id INTEGER,
                                                        born INTEGER NOT NULL, style TEXT NOT NULL, reputation INTEGER NOT NULL,
                                                        club_id INTEGER, status TEXT NOT NULL DEFAULT 'work',
-                                                       since TEXT, player_id INTEGER)
+                                                       since TEXT, player_id INTEGER, contract_ends TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_manager_club ON career_manager (club_id)";
         // every job each of them has held since the career began, and how it ended: sacked, left
@@ -1098,6 +1099,20 @@ static class SchemaSql
                                                              amount INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL,
                                                              set_on TEXT NOT NULL, closed_on TEXT, text TEXT NOT NULL, note TEXT)
             """;
+        // your contract (docs/manager-contracts.md): one row per contract, tied to the spell it was
+        // signed in; a renewal closes the old row and opens a new one. No wage for now. stance is the
+        // board's position on renewing it (none, offer, wait, run), kept so you are told only when it
+        // moves; offer_* is the deal on the table, counter_seasons the board's answer to a length of
+        // yours, asked_on / ask_again your own ask for a new one (docs/manager-contracts.md, "Renewal").
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_manager_contract (id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                                signed TEXT NOT NULL, expires TEXT NOT NULL, seasons INTEGER NOT NULL,
+                                                                relegation TEXT, ended TEXT, why TEXT,
+                                                                stance TEXT NOT NULL DEFAULT 'none', stance_since TEXT,
+                                                                offer_seasons INTEGER, offer_said TEXT, counter_seasons INTEGER,
+                                                                reminded INTEGER NOT NULL DEFAULT 0, asked_on TEXT, ask_again TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_manager_contract_job ON career_manager_contract (job_id)";
         // what a match of yours meant beyond its score (Engine.CareerGame.History, docs/history.md):
         // a run reached or ended, a debut, a first goal, a record broken. Written the evening it is
         // played, because the totals it is read from move on with every match after it.

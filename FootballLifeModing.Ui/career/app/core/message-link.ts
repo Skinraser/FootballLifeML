@@ -27,6 +27,8 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   if (m.kind === 'dressing-room') return { label: 'Dressing room', path: '/dressing-room', query: m.linkId ? { player: m.linkId } : undefined };
   // an offer or a no is answered or read under Talks; the rest of the market's news on the Jobs home
   if (d?.card === 'job' && (d.stage === 'approach' || d.stage === 'offered' || d.stage === 'refused')) return { label: 'Talks', path: '/jobs/talking' };
+  // your contract is read and answered on Jobs → Your career (docs/manager-contracts.md)
+  if (d?.card === 'job' && (d.stage === 'expired' || d.stage.startsWith('contract-'))) return { label: 'Your contract', path: '/jobs/career' };
   if (m.linkKind === 'job' || d?.card === 'job') return { label: 'Jobs', path: '/jobs' };
   if (d?.card === 'match' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };
   if (d?.card === 'history' && d.fixtureId) return { label: 'Match report', path: '/match/report', query: { fixture: d.fixtureId } };

@@ -1,9 +1,10 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../../core/format';
 import { Spell } from '../../core/models';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
 import { ResignData, ResignDialog } from '../../shared/job-dialogs';
+import { ContractData, ContractOfferDialog } from '../../shared/board-dialogs';
 import { padFocus } from '../../shared/pad-list';
 import { CARD_STYLES, TX_STYLES } from '../transfers/common';
 import { JOB_STYLES, JobsBar, JobsStep } from './common';
@@ -37,6 +38,27 @@ import { JOB_STYLES, JobsBar, JobsStep } from './common';
             } @empty { <p class="muted">No spells yet.</p> }
           </div>
           <div class="side">
+            @if (j.contract; as k) {
+              <span class="k">Your contract</span>
+              @if (k.club) {
+                <div class="ct">
+                  <b>{{ k.club }} · to {{ k.expires ? day(k.expires) : '' }}</b>
+                  <small>{{ k.seasons === 1 ? 'One season' : k.seasons + ' seasons' }} from {{ k.signed ? day(k.signed) : '' }}{{ k.monthsLeft !== null ? ' · ' + monthsWord(k.monthsLeft) + ' left' : '' }}</small>
+                  @if (k.relegation) { <small class="warn">{{ k.relegation }}</small> }
+                  <p [class.good]="k.stance === 'offer'" [class.bad]="k.stance === 'run'">{{ k.stanceWords }}</p>
+                </div>
+                @if (k.stance === 'offer') {
+                  <button type="button" class="leave go" data-contract (click)="answerOffer()">
+                    <b>Answer the board's offer</b><small>Sign it, name a length of your own, or turn it down.</small>
+                  </button>
+                } @else {
+                  <button type="button" class="leave go" data-contract [disabled]="!k.canAsk || busy()" (click)="askForContract()">
+                    <b>Ask for a new contract</b><small>{{ k.askRead }}</small>
+                  </button>
+                }
+              }
+              @if (k.nation) { <p class="muted nat">{{ k.nation }}</p> }
+            }
             <span class="k">Leave a job</span>
             <button type="button" class="leave" data-leave="club" [disabled]="!j.managing" (click)="resign('club')">
               <b>{{ j.managing ? 'Resign at ' + j.club : 'Resign at your club' }}</b>
@@ -75,10 +97,20 @@ import { JOB_STYLES, JobsBar, JobsStep } from './common';
     .leave:focus, .leave:hover { outline: none; border-color: var(--danger); box-shadow: 0 0 0 2px var(--danger) inset; }
     .leave:disabled { opacity: .5; border-color: var(--line); cursor: default; }
     .leave:disabled b { color: var(--faint); }
+    .ct { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); }
+    .ct b { font: 700 18px var(--heading); }
+    .ct small { color: var(--faint); font-size: 12.5px; }
+    .ct .warn { color: var(--danger); }
+    .ct p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .ct p.good { color: var(--good); } .ct p.bad { color: var(--danger); }
+    .leave.go { border-color: rgba(245, 184, 61, .35); }
+    .leave.go b { color: var(--accent); }
+    .leave.go:focus, .leave.go:hover { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+    .nat { font-size: 13px; margin: 0; }
   `],
 })
 export class JobsCareerPage extends JobsStep {
-  protected override readonly hints = '✚ Spells and leaving · A Resign · B Back';
+  protected override readonly hints = '✚ Spells, contract and leaving · A Choose · B Back';
   protected readonly day = day;
   protected readonly total = computed(() => (this.jobs()?.spells ?? []).reduce((t, s) => ({
     played: t.played + s.record.played, won: t.won + s.record.won, drawn: t.drawn + s.record.drawn, lost: t.lost + s.record.lost,
@@ -96,6 +128,33 @@ export class JobsCareerPage extends JobsStep {
   protected ended(why: string) {
     if (!why) return 'Ended';
     return why.charAt(0).toUpperCase() + why.slice(1);
+  }
+
+  protected readonly busy = signal(false);
+
+  protected monthsWord(m: number) { return m <= 0 ? 'Weeks' : m === 1 ? 'One month' : `${m} months`; }
+
+  protected async answerOffer() {
+    const k = this.jobs()?.contract;
+    if (!k) return;
+    const ref = openCareerDialog<ContractOfferDialog, ContractData, boolean>(this.dialog, ContractOfferDialog, { contract: k },
+      { width: 'min(760px, 92vw)', autoFocus: false });
+    if (await firstValue(ref.afterClosed())) await this.load();
+    requestAnimationFrame(() => padFocus(['.tx [data-contract]:not([disabled])', '.tx [data-first]'], { take: true }));
+  }
+
+  protected async askForContract() {
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      await this.act(async () => {
+        const r = await this.api.askForContract();
+        return { message: r.said };
+      });
+    } finally {
+      this.busy.set(false);
+    }
+    requestAnimationFrame(() => padFocus(['.tx [data-contract]:not([disabled])', '.tx [data-first]'], { take: true }));
   }
 
   protected async resign(kind: 'club' | 'nation') {

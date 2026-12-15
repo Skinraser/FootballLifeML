@@ -1,7 +1,7 @@
 # Your contract
 
-Status: **design, updated 2026-12-15.** Nothing here is built yet; step 1 is next (see "Order of
-building").
+Status: **steps 1–5 built without wages, 2026-12-15** (branch `manager-contracts`). Everything
+marked *(with wages)* waits; see "As built" at the end for where the code differs from the design.
 
 **No manager wages for now (decided 2026-12-15).** The contract is its length, its end and how it
 ended; there is no wage. So everything priced in your wages waits with it: the wage itself, the
@@ -322,7 +322,7 @@ separate piece of work, and the two meet in five places:
 5. **Clauses, bonuses and the world's contracts**: relegation clause, the objective bonus, and
    contracts for the world's managers, so that moving one up pays his club and sacking one costs it.
 
-Each step can be played on its own, and step 1 already changes something real: a sacking costs money.
+Each step can be played on its own.
 
 ## Open questions
 
@@ -339,3 +339,33 @@ Each step can be played on its own, and step 1 already changes something real: a
 
 Agents. Image rights. Staff you bring with you: the club's backroom stays its own, as it does today.
 A manager owing his club money for walking out. Gardening leave. A national manager's wage.
+
+
+## As built (2026-12-15)
+
+- **Code**: `Engine/CareerGame.Contract.cs` (your contract, the stance, asking, a job's terms,
+  permission), world managers in `CareerGame.ManagerPeople.cs` (`contract_ends`, `ManagersSummer`).
+  Table `career_manager_contract`; columns `contract_seasons`, `contract_said`, `relegation` on
+  `career_job_offer` and `contract_ends` on `career_manager`, added on open with no version bump.
+- **Seasons counted**: a first contract counts the season under way as one unless fewer than 90
+  days of it are left; a renewal adds whole seasons to the current end.
+- **Stance lines**: offer at confidence 55 and on course; wait 40–55; run below 40. Taken back below
+  45; a wait turns to run below 30, to an offer at 60 and on course; run back to an offer at 65.
+  At the season's verdict a waiting board offers if the target was met (confidence ≥ 40) or at 55
+  if it was not, and otherwise lets it run. A delighted board (≥ 80) starts reading 18 months out.
+- **Turning an offer down** fixes the stance at "run" for the rest of that contract (−2 confidence).
+  Signing is +2.
+- **Asking yourself** is a button on the contract card (Jobs → Your career), not a row in the board
+  talk. A no (more than 18 months left, confidence below 55, or off course) holds until the
+  season's end.
+- **Permission**: needed only for club approaches more than six months before your end with a
+  stance other than "run"; refused only when the board is delighted (≥ 80), the club is top three
+  and the season has 120 days or fewer left. A refused application or approach becomes a
+  "blocked" offer and a message.
+- **Relegation clause**: put in by a careful board (≥ 0.5) whose league ask is "Stay up", on a first
+  contract or a renewal. Asking for it out works when the board's goodwill is 2 or more. Relegation
+  sets the end to the day it is confirmed, and you leave free the next day.
+- **World managers**: two seasons, +1 at a club of standing 70+, +1 for a man 10 above the club,
+  ±1 after a season two places either side of expectation; one to four. Looked at in the summer
+  their contract runs to (30 June for every club); let go at three places or more below
+  expectation, otherwise renewed. Old saves get a contract running from the man's spell start.

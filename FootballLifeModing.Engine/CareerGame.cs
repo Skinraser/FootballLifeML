@@ -180,6 +180,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         BeginFirstJob(Require(), start);
         BeginSeason(year, squads, first: true, opens: start);
+        // and the contract you start on, read by the board you have just met (CareerGame.Contract)
+        EnsureContract(Require(), start, ReadContractLength(Require(), Require().ClubId, start, first: true).Seasons);
         // and every other club and country a man in its dugout, with the style it was given
         // (CareerGame.ManagerPeople)
         CreateManagers(start);
@@ -206,7 +208,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
-                                       "career_vacancy", "career_job_offer", "career_job",
+                                       "career_vacancy", "career_job_offer", "career_job", "career_manager_contract",
                                        "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size",
                                        "career_friendlies", "career_friendly_offer", "career_set_pieces", "career_drill", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
@@ -995,6 +997,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         BoardTo(day, confidence, move != null ? (move.Up ? $"Promoted to {move.To}" : $"Relegated to {move.To}") : $"The season: finished {Ordinal(place)}",
             $"the target was: {LowerFirst(text)}. {verdict}");
+        // and your contract, read with how the season went: an offer, a wait settled, or the
+        // relegation clause (CareerGame.Contract)
+        ContractVerdict(c, day, met: move is { Up: true } || (move == null && place <= target), relegated: move is { Up: false });
         SeasonAwards(c);
         // and what you said about where you would finish, judged here and shown on this screen
         // (CareerGame.Pledges), so the board's word on it comes after what it is about

@@ -85,7 +85,7 @@ import {
   TrainingView,
   TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView,
   Dugout, ManagerRow, ManagerProfile,
-  BoardAskResult, BoardAskView, BoardMeetingView, BoardWatchView, JobTermsView,
+  BoardAskResult, BoardAskView, BoardMeetingView, BoardWatchView, JobTermsView, ContractAnswer,
 } from './models';
 
 type Params = Record<string, string | number | boolean | null | undefined>;
@@ -366,6 +366,13 @@ export class CareerApi {
   answerReview = (take: boolean) => this.post<{ message: string }>(`/club/board/review/${take ? 'take' : 'pushback'}`, {});
   jobTerms = (offerId: number) => this.get<JobTermsView>(`/jobs/offers/${offerId}/terms`);
   askJobPromise = (offerId: number, kind: string) => this.post<JobTermsView>(`/jobs/offers/${offerId}/terms/${kind}`, {});
+  /** Your contract (docs/manager-contracts.md): ask for a new one, name a length, sign or turn down an offer. */
+  askForContract = () => this.post<BoardAskResult>('/jobs/contract/ask', {});
+  proposeContract = (seasons: number) => this.post<ContractAnswer>(`/jobs/contract/propose/${seasons}`, {});
+  takeContract = (seasons: number) => this.post<{ message: string }>(`/jobs/contract/take/${seasons}`, {});
+  declineContract = () => this.post<{ message: string }>('/jobs/contract/decline', {});
+  proposeJobContract = (offerId: number, seasons: number) => this.post<JobTermsView>(`/jobs/offers/${offerId}/contract/${seasons}`, {});
+  askJobClauseOff = (offerId: number) => this.post<JobTermsView>(`/jobs/offers/${offerId}/clause-off`, {});
   /** What the supporters make of you, and who has come (docs/fans.md). */
   fans = () => this.get<FansView | null>('/fans');
   setTicketPrice = (price: number) => this.put<{ message: string }>('/fans/ticket', { price });

@@ -28,6 +28,9 @@ const ordinal = (n: number) => {
 const JOB_STAGES: Record<Of<'job'>['stage'], [string, string]> = {
   approach: ['Wants to talk', 'info'], offered: ['Job offered', 'win'], refused: ['Turned down', 'bad'], withdrawn: ['Offer withdrawn', 'bad'],
   filled: ['Job filled', 'draw'], appointed: ['New job', 'win'], resigned: ['Resigned', 'warn'], sacked: ['Sacked', 'bad'], 'not-renewed': ['Not renewed', 'warn'],
+  blocked: ['Permission refused', 'warn'], expired: ['Contract ended', 'info'], 'contract-offer': ['New contract offered', 'win'],
+  'contract-better': ['Offer improved', 'win'], 'contract-withdrawn': ['Offer withdrawn', 'bad'], 'contract-wait': ['Wait for the summer', 'warn'],
+  'contract-run': ['Not renewing', 'bad'], 'contract-remind': ['Waiting on you', 'warn'], 'contract-relegation': ['Clause triggered', 'bad'],
 };
 
 /** What each stage of a move is called on its card. */
@@ -152,6 +155,12 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
           <div class="mc-tile"><small>Answer by</small><b class="h">{{ short(x.until) }}</b>
             @if (liveJob()) { <small class="warn">{{ left(x.until) }}</small> } @else { <small>Closed</small> }</div>
           <div class="mc-tile"><small>The job</small><b class="h">{{ x.job === 'nation' ? 'Manager of the country' : 'First-team manager' }}</b></div>
+        </div>
+      }
+      @if (x.stage.startsWith('contract-') && x.why) {
+        <div class="mc-tiles two">
+          <div class="mc-tile"><small>Your contract ends</small><b class="h">{{ x.why }}</b></div>
+          <div class="mc-tile"><small>Answer on</small><b class="h">Jobs · Your career</b></div>
         </div>
       }
     }

@@ -435,7 +435,8 @@ public sealed record JobsView(bool Managing, string? Club, int Reputation, strin
                               long? ClubId = null, int ClubSize = 0, int? ClubPlace = null, string? League = null,
                               int Board = 50, string? FormRead = null, string? RecordRead = null, int Biggest = 0,
                               IReadOnlyList<JobOfferView>? Refused = null,
-                              bool LookingForClub = true, bool LookingForNation = true);
+                              bool LookingForClub = true, bool LookingForNation = true,
+                              ManagerContractView? Contract = null);
 
 /// <param name="Window">The international window open today, if one is; null the rest of the year.</param>
 /// <param name="Since">The day you took the country.</param>

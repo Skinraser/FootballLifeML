@@ -321,6 +321,8 @@ public sealed partial class CareerGame
         ClaimDrawnTies(c.ClubId, day);
         _conn.Execute("UPDATE career SET started_at = @day, board_confidence = @confidence WHERE id = 1",
             new { day = Iso(day), confidence = Board.StartConfidence });
+        // your contract starts the day you arrive (CareerGame.Contract)
+        EnsureContract(Require(), day, ReadContractLength(Require(), Require().ClubId, day, first: true).Seasons);
         BoardStarts(day, "Your first day");
 
         _conn.Execute("DELETE FROM career_sponsor WHERE club_id = @club", new { club = c.ClubId });

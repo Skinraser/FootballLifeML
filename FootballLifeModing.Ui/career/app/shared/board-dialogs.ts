@@ -4,7 +4,7 @@ import { Notify } from '@ui/core/notify';
 import { Crest } from '@ui/shared/crest';
 import { day, money } from '../core/format';
 import { CareerApi } from '../core/career-api';
-import { BoardAskView, BoardMeetingView, BoardWatchView, JobTermsView, MeetingAsk } from '../core/models';
+import { BoardAskView, BoardMeetingView, BoardWatchView, ContractAnswer, JobTermsView, ManagerContractView, MeetingAsk } from '../core/models';
 import { PadDialog } from './pad-dialog';
 import { listKey, padFocus } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
@@ -333,7 +333,25 @@ export type JobTermsAnswer = 'sign' | undefined;
         }
       </div>
       <div class="main">
-        <div class="tag"><fl-crest kind="clubs" [id]="t.clubId" [name]="t.club" /><span class="k">Promises you can ask for</span></div>
+        <div class="tag"><fl-crest kind="clubs" [id]="t.clubId" [name]="t.club" /><span class="k">Your contract</span></div>
+        @if (t.contract; as k) {
+          <div class="paper"><small>The board · {{ seasonsWord(k.seasons) }}{{ k.clause ? ' · ' + k.clause : '' }}</small><p>“{{ k.said }}”</p></div>
+        }
+        <div class="opts" data-pad-list>
+          @if (t.contract; as k) {
+            <button type="button" class="row" data-pad-row data-opt [disabled]="busy()" (keydown)="lengthKey($event)" (click)="propose()">
+              <b>Ask for {{ seasonsWord(length()) }} ◀ ▶</b>
+              <span class="read">{{ length() === k.seasons ? 'What is agreed now. ◀ ▶ to name another length, one to five.' : 'A asks the board; it answers once, with the length it will sign.' }}</span>
+            </button>
+            @if (k.clauseCanGo) {
+              <button type="button" class="row" data-pad-row data-opt [disabled]="busy()" (keydown)="key($event)" (click)="clauseOff()">
+                <b>Ask them to take out the relegation clause</b>
+                <span class="read"><i>Your assistant:</i> Only a board that badly wants you gives that up.</span>
+              </button>
+            }
+          }
+        </div>
+        <span class="k">Promises you can ask for</span>
         <p class="detail"><b>Your assistant:</b> {{ t.read }}</p>
         <div class="opts" data-pad-list>
           @for (p of t.promises; track p.kind) {
@@ -347,7 +365,7 @@ export type JobTermsAnswer = 'sign' | undefined;
             </button>
           }
         </div>
-        <p class="quiet">A promise the board breaks lets you walk out without it costing your name. Your contract's wage, length and clauses are agreed separately.</p>
+        <p class="quiet">A promise the board breaks lets you walk out without it costing your name. A contract that runs out costs you nothing.</p>
         <div class="btns">
           <button type="button" class="btn primary" (click)="main()"><kbd>X</kbd>Sign</button>
           <button type="button" class="btn" (click)="ref.close()"><kbd>B</kbd>Back</button>
@@ -367,6 +385,8 @@ export class JobTermsDialog extends PadDialog {
   protected readonly weightWord = weightWord;
   protected readonly terms = signal<JobTermsView>(this.d.terms);
   protected readonly busy = signal(false);
+  protected readonly length = signal(this.d.terms.contract?.seasons ?? 2);
+  protected readonly seasonsWord = seasonsWord;
 
   constructor() {
     super();
@@ -374,6 +394,33 @@ export class JobTermsDialog extends PadDialog {
   }
 
   protected key(e: KeyboardEvent) { listKey(e); }
+
+  protected lengthKey(e: KeyboardEvent) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.length.update(n => Math.max(1, Math.min(5, n + (e.key === 'ArrowRight' ? 1 : -1))));
+      return;
+    }
+    listKey(e);
+  }
+
+  protected async propose() {
+    if (this.busy() || this.length() === this.terms().contract?.seasons) return;
+    await this.call(() => this.api.proposeJobContract(this.terms().offerId, this.length()));
+    this.length.set(this.terms().contract?.seasons ?? this.length());
+  }
+
+  protected async clauseOff() { await this.call(() => this.api.askJobClauseOff(this.terms().offerId)); }
+
+  private async call(f: () => Promise<JobTermsView>) {
+    this.busy.set(true);
+    try {
+      await this.notify.guard(async () => this.terms.set(await f()));
+    } finally {
+      this.busy.set(false);
+    }
+    padFocus(['[data-opt]:not([disabled])', '.btn.primary'], { root: this.host.nativeElement, take: true });
+  }
 
   protected async ask(kind: string) {
     if (this.busy()) return;
@@ -386,6 +433,106 @@ export class JobTermsDialog extends PadDialog {
     padFocus(['[data-opt]:not([disabled])', '.btn.primary'], { root: this.host.nativeElement, take: true });
   }
 
-  protected padHints() { return '▲ ▼ Choose · A Ask for it · X Sign · B Back'; }
+  protected padHints() { return '▲ ▼ Choose · ◀ ▶ Length · A Ask for it · X Sign · B Back'; }
   protected main() { this.ref.close('sign'); }
+}
+
+function seasonsWord(n: number) { return n === 1 ? 'one season' : `${['', 'one', 'two', 'three', 'four', 'five'][n] ?? n} seasons`; }
+
+// ---- your contract ----
+
+export interface ContractData { contract: ManagerContractView }
+
+/**
+ * The board's offer of a new contract: its length and its words, a length of your own (◀ ▶, one to
+ * five, A asks), and signing or turning it down. The board answers a length once, with what it will
+ * sign; its range is never shown. Closes true when something was decided.
+ */
+@Component({
+  selector: 'fl-contract-offer',
+  imports: [MatDialogModule, Crest],
+  template: `
+    @let k = d.contract;
+    <div class="pop">
+      <div class="tag"><fl-crest kind="clubs" [id]="k.clubId ?? 0" [name]="k.club ?? ''" />
+        <div><span class="k">{{ k.club }} · your contract ends {{ k.expires ? day(k.expires) : '' }}</span><h2>A new contract</h2></div></div>
+      <div class="paper"><small>The board · {{ seasonsWord(k.offerSeasons ?? 2) }} more</small><p>“{{ answer()?.said ?? k.offerSaid }}”</p></div>
+      <div class="opts" data-pad-list>
+        <button type="button" class="row" data-pad-row data-row [disabled]="busy()" (keydown)="lengthKey($event)" (click)="propose()">
+          <b>{{ length() === agreed() ? 'Sign for ' : 'Ask for ' }}{{ seasonsWord(length()) }} more ◀ ▶</b>
+          <span class="read">{{ length() === agreed() ? 'The board has agreed to this. A signs.' : 'A asks the board; it answers once, with the length it will sign.' }}</span>
+        </button>
+        <button type="button" class="row" data-pad-row [disabled]="busy()" (keydown)="key($event)" (click)="decline()">
+          <b>Turn it down</b>
+          <span class="read"><i>Your assistant:</i> You see the contract out and leave free at its end. The board will not like it.</span>
+        </button>
+      </div>
+      <div class="btns"><button type="button" class="btn" (click)="ref.close(done())"><kbd>B</kbd>Not now</button></div>
+    </div>
+  `,
+  styles: POPUP_STYLES + BOARD_STYLES + `:host { --board-dialog: contract; } .tag fl-crest { --crest-size: 44px; } h2 { margin: 0; }`,
+})
+export class ContractOfferDialog extends PadDialog {
+  protected readonly d = inject<ContractData>(MAT_DIALOG_DATA);
+  protected readonly ref = inject(MatDialogRef<ContractOfferDialog, boolean>);
+  private readonly api = inject(CareerApi);
+  private readonly notify = inject(Notify);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly day = day;
+  protected readonly seasonsWord = seasonsWord;
+  protected readonly length = signal(this.d.contract.offerSeasons ?? 2);
+  protected readonly agreed = signal(this.d.contract.offerSeasons ?? 2);
+  protected readonly answer = signal<ContractAnswer | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly done = signal(false);
+
+  constructor() {
+    super();
+    padFocus('[data-row]', { root: this.host.nativeElement, take: true });
+  }
+
+  protected key(e: KeyboardEvent) { listKey(e); }
+
+  protected lengthKey(e: KeyboardEvent) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.length.update(n => Math.max(1, Math.min(5, n + (e.key === 'ArrowRight' ? 1 : -1))));
+      return;
+    }
+    listKey(e);
+  }
+
+  protected async propose() {
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      await this.notify.guard(async () => {
+        if (this.length() === this.agreed()) {
+          const r = await this.api.takeContract(this.length());
+          this.notify.info(r.message);
+          this.ref.close(true);
+          return;
+        }
+        const a = await this.api.proposeContract(this.length());
+        this.answer.set(a);
+        this.agreed.set(a.seasons);
+        this.length.set(a.seasons);
+      });
+    } finally {
+      this.busy.set(false);
+    }
+    padFocus('[data-row]', { root: this.host.nativeElement, take: true });
+  }
+
+  protected async decline() {
+    if (this.busy()) return;
+    await this.notify.guard(async () => {
+      const r = await this.api.declineContract();
+      this.notify.info(r.message);
+      this.ref.close(true);
+    });
+  }
+
+  protected padHints() { return '▲ ▼ Choose · ◀ ▶ Length · A Ask or sign · B Not now'; }
+  protected main() { (this.host.nativeElement.querySelector<HTMLElement>('[data-row]:focus, [data-pad-row]:focus') ?? null)?.click(); }
 }

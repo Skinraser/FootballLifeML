@@ -322,10 +322,20 @@ public sealed partial class CareerGame
             .Select(x => x.v).FirstOrDefault();
         if (pick == null) return;
         var name = ClubName(pick.ClubId);
+        // a club job while you hold one: your board is asked first (CareerGame.Contract)
+        var permission = pick.Kind == "club" ? PermissionToTalk(c, pick.ClubId, day) : (Granted: true, Said: "");
+        if (!permission.Granted)
+        {
+            var blocked = Offer(pick, "approach", day, decides: day, expires: day, note: permission.Said);
+            _conn.Execute("UPDATE career_job_offer SET status = 'blocked' WHERE id = @blocked", new { blocked });
+            Send(day, "job", $"Your board would not let {name} talk to you", permission.Said, data: JobCard("blocked", pick.ClubId, pick.Kind));
+            return;
+        }
         var id = Offer(pick, "approach", day, decides: day, expires: day.AddDays(JobOfferDays),
             note: $"{name} would like you to take over.");
         Send(day, "job", $"{name} want to talk to you",
              $"{name} are looking for a manager — {pick.Reason} — and have asked whether you would take the job. " +
+             (permission.Said.Length > 0 ? permission.Said + " " : "") +
              $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert,
              data: JobCard("approach", pick.ClubId, pick.Kind, id, pick.Reason, day.AddDays(JobOfferDays)));
     }
@@ -464,7 +474,17 @@ public sealed partial class CareerGame
             var weighed = Weigh(c, me, v, day);
             var (points, said) = InterviewLanded(o.Id, SceneFor(c, v, weighed.Need, me, weighed.Rivals));
             var interview = said.Count == 0 ? "" : " " + string.Join(" ", said);
-            if (weighed.Score + weighed.Taste + points >= weighed.Bar)
+            var allowed = o.Job == "club" ? PermissionToTalk(c, o.ClubId, day) : (Granted: true, Said: "");
+            if (weighed.Score + weighed.Taste + points >= weighed.Bar && !allowed.Granted)
+            {
+                // they wanted you; your board would not let them have you (CareerGame.Contract)
+                _conn.Execute("UPDATE career_job_offer SET status = 'blocked', decides = @day, note = @note WHERE id = @id",
+                    new { id = o.Id, day = Iso(day), note = allowed.Said });
+                Send(day, "job", $"Your board would not let {name} talk to you",
+                     $"{name} liked your application.{interview} {allowed.Said}", importance: Importance.Stop,
+                     data: JobCard("blocked", o.ClubId, o.Job));
+            }
+            else if (weighed.Score + weighed.Taste + points >= weighed.Bar)
             {
                 _conn.Execute("UPDATE career_job_offer SET status = 'open', kind = 'approach', expires = @expires, note = @note WHERE id = @id",
                     new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
@@ -526,8 +546,11 @@ public sealed partial class CareerGame
         using (var tx = _conn.BeginTransaction())
         {
             if (Managing(c))
+            {
                 _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = 'club'",
                     new { day = Iso(day), why = "left for " + to }, tx);
+                CloseContract(day, "left for " + to, tx);
+            }
             _conn.Execute("""
                 INSERT INTO career_job (club_id, competition_id, started, why, kind)
                 VALUES (@club, @competition, @day, 'appointed', 'club')
@@ -554,6 +577,9 @@ public sealed partial class CareerGame
         if (from != null) ReleaseDrawnTies(c.ClubId);
         ClaimDrawnTies(o.ClubId, day);
         BoardStarts(day, "Your first day");
+        // the contract agreed before you signed, or the board's own figure (CareerGame.Contract)
+        var (seasons, relegation) = AgreedJobContract(o.Id);
+        EnsureContract(Require(), day, seasons ?? ReadContractLength(Require(), o.ClubId, day, first: true).Seasons, relegation);
         // the coaching team the club has always had becomes a team of people you can change
         EnsureStaffAt(o.ClubId, day);
         // the deals you inherit are reviewed against your new club's place, not your old one's
@@ -676,6 +702,7 @@ public sealed partial class CareerGame
         {
             _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = @kind",
                 new { day = Iso(day), why, kind }, tx);
+            if (kind == "club") CloseContract(day, why, tx);
             if (kind == "nation")
             {
                 _conn.Execute("UPDATE career SET nation_club_id = NULL WHERE id = 1", transaction: tx);
@@ -762,6 +789,8 @@ public sealed partial class CareerGame
         FillVacancies(day, season);
         ExpireJobOffers(day);
         DecideApplications(day);
+        // your contract: run out, read by the board, an offer waiting on you (CareerGame.Contract)
+        if (ContractDay(day) is { } ended) return ended;
         if (day.Day == 1) OpenVacancies(day, season);
         // a country's association decides the day after a campaign is over, or on the first day
         // after the tournament it was waiting out (CareerGame.NationReputation, CareerGame.Patience)
@@ -919,7 +948,7 @@ public sealed partial class CareerGame
             ClubId: managing ? c.ClubId : null, ClubSize: managing ? StandingOf(c.ClubId, "club") : 0,
             ClubPlace: managing ? LeaguePlaceOf(c.ClubId, c.SeasonYear) : null, League: league,
             Board: (int)c.BoardConfidence, FormRead: me.FormRead, RecordRead: me.RecordRead, Biggest: me.Biggest,
-            Refused: refused, LookingForClub: looking.Club, LookingForNation: looking.Nation);
+            Refused: refused, LookingForClub: looking.Club, LookingForNation: looking.Nation, Contract: Contract());
     }
 
     /// <summary>Every job you have held, newest first, with your record in it.</summary>
