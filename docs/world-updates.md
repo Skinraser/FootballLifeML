@@ -52,7 +52,7 @@ An installed app takes the published world; a copy run from a checkout doesn't (
 world comes from), unless `FL26_WORLD_UPDATES=1` says so; `FL26_WORLD_UPDATES=0` turns it off.
 Like the app's update (`Api.WorldUpdates`):
 
-- a few seconds after the app opens, and every three hours, it reads `world.json`;
+- a few seconds after the app opens, and every ten minutes, it reads `world.json`;
 - a version newer than the one its world is, made with a schema its app can open, is downloaded
   in the background into `world-update.part` beside the world, each file checked against its
   SHA-256, and moved to `world-update` whole — a half-done or damaged download is never installed;

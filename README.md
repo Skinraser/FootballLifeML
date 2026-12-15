@@ -169,7 +169,7 @@ uploads them to a GitHub release of that tag, with the commit subjects since the
 notes. The first time on a machine, run `FL26Career-career-Setup.exe` (and
 `FL26Database-database-Setup.exe`) from the release's files.
 
-An installed app looks for a newer release a few seconds after it opens and every three hours,
+An installed app looks for a newer release a few seconds after it opens and every ten minutes,
 downloads it in the background, and then shows **Update ready** with what changed: *Update and
 restart* closes it and opens the new version; *Later* installs it when you close the app. In the
 career it waits until no day is being played. A copy run from Rider or a checkout isn't installed

@@ -81,7 +81,7 @@ public sealed record WorldUpdateStatus(bool Enabled, string? Installed, string S
 public sealed class WorldUpdates : BackgroundService
 {
     static readonly TimeSpan FirstLook = TimeSpan.FromSeconds(8);
-    static readonly TimeSpan Every = TimeSpan.FromHours(3);
+    static readonly TimeSpan Every = TimeSpan.FromMinutes(10);
 
     readonly IWorldFeed _feed;
     readonly string _worldPath;

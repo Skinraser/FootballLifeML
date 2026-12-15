@@ -18,7 +18,7 @@ namespace FootballLifeModing.Shell;
 public sealed class AppUpdater : IAppUpdates, IDisposable
 {
     static readonly TimeSpan FirstLook = TimeSpan.FromSeconds(5);
-    static readonly TimeSpan Every = TimeSpan.FromHours(3);
+    static readonly TimeSpan Every = TimeSpan.FromMinutes(10);
 
     readonly UpdateManager? _manager;
     readonly Action _quit;
