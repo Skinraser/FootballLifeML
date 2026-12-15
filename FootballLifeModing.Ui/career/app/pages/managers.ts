@@ -146,7 +146,7 @@ export class ManagersPage extends CareerPage {
     { label: 'Club', value: r => r.club ?? '—', width: 'minmax(170px, 1.4fr)', crest: r => ({ kind: 'clubs', id: r.clubId, name: r.club ?? '' }) },
     { label: 'Style', value: r => r.style, width: 'minmax(110px, .8fr)' },
     { label: 'Age', value: r => r.age, width: '52px', align: 'end' },
-    { label: 'Name', value: r => r.reputation, width: '60px', align: 'end', kind: 'muted' },
+    { label: 'Known', value: r => r.known, width: 'minmax(150px, 1fr)', kind: 'muted' },
     { label: '', value: r => r.note ?? '', width: 'minmax(140px, 1fr)', kind: 'muted' },
   ];
 

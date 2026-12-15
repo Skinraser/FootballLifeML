@@ -40,7 +40,7 @@ public class ManagerPeopleTests
     }
 
     [Fact]
-    public void A_sacked_man_is_out_of_work_with_less_standing_and_his_spell_closed()
+    public void A_sacked_man_is_out_of_work_and_his_spell_closed_on_his_record()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
@@ -50,7 +50,6 @@ public class ManagerPeopleTests
         var after = game.ManagerById(man.Id)!;
         Assert.Equal("free", after.Status);
         Assert.Null(after.ClubId);
-        Assert.Equal(Math.Max(0, man.Reputation - CareerGame.SackedCost), after.Reputation);
         Assert.Equal("sacked", db.Connection.QuerySingle<string>(
             "SELECT how FROM career_manager_spell WHERE manager_id = @id", new { id = man.Id }));
         Assert.Null(game.ManagerAt(clubs[3]));
@@ -79,7 +78,7 @@ public class ManagerPeopleTests
     }
 
     [Fact]
-    public void A_job_goes_to_a_man_out_of_work_within_reach_of_it_before_anybody_new()
+    public void A_job_goes_to_a_man_out_of_work_the_country_knows_before_anybody_new()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
@@ -87,15 +86,36 @@ public class ManagerPeopleTests
         var day = Today(db);
         var free = game.ManagerAt(clubs[5])!;
         game.ManagerLeaves(clubs[5], day, "sacked");
-        var reputation = (int)game.ManagerById(free.Id)!.Reputation;
-        Assert.Equal(free.Id, game.HireFor(clubs[6], "club", reputation + 3, day));
+        game.ManagerLeaves(clubs[6], day, "sacked");
 
-        // a job far beneath him he would rather wait than take, so somebody new is found for it
-        var made = game.HireFor(clubs[6], "club", reputation - CareerGame.HirePride - 10, day);
-        Assert.NotEqual(free.Id, made);
-        Assert.Null(game.ManagerById(made)!.PlayerId);
-        // and a job far above him is out of his reach
-        Assert.NotEqual(free.Id, game.HireFor(clubs[6], "club", reputation + CareerGame.HireReachBelow + 5, day));
+        // the man out of work is a name in the country, so he is on the list, above the club's own
+        // assistant; whoever is best of the men on it has the job, and nobody new is made up for it
+        var job = new CareerGame.VacancyRow(clubs[6], null, day.ToString("yyyy-MM-dd"), day.AddDays(30).ToString("yyyy-MM-dd"), "", game.StandingOf(clubs[6], "club"), "club");
+        Assert.Contains(game.CandidatesFor(job, day), x => x.Man.Id == free.Id && x.Score >= job.Reputation - 5);
+        var before = db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_manager");
+        game.FillJob(clubs[6], "club", day);
+        Assert.Equal(before, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_manager"));
+    }
+
+    [Fact]
+    public void A_man_out_of_work_turns_down_a_much_smaller_job_at_first_and_takes_it_after_months_out()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var day = Today(db);
+        var man = game.ManagerAt(clubs[2])!;
+        game.ManagerLeaves(clubs[2], day, "sacked");
+        db.Connection.Execute("UPDATE career_manager SET born = @born, nation_id = NULL WHERE id = @id", new { born = day.Year - 45, id = man.Id });
+        man = game.ManagerById(man.Id)!;
+        var k = game.ManagerCaseFor(man, day);
+        CareerGame.VacancyRow Job(int size) => new(clubs[6], null, "2026-08-01", "2026-09-01", "", size, "club");
+
+        Assert.True(game.WouldTake(man, k, Job(k.StepFrom), -1, day));
+        Assert.False(game.WouldTake(man, k, Job(k.StepFrom - 30), -1, day));
+        // forty months later he is less proud
+        var later = day.AddMonths(40);
+        Assert.True(game.WouldTake(man, k, Job(k.StepFrom - 30), -1, later));
     }
 
     [Fact]

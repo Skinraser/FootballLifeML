@@ -228,7 +228,7 @@ public class SponsorTests
                 new { club = clubs[3] });
 
             // a season that won nothing pays nothing, and the budget stays where it was
-            db.Connection.Execute("INSERT INTO career_league_final VALUES (2026, @league, @club, 20)", new { league, club = clubs[3] });
+            db.Connection.Execute("INSERT INTO career_league_final (season, competition_id, club_id, position) VALUES (2026, @league, @club, 20)", new { league, club = clubs[3] });
             game.PaySponsorBonuses(2026, new DateOnly(2027, 6, 30));
             Assert.Equal(before, game.Finance(clubs[3]).WageBudget);
 

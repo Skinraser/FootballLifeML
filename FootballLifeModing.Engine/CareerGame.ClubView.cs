@@ -314,7 +314,7 @@ public sealed partial class CareerGame
             likes.Add((w.Reputation * 2.2, $"you {me.Fame.WorldFacts[^1]}"));
 
         // whether their country knows you, against how known a club this size wants its manager
-        var name = NameFactor(me.Fame, v, size).Points;
+        var name = NameFactor(me.Fame, v, size, MetYourSides(v.ClubId)).Points;
         var own = FameLevel(me.Fame.Country.GetValueOrDefault(nation));
         var near = BestKnownNear(me.Fame, conf, nation);
         if (name >= 2)

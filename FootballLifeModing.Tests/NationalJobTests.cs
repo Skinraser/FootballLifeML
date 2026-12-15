@@ -336,48 +336,109 @@ public class NationalJobTests
                 '2026-06-01', 'missed', 'went out of the Test Cup in the group stage, seeded 1st of 16', @points, @date, @date)
         """, new { team, date, points });
 
+    /// <summary>Otherland's manager: in the job since a day, 45 years old, his contract run out before the campaign closed.</summary>
+    static void Expired(WorldDb db, long team, string since = "2024-08-01") => db.Connection.Execute("""
+        UPDATE career_manager SET contract_ends = '2026-06-30', born = 1981 WHERE club_id = @team AND status = 'work';
+        UPDATE career_manager_spell SET started = @since WHERE club_id = @team AND ended IS NULL;
+        """, new { team, since });
+
     [Fact]
-    public void An_association_keeps_its_manager_after_a_campaign_unless_it_fell_well_short_or_his_time_is_up()
+    public void An_association_lets_a_contract_run_out_when_it_holds_half_its_patience_against_him()
     {
-        // a campaign that fell short by half its patience or more: the contract runs out
-        Assert.Null(CareerGame.NotRenewed(held: 0.3, patience: 1.25, years: 2));
-        Assert.NotNull(CareerGame.NotRenewed(held: 0.7, patience: 1.25, years: 2));
-        Assert.Null(CareerGame.NotRenewed(held: 0.7, patience: 1.75, years: 2));
-        // four years in, any shortfall at all ends it; a manager who has done what was asked stays
-        Assert.NotNull(CareerGame.NotRenewed(held: 0.2, patience: 1.5, years: 4.2));
-        Assert.Null(CareerGame.NotRenewed(held: 0.2, patience: 1.5, years: 3));
-        Assert.Null(CareerGame.NotRenewed(held: 0, patience: 1.5, years: 8));
+        Assert.False(CareerGame.LetsItRunOut(held: 0.3, patience: 1.25));
+        Assert.True(CareerGame.LetsItRunOut(held: 0.7, patience: 1.25));
+        Assert.False(CareerGame.LetsItRunOut(held: 0.7, patience: 1.75));
     }
 
     [Fact]
-    public void A_country_whose_campaign_fell_short_lets_its_manager_go_the_day_after()
+    public void A_national_contract_is_decided_only_once_it_has_run_out()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (_, other) = Teams(db);
+        Verdict(db, other, 0.9, date: "2026-07-12");
+        db.Connection.Execute("UPDATE career_manager SET contract_ends = '2028-06-30' WHERE club_id = @other AND status = 'work'", new { other });
+        Assert.False(game.NationalContractsDue(new DateOnly(2026, 7, 12)));
+        Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy WHERE kind = 'nation'"));
+    }
+
+    [Fact]
+    public void A_country_whose_campaign_fell_short_lets_his_run_out_contract_go_and_renews_a_good_one()
     {
         var (tmp, db, game, _) = World();
         using var _t = tmp;
         using var _d = db;
         var (_, other) = Teams(db);
         Verdict(db, other, 0.3, date: "2026-07-12");
-        Assert.False(game.RenewNationalManagers(new DateOnly(2026, 7, 12)));
+        Expired(db, other);
+        Assert.False(game.NationalContractsDue(new DateOnly(2026, 7, 12)));
         Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy WHERE kind = 'nation'"));
+        // renewed: his new contract runs on past the day
+        Assert.True(string.CompareOrdinal(db.Connection.QuerySingle<string>(
+            "SELECT contract_ends FROM career_manager WHERE club_id = @other AND status = 'work'", new { other }), "2027-06-30") >= 0);
 
         db.Connection.Execute("UPDATE career_nation_ask SET points = 0.9");
-        Assert.False(game.RenewNationalManagers(new DateOnly(2026, 7, 12)));
+        Expired(db, other);
+        Assert.False(game.NationalContractsDue(new DateOnly(2026, 7, 12)));
         var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
         Assert.Contains("not renewed", reason);
         Assert.StartsWith("Went out of the Test Cup", reason);
     }
 
     [Fact]
-    public void A_country_s_manager_goes_after_four_years_at_the_first_shortfall()
+    public void A_long_spell_with_nothing_in_it_ends_in_a_fresh_start_past_the_association_s_temper()
     {
         var (tmp, db, game, _) = World();
         using var _t = tmp;
         using var _d = db;
         var (_, other) = Teams(db);
-        Verdict(db, other, 0.2, date: "2030-07-12");
-        game.RenewNationalManagers(new DateOnly(2030, 7, 12));
-        var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
-        Assert.Contains("separate ways", reason);
+        var c = game.Require();
+        var years = game.FreshStartYears(c, other, "nation");
+        var day = new DateOnly(2026, 7, 12);
+        Verdict(db, other, 0.2, date: "2026-07-12");
+        db.Connection.Execute("UPDATE career_nation_ask SET kind = 'qualifying'");
+
+        // short of the association's temper he is renewed
+        Expired(db, other, since: day.AddDays(-(int)((years - 0.5) * 365.25)).ToString("yyyy-MM-dd"));
+        game.NationalContractsDue(day);
+        Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy WHERE kind = 'nation'"));
+
+        // past it, with nothing to show, the association wants somebody new
+        Expired(db, other, since: day.AddDays(-(int)((years + 0.5) * 365.25)).ToString("yyyy-MM-dd"));
+        game.NationalContractsDue(day);
+        Assert.Contains("fresh start", db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other }));
+    }
+
+    [Fact]
+    public void A_spell_with_a_finals_run_in_it_does_not_end_in_a_fresh_start()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var (_, other) = Teams(db);
+        var c = game.Require();
+        var day = new DateOnly(2026, 7, 12);
+        Verdict(db, other, 0.2, date: "2026-07-12");
+        Expired(db, other, since: day.AddYears(-12).ToString("yyyy-MM-dd"));
+        game.NationalContractsDue(day);
+        Assert.Empty(db.Connection.Query<long>("SELECT club_id FROM career_vacancy WHERE kind = 'nation'"));
+    }
+
+    [Fact]
+    public void An_old_man_with_little_drive_steps_away_and_a_driven_one_in_his_prime_does_not()
+    {
+        var (tmp, db, game, _) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var c = game.Require();
+        var day = new DateOnly(2026, 7, 12);
+        var men = db.Connection.Query<long>("SELECT id FROM career_manager").ToList();
+        var lazy = men.MinBy(id => { var p = FootballLifeModing.Engine.Sim.Personality.Of(c.Seed, -id); return p.DeterminationShare + p.AmbitionShare; });
+        var driven = men.MaxBy(id => { var p = FootballLifeModing.Engine.Sim.Personality.Of(c.Seed, -id); return p.DeterminationShare + p.AmbitionShare; });
+        CareerGame.WorldManager Man(long id, int age) => game.ManagerById(id)! with { Born = day.Year - age };
+        Assert.True(CareerGame.StepsAway(c, Man(lazy, 68), 6, day));
+        Assert.False(CareerGame.StepsAway(c, Man(driven, 50), 6, day));
     }
 
     [Fact]
@@ -409,7 +470,12 @@ public class NationalJobTests
         var (mine, _) = Teams(db);
         game.AcceptJob(OfferTheCountry(db, mine));
         Verdict(db, mine, 0.9, date: "2026-11-10");
-        Assert.True(game.RenewNationalManagers(new DateOnly(2026, 11, 10)));
+        // a contract still running is not decided
+        db.Connection.Execute("UPDATE career_job SET contract_ends = '2027-06-30' WHERE kind = 'nation'");
+        Assert.False(game.NationalContractsDue(new DateOnly(2026, 11, 10)));
+        Assert.NotNull(game.Jobs().Country);
+        db.Connection.Execute("UPDATE career_job SET contract_ends = '2026-06-30' WHERE kind = 'nation'");
+        Assert.True(game.NationalContractsDue(new DateOnly(2026, 11, 10)));
         Assert.Null(game.Jobs().Country);
         Assert.Equal("contract not renewed",
             db.Connection.QuerySingle<string>("SELECT why FROM career_job WHERE kind = 'nation'"));
@@ -426,7 +492,7 @@ public class NationalJobTests
         Verdict(db, other, -1.0, date: "2026-07-12");
         var standing = game.StandingOf(other, "nation");
         var season = db.Connection.ExecuteScalar<int>("SELECT season FROM career");
-        game.MoveManagersUp(new DateOnly(2026, 7, 29), season, [(clubs[1], "club", standing + 5)]);
+        game.MoveManagersUp(new DateOnly(2026, 7, 29), season, [(clubs[1], "club", standing + 6)]);
         var reason = db.Connection.QuerySingle<string>("SELECT reason FROM career_vacancy WHERE club_id = @other", new { other });
         Assert.Contains("left to take over", reason);
 

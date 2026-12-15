@@ -66,14 +66,15 @@ public sealed partial class CareerGame
                 var yours = matches.Where(m => m.Home == team || m.Away == team).ToList();
                 if (yours.Count == 0 || string.CompareOrdinal(yours.Max(m => m.Date), started) < 0) continue;
                 var worth = WeighCampaign(c, team, body, competition, (int)edition, matches);
-                var cap = worth.WonFinals ? NationTitleStep : NationStep;
-                var delta = Math.Clamp((int)Math.Round((worth.Standing - (int)c.Reputation) * NationPull), -NationStep, cap);
                 var name = CampaignName(competition, (int)edition - fileYear, days.Max());
-                var after = MoveReputation(c, day, c.SeasonYear, delta, tag, $"{name} with {ClubName(team)}",
-                    $"{worth.Detail} That is a campaign for a manager of about {worth.Standing}; you were {c.Reputation}. " +
-                    "A country's campaign counts for half what a club season does.");
-                // the number stays behind the scenes, as a mark that this campaign is settled; what you
-                // read is what it did to where you are known and what you are known for (CareerGame.Standing)
+                // there is no number to move (docs/manager-standing.md, step 9): the row is the mark
+                // that this campaign is written up, with what it was worth on the job-size scale kept
+                // beside it; what you read is what it did to where you are known and what you are
+                // known for (CareerGame.Standing)
+                _conn.Execute("""
+                    INSERT INTO career_reputation (season, day, tag, delta, after, reason, detail)
+                    VALUES (@season, @day, @tag, 0, @worth, @reason, @detail)
+                    """, new { season = c.SeasonYear, day = Iso(day), tag, worth = worth.Standing, reason = $"{name} with {ClubName(team)}", detail = worth.Detail });
                 var changed = ChangedSince(c, day.AddDays(-1));
                 Send(day, "news", $"{name} with {ClubName(team)}",
                     worth.Detail + (changed.Count > 0 ? " " + string.Join(" ", changed) : ""),
@@ -342,8 +343,4 @@ public sealed partial class CareerGame
             ? Regex.Replace(competition.Name, @"\b(19|20)\d\d\b", m => (int.Parse(m.Value) + shift).ToString())
             : $"{competition.Name} {ended.Year}";
 
-    /// <summary>An association's patience running out costs half what a club's does.</summary>
-    internal void ReputationSackedByNation(Row c, DateOnly day, string country) => MoveReputation(c, day, c.SeasonYear, -3,
-        $"nation-sacked-{Iso(day)}", $"Sacked by {country}",
-        "An association that ran out of patience is heard of too, if not as loudly as a club board.");
 }

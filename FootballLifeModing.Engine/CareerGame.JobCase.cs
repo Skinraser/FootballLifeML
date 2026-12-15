@@ -64,9 +64,10 @@ public sealed partial class CareerGame
     /// <param name="Trophies">The size of the job each trophy of the last three seasons was won in.</param>
     /// <param name="Against">How your last season went against what its board asked, -3 to 3.</param>
     /// <param name="StepFrom">
-    /// The size a board reads you at when it asks how big a step its job would be: your reputation,
-    /// lifted half way to the biggest job you have held. A board knows a manager can be in a job
-    /// bigger than his name — one move that came off is not yet a career at that level.
+    /// The size a board reads you at when it asks how big a step its job would be (<see cref="StatureOf"/>):
+    /// the biggest job you have held, somewhat below it until you have lasted a season there. A board
+    /// knows a manager can be in a job bigger than his name — one move that came off is not yet a
+    /// career at that level.
     /// </param>
     internal sealed record ManagerCase(int Form, string FormRead, IReadOnlyList<int> Trophies, int Against, string RecordRead,
                                        int Biggest, int StepFrom, int Availability, string AvailabilityRead, ManagerHistory History,
@@ -113,7 +114,7 @@ public sealed partial class CareerGame
             reads.Add(sacked == 1 ? "You were sacked in the last two years" : $"You were sacked {sacked} times in the last two years");
         }
         var availabilityRead = reads.Count == 0 ? "In work, with no sacking against your name" : string.Join("; ", reads);
-        var stepFrom = Math.Max((int)c.Reputation, ((int)c.Reputation + biggest + 1) / 2);
+        var stepFrom = StatureOf(PastOfYou(), day);
         var (crowd, crowdRead) = CrowdCase(c);
         return new ManagerCase(form, formRead, trophies, against, recordRead, biggest, stepFrom, availability, availabilityRead,
             HistoryFor(c), FameOf(c), LabelsOf(c), crowd, crowdRead);
@@ -212,12 +213,28 @@ public sealed partial class CareerGame
     internal JobCase Weigh(Row c, ManagerCase m, VacancyRow v, DateOnly decides)
     {
         var need = v.Need ?? NeedOf(c, v);
+        var (total, factors) = ScoreCase(m, v, need, MetYourSides(v.ClubId));
+        // what the club cares about most comes first, in the order above among equals
+        var ordered = factors.Select((x, i) => (x, i)).OrderByDescending(t => t.x.W).ThenBy(t => t.i)
+            .Select(t => t.x.F with { Weight = WeightWord(t.x.W) }).ToList();
+        var rivals = RivalsFor(c, v, need);
+        var size = (int)v.Reputation;
+        var best = rivals.Count > 0 ? rivals[0].Score : size;
+        return new JobCase(total, BarOn(v, best, decides), TasteOf(c, v.ClubId), ordered, need, rivals);
+    }
+
+    /// <summary>
+    /// Any manager's case for a job on the job-size scale, factor by factor: yours, or one of the
+    /// world's (CareerGame.Contest). <paramref name="met"/> is how often the club has played his sides.
+    /// </summary>
+    internal (int Total, List<(JobFactor F, double W)> Factors) ScoreCase(ManagerCase m, VacancyRow v, string need, int met)
+    {
         var w = NeedTable[need];
         var size = (int)v.Reputation;
         // a leap far past what you are read at is a risk a board prices in, and the further the dearer
         var leap = size - m.StepFrom;
         var level = StepPenalty(leap);
-        var name = NameFactor(m.Fame, v, size);
+        var name = NameFactor(m.Fame, v, size, met);
         var known = KnownFor(need, m.Labels, size);
         var record = RecordAt(m, size);
         var factors = new List<(JobFactor F, double W)>
@@ -251,23 +268,17 @@ public sealed partial class CareerGame
                 total += m.Crowd;
             }
         }
-        // what the club cares about most comes first, in the order above among equals
-        var ordered = factors.Select((x, i) => (x, i)).OrderByDescending(t => t.x.W).ThenBy(t => t.i)
-            .Select(t => t.x.F with { Weight = WeightWord(t.x.W) }).ToList();
-        var rivals = RivalsFor(c, v, need);
-        var best = rivals.Count > 0 ? rivals[0].Score : size;
-        return new JobCase((int)Math.Round(total), BarOn(v, best, decides), TasteOf(c, v.ClubId), ordered, need, rivals);
+        return ((int)Math.Round(total), factors);
     }
 
     /// <summary>
     /// Whether the job's country knows you well enough for a job this size: a small club needs only to
     /// have heard of you, the biggest want a name the whole country knows.
     /// </summary>
-    (int Points, string Read) NameFactor(Fame fame, VacancyRow v, int size)
+    (int Points, string Read) NameFactor(Fame fame, VacancyRow v, int size, int met)
     {
         var (nation, _, country) = NationOfClub(v.ClubId);
         // a club that has played your sides has watched you work itself, whatever its country has heard
-        var met = MetYourSides(v.ClubId);
         var points = FameIn(fame, nation) + Math.Min(2.0, 0.6 * met);
         // a small club needs only to have heard of you; one of the biggest wants a name its whole country knows
         var needed = 0.4 + 9 * Math.Pow(size / 100.0, 3);

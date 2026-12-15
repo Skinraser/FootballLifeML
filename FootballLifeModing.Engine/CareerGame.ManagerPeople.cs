@@ -24,7 +24,7 @@ namespace FootballLifeModing.Engine;
 public sealed partial class CareerGame
 {
     /// <summary>A manager as the engine keeps him.</summary>
-    internal sealed record WorldManager(long Id, string Name, long? NationId, long Born, string Style, long Reputation,
+    internal sealed record WorldManager(long Id, string Name, long? NationId, long Born, string Style,
                                    long? ClubId, string Status, string? Since, long? PlayerId)
     {
         public int AgeIn(int year) => year - (int)Born;
@@ -36,17 +36,9 @@ public sealed partial class CareerGame
     /// <summary>Of his drive (ambition, determination, professionalism), how much a notable player needs to want the job.</summary>
     internal const double ManagerDrive = 0.5;
 
-    /// <summary>How far below a job a man out of work can stand and still be given it.</summary>
-    internal const int HireReachBelow = 15;
 
-    /// <summary>How far above a job a man stands before he will not take it, on his first day out of work; it falls with every month out.</summary>
-    internal const int HirePride = 8;
 
-    /// <summary>How much further below his name a former player takes his first job.</summary>
-    internal const int FirstJobPride = 20;
 
-    /// <summary>Standing a sacked manager loses.</summary>
-    internal const int SackedCost = 6;
 
     /// <summary>The oldest a manager works.</summary>
     internal const int OldestManager = 75;
@@ -83,7 +75,7 @@ public sealed partial class CareerGame
             // older at the bigger jobs and older still at a country's: 40s at a small club, 50s at
             // a big one, a few years either way
             var age = Math.Clamp(38 + standing / 6 + (national ? 6 : 0) + rng.Next(-8, 14), 33, 72);
-            var since = changes.TryGetValue(club, out var d) ? d : Iso(OnDay(c.StartedAt).AddDays(-rng.Next(30, 4 * 365)));
+            var since = changes.TryGetValue(club, out var d) ? d : Iso(OnDay(c.StartedAt).AddDays(-rng.Next(30, PastSeasons * 365)));
             var style = StyleOf(club).Name;
             var id = AddManager(names.Next(nation, rng), nation, day.Year - age, style,
                 Math.Clamp(standing + rng.Next(-4, 5), 0, 100), tx);
@@ -100,8 +92,8 @@ public sealed partial class CareerGame
     /// ahead or for a man bigger than the job, one more again after a season well above where the
     /// squad should be and one fewer after one well below. One to four.
     /// </summary>
-    static int WorldContractSeasons(int standing, int reputation, int ahead) =>
-        Math.Clamp(2 + (standing >= 70 ? 1 : 0) + (reputation >= standing + 10 ? 1 : 0) + Math.Sign(ahead / 2), 1, 4);
+    static int WorldContractSeasons(int standing, int stature, int ahead) =>
+        Math.Clamp(2 + (standing >= 70 ? 1 : 0) + (stature >= standing + 10 ? 1 : 0) + Math.Sign(ahead / 2), 1, 4);
 
     /// <summary>
     /// The last day of a world manager's contract of so many seasons from a day: the end of the
@@ -136,10 +128,11 @@ public sealed partial class CareerGame
         var standings = ClubStandings();
         var calendarClubs = CalendarYearClubs();
         var men = _conn.Rows<(long Id, long Club, string? Ends, long Reputation, string Name)>(
-                "SELECT m.id, m.club_id, m.contract_ends, m.reputation, m.name FROM career_manager m JOIN club k ON k.id = m.club_id " +
+                "SELECT m.id, m.club_id, m.contract_ends, 40, m.name FROM career_manager m JOIN club k ON k.id = m.club_id " +
                 "WHERE m.status = 'work' AND k.kind <> @nation", new { nation = Schemas.ClubKindNation })
             .Where(x => Turning(x.Club)).ToList();
-        var expiring = new List<(long Club, string Name)>();
+        var c = Require();
+        var expiring = new List<(long Club, string Name, string How, string Reason)>();
         foreach (var m in men)
         {
             var standing = standings.GetValueOrDefault(m.Club, (int)m.Reputation);
@@ -149,26 +142,32 @@ public sealed partial class CareerGame
                 var since = _conn.ExecuteScalar<string?>("SELECT started FROM career_manager_spell WHERE manager_id = @id AND club_id = @club AND ended IS NULL",
                     new { id = m.Id, club = m.Club }) ?? Iso(d);
                 _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
-                    new { id = m.Id, ends = Iso(RunningContractEnd(calendar, OnDay(since), d.AddDays(1), WorldContractSeasons(standing, (int)m.Reputation, 0))) });
+                    new { id = m.Id, ends = Iso(RunningContractEnd(calendar, OnDay(since), d.AddDays(1), WorldContractSeasons(standing, StatureOf(PastOf(m.Id, d), d), 0))) });
                 continue;
             }
             if (OnDay(m.Ends) > d.AddDays(31)) continue;
             var behind = runs.GetValueOrDefault(m.Club);
-            if (behind >= WorldLetGoBehind) expiring.Add((m.Club, m.Name));
+            var started = _conn.ExecuteScalar<string?>("SELECT started FROM career_manager_spell WHERE manager_id = @id AND club_id = @club AND ended IS NULL",
+                new { id = m.Id, club = m.Club }) ?? Iso(d);
+            var (how, reason) = ManagerById(m.Id) is { } man ? SpellEnds(c, man, m.Club, "club", behind, OnDay(started), d) : (null, "");
+            if (how != null) expiring.Add((m.Club, m.Name, how, reason));
             else
                 _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
-                    new { id = m.Id, ends = Iso(WorldContractEnd(calendar, d, WorldContractSeasons(standing, (int)m.Reputation, -behind))) });
+                    new { id = m.Id, ends = Iso(WorldContractEnd(calendar, d, WorldContractSeasons(standing, StatureOf(PastOf(m.Id, d), d), -behind))) });
         }
+        // over the market's room a contract is renewed for a season and decided again then
         var room = MostVacancies - (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
-        foreach (var (club, name) in expiring)
+        foreach (var (club, name, how, reason) in expiring)
         {
-            ManagerLeaves(club, d, "not renewed", "His contract was not renewed");
-            if (room > 0)
+            if (room <= 0)
             {
-                OpenVacancyAt(club, d, $"Their manager, {name}, has left at the end of his contract", "club");
-                room--;
+                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE club_id = @club AND status = 'work'",
+                    new { club, ends = Iso(WorldContractEnd(calendarClubs.Contains(club), d, 1)) });
+                continue;
             }
-            else Appoint(HireFor(club, "club", StandingOf(club, "club"), d), club, d);
+            OpenVacancyAt(club, d, how == "not renewed" ? $"Their manager, {name}, has left at the end of his contract ({Lower(reason)})" : reason,
+                "club", how);
+            room--;
         }
     }
 
@@ -188,7 +187,7 @@ public sealed partial class CareerGame
 
     // ---- who is where ----
 
-    const string ManagerColumns = "id AS Id, name AS Name, nation_id AS NationId, born AS Born, style AS Style, reputation AS Reputation, club_id AS ClubId, status AS Status, since AS Since, player_id AS PlayerId";
+    const string ManagerColumns = "id AS Id, name AS Name, nation_id AS NationId, born AS Born, style AS Style, club_id AS ClubId, status AS Status, since AS Since, player_id AS PlayerId";
 
     /// <summary>The man in charge of a club or country now, if it has one.</summary>
     internal WorldManager? ManagerAt(long club) => _conn.Rows<WorldManager>(
@@ -211,10 +210,9 @@ public sealed partial class CareerGame
             UPDATE career_manager_spell SET ended = @day, how = @how, why = @why
             WHERE manager_id = @id AND club_id = @club AND ended IS NULL
             """, new { id = m.Id, club, day = Iso(day), how, why }, tx);
-        var reputation = how == "sacked" ? Math.Max(0, m.Reputation - SackedCost) : m.Reputation;
         _conn.Execute("""
-            UPDATE career_manager SET club_id = NULL, status = @status, since = @day, reputation = @reputation WHERE id = @id
-            """, new { id = m.Id, status = how == "retired" ? "retired" : "free", day = Iso(day), reputation }, tx);
+            UPDATE career_manager SET club_id = NULL, status = @status, since = @day WHERE id = @id
+            """, new { id = m.Id, status = how == "retired" ? "retired" : "free", day = Iso(day) }, tx);
         tx.Commit();
         if (how is "sacked" or "retired") ManagerNews(m, club, day, how, why);
     }
@@ -246,14 +244,12 @@ public sealed partial class CareerGame
             WHERE club_id = @club AND status = 'work' AND id <> @manager
             """, new { manager, club, day = Iso(day) }, tx);
         BeginSpell(manager, club, Iso(day), tx);
-        // a man who has done well at a bigger job is a bigger name for it
-        var standing = StandingOf(club, ClubKindOf(club));
-        if (standing > m.Reputation)
-            _conn.Execute("UPDATE career_manager SET reputation = @r WHERE id = @manager",
-                new { manager, r = (int)Math.Round((m.Reputation + standing) / 2.0) }, tx);
-        // his contract: looked at in the summer it runs to (CareerGame.Contract, world managers)
+        // his contract: looked at in the summer it runs to (CareerGame.Contract, world managers);
+        // a country's runs out at the close of the first campaign after its end (CareerGame.ManagerMoves)
+        var standing = StandingOf(club, national ? "nation" : "club");
+        var seasons = WorldContractSeasons(standing, StatureOf(PastOf(manager, day), day), 0);
         _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @manager",
-            new { manager, ends = national ? null : Iso(WorldContractEnd(calendar, day, WorldContractSeasons(standing, (int)m.Reputation, 0))) }, tx);
+            new { manager, ends = Iso(national ? NationalContractEnd(day, seasons) : WorldContractEnd(calendar, day, seasons)) }, tx);
         _conn.Execute("INSERT OR REPLACE INTO career_style (club_id, style) VALUES (@club, @style)", new { club, style = m.Style }, tx);
         // he starts in his own shape; the last man's changes went with him
         _conn.Execute("DELETE FROM career_shape WHERE club_id = @club", new { club }, tx);
@@ -272,30 +268,13 @@ public sealed partial class CareerGame
         _conn.ExecuteScalar<long>("SELECT kind FROM club WHERE id = @club", new { club }) == Schemas.ClubKindNation ? "nation" : "club";
 
     /// <summary>
-    /// Who a job goes to when nobody is moving up to it: of the men out of work, the biggest name
-    /// it is within reach of — not one so far below it the board would be laughed at, and not one
-    /// so far above it he would rather wait, though the longer he waits the less proud he is. A
-    /// country leans to its own. Failing anybody, a man new to the game: the club's squad decides
-    /// what he plays, as it did on the first day.
+    /// A man new to the game for a job nobody better would take: the club's squad decides what he
+    /// plays, as it did on the first day.
     /// </summary>
-    internal long HireFor(long club, string kind, int standing, DateOnly day)
+    internal long NewManagerFor(long club, string kind, int standing, DateOnly day)
     {
         var c = Require();
         var nation = _conn.ExecuteScalar<long?>("SELECT nation_id FROM club WHERE id = @club", new { club });
-        var free = _conn.Rows<WorldManager>($"SELECT {ManagerColumns} FROM career_manager WHERE status = 'free'");
-        var managed = _conn.Rows<long>("SELECT DISTINCT manager_id FROM career_manager_spell").ToHashSet();
-        var pick = free
-            .Select(m => (m, months: m.Since is { } s ? Math.Max(0, (day.DayNumber - OnDay(s).DayNumber) / 30.4) : 0,
-                          // a former player who has never managed starts lower down than his name: a
-                          // first job is one he will take a long way beneath what he was as a player
-                          pride: HirePride + (m.PlayerId != null && !managed.Contains(m.Id) ? FirstJobPride : 0)))
-            .Where(x => x.m.Reputation >= standing - HireReachBelow && x.m.Reputation <= standing + x.pride + x.months)
-            .Where(x => x.m.AgeIn(day.Year) < OldestManager)
-            .OrderByDescending(x => Math.Min(x.m.Reputation, standing) + (kind == "nation" && x.m.NationId == nation ? 10 : 0)
-                                    - Math.Max(0, x.m.Reputation - standing) * 0.25)
-            .ThenBy(x => x.m.Id)
-            .Select(x => (long?)x.m.Id).FirstOrDefault();
-        if (pick is { } found) return found;
         var rng = Seeded.Rng(c.Seed, 102, club * 131 + day.DayNumber);
         var style = kind == "nation" ? ManagerStyles.Of((int)c.Seed, club * 7 + day.DayNumber).Name : StyleForSquad(club, day, rng);
         using var tx = _conn.BeginTransaction();
@@ -373,14 +352,6 @@ public sealed partial class CareerGame
         {
             foreach (var m in men)
             {
-                if (m.Status == "work" && m.ClubId is { } club)
-                {
-                    var job = nations.TryGetValue(club, out var n) ? n : standings.GetValueOrDefault(club, (int)m.Reputation);
-                    var ahead = runs.TryGetValue(club, out var behind) ? Math.Clamp(-behind, -4, 4) : 0;
-                    var r = (int)Math.Clamp(Math.Round(0.8 * m.Reputation + 0.2 * job + ahead), 0, 100);
-                    if (r != m.Reputation)
-                        _conn.Execute("UPDATE career_manager SET reputation = @r WHERE id = @id", new { r, id = m.Id }, tx);
-                }
                 if (Stops(c, m, d) is { } why) stopping.Add((m, why));
             }
             tx.Commit();
@@ -400,7 +371,7 @@ public sealed partial class CareerGame
                 OpenVacancyAt(club, d, $"Their manager, {m.Name}, has retired", kind);
                 room--;
             }
-            else Appoint(HireFor(club, kind, StandingOf(club, kind), d), club, d);
+            else FillJob(club, kind, d);
         }
     }
 

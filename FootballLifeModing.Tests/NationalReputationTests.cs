@@ -46,12 +46,13 @@ public class NationalReputationTests
         }
     }
 
-    static List<(string Tag, long Delta, string Reason, string Detail)> NationMoves(WorldDb db) =>
+    /// <summary>The campaigns written up: each with what it was worth on the job-size scale (no number of yours moves).</summary>
+    static List<(string Tag, long Worth, string Reason, string Detail)> NationMoves(WorldDb db) =>
         db.Connection.Query<(string, long, string, string)>(
-            "SELECT tag, delta, reason, detail FROM career_reputation WHERE tag LIKE 'nation:%'").ToList();
+            "SELECT tag, after, reason, detail FROM career_reputation WHERE tag LIKE 'nation:%'").ToList();
 
     [Fact]
-    public void A_finished_tournament_is_written_up_once_at_half_a_club_seasons_weight()
+    public void A_finished_tournament_is_written_up_once_with_what_it_was_worth()
     {
         var (tmp, db, game, _) = Managing("Country 3", seed: 5);
         using var _t = tmp;
@@ -62,8 +63,9 @@ public class NationalReputationTests
         var move = Assert.Single(NationMoves(db));
         Assert.Equal("nation:afc/little-cup:" + (Season + 1), move.Tag);
         Assert.Contains("Little Cup", move.Reason);
-        // half a club season: four either way, six only for winning a finals tournament
-        Assert.InRange(move.Delta, -4, 6);
+        // worth something on the job-size scale, and nothing of yours moved by it
+        Assert.InRange(move.Worth, 1, 100);
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT coalesce(sum(delta), 0) FROM career_reputation"));
         Assert.Contains("seeded", move.Detail);
         // and the news writes the campaign up once, so the inbox and the manager screen agree
         Assert.Equal(1, db.Connection.ExecuteScalar<long>(
@@ -82,16 +84,15 @@ public class NationalReputationTests
             var (tmp, db, game, _) = Managing(country, seed: 9);
             using var _t = tmp;
             using var _d = db;
-            db.Connection.Execute("UPDATE career SET reputation = 50");
             PastTheFinal(game);
-            return Assert.Single(NationMoves(db)).Delta;
+            return Assert.Single(NationMoves(db)).Worth;
         }
 
         // Country 7's players are the best of the eight by a distance and Country 0's the worst,
         // so the one gets far and the other goes out early: a campaign is worth what it is worth
         var strong = Delta("Country 7");
         var weak = Delta("Country 0");
-        Assert.True(strong > weak, $"the strongest side's campaign moved a reputation of 50 by {strong}, the weakest's by {weak}");
+        Assert.True(strong > weak, $"the strongest side's campaign was worth {strong}, the weakest's {weak}");
     }
 
     [Fact]
@@ -108,20 +109,6 @@ public class NationalReputationTests
 
         game.ReputationIdle(c, c.Date, Season);
         Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_reputation WHERE tag = 'idle'"));
-    }
-
-    [Fact]
-    public void Being_sacked_by_an_association_costs_half_what_a_club_sacking_does()
-    {
-        var (tmp, db, game, _) = Managing("Country 3", seed: 5);
-        using var _t = tmp;
-        using var _d = db;
-        db.Connection.Execute("UPDATE career SET reputation = 50");
-        var c = game.Require();
-
-        game.ReputationSackedByNation(c, c.Date, "Country 3");
-
-        Assert.Equal(47, db.Connection.ExecuteScalar<long>("SELECT reputation FROM career"));
     }
 
     [Fact]

@@ -361,6 +361,9 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_league_final (season INTEGER NOT NULL, competition_id INTEGER NOT NULL,
                                                             club_id INTEGER NOT NULL, position INTEGER NOT NULL,
+                                                            -- where its squad said it would finish, by the strengths of
+                                                            -- that season (docs/manager-standing.md); null before it was kept
+                                                            expected INTEGER,
                                                             PRIMARY KEY (season, competition_id, club_id))
             """;
         yield return """
@@ -528,7 +531,9 @@ static class SchemaSql
                                                    competition_id INTEGER REFERENCES competition(id),
                                                    started TEXT NOT NULL, ended TEXT, why TEXT,
                                                    -- 'club' or 'nation': a manager can hold one of each at once
-                                                   kind TEXT NOT NULL DEFAULT 'club')
+                                                   kind TEXT NOT NULL DEFAULT 'club',
+                                                   -- a national job's contract end (docs/manager-standing.md, step 6)
+                                                   contract_ends TEXT)
             """;
         // schema 27: what the board asked of you this season, in every competition you are in
         // (docs/objectives.md). A row is written once, when the objective becomes known, and is

@@ -790,7 +790,7 @@ public sealed partial class CareerGame
         OpenNationVacancies(day);
         // and the day after a qualifying campaign or a finals tournament, whether the association
         // keeps its manager for the next one (CareerGame.ManagerMoves)
-        if (RenewNationalManagers(day)) return "Your country has not renewed your contract.";
+        if (NationalContractsDue(day)) return "Your country has not renewed your contract.";
         if (day.Day == 1) UpdateWatchList(day);
         WatchedJobsOpened(day);
         AnswerPitches(day);

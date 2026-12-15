@@ -7,10 +7,11 @@ namespace FootballLifeModing.Engine;
 
 // The two ways a job falls open besides a sacking (docs/manager-market.md, "Jobs that fall open").
 //
-//   a country's contract  A national manager is hired for a campaign. The day after a qualifying
-//                         campaign or a finals tournament is judged, the association decides
-//                         whether to keep him for the next one: not after a campaign that fell
-//                         well short, and past four years not after any shortfall at all.
+//   a country's contract  A national manager has a contract in seasons, like a club's
+//                         (docs/manager-standing.md, step 6). It runs out at the close of the
+//                         first campaign after its end — never between qualifying and the finals —
+//                         and the association then renews it or lets it run out, for the reasons a
+//                         club board does (CareerGame.Endings).
 //   moving up             Whoever takes a job came from somewhere. When a job is filled, the
 //                         manager doing best a step below it — a club well above where its squad
 //                         should be, a country with credit from its campaigns — is the one who
@@ -22,9 +23,6 @@ public sealed partial class CareerGame
     /// <summary>Of its patience, how much an association holds against its manager before it lets his contract run out.</summary>
     internal const double RenewalShare = 0.5;
 
-    /// <summary>Years after which an association looks for somebody new unless the manager has earned more.</summary>
-    internal const double NationTermYears = 4;
-
     /// <summary>Places above where its squad should be that make a club's manager the one bigger jobs look at.</summary>
     internal const int MoveUpPlaces = 4;
 
@@ -34,29 +32,41 @@ public sealed partial class CareerGame
     /// <summary>How far below a job, on the standing scale, a manager can be and still be the one it takes.</summary>
     internal const int MoveUpReach = 12;
 
+    /// <summary>Whether an association lets a contract run out on what it holds against him: half its patience or more.</summary>
+    internal static bool LetsItRunOut(double held, double patience) => held >= patience * RenewalShare;
+
+    /// <summary>When the manager a country had on the career's first day was appointed: up to three seasons before it.</summary>
+    static DateOnly AppointedBeforeTheCareer(Row c, long team) =>
+        OnDay(c.StartedAt).AddDays(-Seeded.Rng(c.Seed, 39, team).Next(PastSeasons * 365));
+
     /// <summary>
-    /// Whether an association keeps its manager for the next campaign, from what it holds against
-    /// him (in disappointments, below zero credit), what it stands, and how long he has had the job.
-    /// Null when it keeps him; otherwise what it says.
+    /// The nominal end of a national contract of so many seasons signed on a day: the end of the
+    /// season it was signed in (30 June), so many seasons on. It runs out at the close of the first
+    /// campaign on or after that day.
     /// </summary>
-    internal static string? NotRenewed(double held, double patience, double years)
+    internal static DateOnly NationalContractEnd(DateOnly signed, int seasons) =>
+        WorldContractEnd(false, signed, seasons);
+
+    /// <summary>Your national contract's end, written from the day you took the job if it is missing.</summary>
+    DateOnly YourNationalContract(Row c, DateOnly day)
     {
-        if (held >= patience * RenewalShare) return "the association has not renewed the manager's contract";
-        if (years >= NationTermYears && held > 0)
-            return $"after {(int)Math.Floor(years)} years the association and its manager have gone their separate ways";
-        return null;
+        var job = _conn.Rows<(long Id, string Started, string? Ends)>(
+            "SELECT id, started, contract_ends FROM career_job WHERE kind = 'nation' AND ended IS NULL ORDER BY id DESC LIMIT 1").FirstOrDefault();
+        if (job.Id == 0) return DateOnly.MaxValue;
+        if (job.Ends is { Length: >= 10 } e) return OnDay(e);
+        var ends = RunningContractEnd(false, OnDay(job.Started), day, 2);
+        _conn.Execute("UPDATE career_job SET contract_ends = @ends WHERE id = @id", new { ends = Iso(ends), id = job.Id });
+        return ends;
     }
 
-    /// <summary>When the manager a country had on the career's first day was appointed: up to four years before it.</summary>
-    static DateOnly AppointedBeforeTheCareer(Row c, long team) =>
-        OnDay(c.StartedAt).AddDays(-Seeded.Rng(c.Seed, 39, team).Next((int)(NationTermYears * 365)));
-
     /// <summary>
-    /// The day after a country's qualifying campaign or finals tournament is judged, its association
-    /// decides whether its manager stays for the next one — yours too. Returns true when it is you
-    /// who is let go.
+    /// The day after a country's qualifying campaign or finals tournament is judged, each national
+    /// contract that has run out is decided — yours too: renewed, or let run out because the
+    /// association holds too much against him or wants a fresh start, or ended by the man himself.
+    /// A side still in a tournament, or waiting on its finals, decides after them. Returns true when
+    /// it is you who goes.
     /// </summary>
-    internal bool RenewNationalManagers(DateOnly day)
+    internal bool NationalContractsDue(DateOnly day)
     {
         var c = Require();
         var closed = _conn.Rows<(long Team, string Line)>("""
@@ -67,101 +77,85 @@ public sealed partial class CareerGame
             .GroupBy(x => x.Team).Select(g => g.Last()).ToList();
         if (closed.Count == 0) return false;
         var verdicts = NationVerdicts(day, c).ToDictionary(r => r.Team, r => r.Total);
-        var changes = _conn.Rows<(long Club, string Date)>("SELECT club_id, date FROM career_manager_change")
-            .ToDictionary(x => x.Club, x => x.Date);
         var vacant = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
+        var room = MostNationVacancies - _conn.Rows<string>("SELECT kind FROM career_vacancy").Count(k => k == "nation");
         var waiting = WaitingForFinals(day);
         var mine = false;
         foreach (var (team, line) in closed)
         {
-            if (vacant.Contains(team)) continue;
-            // a country still playing in another tournament decides once it is out of it
-            if (InATournament(team, day)) continue;
-            // one that has qualified keeps its manager for the finals and decides after them
-            if (waiting.Contains(team)) continue;
+            if (vacant.Contains(team) || InATournament(team, day) || waiting.Contains(team)) continue;
             var yours = team == c.NationClubId;
-            var since = yours ? NationSince() : changes.GetValueOrDefault(team);
-            // one appointed for this campaign is not judged on it; one in the job when the career
-            // began came in some time before it — fixed per country, so they do not all reach
-            // their fourth year on the same day
-            var from = since is { Length: >= 10 } s ? OnDay(s) : AppointedBeforeTheCareer(c, team);
-            var years = (day.DayNumber - from.DayNumber) / 365.25;
-            if (since != null && years < NewManagerDays / 365.25) continue;
-            var why = NotRenewed(verdicts.GetValueOrDefault(team), NationPatience(c, team), years);
-            if (why == null) continue;
+            var held = verdicts.GetValueOrDefault(team);
+            var standing = NationReputationOf(team);
             var name = ClubName(team);
             if (yours)
             {
+                if (YourNationalContract(c, day) > day) continue;
+                var since = NationSince() is { Length: >= 10 } st ? OnDay(st) : day;
+                var why = LetsItRunOut(held, NationPatience(c, team)) ? "the association has not renewed your contract"
+                        : FreshStart(c, team, "nation", Iso(since), day) ? "the association wants a fresh start and has not renewed your contract"
+                        : null;
+                if (why == null)
+                {
+                    var seasons = WorldContractSeasons(standing, StatureOf(PastOfYou(), day), (int)Math.Round(-held * 2));
+                    _conn.Execute("UPDATE career_job SET contract_ends = @ends WHERE kind = 'nation' AND ended IS NULL",
+                        new { ends = Iso(NationalContractEnd(day, seasons)) });
+                    Send(day, "board", $"{name} renew your contract",
+                         $"{UpperFirst(name)} {line}. The association has renewed your contract for {SeasonsWord(seasons)}.",
+                         importance: Importance.Stop, data: JobCard("renewed", team, "nation"));
+                    continue;
+                }
                 LeaveJob(c, day, "contract not renewed", "nation");
-                var text = $"{name} {line}, and {why.Replace("the manager's", "your")}.";
+                var text = $"{name} {line}, and {why}.";
                 Send(day, "board", $"{name} will not renew your contract",
                      $"{UpperFirst(text)} {c.ManagerName} leaves {name}.", importance: Importance.Alert,
                      data: JobCard("not-renewed", team, "nation", why: text));
                 mine = true;
+                vacant.Add(team);
+                continue;
             }
-            else OpenVacancyAt(team, day, $"{UpperFirst(line)}, and {why}", "nation", "not renewed");
+
+            if (ManagerAt(team) is not { } m) continue;
+            var ends = _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id = m.Id });
+            var started = _conn.ExecuteScalar<string?>(
+                "SELECT started FROM career_manager_spell WHERE manager_id = @id AND club_id = @team AND ended IS NULL", new { id = m.Id, team });
+            var from = started is { Length: >= 10 } s0 ? OnDay(s0) : AppointedBeforeTheCareer(c, team);
+            if (ends == null)
+            {
+                // a save from before national contracts: one from the day he took over
+                var running = RunningContractEnd(false, from, day, WorldContractSeasons(standing, StatureOf(PastOf(m.Id, day), day), 0));
+                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id", new { ends = Iso(running), id = m.Id });
+                if (running > day) continue;
+                ends = Iso(running);
+            }
+            if (OnDay(ends) > day) continue;
+            // over the market's room the decision waits for the next campaign's close
+            var (how, reason) = SpellEnds(c, m, team, "nation", held, from, day);
+            if (how != null && room <= 0) continue;
+            if (how == null)
+            {
+                var seasons = WorldContractSeasons(standing, StatureOf(PastOf(m.Id, day), day), (int)Math.Round(-held * 2));
+                _conn.Execute("UPDATE career_manager SET contract_ends = @ends WHERE id = @id",
+                    new { ends = Iso(NationalContractEnd(day, seasons)), id = m.Id });
+                continue;
+            }
+            OpenVacancyAt(team, day, $"{UpperFirst(line)}, and {Lower(reason)}", "nation", how);
             vacant.Add(team);
+            room--;
         }
         return mine;
     }
 
     /// <summary>
-    /// The jobs just filled, each by the manager doing best a step below it, whose own job falls
-    /// open in turn, or failing him by the best of the men out of work (<see cref="HireFor"/>).
-    /// The biggest jobs choose first; a manager moves once.
+    /// The jobs just filled, each by the best man its contest finds (CareerGame.Contest): one doing
+    /// better than his job a step below, whose own job falls open in turn, or one out of work, or
+    /// failing them a man new to the game. The biggest jobs choose first.
     /// </summary>
     internal void MoveManagersUp(DateOnly day, int season, List<(long Club, string Kind, long Reputation)> filled)
     {
-        if (filled.Count == 0 || Current is not { } c) return;
-        var vacant = _conn.Rows<(long Club, string Kind)>("SELECT club_id, kind FROM career_vacancy").ToList();
-        var taken = vacant.Select(v => v.Club).Concat(filled.Select(f => f.Club)).ToHashSet();
-        var clubsOpen = vacant.Count(v => v.Kind == "club");
-        var nationsOpen = vacant.Count(v => v.Kind == "nation");
-        var standings = ClubStandings();
-        List<(long Team, double Total)>? nations = null;
-        List<ClubRun>? clubs = null;
+        if (filled.Count == 0 || Current is null) return;
         foreach (var job in filled.OrderByDescending(f => f.Reputation).ThenBy(f => f.Club))
-        {
-            var low = job.Reputation - MoveUpReach;
-            var movers = new List<(long Club, string Kind, int Standing, double Ahead)>();
-            if (clubsOpen < MostVacancies)
-            {
-                clubs ??= ClubRuns(season);
-                foreach (var r in clubs)
-                {
-                    if (r.Behind > -MoveUpPlaces || taken.Contains(r.Club)) continue;
-                    if (Managing(c) && r.Club == c.ClubId) continue;
-                    var standing = standings.GetValueOrDefault(r.Club, 40);
-                    if (standing >= job.Reputation || standing < low) continue;
-                    movers.Add((r.Club, "club", standing, -r.Behind / (double)MoveUpPlaces));
-                }
-            }
-            if (nationsOpen < MostNationVacancies)
-            {
-                nations ??= NationVerdicts(day, c).Select(v => (v.Team, v.Total)).ToList();
-                foreach (var (team, total) in nations)
-                {
-                    if (total > -MoveUpCredit || taken.Contains(team) || team == c.NationClubId) continue;
-                    var standing = NationReputationOf(team);
-                    if (standing >= job.Reputation || standing < low) continue;
-                    movers.Add((team, "nation", standing, -total / MoveUpCredit));
-                }
-            }
-            // the biggest of the jobs doing well below it, and of those the one doing best; a man
-            // who has only just arrived is not the one anybody comes for
-            var pick = movers.OrderByDescending(m => m.Standing).ThenByDescending(m => m.Ahead)
-                .ThenBy(m => unchecked((ulong)m.Club * 0x9E3779B97F4A7C15UL))
-                .Where(m => !StillNew(m.Club, day, NewManagerDays) && (m.Kind == "club" || !InATournament(m.Club, day)))
-                .Select(m => ((long Club, string Kind)?)(m.Club, m.Kind)).FirstOrDefault();
-            if (pick is { } p && ManagerAt(p.Club) is { } man)
-            {
-                Appoint(man.Id, job.Club, day);
-                OpenVacancyAt(p.Club, day, $"Their manager, {man.Name}, has left to take over {ClubName(job.Club)}", p.Kind);
-                taken.Add(p.Club);
-                if (p.Kind == "club") clubsOpen++; else nationsOpen++;
-            }
-            else Appoint(HireFor(job.Club, job.Kind, (int)job.Reputation, day), job.Club, day);
-        }
+            FillJob(job.Club, job.Kind, day, job.Reputation);
     }
 
 }

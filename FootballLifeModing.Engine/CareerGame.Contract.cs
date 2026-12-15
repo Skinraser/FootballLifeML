@@ -135,7 +135,7 @@ public sealed partial class CareerGame
         var mine = !first && Managing(c) && club == c.ClubId;
         if (mine && b.Hungry >= 0.6 && LastSeasonWent(c, club) is { } went)
             reasons.Add(went ? (1, "The board wants the man who brought it success.") : (-1, "After last season the board wants to see more first."));
-        if (c.Reputation >= standing + 10) reasons.Add((1, "The board wants a long deal to keep other clubs away from you."));
+        if (StatureOf(PastOfYou(), day) >= standing + 10) reasons.Add((1, "The board wants a long deal to keep other clubs away from you."));
         if (first && standing > CaseFor(c).Biggest + 15) reasons.Add((-1, "It is a first chance at this level, not a promise."));
         var (ask, onCourse, stayUp) = mine ? LeagueAskOf(c, club) : (null, true, false);
         if (first && !mine)
@@ -180,7 +180,8 @@ public sealed partial class CareerGame
     {
         var b = BoardFor(c, club, day);
         var standing = StandingOf(club, "club");
-        var bigger = c.Reputation >= standing + 10;
+        var stature = StatureOf(PastOfYou(), day);
+        var bigger = stature >= standing + 10;
         var mine = Managing(c) && club == c.ClubId;
         var failed = mine && LastSeasonWent(c, club) == false;
         int up = 1, down = 2;
@@ -196,7 +197,7 @@ public sealed partial class CareerGame
             up = 2;
             down = 1;
         }
-        if (bigger && (b.Hungry >= 0.5 || c.Reputation >= standing + 20))
+        if (bigger && (b.Hungry >= 0.5 || stature >= standing + 20))
         {
             down = 0;
             noShorter = "The board will not let you go cheaply: it wants you for as long as it offered.";

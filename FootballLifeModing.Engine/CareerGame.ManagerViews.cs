@@ -279,7 +279,20 @@ public sealed partial class CareerGame
         }
         var against = Against(id);
         var current = spells.FirstOrDefault(s => s.Ended == null);
-        var known = KnownFor(m, spells.Select(s => (s.Club, s.How, s.Ended)).ToList(), trophies);
+        // what he is known for and where: the same readings a board makes of you (docs/manager-standing.md)
+        var reading = ManagerCaseFor(m, day);
+        var known = reading.Labels.Select(l => new TagView(l.Title, l.Tone switch
+        {
+            "bad" => "bad",
+            "good" when l.Key is "title" or "cups" => "gold",
+            "good" => "",
+            _ => "info",
+        })).ToList();
+        if (m.PlayerId != null && spells.Count <= 1) known.Add(new TagView(spells.Count == 0 ? "Looking for a first job" : "First job", ""));
+        if (known.Count == 0) known.Add(new TagView(trophies == 0 ? "Nothing won yet" : "Known for nothing in particular", ""));
+        var whereKnown = string.Join(" · ", reading.Fame.Country.Select(x => (x.Key, Level: FameLevel(x.Value)))
+            .Where(x => x.Level > 0).OrderByDescending(x => x.Level).ThenBy(x => Nation(x.Key).Name).Take(3)
+            .Select(x => $"{FameWords[x.Level]} in {InSentenceCountry(Nation(x.Key).Name)}"));
         var player = m.PlayerId is { } pid ? AsPlayer(pid, m) : null;
         if (player is { PlayedForYou: { } years }) known.Insert(0, new TagView($"Played for you, {years}", "purple"));
         var (board, boardTone) = current.Club != 0 ? BoardWord(current.Club) : (null, null);
@@ -290,7 +303,8 @@ public sealed partial class CareerGame
             player == null ? null : $"He played the game this way himself, and sets his sides up to.",
             rows.Count(r => !r.BeforeCareer), trophies, against.Record, against.Last, board, boardTone, known, player,
             current.Club == 0 ? null : RecordOf(current.Club, current.Started, null), rows,
-            m.Status == "work" ? _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id }) : null);
+            m.Status == "work" ? _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id }) : null,
+            whereKnown.Length == 0 ? null : whereKnown);
     }
 
     /// <summary>The abilities a style looks for, by name, in the order he weighs them (ManagerStyles.All).</summary>
@@ -305,31 +319,6 @@ public sealed partial class CareerGame
         "Youth project" => ["Speed", "Stamina", "Ball control"],
         _ => ["Balance", "Stamina"],
     };
-
-    /// <summary>What a manager is known for, as labels: what he has won, how his jobs ended, how long he stays.</summary>
-    List<TagView> KnownFor(WorldManager m, List<(long Club, string? How, string? Ended)> spells, int trophies)
-    {
-        var tags = new List<TagView>();
-        var leagues = 0;
-        var cups = 0;
-        var continental = 0;
-        foreach (var s in _conn.Rows<(long Club, string Started, string? Ended)>(
-                     "SELECT club_id, started, ended FROM career_manager_spell WHERE manager_id = @id", new { id = m.Id }))
-        foreach (var t in Titles(s.Club, s.Started, s.Ended))
-            if (t.Kind == "league") leagues++; else if (t.Kind == "cup") cups++; else continental++;
-        if (leagues > 0) tags.Add(new TagView(leagues == 1 ? "Title winner" : $"{leagues} titles", "gold"));
-        if (cups > 0) tags.Add(new TagView(cups == 1 ? "Cup winner" : $"{cups} cups", "gold"));
-        if (continental > 0) tags.Add(new TagView(m.ClubId is { } at && ClubKindOf(at) == "nation" ? "Tournament winner" : "Continental winner", "gold"));
-        var sacked = spells.Count(s => s.How == "sacked");
-        if (sacked >= 2) tags.Add(new TagView($"Sacked {sacked} times", "bad"));
-        else if (sacked == 1) tags.Add(new TagView("Sacked once", "bad"));
-        if (spells.Count >= 4) tags.Add(new TagView("Journeyman", "info"));
-        if (spells.Count == 1 && spells[0].Ended == null && m.Since is { } since && Require().Date.DayNumber - OnDay(since).DayNumber > 5 * 365)
-            tags.Add(new TagView("Stays", ""));
-        if (m.PlayerId != null && spells.Count <= 1) tags.Add(new TagView(spells.Count == 0 ? "Looking for a first job" : "First job", ""));
-        if (tags.Count == 0 && trophies == 0) tags.Add(new TagView("Nothing won yet", ""));
-        return tags;
-    }
 
     /// <summary>The player a former player was: his position and best, when he stopped, where he played and what he did for you.</summary>
     AsPlayerView? AsPlayer(long player, WorldManager m)
@@ -378,7 +367,8 @@ public sealed partial class CareerGame
         var formerClub = club != MyClub(c) && _conn.ExecuteScalar<long>(
             "SELECT count(*) FROM career_job WHERE club_id = @club AND ended IS NOT NULL", new { club }) > 0;
         var forYou = m.PlayerId is { } pid ? PlayedForYou(pid) : null;
-        var famous = stage == "retired" && m.Reputation >= 75;
+        // a famous name: one who has held a job the size of the world's biggest for a season or more
+        var famous = stage == "retired" && StatureOf(PastOf(m.Id, day), day) >= 75;
         string? reason = stage == "appointed" && forYou != null ? "Your former player"
             : formerClub ? "Former club"
             : inYours || famous ? ClubLeague(club) ?? "World" : null;
@@ -459,8 +449,8 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var day = c.Date;
-        var men = _conn.Rows<(long Id, string Name, long? Nation, string? NationName, long Born, string Style, long Reputation, long? Club, string? ClubName, string Status, string? Since, long? Player)>("""
-            SELECT m.id, m.name, m.nation_id, n.name, m.born, m.style, m.reputation, m.club_id, cl.name, m.status, m.since, m.player_id
+        var men = _conn.Rows<(long Id, string Name, long? Nation, string? NationName, long Born, string Style, long? Club, string? ClubName, string Status, string? Since, long? Player)>("""
+            SELECT m.id, m.name, m.nation_id, n.name, m.born, m.style, m.club_id, cl.name, m.status, m.since, m.player_id
             FROM career_manager m LEFT JOIN nation n ON n.id = m.nation_id LEFT JOIN club cl ON cl.id = m.club_id
             WHERE m.status <> 'retired'
             """);
@@ -469,8 +459,18 @@ public sealed partial class CareerGame
             SELECT s.manager_id, s.club_id, cl.name, s.started, s.ended, s.how FROM career_manager_spell s JOIN club cl ON cl.id = s.club_id
             WHERE s.ended IS NOT NULL ORDER BY s.ended
             """).GroupBy(s => s.Manager).ToDictionary(g => g.Key, g => g.Last());
+        // where each is known, read off the biggest job he has held: the list's quick reading; his
+        // profile reads him in full (CareerGame.ManagerPast)
+        var clubSizes = ClubStandings();
+        var nationSizes = NationReputations();
+        var biggest = _conn.Rows<(long Manager, long Club)>("SELECT manager_id, club_id FROM career_manager_spell")
+            .Select(s => (s.Manager, s.Club, Size: nationSizes.TryGetValue(s.Club, out var n) ? n : clubSizes.GetValueOrDefault(s.Club, 40)))
+            .GroupBy(s => s.Manager).ToDictionary(g => g.Key, g => g.MaxBy(s => s.Size));
         var rows = men.Select(m =>
         {
+            var (known, size) = biggest.TryGetValue(m.Id, out var b)
+                ? ($"{(b.Size >= 85 ? "Well known" : b.Size >= 70 ? "Known" : b.Size >= 50 ? "Getting known" : "Heard of")} in {InSentenceCountry(NationOfClub(b.Club).Country)}", b.Size)
+                : (m.Player != null ? "Known as a player" : "Unknown", 0);
             var coming = m.Status == "free" && m.Player != null && !managed.Contains(m.Id);
             var group = m.Status == "work" ? "work" : coming ? "coming" : "free";
             long? club = m.Club;
@@ -495,8 +495,8 @@ public sealed partial class CareerGame
                 (note, tone) = ("Ready for a first job", "purple");
             }
             return new ManagerRowView(m.Id, m.Name, m.Nation, m.NationName, day.Year - (int)m.Born, m.Player != null, club, clubName,
-                m.Style, (int)m.Reputation, group, note, tone);
-        }).OrderByDescending(r => r.Reputation).ThenBy(r => r.Name).ToList();
+                m.Style, known, size, group, note, tone);
+        }).OrderByDescending(r => r.Size).ThenBy(r => r.Name).ToList();
         return new ManagersView(rows);
     }
 
@@ -532,10 +532,10 @@ public sealed record ManagerProfileView(long Id, string Name, long? NationId, st
                                         string Style, string How, string Formation, InstructionsView Plan, List<string> Looks, string AgeLean,
                                         string? StyleNote, int Seasons, int Trophies, WdlView? Against, string? LastTime,
                                         string? Board, string? BoardTone, List<TagView> KnownFor, AsPlayerView? AsPlayer, WdlView? RecordHere,
-                                        List<ManagerSeasonView> Record, string? ContractEnds = null);
+                                        List<ManagerSeasonView> Record, string? ContractEnds = null, string? Known = null);
 
 /// <param name="Group">work, free or coming.</param>
 public sealed record ManagerRowView(long Id, string Name, long? NationId, string? Nation, int Age, bool ExPlayer, long? ClubId, string? Club,
-                                    string Style, int Reputation, string Group, string? Note, string? Tone);
+                                    string Style, string Known, int Size, string Group, string? Note, string? Tone);
 
 public sealed record ManagersView(List<ManagerRowView> Rows);

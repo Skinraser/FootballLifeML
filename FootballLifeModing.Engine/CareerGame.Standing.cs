@@ -38,6 +38,52 @@ public sealed partial class CareerGame
 
     static readonly string[] FameWords = ["Unknown", "Heard of", "Getting known", "Known", "Well known"];
 
+    /// <summary>One spell of a manager's: a club or a country, from when to when, and how it ended.</summary>
+    /// <param name="Kind">"club" or "nation".</param>
+    internal sealed record PastSpell(long Club, string Kind, string Started, string? Ended, string? Why);
+
+    /// <summary>
+    /// A manager's past, as every reading of him takes it (docs/manager-standing.md): his spells, his
+    /// league seasons with what was asked or expected of each, and the seasons his side went up. Yours
+    /// comes from your own tables; a manager of the world's from his spells and the world's tables. The
+    /// same readings — where he is known, what for, his record — come out of either.
+    /// </summary>
+    internal sealed record ManagerPast(IReadOnlyList<PastSpell> Spells, IReadOnlyList<SeasonAsk> Seasons,
+                                       IReadOnlySet<(long Season, long Club)> Ups)
+    {
+        /// <summary>The seasons over by <paramref name="day"/>, in the order they ended.</summary>
+        public List<SeasonAsk> SeasonsTo(DateOnly day) => Seasons
+            .Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
+            .OrderBy(s => SeasonOver((int)s.Season, s.Closed, s.Left)).ToList();
+    }
+
+    /// <summary>How long a spell has to last before a board reads it as a career at that level, not one move that came off.</summary>
+    const int StatureDays = 365;
+
+    /// <summary>How far below a job's size a board reads a manager who has not yet lasted a season in it.</summary>
+    const int StatureShort = 10;
+
+    /// <summary>
+    /// The size of job a board reads a manager at, from his past and not from a number: the biggest
+    /// job he has held, in full once he has seen a season through in it, and somewhat below it while
+    /// it is one move that has not yet lasted. Nothing at all for a man who has never managed.
+    /// </summary>
+    internal int StatureOf(ManagerPast past, DateOnly day) => past.Spells
+        .Where(s => string.CompareOrdinal(s.Started, Iso(day)) <= 0)
+        .Select(s =>
+        {
+            var size = StandingOf(s.Club, s.Kind);
+            var end = s.Ended is { } e && OnDay(e) <= day ? OnDay(e) : day;
+            return end.DayNumber - OnDay(s.Started).DayNumber >= StatureDays ? size : size - StatureShort;
+        })
+        .DefaultIfEmpty(0).Max();
+
+    /// <summary>Your past: your jobs, the seasons written up at your clubs, and the ones that went up.</summary>
+    internal ManagerPast PastOfYou() => new(
+        _conn.Rows<PastSpell>("SELECT club_id AS Club, kind AS Kind, started AS Started, ended AS Ended, why AS Why FROM career_job ORDER BY id").ToList(),
+        YourSeasons(),
+        _conn.Rows<(long Season, long Club)>("SELECT season, club_id FROM career_division_move WHERE up = 1").ToHashSet());
+
     /// <summary>The level a country's points come to: a title and a few seasons make you well known.</summary>
     static int FameLevel(double points) => points >= 6 ? 4 : points >= 3.5 ? 3 : points >= 1.5 ? 2 : points >= 0.4 ? 1 : 0;
 
@@ -110,9 +156,16 @@ public sealed partial class CareerGame
     /// a national team, and every continental tie, which shows you to the clubs you played and, past
     /// the qualifying rounds, to the whole continent.
     /// </summary>
-    internal Fame FameOf(Row c, DateOnly? asOf = null)
+    internal Fame FameOf(Row c, DateOnly? asOf = null) =>
+        FameOf(PastOfYou(), asOf ?? c.Date, asOf == null && Managing(c) ? c : null);
+
+    /// <summary>
+    /// Where a manager is known on <paramref name="day"/>, read off his past: you or a manager of the
+    /// world, the same way. <paramref name="live"/> is your career when the season under way at your
+    /// club counts for as much of it as has been played.
+    /// </summary>
+    internal Fame FameOf(ManagerPast past, DateOnly day, Row? live)
     {
-        var day = asOf ?? c.Date;
         var fame = new Fame();
         FameFacts FactsOf(long nation) => fame.Facts.TryGetValue(nation, out var f) ? f : fame.Facts[nation] = new FameFacts();
         void Add(long nation, double points, DateOnly when)
@@ -136,14 +189,9 @@ public sealed partial class CareerGame
             if (nation != 0) fame.Football[nation] = Math.Max(fame.Football.GetValueOrDefault(nation), standing);
         }
 
-        // every season written up at a club of yours, the ones you left early at a share
-        var seasons = _conn.Rows<(long Season, long Club, long Competition, long Position, string? Closed, string? Left, string? League)>("""
-            SELECT s.season, s.club_id, s.competition_id, s.position, coalesce(cs.settled_on, s.closed_on, cs.ends), s.left_on, co.name
-            FROM career_season s LEFT JOIN competition co ON co.id = s.competition_id
-            LEFT JOIN career_competition_season cs ON cs.competition_id = s.competition_id AND cs.season = s.season
-            """).ToList();
-        var ups = _conn.Rows<(long Season, long Club)>("SELECT season, club_id FROM career_division_move WHERE up = 1")
-            .ToHashSet();
+        // every season written up at a club of his, the ones he left early at a share
+        var seasons = past.Seasons;
+        var ups = past.Ups;
         foreach (var s in seasons)
         {
             var when = SeasonOver((int)s.Season, s.Closed, s.Left);
@@ -153,7 +201,7 @@ public sealed partial class CareerGame
             var points = 0.6 + 3.5 * size * size;
             if (s.Left != null) points *= 0.6;
             var facts = FactsOf(nation);
-            var league = s.League ?? "league";
+            var league = s.League.Length == 0 ? "league" : s.League;
             Saw(nation, LeagueStanding(s.Competition));
             facts.Seasons[league] = facts.Seasons.GetValueOrDefault(league) + 1;
             if (s.Left == null && s.Position == 1)
@@ -170,7 +218,7 @@ public sealed partial class CareerGame
         }
 
         // the season under way at the club you manage, for as much of it as has been played
-        if (asOf == null && Managing(c) && c.CompetitionId != 0)
+        if (live is { } c && c.CompetitionId != 0)
         {
             var ys = YourSeason(c);
             if (!seasons.Any(s => s.Season == ys && s.Club == c.ClubId))
@@ -188,9 +236,8 @@ public sealed partial class CareerGame
             }
         }
 
-        // the cups your clubs won while they were yours
-        var spells = _conn.Rows<(long Club, string Started, string? Ended, string? Why, string Kind)>(
-            "SELECT club_id, started, ended, why, kind FROM career_job").ToList();
+        // the cups his clubs won while they were his
+        var spells = past.Spells;
         foreach (var spell in spells.Where(s => s.Kind == "club"))
         {
             var from = OnDay(spell.Started);
@@ -217,13 +264,16 @@ public sealed partial class CareerGame
             facts.National = true;
             Saw(nation, NationReputationOf(spell.Club));
             facts.Sacked |= spell.Why == "sacked" && spell.Ended is { } ended && OnDay(ended) <= day;
-            Add(nation, 1.5, from);
+            // the bigger the country, the more of it is watching: England's manager is a name all
+            // of England knows, Andorra's is heard of
+            var big = NationReputationOf(spell.Club) / 100.0;
+            Add(nation, 1.5 + 3 * big * big, from);
             var campaigns = _conn.Rows<string>(
                 "SELECT closed_on FROM career_nation_ask WHERE team = @team AND closed_on IS NOT NULL AND closed_on >= @from AND closed_on <= @to",
                 new { team = spell.Club, from = spell.Started, to = Iso(spell.Ended is { } en ? OnDay(en) : day) });
             foreach (var closed in campaigns)
             {
-                Add(nation, 0.4, OnDay(closed));
+                Add(nation, 0.4 + 1.2 * big * big, OnDay(closed));
                 facts.Campaigns++;
             }
             AddContinent(conf, 0.3, from);
@@ -478,11 +528,13 @@ public sealed partial class CareerGame
     /// What you are known for, read off your record: every one earned by something that happened,
     /// the bad ones fading two years on. A board reads them against what it wants (CareerGame.JobCase).
     /// </summary>
-    internal List<ManagerLabel> LabelsOf(Row c, DateOnly? asOf = null)
+    internal List<ManagerLabel> LabelsOf(Row c, DateOnly? asOf = null) => LabelsOf(PastOfYou(), asOf ?? c.Date);
+
+    /// <summary>What a manager is known for on <paramref name="day"/>, read off his past: you or a manager of the world.</summary>
+    internal List<ManagerLabel> LabelsOf(ManagerPast past, DateOnly day)
     {
-        var day = asOf ?? c.Date;
         var labels = new List<ManagerLabel>();
-        var seasons = SeasonsWithAsks(day);
+        var seasons = past.SeasonsTo(day);
         var done = seasons.Where(s => s.Left == null).ToList();
 
         var titles = done.Where(s => s.Position == 1).ToList();
@@ -491,18 +543,14 @@ public sealed partial class CareerGame
                 string.Join(", ", titles.Select(t => $"{t.League} {LeagueSeasonLabel(t.Competition, (int)t.Season)}")) + ".", "good",
                 Size: titles.Max(t => ReputationOf(t.Club))));
 
-        var cups = CupsWon(day);
+        var cups = CupsWon(past, day);
         if (cups.Count > 0)
             labels.Add(new("cups", cups.Count == 1 ? "Cup winner" : "Cup manager",
                 cups.Count == 1 ? $"Won the {cups[0].Name}."
                 : $"{Cap(Counted(cups.Count))} cups: {string.Join(", ", cups.GroupBy(x => x.Name).Select(g => g.Count() == 1 ? g.Key : $"{g.Key} {Times(g.Count())}"))}.",
                 "good", Size: cups.Max(x => ReputationOf(x.Club))));
 
-        var promoted = _conn.Rows<long>("""
-            SELECT m.club_id FROM career_division_move m
-            JOIN career_season s ON s.season = m.season AND s.club_id = m.club_id AND s.left_on IS NULL
-            WHERE m.up = 1 AND coalesce(s.closed_on, '0') <= @day
-            """, new { day = Iso(day) }).ToList();
+        var promoted = done.Where(s => past.Ups.Contains((s.Season, s.Club))).Select(s => s.Club).ToList();
         var promotions = promoted.Count;
         if (promotions > 0)
             labels.Add(new("promotion", promotions == 1 ? "Took a side up" : "Promotion specialist",
@@ -522,19 +570,18 @@ public sealed partial class CareerGame
                 string.Join(", ", above.Select(s => $"{Ordinal((int)s.Position)} when {Ordinal((int)s.Target!.Value)} was asked ({LeagueSeasonLabel(s.Competition, (int)s.Season)})")) + ".",
                 "good", Size: above.Max(s => ReputationOf(s.Club))));
 
-        var abroad = _conn.Rows<(long Edition, long Club)>("""
-            SELECT DISTINCT e.edition, e.club_id FROM career_cont_entry e
-            JOIN career_job j ON j.club_id = e.club_id AND j.kind = 'club'
-            WHERE e.edition BETWEEN CAST(substr(j.started, 1, 4) AS INTEGER) AND CAST(substr(coalesce(j.ended, @day), 1, 4) AS INTEGER)
-              AND e.edition <= CAST(substr(@day, 1, 4) AS INTEGER)
-            """, new { day = Iso(day) }).ToList();
+        var abroad = past.Spells.Where(j => j.Kind == "club")
+            .SelectMany(j => _conn.Rows<long>("""
+                SELECT DISTINCT edition FROM career_cont_entry WHERE club_id = @club AND edition BETWEEN @from AND @to AND edition <= @year
+                """, new { club = j.Club, from = OnDay(j.Started).Year, to = int.Parse((j.Ended ?? Iso(day))[..4], CultureInfo.InvariantCulture), year = day.Year })
+                .Select(e => (Edition: e, j.Club)))
+            .Distinct().ToList();
         var europe = abroad.Count;
         if (europe >= 2)
             labels.Add(new("continental", "Continental nights", $"{Cap(Counted(europe))} seasons with a side on the continent.", "good",
                 Size: abroad.Max(x => ReputationOf(x.Club))));
 
-        var spells = _conn.Rows<(long Club, string Started, string? Ended, string? Why, string Kind)>(
-            "SELECT club_id, started, ended, why, kind FROM career_job WHERE started <= @day ORDER BY started", new { day = Iso(day) }).ToList();
+        var spells = past.Spells.Where(s => string.CompareOrdinal(s.Started, Iso(day)) <= 0).OrderBy(s => s.Started).ToList();
         var clubSpells = spells.Where(s => s.Kind == "club").ToList();
         var lengths = clubSpells.Select(s => (s.Club, Days: (s.Ended is { } e && OnDay(e) <= day ? OnDay(e) : day).DayNumber - OnDay(s.Started).DayNumber)).ToList();
         var longest = lengths.Select(x => x.Days).DefaultIfEmpty(0).Max();
@@ -581,8 +628,13 @@ public sealed partial class CareerGame
     sealed record SeasonAskRow(long Season, long Club, long Competition, string League, long Position, string Closed,
                                string Left, string Why, long Target, string Asked, long MetFlag);
 
+    /// <summary>Every season written up at a club of yours, with what the board asked for it, over by <paramref name="day"/>.</summary>
+    List<SeasonAsk> SeasonsWithAsks(DateOnly day) => YourSeasons()
+        .Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
+        .OrderBy(s => SeasonOver((int)s.Season, s.Closed, s.Left)).ToList();
+
     /// <summary>Every season written up at a club of yours, with what the board asked for it.</summary>
-    List<SeasonAsk> SeasonsWithAsks(DateOnly day) => _conn.Rows<SeasonAskRow>($"""
+    List<SeasonAsk> YourSeasons() => _conn.Rows<SeasonAskRow>($"""
         SELECT s.season AS Season, s.club_id AS Club, s.competition_id AS Competition, coalesce(co.name, '') AS League,
                s.position AS Position, coalesce(cs.settled_on, s.closed_on, cs.ends, '') AS Closed,
                coalesce(s.left_on, '') AS Left, coalesce(s.why, '') AS Why, coalesce(o.target, -1) AS Target, coalesce(o.text, '') AS Asked,
@@ -597,15 +649,13 @@ public sealed partial class CareerGame
         """).Select(r => new SeasonAsk(r.Season, r.Club, r.Competition, r.League, r.Position, r.Closed == "" ? null : r.Closed,
             r.Left == "" ? null : r.Left, r.Why == "" ? null : r.Why, r.Target < 0 ? null : r.Target, r.Asked == "" ? null : r.Asked,
             r.MetFlag < 0 ? null : r.MetFlag))
-        .Where(s => SeasonOver((int)s.Season, s.Closed, s.Left) <= day)
-        .OrderBy(s => SeasonOver((int)s.Season, s.Closed, s.Left)).ToList();
+        .ToList();
 
-    /// <summary>The cups your clubs won while they were yours, by name, with the club that won each.</summary>
-    List<(string Name, long Club)> CupsWon(DateOnly day)
+    /// <summary>The cups a manager's clubs won while they were his, by name, with the club that won each.</summary>
+    List<(string Name, long Club)> CupsWon(ManagerPast past, DateOnly day)
     {
         var names = new List<(string Name, long Club)>();
-        foreach (var spell in _conn.Rows<(long Club, string Started, string? Ended)>(
-                     "SELECT club_id, started, ended FROM career_job WHERE kind = 'club'"))
+        foreach (var spell in past.Spells.Where(s => s.Kind == "club"))
         {
             var to = spell.Ended is { } e ? OnDay(e) : day;
             foreach (var (season, cup) in _conn.Rows<(long Season, string Cup)>(

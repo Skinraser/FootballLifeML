@@ -129,11 +129,18 @@ export interface ManagerProfile {
   record: ManagerSeason[];
   /** The last day of his contract at a club; none at a country (campaign to campaign). */
   contractEnds: string | null;
+  /** Where he is known, as a board reads it: "Well known in England · Heard of in Spain". */
+  known: string | null;
 }
 
 export interface ManagerRow {
   id: number; name: string; nationId: number | null; nation: string | null; age: number; exPlayer: boolean;
-  clubId: number | null; club: string | null; style: string; reputation: number; group: 'work' | 'free' | 'coming';
+  clubId: number | null; club: string | null; style: string;
+  /** Where he is known, read off the biggest job he has held: "Well known in England". */
+  known: string;
+  /** The size of that job, which the list sorts by. */
+  size: number;
+  group: 'work' | 'free' | 'coming';
   note: string | null; tone: string | null;
 }
 

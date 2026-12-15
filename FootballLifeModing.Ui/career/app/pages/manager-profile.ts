@@ -143,6 +143,7 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
           <section class="card">
             <h3>Known for</h3>
             <div class="tags">@for (t of m.knownFor; track t.label) { <span class="tag" [class]="'tag ' + t.tone">{{ t.label }}</span> }</div>
+            @if (m.known) { <p class="muted">{{ m.known }}</p> }
             @if (m.clubId) {
               <h3 class="room-h">At {{ m.club }}</h3>
               <div class="lines">

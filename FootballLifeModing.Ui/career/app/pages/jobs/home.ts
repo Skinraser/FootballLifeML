@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
+import { day } from '../../core/format';
 import { JobsView, PitchView, Vacancy, WatchingClub } from '../../core/models';
 import { padFocus } from '../../shared/pad-list';
 import { CARD_STYLES, TX_STYLES } from '../transfers/common';
@@ -66,10 +67,14 @@ import { JOB_STYLES, JobsBar, JobsStep, boardWord, dayMonth, daysTo, ordered, ve
             <span class="big">{{ watching().length }}<small>watching</small></span>
           </button>
 
-          <button type="button" class="hub" (click)="go('/jobs/career')">
-            <span class="k">Your career</span><h2>Spells</h2>
-            <p>{{ spellNames() }}</p>
-            <p class="muted small">Leave your club{{ j.country ? ' or your country' : '' }} from here.</p>
+          <button type="button" class="hub" [class.hot]="j.contract?.stance === 'offer'" (click)="go('/jobs/career')">
+            @if (j.contract?.stance === 'offer') { <span class="badge hot">Offer</span> }
+            <span class="k">Spells and contract</span><h2>Your career</h2>
+            @if (contractLine()) { <p>{{ contractLine() }}</p> }
+            @if (j.contract?.club && j.contract?.stanceWords; as words) {
+              <p class="small" [class.good]="j.contract?.stance === 'offer'" [class.bad]="j.contract?.stance === 'run'">{{ words }}</p>
+            }
+            <p class="muted small">{{ spellNames() }} Leave your club{{ j.country ? ' or your country' : '' }} from here.</p>
             <span class="big">{{ played() }}<small>matches{{ played() ? ' · ' + wonShare() + '% won' : '' }}</small></span>
           </button>
 
@@ -165,6 +170,13 @@ export class JobsHomePage extends JobsStep {
     if (!s.length) return 'No spells yet.';
     const names = [...s].reverse().map(x => x.club);
     return `${s.length === 1 ? 'One spell' : s.length + ' spells'}: ${names.slice(-4).join(', ')}.`;
+  });
+  /** Your contract in one line: the club, its end, and how long that is. */
+  protected readonly contractLine = computed(() => {
+    const k = this.jobs()?.contract;
+    if (!k?.club || !k.expires) return '';
+    const left = k.monthsLeft === null ? '' : k.monthsLeft <= 0 ? ' · weeks left' : k.monthsLeft === 1 ? ' · one month left' : ` · ${k.monthsLeft} months left`;
+    return `${k.club} to ${day(k.expires)}${left}`;
   });
   protected readonly stories = computed(() => ordered(this.jobs()?.vacancies ?? []).slice(0, 2));
   protected readonly kinds = [

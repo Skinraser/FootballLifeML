@@ -1036,7 +1036,6 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // turns: nothing of yours is written up, the world's year is, and your season goes on
         if (OnCountryYear(c))
         {
-            ReputationIdle(c, c.Date, c.SeasonYear);
             RecordSeasonResults(c.SeasonYear);
             CloseYear(c);
             return $"The {SeasonCalendar.Label(c.SeasonYear)} year is over around the world. "
@@ -1045,8 +1044,6 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // your league has usually settled already, on its own last match day; this is the summary
         // it wrote then. A league still playing when the career's year ran out settles here.
         var summary = SettleYourSeason(c.Date);
-        // a year with no club of your own still happened, and the game moves on without you
-        ReputationIdle(c, c.Date, c.SeasonYear);
         RecordSeasonResults(c.SeasonYear);
         _conn.Execute("UPDATE career_season SET closed_on = @day WHERE season = @s AND left_on IS NULL", new { day = Iso(c.Date), s = c.Season });
         CloseYear(c);

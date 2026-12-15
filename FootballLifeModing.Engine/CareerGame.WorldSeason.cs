@@ -500,6 +500,19 @@ public sealed partial class CareerGame
         ForgetClubReputations();
     }
 
+    /// <summary>
+    /// Where each club of a league was expected to finish: its rank by the strengths the season
+    /// stored, the same reading ClubRuns makes of the season under way. Kept with the final table,
+    /// so a manager's seasons can be read against it long after (docs/manager-standing.md).
+    /// </summary>
+    Dictionary<long, int> ExpectedPlaces(IEnumerable<long> clubs)
+    {
+        var ids = clubs.ToList();
+        var strengths = Strengths(ids);
+        return ids.OrderByDescending(id => strengths.GetValueOrDefault(id)).Select((id, i) => (id, rank: i + 1))
+            .ToDictionary(x => x.id, x => x.rank);
+    }
+
     Dictionary<long, double> Strengths(IEnumerable<long> clubs)
     {
         var ids = clubs.Distinct().ToList();
@@ -806,12 +819,14 @@ public sealed partial class CareerGame
             // a league played in stages runs out of fixtures between them: it has not finished
             // its season until the last of its stages has been laid out and played
             if (MoreStagesToCome(competition, season)) return;
-            var rows = Table(competition, season: season).Where(r => r.Played > 0)
-                .Select(r => new { season, competitionId = competition, clubId = r.ClubId, r.Position }).ToList();
+            var table = Table(competition, season: season).Where(r => r.Played > 0).ToList();
+            var expected = ExpectedPlaces(table.Select(r => r.ClubId));
+            var rows = table.Select(r => new { season, competitionId = competition, clubId = r.ClubId, r.Position,
+                                               expected = expected.GetValueOrDefault(r.ClubId) }).ToList();
             if (rows.Count == 0) return;
             _conn.Execute("""
-                INSERT OR REPLACE INTO career_league_final (season, competition_id, club_id, position)
-                VALUES (@season, @competitionId, @clubId, @Position)
+                INSERT OR REPLACE INTO career_league_final (season, competition_id, club_id, position, expected)
+                VALUES (@season, @competitionId, @clubId, @Position, @expected)
                 """, rows);
             PayLeaguePrize(competition, season, rows.Select(r => (r.clubId, (int)r.Position)).ToList());
             // a league re-checked here finished on the day of its own last match, which may be
@@ -850,13 +865,14 @@ public sealed partial class CareerGame
                     "SELECT count(*) FROM fixture WHERE season = @season AND competition_id = @id AND home_goals IS NULL",
                     new { season, id = league.CompetitionId }, tx) > 0) continue;
             if (MoreStagesToCome(league.CompetitionId, season)) continue;
-            rows.AddRange(Table(league.CompetitionId, season: season)
-                .Where(r => r.Played > 0)
-                .Select(r => new { season, competitionId = league.CompetitionId, clubId = r.ClubId, r.Position }));
+            var table = Table(league.CompetitionId, season: season).Where(r => r.Played > 0).ToList();
+            var expected = ExpectedPlaces(table.Select(r => r.ClubId));
+            rows.AddRange(table.Select(r => new { season, competitionId = league.CompetitionId, clubId = r.ClubId, r.Position,
+                                                  expected = expected.GetValueOrDefault(r.ClubId) }));
         }
         _conn.Execute("""
-            INSERT OR REPLACE INTO career_league_final (season, competition_id, club_id, position)
-            VALUES (@season, @competitionId, @clubId, @Position)
+            INSERT OR REPLACE INTO career_league_final (season, competition_id, club_id, position, expected)
+            VALUES (@season, @competitionId, @clubId, @Position, @expected)
             """, rows, tx);
         _conn.Execute("""
             INSERT OR REPLACE INTO career_cup_won (season, cup, club_id)

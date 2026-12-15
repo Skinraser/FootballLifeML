@@ -109,7 +109,6 @@ public sealed partial class CareerGame
         // and you take a side you qualified to its finals
         if (WaitingForFinals(day).Contains(team)) return false;
         var name = ClubName(team);
-        ReputationSackedByNation(c, day, name);
         LeaveJob(c, day, "sacked", "nation");
         var why = $"{name} {run.Latest}, and the association has seen enough.";
         Send(day, "board", $"{name} have sacked you",

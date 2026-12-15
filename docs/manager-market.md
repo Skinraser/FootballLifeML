@@ -257,6 +257,11 @@ groups — Morocco at AFCON, Iran and Australia at the Asian Cup — and Spain m
 third seed cost their managers the job; a semi-final as favourite (England, France at the Euro) or
 a quarter-final as third seed (the Netherlands) did not.
 
+> **Superseded 2026-12-15** by [manager-standing.md](manager-standing.md), steps 6–7: a national
+> manager has a contract in seasons, decided at the close of the first campaign after it runs out
+> (`NationalContractsDue`): let run out at half the association's patience, or for a fresh start,
+> or ended by the man (outgrown, steps away). The four-year rule is gone. Kept below as history.
+
 **A country's contract runs from campaign to campaign** (2026-12-11). The day a qualifying
 campaign or a finals tournament is judged — a continental championship, the World Cup, or the
 qualifying for either; not a Nations League — each association in it decides whether to keep its
