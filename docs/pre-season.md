@@ -24,11 +24,20 @@ Each club that asks comes from one of three parts of the world, and the popup sh
 sections: your country and the rest of the world side by side, your continent under them with the
 room of two.
 
-| Part | Who | Where | Money |
-|---|---|---|---|
-| Your country | a division above yours down to three below, picked by strength: from 20 weaker to 12 stronger | a club from below: theirs; else yours if they are smaller, theirs if not | from below about 12% of your matchday gate; else 30–40% |
-| Your continent | another country of your confederation, from 8 weaker to 15 stronger | yours if they are smaller, else theirs | 50–60% of a gate, more from a bigger club |
-| Rest of the world | another confederation (never Oceania), no more than 15 weaker | theirs | a gate or more, the trip paid |
+| Part | Who | Where |
+|---|---|---|
+| Your country | a division above yours down to three below, picked by strength: from 6 weaker to 5 stronger (further down if needed, below) | a club from below: theirs; else yours if they are smaller, theirs if not |
+| Your continent | another country of your confederation, from 3 weaker to 5 stronger (further down if needed) | yours if they are smaller, else theirs |
+| Rest of the world | another confederation (never Oceania), from 3 weaker to 5 stronger (further down if needed) | theirs |
+
+Abroad, the clubs come from many countries rather than the top of the strongest leagues: linked
+clubs first, then one club a country in turn, the countries in a different order every summer (a country with more clubs your size tends to come earlier), and
+from each country the club nearest your strength first.
+
+The fee is the match's, never the part of the world's, so a trip far away is not picked for the
+money: at your ground about 30% of your matchday gate, more the stronger the side that comes; at
+theirs about 30% of their gate, more the bigger you are next to them. The popup does not show it;
+the money comes in after the match.
 
 There is no separate group for the lower divisions: a strong side lower down asks like any other club
 of your country, and a much weaker one does not ask at all. When it asks, the match is the biggest
@@ -36,13 +45,19 @@ gate of its summer, at its ground.
 
 For a date, your country and the rest of the world each bring one to three clubs, your continent up
 to six, and sometimes a part brings none; each club asks for one date. What the date suits sets the
-range: your own country early and late, trips abroad in the middle. A bigger club (strength 70+) can
+range: your own country early and late, trips abroad in the middle. A bigger club (the top tenth of the world, strength 76+) can
 get more (one more from your country or the world, two more from your continent), a small one
-(under 55) fewer. A summer usually brings 4–10 offers a date. The strongest and the linked clubs are
+(the bottom four tenths, under 68) fewer. A summer usually brings 4–10 offers a date. The strongest and the linked clubs are
 dealt out over the dates, not all on the first.
 
-The assistant wants a mix: each club he has already picked from a part of the world, or at the same
-ground, counts against the next one like it.
+When a part of the world has too few clubs in that range, the reach goes further down a step at
+a time (up to 8 more), so a strong club, which has few clubs above it, is still asked by strong
+sides and some a little weaker. A big club also gets at least one more club from each part on a date.
+
+The assistant wants a mix. Each club he has already picked from a part of the world counts against
+the next one from there, and he keeps home and away level: a ground he already has more of counts
+heavily against the next match there, and the dates he leaves free come from the side he has more
+of.
 
 Clubs with a link to yours come first, and the link is the reason they give:
 
@@ -55,7 +70,6 @@ Each offer is tagged with what it gives:
 
 - **Fans:** at home.
 - **Youth:** a much weaker side, so there are minutes to spare.
-- **Money:** half a gate or more.
 - **Test:** about as good as you, or better.
 
 ## The assistant's six
@@ -63,7 +77,7 @@ Each offer is tagged with what it gives:
 The assistant suits each date to its place in the summer:
 
 - **The first weeks:** fans and minutes.
-- **The middle:** the money.
+- **The middle:** a mix of grounds and parts of the world.
 - **The last weeks:** a test.
 
 He takes the best offer for each date and leaves the weakest dates free until six are left.
@@ -77,7 +91,7 @@ A friendly is a `fixture` row with `cup = 'friendly'`, no competition and no `in
 (an `international_id` marks your country's friendlies). It stops the calendar and is played like
 any match of yours: in FL26, or by the sim. It counts for nothing but:
 
-- **Money:** the agreed fee goes into the balance under gate income (`in_gate`). The home gate is
+- **Money:** the fee goes into the balance under gate income (`in_gate`). The home gate is
   not paid on top.
 - **Supporters:** a home friendly adds one point of confidence (`career_fans_log`
   cause `friendly`).

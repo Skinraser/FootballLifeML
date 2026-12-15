@@ -3,12 +3,11 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { Crest } from '@ui/shared/crest';
 import { Notify } from '@ui/core/notify';
 import { CareerApi } from '../core/career-api';
-import { money } from '../core/format';
 import { FriendliesView, FriendlyDate, FriendlyOffer } from '../core/models';
 import { PadDialog } from './pad-dialog';
 
 const GIVES: Record<string, { label: string; tone: string }> = {
-  fans: { label: 'Fans', tone: 'g' }, youth: { label: 'Youth', tone: 'p' }, money: { label: 'Money', tone: 'o' }, test: { label: 'Test', tone: 'b' },
+  fans: { label: 'Fans', tone: 'g' }, youth: { label: 'Youth', tone: 'p' }, test: { label: 'Test', tone: 'b' },
 };
 const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent: 'var(--purple)', world: 'var(--accent)' };
 
@@ -46,12 +45,10 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
                   <fl-crest kind="clubs" [id]="p.clubId" [name]="p.club" style="--crest-size: 24px" />
                   <span class="club"><b>{{ p.club }}</b><small>{{ p.league }} · {{ p.home ? 'home' : 'away' }}</small></span>
                   <span class="g">@for (g of p.gives; track g) { <span class="tag" [class]="'tag ' + tone(g)">{{ label(g) }}</span> }</span>
-                  <b class="m">{{ money(p.money) }}</b>
                 } @else {
                   <span class="ring"></span>
                   <span class="club"><b class="dim">Free · a training day</b></span>
                   <span class="g"></span>
-                  <b class="m dim">—</b>
                 }
                 <span class="n">{{ d.offers.length || 'no' }} offer{{ d.offers.length === 1 ? '' : 's' }} ▸</span>
               </button>
@@ -59,7 +56,6 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
           </div>
           <div class="total">
             <span>{{ v.picked }} of {{ v.room }}</span><i></i>
-            <span>Into the budget</span><b class="up">{{ money(v.money) }}</b><i></i>
             <span>Home</span><b>{{ v.home }}</b><span>Away</span><b>{{ v.away }}</b>
           </div>
         </section>
@@ -79,7 +75,6 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
                       <i class="radio" [class.on]="o.picked"></i>
                       <fl-crest kind="clubs" [id]="o.clubId" [name]="o.club" style="--crest-size: 22px" />
                       <span class="t"><b>{{ o.club }}</b><small>{{ o.league }} · {{ o.home ? 'at yours' : o.country }}</small></span>
-                      <b class="m">{{ money(o.money) }}</b>
                     </button>
                   } @empty { <div class="none">No club asked for this date</div> }
                   </div>
@@ -100,7 +95,6 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
               <div class="why-box"><small>Why they asked</small>{{ o.reason }}</div>
               <div class="facts">
                 <span>Where</span><b>{{ o.home ? 'At your ground' : 'At theirs, ' + o.country }}</b>
-                <span>Money</span><b class="up">{{ money(o.money) }}</b>
               </div>
               <div class="g">@for (g of o.gives; track g) { <span [class]="'tag ' + tone(g)">{{ label(g) }}</span> }
                 @if (o.suggested) { <span class="tag">The assistant's pick</span> }</div>
@@ -135,7 +129,7 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .dot.gold { background: var(--accent); } .dot.info { background: var(--info); }
     .days { display: flex; flex-direction: column; }
-    .day { display: grid; grid-template-columns: 84px 24px minmax(0, 1fr) auto 64px 70px; gap: 10px; align-items: center; height: 44px; padding: 0 10px;
+    .day { display: grid; grid-template-columns: 84px 24px minmax(0, 1fr) auto 70px; gap: 10px; align-items: center; height: 44px; padding: 0 10px;
       border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 10px; background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
     .day .when { font: 700 14px var(--heading); color: var(--muted); }
     .day .club { min-width: 0; } .day .club b { display: block; font: 700 15px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -163,7 +157,7 @@ const REGION_DOTS: Record<string, string> = { country: 'var(--info)', continent:
     .rbox.continent .list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 1fr; gap: 0 8px; }
     .rh { display: flex; align-items: center; gap: 8px; padding: 2px 6px 6px; font-size: 12px; }
     .rh i { width: 8px; height: 8px; border-radius: 50%; } .rh b { font: 700 13px var(--heading); color: var(--text); flex: 1; } .rh span { color: var(--faint); }
-    .off { width: 100%; display: grid; grid-template-columns: 16px 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px;
+    .off { width: 100%; display: grid; grid-template-columns: 16px 22px minmax(0, 1fr); gap: 8px; align-items: center; padding: 6px 8px;
       border-radius: 9px; border: 1px solid transparent; background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
     .off .t { min-width: 0; } .off .t b { display: block; font: 700 14px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .off .t small { display: block; font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -194,7 +188,6 @@ export class FriendliesDialog extends PadDialog {
   private readonly notify = inject(Notify);
   private readonly ref = inject(MatDialogRef<FriendliesDialog, boolean>);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly money = money;
 
   protected readonly view = signal(inject<FriendliesView>(MAT_DIALOG_DATA));
   protected readonly dateIndex = signal(0);

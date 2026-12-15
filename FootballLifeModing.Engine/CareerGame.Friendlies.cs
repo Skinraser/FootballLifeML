@@ -29,6 +29,12 @@ public sealed partial class CareerGame
     const int FriendliesEarliest = 70, FriendliesLatest = 14;
 
     /// <summary>The parts of the world an invitation comes from, nearest first.</summary>
+    /// <summary>
+    /// The rules invitations are made by. Raise it when who asks, or on what terms, changes: a set
+    /// made under lower rules that is still waiting on you is asked again (AskAgainIfStale).
+    /// </summary>
+    const int FriendlyRules = 6;
+
     internal static readonly string[] FriendlyRegions = ["country", "continent", "world"];
 
     /// <summary>
@@ -122,8 +128,8 @@ public sealed partial class CareerGame
     void Invite(Row c, long club, int season, DateOnly today, DateOnly first, bool quietly = false)
     {
         var dates = FriendlyDates(club, today, first);
-        _conn.Execute("INSERT INTO career_friendlies (club_id, season, offered, first_match) VALUES (@club, @season, @today, @first)",
-            new { club, season, today = Iso(today), first = Iso(first) });
+        _conn.Execute("INSERT INTO career_friendlies (club_id, season, offered, first_match, rules) VALUES (@club, @season, @today, @first, @rules)",
+            new { club, season, today = Iso(today), first = Iso(first), rules = FriendlyRules });
         if (dates.Count == 0)
         {
             _conn.Execute("UPDATE career_friendlies SET answered = @today WHERE club_id = @club AND season = @season",
@@ -142,8 +148,10 @@ public sealed partial class CareerGame
         // counts against the next one like it
         var choice = new Dictionary<int, Invitation>();
         var had = new Dictionary<string, int>();
+        // and as many away as at home: a ground he already has more of counts against the next one there
         double Mixed(Invitation x, int i) => AssistantScore(x, i, dates.Count)
-            - 0.6 * had.GetValueOrDefault(x.Region) - 0.4 * had.GetValueOrDefault(x.Home ? "home" : "away");
+            - 0.6 * had.GetValueOrDefault(x.Region)
+            - 1.5 * Math.Max(0, had.GetValueOrDefault(x.Home ? "home" : "away") - had.GetValueOrDefault(x.Home ? "away" : "home"));
         for (var i = 0; i < dates.Count; i++)
             if (byDate[i].Count > 0)
             {
@@ -153,9 +161,15 @@ public sealed partial class CareerGame
                 var at = best.Home ? "home" : "away";
                 had[at] = had.GetValueOrDefault(at) + 1;
             }
-        foreach (var i in choice.OrderBy(kv => AssistantScore(kv.Value, kv.Key, dates.Count)).Take(Math.Max(0, choice.Count - FriendliesRoom))
-                     .Select(kv => kv.Key).ToList())
-            choice.Remove(i);
+        // the dates he leaves free come from the side he has more of, the weakest first
+        while (choice.Count > FriendliesRoom)
+        {
+            var home = choice.Count(kv => kv.Value.Home);
+            var away = choice.Count - home;
+            var drop = choice.Where(kv => home == away || kv.Value.Home == home > away)
+                .OrderBy(kv => AssistantScore(kv.Value, kv.Key, dates.Count)).First().Key;
+            choice.Remove(drop);
+        }
         using (var tx = _conn.BeginTransaction())
         {
             for (var i = 0; i < dates.Count; i++)
@@ -187,17 +201,16 @@ public sealed partial class CareerGame
 
     static string FriendlyDay(DateOnly d) => d.ToString("ddd d MMM", CultureInfo.InvariantCulture);
 
-    /// <summary>What the assistant looks for on a date: minutes early on, money in the middle, a test at the end.</summary>
+    /// <summary>What the assistant looks for on a date: minutes and the crowd early on, a test at the end. Money is not his to choose by.</summary>
     static double AssistantScore(Invitation x, int i, int count)
     {
         var share = count == 1 ? 1.0 : (double)i / (count - 1);
-        var score = x.Money / 1_000_000.0;
+        var score = 0.0;
         foreach (var g in x.Gives)
             score += g switch
             {
                 "fans" => share < 0.3 ? 1.2 : 0.5,
                 "youth" => share < 0.3 ? 1.0 : 0.1,
-                "money" => share is >= 0.3 and < 0.75 ? 1.0 : 0.4,
                 "test" => share >= 0.75 ? 1.5 : share >= 0.3 ? 0.6 : 0.1,
                 _ => 0,
             };
@@ -259,26 +272,54 @@ public sealed partial class CareerGame
         string? LinkOnce(FriendlyClub x) => Link(x) is { } l && usedLinks.Add(l) ? l : null;
 
         var oceania = Array.IndexOf(Schemas.Confederations, "OFC");
+        var rng = Seeded.Rng(Require().Seed, 0xF41E, club * 31 + Require().Season);
+        // clubs your size: up to 5 stronger, and from a few weaker; where there are not enough of
+        // them — a strong club has few above it — the reach goes further down, a step at a time, so
+        // a big club is still asked by the strong and by some a little weaker
+        List<FriendlyClub> YourSize(IEnumerable<FriendlyClub> from, int below, int wanted)
+        {
+            var all = from.Where(x => x.Strength <= you.Strength + 5).ToList();
+            var reach = below;
+            while (reach < below + 8 && all.Count(x => x.Strength >= you.Strength - reach) < wanted) reach++;
+            return all.Where(x => x.Strength >= you.Strength - reach).ToList();
+        }
+        // abroad, the clubs that ask come from many countries, not the top of the few strongest
+        // leagues: the linked first, then one club a country in turn, the countries in a different
+        // order every summer, each country's club the nearest to your strength first
+        List<FriendlyClub> AcrossCountries(IEnumerable<FriendlyClub> from)
+        {
+            var all = from.ToList();
+            // a link puts one club forward: a countryman links every club of his country, and only
+            // the one nearest your strength goes first, the rest wait their country's turn
+            var linked = all.Where(x => Link(x) != null).GroupBy(x => Link(x))
+                .Select(g => g.OrderBy(x => Math.Abs(x.Strength - you.Strength)).First()).ToList();
+            var queues = all.Except(linked).GroupBy(x => x.NationId)
+                .Select(g => new Queue<FriendlyClub>(g.OrderBy(x => Math.Abs(x.Strength - you.Strength))))
+                // a country with more clubs your size tends to come earlier in the turn
+                .OrderByDescending(q => Math.Pow(rng.NextDouble(), 1.0 / q.Count)).ToList();
+            var result = new List<FriendlyClub>(linked);
+            while (queues.Any(q => q.Count > 0))
+                foreach (var q in queues.Where(q => q.Count > 0))
+                    result.Add(q.Dequeue());
+            return result;
+        }
         var pools = new Dictionary<string, List<FriendlyClub>>
         {
             // a club of your own country from a division above yours down to three below, picked by
             // strength rather than division: a strong side lower down asks like any other, a much
             // weaker one does not
-            ["country"] = clubs.Where(x => x.NationId == you.Nation && LevelOf(x) is var lv && lv >= yourLevel - 1 && lv <= yourLevel + 3
-                                           && x.Strength >= you.Strength - 20 && x.Strength <= you.Strength + 12)
-                .OrderByDescending(x => Link(x) != null).ThenBy(x => Math.Abs(x.Strength - you.Strength)).ToList(),
+            ["country"] = YourSize(clubs.Where(x => x.NationId == you.Nation && LevelOf(x) is var lv && lv >= yourLevel - 1 && lv <= yourLevel + 3),
+                                   6, dates * 2).OrderByDescending(x => Link(x) != null).ThenBy(x => Math.Abs(x.Strength - you.Strength)).ToList(),
             // a club abroad, of your confederation, as good as you or better
-            ["continent"] = clubs.Where(x => x.NationId != you.Nation && x.Confederation == you.Conf && x.Strength >= you.Strength - 8 && x.Strength <= you.Strength + 15)
-                .OrderByDescending(x => Link(x) != null).ThenByDescending(x => x.Strength).ToList(),
-            // and one further away, which pays for the trip
-            ["world"] = clubs.Where(x => x.Confederation != you.Conf && x.Confederation != oceania && x.Confederation > 0 && x.Strength >= you.Strength - 15)
-                .OrderByDescending(x => Link(x) != null).ThenByDescending(x => x.Strength).ToList(),
+            ["continent"] = AcrossCountries(YourSize(clubs.Where(x => x.NationId != you.Nation && x.Confederation == you.Conf), 3, dates * 4)),
+            // and one further away
+            ["world"] = AcrossCountries(YourSize(clubs.Where(x => x.Confederation != you.Conf && x.Confederation != oceania && x.Confederation > 0), 3, dates * 2)),
         };
-        var rng = Seeded.Rng(Require().Seed, 0xF41E, club * 31 + Require().Season);
         // how many of each part of the world ask for a date, one to three (to six from your continent), or none: what the date
         // suits decides the range — the lower divisions early, the trips in the middle, the tests
         // late — and a bigger club is asked by more, a small one by fewer
-        var bigger = you.Strength >= 70 ? 1 : you.Strength < 55 ? -1 : 0;
+        // the top tenth of the world's clubs is asked by more, the bottom four tenths by fewer
+        var bigger = you.Strength >= 76 ? 1 : you.Strength < 68 ? -1 : 0;
         var counts = new int[dates, FriendlyRegions.Length];
         for (var i = 0; i < dates; i++)
         {
@@ -288,6 +329,8 @@ public sealed partial class CareerGame
             {
                 var (lo, hi) = Suited[FriendlyRegions[r]][part];
                 var most = FriendlyRegions[r] == "continent" ? 6 : 3;
+                // a big club is never short of offers: one more at the least as well as at the most
+                if (bigger > 0) lo = Math.Min(lo + 1, most);
                 hi = Math.Clamp(hi + bigger * (most / 3), lo, most);
                 counts[i, r] = rng.Next(lo, hi + 1);
             }
@@ -318,36 +361,33 @@ public sealed partial class CareerGame
     {
         ["country"] = [(1, 3), (1, 2), (1, 3)],
         // your continent has the room of two: up to six of its clubs on a date
-        ["continent"] = [(0, 4), (2, 6), (2, 6)],
+        ["continent"] = [(1, 4), (2, 6), (2, 6)],
         ["world"] = [(0, 1), (1, 2), (0, 1)],
     };
 
     /// <param name="lower">A club of your country from a division below yours: you are the biggest gate of its summer, at its ground.</param>
     static Invitation Offer(FriendlyClub x, string region, bool lower, string? link, double yours, long gate, Random rng)
     {
-        var ratio = Math.Clamp(x.Strength / Math.Max(1, yours), 0.7, 1.6);
         // who comes to whom: a local side and anybody further away has you at their ground; a club
         // of your own country, or of your confederation, that is smaller than you comes to yours
         var home = !lower && region is "country" or "continent" && x.Strength < yours;
-        var money = lower ? 0.12 * gate : region switch
-        {
-            "country" => home ? 0.40 * gate : 0.30 * gate,
-            "continent" => home ? 0.50 * gate : 0.60 * gate * ratio,
-            _ => 1.0 * gate * ratio,
-        };
+        // the money is the match's, wherever the club is from: at yours, your gate, bigger the better
+        // the side that comes; at theirs, the share of their gate a side that draws their crowd is paid
+        var money = home
+            ? 0.30 * gate * Math.Clamp(x.Strength / Math.Max(1, yours), 0.5, 1.3)
+            : 0.30 * Math.Max(x.Gate, 100_000) * Math.Clamp(yours / Math.Max(1, x.Strength), 0.5, 1.3);
         money *= 0.9 + rng.NextDouble() * 0.2;
         var rounded = Math.Max(10_000, (long)Math.Round(money / 10_000) * 10_000);
         var reason = link ?? (lower ? $"A {x.League} side: a match against you is the biggest gate of their summer." : null) ?? region switch
         {
             "country" => home ? "They want a test against a bigger side before their season starts." : "They want a test against a side of their level before the season.",
             "continent" => home ? "They want a stronger opponent for their summer and will come to you." : "They want a strong summer opponent for their home crowd.",
-            _ => "They want a side from abroad for a summer match, and pay for the trip.",
+            _ => "They want a side from abroad for a summer match in front of their crowd.",
         };
         var gives = new List<string>();
         if (home) gives.Add("fans");
-        if (x.Strength < yours - 10) gives.Add("youth");
-        if (rounded >= 0.5 * gate) gives.Add("money");
-        if (x.Strength >= yours - 3) gives.Add("test");
+        if (x.Strength < yours - 4) gives.Add("youth");
+        if (x.Strength >= yours - 1) gives.Add("test");
         return new Invitation(x, region, home, rounded, reason, gives);
     }
 
@@ -396,19 +436,18 @@ public sealed partial class CareerGame
 
     /// <summary>Whether there is a pre-season waiting for your answer.</summary>
     /// <summary>
-    /// Invitations still unanswered that were made under the rules of an earlier build — offers from
-    /// a part of the world the popup no longer has — are asked again today under the rules of this
-    /// one, so a save waiting on the popup does not keep a summer the game would no longer make.
+    /// Invitations still unanswered that were made under the rules of an earlier build are asked
+    /// again today under the rules of this one, so a save waiting on the popup does not keep a summer
+    /// the game would no longer make.
     /// </summary>
     void AskAgainIfStale(long club, DateOnly today)
     {
         var open = _conn.Rows<(long Season, string FirstMatch)>(
-            "SELECT season, first_match FROM career_friendlies WHERE club_id = @club AND answered IS NULL", new { club }).FirstOrDefault();
+            "SELECT season, first_match FROM career_friendlies WHERE club_id = @club AND answered IS NULL AND rules < @rules",
+            new { club, rules = FriendlyRules }).FirstOrDefault();
         if (open.Season == 0) return;
-        var stale = _conn.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_friendly_offer WHERE season = @season AND club_id_for = @club AND club_id <> 0 AND region NOT IN @regions",
-            new { season = open.Season, club, regions = FriendlyRegions });
-        if (stale == 0) return;
+        // the first date has to be still to come for the summer to be asked again
+        if (DateOnly.Parse(open.FirstMatch, CultureInfo.InvariantCulture).DayNumber - today.DayNumber < 10) return;
         var c = Require();
         _conn.Execute("DELETE FROM career_friendly_offer WHERE season = @season AND club_id_for = @club", new { season = open.Season, club });
         _conn.Execute("DELETE FROM career_friendlies WHERE season = @season AND club_id = @club", new { season = open.Season, club });

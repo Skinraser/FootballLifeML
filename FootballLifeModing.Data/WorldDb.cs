@@ -922,6 +922,11 @@ public sealed class WorldDb : IDisposable
                 if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_finance_week'", transaction: tx) > 0
                     && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_finance_week') WHERE name = @column", new { column }, tx) == 0)
                     _conn.Execute($"ALTER TABLE career_finance_week ADD COLUMN {column} INTEGER", transaction: tx);
+            // which rules made a summer's invitations (CareerGame.FriendlyRules), likewise without a
+            // version: a set from before is 0, and asked again if it is still waiting on you
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_friendlies'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_friendlies') WHERE name = 'rules'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE career_friendlies ADD COLUMN rules INTEGER NOT NULL DEFAULT 0", transaction: tx);
             // a continental score is the whole match, extra time in it (docs/match-engine.md), once
             // per save and without a version, like the two above
             if (_conn.ExecuteScalar<string?>("SELECT value FROM meta WHERE key = 'cont_extra_in_score'", transaction: tx) == null)

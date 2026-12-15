@@ -929,7 +929,8 @@ static class SchemaSql
         // day they were answered (Engine.CareerGame.Friendlies, docs/pre-season.md)
         yield return """
             CREATE TABLE IF NOT EXISTS career_friendlies (club_id INTEGER NOT NULL, season INTEGER NOT NULL, offered TEXT NOT NULL,
-                                                          first_match TEXT NOT NULL, answered TEXT, PRIMARY KEY (club_id, season))
+                                                          first_match TEXT NOT NULL, answered TEXT, rules INTEGER NOT NULL DEFAULT 0,
+                                                          PRIMARY KEY (club_id, season))
             """;
         // and each club that asked, for which date and why: club_id 0 is a date nobody asked for.
         // suggested is the assistant's pick, picked what is on the date now, fixture_id the match it became
