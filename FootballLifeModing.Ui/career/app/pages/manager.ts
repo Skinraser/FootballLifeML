@@ -77,6 +77,7 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                   <div><small>Promotions</small><b>{{ totals().promotions }}</b></div>
                   <div><small>Did what was asked</small><b>{{ totals().met }} of {{ totals().asked }}</b></div>
                   <div><small>Sacked</small><b [class.bad]="totals().sacked > 0">{{ totals().sacked }}</b></div>
+                  <div><small>Awards</small><b>{{ m.awards?.length ?? 0 }}</b></div>
                 </div>
                 <div class="asks" data-pad-list [attr.data-tab]="tab()">
                   @for (r of record(); track $index) {
@@ -113,6 +114,11 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                   @if (s.r.beyond) {
                     <div class="box"><span class="rule" [class]="'rule ' + (s.r.tone === 'bad' ? 'bad' : 'good')"></span>
                       <div><b>{{ s.r.tone === 'now' ? 'So far' : s.row?.left ? 'How it ended' : 'Beyond the league' }}</b><small>{{ s.r.beyond }}</small></div></div>
+                  }
+                  <!-- what the season won you as a manager (docs/awards.md) -->
+                  @for (h of awardsShown(); track $index) {
+                    <div class="box"><span class="rule good"></span>
+                      <div><b>{{ h.award }}{{ h.league ? ' · ' + h.league : '' }}</b><small>{{ h.why ?? '' }}</small></div></div>
                   }
                   <!-- the season's months, each a page of the diary (docs/news-and-stories.md) -->
                   @if (monthsShown().length) {
@@ -438,6 +444,14 @@ export class ManagerPage extends CareerPage {
   /** Every month of the diary, for the season in focus to list its own. */
   private readonly diaryMonths = signal<DiaryMonth[]>([]);
   private readonly dialog = inject(MatDialog);
+
+  /** Your awards for the season in focus: Manager of the season there, Manager of the year that year. */
+  protected readonly awardsShown = computed(() => {
+    const s = this.seasonShown();
+    if (!s || s.r.kind !== 'club') return [];
+    const start = Number(s.r.season.slice(0, 4));
+    return (this.m()?.awards ?? []).filter(h => h.year === start && (h.club === null || h.club === s.r.job));
+  });
 
   /** The months of the season in focus that the diary kept, at that club. */
   protected readonly monthsShown = computed(() => {

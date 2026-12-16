@@ -235,6 +235,13 @@ public static class Fans
     /// <summary>What being jeered by your own crowd does to a man's morale, on top of the reception.</summary>
     public const double Jeered = -1.6;
 
+    /// <summary>
+    /// What a favourite sold to the derby rival hears when he comes back to the ground he left: the
+    /// jeers of his old crowd, which shake him more than the ones a man hears at home. Only his
+    /// morale pays; the crowd's own mood was spent the day he was sold.
+    /// </summary>
+    public const double JeeredOnReturn = -2.4;
+
     // ---- the people who buy the shirt ----
 
     /// <summary>

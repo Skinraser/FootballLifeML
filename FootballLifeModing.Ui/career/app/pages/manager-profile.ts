@@ -144,6 +144,15 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
             <h3>Known for</h3>
             <div class="tags">@for (t of m.knownFor; track t.label) { <span class="tag" [class]="'tag ' + t.tone">{{ t.label }}</span> }</div>
             @if (m.known) { <p class="muted">{{ m.known }}</p> }
+            <!-- his awards: Manager of the season and of the year (docs/awards.md) -->
+            @if (m.awards?.length) {
+              <h3 class="room-h">Awards</h3>
+              <div class="lines">
+                @for (h of m.awards!; track $index) {
+                  <div [title]="h.why ?? ''"><span>{{ h.season }} · {{ h.league ?? 'the world' }}</span><b class="gold">{{ h.award }}</b></div>
+                }
+              </div>
+            }
             @if (m.clubId) {
               <h3 class="room-h">At {{ m.club }}</h3>
               <div class="lines">
@@ -237,6 +246,7 @@ const SHADES = ['#F5B83D', '#5AA9FF', '#3DD9C1'];
     .srow { display: grid; grid-template-columns: 64px 190px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 8px;
       border-top: 1px solid var(--line); font-size: 13px; }
     .srow.gold { background: rgba(245, 184, 61, .06); border-radius: 8px; }
+    .lines b.gold { color: var(--accent); }
     .srow .sy { font: 700 14px var(--heading); color: var(--muted); }
     .srow .sf { display: flex; flex-direction: column; min-width: 0; }
     .srow .sf b { font: 800 15px var(--heading); }

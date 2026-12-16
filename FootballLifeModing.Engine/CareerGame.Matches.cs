@@ -533,7 +533,7 @@ public sealed partial class CareerGame
         // and if it gave the press something to ask, they ask it tonight (CareerGame.Press)
         AfterMatchQuestion(c, fixtureId, home, away, yours, theirs, notes);
         // and a veteran's last home match before he stops (CareerGame.Stories)
-        if (home == c.ClubId) SendOffs(c, fixtureId);
+        if (home == c.ClubId) { SendOffs(c, fixtureId); JeeredOnReturn(c, fixtureId, away); }
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         var everyone = squads.Values.SelectMany(s => s).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());

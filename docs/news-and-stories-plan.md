@@ -1,6 +1,7 @@
 # News and stories: a plan
 
-Status: plan, 2026-12-15. Nothing here is built. It covers the "News and story" gaps in
+Status: built 2026-12-16, except "the talk" (rumours from the market's intent); what was built is in
+[news-and-stories.md](news-and-stories.md). Planned 2026-12-15. It covers the "News and story" gaps in
 [gaffer-comparison.md](gaffer-comparison.md) and two items from its fans list: supporters reacting to
 signings, and more anger when a favourite is sold to a rival.
 
@@ -404,9 +405,10 @@ The awards boards (69–72) are built: [awards.md](awards.md).
 
 ## Still open
 
-1. **Award conditions** (item 10): the eligibility and scoring for the Ballon d'Or and the keeper's.
-2. **Spring retirements** (item 8): confirm the 1 April announcement and that an announced man can't be
-   renewed or sold.
+1. **Award conditions** (item 10): built as nine weighted parts, so a rating alone does not win
+   ([news-and-stories.md](news-and-stories.md)); the weights are a first guess to tune.
+2. **Spring retirements** (item 8): built with the 1 April announcement; an announced man can't be
+   renewed, listed or shelved.
 3. **Rumour intents need a dry-run in the world market.** Can it expose "who would this club pick
    now" without signing? That is the world-market plan's decision. Without it, true rumours start only
    once a bid or a suitor exists.
@@ -415,12 +417,16 @@ The awards boards (69–72) are built: [awards.md](awards.md).
 
 Each step is small and useful by itself. Later steps only add to what earlier ones built.
 
-1. **Fans: signings and selling to a rival** (items 11, 12). **Built 2026-12-16**; the jeering on
-   his return to your ground is still to do (it goes with the storylines, step 6). These are rule changes in `Fans.cs` and
+1. **Fans: signings and selling to a rival** (items 11, 12). **Built 2026-12-16**, the jeering on
+   his return to your ground with the storylines. These are rule changes in `Fans.cs` and
    `FanPlayers.cs`, with no new screen beyond a line on the signing card. Tests beside the fans tests.
 2. **Awards** (built 2026-12-16): Team of the Week, Player of the Month for other leagues, Manager of the
    Season, and the Awards tab for every league with awards (item 10, without the Ballon d'Or, Keeper and
    Manager of the Year).
+Steps 3–10 were built on 2026-12-16 ([news-and-stories.md](news-and-stories.md)); step 8 has rumours
+from bids and suitors only, and step 10 is the news line for a veteran going back to the club he
+started at.
+
 3. **The paper, first cut**: `career_edition`, the Monday collector, the popup with archive, the
    ticker, and breaking news. At first it is fed only by what already exists: world news, history
    news, awards, transfers, manager moves, titles and relegation. Mockups 73–76.

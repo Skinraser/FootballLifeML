@@ -109,6 +109,14 @@ public class AwardsTests
         // none of them is filed under your own league
         Assert.DoesNotContain(game.Awards(game.Info().CompetitionId), a => months.Any(m => m.PlayerId == a.PlayerId && m.Award == a.Award));
         Assert.NotEmpty(game.ManagerAwards(top));
+        // the winner's profile carries it, for the season and the league he won it in
+        var winner = db.Connection.Query<(long? Manager, long Season)>(
+            "SELECT manager_id, season FROM career_manager_award WHERE competition_id = @top AND place = 1 AND yours = 0", new { top }).Single();
+        Assert.NotNull(winner.Manager);
+        var honours = game.ManagerProfile(winner.Manager!.Value)!.Awards!;
+        Assert.Contains(honours, h => h.Award == CareerGame.ManagerOfTheSeasonAward && h.Year == winner.Season && h.League != null);
+        // and nobody else's: your own profile has none of his
+        Assert.DoesNotContain(game.Manager().Awards ?? [], h => h.League == honours[0].League && h.Year == winner.Season);
         // and told in the month's message beside your own league's
         Assert.Contains(db.Connection.Query<string>("SELECT body FROM message WHERE kind = 'award'"), b => b.Contains("Around the world"));
     }

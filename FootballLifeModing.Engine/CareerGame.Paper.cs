@@ -84,6 +84,9 @@ public sealed partial class CareerGame
         if (c == null || fee <= 0) return;
         var name = PlayerName(playerId);
         var buyer = ClubName(to);
+        // a record needs a past to beat: in the first year of a career every fee would be one
+        var first = _conn.ExecuteScalar<string?>("SELECT min(date) FROM transfer");
+        var recordsKept = first != null && DateOnly.Parse(first).AddYears(1) <= d;
         var nation = _conn.ExecuteScalar<long?>("SELECT nation_id FROM club WHERE id = @to", new { to });
         var country = nation is { } n ? _conn.ExecuteScalar<string?>("SELECT name FROM nation WHERE id = @n", new { n }) : null;
         // the transfer has been written by now: the record is what was paid before it
@@ -96,12 +99,12 @@ public sealed partial class CareerGame
             """, new { playerId, day = Iso(d), to }) ?? 0;
         var yourCountry = InYourCountry(to);
         var seller = from is { } f ? ClubName(f) : null;
-        if (Paper.RecordFee(fee, worldBest, 20_000_000))
+        if (recordsKept && Paper.RecordFee(fee, worldBest, 20_000_000))
             Breaking(d, "record", $"A world record: {buyer} pay €{Money(fee)} for {name}",
                 $"Nobody has paid more for a player since you started out{(seller != null ? $". {seller} sell" : "")}.",
                 to, playerId, yours: yourCountry, weight: 95,
                 facts: [("Fee", $"€{Money(fee)}"), ("Before", $"€{Money(worldBest)}")]);
-        else if (Paper.RecordFee(fee, countryBest, yourCountry ? 500_000 : 10_000_000) && country != null)
+        else if (recordsKept && Paper.RecordFee(fee, countryBest, yourCountry ? 500_000 : 10_000_000) && country != null)
         {
             var text = $"The most a club in {country} has paid since you started out{(seller != null ? $"; {seller} sell" : "")}.";
             if (yourCountry)
@@ -109,16 +112,15 @@ public sealed partial class CareerGame
                     facts: [("Fee", $"€{Money(fee)}"), ("The old record", $"€{Money(countryBest)}")]);
             else NewsItem(d, "record", "world", 55, $"{buyer} pay €{Money(fee)} for {name}", text, to, from, playerId);
         }
-        // one of your own sold: the paper leads on it, and it stops the day if he mattered
+        // one of your own sold: the paper leads on it when he mattered. You sold him, so it is news
+        // to the readers and not to you: it never stops the day
         if (MyClub(c) is { } mine && from == mine)
         {
             var squad = Squad(mine, d);
             var level = _conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @playerId", new { playerId });
             var better = squad.Count(p => p.Id != playerId && p.Level > level);
-            if (better <= 4)
-                Breaking(d, "sold", $"{name} leaves for {buyer}", $"Sold for €{Money(fee)}. He was one of your best five.",
-                    to, playerId, weight: 90, facts: [("Fee", $"€{Money(fee)}"), ("To", buyer)]);
-            else NewsItem(d, "sold", "club", 50, $"{name} joins {buyer}", $"€{Money(fee)}.", to, mine, playerId, yours: true);
+            NewsItem(d, "sold", "club", better <= 4 ? 90 : 50, $"{name} {(better <= 4 ? "leaves for" : "joins")} {buyer}",
+                better <= 4 ? $"Sold for €{Money(fee)}. He was one of your best five." : $"€{Money(fee)}.", to, mine, playerId, yours: true);
         }
         // a veteran going back to the club he started at (Wishes.Homecoming)
         if (Homecoming(playerId, to) == Wishes.HisClub && (StandingOf(to) >= WorldNews.Famous || yourCountry))
@@ -388,9 +390,10 @@ public sealed partial class CareerGame
         }
 
         var leadHeadline = JsonSerializer.SerializeToElement(lead, PaperJson).GetProperty("headline").GetString() ?? "";
-        var covers = kind == "weekly"
-            ? $"The week of {from.ToString("d", CultureInfo.InvariantCulture)}–{to.ToString("d MMMM", CultureInfo.InvariantCulture)}"
-            : $"After the nights of {from.ToString("d", CultureInfo.InvariantCulture)}–{to.ToString("d MMMM", CultureInfo.InvariantCulture)}";
+        // "13–19 September", or "29 September–5 October" across a month's end
+        var span = (from.Month == to.Month ? from.Day.ToString(CultureInfo.InvariantCulture) : from.ToString("d MMMM", CultureInfo.InvariantCulture))
+                   + "–" + to.ToString("d MMMM", CultureInfo.InvariantCulture);
+        var covers = kind == "weekly" ? $"The week of {span}" : $"After the nights of {span}";
         var id = _conn.ExecuteScalar<long>("""
             INSERT INTO career_edition (date, club_id, kind, covers, lead, items) VALUES (@day, @mine, @kind, @covers, @lead, @items) RETURNING id
             """, new { day = Iso(d), mine, kind, covers, lead = leadHeadline, items = JsonSerializer.Serialize(items, PaperJson) });
@@ -410,6 +413,7 @@ public sealed partial class CareerGame
         "result" => "Result",
         "haul" => "One man's day",
         "retiring" => "Retiring",
+        "jeered" => "The return",
         "story" => "Storyline",
         _ => "News",
     };

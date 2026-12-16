@@ -304,7 +304,7 @@ public sealed partial class CareerGame
             rows.Count(r => !r.BeforeCareer), trophies, against.Record, against.Last, board, boardTone, known, player,
             current.Club == 0 ? null : RecordOf(current.Club, current.Started, null), rows,
             m.Status == "work" ? _conn.ExecuteScalar<string?>("SELECT contract_ends FROM career_manager WHERE id = @id", new { id }) : null,
-            whereKnown.Length == 0 ? null : whereKnown);
+            whereKnown.Length == 0 ? null : whereKnown, ManagerHonours(id));
     }
 
     /// <summary>The abilities a style looks for, by name, in the order he weighs them (ManagerStyles.All).</summary>
@@ -532,7 +532,8 @@ public sealed record ManagerProfileView(long Id, string Name, long? NationId, st
                                         string Style, string How, string Formation, InstructionsView Plan, List<string> Looks, string AgeLean,
                                         string? StyleNote, int Seasons, int Trophies, WdlView? Against, string? LastTime,
                                         string? Board, string? BoardTone, List<TagView> KnownFor, AsPlayerView? AsPlayer, WdlView? RecordHere,
-                                        List<ManagerSeasonView> Record, string? ContractEnds = null, string? Known = null);
+                                        List<ManagerSeasonView> Record, string? ContractEnds = null, string? Known = null,
+                                        List<CareerGame.ManagerHonourView>? Awards = null);
 
 /// <param name="Group">work, free or coming.</param>
 public sealed record ManagerRowView(long Id, string Name, long? NationId, string? Nation, int Age, bool ExPlayer, long? ClubId, string? Club,

@@ -24,6 +24,12 @@ public sealed partial class CareerGame
     /// <summary>The tournaments a country's summer is judged on.</summary>
     static readonly HashSet<string> NationalTournaments = ["wc", "euro", "copa-america", "afcon", "asian-cup", "gold-cup"];
 
+    static string TournamentName(string id) => id switch
+    {
+        "wc" => "World Cup", "euro" => "Euros", "copa-america" => "Copa América", "afcon" => "Africa Cup of Nations",
+        "asian-cup" => "Asian Cup", "gold-cup" => "Gold Cup", _ => id,
+    };
+
     public sealed record WorldAwardLine(int Place, long? PlayerId, long? ManagerId, string Name, long? ClubId, string? Club, double Score,
                                         string? Why, JsonElement? Parts, bool Yours);
 
@@ -62,7 +68,7 @@ public sealed partial class CareerGame
         var yours = ballon.Where(p => p.Club == mine).Select(p => p.Name).ToList();
         Send(d, "award", $"The Ballon d'Or shortlist · {SeasonCalendar.Label(season)}",
             $"Thirty names, named on {BallonDor.Night.Day} December." + (yours.Count > 0 ? $" Yours on it: {string.Join(", ", yours)}." : ""),
-            importance: Importance.Stop, data: new { card = "ballon", season, stage = "shortlist", yours = yours.Count });
+            importance: yours.Count > 0 ? Importance.Stop : Importance.Normal, data: new { card = "ballon", season, stage = "shortlist", yours = yours.Count });
         return;
 
         void Keep(string award, List<AwardCandidate> list)
@@ -165,7 +171,7 @@ public sealed partial class CareerGame
                 "form" => rating is { } rr ? $"rated {rr.ToString("0.00", CultureInfo.InvariantCulture)} a game" : null,
                 "output" => line == 0 ? $"{conceded.GetValueOrDefault(club, 1.3).ToString("0.0", CultureInfo.InvariantCulture)} let in a game" : $"{r.Goals} goals and {r.Assists} made",
                 "club" => TrophyWords(champions.Contains(club), cups.GetValueOrDefault(club), continental.GetValueOrDefault(club)),
-                "continental" => $"{runs.GetValueOrDefault(club)} knockout rounds in Europe",
+                "continental" => "a long run in the continent's cups",
                 "international" => nation.Won ? "won it with his country" : $"{nation.Goals} goals for his country in the summer",
                 "honours" => aw.Contains(PlayerOfTheSeason) ? "player of the season at home" : aw.Contains(GoldenBoot) ? "his league's top scorer" : null,
                 "league" => competitionOf.GetValueOrDefault(club) is { } lc ? $"in the {CompetitionLabel(lc, null)}" : null,
@@ -194,13 +200,31 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Knockout rounds each club played in a continental competition of the season.</summary>
-    Dictionary<long, int> KnockoutRounds(int season) =>
-        _conn.Rows<(long Club, long Rounds)>("""
-            SELECT club, count(DISTINCT competition || stage) FROM (
-                SELECT home_club_id AS club, competition, stage FROM career_cont_match WHERE edition = @season AND tie > 0
-                UNION ALL SELECT away_club_id, competition, stage FROM career_cont_match WHERE edition = @season AND tie > 0)
-            GROUP BY club
-            """, new { season }).ToDictionary(x => x.Club, x => (int)x.Rounds);
+    /// <summary>
+    /// How far each club went in its continent's cups: the knockout rounds after the league or
+    /// group phase (never the qualifiers), each weighed by the cup — the top one in full, the second
+    /// at a little over half, the third at a third.
+    /// </summary>
+    Dictionary<long, double> KnockoutRounds(int season)
+    {
+        var rows = _conn.Rows<(long Home, long Away, string Competition, string Stage, string Date, long Tie, long Matchday)>(
+            "SELECT home_club_id, away_club_id, competition, stage, date, tie, matchday FROM career_cont_match WHERE edition = @season",
+            new { season });
+        // the league or group phase: a stage of no ties played over three match days or more (a
+        // qualifier is ties, a final is one day)
+        var groupEnd = rows.GroupBy(r => (r.Competition, r.Stage))
+            .Where(g => g.All(r => r.Tie == 0) && g.Max(r => r.Matchday) >= 3)
+            .GroupBy(g => g.Key.Competition)
+            .ToDictionary(g => g.Key, g => g.SelectMany(x => x).Max(r => r.Date));
+        return rows.Where(r => groupEnd.TryGetValue(r.Competition, out var ended) && string.CompareOrdinal(r.Date, ended) > 0)
+            .SelectMany(r => new[] { (Club: r.Home, r.Competition, r.Stage), (Club: r.Away, r.Competition, r.Stage) })
+            .Distinct()
+            .GroupBy(x => x.Club)
+            .ToDictionary(g => g.Key, g => g.Sum(x => CupWeight(x.Competition)));
+    }
+
+    static double CupWeight(string competition) =>
+        TopContinental.Contains(competition) ? 1.0 : competition == "uecl" ? 0.35 : SecondContinental.Contains(competition) ? 0.55 : 0.3;
 
     /// <summary>Each man's summer with his country after the season: games and goals at a tournament, how far it went, whether it won.</summary>
     Dictionary<long, (bool Won, int Rounds, int Goals, int Games)> Summer(int season)
@@ -265,7 +289,7 @@ public sealed partial class CareerGame
         // the manager of a country that won its summer
         foreach (var n in continental.Where(x => NationalTournaments.Contains(x.Competition)))
             if (ManagerAt(n.Club) is { } m && lines.All(l => l.Club != n.Club))
-                lines.Add(new ManagerYearLine(m.Id, m.Name, n.Club, 3.0, $"won the {n.Competition.ToUpperInvariant()} with {ClubName(n.Club)}",
+                lines.Add(new ManagerYearLine(m.Id, m.Name, n.Club, 3.0, $"won the {TournamentName(n.Competition)} with {ClubName(n.Club)}",
                     Current is { } c && c.NationClubId == n.Club));
         return lines.OrderByDescending(l => l.Score).Take(BallonDor.ManagerShortlist).ToList();
     }

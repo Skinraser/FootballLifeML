@@ -131,7 +131,12 @@ export interface ManagerProfile {
   contractEnds: string | null;
   /** Where he is known, as a board reads it: "Well known in England · Heard of in Spain". */
   known: string | null;
+  /** Manager of the season and of the year, newest first. */
+  awards: ManagerHonour[] | null;
 }
+
+/** A manager's award (docs/awards.md): Manager of the season in a league, or of the year. */
+export interface ManagerHonour { year: number; season: string; award: string; club: string | null; league: string | null; why: string | null }
 
 export interface ManagerRow {
   id: number; name: string; nationId: number | null; nation: string | null; age: number; exPlayer: boolean;
@@ -1448,6 +1453,8 @@ export interface ManagerView {
   lately: string[] | null;
   /** How many clubs are keeping an eye on you. */
   watching: number;
+  /** Your Manager of the season and of the year awards, newest first. */
+  awards: ManagerHonour[] | null;
 }
 
 /** A club keeping an eye on you. `told`: you have let them know you would be interested. */

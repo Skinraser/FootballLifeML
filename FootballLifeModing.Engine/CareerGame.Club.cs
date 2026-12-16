@@ -629,6 +629,6 @@ public sealed partial class CareerGame
             spells.FirstOrDefault()?.Started ?? c.StartedAt, seasons,
             played, won, drawn, played - won - drawn, Managing(c), spells,
             WhereKnown(), LabelsOf(c), RecordOf(), ChangedSince(c, c.Date.AddYears(-1)),
-            (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_watch"));
+            (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_watch"), YourManagerHonours());
     }
 }

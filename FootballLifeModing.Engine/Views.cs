@@ -475,7 +475,8 @@ public sealed record ManagerView(string Name, string Club, string StartedAt, str
                                  IReadOnlyList<CareerGame.KnownView>? Known = null,
                                  IReadOnlyList<CareerGame.ManagerLabel>? Labels = null,
                                  IReadOnlyList<CareerGame.RecordLine>? Record = null,
-                                 IReadOnlyList<string>? Lately = null, int Watching = 0);
+                                 IReadOnlyList<string>? Lately = null, int Watching = 0,
+                                 IReadOnlyList<CareerGame.ManagerHonourView>? Awards = null);
 
 public sealed record HomeView(CareerInfo Career, FixtureView? Next, MatchView? Last, IReadOnlyList<FixtureView> Recent,
                               IReadOnlyList<StandingRow> Table, IReadOnlyList<MessageView> Messages, BoardView? Board, FinanceView? Finances);

@@ -29,8 +29,17 @@ public static class BallonDor
         ("continental", 0.09), ("international", 0.10), ("honours", 0.08), ("profile", 0.04),
     ];
 
+    /// <summary>
+    /// The season's parts, weighed, and then scaled by the stage he played them on. Voters barely
+    /// watch a weak league: thirty goals and the title in Wales are not a season in Spain. A man in a
+    /// weak league still reaches them through a long run in his continent's cup or a summer with his
+    /// country, so the stage is the biggest of the three.
+    /// </summary>
     public static double Score(Season s) =>
-        Parts(s).Sum(p => p.Value * Weights.First(w => w.Part == p.Part).Weight);
+        Parts(s).Sum(p => p.Value * Weights.First(w => w.Part == p.Part).Weight) * Stage(s);
+
+    /// <summary>How much of the world saw it, 0.25–1: the league, a continental run or his country's summer, whichever is biggest.</summary>
+    public static double Stage(Season s) => 0.25 + 0.75 * Math.Max(s.League, Math.Max(s.ContinentalRun, s.International) * 0.9);
 
     static IEnumerable<(string Part, double Value)> Parts(Season s) =>
     [
@@ -74,8 +83,8 @@ public static class BallonDor
     public static double TrophiesOf(bool league, int cups, int continental) =>
         Clamp((league ? 0.35 : 0) + Math.Min(cups, 2) * 0.15 + (continental == 2 ? 0.6 : continental == 1 ? 0.3 : 0));
 
-    /// <summary>Knockout rounds played beyond the groups: the final is four or five of them.</summary>
-    public static double RunOf(int knockoutRounds) => Clamp(knockoutRounds / 5.0);
+    /// <summary>Knockout rounds played beyond the groups, weighed by the cup: reaching the top cup's final is four of them.</summary>
+    public static double RunOf(double knockoutRounds) => Clamp(knockoutRounds / 4.0);
 
     /// <param name="won">His country won its tournament.</param>
     /// <param name="rounds">Knockout rounds it played there.</param>

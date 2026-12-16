@@ -108,7 +108,9 @@ public sealed partial class CareerGame
         {
             var rows = Table(league.CompetitionId);
             if (rows.Count < 8) continue;
-            foreach (var r in rows.Where(r => r.Played >= 10 && r.Position > rows.Count * 2 / 3 && StandingOf(r.ClubId) >= WorldNews.Famous + 8))
+            // in your own country a big club will do; abroad it takes a giant to make your paper
+            foreach (var r in rows.Where(r => r.Played >= 10 && r.Position > rows.Count * 2 / 3
+                                              && StandingOf(r.ClubId) >= (InYourCountry(r.ClubId) ? WorldNews.Famous + 8 : WorldNews.Famous + 18)))
                 if (!StoryOpen(StoryKinds.HotSeat, club: r.ClubId) && ManagerAt(r.ClubId) is { } m)
                     OpenStory(StoryKinds.HotSeat, YourSeason(c), $"{m.Name} under pressure at {r.Club}",
                         $"{Ordinal(r.Position)} in the {league.Name} after {r.Played}.", d, league.CompetitionId, r.ClubId, yours: InYourCountry(r.ClubId), good: false);
@@ -270,7 +272,8 @@ public sealed partial class CareerGame
         {
             var marks = TablePlaces(league.League.Id, season);
             var dropAt = marks.Where(m => m.Kind == PlaceKinds.Relegation).Select(m => (int?)m.Position).Min();
-            if (dropAt is { } drop)
+            // a drop that starts at the top (a staged league's lower group) has no safe place above it to escape to
+            if (dropAt is { } drop && drop >= 2)
             {
                 var dates = games.Select(g => g.Date).Distinct().OrderBy(x => x).ToList();
                 var cut = dates[Math.Max(0, dates.Count - Math.Max(2, dates.Count / 6) - 1)];
@@ -403,6 +406,37 @@ public sealed partial class CareerGame
             _conn.Execute("UPDATE career_retiring SET send_off = 1 WHERE player_id = @p", new { p = m.Player });
             MoraleWord(m.Player, 6);
             NewsItem(c.Date, "retiring", "club", 62, $"A send-off for {m.Name}", text + ".", club, player: m.Player, fixture: fixtureId, yours: true);
+        }
+    }
+
+    /// <summary>
+    /// A favourite you sold to the derby rival, back at your ground in their shirt: the crowd jeers
+    /// him (docs/news-and-stories.md, a favourite sold to a rival). Only the men the supporters were
+    /// angry to lose to them, by the day's log; it costs his morale and makes the news.
+    /// </summary>
+    internal void JeeredOnReturn(Row c, long fixtureId, long away)
+    {
+        var club = c.ClubId;
+        if (RivalOf(club) != away) return;
+        var rival = ClubName(away);
+        var men = _conn.Rows<(long Player, string Name)>("""
+            SELECT DISTINCT pm.player_id, p.name FROM player_match pm JOIN player p ON p.id = pm.player_id
+            WHERE pm.fixture_id = @fixtureId AND pm.club_id = @away
+              AND EXISTS (SELECT 1 FROM transfer t WHERE t.player_id = pm.player_id AND t.from_club_id = @club AND t.to_club_id = @away)
+              AND EXISTS (SELECT 1 FROM career_fans_log l WHERE l.club_id = @club AND l.cause = 'departure' AND l.detail = 'Sold ' || p.name || ' to ' || @rival)
+            """, new { fixtureId, away, club, rival });
+        if (men.Count == 0) return;
+        var n = _conn.ExecuteScalar<long>("SELECT coalesce(max(n), 0) FROM match_note WHERE fixture_id = @fixtureId AND club_id = @club", new { fixtureId, club });
+        foreach (var m in men)
+        {
+            var text = $"{m.Name} back in {rival}'s colours: the ground jeered him every time he touched the ball";
+            _conn.Execute("""
+                INSERT OR IGNORE INTO match_note (fixture_id, club_id, n, kind, text, good, news, player_id)
+                VALUES (@fixtureId, @club, @n, 'jeered', @text, 0, 1, @p)
+                """, new { fixtureId, club, n = ++n, text, p = m.Player });
+            MoraleWord(m.Player, Fans.JeeredOnReturn);
+            NewsItem(c.Date, "jeered", "club", 55, $"{m.Name} jeered on his return", text + ".", club, other: away, player: m.Player,
+                fixture: fixtureId, yours: true);
         }
     }
 }

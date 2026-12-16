@@ -134,3 +134,11 @@ API: `/awards?competition=`, `/awards/leagues`, `/awards/managers?competition=`.
 - **Left out:**
   - a continental run past the club's seeding, in the manager's case;
   - your own expected place read at the season's real start for calendar-year leagues.
+
+## On manager profiles
+
+A manager's profile lists his awards, newest first: every Manager of the season he won, with the
+league, and Manager of the year once the night has named him (a shortlist is not an award). Your
+own show on Career → Your record: a count over the record, and the season in focus lists what it
+won you. Another man's show under "Known for" on his profile (CareerGame.ManagerHonours).
+

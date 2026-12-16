@@ -109,6 +109,16 @@ public class NewsTests
         Assert.True(BallonDor.Score(winner) > BallonDor.Score(rated),
             $"{BallonDor.Score(winner):0.000} for the man who won everything against {BallonDor.Score(rated):0.000} for the best rating");
         Assert.Contains("club", BallonDor.Strongest(winner));
+        // the best season in a weak league — the title, thirty-five goals, every honour — is not seen
+        // by the voters as a good season in a strong one is
+        var weak = new BallonDor.Season(BallonDor.FormOf(8.0, 74), BallonDor.OutputOf(3, 32, 35, 9), BallonDor.MinutesOf(2900),
+            BallonDor.LeagueOf(48), BallonDor.TrophiesOf(true, 1, 0), BallonDor.RunOf(0), 0, BallonDor.HonoursOf(true, true, true, 4),
+            BallonDor.ProfileOf(74, 70));
+        var good = new BallonDor.Season(BallonDor.FormOf(7.2, 85), BallonDor.OutputOf(3, 31, 16, 7), BallonDor.MinutesOf(2600),
+            BallonDor.LeagueOf(88), BallonDor.TrophiesOf(false, 0, 0), BallonDor.RunOf(2), 0, BallonDor.HonoursOf(false, false, true, 0),
+            BallonDor.ProfileOf(85, 85));
+        Assert.True(BallonDor.Score(good) > BallonDor.Score(weak),
+            $"{BallonDor.Score(good):0.000} for a good season in a strong league against {BallonDor.Score(weak):0.000} for a great one in a weak league");
         // no part decides it alone
         Assert.All(BallonDor.Weights, w => Assert.True(w.Weight <= 0.2, $"{w.Part} weighs {w.Weight}"));
         Assert.Equal(1.0, BallonDor.Weights.Sum(w => w.Weight), 3);

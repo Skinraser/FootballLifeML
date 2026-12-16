@@ -39,9 +39,9 @@ const PARTS: [string, string][] = [
     </header>
     <mat-dialog-content class="body">
       @if (a(); as x) {
-        <div class="cols">
+        <div class="cols" [class.pre]="!x.revealed">
+          @if (x.revealed) {
           <section class="col">
-            @if (x.revealed) {
               <div class="podium">
                 @for (p of podium(); track p.place) {
                   <div class="pod" [class.first]="p.place === 1" [class.yours]="p.yours" tabindex="0">
@@ -58,12 +58,10 @@ const PARTS: [string, string][] = [
                   <div class="bar"><span>{{ part[1] }}</span><i><em [style.width.%]="(parts[part[0]] ?? 0) * 100"></em></i></div>
                 }
               }
-            } @else {
-              <p class="faint">Thirty names. The order, and why, come out on the night.</p>
-            }
           </section>
+          }
           <section class="col">
-            <span class="label">The shortlist</span>
+            <span class="label">The shortlist{{ x.revealed ? '' : ' · thirty names, in no order until the night' }}</span>
             <div class="list">
               @for (p of x.ballon; track $index) {
                 <div class="row" [class.yours]="p.yours" tabindex="0">
@@ -115,6 +113,9 @@ const PARTS: [string, string][] = [
     .step:disabled { opacity: .35; cursor: default; }
     .body.mat-mdc-dialog-content { max-height: none; padding: 16px 28px; }
     .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1fr); gap: 18px; }
+    .cols.pre { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+    .cols.pre .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; max-height: none; }
+    .cols.pre .row { grid-template-columns: minmax(0, 1fr); gap: 0; } .cols.pre .row .n { display: none; }
     .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
     .pod { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 10px; border-radius: 12px; text-align: center;

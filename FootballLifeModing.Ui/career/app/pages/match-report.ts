@@ -327,7 +327,7 @@ export class MatchReportPage extends CareerPage {
 
   /** What a note is, as its tag says it. */
   protected noteKind(kind: string): string {
-    return ({ run: 'Run', ended: 'Ended', scoring: 'Scoring', debut: 'Debut', start: 'First start', goal: 'First goal', record: 'Record' } as Record<string, string>)[kind] ?? kind;
+    return ({ run: 'Run', ended: 'Ended', scoring: 'Scoring', debut: 'Debut', start: 'First start', goal: 'First goal', record: 'Record', sendoff: 'Send-off', jeered: 'Jeered' } as Record<string, string>)[kind] ?? kind;
   }
 
   /** The line under the clubs' names: who scored, and when. */
