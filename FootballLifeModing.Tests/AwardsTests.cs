@@ -57,5 +57,107 @@ public class AwardsTests
 
         // and the statistics of a season gone by can still be read once the next one has begun
         Assert.NotEmpty(game.Leaders(season: Season));
+
+        // a player of the month keeps his month beside his rating, and it is read back as such
+        Assert.All(months, m => Assert.Matches(@"^\d+\.\d\d$", m.Value!));
+        Assert.All(months, m => Assert.True(m.Apps > 0, $"{m.Award} came without the month that won it"));
+
+        // a team of the week for every round played, eleven at most, each a man who played an hour of it
+        var weeks = awards.Where(a => a.Award.StartsWith("Team of the week: ")).GroupBy(a => a.Award).ToList();
+        var rounds = db.Connection.ExecuteScalar<long>(
+            "SELECT count(DISTINCT round) FROM fixture WHERE competition_id = @c AND season = @Season AND cup IS NULL",
+            new { c = SharedPhaseTests.Id(db, "Top Flight"), Season });
+        Assert.Equal(rounds, weeks.Count);
+        Assert.All(weeks, w => Assert.InRange(w.Count(), 1, 11));
+        Assert.All(weeks.SelectMany(w => w), a => Assert.NotNull(a.Rating));
+        Assert.All(weeks.SelectMany(w => w), a => Assert.Matches(@"^\d+\.\d\d$", a.Value!));
+
+        // the manager of the season and his shortlist, the case for each said in words
+        var managers = game.ManagerAwards();
+        var shortlist = managers.Where(m => m.Year == Season).OrderBy(m => m.Place).ToList();
+        Assert.InRange(shortlist.Count, 1, 3);
+        Assert.Equal(1, shortlist[0].Place);
+        Assert.All(shortlist, m => Assert.NotEqual("", m.Why));
+        // the champion is always on it
+        var champion = db.Connection.ExecuteScalar<long>("""
+            SELECT club_id FROM career_league_final WHERE season = @Season AND competition_id = @c AND position = 1
+            """, new { Season, c = SharedPhaseTests.Id(db, "Top Flight") });
+        Assert.Contains(shortlist, m => m.ClubId == champion);
+        Assert.Contains(db.Connection.Query<string>("SELECT body FROM message WHERE kind = 'award'"), b => b.Contains("Manager of the season"));
+    }
+
+    [Fact]
+    public void A_league_beyond_yours_has_its_players_of_the_month_and_its_manager_of_the_season()
+    {
+        // managing in the second tier, the country's top flight is a league you would have heard of
+        var (tmp, db, structures, _) = SharedPhaseTests.World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'Second A 5'");
+        game.Start("Manager", club, seed: 7);
+        SharedPhaseTests.PlayOut(game, club, keepTheJob: db);
+
+        var top = SharedPhaseTests.Id(db, "Top Flight");
+        Assert.Contains(top, game.AwardCompetitions());
+        var months = game.Awards(top).Where(a => a.Award.StartsWith("Player of the month")).ToList();
+        // the first month only marks where the players stood; every one after names a man
+        Assert.True(months.Count >= 4, $"only {months.Count} players of the month in the top flight");
+        Assert.All(months, m => Assert.True(m.Apps > 0 && m.Value is { Length: > 0 }, $"{m.Award} came without its month"));
+        Assert.All(months, m => Assert.Equal(top, db.Connection.ExecuteScalar<long>(
+            "SELECT competition_id FROM club WHERE id = @id", new { id = m.ClubId })));
+        // none of them is filed under your own league
+        Assert.DoesNotContain(game.Awards(game.Info().CompetitionId), a => months.Any(m => m.PlayerId == a.PlayerId && m.Award == a.Award));
+        Assert.NotEmpty(game.ManagerAwards(top));
+        // and told in the month's message beside your own league's
+        Assert.Contains(db.Connection.Query<string>("SELECT body FROM message WHERE kind = 'award'"), b => b.Contains("Around the world"));
+    }
+}
+
+/// <summary>The manager of the season: judged on the lines of the table crossed, then on what was won.</summary>
+public class SeasonManagersTests
+{
+    static FootballLifeModing.Engine.Sim.SeasonManagers.Season Club(long id, int expected, int finished,
+        FootballLifeModing.Engine.Sim.SeasonManagers.Band from, FootballLifeModing.Engine.Sim.SeasonManagers.Band to,
+        bool relegated = false, int cups = 0, int continental = 0) =>
+        new(id, 10, expected, finished, from, to, relegated, cups, continental);
+
+    [Fact]
+    public void An_underdog_that_crossed_two_lines_beats_the_favourites_who_won_the_league()
+    {
+        var list = FootballLifeModing.Engine.Sim.SeasonManagers.Shortlist(
+        [
+            Club(1, 1, 1, Engine.Sim.SeasonManagers.Band.Title, Engine.Sim.SeasonManagers.Band.Title),
+            Club(2, 9, 3, Engine.Sim.SeasonManagers.Band.Drop, Engine.Sim.SeasonManagers.Band.Up),
+            Club(3, 6, 5, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Middle),
+            Club(4, 5, 4, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Middle),
+        ]);
+        Assert.Equal(2, list[0].Club.ClubId);
+        Assert.StartsWith("Expected to go down (9th of 10), finished 3rd", list[0].Case);
+        // the champion is on the shortlist even with less to show than the others
+        Assert.Contains(list, j => j.Club.ClubId == 1);
+        Assert.Equal(3, list.Count);
+    }
+
+    [Fact]
+    public void Nine_places_up_inside_the_middle_counts_less_than_staying_up_from_the_drop()
+    {
+        var climbed = Engine.Sim.SeasonManagers.Score(Club(1, 8, 5, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Middle));
+        var survived = Engine.Sim.SeasonManagers.Score(Club(2, 10, 7, Engine.Sim.SeasonManagers.Band.Drop, Engine.Sim.SeasonManagers.Band.Middle));
+        Assert.True(survived > climbed, $"surviving {survived} did not beat three places in the middle {climbed}");
+        // the title from fourth beats the favourites keeping it, and a cup adds to a season
+        var fromFourth = Engine.Sim.SeasonManagers.Score(Club(3, 4, 1, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Title));
+        var kept = Engine.Sim.SeasonManagers.Score(Club(4, 1, 1, Engine.Sim.SeasonManagers.Band.Title, Engine.Sim.SeasonManagers.Band.Title));
+        Assert.True(fromFourth > kept);
+        Assert.True(Engine.Sim.SeasonManagers.Score(Club(5, 6, 6, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Middle, cups: 1))
+                    > Engine.Sim.SeasonManagers.Score(Club(6, 6, 6, Engine.Sim.SeasonManagers.Band.Middle, Engine.Sim.SeasonManagers.Band.Middle)));
+    }
+
+    [Fact]
+    public void A_side_that_went_down_or_fell_a_band_cannot_win_it()
+    {
+        Assert.False(Engine.Sim.SeasonManagers.Eligible(Club(1, 10, 10, Engine.Sim.SeasonManagers.Band.Drop, Engine.Sim.SeasonManagers.Band.Drop, relegated: true, cups: 2)));
+        Assert.False(Engine.Sim.SeasonManagers.Eligible(Club(2, 2, 6, Engine.Sim.SeasonManagers.Band.Up, Engine.Sim.SeasonManagers.Band.Middle, cups: 1)));
+        Assert.True(Engine.Sim.SeasonManagers.Eligible(Club(3, 3, 3, Engine.Sim.SeasonManagers.Band.Up, Engine.Sim.SeasonManagers.Band.Up)));
     }
 }

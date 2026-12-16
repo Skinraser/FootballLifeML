@@ -25,16 +25,62 @@ public sealed partial class CareerGame
         _ => "FWD",
     };
 
-    void Award(int season, string award, long playerId, long? clubId, string? value) => _conn.Execute("""
-        INSERT OR REPLACE INTO career_award (season, award, player_id, club_id, value) VALUES (@season, @award, @playerId, @clubId, @value)
-        """, new { season, award, playerId, clubId, value });
+    void Award(int season, string award, long playerId, long? clubId, string? value, long competitionId) => _conn.Execute("""
+        INSERT OR REPLACE INTO career_award (season, award, player_id, club_id, value, competition_id)
+        VALUES (@season, @award, @playerId, @clubId, @value, @competitionId)
+        """, new { season, award, playerId, clubId, value, competitionId });
 
-    /// <summary>The 1st of a month: the best-rated player of the month before, who played most of his club's matches in it.</summary>
+    /// <summary>
+    /// The 1st of a month: the best-rated player of the month before in your league, who played most
+    /// of his club's matches in it; then the same for every league you would have heard of
+    /// (CareerGame.LeagueAwards), all told in one message with your men's places in the month's
+    /// teams of the week.
+    /// </summary>
     void PlayerOfTheMonth(DateOnly d)
     {
         var c = Require();
         var month = d.AddMonths(-1);
+        var name = month.ToString("MMMM", CultureInfo.InvariantCulture);
+        var yours = YourPlayerOfTheMonth(c, d, month, name);
+        var world = PlayersOfTheMonthAbroad(d);
+        var week = WeekPlaces(month, d);
+        if (yours == null && world.Count == 0) return;
+        var body = new List<string>();
+        if (yours is { } y)
+            body.Add($"{y.Name} ({y.ClubName}) is the league's player of the month for {name}, with an average rating of {Rated(y.Rating)}.");
+        if (week.Places > 0)
+            body.Add($"Your men took {week.Places} {(week.Places == 1 ? "place" : "places")} in the month's teams of the week.");
+        // the leagues come strongest first; the text names the first few and the card has them all
+        if (world.Count > 0)
+            body.Add("Around the world: " + string.Join("; ", world.Take(3).Select(w => $"{PlayerName(w.PlayerId)} in the {w.League}"))
+                     + (world.Count > 3 ? $", and {world.Count - 3} more leagues." : "."));
+        Send(d, "award", yours is { } who ? $"Player of the month: {who.Name}" : $"The month's awards: {name}", string.Join(" ", body),
+            yours != null ? "player" : null, yours?.Player,
+            data: new
+            {
+                card = "award", award = "Player of the month", period = name,
+                player = yours is { } a ? CardPlayerOf(a.Player, d) : null, club = yours is { } b ? CardClubOf(b.Club) : null,
+                rating = Math.Round(yours?.Rating ?? 0, 2), apps = yours?.Apps ?? 0, goals = yours?.Goals ?? 0, assists = yours?.Assists ?? 0,
+                weekPlaces = week.Places, weekWho = week.Who.Select(w => new { name = w.Name, times = w.Times }).ToList(),
+                world = world.Select(w => new
+                {
+                    competitionId = w.Competition, league = w.League, country = w.Country, player = CardPlayerOf(w.PlayerId, d),
+                    club = CardClubOf(w.ClubId), rating = Math.Round(w.Rating, 2), apps = w.Apps, goals = w.Goals, assists = w.Assists,
+                }).ToList(),
+            });
+    }
+
+    sealed record MonthBest(long Player, string Name, long Club, string ClubName, double Rating, long Apps, long Goals, long Assists);
+
+    /// <summary>Your league's player of the month, kept; null when the month had too few matches to name one.</summary>
+    MonthBest? YourPlayerOfTheMonth(Row c, DateOnly d, DateOnly month, string name)
+    {
         var range = new { from = Iso(month), to = Iso(d), competition = c.CompetitionId };
+        // named already: the 1st of July can be gone through twice, once to turn the year and once
+        // as the day it is (CareerGame.Days)
+        if (_conn.ExecuteScalar<long>("""
+                SELECT count(*) FROM career_award WHERE season = @season AND award = @award AND competition_id = @competition
+                """, new { season = YourSeason(c, month), award = $"Player of the month: {name}", range.competition }) > 0) return null;
         // how many league matches each club played in the month: the league's own clubs, the
         // ones on its fixture list this season. career_club holds every club in the world, which
         // made this a fraction of a match, and nobody was ever player of the month
@@ -45,24 +91,21 @@ public sealed partial class CareerGame
             FROM fixture
             WHERE date >= @from AND date < @to AND competition_id = @competition AND home_goals IS NOT NULL
             """, new { range.from, range.to, range.competition, season = YourSeason(c, month) });
-        if (perClub < 1) return;
+        if (perClub < 1) return null;
         var best = _conn.Rows<(long Player, string Name, long Club, string ClubName, double Rating)>("""
             SELECT m.player_id, p.name, m.club_id, cl.name, avg(m.rating) AS r FROM player_match m JOIN fixture f ON f.id = m.fixture_id
             JOIN player p ON p.id = m.player_id JOIN club cl ON cl.id = m.club_id
             WHERE f.date >= @from AND f.date < @to AND f.competition_id = @competition GROUP BY m.player_id, m.club_id
             HAVING count(*) >= @least ORDER BY r DESC LIMIT 1
             """, new { range.from, range.to, range.competition, least = Math.Max(1, (int)Math.Floor(perClub * 0.75)) }).FirstOrDefault();
-        if (best.Name == null) return;
-        var name = month.ToString("MMMM", CultureInfo.InvariantCulture);
+        if (best.Name == null) return null;
         var line = _conn.Rows<(long Apps, long Goals, long Assists)>("""
             SELECT count(*), coalesce(sum(m.goals), 0), coalesce(sum(m.assists), 0) FROM player_match m JOIN fixture f ON f.id = m.fixture_id
             WHERE m.player_id = @player AND f.date >= @from AND f.date < @to AND f.competition_id = @competition
             """, new { player = best.Player, range.from, range.to, range.competition }).First();
-        Award(YourSeason(c, month), $"Player of the month: {name}", best.Player, best.Club, best.Rating.ToString("0.00", CultureInfo.InvariantCulture));
-        Send(d, "award", $"Player of the month: {best.Name}",
-            $"{best.Name} ({best.ClubName}) is the league's player of the month for {name}, with an average rating of {Rated(best.Rating)}.", "player", best.Player,
-            data: new { card = "award", award = "Player of the month", period = name, player = CardPlayerOf(best.Player, d), club = CardClubOf(best.Club),
-                        rating = Math.Round(best.Rating, 2), apps = line.Apps, goals = line.Goals, assists = line.Assists });
+        Award(YourSeason(c, month), $"Player of the month: {name}", best.Player, best.Club, MonthValue(best.Rating, line.Apps, line.Goals, line.Assists),
+            c.CompetitionId);
+        return new MonthBest(best.Player, best.Name, best.Club, best.ClubName, best.Rating, line.Apps, line.Goals, line.Assists);
     }
 
     /// <summary>The season's awards, for players who played at least half their club's matches.</summary>
@@ -90,7 +133,7 @@ public sealed partial class CareerGame
         var standout = Standouts(scored);
         if (standout.FirstOrDefault() is { } best)
         {
-            Award(season, PlayerOfTheSeason, best.Player.PlayerId, best.Player.ClubId, Rated(best.Player.Rating));
+            Award(season, PlayerOfTheSeason, best.Player.PlayerId, best.Player.ClubId, Rated(best.Player.Rating), c.CompetitionId);
             lines.Add($"Player of the season: {best.Player.Player} ({best.Player.Club}), {Rated(best.Player.Rating)}.");
             items.Add(Item(PlayerOfTheSeason, best.Player, $"{Rated(best.Player.Rating)} average"));
         }
@@ -98,19 +141,26 @@ public sealed partial class CareerGame
                                                  && PlayerItem.AgeAt(b.Birth, SeasonCalendar.Start(season)) <= 21);
         if (young != null)
         {
-            Award(season, YoungPlayer, young.Player.PlayerId, young.Player.ClubId, Rated(young.Player.Rating));
+            Award(season, YoungPlayer, young.Player.PlayerId, young.Player.ClubId, Rated(young.Player.Rating), c.CompetitionId);
             lines.Add($"Young player of the season: {young.Player.Player} ({young.Player.Club}).");
             items.Add(Item(YoungPlayer, young.Player, $"{Rated(young.Player.Rating)} average"));
         }
         if (leaders.MaxBy(l => l.Goals) is { Goals: > 0 } boot)
         {
-            Award(season, GoldenBoot, boot.PlayerId, boot.ClubId, $"{boot.Goals}");
+            Award(season, GoldenBoot, boot.PlayerId, boot.ClubId, $"{boot.Goals}", c.CompetitionId);
             lines.Add($"Top scorer: {boot.Player} ({boot.Club}) with {boot.Goals} goals.");
             items.Add(Item(GoldenBoot, boot, $"{boot.Goals} goals"));
         }
         var team = TeamOfTheSeasonPicks(scored);
-        foreach (var p in team) Award(season, TeamOfTheSeason, p.Player.PlayerId, p.Player.ClubId, p.Position);
+        foreach (var p in team) Award(season, TeamOfTheSeason, p.Player.PlayerId, p.Player.ClubId, p.Position, c.CompetitionId);
         if (team.Count > 0) lines.Add($"Team of the season: {string.Join(", ", team.Select(t => t.Player.Player))}.");
+        // the manager of the season was judged when the league's table was written (CareerGame.LeagueAwards)
+        if (ManagerAwards(c.CompetitionId).FirstOrDefault(m => m.Year == season && m.Place == 1) is { } boss)
+        {
+            lines.Add($"Manager of the season: {(boss.Yours ? "you" : boss.Name)} ({boss.Club}). {boss.Why}");
+            items.Add(new { award = ManagerOfTheSeasonAward, player = new { id = 0, name = boss.Yours ? "You" : boss.Name }, club = CardClubOf(boss.ClubId),
+                            value = $"{SeasonManagers.Ordinal(boss.Finished)}, expected {SeasonManagers.Ordinal(boss.Expected)}" });
+        }
         Send(c.Date, "award", $"The {SeasonCalendar.Label(season)} awards", string.Join(" ", lines), importance: Importance.Stop,
             data: new
             {
@@ -217,36 +267,56 @@ public sealed partial class CareerGame
     static string Rated(double? rating) => (rating ?? 0).ToString("0.00", CultureInfo.InvariantCulture);
 
     sealed record AwardRow(long Season, string Award, long PlayerId, string Player, long? ClubId, string? Club, string? Value,
-                           long Position, long? NationId, string? Birth);
+                           long Position, long? NationId, string? Birth, long? CompetitionId);
 
     /// <summary>
     /// Every award handed out, newest season first, each with the player's own season beside it:
     /// what he did at that club in the league, so a card can say why he won it.
     /// </summary>
-    public List<AwardView> Awards()
+    public List<AwardView> Awards(long? competitionId = null)
     {
-        var rows = _conn.Rows<AwardRow>("""
+        var rows = _conn.Rows<AwardRow>($"""
             SELECT a.season AS Season, a.award AS Award, a.player_id AS PlayerId, p.name AS Player, a.club_id AS ClubId, cl.name AS Club,
-                   a.value AS Value, p.registered_position AS Position, p.nation_id AS NationId, p.birth_date AS Birth
+                   a.value AS Value, p.registered_position AS Position, p.nation_id AS NationId, p.birth_date AS Birth,
+                   a.competition_id AS CompetitionId
             FROM career_award a JOIN player p ON p.id = a.player_id LEFT JOIN club cl ON cl.id = a.club_id
+            {(competitionId == null ? "" : "WHERE a.competition_id = @competitionId")}
             ORDER BY a.season DESC, a.award LIKE 'Player of the month%', a.award, a.value DESC
-            """);
+            """, new { competitionId });
+        var yours = Current?.CompetitionId;
         // the league of the career, season by season: one read for each season that has awards
-        var seasons = rows.Select(r => (int)r.Season).Distinct()
+        var seasons = rows.Where(r => competitionId == null || competitionId == yours).Select(r => (int)r.Season).Distinct()
             .ToDictionary(s => s, s => Leaders(limit: 100_000, season: s).DistinctBy(l => (l.PlayerId, l.ClubId))
                 .ToDictionary(l => (l.PlayerId, l.ClubId)));
         return rows.Select(a =>
         {
-            var line = seasons[(int)a.Season].GetValueOrDefault((a.PlayerId, a.ClubId ?? 0));
+            var line = seasons.GetValueOrDefault((int)a.Season)?.GetValueOrDefault((a.PlayerId, a.ClubId ?? 0));
             int? age = a.Birth is { Length: > 0 } b ? PlayerItem.AgeAt(b, SeasonCalendar.Start((int)a.Season)) : null;
             // a save written on a computer that puts a comma in its numbers has "7,58" kept
             var value = a.Value is { } v && System.Text.RegularExpressions.Regex.IsMatch(v, @"^\d+,\d+$") ? v.Replace(',', '.') : a.Value;
-            return new AwardView(SeasonCalendar.Label((int)a.Season), a.Award, a.PlayerId, a.Player, a.Club, value,
+            // a player of the month keeps his month beside his rating, "7.94 5 4 1"; a team of the
+            // week his position and rating, "CF 7.85"
+            int? apps = line?.Apps, goals = line?.Goals, assists = line?.Assists;
+            var rating = line?.Rating;
+            var position = Positions.Names[a.Position];
+            if (value?.Split(' ') is [var r, var ap, var g, var asst] && a.Award.StartsWith("Player of the month"))
+            {
+                value = r;
+                (apps, goals, assists) = (int.Parse(ap, CultureInfo.InvariantCulture), int.Parse(g, CultureInfo.InvariantCulture),
+                                          int.Parse(asst, CultureInfo.InvariantCulture));
+            }
+            else if (value?.Split(' ') is [var pos, var rt] && a.Award.StartsWith("Team of the week") && Positions.Names.Contains(pos))
+            {
+                value = rt;
+                position = pos;
+                rating = double.Parse(rt, CultureInfo.InvariantCulture);
+            }
+            var label = a.CompetitionId is { } comp ? LeagueSeasonLabel(comp, (int)a.Season) : SeasonCalendar.Label((int)a.Season);
+            return new AwardView(label, a.Award, a.PlayerId, a.Player, a.Club, value,
                 (int)a.Season, a.ClubId,
                 // the team of the season keeps the position he played most in it, which is where he stands
-                a.Award == TeamOfTheSeason && value is { } played && Positions.Names.Contains(played) ? played : Positions.Names[a.Position],
-                a.NationId, age,
-                line?.Apps, line?.Goals, line?.Assists, line?.Rating);
+                a.Award == TeamOfTheSeason && value is { } played && Positions.Names.Contains(played) ? played : position,
+                a.NationId, age, apps, goals, assists, rating);
         }).ToList();
     }
 }

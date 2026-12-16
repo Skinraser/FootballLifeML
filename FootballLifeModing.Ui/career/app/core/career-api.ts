@@ -5,7 +5,7 @@ import {
   ClubRecords, SeasonReview,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
-  Award,
+  Award, ManagerAward,
   WorldOverviewView,
   BadgeProgress,
   BadgeReport,
@@ -225,7 +225,11 @@ export class CareerApi {
   tablePlaces = () => this.get<PlaceMark[]>('/table/places');
   scorers = () => this.get<ScorerRow[]>('/scorers');
   leaders = (season?: number) => this.get<LeaderRow[]>('/leaders', { season });
-  awards = () => this.get<Award[]>('/awards');
+  awards = (competition?: number) => this.get<Award[]>('/awards' + (competition != null ? `?competition=${competition}` : ''));
+  /** The leagues that have awards: yours and the top divisions you would have heard of. */
+  awardLeagues = () => this.get<number[]>('/awards/leagues');
+  managerAwards = (competition?: number) =>
+    this.get<ManagerAward[]>('/awards/managers' + (competition != null ? `?competition=${competition}` : ''));
 
   gameLink = () => this.get<GameLinkStatus>('/gamelink');
   installGameLink = (gameDir: string, tablesDir: string) => this.post<{ log: string[]; warnings: string[] }>('/gamelink/install', { gameDir, tablesDir });

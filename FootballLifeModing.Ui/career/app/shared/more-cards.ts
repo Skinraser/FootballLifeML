@@ -49,8 +49,10 @@ const DRESSING_STAGES: Record<Of<'dressing'>['stage'], [string, string]> = {
 /** The one figure a message row shows for the cards this component draws. */
 export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail?: string; down?: boolean } | null {
   switch (d.card) {
-    case 'award': return { lead: d.award, strong: d.player?.name ?? '', tail: d.rating.toFixed(2) };
-    case 'awards': return d.items[0] ? { lead: d.items[0].award, strong: d.items[0].player?.name ?? '' } : null;
+    case 'award': return d.player ? { lead: d.award, strong: d.player.name, tail: d.rating.toFixed(2) }
+      : d.world?.length ? { lead: 'Around the world', strong: `${d.world.length}`, tail: d.world.length === 1 ? 'league' : 'leagues' } : null;
+    case 'awards': return d.items[0] ? { lead: d.items[0].award, strong: d.items[0].player?.name ?? '' }
+      : d.title ? { lead: 'Team of the week', strong: `${d.yours ?? 0}`, tail: 'of yours' } : null;
     case 'job': return d.until && (d.stage === 'approach' || d.stage === 'offered')
       ? { lead: 'Answer by', strong: shortDay(d.until) } : { lead: '', strong: JOB_STAGES[d.stage][0] };
     case 'dressing': return d.players.length > 1
@@ -97,16 +99,41 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
   imports: [Conversation, Crest, MatButtonModule, NgTemplateOutlet],
   template: `
     @if (award(); as x) {
-      <div class="panel-in gold-line">
-        <small class="caps gold-l">{{ x.award }} · {{ x.period }}</small>
-        @if (x.player; as p) { <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p, club: x.club }" /> }
-      </div>
-      <div class="mc-tiles four">
-        <div class="mc-tile gold"><small>Average rating</small><b class="h">{{ x.rating.toFixed(2) }}</b></div>
-        <div class="mc-tile"><small>Matches</small><b class="h">{{ x.apps }}</b></div>
-        <div class="mc-tile"><small>Goals</small><b class="h">{{ x.goals }}</b></div>
-        <div class="mc-tile"><small>Assists</small><b class="h">{{ x.assists }}</b></div>
-      </div>
+      @if (x.player; as p) {
+        <div class="panel-in gold-line">
+          <small class="caps gold-l">{{ x.award }} · {{ x.period }}</small>
+          <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p, club: x.club }" />
+        </div>
+        <div class="mc-tiles four">
+          <div class="mc-tile gold"><small>Average rating</small><b class="h">{{ x.rating.toFixed(2) }}</b></div>
+          <div class="mc-tile"><small>Matches</small><b class="h">{{ x.apps }}</b></div>
+          <div class="mc-tile"><small>Goals</small><b class="h">{{ x.goals }}</b></div>
+          <div class="mc-tile"><small>Assists</small><b class="h">{{ x.assists }}</b></div>
+        </div>
+      }
+      @if (x.weekPlaces) {
+        <div class="mc-tile">
+          <small>Your men in the month's teams of the week</small>
+          <b class="h sm">{{ x.weekPlaces }} {{ x.weekPlaces === 1 ? 'place' : 'places' }}</b>
+          <small>@for (w of x.weekWho ?? []; track w.name; let last = $last) { {{ w.name }} {{ w.times }}@if (!last) { · } }</small>
+        </div>
+      }
+      @if (x.world?.length) {
+        <div class="panel-in">
+          <small class="caps">Players of the month around the world · {{ x.period }}</small>
+          <table class="world">
+            @for (w of x.world; track w.competitionId) {
+              <tr>
+                <td class="lg">{{ w.league }}<small>{{ w.country }}</small></td>
+                <td><span class="crest-line"><fl-crest kind="clubs" [id]="w.club.id" [name]="w.club.name" style="--crest-size: 14px" />
+                  <b>{{ w.player?.name }}</b></span><small>{{ w.player?.pos }} · {{ w.club.name }}</small></td>
+                <td class="num"><b class="h">{{ w.rating.toFixed(2) }}</b></td>
+                <td class="num">{{ w.apps }} apps · {{ w.goals }} g · {{ w.assists }} a</td>
+              </tr>
+            }
+          </table>
+        </div>
+      }
     }
 
     @if (awards(); as x) {
@@ -123,11 +150,11 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       </div>
       @if (x.team.length) {
         <div class="pitch">
-          <small class="caps">Team of the season</small>
+          <small class="caps">{{ x.title ?? 'Team of the season' }}</small>
           @for (line of teamLines(x); track line.line) {
             <div class="pitch-line">
               @for (p of line.players; track $index) {
-                <div class="pitch-man"><span class="pos h">{{ p.position }}</span><b>{{ p.player?.name }}</b>
+                <div class="pitch-man"><span class="pos h">{{ p.position }}@if (p.rating) { · {{ p.rating.toFixed(1) }} }</span><b>{{ p.player?.name }}</b>
                   <small class="crest-line"><fl-crest kind="clubs" [id]="p.club.id" [name]="p.club.name" style="--crest-size: 12px" />{{ p.club.name }}</small></div>
               }
             </div>
@@ -478,6 +505,11 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
     .pitch-man { flex: 1 1 0; min-width: 0; max-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 13px; }
     .pitch-man small.crest-line { justify-content: center; }
     .pitch-man .pos { padding: 0 8px; font-size: 11px; }
+    .world { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .world td { padding: 6px 6px; border-top: 1px solid rgba(255, 255, 255, .05); font-size: 13px; color: var(--muted); vertical-align: top; }
+    .world td small { display: block; font-size: 11px; color: var(--faint); }
+    .world .lg { color: var(--text); width: 30%; }
+    .world .num { text-align: right; white-space: nowrap; }
     .record { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--row-line); }
     .record b { font-size: 24px; }
     .up-line { border-color: rgba(43, 182, 115, .45); background: rgba(43, 182, 115, .08); }

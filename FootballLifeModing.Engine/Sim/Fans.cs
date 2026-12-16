@@ -298,23 +298,87 @@ public static class Fans
     /// </summary>
     /// <param name="fee">What was paid; 0 when he left on a free.</param>
     /// <param name="value">What he was reckoned to be worth.</param>
-    public static double AfterDeparture(double confidence, double love, bool askedToGo, int age, long fee, long value, bool free)
+    /// <param name="toRival">
+    /// He went to the derby rival. That costs more, and no fee makes up for it: the crowd does not
+    /// care what the rival paid.
+    /// </param>
+    public static double AfterDeparture(double confidence, double love, bool askedToGo, int age, long fee, long value, bool free,
+                                        bool toRival = false)
     {
         if (love < Favourite) return confidence;
         var hit = (love - 30) * 0.35;
+        if (toRival) hit *= RivalSale;
         if (askedToGo) hit *= 0.4;
         hit *= age >= 34 ? 0.4 : age >= 31 ? 0.6 : 1;
-        if (!free && value > 0 && fee > value * 1.3)
+        if (!toRival && !free && value > 0 && fee > value * 1.3)
             hit *= Math.Max(0.5, 1 - (fee / (double)value - 1.3) * 0.4);
         if (free) hit *= 0.5;
         return Clamp(confidence - hit);
     }
 
+    /// <summary>How much more a favourite going to the derby rival costs than one going anywhere else.</summary>
+    public const double RivalSale = 1.6;
+
     /// <summary>The assistant's read of what selling him would do, with no number in it.</summary>
-    public static string? DepartureRead(double love, bool askedToGo) => love < Favourite ? null
+    public static string? DepartureRead(double love, bool askedToGo, string? rival = null) => love < Favourite ? null
+        : rival != null ? askedToGo
+            ? $"He asked to go, but to {rival}? The crowd will not forgive that easily."
+            : $"Selling him to {rival} is the one thing the crowd will not forgive."
         : askedToGo ? "The crowd love him, but they know he asked to go. They will be sorry rather than angry."
         : love >= 75 ? "He is the one they come to watch. Selling him will not be forgiven quickly."
         : "The crowd think a lot of him. They will not take this well.";
+
+    // ---- a man coming in ----
+
+    /// <summary>What the supporters can see of a signing, the day he joins.</summary>
+    /// <param name="BestInSquad">Better than anybody already in the squad.</param>
+    /// <param name="ClubRecord">The most the club has paid since the career began, and a lot by its own standards.</param>
+    /// <param name="Returning">He played three seasons or more for the club before, and is back.</param>
+    /// <param name="Homecoming">He started at the club and comes home (Wishes.HisClub), though he never played here in the career.</param>
+    /// <param name="FromRival">He comes from the derby rival.</param>
+    /// <param name="Good">He would be one of the three best in the squad.</param>
+    /// <param name="OldOnBigWage">32 or older, on a wage well over what the squad earns.</param>
+    /// <param name="Overpaid">The fee is far over what he is reckoned to be worth.</param>
+    /// <param name="BelowSquad">He is not as good as the squad he joins.</param>
+    public sealed record Signing(bool BestInSquad, bool ClubRecord, bool Returning, bool Homecoming, bool FromRival, bool Good,
+                                 bool OldOnBigWage, bool Overpaid, bool BelowSquad);
+
+    /// <summary>A mood under this has stopped being patient: they wanted better, and notice when they do not get it.</summary>
+    public const double Patient = 52;
+
+    /// <summary>
+    /// What a signing does to them. Most signings do nothing: the crowd only reacts to what it can
+    /// see — a star, a record fee, one of theirs coming back, a man taken from the rival — or to
+    /// what looks like money thrown away. At most about a win's worth either way, felt through the
+    /// same pull as everything else, so nothing is a cliff.
+    /// </summary>
+    /// <returns>Where it leaves them, and what they make of it in words; null words when they make nothing of it.</returns>
+    public static (double After, string? Read) OnSigning(double confidence, Signing s, string? rival = null)
+    {
+        var move = 0.0;
+        var good = new List<string>();
+        var bad = new List<string>();
+        if (s.Returning) { move += 12; good.Add("one of theirs is back"); }
+        else if (s.Homecoming) { move += 6; good.Add("he started here, and wanted to come home"); }
+        if (s.BestInSquad) { move += 10; good.Add("he is the best player they have now"); }
+        if (s.ClubRecord) { move += 6; good.Add("a club record says the club means it"); }
+        if (s.FromRival && s.Good) { move += 8; good.Add($"taking him from {rival ?? "the rival"} is a coup"); }
+        if (s.FromRival && !s.Good) { move -= 8; bad.Add($"he comes from {rival ?? "the rival"}, and he is not good enough to make up for it"); }
+        if (s.OldOnBigWage) { move -= 5; bad.Add("a lot of money for a man his age"); }
+        if (s.Overpaid) { move -= 4; bad.Add("the club paid far too much"); }
+        if (s.BelowSquad && confidence < Patient) { move -= 5; bad.Add("they wanted better than this"); }
+        if (good.Count == 0 && bad.Count == 0) return (confidence, null);
+        move = Math.Clamp(move, -10, 14);
+
+        static string Sentence(List<string> parts) =>
+            char.ToUpperInvariant(parts[0][0]) + string.Join("; ", parts)[1..] + ".";
+        var read = move > 0
+            ? "The supporters like it. " + Sentence(good) + (bad.Count > 0 ? " Not everybody: " + string.Join("; ", bad) + "." : "")
+            : move < 0
+                ? "The supporters are not convinced. " + Sentence(bad) + (good.Count > 0 ? " Even if " + string.Join("; ", good) + "." : "")
+                : "The supporters are split. " + Sentence(good.Concat(bad).ToList());
+        return (Clamp(confidence + move * Pull), read);
+    }
 
     // ---- the ones they turn on ----
 

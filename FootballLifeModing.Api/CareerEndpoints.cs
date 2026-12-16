@@ -171,7 +171,10 @@ static class CareerEndpoints
             Get(w, c => c.SeasonOutcome(id ?? c.Info().CompetitionId ?? 0, season)));
         g.MapGet("/competitions/continental", (World w, string id, int? season) => Get(w, c => c.Continental(id, season)));
         g.MapGet("/leaders", (World w, int? season) => Get(w, c => c.Leaders(season: season)));
-        g.MapGet("/awards", (World w) => Get(w, c => c.Awards()));
+        // a league's awards: yours with no id; the leagues that have any; each league's managers of the season
+        g.MapGet("/awards", (World w, long? competition) => Get(w, c => c.Awards(competition ?? c.Info().CompetitionId)));
+        g.MapGet("/awards/leagues", (World w) => Get(w, c => c.AwardCompetitions()));
+        g.MapGet("/awards/managers", (World w, long? competition) => Get(w, c => c.ManagerAwards(competition)));
         g.MapGet("/scorers", (World w) => Get(w, c => c.Scorers()));
 
         g.MapGet("/transfers/search", (World w, string? text, int? position, int? maxAge, int? minLevel, long? maxValue) =>

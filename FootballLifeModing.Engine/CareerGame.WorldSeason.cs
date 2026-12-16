@@ -785,6 +785,8 @@ public sealed partial class CareerGame
             SELECT DISTINCT competition_id, season FROM fixture
             WHERE date = @day AND competition_id IS NOT NULL
             """, new { day = Iso(day) });
+        // a round of your league that ended today has its team of the week (CareerGame.LeagueAwards)
+        if (Current is { } now && today.Any(t => t.Competition == now.CompetitionId)) TeamsOfTheWeek(day);
         foreach (var (competition, seasonOf) in today) Finish(competition, (int)seasonOf);
 
         // A league can run out of matches long before its season is over: Moldova's Liga 1 Group B
@@ -837,6 +839,9 @@ public sealed partial class CareerGame
                 """, new { season, competition })) ?? day;
             if (ended > day) ended = day;
             SettleCompetitionSeason(competition, season, ended);
+            // the league's manager of the season, from the table just written, before your own
+            // season's awards are told (CareerGame.LeagueAwards)
+            JudgeSeasonManagers(competition, season);
             // your own league ending is the end of your season: where you finished, what the
             // board makes of it, and the season's awards, on the day it actually happened
             if (Current is { } career && competition == career.CompetitionId && MySeasons(career).Contains(season))

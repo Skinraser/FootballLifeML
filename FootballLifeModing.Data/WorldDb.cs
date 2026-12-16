@@ -922,6 +922,19 @@ public sealed class WorldDb : IDisposable
                 if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_finance_week'", transaction: tx) > 0
                     && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_finance_week') WHERE name = @column", new { column }, tx) == 0)
                     _conn.Execute($"ALTER TABLE career_finance_week ADD COLUMN {column} INTEGER", transaction: tx);
+            // the league an award belongs to (docs/news-and-stories-plan.md, item 10), likewise without
+            // a version. An award from before was always your league's in its season: the one
+            // career_season has you in then
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_award'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_award') WHERE name = 'competition_id'", transaction: tx) == 0)
+            {
+                _conn.Execute("ALTER TABLE career_award ADD COLUMN competition_id INTEGER", transaction: tx);
+                if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_season'", transaction: tx) > 0)
+                    _conn.Execute("""
+                        UPDATE career_award SET competition_id = (SELECT s.competition_id FROM career_season s
+                                                                  WHERE s.season = career_award.season ORDER BY s.rowid DESC LIMIT 1)
+                        """, transaction: tx);
+            }
             // which rules made a summer's invitations (CareerGame.FriendlyRules), likewise without a
             // version: a set from before is 0, and asked again if it is still waiting on you
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_friendlies'", transaction: tx) > 0

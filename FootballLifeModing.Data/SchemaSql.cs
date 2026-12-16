@@ -304,7 +304,8 @@ static class SchemaSql
         yield return "CREATE INDEX IF NOT EXISTS match_event_fixture ON match_event (fixture_id)";
         yield return """
             CREATE TABLE IF NOT EXISTS career_award (season INTEGER NOT NULL, award TEXT NOT NULL, player_id INTEGER NOT NULL,
-                                                     club_id INTEGER, value TEXT, PRIMARY KEY (season, award, player_id))
+                                                     club_id INTEGER, value TEXT, competition_id INTEGER,
+                                                     PRIMARY KEY (season, award, player_id))
             """;
         // the game link: which game player id stood for which of ours in the last export
         yield return """
@@ -1118,6 +1119,26 @@ static class SchemaSql
                                                                 reminded INTEGER NOT NULL DEFAULT 0, asked_on TEXT, ask_again TEXT, events TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_manager_contract_job ON career_manager_contract (job_id)";
+        // each player's season figures as they stood on the 1st of the month, for the leagues beyond
+        // yours that have a player of the month: the month is what they are now less this. Those
+        // leagues keep no rating for most appearances (docs/match-detail.md), so the season totals
+        // are the only way to read a month there (Engine.CareerGame.LeagueAwards)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_month_mark (player_id INTEGER NOT NULL, season INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                          apps INTEGER NOT NULL, goals INTEGER NOT NULL, assists INTEGER NOT NULL,
+                                                          rating_sum REAL NOT NULL, rated INTEGER NOT NULL,
+                                                          PRIMARY KEY (player_id, season, club_id))
+            """;
+        // a league's manager of the season: the winner (place 1) and the other two of the shortlist,
+        // each with the case for him in words. manager_id is the world's manager; yours is 1 when it
+        // was you. name is kept as it was, as a manager may retire long before his award is read
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_manager_award (season INTEGER NOT NULL, competition_id INTEGER NOT NULL, award TEXT NOT NULL,
+                                                             place INTEGER NOT NULL, club_id INTEGER NOT NULL, manager_id INTEGER,
+                                                             yours INTEGER NOT NULL DEFAULT 0, name TEXT NOT NULL, score REAL NOT NULL,
+                                                             expected INTEGER NOT NULL, finished INTEGER NOT NULL, why TEXT NOT NULL,
+                                                             PRIMARY KEY (season, competition_id, award, club_id))
+            """;
         // what a match of yours meant beyond its score (Engine.CareerGame.History, docs/history.md):
         // a run reached or ended, a debut, a first goal, a record broken. Written the evening it is
         // played, because the totals it is read from move on with every match after it.

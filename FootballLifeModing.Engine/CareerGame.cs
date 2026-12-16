@@ -701,6 +701,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             if (d == SeasonCalendar.Start(c.SeasonYear + 1) && !_beforeYouArrived)
             {
                 _conn.Execute("UPDATE career SET game_date = @date WHERE id = 1", new { date = Iso(d.AddDays(-1)) });
+                // the 1st of July is a 1st of the month like any other for the players of June: a
+                // calendar-year league plays through it, and the leagues abroad read the month from
+                // marks taken on the 1st, so one skipped would make August's cover two months
+                PlayerOfTheMonth(d);
                 TurnTheYear();
                 c = Require();
                 var turned = RaisedSince(mark);

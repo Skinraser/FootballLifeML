@@ -133,6 +133,60 @@ public class FanReachTests(ITestOutputHelper output)
         Assert.NotNull(Fans.DepartureRead(love, false));
     }
 
+    [Fact]
+    public void A_favourite_sold_to_the_derby_rival_costs_more_and_no_fee_makes_up_for_it()
+    {
+        const double love = 80;
+        double Cost(bool rival, long fee = 10_000_000, bool asked = false) =>
+            Fans.Settled - Fans.AfterDeparture(Fans.Settled, love, asked, 26, fee, 10_000_000, false, toRival: rival);
+
+        Assert.True(Cost(rival: true) > Cost(rival: false) * 1.5, "the rival is the one club they will not forgive");
+        // a big fee softens a sale anywhere else, and not to the rival
+        Assert.True(Cost(rival: false, fee: 30_000_000) < Cost(rival: false));
+        Assert.Equal(Cost(rival: true), Cost(rival: true, fee: 30_000_000), 6);
+        // he asked to go still counts for something, even there
+        Assert.True(Cost(rival: true, asked: true) < Cost(rival: true));
+        // nobody's favourite costs nothing wherever he goes
+        Assert.Equal(Fans.Settled, Fans.AfterDeparture(Fans.Settled, Fans.Favourite - 1, false, 26, 0, 1, false, toRival: true));
+        Assert.Contains("Dynamo", Fans.DepartureRead(love, false, "Dynamo"));
+    }
+
+    // ---- a man coming in ----
+
+    static Fans.Signing Nothing => new(false, false, false, false, false, false, false, false, false);
+
+    [Fact]
+    public void Most_signings_do_nothing_to_the_crowd()
+    {
+        var (after, read) = Fans.OnSigning(Fans.Settled, Nothing);
+        Assert.Equal(Fans.Settled, after);
+        Assert.Null(read);
+        // a man below the squad is only noticed by a crowd that has stopped being patient
+        Assert.Null(Fans.OnSigning(Fans.Settled, Nothing with { BelowSquad = true }).Read);
+        Assert.True(Fans.OnSigning(Fans.Restless, Nothing with { BelowSquad = true }).After < Fans.Restless);
+    }
+
+    [Fact]
+    public void A_star_a_record_or_one_of_theirs_coming_back_lifts_them_and_money_thrown_away_does_not()
+    {
+        double Move(Fans.Signing s) => Fans.OnSigning(Fans.Settled, s).After - Fans.Settled;
+        var win = Fans.After(Fans.Settled, 3, 50, 50, derby: false) - Fans.Settled;
+
+        Assert.True(Move(Nothing with { BestInSquad = true }) > 0);
+        Assert.True(Move(Nothing with { Returning = true }) > Move(Nothing with { Homecoming = true }));
+        Assert.True(Move(Nothing with { FromRival = true, Good = true }) > 0, "taking a good man from the rival is a coup");
+        Assert.True(Move(Nothing with { FromRival = true, Good = false }) < 0, "a poor one from them is an insult");
+        Assert.True(Move(Nothing with { OldOnBigWage = true }) < 0);
+        Assert.True(Move(Nothing with { Overpaid = true }) < 0);
+        // never more than about a win either way, however much they see at once
+        var all = new Fans.Signing(true, true, true, false, true, true, false, false, false);
+        Assert.InRange(Move(all), 0, win * 1.05);
+        var worst = new Fans.Signing(false, false, false, false, true, false, true, true, true);
+        Assert.InRange(-Fans.OnSigning(Fans.Restless, worst).After + Fans.Restless, 0, win * 1.05);
+        // and what they make of it is said in words
+        Assert.Contains("Dynamo", Fans.OnSigning(Fans.Settled, Nothing with { FromRival = true, Good = true }, "Dynamo").Read);
+    }
+
     // ---- the ones they turn on ----
 
     [Fact]

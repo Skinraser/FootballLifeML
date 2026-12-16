@@ -231,6 +231,34 @@ asked to leave (to 40%), he is 31 or older (60%; 34 or older 40%), the fee is we
 because nobody chose to cash him in. A bid for a favourite carries your assistant's read of what
 the sale would do, in words and without a number.
 
+**To the derby rival** (2026-12-16) it costs 1.6 times as much, and no fee softens it: the crowd
+does not care what the rival paid (`Fans.RivalSale`). He asked to go and his age still count. Only
+the real derby rival counts (`RivalOf`), so a club with no derby never pays it. The assistant's
+read on the bid names the rival, and the news says so.
+
+### A man coming in
+
+Since 2026-12-16 a signing can move them too (`Fans.OnSigning`, read in
+`CareerGame.SigningSeen` before he joins, so the squad is the one he joins). Most signings do
+nothing. They notice what they can see:
+
+| | |
+|---|---|
+| one of theirs back (three seasons or more for the club before) | +12 |
+| he started here and comes home (`Homecoming`) | +6 |
+| better than anybody in the squad | +10 |
+| a club record since the career began, and at least twice what the squad is worth a head | +6 |
+| from the derby rival, and one of the three best in the squad | +8 |
+| from the derby rival, and not | −8 |
+| 32 or older on 1.5 times the squad's average wage | −5 |
+| a fee over 1.8 times his value | −4 |
+| below the squad's middle by more than 3, while they are not patient (under 52) | −5 |
+
+Added together and held between −10 and +14, then felt through the same 22% pull as a result, so
+the most a signing can do is about a win either way. It is logged as "a signing", and told as a
+news line in words ("The supporters like it. He is the best player they have now."), never with
+a number.
+
 ### The ones they turn on
 
 A crowd judges a man on his last six rated matches for the club this season, against the average

@@ -103,24 +103,98 @@ public sealed partial class CareerGame
     /// What a favourite going does to them, on the day (Fans.AfterDeparture). A sale is somebody's
     /// decision and they know whose; a contract running out is nobody's, and costs half.
     /// </summary>
-    internal void FansAfterDeparture(Departing gone, long fee, bool free, DateOnly d)
+    /// <param name="to">Where he went, when he was sold: to the derby rival it costs more (Fans.RivalSale).</param>
+    internal void FansAfterDeparture(Departing gone, long fee, bool free, DateOnly d, long? to = null)
     {
         var was = Confidence(gone.Club);
-        var after = Fans.AfterDeparture(was, gone.Love, gone.AskedToGo, gone.Age, fee, gone.Value, free);
+        var rival = !free && to is { } buyer && RivalOf(gone.Club) == buyer ? ClubName(buyer) : null;
+        var after = Fans.AfterDeparture(was, gone.Love, gone.AskedToGo, gone.Age, fee, gone.Value, free, toRival: rival != null);
         if (after >= was) return;
-        SetConfidence(gone.Club, after, d, "departure", free ? $"{gone.Name} left on a free" : $"Sold {gone.Name}");
-        Send(d, "news", free ? $"The supporters are sorry to see {gone.Name} go" : $"The supporters are angry about {gone.Name}",
+        SetConfidence(gone.Club, after, d, "departure",
+            free ? $"{gone.Name} left on a free" : rival != null ? $"Sold {gone.Name} to {rival}" : $"Sold {gone.Name}");
+        Send(d, "news",
+            free ? $"The supporters are sorry to see {gone.Name} go"
+                 : rival != null ? $"The supporters are furious: {gone.Name} to {rival}" : $"The supporters are angry about {gone.Name}",
             (free ? $"{gone.Name} has gone at the end of his contract, and the ground will miss him. "
+                  : rival != null ? $"{gone.Name} was one of theirs, and you sold him to {rival}. "
                   : $"{gone.Name} was one of theirs, and you sold him. ")
-            + (gone.AskedToGo ? "They know he wanted to go, which takes the edge off it." :
+            + (rival != null ? "Of all the clubs in the world, that is the one they will hold against you." :
+               gone.AskedToGo ? "They know he wanted to go, which takes the edge off it." :
                was - after >= 8 ? "It will be a while before they forgive it." : "They will get over it, but not this week."),
             linkKind: "player", linkId: gone.PlayerId);
     }
 
     /// <summary>What the crowd would make of selling him, for the bid in front of you; null if he is nobody's favourite.</summary>
-    internal string? FansOnSelling(long playerId, long club, DateOnly d) =>
+    /// <param name="buyer">Who wants him: the derby rival is read differently.</param>
+    internal string? FansOnSelling(long playerId, long club, DateOnly d, long? buyer = null) =>
         FavouriteRows(club, d).FirstOrDefault(l => l.PlayerId == playerId) is { } fav
-            ? Fans.DepartureRead(fav.Love, AskedToGo(playerId)) : null;
+            ? Fans.DepartureRead(fav.Love, AskedToGo(playerId),
+                buyer is { } b && RivalOf(club) == b ? ClubName(b) : null) : null;
+
+    /// <summary>What the supporters can see of a man about to join your club, read before he does.</summary>
+    internal sealed record Arriving(long PlayerId, string Name, long? From, Fans.Signing Seen);
+
+    /// <summary>
+    /// A man coming to your club, as the supporters see him: read before the move, while the squad
+    /// he joins is still the squad without him. Null when it is not your club.
+    /// </summary>
+    internal Arriving? SigningSeen(long playerId, long? from, long to, long fee, long wage, DateOnly d)
+    {
+        var c = Current;
+        if (c == null || MyClub(c) != to || from == to) return null;
+        var me = _conn.Rows<(string Name, long Level, string Birth)>(
+            "SELECT name, level, birth_date FROM player WHERE id = @playerId", new { playerId }).FirstOrDefault();
+        if (me.Name == null) return null;
+        var age = Domain.Model.PlayerItem.AgeAt(me.Birth, d);
+        var squad = Squad(to, d).Where(p => p.Id != playerId).ToList();
+        if (squad.Count == 0) return null;
+        var levels = squad.Select(p => p.Level).OrderByDescending(l => l).ToList();
+        var usualValue = squad.Average(p => (double)Economy.Value(p.Level, p.Age));
+        var value = Economy.Value((int)me.Level, age);
+
+        // the most the club has paid since the career began; a record also has to be a lot by the
+        // club's own standards, or the first €50,000 signing of a career would be one
+        var record = _conn.ExecuteScalar<long?>("SELECT max(fee) FROM transfer WHERE to_club_id = @to", new { to }) ?? 0;
+        var clubRecord = fee > record && fee >= usualValue * 2;
+        var seasonsHere = _conn.ExecuteScalar<long>(
+            "SELECT count(DISTINCT season) FROM player_season WHERE player_id = @playerId AND club_id = @to AND apps > 0", new { playerId, to });
+        var returning = seasonsHere >= 3;
+        var homecoming = !returning && Homecoming(playerId, to) == Wishes.HisClub;
+        var fromRival = from is { } seller && RivalOf(to) == seller;
+        var wages = _conn.Rows<long>("SELECT wage FROM contract WHERE club_id = @to AND player_id <> @playerId", new { to, playerId }).ToList();
+        var usualWage = wages.Count == 0 ? 0 : wages.Average();
+        var median = levels[levels.Count / 2];
+
+        var seen = new Fans.Signing(
+            BestInSquad: me.Level > levels[0],
+            ClubRecord: clubRecord,
+            Returning: returning,
+            Homecoming: homecoming,
+            FromRival: fromRival,
+            Good: levels.Count < 3 || me.Level >= levels[2],
+            OldOnBigWage: age >= 32 && usualWage > 0 && wage >= usualWage * 1.5,
+            Overpaid: fee > 0 && value > 0 && fee > value * 1.8,
+            BelowSquad: me.Level < median - 3);
+        return new Arriving(playerId, me.Name, from, seen);
+    }
+
+    /// <summary>
+    /// What a signing does to the supporters, on the day he joins (Fans.OnSigning). Most do nothing;
+    /// the ones they notice are told in words, and logged with what moved them.
+    /// </summary>
+    internal void FansOnSigning(Arriving a, DateOnly d)
+    {
+        var c = Current;
+        if (c == null || MyClub(c) is not { } club) return;
+        var was = Confidence(club);
+        var rival = a.Seen.FromRival && a.From is { } f ? ClubName(f) : null;
+        var (after, read) = Fans.OnSigning(was, a.Seen, rival);
+        if (read == null) return;
+        if (Math.Abs(after - was) >= 0.05) SetConfidence(club, after, d, "signing", $"Signed {a.Name}");
+        Send(d, "news", after > was ? $"The supporters like the look of {a.Name}"
+                        : after < was ? $"The supporters are not sure about {a.Name}" : $"The supporters are split on {a.Name}",
+            read, linkKind: "player", linkId: a.PlayerId);
+    }
 
     // ---- the ones they turn on ----
 

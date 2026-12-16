@@ -264,6 +264,14 @@ export interface Award {
   apps: number | null; goals: number | null; assists: number | null; rating: number | null;
 }
 
+/** A league's manager of the season, or one of the two others on its shortlist (place 2 and 3). */
+export interface ManagerAward {
+  season: string; year: number; competitionId: number; place: number; clubId: number; club: string;
+  managerId: number | null; yours: boolean; name: string; score: number; expected: number; finished: number;
+  /** The case for him in words: where his side was expected to finish, where it did, what it won. */
+  why: string;
+}
+
 export interface GameLinkStatus {
   installed: boolean;
   config: {
@@ -394,13 +402,20 @@ export type MessageCard =
       slots: { slot: string; name: string; offers: { sponsor: string; trade: string; kind: string; annual: number; bonusPc: number; years: number }[] }[];
     }
   | {
-      card: 'award'; award: string; period: string; player: CardPlayer | null; club: CardClub;
+      card: 'award'; award: string; period: string; player: CardPlayer | null; club: CardClub | null;
       rating: number; apps: number; goals: number; assists: number;
+      /** How many places your men took in the month's teams of the week, and who. */
+      weekPlaces?: number; weekWho?: { name: string; times: number }[];
+      /** The players of the month of the leagues you would have heard of. */
+      world?: { competitionId: number; league: string; country: string | null; player: CardPlayer | null; club: CardClub;
+                rating: number; apps: number; goals: number; assists: number }[];
     }
   | {
       card: 'awards'; season: string;
+      /** A team of the week's own heading, and how many of yours are in it; the season's awards have none. */
+      title?: string; yours?: number;
       items: { award: string; player: CardPlayer | null; club: CardClub; value: string }[];
-      team: { player: CardPlayer | null; club: CardClub; line: string; position: string }[];
+      team: { player: CardPlayer | null; club: CardClub; line: string; position: string; rating?: number }[];
     }
   | {
       card: 'job'; stage: 'approach' | 'offered' | 'refused' | 'withdrawn' | 'filled' | 'appointed' | 'resigned' | 'sacked' | 'not-renewed'

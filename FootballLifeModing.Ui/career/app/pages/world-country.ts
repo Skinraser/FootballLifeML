@@ -6,7 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import {
-  Award, CountryDivision, CountrySeason, CupPlaces, Fixture, LeaderRow, NationRankRow, PlaceMark, SeasonOutcomeRow,
+  Award, CountryDivision, ManagerAward, CountrySeason, CupPlaces, Fixture, LeaderRow, NationRankRow, PlaceMark, SeasonOutcomeRow,
   StandingRow, WorldCompetition,
 } from '../core/models';
 import { Column, DataList } from '@ui/shared/data-list';
@@ -162,7 +162,7 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
                            emptyText="No league matches played in this season." />
           }
           @case ('Awards') {
-            <div class="awards-wrap"><fl-award-board [awards]="awardList()" /></div>
+            <div class="awards-wrap"><fl-award-board [awards]="awardList()" [managers]="managerList()" [yourClub]="state.info()?.clubId ?? null" /></div>
           }
           @case ('Bracket') {
             <fl-bracket [rounds]="bracket()" [scrolls]="false"
@@ -307,6 +307,7 @@ export class WorldCountryPage extends CareerPage {
 
   constructor() {
     super();
+    void this.api.awardLeagues().then(ids => this.awardLeagues.set(ids)).catch(() => undefined);
     // the router keeps this screen when you go from one country to another, so the reload is on
     // the query string rather than on the page opening (as the competition screen does)
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
@@ -443,14 +444,26 @@ export class WorldCountryPage extends CareerPage {
     return mine !== null && this.competitions().some(c => c.id === id && c.competitionId === mine);
   });
 
+  /** The league id of what is picked, where it is a league of the database. */
+  private readonly pickedCompetition = computed(() => {
+    const id = this.picked();
+    return this.divisions().find(d => d.leagueId === id)?.competitionId
+      ?? this.competitions().find(c => c.id === id)?.competitionId ?? null;
+  });
+
+  /** The leagues that have awards: yours, and the top divisions you would have heard of. */
+  private readonly awardLeagues = signal<number[]>([]);
+
   /**
    * Which views the picked competition has: a league is a table, a cup a bracket, and the one you
-   * are in also has its players and its awards — they are kept for your own division only
-   * (docs/match-detail.md), so they are offered where they mean something.
+   * are in also has its players — kept for your own division only (docs/match-detail.md). Awards
+   * are offered for every league that has them (docs/news-and-stories-plan.md, item 10).
    */
   protected readonly views = computed(() => {
     if (!this.picked()) return ['Season'];
-    const own = this.pickedIsYours() ? ['Statistics', 'Awards'] : [];
+    const competition = this.pickedCompetition();
+    const own = this.pickedIsYours() ? ['Statistics', 'Awards']
+      : competition !== null && this.awardLeagues().includes(competition) ? ['Awards'] : [];
     // a cup's ties are its bracket, which already shows both the played and the still to come;
     // a league's are a list of its rounds
     return this.pickedIsCup() ? ['Bracket', ...own] : ['Table', 'Results', ...own];
@@ -675,8 +688,9 @@ export class WorldCountryPage extends CareerPage {
 
   protected readonly leaders = signal<LeaderRow[]>([]);
   protected readonly awardList = signal<Award[]>([]);
-  /** Which season the statistics were read for, so a season picked later reads its own. */
-  private statsFor: number | null | undefined = undefined;
+  protected readonly managerList = signal<ManagerAward[]>([]);
+  /** Which league and season the statistics were read for, so another one picked later reads its own. */
+  private statsFor: string | undefined = undefined;
   /** Said when the season on show is not the one asked for: the new one has no matches yet. */
   protected readonly statsNote = signal<string | null>(null);
   protected readonly orders = [
@@ -718,12 +732,19 @@ export class WorldCountryPage extends CareerPage {
    * were handed out was no use to anyone.
    */
   private async readYours() {
-    if (!this.pickedIsYours()) return;
+    const competition = this.pickedCompetition();
+    const yours = this.pickedIsYours();
+    if (!yours && (competition === null || !this.awardLeagues().includes(competition))) return;
     const season = this.season();
-    if (this.statsFor === season) return;
-    this.statsFor = season;
-    const [leaders, awards] = await Promise.all([this.api.leaders(season ?? undefined), this.api.awards()]);
+    const key = `${competition}:${season}`;
+    if (this.statsFor === key) return;
+    this.statsFor = key;
+    const [awards, managers] = await Promise.all([
+      this.api.awards(competition ?? undefined), this.api.managerAwards(competition ?? undefined)]);
     this.awardList.set(awards);
+    this.managerList.set(managers);
+    if (!yours) return;
+    const leaders = await this.api.leaders(season ?? undefined);
     this.statsNote.set(null);
     const now = this.country()?.season;
     if (leaders.length === 0 && (season === null || season === now)) {

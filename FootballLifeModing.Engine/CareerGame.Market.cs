@@ -35,8 +35,11 @@ public sealed partial class CareerGame
         var c = Require();
         // a favourite of your supporters, read while he is still in the squad to be weighed (docs/fans.md)
         var favourite = from is { } seller && seller != to ? FavouriteLeaving(playerId, seller, d) : null;
+        // and a man coming in, as they see him before he is part of the squad he joins
+        var arriving = SigningSeen(playerId, from, to, fee, wage, d);
         Moved(playerId, from, to, fee, wage, years, status, releaseClause, d, c);
-        if (favourite != null) FansAfterDeparture(favourite, fee, free: false, d);
+        if (favourite != null) FansAfterDeparture(favourite, fee, free: false, d, to);
+        if (arriving != null) FansOnSigning(arriving, d);
     }
 
     void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c)
@@ -390,7 +393,7 @@ public sealed partial class CareerGame
             .Select(o => new OfferView(o.Id, o.Date, o.Player, o.Name, o.Buyer, o.BuyerName, o.Fee,
                 FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires,
                 // what the crowd would make of it, when he is one of theirs (docs/fans.md)
-                MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date) : null))
+                MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date, o.Buyer) : null))
             .ToList();
     }
 

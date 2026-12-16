@@ -1,6 +1,6 @@
 import { Component, computed, effect, input, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
-import { Award } from '../core/models';
+import { Award, ManagerAward } from '../core/models';
 
 /** The season's three headline awards, in the order they are shown, each with its own look. */
 const HEADLINE = [
@@ -11,6 +11,7 @@ const HEADLINE = [
 
 const TEAM = 'Team of the season';
 const MONTH = 'Player of the month: ';
+const WEEK = 'Team of the week: ';
 
 /** Where a position stands across the pitch: the left flank at the top, as you face the attack. */
 const SIDE: Record<string, number> = {
@@ -27,23 +28,23 @@ const LINE: Record<string, string> = {
 interface Placed { a: Award; x: number; y: number }
 
 /**
- * A league's awards, a season at a time: the player and young player of the season and the top
- * scorer as cards of their own, each with the season that won it; the team of the season stood
- * on a pitch the way the tactics screen stands a side; and the players of the month in the order
- * the months came.
+ * A league's awards, a season at a time: the player and young player of the season, the top
+ * scorer and the manager of the season as cards of their own; the team of the season stood on a
+ * pitch the way the tactics screen stands a side, with the manager's shortlist beside it; the team
+ * of the week a round at a time; and the players of the month in the order the months came.
  */
 @Component({
   selector: 'fl-award-board',
   imports: [Crest],
   template: `
     @if (!years().length) {
-      <p class="empty">Player of the month comes on the 1st; the season's awards at its end.</p>
+      <p class="empty">Player of the month comes on the 1st; the season's awards, manager of the season among them, at its end.</p>
     } @else {
       @if (years().length > 1) {
         <div class="seasons" role="tablist" aria-label="Season">
           @for (y of years(); track y.year) {
             <button class="chip" role="tab" [class.on]="y.year === year()" [attr.aria-selected]="y.year === year()"
-                    (click)="picked.set(y.year)">{{ y.label }}</button>
+                    (click)="picked.set(y.year); weekAt.set(0)">{{ y.label }}</button>
           }
         </div>
       }
@@ -75,7 +76,86 @@ interface Placed { a: Award; x: number; y: number }
               </div>
             </article>
           }
+          @if (manager(); as m) {
+            <article class="hero" style="--tone: #8B7CFF" [class.yours]="m.yours">
+              <div class="ribbon"><span class="ico">📋</span>Manager of the season</div>
+              <div class="body">
+              <div class="who">
+                <div class="name"><b>{{ m.yours ? 'You' : m.name }}</b></div>
+                <div class="meta">{{ m.why }}</div>
+                <div class="club">
+                  <fl-crest kind="clubs" [id]="m.clubId" [name]="m.club" style="--crest-size: 22px" />
+                  <span>{{ m.club }}</span>
+                </div>
+              </div>
+              <div class="figure"><b>{{ ordinal(m.finished) }}</b><small>expected {{ ordinal(m.expected) }}</small></div>
+              </div>
+            </article>
+          }
         </div>
+      } @else if (manager(); as m) {
+        <div class="heroes">
+          <article class="hero" style="--tone: #8B7CFF">
+            <div class="ribbon"><span class="ico">📋</span>Manager of the season</div>
+            <div class="body">
+              <div class="who">
+                <div class="name"><b>{{ m.yours ? 'You' : m.name }}</b></div>
+                <div class="meta">{{ m.why }}</div>
+                <div class="club"><fl-crest kind="clubs" [id]="m.clubId" [name]="m.club" style="--crest-size: 22px" /><span>{{ m.club }}</span></div>
+              </div>
+              <div class="figure"><b>{{ ordinal(m.finished) }}</b><small>expected {{ ordinal(m.expected) }}</small></div>
+            </div>
+          </article>
+        </div>
+      }
+
+      @if (shortlist().length > 1) {
+        <section class="shortlist">
+          <div class="head"><h3>Manager of the season · the shortlist</h3>
+            <span class="muted">judged on the lines of the table crossed from where each was expected, then what was won</span></div>
+          @for (m of shortlist(); track m.clubId) {
+            <div class="cand" [class.on]="m.place === 1" [class.yours]="m.yours">
+              <span class="pl-no">{{ m.place }}</span>
+              <fl-crest kind="clubs" [id]="m.clubId" [name]="m.club" style="--crest-size: 22px" />
+              <div class="cn"><b>{{ m.yours ? 'You' : m.name }}</b><small>{{ m.club }}</small></div>
+              <p>{{ m.why }}</p>
+            </div>
+          }
+        </section>
+      }
+
+      @if (weeks().length) {
+        <section class="team">
+          <div class="head">
+            <h3>Team of the week</h3>
+            <button class="step" (click)="stepWeek(1)" [disabled]="weekAt() >= weeks().length - 1" aria-label="Round before">◀</button>
+            <span class="round">Round {{ week()?.round }}</span>
+            <button class="step" (click)="stepWeek(-1)" [disabled]="weekAt() <= 0" aria-label="Round after">▶</button>
+            <span class="muted">best of each line by match rating, an hour played</span>
+          </div>
+          <div class="pitch week" aria-label="Team of the week">
+            <div class="mark box-out" aria-hidden="true"></div>
+            <div class="mark halfway" aria-hidden="true"></div>
+            <div class="mark circle" aria-hidden="true"></div>
+            <div class="mark pen left" aria-hidden="true"></div>
+            <div class="mark pen right" aria-hidden="true"></div>
+            @for (p of weekTeam(); track p.a.playerId) {
+              <div class="spot" [class.yours]="p.a.clubId === yourClub()" [style.left.%]="p.x" [style.top.%]="p.y">
+                <div class="disc" [style.background]="ring(p.a.rating)">
+                  <span class="inner">{{ p.a.rating != null ? p.a.rating.toFixed(1) : '–' }}</span>
+                  <fl-crest class="badge" kind="clubs" [id]="p.a.clubId" [name]="p.a.club ?? ''" style="--crest-size: 20px" />
+                </div>
+                <span class="nm">{{ surname(p.a.player) }}</span>
+                <span class="role">{{ p.a.position }}</span>
+              </div>
+            }
+          </div>
+          @if (mostWeeks().length) {
+            <div class="most"><small>Most weeks in it</small>
+              @for (w of mostWeeks(); track w.name) { <span [class.yours]="w.yours"><b>{{ w.name }}</b> {{ w.times }}</span> }
+            </div>
+          }
+        </section>
       }
 
       @if (team().length) {
@@ -103,19 +183,22 @@ interface Placed { a: Award; x: number; y: number }
 
       @if (months().length) {
         <section class="months">
-          <div class="head"><h3>Player of the month</h3></div>
-          <div class="grid">
+          <div class="head"><h3>Player of the month</h3><span class="muted">the 1st of each month, for the one before</span></div>
+          <table class="mt">
+            <tr><th style="width: 12%">Month</th><th>Player</th><th class="num" style="width: 10%">Avg</th>
+              <th class="num" style="width: 9%">Apps</th><th class="num" style="width: 9%">Goals</th><th class="num" style="width: 9%">Assists</th></tr>
             @for (m of months(); track m.month) {
-              <div class="month">
-                <span class="mon">{{ m.month }}</span>
-                <div class="pl">
-                  <fl-crest kind="clubs" [id]="m.a.clubId" [name]="m.a.club ?? ''" style="--crest-size: 26px" />
+              <tr [class.yours]="m.a.clubId === yourClub()">
+                <td><span class="mon">{{ m.month }}</span></td>
+                <td><div class="pl">
+                  <fl-crest kind="clubs" [id]="m.a.clubId" [name]="m.a.club ?? ''" style="--crest-size: 24px" />
                   <div><b>{{ m.a.player }}</b><small>{{ m.a.position }} · {{ m.a.club }}</small></div>
-                </div>
-                <span class="val">{{ m.a.value }}</span>
-              </div>
+                </div></td>
+                <td class="num val">{{ m.a.value }}</td>
+                <td class="num">{{ m.a.apps ?? '–' }}</td><td class="num">{{ m.a.goals ?? '–' }}</td><td class="num">{{ m.a.assists ?? '–' }}</td>
+              </tr>
             }
-          </div>
+          </table>
         </section>
       }
     }
@@ -179,10 +262,39 @@ interface Placed { a: Award; x: number; y: number }
     .spot .role { margin-top: 3px; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #F5B83D; }
 
     /* the players of the month */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
-    .month { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 12px; border-radius: 12px;
-      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
-    .mon { grid-column: 1 / -1; font: 700 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .mt { width: 100%; border-collapse: collapse; }
+    .mt th { text-align: left; font: 600 10px var(--body-font); letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
+      padding: 0 8px 6px; }
+    .mt td { padding: 7px 8px; border-top: 1px solid rgba(255, 255, 255, .05); font-size: 13px; color: var(--muted); }
+    .mt .num { text-align: right; }
+    .mt tr.yours td { background: rgba(245, 184, 61, .07); }
+    .mt tr.yours b { color: var(--accent); }
+    .mon { font: 700 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+    /* the manager of the season's shortlist */
+    .hero.yours { outline: 1px solid var(--accent-line); }
+    .shortlist { display: flex; flex-direction: column; gap: 6px; }
+    .cand { display: grid; grid-template-columns: 22px 26px 220px minmax(0, 1fr); align-items: center; gap: 10px; padding: 8px 12px;
+      border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+    .cand.on { border-color: rgba(139, 124, 255, .45); background: rgba(139, 124, 255, .08); }
+    .cand .pl-no { font: 800 15px var(--heading); color: #8B7CFF; text-align: center; }
+    .cand .cn { display: flex; flex-direction: column; min-width: 0; }
+    .cand .cn b { font: 700 14px var(--heading); color: var(--text); }
+    .cand.yours .cn b { color: var(--accent); }
+    .cand .cn small { font-size: 11px; color: var(--faint); }
+    .cand p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    /* the team of the week */
+    .step { width: 30px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--fill); color: var(--text);
+      cursor: pointer; font-size: 11px; }
+    .step:disabled { opacity: .35; cursor: default; }
+    .round { font: 700 13px var(--heading); color: var(--text); min-width: 74px; text-align: center; }
+    .pitch.week { height: 340px; }
+    .spot.yours .nm { color: var(--accent); }
+    .most { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 10px 4px 0; font-size: 12px; color: var(--muted); }
+    .most small { font: 700 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+    .most b { color: var(--text); }
+    .most .yours b { color: var(--accent); }
     .pl { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .pl div { display: flex; flex-direction: column; min-width: 0; }
     .pl b { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -192,6 +304,10 @@ interface Placed { a: Award; x: number; y: number }
 })
 export class AwardBoard {
   readonly awards = input.required<Award[]>();
+  /** The league's managers of the season, with each season's shortlist. */
+  readonly managers = input<ManagerAward[]>([]);
+  /** Your club, whose men and months are picked out. */
+  readonly yourClub = input<number | null>(null);
 
   /** The season chosen; the newest until one is picked. */
   protected readonly picked = signal<number | null>(null);
@@ -199,6 +315,7 @@ export class AwardBoard {
   protected readonly years = computed(() => {
     const seen = new Map<number, string>();
     for (const a of this.awards()) if (!seen.has(a.year)) seen.set(a.year, a.season);
+    for (const m of this.managers()) if (!seen.has(m.year)) seen.set(m.year, m.season);
     return [...seen].sort((a, b) => b[0] - a[0]).map(([year, label]) => ({ year, label }));
   });
 
@@ -214,9 +331,40 @@ export class AwardBoard {
     HEADLINE.map(kind => ({ kind, a: this.ofYear().find(a => a.award === kind.award) }))
       .filter((h): h is { kind: typeof HEADLINE[number]; a: Award } => !!h.a));
 
+  protected readonly shortlist = computed(() =>
+    this.managers().filter(m => m.year === this.year()).sort((a, b) => a.place - b.place));
+  protected readonly manager = computed(() => this.shortlist().find(m => m.place === 1) ?? null);
+
+  /** The rounds that have a team of the week, the newest first. */
+  protected readonly weeks = computed(() => {
+    const rounds = new Map<number, Award[]>();
+    for (const a of this.ofYear()) {
+      if (!a.award.startsWith(WEEK)) continue;
+      const round = Number(a.award.slice(WEEK.length));
+      rounds.set(round, [...(rounds.get(round) ?? []), a]);
+    }
+    return [...rounds].sort((a, b) => b[0] - a[0]).map(([round, men]) => ({ round, men }));
+  });
+  protected readonly weekAt = signal(0);
+  protected readonly week = computed(() => this.weeks()[Math.min(this.weekAt(), this.weeks().length - 1)] ?? null);
+  protected readonly weekTeam = computed(() => this.place(this.week()?.men ?? []));
+  protected stepWeek(by: number) {
+    this.weekAt.set(Math.max(0, Math.min(this.weeks().length - 1, this.weekAt() + by)));
+  }
+  /** Who has been in it most this season: the three most often, if anyone twice. */
+  protected readonly mostWeeks = computed(() => {
+    const count = new Map<number, { name: string; times: number; yours: boolean }>();
+    for (const w of this.weeks()) for (const a of w.men) {
+      const had = count.get(a.playerId);
+      count.set(a.playerId, { name: a.player, times: (had?.times ?? 0) + 1, yours: a.clubId === this.yourClub() });
+    }
+    return [...count.values()].filter(x => x.times > 1).sort((a, b) => b.times - a.times).slice(0, 5);
+  });
+
   /** The eleven, stood in their lines and spread across them, the left flank at the top. */
-  protected readonly team = computed<Placed[]>(() => {
-    const eleven = this.ofYear().filter(a => a.award === TEAM);
+  protected readonly team = computed<Placed[]>(() => this.place(this.ofYear().filter(a => a.award === TEAM)));
+
+  private place(eleven: Award[]): Placed[] {
     const lines = new Map<string, Award[]>();
     for (const a of eleven) {
       const line = LINE[a.position] ?? 'MID';
@@ -228,7 +376,7 @@ export class AwardBoard {
       across.forEach((a, i) => out.push({ a, x: DEPTH[line] ?? 54, y: 10 + 80 * (i + 0.5) / across.length }));
     }
     return out;
-  });
+  }
 
   /** "4-3-3", from how many stand in each line. */
   protected readonly shape = computed(() => {
@@ -244,7 +392,7 @@ export class AwardBoard {
 
   constructor() {
     // a new list (another league, a season just ended) opens on its newest season again
-    effect(() => { this.awards(); this.picked.set(null); });
+    effect(() => { this.awards(); this.managers(); this.picked.set(null); this.weekAt.set(0); });
   }
 
   protected ring(rating: number | null): string {
@@ -252,6 +400,11 @@ export class AwardBoard {
     const colour = rating >= 7.5 ? '#3DD9C1' : rating >= 7 ? '#F5B83D' : '#8CC4FF';
     const share = Math.max(8, Math.min(100, (rating - 5) / 4 * 100));
     return `conic-gradient(${colour} 0 ${share}%, rgba(255,255,255,.12) ${share}% 100%)`;
+  }
+
+  protected ordinal(n: number) {
+    const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
 
   protected surname(name: string) {
