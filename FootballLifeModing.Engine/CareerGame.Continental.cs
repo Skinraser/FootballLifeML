@@ -334,11 +334,7 @@ public sealed partial class CareerGame
     /// </summary>
     List<string> AssociationOrder(BodyStructure body, string? rankingId, string? region = null)
     {
-        var ranking = body.Rankings.FirstOrDefault(r => r.Id == rankingId && (region == null || r.Region == region))
-                      ?? body.Rankings.FirstOrDefault(r => r.Of == "association" && r.Region == region)
-                      ?? body.Rankings.FirstOrDefault(r => r.Id == rankingId)
-                      ?? body.Rankings.FirstOrDefault(r => r.Of == "association");
-        if (ranking == null) return [];
+        if (AssociationRanking(body, rankingId, region) is not { } ranking) return [];
         var weights = ranking.Columns.Select(c => c.Weight).ToList();
         double Total(RankingRow r) => r.Total ?? r.Values.Select((v, i) => (v ?? 0) * (i < weights.Count ? weights[i] : 1)).Sum();
         var order = ranking.Table.OrderByDescending(Total).Select(r => r.Code).ToList();

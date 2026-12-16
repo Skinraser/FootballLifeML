@@ -13,6 +13,7 @@ import { confirm, firstValue, openCareerDialog } from './dialogs';
 import { NegotiationDialog, TalkData } from './negotiation-dialog';
 import { CARD_STYLES } from './card-styles';
 import { MoreCards, MORE_CARDS, moreChipOf } from './more-cards';
+import { NewsCards, NEWS_CARDS, newsChipOf } from './news-cards';
 
 type Of<K extends MessageCard['card']> = Extract<MessageCard, { card: K }>;
 
@@ -40,7 +41,7 @@ export function chipOf(m: Message): { lead: string; strong: string; tail?: strin
     case 'deals': return { lead: '', strong: `${d.deals.length}`, tail: d.deals.length === 1 ? 'signing' : 'signings' };
     case 'refusals': return { lead: '', strong: `${d.players.length}`, tail: 'turning down new deals' };
     case 'sponsor': return { lead: '', strong: `${d.slots.length} slot${d.slots.length === 1 ? '' : 's'}`, tail: `sign by ${shortDay(d.closes)}` };
-    default: return moreChipOf(d);
+    default: return moreChipOf(d) ?? newsChipOf(d);
   }
 }
 
@@ -58,7 +59,7 @@ const SHAPES: Record<string, [string, string]> = {
  */
 @Component({
   selector: 'fl-message-card',
-  imports: [Crest, MatButtonModule, MoreCards, NgTemplateOutlet],
+  imports: [Crest, MatButtonModule, MoreCards, NewsCards, NgTemplateOutlet],
   template: `
     @let m = message();
     @if (bid(); as b) {
@@ -354,6 +355,7 @@ const SHAPES: Record<string, [string, string]> = {
     }
 
     @if (more()) { <fl-more-cards [message]="m" (answered)="answered.emit()" /> }
+    @if (news()) { <fl-news-cards [message]="m" /> }
 
     @if (history(); as x) {
       <div class="history big">@for (n of x.items; track $index) { <span [class.bad]="!n.good"><i></i>{{ n.text }}</span> }</div>
@@ -444,6 +446,7 @@ export class MessageCardView {
 
   /** The kinds drawn by the second card component (more-cards.ts). */
   protected readonly more = computed(() => MORE_CARDS.includes(this.data()?.card ?? ''));
+  protected readonly news = computed(() => NEWS_CARDS.includes(this.data()?.card ?? ''));
 
   /** The bid or the request as it stands now, so the card offers an answer only while one is still wanted. */
   protected readonly liveOffer = signal<OfferView | null>(null);

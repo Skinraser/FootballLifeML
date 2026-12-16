@@ -93,7 +93,9 @@ public sealed partial class CareerGame
                 kept ? $"You kept your word to {to}" : $"You broke your word to {to}",
                 $"You said you would {p.Detail}. " + (kept ? "You did. " : "You did not. ") + string.Join(" ", reactions),
                 importance: kept ? Importance.Stop : Importance.Alert,
-                data: new { card = "pledge", to = p.Audience, detail = p.Detail, kept, made = p.Made, reactions });
+                data: new { card = "pledge", to = p.Audience, detail = p.Detail, kept, made = p.Made, reactions,
+                            // your words, as the papers printed them the day you said them
+                            quote = PledgeQuote(p.Id) });
         }
     }
 
@@ -104,6 +106,9 @@ public sealed partial class CareerGame
         _conn.Execute("UPDATE career_pledge SET status = @status, judged = @day WHERE id = @id",
             new { id = p.Id, day = Iso(d), status = kept ? PromiseStatus.Kept : PromiseStatus.Broken });
         var effects = JsonSerializer.Deserialize<List<Effect>>(kept ? p.OnKept : p.OnBroken, TalkJson) ?? [];
+        // a promise you stood by when it was quoted back to you counts for more either way (CareerGame.Press)
+        var stakes = _conn.ExecuteScalar<double?>("SELECT stakes FROM career_pledge WHERE id = @id", new { id = p.Id }) ?? 1;
+        if (stakes != 1) effects = effects.Select(e => e with { By = Math.Round(e.By * stakes, 1) }).ToList();
         return (kept, ApplyEffects(c, d, p.ClubId, effects, p.PlayerId));
     }
 
@@ -190,4 +195,10 @@ public sealed partial class CareerGame
         }
         return d > due ? false : null;
     }
+
+    /// <summary>What you said when you made a promise, word for word, for the verdict to quote back.</summary>
+    string? PledgeQuote(long pledge) =>
+        _conn.ExecuteScalar<string?>("""
+            SELECT v.answer_text FROM career_pledge p JOIN career_conversation v ON v.id = p.conversation_id WHERE p.id = @pledge
+            """, new { pledge });
 }

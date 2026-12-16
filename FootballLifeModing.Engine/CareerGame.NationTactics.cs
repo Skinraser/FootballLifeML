@@ -30,6 +30,7 @@ public sealed partial class CareerGame
 
     List<long?> NationSavedLineup()
     {
+        if (TodaysPick(true) is { } pick) return pick.Xi;
         var rows = _conn.Rows<(long Slot, long Player)>($"SELECT slot, player_id FROM career_nation_lineup WHERE slot < {BenchFrom} ORDER BY slot");
         var list = new List<long?>(new long?[11]);
         foreach (var (slot, player) in rows) if (slot is >= 0 and < 11) list[(int)slot] = player;
@@ -65,7 +66,7 @@ public sealed partial class CareerGame
         var c = Require();
         if (c.NationClubId is not { } team) return [];
         var squad = NationalSquadOn(team, c.Date);
-        var slots = NationLineup(squad).Filled.ToDictionary(x => x.Player.Id, x => x.Slot.Name);
+        var slots = OnSheet(() => NationLineup(squad)).Filled.ToDictionary(x => x.Player.Id, x => x.Slot.Name);
         return NationRows(team, squad.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level).ToList(), slots);
     }
 
@@ -96,7 +97,10 @@ public sealed partial class CareerGame
     // ---- tactics ----
 
     /// <summary>The country's side: its shape, XI and instructions; null when you manage no country.</summary>
-    public TacticsView? NationTactics()
+    public TacticsView? NationTactics() => OnSheet(NationTacticsNow);
+
+    /// <summary>The country's side as it plays right now: the sheet, or the pick for the match being looked at.</summary>
+    TacticsView? NationTacticsNow()
     {
         var c = Require();
         if (c.NationClubId is not { } team) return null;
@@ -122,7 +126,10 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Sets the country's shape and XI (player ids by slot; null leaves a slot to the best left).</summary>
-    public TacticsView SetNationTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null)
+    public TacticsView SetNationTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null) =>
+        OnSheet(() => SetNationSheet(formation, players, bench));
+
+    TacticsView SetNationSheet(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench)
     {
         var c = Require();
         var team = YourCountry();

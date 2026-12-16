@@ -91,6 +91,7 @@ public sealed partial class CareerGame
         var club = AtWork(c);
         var p = Player(playerId);
         if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        if (Retiring(playerId)) throw new InvalidOperationException($"{p.Name} has said this season is his last; nobody will buy him");
         if (LoanOf(playerId) is { } loan)
             throw new InvalidOperationException(loan.OwnerClubId == club
                 ? $"{p.Name} is out on loan at {ClubName(loan.ClubId)}; recall him before you sell him"

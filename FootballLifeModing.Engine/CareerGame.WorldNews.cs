@@ -61,6 +61,9 @@ public sealed partial class CareerGame
         }
         var ordered = picked.OrderByDescending(s => s.Weight).ToList();
         var best = ordered.Select(s => s.Text).ToList();
+        // and the paper keeps the day's best for the week's edition (CareerGame.Paper)
+        foreach (var s in ordered.Take(3))
+            NewsItem(d, s.Haul ? "haul" : "result", "world", s.Weight, s.Text.TrimEnd('.'), fixture: s.Fixture, yours: s.Yours);
         Send(d, "news", best.Count == 1 ? "Elsewhere" : "Around the grounds", string.Join("\n", best),
             data: new { card = "results", items = ordered.Select(ResultCard).Where(x => x != null).ToList() });
     }

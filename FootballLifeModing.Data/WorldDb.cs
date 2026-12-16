@@ -935,6 +935,18 @@ public sealed class WorldDb : IDisposable
                                                                   WHERE s.season = career_award.season ORDER BY s.rowid DESC LIMIT 1)
                         """, transaction: tx);
             }
+            // what an answer claimed, so the paper can quote it back when the facts turn, and a promise
+            // stood by in public (docs/news-and-stories.md), likewise without a version
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_conversation'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_conversation') WHERE name = 'claim'", transaction: tx) == 0)
+            {
+                _conn.Execute("ALTER TABLE career_conversation ADD COLUMN claim TEXT", transaction: tx);
+                _conn.Execute("ALTER TABLE career_conversation ADD COLUMN pledge_id INTEGER", transaction: tx);
+                _conn.Execute("ALTER TABLE career_conversation ADD COLUMN quoted TEXT", transaction: tx);
+            }
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_pledge'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('career_pledge') WHERE name = 'stakes'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE career_pledge ADD COLUMN stakes REAL NOT NULL DEFAULT 1", transaction: tx);
             // which rules made a summer's invitations (CareerGame.FriendlyRules), likewise without a
             // version: a set from before is 0, and asked again if it is still waiting on you
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_friendlies'", transaction: tx) > 0

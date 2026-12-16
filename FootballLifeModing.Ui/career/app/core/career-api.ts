@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
-  ClubRecords, SeasonReview,
+  ClubRecords, SeasonReview, Edition, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
   Award, ManagerAward,
@@ -64,7 +64,7 @@ import {
   ScorerRow,
   SquadRow,
   StandingRow,
-  Tactics, TakerChoice, TakerJob,
+  Tactics, TakerChoice, TakerJob, TodayXi,
   TransferRecord,
   TransferCentreQuery,
   TransferCentreView,
@@ -190,6 +190,12 @@ export class CareerApi {
   scoutCompetition = (staffId: number, competitionId: number) =>
     this.post<{ message: string }>(`/scouting/${staffId}/competition/${competitionId}`, {});
   recallScout = (staffId: number) => this.post<{ message: string }>(`/scouting/${staffId}/recall`, {});
+
+  // today's XI: the side and bench for your next match only; the tactics sheet stays as it is
+  todayXi = (fixtureId: number) => this.get<TodayXi>(`/fixtures/${fixtureId}/xi`);
+  setTodayXi = (fixtureId: number, players: (number | null)[], bench: (number | null)[]) =>
+    this.put<TodayXi>(`/fixtures/${fixtureId}/xi`, { players, bench });
+  resetTodayXi = (fixtureId: number) => this.delete<TodayXi>(`/fixtures/${fixtureId}/xi`);
 
   // side 'nation': the country's own shape, XI and instructions
   tactics = (side?: 'club' | 'nation') => this.get<Tactics | null>(`/tactics${side === 'nation' ? '?side=nation' : ''}`);
@@ -404,6 +410,20 @@ export class CareerApi {
   /** A season of yours looked back on, and a club's records since the career began (docs/history.md). */
   seasonReview = (season: number, club?: number) => this.get<SeasonReview>('/season/review', club ? { season, club } : { season });
   clubRecords = (club?: number) => this.get<ClubRecords>('/club/records', club ? { club } : {});
+
+  /** The paper: an edition (the latest with none given), the ticker, the game of the week (docs/news-and-stories.md). */
+  paper = (id?: number) => this.get<Edition>('/paper', id ? { id } : {});
+  ticker = () => this.get<Ticker | null>('/paper/ticker');
+  gameOfWeek = () => this.get<GameOfWeek>('/paper/game-of-week');
+  /** The manager's diary: a month (the latest with none given), and every month kept. */
+  diary = (month?: string) => this.get<DiaryView>('/diary', month ? { month } : {});
+  diaryMonths = () => this.get<DiaryMonth[]>('/diary/months');
+  /** The Ballon d'Or, Keeper and Manager of the year for a season (the latest with none given). */
+  worldAwards = (season?: number) => this.get<WorldAwards | null>('/awards/world', season ? { season } : {});
+  /** What the papers say of a man: his saga, or the rumours of the last two months. */
+  inThePapers = (player: number) => this.get<PapersView | null>(`/players/${player}/papers`);
+  /** The question the press put to you after a match. */
+  matchPress = (fixture: number) => this.get<ConversationView | null>(`/matches/${fixture}/press`);
 
   /** The clubs keeping an eye on you, and letting one know you would be interested. */
   watching = () => this.get<WatchingClub[]>('/manager/watching');

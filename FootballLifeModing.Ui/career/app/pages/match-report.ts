@@ -3,7 +3,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { MatchEvent, MatchView, PlayerLine } from '../core/models';
+import { ConversationView, MatchEvent, MatchView, PlayerLine } from '../core/models';
+import { Conversation } from '../shared/conversation';
 import { CareerPage } from '../shared/career-page';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TeamLink } from '../shared/team-link';
@@ -30,7 +31,7 @@ function ordinal(n: number) {
 
 @Component({
   selector: 'fl-match-report',
-  imports: [MatButtonModule, Crest, TeamLink],
+  imports: [MatButtonModule, Crest, TeamLink, Conversation],
   template: `
     @if (match(); as m) {
       <div class="report">
@@ -71,6 +72,15 @@ function ordinal(n: number) {
                 <span class="note" [class.bad]="!n.good" [class.news]="n.news"><i></i><b>{{ noteKind(n.kind) }}</b>{{ n.text }}</span>
               }
             </div>
+          </section>
+        }
+
+        <!-- the press, if the match gave them something to ask (docs/news-and-stories.md) -->
+        @if (press(); as p) {
+          <section class="panel press">
+            <div class="head-row"><span class="k">After the match · the press</span>
+              <span class="muted">{{ p.choices.length ? 'No comment is always an answer' : '' }}</span></div>
+            <fl-conversation [view]="p" (answered)="press.set($event)" />
           </section>
         }
 
@@ -190,6 +200,7 @@ function ordinal(n: number) {
     .result.L { background: rgba(255, 107, 122, .15); color: #FF8C97; }
     .board .back { position: absolute; right: 18px; top: 16px; }
 
+    .press { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px 18px; }
     .meant { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px 18px; border-color: var(--accent-line); }
     .notes { display: flex; flex-wrap: wrap; gap: 8px; }
     .note { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 13px;
@@ -275,6 +286,8 @@ export class MatchReportPage extends CareerPage {
   readonly fixture = input<string | undefined>();
 
   protected readonly match = signal<MatchView | null>(null);
+  /** The question the press put to you after this match, if it gave them one. */
+  protected readonly press = signal<ConversationView | null>(null);
   protected readonly side = signal<'home' | 'away'>('home');
 
   protected override async load() {
@@ -282,6 +295,7 @@ export class MatchReportPage extends CareerPage {
     if (!id) return;
     const view = await this.api.match(id);
     this.match.set(view);
+    void this.api.matchPress(id).then(p => this.press.set(p)).catch(() => this.press.set(null));
     // the screen opens on your own side, which is the one you came to read about
     const mine = this.state.info()?.clubId ?? null;
     this.side.set(mine !== null && view.fixture.awayId === mine ? 'away' : 'home');

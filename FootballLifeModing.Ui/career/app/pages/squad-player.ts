@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { money, reason, status } from '../core/format';
-import { DressingRoomPlayer, PlayerCard, PromiseView, SquadRow } from '../core/models';
+import { DressingRoomPlayer, PapersView, PlayerCard, PromiseView, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { PlayerActions } from '../shared/player-actions';
 import {
@@ -151,6 +151,14 @@ interface Act { key: string; label: string; sub: string; danger?: boolean }
               @for (pr of promises(); track pr.id) {
                 <p class="promise" [class.broken]="pr.status === 'broken'">You promised: {{ pr.detail }} · by {{ monthYear(pr.due) }} · {{ pr.status }}</p>
               }
+              <!-- what the papers say of him: his saga, or the talk of the last two months (docs/news-and-stories.md) -->
+              @if (papers(); as pp) {
+                <h3 class="room-h">In the papers @if (pp.saga) { <i class="saga" [class.hot]="pp.saga === 'hot'">{{ pp.saga === 'hot' ? 'Hot' : pp.saga === 'over' ? 'Over' : 'A saga' }}</i> }</h3>
+                <div class="lines">
+                  @for (st of pp.steps.slice(-4); track $index) { <div><span>{{ monthDay(st.date) }} · {{ st.source }}</span><b>{{ st.text }}</b></div> }
+                </div>
+                @if (pp.ending) { <p class="muted">{{ pp.ending }}</p> }
+              }
             </section>
 
             <!-- ------------------------------------------------- what you can do -->
@@ -170,6 +178,8 @@ interface Act { key: string; label: string; sub: string; danger?: boolean }
     }
   `,
   styles: `
+    .saga { font: 700 10px var(--body-font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+      background: var(--info-soft); color: #8cc4ff; margin-left: 8px; } .saga.hot { background: var(--danger-soft); color: var(--pink); }
     :host { display: block; height: 100%; min-height: 0; }
     .sp { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
     .muted { color: var(--faint); font-size: 12.5px; }
@@ -279,6 +289,7 @@ export class SquadPlayerPage extends CareerPage {
 
   protected readonly id = signal(Number(this.route.snapshot.paramMap.get('id')));
   protected readonly card = signal<PlayerCard | null>(null);
+  protected readonly papers = signal<PapersView | null>(null);
   protected readonly rows = signal<SquadRow[]>([]);
   protected readonly listedAt = signal<number | null>(null);
   private readonly room = signal<DressingRoomPlayer[]>([]);
@@ -441,7 +452,12 @@ export class SquadPlayerPage extends CareerPage {
     ]);
     if (id !== this.id()) return;
     this.card.set(card);
+    void this.api.inThePapers(id).then(x => { if (id === this.id()) this.papers.set(x); }).catch(() => this.papers.set(null));
     this.listedAt.set(selling?.listed.find(l => l.playerId === id)?.asking ?? null);
     if (!(document.activeElement as HTMLElement | null)?.closest('fl-squad-player .act')) this.focusAct();
+  }
+
+  protected monthDay(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   }
 }

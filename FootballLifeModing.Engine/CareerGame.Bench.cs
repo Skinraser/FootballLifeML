@@ -16,7 +16,7 @@ public sealed partial class CareerGame
     /// <summary>The first of the bench's places in the lineup tables; the XI's are 0–10.</summary>
     const int BenchFrom = 100;
 
-    List<long> SavedBench(bool nation) => _conn.Query<long>(
+    List<long> SavedBench(bool nation) => TodaysPick(nation)?.Bench ?? _conn.Query<long>(
         $"SELECT player_id FROM {(nation ? "career_nation_lineup" : "career_lineup")} WHERE slot >= {BenchFrom} ORDER BY slot").ToList();
 
     /// <summary>

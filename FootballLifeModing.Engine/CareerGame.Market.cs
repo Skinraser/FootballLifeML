@@ -40,6 +40,10 @@ public sealed partial class CareerGame
         Moved(playerId, from, to, fee, wage, years, status, releaseClause, d, c);
         if (favourite != null) FansAfterDeparture(favourite, fee, free: false, d, to);
         if (arriving != null) FansOnSigning(arriving, d);
+        // and what the paper makes of it: a record fee, one of yours sold, a homecoming (CareerGame.Paper)
+        TransferNews(playerId, from, to, fee, d);
+        // and a saga of yours that this ends (CareerGame.Rumours)
+        SagaMoved(playerId, from, to, d);
     }
 
     void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c)

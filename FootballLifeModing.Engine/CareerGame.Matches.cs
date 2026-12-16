@@ -139,6 +139,7 @@ public sealed partial class CareerGame
 
     List<long?> SavedLineup()
     {
+        if (TodaysPick(false) is { } pick) return pick.Xi;
         var rows = _conn.Rows<(long Slot, long Player)>($"SELECT slot, player_id FROM career_lineup WHERE slot < {BenchFrom} ORDER BY slot");
         var list = new List<long?>(new long?[11]);
         foreach (var (slot, player) in rows) if (slot is >= 0 and < 11) list[(int)slot] = player;
@@ -529,6 +530,10 @@ public sealed partial class CareerGame
         FansOnThePlayers(c, fixtureId, home == c.ClubId && !NeutralGround(fixtureId), mine.Select(p => p.PlayerId).ToList());
         // and what it meant beyond the score: a run, a debut, a record (docs/history.md)
         var notes = HistoryAfter(c, fixtureId);
+        // and if it gave the press something to ask, they ask it tonight (CareerGame.Press)
+        AfterMatchQuestion(c, fixtureId, home, away, yours, theirs, notes);
+        // and a veteran's last home match before he stops (CareerGame.Stories)
+        if (home == c.ClubId) SendOffs(c, fixtureId);
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         var everyone = squads.Values.SelectMany(s => s).GroupBy(p => p.Id).ToDictionary(g => g.Key, g => g.First());

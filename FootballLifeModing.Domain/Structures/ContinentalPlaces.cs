@@ -82,7 +82,7 @@ public static class BodyPlaces
 
     /// <summary>The association ranking an access row is read against: the competition's, else the row's region's, else the body's one.</summary>
     public static RankingDef? RankingOf(BodyStructure body, string? rankingId, string? region) =>
-        body.Rankings.FirstOrDefault(r => r.Id == rankingId && (region == null || r.Region == region))
+        body.Rankings.FirstOrDefault(r => r.Id == rankingId && r.Of == "association" && (region == null || r.Region == region))
         ?? body.Rankings.FirstOrDefault(r => r.Of == "association" && r.Region == region)
         ?? body.Rankings.FirstOrDefault(r => r.Id == rankingId && r.Of == "association")
         ?? body.Rankings.FirstOrDefault(r => r.Of == "association");

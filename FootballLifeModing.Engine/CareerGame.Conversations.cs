@@ -33,7 +33,8 @@ public sealed partial class CareerGame
     public sealed record ConversationView(long Id, string Date, string Who, string From, string Topic, string Question,
                                           string? About, long? AboutPlayerId, IReadOnlyList<ConversationChoiceView> Choices,
                                           string? Said, string? Printed, IReadOnlyList<string> Reactions, string? Pledge,
-                                          bool Lapsed, string? Assistant);
+                                          bool Lapsed, string? Assistant, string? Quote = null, string? QuoteMade = null,
+                                          long? FixtureId = null);
 
     /// <param name="Read">What your assistant thinks will come of it, in words.</param>
     public sealed record ConversationChoiceView(string Key, string Text, string Read);
@@ -107,7 +108,8 @@ public sealed partial class CareerGame
 
     /// <summary>Puts a question to you, and tells you so in the inbox.</summary>
     long Ask(Row c, DateOnly d, long club, string who, string topic, string question,
-             long? player = null, long? aboutClub = null, long? fixture = null, Dictionary<string, long>? facts = null)
+             long? player = null, long? aboutClub = null, long? fixture = null, Dictionary<string, long>? facts = null,
+             string? importance = null)
     {
         var id = _conn.ExecuteScalar<long>("""
             INSERT INTO career_conversation (date, who, topic, club_id, about_player_id, about_club_id, fixture_id, question, facts)
@@ -126,7 +128,7 @@ public sealed partial class CareerGame
             player is { } p && who == Speaker.Player ? "player" : null, who == Speaker.Player ? player : null,
             // the board and the press stop the calendar, as a reporter always did; a player's word
             // waits in the inbox, or a squad would stop it every week
-            who == Speaker.Player ? Importance.Normal : Importance.Stop, data: TalkCard(id));
+            importance ?? (who == Speaker.Player ? Importance.Normal : Importance.Stop), data: TalkCard(id));
         return id;
     }
 
@@ -200,10 +202,13 @@ public sealed partial class CareerGame
             ? ChoicesFor(c, club, r).Select(ch => new ConversationChoiceView(ch.Key, ch.Text, Read(c, club, r, ch, staff!.Assistant))).ToList()
             : [];
         var about = r.AboutPlayerId is { } p ? PlayerName(p) : r.AboutClubId is { } cl ? ClubName(cl) : null;
+        var quoted = r.Topic == PressTopics.StandBy ? QuotedIn(r.Id) : (null, null);
         return new ConversationView(r.Id, r.Date, r.Who, FromOf(r.Who, r.AboutPlayerId), r.Topic, r.Question, about, r.AboutPlayerId,
             choices, r.AnswerText, r.Printed,
             r.Reactions == null ? [] : JsonSerializer.Deserialize<List<string>>(r.Reactions, TalkJson) ?? [],
-            r.Pledge, r.Lapsed != 0, open ? AssistantName(club) : null);
+            r.Pledge, r.Lapsed != 0, open ? AssistantName(club) : null,
+            // a stand-by question carries the line of yours it quotes (CareerGame.Press)
+            quoted.Quote, quoted.Said, r.FixtureId);
     }
 
     string AssistantName(long club) =>

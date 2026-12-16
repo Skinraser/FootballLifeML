@@ -193,8 +193,18 @@ public sealed partial class CareerGame
         if (Math.Abs(after - was) >= 0.05) SetConfidence(club, after, d, "signing", $"Signed {a.Name}");
         Send(d, "news", after > was ? $"The supporters like the look of {a.Name}"
                         : after < was ? $"The supporters are not sure about {a.Name}" : $"The supporters are split on {a.Name}",
-            read, linkKind: "player", linkId: a.PlayerId);
+            read, linkKind: "player", linkId: a.PlayerId,
+            // the signing as a card: the man, what was paid, and the crowd's read in words (docs/fans.md)
+            data: new
+            {
+                card = "signing", player = CardPlayerOf(a.PlayerId, d), from = a.From is { } seller ? CardClubOf(seller) : null,
+                fee = SigningFee(a.PlayerId, club, d), mood = after > was ? "Pleased" : after < was ? "Doubtful" : "Split", read,
+            });
     }
+
+    long SigningFee(long player, long club, DateOnly d) =>
+        _conn.ExecuteScalar<long?>("SELECT fee FROM transfer WHERE player_id = @player AND to_club_id = @club AND date = @day ORDER BY id DESC LIMIT 1",
+            new { player, club, day = Iso(d) }) ?? 0;
 
     // ---- the ones they turn on ----
 

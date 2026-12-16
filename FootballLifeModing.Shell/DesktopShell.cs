@@ -82,7 +82,7 @@ public static class DesktopShell
         var window = new PhotinoWindow()
             .SetTitle(o.Title)
             .SetUseOsDefaultSize(false)
-            .SetSize(1440, 900)
+            .SetSize(OpenWidth, OpenHeight)
             .Center()
 #if DEBUG
             .SetDevToolsEnabled(true)
@@ -105,10 +105,60 @@ public static class DesktopShell
         // The pad polls on a timer from the first 100 ms, and Photino only has a native window once WaitForClose starts its
         // message loop: an Invoke before that is an access violation. So the pad is ignored until the window says it exists.
         shownWindow = window;
-        window.RegisterWindowCreatedHandler((_, _) => created = true);
+        window.RegisterWindowCreatedHandler((_, _) =>
+        {
+            FitToScreen(window);
+            created = true;
+        });
         using (new GamepadService(pad, action => { if (created) window.Invoke(action); }))
             window.WaitForClose();
         api.StopAsync().GetAwaiter().GetResult();
+    }
+
+    /// <summary>
+    /// The size the window opens at, in the UI's own pixels: what the screens are laid out for.
+    /// </summary>
+    const int OpenWidth = 1440, OpenHeight = 900;
+
+    /// <summary>
+    /// Fits the window to the screen it opened on. A fixed size ran off a smaller screen (a laptop
+    /// at 1366×768, or a Mac whose 900-point screen loses the menu bar and the dock), and on
+    /// Windows a scaled display got a window too small for the UI, because Windows sizes are
+    /// device pixels. So the size is worked out against the screen's work area, at its scale, and
+    /// a screen that can't hold it gets the window maximised instead.
+    /// </summary>
+    static void FitToScreen(PhotinoWindow window)
+    {
+        try
+        {
+            var monitors = window.Monitors;
+            if (monitors.Count == 0) return;
+            var at = window.Location;
+            var size = window.Size;
+            var centre = new System.Drawing.Point(at.X + size.Width / 2, at.Y + size.Height / 2);
+            var screen = monitors.FirstOrDefault(m => m.MonitorArea.Contains(centre), monitors[0]);
+            var work = screen.WorkArea;
+            if (work.Width <= 0 || work.Height <= 0) return;
+
+            // macOS and Linux size windows in points already; Windows in device pixels
+            var scale = OperatingSystem.IsWindows() && screen.Scale > 0 ? screen.Scale : 1.0;
+            var width = (int)Math.Round(OpenWidth * scale);
+            var height = (int)Math.Round(OpenHeight * scale);
+
+            // room for the window's own frame and a little ground round it
+            if (width > work.Width * 0.95 || height > work.Height * 0.95)
+            {
+                window.Maximized = true;
+                return;
+            }
+            window.Size = new System.Drawing.Size(width, height);
+            window.Centered = true;
+        }
+        catch (Exception e)
+        {
+            // a window at the old size is better than no window
+            Console.Error.WriteLine($"Could not fit the window to the screen: {e.Message}");
+        }
     }
 
     /// <summary>The argument a restart passes: the process to wait for, which still has the port and the database.</summary>

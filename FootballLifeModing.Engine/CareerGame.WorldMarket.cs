@@ -448,6 +448,9 @@ public sealed partial class CareerGame
     {
         // a man's reach is his own, not the buyer's: the same number whoever is asking, so it is
         // worked out once for the day rather than again for every club that looks at him
+        // a man who has said this season is his last is nobody's to sign (CareerGame.Stories)
+        var retiring = _conn.Rows<long>("SELECT player_id FROM career_retiring").ToHashSet();
+        if (retiring.Count > 0) pool = pool.Where(p => !retiring.Contains(p.Id)).ToList();
         var reach = new Dictionary<long, double>(pool.Count);
         foreach (var p in pool)
             reach[p.Id] = p.Level + Economy.Upside(p.Level, p.Age, PotentialOf(p.Id, p.Level, p.Age, Nullable(at.GetValueOrDefault(p.Id))));

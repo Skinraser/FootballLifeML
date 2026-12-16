@@ -110,8 +110,10 @@ public sealed partial class CareerGame
     }
 
     /// <summary>The ranking of associations an entry rule means, by its id, or the body's only one.</summary>
+    /// <remarks>Only a ranking of associations: the one a competition names may be of clubs (the Club
+    /// World Cup's), which has a row a club and so several for one country, and is no order of countries.</remarks>
     internal static RankingDef? AssociationRanking(BodyStructure body, string? rankingId, string? region = null) =>
-        body.Rankings.FirstOrDefault(r => r.Id == rankingId && (region == null || r.Region == region))
+        body.Rankings.FirstOrDefault(r => r.Id == rankingId && r.Of == "association" && (region == null || r.Region == region))
         ?? body.Rankings.FirstOrDefault(r => r.Of == "association" && r.Region == region)
         ?? body.Rankings.FirstOrDefault(r => r.Id == rankingId && r.Of == "association")
         ?? body.Rankings.FirstOrDefault(r => r.Of == "association");

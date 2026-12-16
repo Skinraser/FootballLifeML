@@ -204,7 +204,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         ForgetManagers();
         ForgetYourSeasonMarks();
         using var tx = _conn.BeginTransaction();
-        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
+        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
@@ -752,6 +752,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // the board, one of your players — whoever the week gave something to ask
                 // (docs/conversations.md)
                 JudgePledges(d);
+                // and a promise of yours the facts have turned against is put back to you, before
+                // the week's other questions (docs/news-and-stories.md)
+                StandByQuestions(d);
                 ConversationsFor(d);
                 // and what the board insists on, the money it held back until you sold, and once half
                 // the league is played its second look at the league ask (docs/board.md)
@@ -771,7 +774,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                     // and the rest of the world does its week's business too (CareerGame.WorldMarket)
                     WorldMarket(d);
                 }
+                // the paper: the week's rumours and storylines, the game of the week, and the
+                // edition made of all of it (docs/news-and-stories.md)
+                if (!_beforeYouArrived) PaperWeek(d);
             }
+            if (d.DayOfWeek == DayOfWeek.Thursday && !_beforeYouArrived) MidweekEdition(d);
             if (d.Day == 1)
             {
                 // a month without the club's own young players on the pitch, where the board said not to
@@ -782,7 +789,13 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 PayMonthly();
                 if (MyClub(c) is { } at) MonthlyReport(d, at);
                 PlayerOfTheMonth(d);
+                // the month just gone, in the manager's diary (CareerGame.Diary)
+                if (!_beforeYouArrived) WriteDiary(d);
             }
+            // the spring day the veterans say the season is their last (CareerGame.Stories)
+            if (d is { Month: 4, Day: 1 }) AnnounceRetirements(d);
+            // the world's awards of the year (CareerGame.BallonDor)
+            BallonDorDay(d);
             if (d is { Month: 1, Day: 1 })
             {
                 NewYear(d);

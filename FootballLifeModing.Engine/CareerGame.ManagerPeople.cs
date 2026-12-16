@@ -215,6 +215,7 @@ public sealed partial class CareerGame
             """, new { id = m.Id, status = how == "retired" ? "retired" : "free", day = Iso(day) }, tx);
         tx.Commit();
         if (how is "sacked" or "retired") ManagerNews(m, club, day, how, why);
+        if (how == "sacked") SackingNews(club, m.Name, day);
     }
 
     // ---- taking a job ----

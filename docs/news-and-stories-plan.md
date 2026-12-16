@@ -365,23 +365,29 @@ your squad, and his morale isn't modelled at his new club beyond what it already
 
 ---
 
-## Screens that need mockups (not drawn)
+## Mockups (drawn 2026-12-16)
 
-All of these are on the "Squad and Tactics on a pad" canvas, numbered after the last artboard, built
-from `career.scss` / `app.scss`:
+On the "Squad and Tactics on a pad" canvas (https://claude.ai/artifact/GZYdZ7xLpB6H7hjNpQPxoT), built
+from `career.scss` / `app.scss` and the real templates. The boards drawn before these (34–72) are all
+built and were taken off the canvas the same day; they are in its version history.
 
-1. **The paper: front page.** A popup with the lead, game of the week, rumours, storylines, "What he
-   said", the week's awards, and one focus at a time.
-2. **The paper: archive.** The same popup, with LB / RB through editions.
-3. **Breaking news** in the alerts dialog: the chip and the one-line layout.
-4. **Ticker** on Home's "Your desk today".
-5. **Post-match question** in the match report popup.
-6. **Saga card** in the inbox: one thread, updated in place.
-7. **Season review: "The season's stories"** block, plus season-end stories.
-8. **Diary popup**, and the Diary list on the manager profile.
-9. **Awards** (drawn 2026-12-16, artboards 69–72): the Awards tab for your league with the Team of the Week, the same tab for a league abroad, the month's message in the Inbox, and Manager of the Season at the season's end. There is no league picker: the Awards tab under World → a country already is one.
-10. **Ballon d'Or popup**: the podium and the shortlist.
-11. **Signing card** with the supporters' reaction.
+| # | Screen | Where it sits |
+|---|---|---|
+| 73 | The paper: Monday edition | popup from its Media card, the ticker, the season review |
+| 74 | The paper: an older edition | the same popup, LB / RB; a midweek edition |
+| 75 | Breaking news | the alerts popup, with a Breaking chip |
+| 76 | The paper on your desk | one line on Home's "Your desk today" |
+| 77 | A question after the match | a panel under "What it meant" on the match report; also the send-off note |
+| 78 | Do you stand by it? | Club → Supporters → Who wants a word |
+| 79 | A saga | one inbox card, changed in place |
+| 80 | The season's stories | two blocks in the season review's right column |
+| 81 | The diary | popup from its card on the 1st, LB / RB through months |
+| 82 | A season, month by month | Career → Manager → Your record, the season in focus |
+| 83 | The Ballon d'Or | popup: podium, shortlist, Keeper and Manager of the year |
+| 84 | A signing and the crowd | the signing's inbox card |
+| 85 | The game of the week | a tag in Fixtures (and the Calendar), with why it was picked |
+
+The awards boards (69–72) are built: [awards.md](awards.md).
 
 ## Decided (2026-12-16)
 
@@ -417,7 +423,7 @@ Each step is small and useful by itself. Later steps only add to what earlier on
    Manager of the Year).
 3. **The paper, first cut**: `career_edition`, the Monday collector, the popup with archive, the
    ticker, and breaking news. At first it is fed only by what already exists: world news, history
-   news, awards, transfers, manager moves, titles and relegation. Mockups 1–4 first.
+   news, awards, transfers, manager moves, titles and relegation. Mockups 73–76.
 4. **Game of the week and the missing world stories** (items 1 and 3): titles won, record fees, a big
    sacking, follow-ups.
 5. **Press, quotes back and post-match** (items 5 and 6): the `claim` column, the "stand by it" topic,

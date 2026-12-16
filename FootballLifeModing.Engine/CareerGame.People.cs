@@ -151,6 +151,7 @@ public sealed partial class CareerGame
         AtWork(c);
         var p = Player(playerId);
         if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        if (Retiring(playerId)) throw new InvalidOperationException($"{p.Name} has said this season is his last");
         var terms = p.Terms!;
         if (years < 1 || years > terms.MaxYears)
             throw new ArgumentException(

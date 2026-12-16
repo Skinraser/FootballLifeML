@@ -33,7 +33,9 @@ public sealed partial class CareerGame
                                           string? Move, bool Finished, IReadOnlyList<ReviewCompetition> Competitions,
                                           IReadOnlyList<ReviewPlayer> Players, IReadOnlyList<ReviewDebut> Debuts,
                                           IReadOnlyList<string> Runs, ReviewMatch? BestWin, ReviewMatch? WorstDefeat,
-                                          int? AverageCrowd, int? HighestCrowd, IReadOnlyList<ClubRecordView> Records);
+                                          int? AverageCrowd, int? HighestCrowd, IReadOnlyList<ClubRecordView> Records,
+                                          IReadOnlyList<StoryView>? Stories = null, IReadOnlyList<StoryView>? SeasonEnd = null,
+                                          ManagerAwardView? ManagerOfTheSeason = null);
 
     /// <summary>The first and last day of a season of a league: July to June, or the calendar year where its country plays one.</summary>
     (DateOnly From, DateOnly To) SeasonSpan(long competitionId, int season) =>
@@ -147,9 +149,14 @@ public sealed partial class CareerGame
 
         var w = inLeague.Count(r => r.For > r.Against);
         var d = inLeague.Count(r => r.For == r.Against);
+        var stories = SeasonStories(season).Where(x => x.Yours || x.Kind is StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Race).ToList();
         return new SeasonReviewView(season, label, id, ClubName(id), row.League, (int)row.Position, teams, (int)row.Points,
             w, d, inLeague.Count - w - d, inLeague.Sum(r => r.For), inLeague.Sum(r => r.Against), row.Summary, move,
             row.Summary != null, competitions, players, debuts, runs, bestWin, worst,
-            crowds.Count > 0 ? (int)crowds.Average() : null, crowds.Count > 0 ? (int)crowds.Max() : null, records);
+            crowds.Count > 0 ? (int)crowds.Average() : null, crowds.Count > 0 ? (int)crowds.Max() : null, records,
+            // the season's stories, and the ones it ended on (CareerGame.Stories)
+            stories.Where(x => x.Kind is not (StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Retiring)).Take(6).ToList(),
+            stories.Where(x => x.Kind is StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Retiring).Take(6).ToList(),
+            ManagerAwards(row.Competition).FirstOrDefault(m => m.Year == season && m.Place == 1));
     }
 }

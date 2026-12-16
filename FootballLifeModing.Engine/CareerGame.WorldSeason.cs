@@ -842,6 +842,9 @@ public sealed partial class CareerGame
             // the league's manager of the season, from the table just written, before your own
             // season's awards are told (CareerGame.LeagueAwards)
             JudgeSeasonManagers(competition, season);
+            // the paper: champions and the clubs going down, and the stories the season ended on
+            TablesSettledNews(competition, season, ended);
+            SeasonEndStories(competition, season, ended);
             // your own league ending is the end of your season: where you finished, what the
             // board makes of it, and the season's awards, on the day it actually happened
             if (Current is { } career && competition == career.CompetitionId && MySeasons(career).Contains(season))

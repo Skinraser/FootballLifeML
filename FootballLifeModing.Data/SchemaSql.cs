@@ -199,6 +199,11 @@ static class SchemaSql
             """;
         yield return "CREATE INDEX IF NOT EXISTS fixture_goal_fixture ON fixture_goal (fixture_id)";
         yield return "CREATE TABLE IF NOT EXISTS career_lineup (slot INTEGER PRIMARY KEY, player_id INTEGER NOT NULL)";
+        // the XI and bench picked for one match only (CareerGame.TodayXi): the places as in career_lineup, for the club (nation 0) or the country
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_match_lineup (nation INTEGER NOT NULL, slot INTEGER NOT NULL, player_id INTEGER NOT NULL,
+                                                            fixture_id INTEGER NOT NULL, PRIMARY KEY (nation, slot))
+            """;
         yield return """
             CREATE TABLE IF NOT EXISTS message (id INTEGER PRIMARY KEY, date TEXT NOT NULL, kind TEXT NOT NULL, subject TEXT NOT NULL,
                                                 body TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0, link_kind TEXT, link_id INTEGER,
@@ -862,7 +867,8 @@ static class SchemaSql
                                                             question TEXT NOT NULL, facts TEXT,
                                                             -- null until you answer; lapsed when they stop waiting
                                                             answer TEXT, answered TEXT, answer_text TEXT, printed TEXT,
-                                                            reactions TEXT, pledge TEXT, lapsed INTEGER NOT NULL DEFAULT 0)
+                                                            reactions TEXT, pledge TEXT, lapsed INTEGER NOT NULL DEFAULT 0,
+                                                            claim TEXT, pledge_id INTEGER, quoted TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_conversation_topic ON career_conversation (topic, date)";
         // and what you said that has to come true, with the day it falls due and what keeping or
@@ -877,7 +883,8 @@ static class SchemaSql
                                                       made TEXT NOT NULL, due TEXT NOT NULL,
                                                       -- 'open', 'kept', 'broken', or 'void' once you have left the club
                                                       status TEXT NOT NULL, judged TEXT, detail TEXT NOT NULL,
-                                                      on_kept TEXT NOT NULL, on_broken TEXT NOT NULL)
+                                                      on_kept TEXT NOT NULL, on_broken TEXT NOT NULL,
+                                                      stakes REAL NOT NULL DEFAULT 1)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_pledge_open ON career_pledge (status)";
 
@@ -1147,6 +1154,64 @@ static class SchemaSql
                                                    club_id INTEGER NOT NULL, n INTEGER NOT NULL, kind TEXT NOT NULL,
                                                    text TEXT NOT NULL, good INTEGER NOT NULL, news INTEGER NOT NULL DEFAULT 0,
                                                    player_id INTEGER, PRIMARY KEY (fixture_id, club_id, n))
+            """;
+        // news and stories (docs/news-and-stories.md). A story the paper can print, written the day
+        // it happened and already worded, because the facts it came from move on
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_news_item (id INTEGER PRIMARY KEY, date TEXT NOT NULL, kind TEXT NOT NULL,
+                                                         section TEXT NOT NULL, weight INTEGER NOT NULL, headline TEXT NOT NULL,
+                                                         text TEXT, club_id INTEGER, other_club_id INTEGER, player_id INTEGER,
+                                                         fixture_id INTEGER, yours INTEGER NOT NULL DEFAULT 0,
+                                                         breaking INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_news_item_date ON career_news_item (date)";
+        // the paper: one a week, a midweek one when a cup night gave it something; kept across jobs
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_edition (id INTEGER PRIMARY KEY, date TEXT NOT NULL, club_id INTEGER,
+                                                       kind TEXT NOT NULL, covers TEXT NOT NULL, lead TEXT NOT NULL, items TEXT NOT NULL)
+            """;
+        // the week's biggest match in your country, picked on its Monday from what is at stake
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_game_week (week TEXT PRIMARY KEY, fixture_id INTEGER NOT NULL, weight INTEGER NOT NULL,
+                                                         stakes TEXT NOT NULL, beat TEXT, yours INTEGER NOT NULL DEFAULT 0)
+            """;
+        // a thread the paper retells while it lasts, and the season review keeps when it ends
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_story (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, season INTEGER NOT NULL,
+                                                     competition_id INTEGER, club_id INTEGER, player_id INTEGER, other_club_id INTEGER,
+                                                     fixture_id INTEGER, opened TEXT NOT NULL, closed TEXT, headline TEXT NOT NULL,
+                                                     text TEXT, ending TEXT, good INTEGER NOT NULL DEFAULT 1,
+                                                     yours INTEGER NOT NULL DEFAULT 0, last_told TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_story_open ON career_story (closed, kind)";
+        // a rumour printed, so it is not printed twice and a saga can count them
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_rumour (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
+                                                      from_club_id INTEGER, to_club_id INTEGER NOT NULL, source TEXT NOT NULL,
+                                                      yours INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_rumour_player ON career_rumour (player_id, date)";
+        // one of your men the papers will not leave alone: one inbox card, changed in place
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_saga (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, opened TEXT NOT NULL,
+                                                    state TEXT NOT NULL, closed TEXT, ending TEXT, message_id INTEGER)
+            """;
+        // the manager's diary, written on the 1st from what the month held
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_diary (month TEXT NOT NULL, club_id INTEGER NOT NULL, data TEXT NOT NULL,
+                                                     PRIMARY KEY (month, club_id))
+            """;
+        // a man who has said in the spring that the season is his last
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_retiring (player_id INTEGER PRIMARY KEY, club_id INTEGER, announced TEXT NOT NULL,
+                                                        season INTEGER NOT NULL, send_off INTEGER NOT NULL DEFAULT 0)
+            """;
+        // the world's awards of the year: the Ballon d'Or, the keeper, the manager, with their shortlists
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_world_award (season INTEGER NOT NULL, award TEXT NOT NULL, place INTEGER NOT NULL,
+                                                           player_id INTEGER, manager_id INTEGER, name TEXT NOT NULL, club_id INTEGER,
+                                                           score REAL NOT NULL, why TEXT, parts TEXT, yours INTEGER NOT NULL DEFAULT 0,
+                                                           named TEXT NOT NULL, PRIMARY KEY (season, award, place))
             """;
     }
 

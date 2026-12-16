@@ -21,6 +21,22 @@ public sealed class LiveRankingWeightsTests
         return RankingTable.Ranked(CareerGame.LiveDef(def, def.Columns.Select(c => c.Label).ToList(), rows));
     }
 
+    /// <summary>
+    /// The Club World Cup names FIFA's club ranking, a row a club: read as an order of countries it
+    /// had Saudi Arabia twice, and the 2033 draw stopped the career on 13 June.
+    /// </summary>
+    [Fact]
+    public void A_club_ranking_named_by_a_competition_is_no_order_of_countries()
+    {
+        var fifa = new BodyStore(StructureTests.RepoFile("data", "structures", "confederations")).LoadAll()
+            .Select(f => f.Structure).Single(b => b.Id == "fifa");
+        Assert.Contains(fifa.Rankings, r => r.Id == "cwc-clubs" && r.Of == "club");
+        Assert.Null(CareerGame.AssociationRanking(fifa, "cwc-clubs"));
+        Assert.Null(BodyPlaces.RankingOf(fifa, "cwc-clubs", null));
+        // an association ranking named by id is still found
+        Assert.Equal("afc-west", CareerGame.AssociationRanking(Afc(), "afc-west", "west")?.Id);
+    }
+
     [Fact]
     public void The_AFC_ranking_is_its_own_weighted_total()
     {

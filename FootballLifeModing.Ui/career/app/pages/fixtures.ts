@@ -7,7 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day, outcome, score } from '../core/format';
-import { ExportReport, Fixture, GameLinkStatus, MatchStats, MatchView, PlayerLine } from '../core/models';
+import { ExportReport, Fixture, GameLinkStatus, GameOfWeek, MatchStats, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { TeamTalk } from '../shared/team-talk';
 import { TeamLink } from '../shared/team-link';
@@ -51,7 +51,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
                 <span class="comp"><i [style.background]="compColour(f)"></i>{{ f.competition ?? state.info()?.competition }}</span>
                 <span class="ha">{{ f.homeId === state.teamId() ? 'HOME' : 'AWAY' }}</span>
                 <fl-crest kind="clubs" [id]="oppId(f)" [flTeam]="oppId(f)" [name]="oppName(f)" style="--crest-size: 24px" />
-                <span class="opp">{{ oppName(f) }}</span>
+                <span class="opp">{{ oppName(f) }}@if (gotwIds().has(f.id)) { <i class="gotw">Game of the week</i> }</span>
                 <span class="n sc" [class.none]="f.homeGoals === null">{{ f.homeGoals === null ? '—' : score(f) }}</span>
                 @if (resultOf(f) === 'NEXT') { <span class="next-pill">NEXT</span> }
                 @else if (resultOf(f)) { <span class="res" [class]="resultOf(f)" [title]="resultLabel(f)">{{ resultOf(f) }}</span> }
@@ -117,6 +117,18 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
                his own, and it is his shape and his instructions the engine plays
                (CareerGame.Managers). It is worth knowing before the match and worth knowing after
                it, so it is said either way -->
+          <!-- the week's biggest match in your country, and why (docs/news-and-stories.md) -->
+          @if (gotw()?.current; as g) {
+            @if (g.fixtureId === m.fixture.id) {
+              <div class="gotw-box">
+                <small><i class="gotw">Game of the week</i></small>
+                <div class="stakes">@for (st of g.stakes; track st) { <span>{{ st }}</span> }</div>
+                @if (g.beat?.length) {
+                  <small class="muted">Picked ahead of @for (b of g.beat!; track $index; let last = $last) { {{ b.home }} v {{ b.away }} ({{ b.why }})@if (!last) {, } }</small>
+                }
+              </div>
+            }
+          }
           <div class="dugouts">
             @for (d of dugouts(m); track d.club) {
               <div class="dugout" [title]="d.manager.plan">
@@ -309,6 +321,14 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .fx .comp i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     .fx .ha { font: 700 11px var(--body-font); letter-spacing: .06em; color: var(--faint); }
     .fx .opp { font: 700 15.5px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gotw { font: 700 9.5px var(--body-font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; margin-left: 8px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); vertical-align: 2px; }
+    .gotw-box { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; margin: 8px 0; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid var(--accent-line); }
+    .gotw-box .gotw { margin-left: 0; }
+    .gotw-box .stakes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gotw-box .stakes span { font: 700 10px var(--body-font); letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+      background: rgba(90, 169, 255, .14); color: #8CC4FF; }
     .fx .sc { font: 800 16px var(--heading); text-align: center; }
     .fx .sc.none { color: var(--faint); }
     .fx .res { justify-self: end; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
@@ -453,6 +473,13 @@ export class FixturesPage extends CareerPage {
   private readonly router = inject(Router);
   protected readonly fixtures = signal<Fixture[]>([]);
   protected readonly selected = signal<number | null>(null);
+  /** This week's game of the week, and every one picked, for the tag on the rows. */
+  protected readonly gotw = signal<GameOfWeek | null>(null);
+  protected readonly gotwIds = computed(() => {
+    // the tag is this week's only: a match already played was its week's, and the paper said so then
+    const c = this.gotw()?.current;
+    return new Set<number>(c ? [c.fixtureId] : []);
+  });
   protected readonly match = signal<MatchView | null>(null);
 
   /** The managers in a match, yours left out: your dugout is you, and the server sends null for it. */
@@ -702,6 +729,7 @@ export class FixturesPage extends CareerPage {
     ]);
     this.fixtures.set(list);
     this.link.set(link);
+    void this.api.gameOfWeek().then(g => this.gotw.set(g)).catch(() => this.gotw.set(null));
     // the table is what the pace lines are drawn from (the race card)
     this.table.set((home?.table ?? []).map(r => ({ club: r.club, points: r.points, played: r.played })));
     const asked = Number(this.fixture());

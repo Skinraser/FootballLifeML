@@ -25,7 +25,7 @@ public sealed partial class CareerGame
         var x = ContextFor(club, squad.Select(p => p.Id).ToList());
         var slots = new Dictionary<long, string>();
         if (club == MyClub(c))
-            foreach (var (p, s) in LineupOf(club, squad).Filled) slots[p.Id] = s.Name;
+            foreach (var (p, s) in OnSheet(() => LineupOf(club, squad)).Filled) slots[p.Id] = s.Name;
         return squad.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
             .Select(p => SquadRowOf(p, x, slots.GetValueOrDefault(p.Id))).ToList();
     }
@@ -131,7 +131,10 @@ public sealed partial class CareerGame
     };
 
     /// <summary>Your side, or none at all while you are between jobs: that XI is somebody else's.</summary>
-    public TacticsView? Tactics()
+    public TacticsView? Tactics() => OnSheet(TacticsNow);
+
+    /// <summary>The side as it plays right now: the sheet, or the pick for the match being looked at (CareerGame.TodayXi).</summary>
+    TacticsView? TacticsNow()
     {
         var c = Require();
         if (MyClub(c) is not { } club) return null;
@@ -161,7 +164,10 @@ public sealed partial class CareerGame
     /// Sets the formation and the XI (player ids by slot; null leaves a slot to be filled with the
     /// best player left), and the bench when one is given (ids in order, null for a place left to the day).
     /// </summary>
-    public TacticsView SetTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null)
+    public TacticsView SetTactics(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench = null) =>
+        OnSheet(() => SetSheet(formation, players, bench));
+
+    TacticsView SetSheet(string formation, IReadOnlyList<long?> players, IReadOnlyList<long?>? bench)
     {
         var c = Require();
         var club = AtWork(c);

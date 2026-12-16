@@ -254,6 +254,15 @@ public sealed partial class CareerGame
     List<Choice> ChoicesFor(Row c, long club, ConversationRow r)
     {
         var f = FactsOf(r);
+        // straight after a match there is always "no comment" (CareerGame.Press)
+        if (f.GetValueOrDefault(AfterMatchFact) == 1)
+            return [.. r.Topic == PressTopics.Result ? ResultChoices(c, club, r, f) : TopicChoices(c, club, r, f), NoComment(c, club)];
+        if (r.Topic == PressTopics.StandBy) return StandByChoices(c, club, r, f);
+        return TopicChoices(c, club, r, f);
+    }
+
+    List<Choice> TopicChoices(Row c, long club, ConversationRow r, Dictionary<string, long> f)
+    {
         var me = c.ManagerName;
         var d = c.Date;
         switch (r.Topic)

@@ -587,6 +587,34 @@
       ],
       "port": 5361,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-awards",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/602138285516/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/602138285516/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5371",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5371,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-todayxi",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/495606706889/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/495606706889/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5381",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5381,
+      "autoPort": false
     }
   ]
 }

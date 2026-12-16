@@ -389,6 +389,7 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       <div class="panel-in" [class.up-line]="x.kept" [class.down-line]="!x.kept">
         <small class="caps">{{ x.kept ? 'Word kept' : 'Word broken' }} · {{ x.to === 'fans' ? 'the supporters' : 'the board' }}</small>
         <b class="h sm">You said you would {{ x.detail }}.</b>
+        @if (x.quote) { <small>Your words, {{ short(x.made) }}: “{{ x.quote }}”</small> }
       </div>
       @if (x.reactions.length) { <ul class="reactions">@for (r of x.reactions; track $index) { <li>{{ r }}</li> }</ul> }
     }

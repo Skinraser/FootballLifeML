@@ -101,6 +101,21 @@ export interface SeasonReviewData { seasons: ReviewSeason[]; index: number }
                 <div class="line"><span>Highest</span><b class="h">{{ thousands(r.highestCrowd ?? 0) }}</b></div>
               </div>
             }
+            @if (r.managerOfTheSeason; as mo) {
+              <div class="block"><span class="label">Manager of the season</span>
+                <div class="line"><span>{{ mo.name }} · {{ mo.club }}</span><b class="h">{{ ordinal(mo.finished) }}<small class="faint"> exp. {{ ordinal(mo.expected) }}</small></b></div>
+              </div>
+            }
+            @if (r.stories?.length) {
+              <div class="block"><span class="label">The season's stories</span>
+                @for (x of r.stories!; track x.id) { <div class="story" [class.bad]="!x.good"><i></i><span><b>{{ x.headline }}</b>@if (x.ending) { · {{ x.ending }} }</span></div> }
+              </div>
+            }
+            @if (r.seasonEnd?.length) {
+              <div class="block"><span class="label">At the season's end</span>
+                @for (x of r.seasonEnd!; track x.id) { <div class="story"><i></i><span><b>{{ x.headline }}</b>@if (x.text) { · {{ x.text }} }</span></div> }
+              </div>
+            }
             @if (r.records.length) {
               <div class="block"><span class="label">Club records set</span>
                 @for (x of r.records; track x.key) { <div class="set"><i></i>{{ x.title }} · {{ x.value }}{{ x.holder && x.key !== 'win' && x.key !== 'defeat' ? ' · ' + x.holder : '' }}</div> }
@@ -162,6 +177,10 @@ export interface SeasonReviewData { seasons: ReviewSeason[]; index: number }
     .line b { font-size: 15px; color: var(--text); white-space: nowrap; }
     .set { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
     .set i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+    .story { display: flex; align-items: baseline; gap: 8px; font-size: 13px; padding: 3px 0; color: var(--text-2); }
+    .story i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
+    .story.bad i { background: var(--loss); }
+    .story b { color: var(--text); }
     .foot { display: flex; gap: 10px; align-items: center; padding: 12px 28px 18px; border-top: 1px solid var(--line); }
     .foot small { font-size: 12px; }
   `,

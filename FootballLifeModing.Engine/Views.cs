@@ -503,3 +503,10 @@ public sealed record NationChoice(long Id, string Name, string? Code, int League
 public sealed record LeagueChoice(long Id, string Name, string Nation, long Clubs, long NationId = 0, string? NationCode = null);
 
 public sealed record ClubChoice(long Id, string Name, int Players, int Strength, long SquadValue, string Expectation);
+
+/// <summary>
+/// The side for one match (CareerGame.TodayXi): Side is how it plays today, the pick or the sheet;
+/// SheetXi (by place) and SheetBench are the tactics sheet's, to tell the changes by.
+/// </summary>
+public sealed record TodayXiView(long FixtureId, bool Nation, bool Picked, bool Started, TacticsView Side,
+                                 IReadOnlyList<long?> SheetXi, IReadOnlyList<long> SheetBench);

@@ -14,6 +14,10 @@ import { ConversationView } from '../core/models';
   selector: 'fl-conversation',
   template: `
     @let c = view();
+    <!-- a question quoting you back: your own words first (docs/news-and-stories.md) -->
+    @if (c.quote) {
+      <div class="yours"><small class="caps">You said{{ c.quoteMade ? ', ' + when(c.quoteMade) : '' }}</small><b>“{{ c.quote }}”</b></div>
+    }
     <div class="quote">
       <small class="caps">{{ c.from }}{{ c.about && c.who !== 'player' ? ' · ' + c.about : '' }}</small>
       <p class="h">“{{ c.question }}”</p>
@@ -58,6 +62,9 @@ import { ConversationView } from '../core/models';
     .reactions { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; }
     .pledge { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--inset); border: 1px solid var(--line); font-size: 13px; }
     .note { margin: 0; color: var(--muted); font-size: 13px; }
+    .yours { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 10px; background: var(--inset);
+      border-left: 3px solid var(--accent); }
+    .yours b { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.45; }
   `,
 })
 export class Conversation {
@@ -82,5 +89,9 @@ export class Conversation {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected when(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   }
 }

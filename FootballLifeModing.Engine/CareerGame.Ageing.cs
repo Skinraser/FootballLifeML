@@ -40,6 +40,8 @@ public sealed partial class CareerGame
             var drive = (who.DeterminationShare + who.AmbitionShare) / 2;
             var (retires, why) = Ageing.Retires(p.Age, p.Level, Math.Max(p.Level, peaks.GetValueOrDefault(p.Id, p.Level)),
                 playing(p), drive, hurt.GetValueOrDefault(p.Id), p.Position == Positions.GK);
+            // a man who said in the spring that this season is his last keeps his word (CareerGame.Stories)
+            if (!retires && Retiring(p.Id)) (retires, why) = (true, "he said in the spring it would be his last");
             if (!retires) continue;
             // a man in local football (club 0) has no club to leave, and no club's intake replaces
             // him: his country's does (CareerGame.NationIntake)

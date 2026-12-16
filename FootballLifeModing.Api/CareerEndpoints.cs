@@ -120,6 +120,11 @@ static class CareerEndpoints
         g.MapGet("/tactics/takers/{job}", (World w, string job, string? side) => Get(w, c => c.TakerChoice(job, side == "nation")));
         g.MapPut("/tactics/takers/{job}", (World w, string job, TakerRequest r, string? side) => Run(w, c => c.SetTaker(job, r.PlayerId, side == "nation")));
 
+        // today's XI: the side and the bench for your next match only; the tactics sheet stays as it is (docs/today-xi.md)
+        g.MapGet("/fixtures/{id:long}/xi", (World w, long id) => Get(w, c => c.TodayXi(id)));
+        g.MapPut("/fixtures/{id:long}/xi", (World w, long id, TodayXiRequest r) => Run(w, c => c.SetTodayXi(id, r.Players, r.Bench)));
+        g.MapDelete("/fixtures/{id:long}/xi", (World w, long id) => Run(w, c => c.ResetTodayXi(id)));
+
         // a match you watch: it plays a few minutes at a time, and waits at half-time and at the end
         g.MapGet("/fixtures/{id:long}/live", (World w, long id) => Get(w, c => c.Live(id)));
         g.MapPost("/fixtures/{id:long}/live/advance", (World w, long id, int? minutes) => Run(w, c => c.Advance(id, minutes ?? 1)));
@@ -176,6 +181,17 @@ static class CareerEndpoints
         g.MapGet("/awards/leagues", (World w) => Get(w, c => c.AwardCompetitions()));
         g.MapGet("/awards/managers", (World w, long? competition) => Get(w, c => c.ManagerAwards(competition)));
         g.MapGet("/scorers", (World w) => Get(w, c => c.Scorers()));
+        // the paper, the game of the week, the diary, the world's awards and what the papers say of a
+        // man (docs/news-and-stories.md)
+        g.MapGet("/paper", (World w, long? id) => Get(w, c => (id is { } e ? c.Edition(e) : c.LatestEdition())
+                                                              ?? throw new KeyNotFoundException("no paper yet")));
+        g.MapGet("/paper/ticker", (World w) => Get(w, c => c.Ticker()));
+        g.MapGet("/paper/game-of-week", (World w) => Get(w, c => new { current = c.GameOfWeek(), fixtures = c.GamesOfWeek() }));
+        g.MapGet("/diary", (World w, string? month) => Get(w, c => c.Diary(month) ?? throw new KeyNotFoundException("no diary yet")));
+        g.MapGet("/diary/months", (World w) => Get(w, c => c.DiaryMonths()));
+        g.MapGet("/awards/world", (World w, int? season) => Get(w, c => c.WorldAwards(season)));
+        g.MapGet("/players/{id:long}/papers", (World w, long id) => Get(w, c => c.InThePapers(id)));
+        g.MapGet("/matches/{id:long}/press", (World w, long id) => Get(w, c => c.PressAfter(id)));
 
         g.MapGet("/transfers/search", (World w, string? text, int? position, int? maxAge, int? minLevel, long? maxValue) =>
             Get(w, c => c.Search(text, position, maxAge, minLevel, maxValue)));
@@ -385,6 +401,7 @@ public sealed record BoardAskRequest(string Kind, long Amount);
 public sealed record ListRequest(long? Asking);
 public sealed record TacticsRequest(string Formation, List<long?> Players, List<long?>? Bench = null);
 public sealed record AutoPickRequest(string? Formation);
+public sealed record TodayXiRequest(List<long?> Players, List<long?>? Bench = null);
 public sealed record TakerRequest(long? PlayerId);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);

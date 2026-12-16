@@ -1,7 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { ordinal } from '../core/format';
-import { KnownIn, ManagerLabel, ManagerView, RecordLine, Spell, WatchingClub } from '../core/models';
+import { DiaryMonth, KnownIn, ManagerLabel, ManagerView, RecordLine, Spell, WatchingClub } from '../core/models';
+import { DiaryData, DiaryDialog } from '../shared/diary-dialog';
+import { openCareerDialog } from '../shared/dialogs';
 import { CareerPage } from '../shared/career-page';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TabBar } from '../shared/tab-bar';
@@ -110,6 +113,14 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                   @if (s.r.beyond) {
                     <div class="box"><span class="rule" [class]="'rule ' + (s.r.tone === 'bad' ? 'bad' : 'good')"></span>
                       <div><b>{{ s.r.tone === 'now' ? 'So far' : s.row?.left ? 'How it ended' : 'Beyond the league' }}</b><small>{{ s.r.beyond }}</small></div></div>
+                  }
+                  <!-- the season's months, each a page of the diary (docs/news-and-stories.md) -->
+                  @if (monthsShown().length) {
+                    <div class="months"><small>The months · the diary</small>
+                      @for (dm of monthsShown(); track dm.month) {
+                        <button type="button" class="month" (click)="openDiary(dm.month)"><span>{{ dm.label }}</span><b>{{ dm.line ?? '' }}</b></button>
+                      }
+                    </div>
                   }
                   @if (s.r.clubId > 0) { <p class="note">A opens {{ s.r.job }}.</p> }
                 } @else {
@@ -331,6 +342,12 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
     .box b { display: block; font: 600 11px var(--body-font); color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
     .box small { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); line-height: 1.45; }
     .detail .note { margin-top: auto; }
+    .months { display: flex; flex-direction: column; gap: 2px; }
+    .months small { font: 600 11px var(--body-font); text-transform: uppercase; letter-spacing: .14em; color: var(--faint); margin-bottom: 4px; }
+    .month { display: flex; justify-content: space-between; gap: 10px; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent;
+      background: rgba(255, 255, 255, .02); font: inherit; font-size: 13px; color: var(--text-2); cursor: pointer; text-align: left; }
+    .month b { color: var(--text); white-space: nowrap; }
+    .month:focus, .month:hover { outline: none; border-color: var(--accent-line); background: var(--accent-soft); }
     @media (max-width: 1200px) { .bd { grid-template-columns: minmax(0, 1fr); } }
 
     /* ------------------------------------------- you, the figures, the verdicts (as the Manager screen had them) */
@@ -418,6 +435,24 @@ export class ManagerPage extends CareerPage {
   protected override readonly hasSecondary = true;
 
   protected readonly m = signal<ManagerView | null>(null);
+  /** Every month of the diary, for the season in focus to list its own. */
+  private readonly diaryMonths = signal<DiaryMonth[]>([]);
+  private readonly dialog = inject(MatDialog);
+
+  /** The months of the season in focus that the diary kept, at that club. */
+  protected readonly monthsShown = computed(() => {
+    const s = this.seasonShown();
+    if (!s || s.r.kind !== 'club') return [];
+    const start = Number(s.r.season.slice(0, 4));
+    const calendar = !s.r.season.includes('/');
+    const from = calendar ? `${start}-01` : `${start}-07`, to = calendar ? `${start}-12` : `${start + 1}-06`;
+    return this.diaryMonths().filter(d => d.club === s.r.job && d.month >= from && d.month <= to).slice().reverse();
+  });
+
+  protected openDiary(month: string) {
+    openCareerDialog<DiaryDialog, DiaryData, void>(this.dialog, DiaryDialog, { month },
+      { width: 'min(1180px, 94vw)', maxWidth: '94vw', maxHeight: '92vh', panelClass: ['career-dialog', 'stop-card'] });
+  }
   private readonly watching = signal<WatchingClub[]>([]);
   protected readonly recordFocus = signal(0);
   protected readonly pathFocus = signal(0);
@@ -662,6 +697,7 @@ export class ManagerPage extends CareerPage {
   protected async load() {
     const [m, watching] = await Promise.all([this.api.manager(), this.api.watching().catch(() => [] as WatchingClub[])]);
     this.m.set(m);
+    void this.api.diaryMonths().then(x => this.diaryMonths.set(x)).catch(() => this.diaryMonths.set([]));
     this.watching.set(watching);
     padFocus('.manager [data-pad-row].on');
   }

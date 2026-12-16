@@ -1,8 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, money, ordinal, outcome } from '../core/format';
-import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow } from '../core/models';
+import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow, Ticker } from '../core/models';
+import { openCareerDialog } from '../shared/dialogs';
+import { PaperData, PaperDialog } from '../shared/paper-dialog';
 import { CareerPage } from '../shared/career-page';
 import { TeamLink } from '../shared/team-link';
 import { listKey, padFocus } from '../shared/pad-list';
@@ -171,6 +174,18 @@ interface Tape {
               {{ waiting() === 0 ? 'All clear' : waiting() + ' waiting' }}</span>
           </div>
           <div class="todos" data-pad-list>
+            <!-- the latest paper, one line at the top of the desk (docs/news-and-stories.md) -->
+            @if (ticker(); as tk) {
+              <button class="todo ticker" data-pad-row (keydown)="listKey($event)" (click)="openPaper(tk.editionId)">
+                <span class="icon paper">P</span>
+                <div class="what">
+                  <span class="line"><small class="tag paper">The paper</small><small class="when">{{ tk.kind === 'midweek' ? 'Midweek' : 'Monday' }}</small></span>
+                  <b>{{ tk.headlines[0] }}</b>
+                  @if (tk.headlines.length > 1) { <small class="sub">{{ tk.headlines.slice(1, 3).join(' · ') }}</small> }
+                </div>
+                <span class="go">Read ›</span>
+              </button>
+            }
             @for (t of todos(); track t.title) {
               <button class="todo" [class.done]="t.done" data-pad-row [attr.data-open]="t.done ? null : ''" (keydown)="listKey($event)" [routerLink]="t.to">
                 <span class="icon" [style.background]="t.tone + '22'" [style.color]="t.tone">
@@ -368,6 +383,9 @@ interface Tape {
 
     /* ---------------------------------------------------------------- the desk */
     .desk { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; padding: 0; min-height: 0; }
+    .todo.ticker { border-color: var(--accent-line); background: var(--accent-soft); }
+    .icon.paper { background: var(--accent-soft); color: var(--accent); font: 800 15px var(--heading); }
+    .tag.paper { background: var(--accent-soft); color: var(--accent); }
     .desk-head { display: flex; align-items: center; gap: 16px; padding: 20px 22px 14px; }
     .desk-head .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
     .desk-head .ring .n { width: 44px; height: 44px; border-radius: 50%; background: #111827; display: grid;
@@ -500,6 +518,9 @@ export class HomePage extends CareerPage {
     void this.router.navigateByUrl('/competition');
   }
   protected readonly home = signal<HomeView | null>(null);
+  /** The latest edition's headlines, for the line at the top of the desk. */
+  protected readonly ticker = signal<Ticker | null>(null);
+  private readonly dialog = inject(MatDialog);
   protected readonly day = day;
   protected readonly money = money;
   protected readonly ordinal = ordinal;
@@ -860,6 +881,11 @@ export class HomePage extends CareerPage {
 
   // ------------------------------------------------------------------ loading
 
+  protected openPaper(editionId: number) {
+    openCareerDialog<PaperDialog, PaperData, void>(this.dialog, PaperDialog, { editionId },
+      { width: 'min(1340px, 95vw)', maxWidth: '95vw', maxHeight: '92vh', panelClass: ['career-dialog', 'stop-card'] });
+  }
+
   protected async load() {
     const [home, offers, squad, room, fixtures, places] = await Promise.all([
       this.api.home(),
@@ -870,6 +896,7 @@ export class HomePage extends CareerPage {
       this.api.tablePlaces().catch(() => []),
     ]);
     this.home.set(home);
+    void this.api.ticker().then(t => this.ticker.set(t)).catch(() => this.ticker.set(null));
     // a league longer than the card: your own row brought into view, the card's scroll and not the page's
     requestAnimationFrame(() => {
       const row = document.querySelector<HTMLElement>('.t-body [data-yours]');

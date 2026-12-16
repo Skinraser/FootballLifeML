@@ -3,11 +3,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
-import { ExportReport, GameLinkStatus, MarkTarget, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView } from '../core/models';
+import { ExportReport, GameLinkStatus, MarkTarget, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView, TodayXi } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { ScoreData, ScoreDialog, ScoreResult, TalkData, TalkDialog } from '../shared/match-dialogs';
 import { listKey, padFocus } from '../shared/pad-list';
+import { TodayXiData, TodayXiDialog, xiChanges } from '../shared/today-xi-dialog';
 
 /** The match runner's steps, in words. */
 function ordinal(n: number) {
@@ -75,7 +76,7 @@ const STAGES: Record<string, string> = {
                 </g>
               </svg>
               @for (t of tokens(m); track t.key) {
-                <div class="tok" [class.theirs]="!t.ours" [style.left.%]="t.x" [style.top.%]="t.y">
+                <div class="tok" [class.theirs]="!t.ours" [class.today]="t.today" [style.left.%]="t.x" [style.top.%]="t.y">
                   <span class="n num">{{ t.level }}</span>
                   <span class="nm">{{ t.name }}</span>
                 </div>
@@ -83,8 +84,8 @@ const STAGES: Record<string, string> = {
               @if (tokens(m).length === 0) { <p class="empty-state over">No line-up to draw yet.</p> }
             </div>
             <div class="benches">
-              <div class="box"><span class="k tiny">Your bench</span>
-                <span class="men">{{ bench().join(' · ') || 'nobody named' }}</span></div>
+              <div class="box"><span class="k tiny">{{ xi() ? 'Your bench today' : 'Your bench' }}</span>
+                <span class="men">@for (b of bench(); track b.id; let last = $last) {@if (b.today) {<b>{{ b.text }}</b>} @else {{{ b.text }}}@if (!last) { · }} @empty {nobody named}</span></div>
               <div class="box"><span class="k tiny">Danger men</span>
                 <span class="men">{{ danger().join(' · ') || 'your scouts have nothing yet' }}</span></div>
             </div>
@@ -110,8 +111,9 @@ const STAGES: Record<string, string> = {
                 <span class="muted">{{ doneCount(m) }} of {{ checks(m).length + (m.fixture.yours ? 1 : 0) }} done</span></div>
               <div class="checks">
                 @for (c of checks(m); track c.t) {
-                  <button class="check" [class.done]="c.done" data-pad-row (keydown)="listKey($event)" [routerLink]="c.link">
-                    <span class="tick">{{ c.done ? '✓' : '!' }}</span>
+                  <button class="check" [class.done]="c.done" [class.today]="c.open && c.changes" data-pad-row (keydown)="listKey($event)"
+                          [attr.data-xi]="c.open ? '' : null" [routerLink]="c.open ? null : c.link" (click)="c.open ? openXi(m) : null">
+                    <span class="tick">{{ c.open && c.changes ? c.changes : c.done ? '✓' : '!' }}</span>
                     <span class="t"><b>{{ c.t }}</b><small>{{ c.s }}</small></span>
                     <span class="go">{{ c.linkText }} ›</span>
                   </button>
@@ -256,6 +258,9 @@ const STAGES: Record<string, string> = {
     .check .tick { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; flex: none;
       font: 700 12px var(--body-font); background: var(--danger-soft); color: var(--danger); }
     .check.done .tick { background: rgba(61, 217, 193, .18); color: #6FE6D3; }
+    .check.today .tick { background: rgba(245, 184, 61, .15); color: var(--accent); }
+    .tok.today .nm { box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--accent); }
+    .benches .men b { color: var(--accent); font-weight: 600; }
     .check .t { flex: 1; min-width: 0; }
     .check .t b { display: block; font: 600 14px var(--body-font); }
     .check .t small { display: block; font-size: 11.5px; color: var(--faint); margin-top: 2px; }
@@ -293,6 +298,8 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
 
   protected readonly match = signal<MatchView | null>(null);
   protected readonly tactics = signal<Tactics | null>(null);
+  /** Today's XI: the side for this match, when it is your next (docs/today-xi.md); tactics then holds its side. */
+  protected readonly xi = signal<TodayXi | null>(null);
   protected readonly link = signal<GameLinkStatus | null>(null);
   protected readonly report = signal<OppositionReport | null>(null);
   protected readonly exported = signal<ExportReport | null>(null);
@@ -318,8 +325,10 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     if (!id) return;
     const [match, link] = await Promise.all([this.api.match(id), this.api.gameLink()]);
     // a match of the country you manage is played with the country's side, not your club's
-    const tactics = await this.api.tactics(this.nationPlays(match) ? 'nation' : 'club');
+    const xi = match.fixture.homeGoals === null ? await this.api.todayXi(id).catch(() => null) : null;
+    const tactics = xi?.side ?? await this.api.tactics(this.nationPlays(match) ? 'nation' : 'club');
     this.match.set(match);
+    this.xi.set(xi);
     this.tactics.set(tactics);
     this.link.set(link);
     void this.api.opposition(id).then(r => this.report.set(r)).catch(() => undefined);
@@ -433,9 +442,38 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     return STAGES[stage ?? ''] ?? 'Starting the match runner';
   }
 
-  /** Your bench, as the tactics screen has it named. */
-  protected readonly bench = computed(() =>
-    (this.tactics()?.bench ?? []).slice(0, 12).map(p => `${p.position} ${p.name}`));
+  /** Your bench as it sits today: today's pick, or the one the tactics screen names; a man changed for today marked. */
+  protected readonly bench = computed(() => {
+    const t = this.tactics();
+    const x = this.xi();
+    const sheet = new Set([...(x?.sheetBench ?? []), ...(x?.sheetXi ?? []).filter((id): id is number => id !== null)]);
+    return (t?.subs ?? t?.bench.slice(0, 12) ?? []).map(p => ({ id: p.id, text: `${p.position} ${p.name}`, today: !!x && !sheet.has(p.id) }));
+  });
+
+  /** The men in today's XI who are not in the sheet's. */
+  private readonly inToday = computed(() => {
+    const x = this.xi();
+    if (!x) return new Set<number>();
+    const sheet = new Set(x.sheetXi);
+    return new Set(x.side.slots.map(s => s.player?.id ?? null).filter((id): id is number => id !== null && !sheet.has(id)));
+  });
+
+  /** A: today's XI, a popup over match day; the tactics sheet stays as it is. */
+  protected async openXi(m: MatchView) {
+    const opponent = this.yourSide(m, true) ? m.fixture.away : m.fixture.home;
+    const ha = this.yourSide(m, true) ? 'H' : 'A';
+    const when = new Date(m.fixture.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const ref = openCareerDialog<TodayXiDialog, TodayXiData, void>(this.dialog, TodayXiDialog,
+      { fixtureId: m.fixture.id, opponent: `${opponent} (${ha})`, when }, { width: 'min(1420px, 94vw)', autoFocus: false, maxHeight: '92vh' });
+    await firstValue(ref.afterClosed());
+    await this.notify.guard(async () => {
+      const [x, match] = await Promise.all([this.api.todayXi(m.fixture.id), this.api.match(m.fixture.id)]);
+      this.xi.set(x);
+      this.tactics.set(x.side);
+      this.match.set(match);
+    });
+    padFocus('.work [data-xi]', { take: true });
+  }
 
   /** The men your scouts say to watch, from the opposition report. */
   protected readonly danger = computed(() =>
@@ -449,7 +487,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   protected tokens(m: MatchView) {
     const ours = this.yourSide(m, true);
     const mine = (this.tactics()?.slots ?? []).filter(s => s.player).map((s, i) => ({
-      key: `me-${i}`, ours: true,
+      key: `me-${i}`, ours: true, today: this.inToday().has(s.player!.id),
       name: this.surname(s.player!.name), level: String(s.player!.level),
       ...this.place(s.x, s.y, ours),
     }));
@@ -458,7 +496,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
       // a man your scouts have not watched reads as a range: the token shows its middle, and
       // the range itself is on the token's title
       return {
-        key: `them-${i}`, ours: false, name: this.surname(p.name), level: this.middle(p.level),
+        key: `them-${i}`, ours: false, today: false, name: this.surname(p.name), level: this.middle(p.level),
         ...this.place(spot.x, spot.y, !ours),
       };
     });
@@ -494,27 +532,38 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     const named = (t?.slots ?? []).filter(s => s.player).length;
     const hurt = [...(t?.bench ?? []), ...(t?.slots ?? []).map(sl => sl.player).filter(p => p !== null)]
       .filter(p => p!.unavailable);
+    const x = this.xi();
+    const changes = x ? xiChanges(x) : [];
+    const surname = (n: string) => n.split(' ').pop() ?? n;
     return [
-      {
-        t: `${named} of 11 named`, done: named === 11,
+      x ? {
+        // today's XI: the sheet's, or this match's own, changed in a popup (docs/today-xi.md)
+        t: changes.length ? `Today's XI · ${changes.length} ${changes.length === 1 ? 'change' : 'changes'} from your sheet` : `Today's XI · as your sheet`,
+        done: named === 11, open: true, changes: changes.length,
+        s: changes.length
+          ? changes.slice(0, 3).map(c => c.bench ? `${surname(c.in)} on the bench` : `${surname(c.in)} for ${c.out ? surname(c.out) : 'nobody'}`).join(' · ') + ' · only this match'
+          : named === 11 ? `${t?.formation} · XI strength ${t?.strength} · change it for this match only` : 'the team sheet is short',
+        link: '/tactics', linkText: "Pick today's XI",
+      } : {
+        t: `${named} of 11 named`, done: named === 11, open: false, changes: 0,
         s: named === 11 ? `${t?.formation} · XI strength ${t?.strength}` : 'the team sheet is short',
         link: '/tactics', linkText: 'Team sheet',
       },
       {
         t: 'Instructions set', done: true,
         s: `${t?.shape?.map(x => x.label + ' ' + x.value).join(' · ') ?? 'as they stand'}`,
-        link: '/tactics', linkText: 'Tactics',
+        link: '/tactics', linkText: 'Tactics', open: false, changes: 0,
       },
       {
         t: hurt.length === 0 ? 'Nobody hurt or banned' : `${hurt.length} cannot play`, done: hurt.length === 0,
         s: hurt.length === 0 ? 'everyone you named can play'
           : hurt.slice(0, 3).map(p => `${p!.name} — ${reason(p!.unavailable)}`).join(' · '),
-        link: '/squad', linkText: 'Squad',
+        link: '/squad', linkText: 'Squad', open: false, changes: 0,
       },
       {
         t: this.report() ? 'Scout report in' : 'No scout report', done: !!this.report(),
         s: this.report()?.says ?? 'nobody has watched them',
-        link: '/scouting', linkText: 'Scouting',
+        link: '/scouting', linkText: 'Scouting', open: false, changes: 0,
       },
     ];
   }

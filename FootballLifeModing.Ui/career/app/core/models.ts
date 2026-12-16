@@ -471,7 +471,16 @@ export type MessageCard =
       card: 'talk'; talkId: number; who: 'press' | 'board' | 'player'; from: string; question: string; about: string | null;
       said: string | null; printed: string | null; reactions: string[]; pledge: string | null;
     }
-  | { card: 'pledge'; to: 'fans' | 'board'; detail: string; kept: boolean; made: string; reactions: string[] }
+  | { card: 'pledge'; to: 'fans' | 'board'; detail: string; kept: boolean; made: string; reactions: string[]; quote?: string | null }
+  | { card: 'edition'; editionId: number; kind: 'weekly' | 'midweek'; lead: string; covers: string }
+  | { card: 'breaking'; kind: string; headline: string; text: string; club: CardClub | null; facts: { label: string; value: string }[] }
+  | {
+      card: 'saga'; playerId: number; player: CardPlayer | null; state: 'open' | 'hot' | 'over'; stateText: string; ending: string | null;
+      steps: { date: string; source: string; text: string }[]; bidId: number | null; read: string | null;
+    }
+  | { card: 'diary'; month: string; label: string; line: string | null }
+  | { card: 'ballon'; season: number; stage: 'shortlist' | 'named'; yours: number }
+  | { card: 'signing'; player: CardPlayer | null; from: CardClub | null; fee: number; mood: 'Pleased' | 'Doubtful' | 'Split'; read: string }
   | { card: 'scout'; scout: string; competition: string | null; found: number; players: { player: CardPlayer | null; reads: string; known: string }[] }
   | { card: 'staff'; stage: 'joined' | 'left'; name: string; role: string; quality: number; wage: number; cost: number }
   | { card: 'prize'; competition: string; season: string; amount: number; place: number; of: number }
@@ -586,6 +595,19 @@ export interface SlotView {
   index: number; position: string; x: number; y: number; player: SquadRow | null; levelThere: number | null;
   /** What each man of the squad would be worth in this place, by id. */
   levels?: Record<number, number> | null;
+}
+
+/** The side for one match (docs/today-xi.md): side is how it plays today; sheetXi / sheetBench are the tactics sheet's. */
+export interface TodayXi {
+  fixtureId: number;
+  nation: boolean;
+  /** a pick of its own is kept for this match */
+  picked: boolean;
+  /** the match has kicked off here: changes are made from the touchline */
+  started: boolean;
+  side: Tactics;
+  sheetXi: (number | null)[];
+  sheetBench: number[];
 }
 
 export interface Tactics {
@@ -863,6 +885,10 @@ export interface ConversationView {
   lapsed: boolean;
   /** Your assistant's name, while there is a choice to read. */
   assistant: string | null;
+  /** A question quoting you back: your words, and the day you said them. */
+  quote?: string | null;
+  quoteMade?: string | null;
+  fixtureId?: number | null;
 }
 
 /** Something you said that has a day by which it has to be true. */
@@ -2518,4 +2544,73 @@ export interface SeasonReview {
   averageCrowd: number | null;
   highestCrowd: number | null;
   records: ClubRecord[];
+  /** The season's storylines, and the ones it ended on (docs/news-and-stories.md). */
+  stories?: StoryView[] | null;
+  seasonEnd?: StoryView[] | null;
+  managerOfTheSeason?: ManagerAward | null;
 }
+
+/** A storyline the paper followed. */
+export interface StoryView {
+  id: number; kind: string; headline: string; text: string | null; ending: string | null; good: boolean; yours: boolean;
+  opened: string; closed: string | null; playerId: number | null; clubId: number | null;
+}
+
+/** One part of an edition of the paper, as the engine lays it out. */
+export type PaperPart =
+  | { section: 'lead'; kicker: string; headline: string; text: string | null; fixtureId?: number; club?: CardClub | null;
+      score?: { home: CardClub; away: CardClub; homeGoals: number; awayGoals: number };
+      notes: { kind: string; text: string; good: boolean; news: boolean }[] }
+  | { section: 'world'; items: { tag: string; breaking: boolean; headline: string; text: string | null }[] }
+  | { section: 'gotw'; fixtureId: number; date: string; home: CardClub; away: CardClub; homeLine: string | null; awayLine: string | null;
+      stakes: string[]; yours: boolean }
+  | { section: 'rumours'; items: { source: string; tag: string; yours: boolean; playerId: number; headline: string; text: string }[] }
+  | { section: 'stories'; items: { kind: string; headline: string; text: string | null; over: boolean; tag: string }[] }
+  | { section: 'said'; quote: string; when: string; headline?: string; followed: string | null; kept: boolean | null }
+  | { section: 'awards'; items: { label: string; value: string }[] };
+
+/** An edition of the paper, with where it sits in the archive. */
+export interface Edition {
+  id: number; date: string; kind: 'weekly' | 'midweek'; covers: string; lead: string; items: PaperPart[];
+  number: number; of: number; older: number | null; newer: number | null;
+}
+
+export interface Ticker { editionId: number; date: string; kind: string; headlines: string[] }
+
+export interface GameOfWeek {
+  current: {
+    fixtureId: number; date: string; home: CardClub; away: CardClub; stakes: string[];
+    beat: { home: string; away: string; why: string }[] | null; yours: boolean; homeLine: string | null; awayLine: string | null;
+  } | null;
+  fixtures: number[];
+}
+
+/** A month of the manager's diary. */
+export interface DiaryView {
+  month: string; label: string; clubId: number; club: string; older: string | null; newer: string | null;
+  data: {
+    line: string | null;
+    results: { items: { date: string; opponent: string; home: boolean; gf: number; ga: number; result: 'W' | 'D' | 'L'; cup: string | null }[];
+               won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; place: number | null };
+    moves: { playerId: number; name: string; way: 'in' | 'out'; other: string; fee: number }[];
+    supporters: { before: number | null; after: number | null; word: string; why: string[] };
+    board: { before: number | null; after: number | null; word: string; why: string[] };
+    said: { who: string; printed: string }[];
+    judged: { detail: string; kept: boolean }[];
+    awards: string[];
+    stories: { headline: string; ending: string | null }[];
+  };
+}
+
+export interface DiaryMonth { month: string; label: string; club: string; line: string | null }
+
+export interface WorldAwardLine {
+  place: number; playerId: number | null; managerId: number | null; name: string; clubId: number | null; club: string | null;
+  score: number; why: string | null; parts: Record<string, number> | null; yours: boolean;
+}
+
+export interface WorldAwards {
+  season: number; label: string; revealed: boolean; ballon: WorldAwardLine[]; keeper: WorldAwardLine[]; manager: WorldAwardLine[]; seasons: number[];
+}
+
+export interface PapersView { saga: 'open' | 'hot' | 'over' | null; ending: string | null; steps: { date: string; source: string; text: string }[] }
