@@ -131,6 +131,38 @@ public static class Sponsorship
         Economy.Round(Math.Max(1, Payable(annual, signedTier, nowTier, downPc, upPc)
                                   * Reviewed(places, perPlace, reviewBoth)));
 
+    // ---- leaving a deal early (docs/sponsorship.md, "Exit fees") ----
+
+    /// <summary>
+    /// What it costs to leave a deal early, as a share of the guaranteed money still to come. Both
+    /// ways: what you pay to buy a sponsor out, and what a sponsor pays to walk away from you. A
+    /// safe deal is dearest to leave — the company paid for certainty — and a one-year deal costs
+    /// nothing. A sponsor that has watched the club grow since it signed wants more to let go,
+    /// up to ten points more.
+    /// </summary>
+    public static int ExitPc(string kind, int standingNow, int? standingThen)
+    {
+        var basePc = kind switch { Kinds.Flat => 40, Kinds.Bonus => 25, _ => 0 };
+        if (basePc == 0 || standingThen is not { } then) return basePc;
+        return basePc + Math.Clamp(standingNow - then, 0, 10);
+    }
+
+    /// <summary>The exit fee: the share of the guaranteed money the deal still has to pay.</summary>
+    /// <param name="yearsLeft">Seasons still to come, the rest of this one as a fraction.</param>
+    public static long ExitFee(long payable, double yearsLeft, int exitPc) =>
+        Economy.Round(Math.Max(0, payable * yearsLeft * exitPc / 100.0));
+
+    /// <summary>
+    /// Whether a sponsor walks out: when what the deal still has to pay is more than half as much
+    /// again as the slot is worth today, plus the fee for leaving. A club that has fallen two
+    /// divisions, or lost its name, is that; an ordinary bad season is not. No chance in it.
+    /// </summary>
+    public static bool Walks(long payable, long slotToday, double yearsLeft, long fee) =>
+        yearsLeft > 0 && payable * yearsLeft > WalkFactor * slotToday * yearsLeft + fee;
+
+    /// <summary>How far over the slot's worth today a deal has to be before staying costs a sponsor more than leaving.</summary>
+    public const double WalkFactor = 1.5;
+
     /// <summary>A clause stops counting past this many divisions; nobody writes them deeper.</summary>
     public const int MostDivisions = 2;
 

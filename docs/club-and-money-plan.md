@@ -1,6 +1,7 @@
 # The club and its money: a plan for the gaps
 
-Status: **plan, 2026-12-15. Nothing here is built.** This plan comes from the comparison with
+Status: **items 1–7 built 2026-12-16; item 8 waits for manager wages.** See *As built* just
+below for where the build differs from the design. This plan comes from the comparison with
 "The Gaffer" ([gaffer-comparison.md](gaffer-comparison.md)). It covers the gaps that document lists
 under *Board, fans, money*, *World views* and *Later*. Companion to [economy.md](economy.md),
 [board.md](board.md), [fans.md](fans.md), [sponsorship.md](sponsorship.md),
@@ -14,6 +15,18 @@ Left out on purpose:
 - **Pre-season tournaments.** The pre-season friendlies ([pre-season.md](pre-season.md)) already
   cover the summer, so nothing is added to them.
 - **A back-of-shirt sponsor slot.** The three slots stay as they are.
+
+## As built (2026-12-16)
+
+| Item | Code | Differs from the design |
+|---|---|---|
+| 1 Where the money goes | `CareerGame.MoneyRule.cs`, `ClubFinance.SplitWindfall` | "Beyond the plan" is measured on takings, not the projected balance (see item 1). |
+| 2 Facilities | `Sim/Facilities.cs`, `CareerGame.Facilities.cs`; Supporters → The club behind the team | Open question 2 taken the other way: the ground still follows the club, and what you build is **added on top** (`career_ground.built`), so nobody loses gate money. New seats fill only where the old ground would have overflowed. The facility effects are applied at the callers for your club only (growth, training injuries, match and training injury length, recovery); formation learning is not touched (no familiarity yet). No mockup was drawn first. |
+| 3 Sponsor exit fees | `Sponsorship.ExitPc/ExitFee/Walks`, `CareerGame.SponsorExit.cs`; A on a deal on Finances → Sponsors | The exit share is read from the deal's shape, not stored per deal; only `career_sponsor.signed_standing` is new. Walk-outs are read on 30 June only, not also on the day a division changes. |
+| 4 Crowd report | `CareerGame.CrowdReport.cs`, the `crowd` inbox card | Sent on the 1st for a month with a home match or a mood move of 3 or more. |
+| 5 Takeovers | `Sim/Takeover.cs`, `CareerGame.Takeovers.cs` | Backing and loan repayments move monthly (`OwnersMonth`), not through `PlanFinances`. Your new board's confidence is clamped by owner kind (investor 30–60 after −10, consortium 40–70, stripper 30–60 after −5) instead of a full appointing-board reading; there is no separate letter popup — the inbox alert says it. Only clubs in your league make news. **Not calibrated** against a ten-season run. |
+| 6 Any club's past | `CareerGame.ClubPast.cs`; *Honours and records* and *Transfers* on a club's page | One popup with four parts (Honours, Seasons, Records, Transfers) instead of two; the buttons open it at Honours or Transfers. Loans are not listed. No mockup was drawn first. |
+| 7 Club dates | `CareerGame.ClubDates.cs`, `/club-dates`, the calendar's `club` kind | Board sittings are the halfway review and a review's decision day only. |
 
 ## The rules every item keeps
 
@@ -37,6 +50,12 @@ Left out on purpose:
 ---
 
 ## 1. Where the money goes
+
+**Built 2026-12-16** ([economy.md](economy.md), "Where the money goes"). As built, it differs from the
+design below in one respect. "Beyond the plan" is measured on what was **taken**, not on the projected
+end balance: the season's takings less the plan's share so far. Spending, signings and wages therefore
+never count against a windfall. The state is one table, `career_money_rule`, which holds the shares
+and the season's high-water mark. There are no `career_club` columns.
 
 ### What is there now
 

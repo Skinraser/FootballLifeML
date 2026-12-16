@@ -66,6 +66,10 @@ public sealed partial class CareerGame
             .ToHashSet();
         var inEurope = _conn.Rows<long>("SELECT DISTINCT club_id FROM career_cont_entry WHERE edition IN @years",
             new { years = new[] { season, season + 1 } }).ToHashSet();
+        // a sponsor whose deal now costs it more to keep than to leave pays its way out
+        // (CareerGame.SponsorExit), and the slot is filled below like any other empty one
+        WalkOutSponsors(season, at, worth, standings, tiers, inEurope);
+        have = _conn.Rows<(long Club, string Slot)>("SELECT club_id, slot FROM career_sponsor").ToHashSet();
         // where every club finished last season, which is both what a new deal is measured
         // against and what an old one's summer review reads
         var finishes = LastFinishes(season - 1);
@@ -110,6 +114,10 @@ public sealed partial class CareerGame
                 VALUES (@Club, @Slot, @Sponsor, @Trade, @Kind, @Annual, @BonusPc, @DownPc, @UpPc, @SignedTier,
                         @ReviewPc, @ReviewBoth, @ReviewPlace, @ReviewClubs, @Signed, @Until)
                 """, signings);
+        // what each club was when it signed, which is what a sponsor's price for leaving grows from
+        if (signings.Count > 0)
+            _conn.Execute("UPDATE career_sponsor SET signed_standing = @Standing WHERE club_id = @Club AND slot = @Slot AND signed_standing IS NULL",
+                signings.Select(x => new { x.Club, x.Slot, Standing = standings.GetValueOrDefault(x.Club, 40) }));
         return Totals(tiers, finishes);
     }
 
@@ -304,12 +312,13 @@ public sealed partial class CareerGame
     public sealed record SponsorOfferView(long Id, string Slot, string SlotName, string Sponsor, string Trade,
                                           string Kind, string KindName, string Pitch, long Annual, int BonusPc,
                                           long MostPerYear, int Years, int DownPc, int UpPc, string Clause,
-                                          string Review, string Closes);
+                                          string Review, string Closes, int ExitPc = 0);
 
     /// <param name="Payable">What it pays in the division the club is in now, which is what it is being paid.</param>
     public sealed record SponsorDealView(string Slot, string SlotName, string Sponsor, string Trade, string Kind,
                                          string KindName, long Annual, long Payable, int BonusPc, long MostPerYear,
-                                         int DownPc, int UpPc, string Clause, string Review, string Signed, string Until);
+                                         int DownPc, int UpPc, string Clause, string Review, string Signed, string Until,
+                                         int ExitPc = 0);
 
     /// <param name="Total">What the signed deals pay a season between them where the club is now, before any bonus.</param>
     /// <param name="Signed">
@@ -331,7 +340,8 @@ public sealed partial class CareerGame
                 Most(x.Row.Annual, (int)x.Row.BonusPc), (int)x.Row.DownPc, (int)x.Row.UpPc,
                 Clause((int)x.Row.DownPc, (int)x.Row.UpPc),
                 ReviewWords((int)x.Row.ReviewPc, x.Row.ReviewBoth != 0, (int)x.Row.ReviewPlace, x.Places),
-                SeasonCalendar.Label((int)x.Row.Signed), SeasonCalendar.Label((int)x.Row.Until)))
+                SeasonCalendar.Label((int)x.Row.Signed), SeasonCalendar.Label((int)x.Row.Until),
+                Sponsorship.ExitPc(x.Row.Kind, 0, null)))
             .ToList();
         var offers = _conn.Rows<SponsorOfferRow>($"SELECT {SponsorOfferColumns} FROM career_sponsor_offer WHERE club_id = @club",
                 new { club })
@@ -340,7 +350,8 @@ public sealed partial class CareerGame
                 Sponsorship.Shapes.First(s => s.Kind == o.Kind).Pitch, o.Annual, (int)o.BonusPc,
                 Most(o.Annual, (int)o.BonusPc), (int)o.Years, (int)o.DownPc, (int)o.UpPc,
                 Clause((int)o.DownPc, (int)o.UpPc),
-                ReviewWords((int)o.ReviewPc, o.ReviewBoth != 0, (int)o.ReviewPlace, 0), o.Closes))
+                ReviewWords((int)o.ReviewPc, o.ReviewBoth != 0, (int)o.ReviewPlace, 0), o.Closes,
+                Sponsorship.ExitPc(o.Kind, 0, null)))
             .ToList();
         return new SponsorsView(deals, offers, deals.Sum(d => d.Payable), deals.Sum(d => d.Annual));
     }
@@ -419,6 +430,9 @@ public sealed partial class CareerGame
         _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club AND slot = @slot",
             new { club = o.ClubId, slot = o.Slot }, tx);
         tx.Commit();
+        EnsureSponsorExitColumn();
+        _conn.Execute("UPDATE career_sponsor SET signed_standing = @standing WHERE club_id = @club AND slot = @slot",
+            new { club = o.ClubId, slot = o.Slot, standing = SponsorPull(o.ClubId, Require().Date, season).Standing });
         // what the club earns has changed, so the season's commercial money changes with it
         RefreshCommercial(o.ClubId);
         // and so does what the board lets it pay: the wage budget is the wage share of what the

@@ -234,6 +234,14 @@ public sealed partial class CareerGame
         var derby = IsDerby(club, opponent, tx);
         var fill = Fans.Fill(Confidence(club, tx), StandingOf(club, tx), StandingOf(opponent, tx), ticket, going, derby);
         var crowd = Fans.Crowd(capacity, fill);
+        // a ground built on, or shut in part for the works (CareerGame.Facilities): the seats are what
+        // cap the crowd now, and the gate grows with the share of the old ground that came
+        if (ExtraSeats(club, capacity, d, tx) is var extra and not 0)
+        {
+            (crowd, fill) = CrowdAtBuiltGround(club, capacity, extra, Confidence(club, tx), StandingOf(club, tx), StandingOf(opponent, tx),
+                ticket, going, derby);
+            capacity += extra;
+        }
         // The gate is the flat one SCALED by the crowd that came, not the crowd times a rounded
         // ticket price. A ticket is whole money and in a small league it rounds to one or two
         // euros — multiplying by it lost most of the gate, and with it the wage budget, which is
@@ -277,6 +285,8 @@ public sealed partial class CareerGame
         if (c == null || MyClub(c) is not { } club) return null;
         var capacity = (int)(_conn.ExecuteScalar<long?>("SELECT stadium FROM career_club WHERE club_id = @club",
             new { club }) ?? 0);
+        // and what has been built on it, or shut for the works (CareerGame.Facilities)
+        capacity += ExtraSeats(club, capacity, c.Date);
         // only this club's own gates: the clubs you managed before keep theirs, and are not counted here
         var gates = _conn.Rows<(long Id, string Date, long Home, long Away, long Crowd, long Cap, long Ticket,
                                 long Gate, long Derby)>("""

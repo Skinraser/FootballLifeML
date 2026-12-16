@@ -486,8 +486,13 @@ public sealed partial class CareerGame
                             amount = mine.prize, place = table.First(t => t.Club == at).Position, of = table.Count });
     }
 
-    /// <summary>A fee changing hands: the money, the budgets, and both clubs' wage bills.</summary>
-    void MoveMoney(long? from, long to, long fee, long wage, long oldWage, SqliteTransaction tx)
+    /// <summary>
+    /// A fee changing hands: the money, the budgets, and both clubs' wage bills. What of the fee
+    /// reaches the seller's budgets is <paramref name="toBudgets"/>: half, to transfers, unless the
+    /// seller is your club and your rule says otherwise (CareerGame.MoneyRule).
+    /// </summary>
+    void MoveMoney(long? from, long to, long fee, long wage, long oldWage, (long Transfers, long WagesWeekly) toBudgets,
+                   SqliteTransaction tx)
     {
         _conn.Execute("""
             UPDATE career_club SET balance = balance - @fee, transfer_budget = transfer_budget - @fee,
@@ -497,12 +502,13 @@ public sealed partial class CareerGame
             """, new { fee, to, wage, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
         if (from is { } seller)
             _conn.Execute("""
-                UPDATE career_club SET balance = balance + @fee, transfer_budget = transfer_budget + @half,
+                UPDATE career_club SET balance = balance + @fee, transfer_budget = transfer_budget + @transfers,
+                                       wage_budget = wage_budget + @weekly,
                                        in_transfers = in_transfers + @fee,
                                        wage_bill = max(0, wage_bill - @oldWage),
                                        running_cost = max(0, wage_bill - @oldWage) * @running / 100
                 WHERE club_id = @seller
-                """, new { fee, half = fee / 2, seller, oldWage, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
+                """, new { fee, transfers = toBudgets.Transfers, weekly = toBudgets.WagesWeekly, seller, oldWage, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
     }
 
     /// <summary>A player leaving a club for nobody: his wages come off its bill.</summary>

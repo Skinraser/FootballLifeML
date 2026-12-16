@@ -19,6 +19,8 @@ public sealed partial class CareerGame
     {
         AcademyDecisions(d);
         MoveAcademies(d);
+        // and the training ground and medical beside it (CareerGame.Facilities)
+        MoveFacilities(d);
         YearlyIntake(d);
     }
 

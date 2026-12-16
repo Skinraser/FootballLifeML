@@ -1,7 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { money, ordinal } from '../core/format';
-import { ClubView, ConversationsView, ConversationView, FansView, SquadRow, StaffRoleView } from '../core/models';
+import { ClubView, ConversationsView, ConversationView, FacilitiesView, FacilityView, FansView, SquadRow, StaffRoleView } from '../core/models';
+import { MatDialog } from '@angular/material/dialog';
+import { openCareerDialog, firstValue } from '../shared/dialogs';
+import { FacilityData, FacilityDialog } from '../shared/facility-dialog';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { confidenceColour } from '../shared/club-hero';
@@ -286,8 +289,8 @@ const FANS_TEXT = '#B3A8FF';
                   <div><small>Players</small><b style="color: #6FE6D3">{{ c.squad }}</b></div>
                   <div><small>Average crowd</small><b>{{ fans()?.average ? crowd(fans()!.average) : '—' }}</b></div>
                 </div>
-                <p class="note">The career has no stadium or training-ground levels. What stands behind the team is the staff you employ, at
-                  the quality they are, and the ground itself.</p>
+                <p class="note">What stands behind the team: the staff you employ, at the quality they are, the training ground and medical,
+                  and the ground itself. A on a facility or the ground to put money into it.</p>
               </section>
 
               <section class="mid">
@@ -295,7 +298,7 @@ const FANS_TEXT = '#B3A8FF';
                 <div class="asks" data-pad-list>
                   @for (f of facilities(); track f.key) {
                     <button type="button" class="ob" data-pad-row [attr.data-fac]="f.key" [class.on]="f.key === facility().key"
-                            (focus)="facKey.set(f.key)" (keydown)="facilityKey($event)" (click)="facKey.set(f.key)">
+                            (focus)="facKey.set(f.key)" (keydown)="facilityKey($event)" (click)="facKey.set(f.key); openFacility(f)">
                       <span class="pri" [style.background]="f.colour"></span>
                       <div><b>{{ f.key }}</b><small>{{ f.sub }}</small></div>
                       <span class="pips" [attr.aria-label]="f.key + ': ' + f.level + ' of 5'">
@@ -309,7 +312,7 @@ const FANS_TEXT = '#B3A8FF';
               <section class="pn detail">
                 @if (facility(); as f) {
                   <div class="tag"><span class="pill" [style.background]="f.colour" style="color: #0b1220">{{ f.level }} of 5</span>
-                    <span class="k">{{ f.role ? 'Staff' : 'The ground' }}</span></div>
+                    <span class="k">{{ f.role ? 'Staff' : f.facility ? 'Facility' : 'The ground' }}</span></div>
                   <h4>{{ f.key }}</h4>
                   @if (f.role; as r) {
                     <p class="said">{{ r.have }} of the {{ r.have + r.room }} the club has room for, at quality {{ r.quality.toFixed(0) }}.</p>
@@ -325,9 +328,22 @@ const FANS_TEXT = '#B3A8FF';
                       <div class="box"><span class="rule bad"></span><div><b>Below the standard</b><small>A club of your standing keeps about {{ r.standard.toFixed(0) }} here.</small></div></div>
                     }
                     <button type="button" class="go" (click)="secondary()"><kbd>Y</kbd>Open Staff</button>
+                  } @else if (f.facility; as x) {
+                    <p class="said">{{ x.what }}.</p>
+                    <div class="facts">
+                      <div><small>Rating</small><b [style.color]="f.colour">{{ x.rating }}</b></div>
+                      <div><small>A club your size</small><b>{{ x.standing }}</b></div>
+                      <div><small>Each summer</small><b>{{ money(x.spend) }}</b></div>
+                    </div>
+                    <button type="button" class="go" (click)="openFacility(f)"><kbd>A</kbd>Put money in</button>
                   } @else {
-                    <p class="said">{{ c.finances.stadium.toLocaleString('en-GB') }} seats at {{ money(c.finances.ticket) }} a ticket.</p>
-                    <p class="note">Nobody builds on the ground in this career: what changes is who comes, and that is the crowd tab.</p>
+                    <p class="said">{{ (facs()?.seats ?? c.finances.stadium).toLocaleString('en-GB') }} seats at {{ money(c.finances.ticket) }} a ticket.</p>
+                    @if (facs()?.works; as w) {
+                      <p class="note">Works on {{ w.seats.toLocaleString('en-GB') }} new seats, open {{ longDate(w.opens) }}.</p>
+                    } @else {
+                      <p class="note">The ground grows with the club. Building on it is worth money only on the days it fills: full {{ facs()?.soldOut ?? 0 }} of the last {{ facs()?.of ?? 0 }} at home.</p>
+                    }
+                    <button type="button" class="go" (click)="openFacility(f)"><kbd>A</kbd>Ask to build</button>
                   }
                 }
               </section>
@@ -443,6 +459,9 @@ export class ClubSupportPage extends CareerPage {
   protected readonly fans = signal<FansView | null>(null);
   protected readonly talks = signal<ConversationsView | null>(null);
   protected readonly staff = signal<StaffRoleView[]>([]);
+  /** The training ground, medical and the ground (CareerGame.Facilities). */
+  protected readonly facs = signal<FacilitiesView | null>(null);
+  private readonly dialog = inject(MatDialog);
   protected readonly squad = signal<SquadRow[]>([]);
   protected readonly busy = signal(false);
 
@@ -689,20 +708,38 @@ export class ClubSupportPage extends CareerPage {
   protected readonly facilities = computed(() => {
     const pips = (q: number) => Math.max(1, Math.min(5, Math.round(q / 20)));
     const colour = (level: number) => level >= 4 ? '#3DD9C1' : level === 3 ? '#F5B83D' : '#FFA27A';
-    const rows: { key: string; sub: string; level: number; colour: string; role: StaffRoleView | null }[] = this.staff().map(r => {
+    const rows: { key: string; sub: string; level: number; colour: string; role: StaffRoleView | null; facility?: FacilityView; kind?: string }[] = this.staff().map(r => {
       const level = pips(r.quality);
       return { key: r.title, sub: `${r.have} of ${r.have + r.room} · quality ${Math.round(r.quality)}`, level, colour: colour(level), role: r };
     });
+    for (const x of this.facs()?.facilities ?? []) {
+      const level = pips(x.rating);
+      const vs = x.rating - x.standing;
+      rows.push({ key: x.name, sub: `rating ${x.rating} · ${vs === 0 ? 'as a club your size' : (vs > 0 ? '+' : '') + vs + ' on a club your size'}`,
+        level, colour: colour(level), role: null, facility: x, kind: x.kind });
+    }
     const f = this.club()?.finances;
     if (f) {
       const level = pips(Math.min(100, (f.stadium / 60000) * 100));
-      rows.push({ key: 'The ground', sub: `${f.stadium.toLocaleString('en-GB')} seats · ${money(f.ticket)} a ticket`, level, colour: colour(level), role: null });
+      const seats = this.facs()?.seats ?? f.stadium;
+      rows.push({ key: 'The ground', sub: `${seats.toLocaleString('en-GB')} seats · ${money(f.ticket)} a ticket`, level, colour: colour(level), role: null, kind: 'ground' });
     }
     return rows;
   });
   protected readonly facility = computed(() => this.facilities().find(f => f.key === this.facKey()) ?? this.facilities()[0] ?? null);
 
-  protected facilityKey(e: KeyboardEvent) { listKey(e); }
+  protected facilityKey(e: KeyboardEvent) {
+    if (e.key === 'Enter') { const f = this.facility(); if (f && !f.role) { e.preventDefault(); void this.openFacility(f); return; } }
+    listKey(e);
+  }
+
+  /** The training ground, medical or the ground: its popup, and the screen read again if anything changed. */
+  protected async openFacility(f: { role: StaffRoleView | null; kind?: string }) {
+    const view = this.facs();
+    if (f.role || !f.kind || !view) return;
+    const ref = openCareerDialog(this.dialog, FacilityDialog, { view, kind: f.kind } satisfies FacilityData);
+    if (await firstValue(ref.afterClosed())) await this.notify.guard(() => this.load());
+  }
   /**
    * Y: the page behind the row you are on — the player's profile, or Staff. A row itself only
    * shows itself in full beside the list; leaving the screen is always this separate button.
@@ -732,6 +769,7 @@ export class ClubSupportPage extends CareerPage {
       this.api.club(), this.api.fans(), this.api.conversations().catch(() => null), this.api.staff().catch(() => null),
       this.api.squad().catch(() => [] as SquadRow[]),
     ]);
+    this.facs.set(await this.api.facilities().catch(() => null));
     this.staff.set(staff?.roles ?? []);
     this.club.set(club);
     this.talks.set(talks);

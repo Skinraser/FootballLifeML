@@ -183,9 +183,22 @@ the television money — so everything downstream (the ledger, next season's bud
 night is worth) is untouched. Signing a deal moves it the same day. The bonuses are paid as a lump
 when the league tables are written up, into the same commercial line.
 
+## Exit fees
+
+Every deal has a price for leaving it early, both ways (`Sponsorship.ExitPc`): 40% of the guaranteed
+money still to come for a safe deal, 25% for a gamble, nothing for a one-year deal — plus up to ten
+points where the club's standing has grown since it signed (`career_sponsor.signed_standing`).
+
+- **You** can buy a deal out from Finances → Sponsors (A on a deal): the popup sets what it pays,
+  what leaving costs and what a slot like it is offered today side by side, with the assistant's
+  read. The fee is booked against the commercial line; the slot gets three offers on the next 1st.
+- **A sponsor** walks out on 30 June when what the deal still has to pay is more than 1.5 × the slot's
+  worth today plus the fee (`Sponsorship.Walks`) — a fall of two divisions or a collapse in standing,
+  never an ordinary bad season. It pays the fee to the club. All clubs; only yours is told.
+
 ## What is not modelled
 
-Sponsors who walk away altogether rather than cut their rate, reviews tied to anything but the
+Reviews tied to anything but the
 league table (a cup run, a European campaign, how many shirts were sold), a club refusing a trade
 it does not want its name beside (a betting company, say), rival clubs competing for the same
 sponsor, asking a sponsor to re-open a deal before it runs out, and anything at all about what a

@@ -8,7 +8,8 @@ import { ratingClass } from '@ui/shared/data-list';
 import { day, money, ordinal, outcome, score } from '../core/format';
 import { Dugout, Fixture, PitchView, SquadRow, TeamView } from '../core/models';
 import { MatDialog } from '@angular/material/dialog';
-import { confirm } from '../shared/dialogs';
+import { confirm, openCareerDialog } from '../shared/dialogs';
+import { ClubPastData, ClubPastDialog } from '../shared/club-past-dialog';
 import { CareerPage } from '../shared/career-page';
 import { PlayerCardView } from '../shared/player-card';
 import { TeamLink } from '../shared/team-link';
@@ -51,6 +52,7 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
           <div class="who">
             <h1>{{ t.name }}</h1>
             <p>{{ t.nation ?? 'No country' }}@if (t.competition) { · <a class="lg" (click)="openLeague(t)">{{ t.competition }}</a> }</p>
+            <div class="past"><button matButton="tonal" (click)="past(0)">Honours and records</button><button matButton="tonal" (click)="past(3)">Transfers</button></div>
             @if (t.yours) { <button matButton="tonal" (click)="go('/squad')">Your squad screen</button> }
             @else if (pitch(); as p) {
               @if (p.can) { <button matButton="tonal" (click)="offer()"><kbd>X</kbd> Offer yourself as their manager</button> }
@@ -129,6 +131,7 @@ const ASCENDING = new Set(['pos', 'name', 'age', 'ends']);
     .hero .who p { margin: 6px 0 8px; font-size: 13px; color: var(--muted); }
     .hero .who .lg { cursor: pointer; }
     .hero .spacer { flex: 1; }
+    .hero .past { display: flex; gap: 8px; margin-bottom: 8px; }
     .hero .fact { padding: 0 18px; border-left: 1px solid var(--line); }
     .hero .fact b { display: block; margin-top: 4px; font-size: 24px; }
     @media (max-width: 1300px) { .hero .fact:nth-last-child(-n + 2) { display: none; } }
@@ -213,6 +216,16 @@ export class TeamPage extends CareerPage {
       void this.notify.guard(() => this.load());
     });
   });
+
+  /** The club's past, at one of its parts: honours (0) or transfers (3). */
+  protected async past(tab: number) {
+    const id = this.id();
+    if (!id) return;
+    await this.notify.guard(async () => {
+      const [past, transfers] = await Promise.all([this.api.clubPast(id), this.api.clubTransfers(id)]);
+      openCareerDialog(this.dialog, ClubPastDialog, { past, transfers, tab } satisfies ClubPastData, { width: 'min(860px, 92vw)' });
+    });
+  }
 
   protected async load() {
     const id = this.id();

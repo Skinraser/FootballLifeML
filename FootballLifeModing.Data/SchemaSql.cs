@@ -613,7 +613,10 @@ static class SchemaSql
                                                        review_both INTEGER NOT NULL DEFAULT 0,
                                                        review_place INTEGER NOT NULL DEFAULT 0,
                                                        review_clubs INTEGER NOT NULL DEFAULT 0,
-                                                       signed INTEGER NOT NULL, until INTEGER NOT NULL)
+                                                       signed INTEGER NOT NULL, until INTEGER NOT NULL,
+                                                       -- the club's standing when it signed, which a sponsor's
+                                                       -- price for leaving grows from (Engine.CareerGame.SponsorExit)
+                                                       signed_standing INTEGER)
             """;
         yield return "CREATE UNIQUE INDEX IF NOT EXISTS career_sponsor_slot ON career_sponsor (club_id, slot)";
         // the proposals in front of YOU. The world's clubs are never offered anything: their
@@ -633,6 +636,35 @@ static class SchemaSql
                                                              season INTEGER NOT NULL, closes TEXT NOT NULL)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_sponsor_offer_club ON career_sponsor_offer (club_id, slot)";
+        // a club's own moves, for its transfers popup (Engine.CareerGame.ClubPast): without these a
+        // club page read every move in the world
+        // your club's training ground and medical department, a rating each and what you put in every
+        // summer; the world's clubs keep none and theirs are where their standing puts them
+        // (Engine.CareerGame.Facilities)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_facility (club_id INTEGER NOT NULL, kind TEXT NOT NULL, rating REAL NOT NULL,
+                                                        spend INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (club_id, kind))
+            """;
+        // the ground as your club has built on it: the seats added, works agreed and how far they are
+        // paid, and the day the board last said no (Engine.CareerGame.Facilities)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_ground (club_id INTEGER PRIMARY KEY, built INTEGER NOT NULL DEFAULT 0,
+                                                      building INTEGER NOT NULL DEFAULT 0, size TEXT, starts TEXT, opens TEXT,
+                                                      cost INTEGER NOT NULL DEFAULT 0, paid INTEGER NOT NULL DEFAULT 0,
+                                                      monthly INTEGER NOT NULL DEFAULT 0, refused TEXT)
+            """;
+        // who owns a club that has changed hands, and what he puts in or takes out (Engine.CareerGame.Takeovers)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_owner (club_id INTEGER PRIMARY KEY, since TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
+                                                     backing INTEGER NOT NULL DEFAULT 0, backing_until INTEGER NOT NULL DEFAULT 0,
+                                                     loan_left INTEGER NOT NULL DEFAULT 0, loan_monthly INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_takeover (id INTEGER PRIMARY KEY, season INTEGER NOT NULL, club_id INTEGER NOT NULL, date TEXT NOT NULL,
+                                                        kind TEXT NOT NULL, name TEXT NOT NULL, cleared INTEGER NOT NULL, put_in INTEGER NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS transfer_from ON transfer (from_club_id, date)";
+        yield return "CREATE INDEX IF NOT EXISTS transfer_to ON transfer (to_club_id, date)";
 
         // The players you have put up for sale, and what you want for them. Before this a player
         // you no longer wanted could only be RELEASED — given away, with his contract paid off —
@@ -842,6 +874,15 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_academy (club_id INTEGER PRIMARY KEY, rating REAL NOT NULL,
                                                        spend INTEGER NOT NULL DEFAULT 0, focus TEXT)
+            """;
+        // where the money goes (docs/economy.md): your club's standing rule for money taken beyond the
+        // season's plan — the share to transfers and to wages, in percent, the rest kept — and the share
+        // of a sale fee that reaches the budgets; and how much beyond the plan this season has already
+        // been shared out (its high-water mark). No row is the old way: half of a fee to transfers.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_money_rule (club_id INTEGER PRIMARY KEY, to_transfers INTEGER NOT NULL DEFAULT 0,
+                                                          to_wages INTEGER NOT NULL DEFAULT 0, sale_pc INTEGER NOT NULL DEFAULT 50,
+                                                          season INTEGER NOT NULL DEFAULT 0, shared INTEGER NOT NULL DEFAULT 0)
             """;
         // schema 58: which club took each continental place a country had in an edition, and why
         // (docs/continental-places.md). Settled once per body and edition, before its first draw;

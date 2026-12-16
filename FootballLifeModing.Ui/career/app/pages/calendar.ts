@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
-import { CupDate, Fixture } from '../core/models';
+import { ClubDate, CupDate, Fixture } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { RunToData, RunToDialog } from '../shared/run-to-dialog';
@@ -12,7 +12,7 @@ import { padFocus } from '../shared/pad-list';
 
 interface KeyDate {
   label: string;
-  kind: 'window' | 'season' | 'growth' | 'contract' | 'cup';
+  kind: 'window' | 'season' | 'growth' | 'contract' | 'cup' | 'club';
   /** A cup round you are still to be drawn in carries its cup's logo. */
   badgeKind?: 'competitions' | 'cups';
   badgeId?: number;
@@ -164,7 +164,7 @@ function windowsAround(year: number) {
             @for (k of d.cell.keys; track k.label) {
               <div class="box event" [style.--rule]="keyColour(k.kind)">
                 <span class="rule"></span>
-                <div class="body"><div class="kind">Career · the season turns</div><div class="title">{{ k.label }}</div></div>
+                <div class="body"><div class="kind">{{ k.kind === 'club' ? 'The club' : 'Career · the season turns' }}</div><div class="title">{{ k.label }}</div></div>
               </div>
             }
 
@@ -277,6 +277,7 @@ function windowsAround(year: number) {
     .ev.key.window { color: var(--accent); border-left-color: var(--accent); }
     .ev.key.contract { color: var(--danger); border-left-color: var(--danger); }
     .ev.key.cup { color: #F5B83D; border-left-color: #F5B83D; }
+    .ev.key.club { color: var(--info); border-left-color: var(--info); }
     .league { font-size: 11px; color: var(--faint); }
 
     .side-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
@@ -398,6 +399,7 @@ export class CalendarPage extends CareerPage {
   protected readonly all = signal<Fixture[]>([]);
   /** The cup rounds you are in that haven't been drawn yet, so the day is still worth marking. */
   protected readonly cups = signal<CupDate[]>([]);
+  protected readonly clubDates = signal<ClubDate[]>([]);
   /** The first of the month shown. */
   protected readonly month = signal(new Date(2026, 6, 1));
   protected readonly selected = signal<string>('');
@@ -525,6 +527,8 @@ export class CalendarPage extends CareerPage {
     for (const f of this.all()) if (!f.yours) league.set(f.date, (league.get(f.date) ?? 0) + 1);
     // a cup round you are in but haven't been drawn for is still a day to keep free
     const pencilled = new Map<string, KeyDate[]>();
+    for (const c of this.clubDates())
+      pencilled.set(c.date, [...(pencilled.get(c.date) ?? []), { label: c.label, kind: 'club' }]);
     for (const c of this.cups())
       pencilled.set(c.date, [...(pencilled.get(c.date) ?? []), { label: `${c.competition} · ${c.round}`, kind: 'cup', badgeKind: c.badgeKind as 'competitions' | 'cups', badgeId: c.badgeId }]);
     const today = this.today();
@@ -630,10 +634,12 @@ export class CalendarPage extends CareerPage {
   protected async load() {
     // the league going on around you and the cup rounds to pencil in are the club's; a country has neither
     const club = this.clubTeam() != null;
-    const [mine, all, cups] = await Promise.all([
+    const [mine, all, cups, clubDates] = await Promise.all([
       this.mineNow(), club ? this.api.fixtures({ all: true }) : Promise.resolve([]),
       club ? this.api.cupDates() : Promise.resolve([]),
+      club ? this.api.clubDates().catch(() => []) : Promise.resolve([]),
     ]);
+    this.clubDates.set(clubDates);
     this.mine.set(mine);
     this.all.set(all);
     this.cups.set(cups);
@@ -718,7 +724,7 @@ export class CalendarPage extends CareerPage {
   }
 
   protected keyColour(kind: string) {
-    return kind === 'window' ? 'var(--accent)' : kind === 'contract' ? 'var(--danger)' : kind === 'cup' ? '#F5B83D' : 'var(--purple)';
+    return kind === 'window' ? 'var(--accent)' : kind === 'contract' ? 'var(--danger)' : kind === 'cup' ? '#F5B83D' : kind === 'club' ? 'var(--info)' : 'var(--purple)';
   }
 
   /** Which round of which competition, for the day's panel. */

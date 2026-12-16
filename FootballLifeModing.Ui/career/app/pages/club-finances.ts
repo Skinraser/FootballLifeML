@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { day, money } from '../core/format';
-import { ClubView, FinanceMonth, FinanceOutlook, SeasonBooks, SponsorOffer, SponsorsView } from '../core/models';
+import { ClubView, FinanceMonth, FinanceOutlook, MoneyRuleView, SeasonBooks, SponsorDeal, SponsorOffer, SponsorsView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
-import { confirm } from '../shared/dialogs';
+import { confirm, firstValue, openCareerDialog } from '../shared/dialogs';
+import { MoneyRuleDialog, MoneyRuleResult } from '../shared/money-rule-dialog';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TabBar } from '../shared/tab-bar';
 
@@ -121,6 +122,20 @@ function signed(v: number) {
               <span>Squad value <b>{{ money(f.squadValue) }}</b> · {{ c.squad }} players</span>
               <span>A season is reckoned to bring in <b>{{ money(f.income.total) }}</b></span>
             </div>
+
+            <!-- where money beyond the season's plan and sale fees go (docs/economy.md); A changes it -->
+            @if (rule(); as r) {
+              <button type="button" class="rule" data-pad-row (click)="changeRule(r)">
+                <span class="k">Money beyond the plan</span>
+                <span>Transfers <b>{{ r.toTransfers }}%</b></span>
+                <span>Wages <b>{{ r.toWages }}%</b></span>
+                <span>Kept <b>{{ 100 - r.toTransfers - r.toWages }}%</b></span>
+                <span>Of a sale fee <b>{{ r.salePc }}%</b></span>
+                <span class="spacer"></span>
+                <span>{{ money(r.beyondPlan) }} beyond the plan this season, {{ money(r.shared) }} shared out</span>
+                <kbd>A</kbd>
+              </button>
+            }
           }
 
           @case (1) {
@@ -277,7 +292,7 @@ function signed(v: number) {
                         <span class="slot">{{ o.slotName }}<small>offer</small></span>
                         <div><b>{{ o.sponsor }}</b><small>{{ o.trade }} · {{ o.kindName }} · {{ o.years }} {{ o.years === 1 ? 'season' : 'seasons' }} · closes {{ day(o.closes) }}</small>
                           <p class="pitch">{{ o.pitch }}</p>
-                          <div class="cl"><span>{{ o.clause }}</span><span>{{ o.review }}</span></div></div>
+                          <div class="cl"><span>{{ o.clause }}</span><span>{{ o.review }}</span><span>{{ o.exitPc ? 'Leaving early costs ' + o.exitPc + '% of what is left' : 'Free to leave' }}</span></div></div>
                         <div class="v"><b>{{ money(o.annual) }}</b><small>a season</small>@if (o.bonusPc) { <small>up to {{ money(o.mostPerYear) }}</small> }</div>
                         <span class="sign"><kbd>A</kbd>Sign</span>
                       </button>
@@ -287,7 +302,8 @@ function signed(v: number) {
                 <span class="k">Who pays to be here</span>
                 <div class="list" [attr.data-pad-list]="sp.offers.length ? null : ''">
                   @for (d of sp.deals; track d.slot) {
-                    <div class="deal" tabindex="0" [attr.data-pad-row]="sp.offers.length ? null : ''" (keydown)="listKey($event)">
+                    <div class="deal" tabindex="0" [attr.data-pad-row]="sp.offers.length ? null : ''" (keydown)="listKey($event)"
+                         (keydown.enter)="endDeal(d)" (click)="endDeal(d)">
                       <span class="slot">{{ d.slotName }}</span>
                       <div><b>{{ d.sponsor }}</b><small>{{ d.trade }} · {{ d.kindName }} · signed {{ day(d.signed) }}</small>
                         <div class="cl"><span>{{ d.clause }}</span><span>{{ d.review }}</span></div></div>
@@ -299,12 +315,14 @@ function signed(v: number) {
                         } @else { <small>No bonus: the same whatever happens</small> }
                       </div>
                       <div class="v"><b [class.neg]="d.payable < d.annual" [class.pos]="d.payable > d.annual">{{ money(d.payable) }}</b>
-                        <small>a year · to {{ d.until }}</small>@if (d.payable !== d.annual) { <small>signed at {{ money(d.annual) }}</small> }</div>
+                        <small>a year · to {{ d.until }}</small>@if (d.payable !== d.annual) { <small>signed at {{ money(d.annual) }}</small> }
+                        <small>{{ d.exitPc ? 'leaving costs ' + d.exitPc + '% of what is left' : 'free to leave' }}</small></div>
                     </div>
                   } @empty { <p class="quiet">Nobody has their name on the club yet.</p> }
                 </div>
                 <p class="note">What a deal pays depends on the division you are in, and its bonus on how the season goes. A clause can cut or lift it when
-                  you go down or up. Commercial money comes in monthly.</p>
+                  you go down or up. Commercial money comes in monthly. A on a deal to see what ending it would cost; a sponsor can walk away too,
+                  paying the same fee, if the club falls far enough that the deal costs it more to keep than to leave.</p>
               </section>
             }
           }
@@ -367,6 +385,13 @@ function signed(v: number) {
     .er em { font: 800 16px var(--heading); font-style: normal; }
     .club-line { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); flex: none; }
     .club-line b { color: var(--muted); font: 700 13px var(--heading); }
+    .rule { display: flex; align-items: center; gap: 18px; flex: none; padding: 9px 16px; border-radius: 14px; background: var(--panel);
+      border: 1px solid var(--line); color: var(--faint); font: 400 12.5px var(--body-font); cursor: pointer; text-align: left; }
+    .rule .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .rule b { color: var(--accent); font: 700 13px var(--heading); }
+    .rule .spacer { flex: 1; }
+    .rule kbd { font: 800 11px var(--body-font); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: var(--fill); color: var(--muted); }
 
     .lgd { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
     .lgd span { display: inline-flex; align-items: center; gap: 6px; }
@@ -464,12 +489,13 @@ export class ClubFinancesPage extends CareerPage {
   protected readonly sponsors = signal<SponsorsView | null>(null);
   protected readonly books = signal<SeasonBooks[]>([]);
   protected readonly outlook = signal<FinanceOutlook | null>(null);
+  protected readonly rule = signal<MoneyRuleView | null>(null);
   protected readonly pickedYear = signal<number | null>(null);
 
   protected override selectTab(i: number) {
     this.tab.set(i);
     // a tab with something to move through takes the focus; the others leave it on the tabs
-    requestAnimationFrame(() => padFocus(i === 2 ? '.ss [data-pad-row]' : i === 3 ? '.fin-screen [data-pad-row]' : '.none', { take: true }));
+    requestAnimationFrame(() => padFocus(i === 0 ? '.rule' : i === 2 ? '.ss [data-pad-row]' : i === 3 ? '.fin-screen [data-pad-row]' : '.none', { take: true }));
   }
 
   protected readonly current = computed(() => this.books().find(b => b.current) ?? null);
@@ -646,13 +672,43 @@ export class ClubFinancesPage extends CareerPage {
   }
 
   protected async load() {
-    const [club, sponsors, books, outlook] = await Promise.all([
+    const [club, sponsors, books, outlook, rule] = await Promise.all([
       this.api.club(), this.api.sponsors(), this.api.clubFinanceSeasons(), this.api.financeOutlook().catch(() => null),
+      this.api.moneyRule().catch(() => null),
     ]);
     this.outlook.set(outlook);
+    this.rule.set(rule);
     this.club.set(club);
     this.books.set(books);
     this.sponsors.set(sponsors);
+  }
+
+  /** A on the rule: the popup, and the rule kept as it closes. */
+  protected async changeRule(r: MoneyRuleView) {
+    const ref = openCareerDialog<MoneyRuleDialog, MoneyRuleView, MoneyRuleResult>(this.dialog, MoneyRuleDialog, r, { width: 'min(720px, 90vw)' });
+    const chosen = await firstValue(ref.afterClosed());
+    if (!chosen) return;
+    await this.notify.guard(async () => {
+      this.rule.set(await this.api.setMoneyRule(chosen.toTransfers, chosen.toWages, chosen.salePc));
+    });
+  }
+
+  /** A on a deal: what ending it costs against what the slot fetches today, and the deal ended after a yes. */
+  protected async endDeal(d: SponsorDeal) {
+    await this.notify.guard(async () => {
+      const x = await this.api.sponsorExit(d.slot);
+      const yes = await confirm(this.dialog, {
+        title: `End the ${x.slotName.toLowerCase()} deal with ${x.sponsor}?`,
+        text: `It pays ${money(x.payable)} a season with ${x.yearsLeft} ${x.yearsLeft === 1 ? 'season' : 'seasons'} left. `
+          + `Leaving costs ${money(x.fee)} (${x.exitPc}% of what is left). A slot like this is offered about ${money(x.today)} a season today. `
+          + `Your assistant: ${x.read}`,
+        confirm: `Pay ${money(x.fee)} and end it`,
+      });
+      if (!yes) return;
+      const r = await this.api.buyOutSponsor(d.slot);
+      this.notify.info(r.message);
+      await this.load();
+    });
   }
 
   /** A on an offer: signed after a yes, and the others go. */

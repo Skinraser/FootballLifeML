@@ -21,7 +21,8 @@ import {
   ConversationsView,
   ScoutingView,
   SaleQuote, SellingView,
-  SponsorsView,
+  MoneyRuleView,
+  FacilitiesView, SponsorExit, SponsorsView,
   ContinentalView,
   ContinueResult,
   CounterResult,
@@ -30,7 +31,7 @@ import {
   TalkOptionsView,
   TalkView,
   PromiseView,
-  CupDate,
+  ClubDate, ClubPastView, ClubTransfersView, CupDate,
   CupView,
   ExportReport,
   MarkTarget,
@@ -218,6 +219,9 @@ export class CareerApi {
   abandonLive = (id: number) => this.delete<boolean>(`/fixtures/${id}/live`);
 
   cupDates = () => this.get<CupDate[]>('/cup-dates');
+  clubDates = () => this.get<ClubDate[]>('/club-dates');
+  clubPast = (id: number) => this.get<ClubPastView>(`/clubs/${id}/past`);
+  clubTransfers = (id: number) => this.get<ClubTransfersView>(`/clubs/${id}/transfers`);
   /** side 'nation': the country you manage, its qualifiers, tournament games and friendlies. */
   fixtures = (q: { clubId?: number; round?: number; all?: boolean; season?: number; side?: 'club' | 'nation' } = {}) =>
     this.get<Fixture[]>('/fixtures', q);
@@ -394,9 +398,18 @@ export class CareerApi {
   clubFinanceSeasons = (clubId?: number) => this.get<SeasonBooks[]>('/club/finances/seasons', { clubId });
   /** Your club's balance week by week, and where the season is heading. */
   financeOutlook = () => this.get<FinanceOutlook | null>('/club/finances/outlook');
+  /** Where money beyond the season's plan and sale fees go, and how far the board lets it go. */
+  moneyRule = () => this.get<MoneyRuleView | null>('/club/finances/rule');
+  setMoneyRule = (toTransfers: number, toWages: number, salePc: number) =>
+    this.post<MoneyRuleView>('/club/finances/rule', { toTransfers, toWages, salePc });
   /** Who pays to have their name on the club, and the proposals waiting for an answer. */
   sponsors = () => this.get<SponsorsView>('/club/sponsors');
   acceptSponsor = (id: number) => this.post<{ message: string }>(`/club/sponsors/${id}/accept`, {});
+  facilities = () => this.get<FacilitiesView>('/club/facilities');
+  setFacilitySpend = (kind: string, spend: number) => this.post<FacilitiesView>(`/club/facilities/${kind}`, { spend });
+  askToExpand = (size: string) => this.post<{ yes: boolean; said: string; facilities: FacilitiesView }>('/club/ground/expand', { size });
+  sponsorExit = (slot: string) => this.get<SponsorExit>(`/club/sponsors/${slot}/exit`);
+  buyOutSponsor = (slot: string) => this.post<{ message: string }>(`/club/sponsors/${slot}/buy-out`, {});
   /** The clubs asking for a pre-season friendly, and the six on the dates now. */
   friendlies = () => this.get<FriendliesView | null>('/friendlies');
   pickFriendly = (date: string, offerId: number | null) => this.put<FriendliesView>(`/friendlies/${date}`, { offerId });

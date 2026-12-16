@@ -333,6 +333,8 @@ public sealed partial class CareerGame
         var (emphasis, intensity) = Plan();
         var focuses = Focuses();
         var myClub = MyClub(c) ?? 0;
+        // and the training ground of yours, where it stands above or below your standing (CareerGame.Facilities)
+        var ground = Sim.Facilities.Growth(FacilityLift(myClub, Sim.Facilities.Training));
         WarmStaff();
         using (var tx = _conn.BeginTransaction())
         {
@@ -342,7 +344,7 @@ public sealed partial class CareerGame
                 var staff = StaffAt(club);
                 var mine = club == myClub;
                 var factor = TrainingRules.GrowthFactor(staff, p.Position == Positions.GK,
-                    mine ? emphasis : Emphasis.Balanced, mine ? intensity : Intensity.Normal, p.Position, p.Age);
+                    mine ? emphasis : Emphasis.Balanced, mine ? intensity : Intensity.Normal, p.Position, p.Age) * (mine ? ground : 1);
                 var rng = Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber);
                 if (!growth.TryGetValue(p.Id, out var g))
                 {

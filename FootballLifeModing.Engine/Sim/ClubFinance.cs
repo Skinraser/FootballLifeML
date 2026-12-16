@@ -343,6 +343,43 @@ public static class ClubFinance
         return Economy.Round(tv * PrizeOfTv * share);
     }
 
+    /// <summary>
+    /// How money the club did not plan on is shared between the budgets (docs/economy.md, "Where
+    /// the money goes"): your shares to transfers and to wages, scaled down together to the most the
+    /// board lets go to the budgets. Money for wages is weighed at a year of them, as the board weighs
+    /// it, and never adds more a week than <paramref name="wageRoom"/>, which is what the club can
+    /// carry and still break even. Whatever does not go to a budget stays in the bank.
+    /// </summary>
+    /// <param name="amount">The money to share.</param>
+    /// <param name="toTransfers">Your share to the transfer budget, in percent.</param>
+    /// <param name="toWages">Your share to the wage budget, in percent.</param>
+    /// <param name="most">The most, in percent, the board lets go to the budgets together.</param>
+    /// <param name="wages">Whether the board lets any of it become wages.</param>
+    /// <param name="wageRoom">The most the wage budget may still rise a week.</param>
+    public static (long Transfers, long WagesWeekly, long Kept) SplitWindfall(long amount, int toTransfers, int toWages,
+                                                                            int most, bool wages, long wageRoom)
+    {
+        if (amount <= 0) return (0, 0, amount);
+        double t = Math.Clamp(toTransfers, 0, 100), w = wages ? Math.Clamp(toWages, 0, 100) : 0;
+        var cap = Math.Clamp(most, 0, 100);
+        if (t + w > cap)
+        {
+            var k = cap / (t + w);
+            t *= k;
+            w *= k;
+        }
+        var transfers = (long)Math.Round(amount * t / 100);
+        var weekly = Math.Min((long)Math.Round(amount * w / 100) / 52, Math.Max(0, wageRoom));
+        return (transfers, weekly, amount - transfers - weekly * 52);
+    }
+
+    /// <summary>
+    /// The most a club's wage budget may be a week and still leave it breaking even on what it is
+    /// reckoned to earn: the second line of <see cref="WageBudget"/>, without its savings.
+    /// </summary>
+    public static long BreakEvenWages(long income) =>
+        Math.Max(0, Economy.Round((income - Operating(income)) / (1 + RunningOfWages) / 52.0));
+
     /// <summary>What one night of a competition pays, from what the clubs in it earn.</summary>
     public static long ContinentalFee(long fieldIncome) => Economy.Round(fieldIncome * ContinentalShare);
 }

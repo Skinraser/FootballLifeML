@@ -16,7 +16,7 @@ type Of<K extends MessageCard['card']> = Extract<MessageCard, { card: K }>;
 
 /** The kinds of card this component draws; message-card.ts draws the rest. */
 export const MORE_CARDS: string[] = [
-  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'talk', 'pledge', 'scout', 'staff', 'prize', 'reputation', 'manager',
+  'award', 'awards', 'job', 'dressing', 'move', 'people', 'objectives', 'season', 'movement', 'press', 'talk', 'pledge', 'scout', 'staff', 'prize', 'reputation', 'manager', 'crowd', 'windfall',
 ];
 
 const ordinal = (n: number) => {
@@ -81,6 +81,8 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       : { lead: d.players[0]?.player?.name ?? '', strong: d.players[0]?.reads ?? '' };
     case 'staff': return { lead: d.role, strong: `${d.quality}` };
     case 'prize': return { lead: '', strong: money(d.amount), tail: `${ordinal(d.place)} place` };
+    case 'crowd': return { lead: d.up ? 'Warmer' : d.down ? 'Cooler' : 'Mood', strong: d.mood, tail: d.crowds.length ? `${d.crowds.length} home` : undefined, down: d.down };
+    case 'windfall': return { lead: 'To transfers', strong: money(d.transfers), tail: d.weekly ? `+${money(d.weekly)}/wk wages` : undefined };
     case 'reputation': return { lead: 'Reputation', strong: `${d.to}`, tail: d.to === d.from ? 'holds' : `${d.to > d.from ? '+' : ''}${d.to - d.from}`, down: d.to < d.from };
     case 'manager': return { lead: '', strong: d.why };
     default: return null;
@@ -446,6 +448,37 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
       </div>
     }
 
+    @if (crowd(); as x) {
+      <div class="mc-tiles three">
+        <div class="mc-tile"><small>{{ x.month }}</small><b class="h">{{ x.mood }}</b><small>{{ x.up || x.down ? 'was ' + x.was : 'as it was' }}</small></div>
+        @if (x.crowds.length) {
+          <div class="mc-tile"><small>Home crowds</small><b class="h">{{ avgCrowd(x).toLocaleString('en-GB') }}</b><small>{{ x.crowds.length }} {{ x.crowds.length === 1 ? 'match' : 'matches' }}{{ x.soldOut ? ' · ' + x.soldOut + ' sold out' : '' }}</small></div>
+          <div class="mc-tile" [class.gold]="x.taken >= x.planned"><small>The gate</small><b class="h">{{ money(x.taken) }}</b><small>the club planned on {{ money(x.planned) }}</small></div>
+        }
+      </div>
+      @if (x.moves.length) {
+        <div class="panel-in">
+          <small class="caps">What moved them</small>
+          @for (m of x.moves; track m.what) { <div class="mc-row small"><span [class.up]="m.up" [class.down]="!m.up">{{ m.up ? '▲' : '▼' }}</span><span>{{ m.what }}</span></div> }
+        </div>
+      }
+      @if (x.wants.length || x.onHim.length) {
+        <div class="panel-in">
+          <small class="caps">What they want</small>
+          @for (w of x.wants; track w.text) { <div class="mc-row small"><span [class.up]="w.done === true" [class.down]="w.done === false">{{ w.done === true ? '✓' : w.done === false ? '✗' : '·' }}</span><span>{{ w.text }}</span></div> }
+          @if (x.onHim.length) { <div class="mc-row small"><span class="down">!</span><span>They are on {{ x.onHim.join(' and ') }}</span></div> }
+        </div>
+      }
+    }
+
+    @if (windfall(); as x) {
+      <div class="mc-tiles three">
+        <div class="mc-tile gold"><small>Beyond the plan</small><b class="h">{{ money(x.amount) }}</b><small>{{ x.month }}</small></div>
+        <div class="mc-tile"><small>To transfers</small><b class="h">{{ money(x.transfers) }}</b>@if (x.weekly) { <small>and {{ money(x.weekly) }} a week for wages</small> }</div>
+        <div class="mc-tile"><small>Kept in the bank</small><b class="h">{{ money(x.kept) }}</b></div>
+      </div>
+    }
+
     @if (reputation(); as x) {
       <div class="panel-in mc-row">
         <fl-crest kind="clubs" [id]="x.team.id" [name]="x.team.name" style="--crest-size: 46px" />
@@ -565,6 +598,9 @@ export class MoreCards {
   protected readonly MANAGER_STAGES: Record<string, string> = { appointed: 'Appointed', first: 'First job', sacked: 'Sacked', retired: 'Retires' };
   protected readonly present = (x: unknown) => x !== null && x !== undefined && x !== '';
   protected readonly prize = this.pick('prize');
+  protected readonly crowd = this.pick('crowd');
+  protected readonly windfall = this.pick('windfall');
+  protected avgCrowd(x: Of<'crowd'>) { return x.crowds.length ? Math.round(x.crowds.reduce((a, g) => a + g.crowd, 0) / x.crowds.length) : 0; }
   protected readonly reputation = this.pick('reputation');
 
   /** The offer, the request or the question as it stands now: answered on the card only while still open. */

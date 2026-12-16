@@ -48,6 +48,9 @@ public sealed partial class CareerGame
 
     void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c)
     {
+        // what of the fee reaches the seller's budgets: half, to transfers, unless it is your club
+        // and you have said otherwise (CareerGame.MoneyRule). Read before the move's transaction opens.
+        var toBudgets = from is { } selling && selling == MyClub(c) && fee > 0 ? SaleToBudgets(selling, fee) : (fee / 2, 0L);
         using var tx = _conn.BeginTransaction();
         // what he was on before he moved, which is what comes off his old club's wage bill
         // (a man with no contract is on what his place in his squad would pay, as his club's bill has him: Uncontracted)
@@ -72,7 +75,7 @@ public sealed partial class CareerGame
             VALUES (@date, @playerId, @from, @to, @fee, (SELECT level FROM player WHERE id = @playerId))
             """,
             new { date = Iso(d), playerId, from, to, fee }, tx);
-        MoveMoney(from, to, fee, wage, oldWage, tx);
+        MoveMoney(from, to, fee, wage, oldWage, toBudgets, tx);
         if (to == c.ClubId) _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId }, tx);
         if (from == c.ClubId) _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
         _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);

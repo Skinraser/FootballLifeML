@@ -56,6 +56,8 @@ export interface Fixture {
 
 /** A cup round your club is in that hasn't been drawn yet (CareerGame.Cups.cs). */
 export interface CupDate { date: string; competition: string; round: string; badgeKind: string; badgeId: number }
+/** A date the club keeps (CareerGame.ClubDates): a sponsor's offer closing, the board's review, a stand opening. */
+export interface ClubDate { date: string; label: string; kind: 'sponsor' | 'friendlies' | 'board' | 'ground' | 'academy' }
 
 export interface Goal { minute: number; clubId: number; scorer: string | null; assist: string | null }
 
@@ -489,6 +491,14 @@ export type MessageCard =
   | { card: 'scout'; scout: string; competition: string | null; found: number; players: { player: CardPlayer | null; reads: string; known: string }[] }
   | { card: 'staff'; stage: 'joined' | 'left'; name: string; role: string; quality: number; wage: number; cost: number }
   | { card: 'prize'; competition: string; season: string; amount: number; place: number; of: number }
+  | {
+      card: 'crowd'; month: string; mood: string; was: string; up: boolean; down: boolean;
+      moves: { up: boolean; what: string }[];
+      crowds: { fixtureId: number; date: string; opponent: string; crowd: number; fill: number; gate: number }[];
+      soldOut: number; taken: number; planned: number; favourites: string[]; onHim: string[];
+      wants: { text: string; done: boolean | null }[];
+    }
+  | { card: 'windfall'; month: string; amount: number; transfers: number; weekly: number; kept: number }
   | { card: 'reputation'; campaign: string; team: CardClub; from: number; to: number; standing: number }
   | { card: 'campaign'; campaign: string; team: CardClub; detail: string; changed: string[] }
   | {
@@ -1368,6 +1378,8 @@ export interface ClubView { id: number; name: string; nation: string | null; com
 
 /** A deal the club has signed: who pays, what for, and what it is worth (docs/sponsorship.md). */
 export interface SponsorDeal {
+  /** What leaving it early costs, as a share of the guaranteed money still to come. */
+  exitPc: number;
   slot: string;
   slotName: string;
   sponsor: string;
@@ -1399,6 +1411,27 @@ export interface SponsorOffer extends Omit<SponsorDeal, 'signed' | 'until' | 'pa
   pitch: string;
   years: number;
   closes: string;
+}
+
+/**
+ * Where money beyond the season's plan and sale fees go (docs/economy.md). The shares are percent,
+ * in steps of ten; the board's limits come with its own words, never its character.
+ */
+export interface MoneyRuleView {
+  toTransfers: number;
+  toWages: number;
+  salePc: number;
+  /** The most of a windfall the board lets go to the budgets together. */
+  mostToBudgets: number;
+  /** The most of a sale fee it lets go to them. */
+  mostOfSales: number;
+  wagesAllowed: boolean;
+  /** How the board puts it. */
+  board: string;
+  /** What the club has taken beyond its plan this season. */
+  beyondPlan: number;
+  /** What of it has been shared out so far. */
+  shared: number;
 }
 
 export interface SponsorsView {
@@ -2621,3 +2654,20 @@ export interface WorldAwards {
 }
 
 export interface PapersView { saga: 'open' | 'hot' | 'over' | null; ending: string | null; steps: { date: string; source: string; text: string }[] }
+
+/** Any club's past (CareerGame.ClubPast). */
+export interface HonourLine { competition: string; kind: 'league' | 'cup' | 'continental'; count: number; seasons: { season: string; before: boolean }[] }
+export interface ClubSeasonLine { season: string; league: string; position: number; of: number; move: string | null; trophies: string[]; manager: string | null; before: boolean }
+export interface ClubPastView { clubId: number; club: string; since: string; honours: HonourLine[]; seasons: ClubSeasonLine[]; records: ClubRecord[]; owner: string | null }
+export interface ClubMove { date: string; playerId: number; player: string; in: boolean; otherId: number | null; other: string | null; fee: number; level: number | null }
+export interface ClubWindow { window: string; spent: number; received: number; ins: ClubMove[]; outs: ClubMove[] }
+export interface ClubTransfersView { clubId: number; club: string; spent: number; received: number; recordSigning: ClubMove | null; recordSale: ClubMove | null; windows: ClubWindow[] }
+
+/** What ending one of your deals would cost (CareerGame.SponsorExit). */
+export interface SponsorExit { slot: string; slotName: string; sponsor: string; payable: number; yearsLeft: number; exitPc: number; fee: number; today: number; gain: number; read: string }
+
+/** What stands behind the team besides its staff (CareerGame.Facilities). */
+export interface FacilityView { kind: string; name: string; rating: number; standing: number; spend: number; what: string }
+export interface StandView { size: string; name: string; seats: number; cost: number; starts: string; opens: string; season: number }
+export interface WorksView { size: string; seats: number; starts: string; opens: string; cost: number; paid: number }
+export interface FacilitiesView { facilities: FacilityView[]; ordinary: number; seats: number; built: number; soldOut: number; of: number; works: WorksView | null; stands: StandView[] }

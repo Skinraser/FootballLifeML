@@ -152,6 +152,9 @@ static class CareerEndpoints
                     .OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList();
             }));
         // the cup rounds your club is in but hasn't been drawn for, so the calendar can pencil them in
+        g.MapGet("/clubs/{id:long}/past", (World w, long id) => Get(w, c => c.ClubPast(id)));
+        g.MapGet("/clubs/{id:long}/transfers", (World w, long id) => Get(w, c => c.ClubTransfers(id)));
+        g.MapGet("/club-dates", (World w) => Get(w, c => c.ClubDates()));
         g.MapGet("/cup-dates", (World w, long? clubId) => Get(w, c => c.CupDates(clubId ?? c.MyClubId() ?? 0)));
 
         g.MapGet("/fixtures/{id:long}", (World w, long id) => Get(w, c => c.Match(id)));
@@ -318,6 +321,14 @@ static class CareerEndpoints
         g.MapGet("/club/finances/seasons", (World w, long? clubId) => Get(w, c => c.FinanceSeasons(clubId)));
         // the balance week by week and where the season is heading (docs/economy.md)
         g.MapGet("/club/finances/outlook", (World w) => Get(w, c => c.FinanceOutlook()));
+        // where money beyond the season's plan and sale fees go, and how far the board lets it go (docs/economy.md)
+        g.MapGet("/club/sponsors/{slot}/exit", (World w, string slot) => Get(w, c => c.SponsorExit(slot)));
+        g.MapPost("/club/sponsors/{slot}/buy-out", (World w, string slot) => Run(w, c => new { message = c.BuyOutSponsor(slot) }));
+        g.MapGet("/club/facilities", (World w) => Get(w, c => c.FacilitiesOf()));
+        g.MapPost("/club/facilities/{kind}", (World w, string kind, FacilitySpendRequest r) => Run(w, c => c.SetFacilitySpend(kind, r.Spend)));
+        g.MapPost("/club/ground/expand", (World w, ExpandRequest r) => Run(w, c => c.AskToExpand(r.Size)));
+        g.MapGet("/club/finances/rule", (World w) => Get(w, c => c.MoneyRule()));
+        g.MapPost("/club/finances/rule", (World w, MoneyRuleRequest r) => Run(w, c => c.SetMoneyRule(r.ToTransfers, r.ToWages, r.SalePc)));
         // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
         g.MapGet("/club/sponsors", (World w) => Get(w, c => c.Sponsors()));
         // the clubs asking for a pre-season friendly, and the six you take (docs/pre-season.md)
@@ -419,6 +430,9 @@ public sealed record TrainingRequest(string Emphasis, string Intensity);
 
 /// <summary>What goes into your academy a season, and what your head of youth looks for (docs/youth.md).</summary>
 public sealed record AcademyPlanRequest(long Spend, string? Focus);
+public sealed record FacilitySpendRequest(long Spend);
+public sealed record ExpandRequest(string Size);
+public sealed record MoneyRuleRequest(int ToTransfers, int ToWages, int SalePc);
 public sealed record FocusRequest(long PlayerId, string Focus);
 public sealed record SendOutRequest(long PlayerId, int WageShare);
 public sealed record RenewRequest(long Wage, int Years);

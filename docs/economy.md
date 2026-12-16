@@ -349,10 +349,74 @@ or every club rich. The value curve itself is pinned at four points — about �
 €300k at 72, €35m at 81 and €200m at 89 — and so is the fact that the wage is a falling share of
 the value, so a recalibration cannot drift unnoticed.
 
+## Where the money goes
+
+Status: built 2026-12-16. Code: `CareerGame.MoneyRule.cs`, `ClubFinance.SplitWindfall`. Screen:
+Club → Finances → Overview, the *Money beyond the plan* row (A opens the popup).
+
+The budgets are set on 30 June. Money your club takes during the season beyond what they were
+planned on used to reach them only next summer, through the bank. You now set one standing rule:
+
+- what share of the money **beyond the plan** goes to the transfer budget;
+- what share goes to the wage budget, weighed at a year of wages (€5.2m is €100k a week);
+- what share of a **sale fee** reaches the budgets. This replaces the fixed half, and it is divided
+  between transfers and wages as the rule divides a windfall.
+
+The rest stays in the bank. With no rule set, the club does exactly what it always did: nothing is
+shared, and half of a sale fee goes to transfers.
+
+**Beyond the plan** is what the club has taken from football this season (gate, broadcasting,
+sponsors, prize money) less what the plan reckoned on so far: the month's broadcasting and sponsors'
+money for every 1st since the season opened (or since the career began, in its first season), and
+the reckoned gate for every home league match played. Cup and European home gates, prize money,
+sponsors' bonuses and a fuller ground than reckoned are all beyond it.
+
+On the 1st of each month, after the month's money is paid, whatever has come in beyond the plan
+since the last time is shared out, and the inbox says how. A month that falls behind takes nothing
+back from the budgets; the next windfall first makes the shortfall up. Nothing reaches a budget
+while the balance is below zero. Wages are never raised past the break-even line of `WageBudget`
+(`ClubFinance.BreakEvenWages`).
+
+**What the board allows** comes from its character, and the screen shows only its words:
+
+| The board | The most to the budgets | Of a sale fee | Wages |
+|---|---|---|---|
+| Careful ≥ 0.6 | 30% | 30% | not while wages are over 60% of income |
+| Backed ≥ 0.5 | 100% | 100% | yes |
+| Develops ≥ 0.5 and Careful ≥ 0.4 (a selling club) | 100% | 50% | yes |
+| Any other | 70% | 70% | yes |
+
+The world's clubs keep half of a fee for transfers; their windfalls reach next season through the
+bank, as before. Tests: `MoneyRuleTests`.
+
+## Facilities and the ground
+
+Status: built 2026-12-16 (`Sim/Facilities.cs`, `CareerGame.Facilities.cs`). Your training ground and
+medical department are ratings that move each summer like the academy, from what you put in (paid
+then, as running costs). They act only where they stand above or below your standing: at most +4%
+growth, −15% training injuries, −10% injury length and +3% recovery; at worst a little less the
+other way. The world's clubs keep none and are neutral.
+
+The ground still grows with the club. You can ask the board for a corner (+10%), a stand (+25%) or
+a rebuilt ground (+50%), at eight seasons of a full seat's takings, paid monthly while the works run
+(a tenth of the ground shut meanwhile). The board answers from how often the ground was full, the
+bank, its confidence in you and its character. New seats fill only on days the old ground would
+have overflowed, so they pay only at a club that sells out.
+
+## Owners and takeovers
+
+Status: built 2026-12-16 (`Sim/Takeover.cs`, `CareerGame.Takeovers.cs`), not yet calibrated over
+a ten-season run. Each summer, before the budgets, a top- or second-division club whose owner wants
+out (two losing seasons, debt over a quarter of a season's income, relegation) and that a buyer
+wants (rich league, big city, under-achieving, little debt) is sold — one a division at most. An
+investor clears the debt, puts in half a season to a season and a half of income and backs the club
+for five seasons; a consortium of the town clears half the debt and cuts running costs a tenth; an
+asset-stripper turns the debt into a loan the club repays monthly. The board's character follows
+from the new money on its own.
+
 ## What is not modelled yet
 
-Cup prize money, parachute payments, stadium expansion, moving money between the transfer and wage
-budgets, and financial fair play. Amortisation of transfer fees is not modelled as such either —
+Stadium expansion and financial fair play. Amortisation of transfer fees is not modelled as such either —
 the operating cost above stands in for it, which is honest about the money but not about which
 transfer it came from. They are in [roadmap.md](roadmap.md).
 

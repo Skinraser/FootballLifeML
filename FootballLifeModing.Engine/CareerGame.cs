@@ -787,6 +787,15 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // before the month's money is paid out of them (docs/sponsorship.md)
                 ReviewSponsorsMonthly(d);
                 PayMonthly();
+                // money taken beyond the season's plan, shared out by your rule before the month's
+                // report says where the budgets stand (CareerGame.MoneyRule)
+                ShareWindfall(d);
+                // and last month's crowd, read back by your assistant (CareerGame.CrowdReport)
+                CrowdReport(d);
+                // and the works on the ground paid for, and a stand opened on its day (CareerGame.Facilities)
+                GroundMonth(d);
+                // and the new owners' money in and out (CareerGame.Takeovers)
+                OwnersMonth(d);
                 if (MyClub(c) is { } at) MonthlyReport(d, at);
                 PlayerOfTheMonth(d);
                 // the month just gone, in the manager's diary (CareerGame.Diary)

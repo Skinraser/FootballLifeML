@@ -212,6 +212,10 @@ public sealed partial class CareerGame
         if (matches.Count == 0) return;
         // what every club's physio is worth, read before the transaction opens (CareerGame.Staff)
         WarmStaff();
+        // and your medical department, read the same way (CareerGame.Facilities)
+        var mineForMedical = Current is { } atClub ? MyClub(atClub) ?? 0 : 0;
+        ClubStandings();
+        var medicalLift = mineForMedical == 0 ? 0 : FacilityLift(mineForMedical, Sim.Facilities.Medical, outer);
         using var own = outer == null ? _conn.BeginTransaction() : null;
         var tx = outer ?? own!;
         static int? Pens(SimResult r, bool home) => r.HomePens == 0 && r.AwayPens == 0 ? null : home ? r.HomePens : r.AwayPens;
@@ -283,6 +287,8 @@ public sealed partial class CareerGame
                 var injury = p.InjuryDays > 0 ? InjuryNames[p.InjuryDays <= 10 ? 0 : p.InjuryDays <= 30 ? 1 : 2][injuryRng.Next(4)] : null;
                 // a club's physio is what decides how long he is out (docs/training-and-staff.md)
                 var days = p.InjuryDays > 0 ? TrainingRules.Treated(p.InjuryDays, StaffAt(p.Home ? m.Home : m.Away)) : 0;
+                // and your medical department, where it is better or worse than a club your size keeps (CareerGame.Facilities)
+                if (days > 0 && (p.Home ? m.Home : m.Away) == mineForMedical) days = Sim.Facilities.Treated(days, medicalLift);
                 return new
                 {
                     id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, 70)), rating = p.Rating,
@@ -611,7 +617,8 @@ public sealed partial class CareerGame
         if (Managing(c))
         {
             var (_, intensity) = Plan();
-            var mine = TrainingRules.Recovery(StaffAt(AtWork(c)), intensity) - MatchSim.Recovery;
+            var mine = TrainingRules.Recovery(StaffAt(AtWork(c)), intensity)
+                       * Sim.Facilities.Recovery(FacilityLift(AtWork(c), Sim.Facilities.Medical)) - MatchSim.Recovery;
             if (Math.Abs(mine) > 0.01)
                 _conn.Execute("""
                     UPDATE player_state SET fitness = max(20, min(100, fitness + @mine))

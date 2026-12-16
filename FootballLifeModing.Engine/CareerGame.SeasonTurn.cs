@@ -94,6 +94,9 @@ public sealed partial class CareerGame
             // and, with the squads as they will start the season, each club is given next season's
             // money out of what it earned over the one just gone (docs/economy.md). The season it
             // keeps is the one that ended: 2026/27 on 30 June 2027, 2027 on 31 December 2027.
+            // but first the clubs whose owners want out and that somebody wants in change hands, so the
+            // new money is in this summer's budgets (CareerGame.Takeovers)
+            Takeovers(d, calendarYear ? d.Year : d.Year - 1);
             PlanFinances(d, calendarYear ? d.Year : d.Year - 1);
             // and the world's managers whose contracts end with this season: renewed or let go
             // (CareerGame.ManagerPeople, docs/manager-contracts.md)

@@ -82,7 +82,9 @@ public sealed partial class CareerGame
         if (!Managing(c)) return;
         var (_, intensity) = Plan();
         var staff = StaffAt(AtWork(c));
-        var chance = TrainingRules.InjuryChance(staff, intensity);
+        // and medical, where it stands above or below your standing (CareerGame.Facilities)
+        var medical = FacilityLift(AtWork(c), Sim.Facilities.Medical);
+        var chance = TrainingRules.InjuryChance(staff, intensity) * Sim.Facilities.InjuryChance(medical);
         var hurt = new List<(long Id, string Name, int Days)>();
         foreach (var p in Squad(AtWork(c), d))
         {
@@ -90,7 +92,7 @@ public sealed partial class CareerGame
             if (rng.NextDouble() >= chance) continue;
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM player_state WHERE player_id = @id AND injured_until > @d",
                     new { id = p.Id, d = Iso(d) }) > 0) continue;
-            hurt.Add((p.Id, p.Name, TrainingRules.Treated(TrainingRules.InjuryDays(rng), staff)));
+            hurt.Add((p.Id, p.Name, Sim.Facilities.Treated(TrainingRules.Treated(TrainingRules.InjuryDays(rng), staff), medical)));
         }
         if (hurt.Count == 0) return;
         using (var tx = _conn.BeginTransaction())
