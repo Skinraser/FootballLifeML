@@ -5,6 +5,11 @@
 
 :host {
   display: grid;
+  // The one column is the window's width, never more. Left to itself a grid column grows to its
+  // widest child, so a screen or a row of tabs wider than the window widened the whole frame —
+  // the top bar and Continue with it — past the right edge of a full-screen window, where the
+  // page clips it. Now what is too wide scrolls inside its own bar or the screen instead.
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--topbar-h) var(--subnav-h) minmax(0, 1fr) var(--hints-h);
   grid-template-areas:
     'top'
@@ -310,10 +315,13 @@
   .top .sections { gap: 2px; a { padding: 0 12px; } }
   .top .advance { padding: 0 14px 0 16px; small { display: none; } }
   .pages { gap: 18px; padding: 0 16px; }
+  :host .hints { gap: 14px; padding: 0 16px; }
+  :host .hints .save-link small { max-width: 150px; }
 }
 
 @media (max-width: 1240px) {
   .top .club { max-width: 190px; }
+  :host .hints .keys { display: none; }
   .top .when small { display: none; }
   .top .pad { display: none; }
   .top .sections a { font-size: 13px; padding: 0 9px; }
@@ -343,9 +351,22 @@
   border-top: 1px solid var(--bar-line);
   font-size: 12.5px;
   color: var(--muted);
+  // a screen with many hints in a narrow window: its hints give way rather than pushing the link
+  // and Start past the right edge
+  min-width: 0;
 
-  .grow { flex: 1; }
-  .hint { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .screen-hints {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    overflow: hidden;
+    // whole hints only: one that no longer fits wraps onto a second line, which the bar hides
+    flex-wrap: wrap;
+    height: 22px;
+  }
+  .hint { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; height: 22px; }
   .hint.muted { color: var(--faint); }
   .keys { font-size: 12px; }
 
@@ -359,6 +380,7 @@
     font: 700 11px var(--body-font);
     background: var(--fill);
     color: var(--faint);
+    flex: none;
 
     &.a { background: var(--win); color: #04210f; }
     &.b { background: var(--loss); color: #fff; }
@@ -372,6 +394,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
     text-decoration: none;
     color: var(--text);
 

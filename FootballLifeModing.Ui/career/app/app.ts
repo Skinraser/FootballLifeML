@@ -139,10 +139,12 @@ function parseHints(hints: string) {
       <main class="content stage"><router-outlet /></main>
 
       <footer class="hints">
-        @for (h of hints(); track $index) {
-          <span class="hint"><span class="pad-btn" [class]="h.cls">{{ h.button }}</span>{{ h.text }}</span>
-        }
-        <span class="grow"></span>
+        <!-- the screen's own hints: in a narrow window the last ones drop off, the rest stay whole -->
+        <span class="screen-hints">
+          @for (h of hints(); track $index) {
+            <span class="hint"><span class="pad-btn" [class]="h.cls">{{ h.button }}</span>{{ h.text }}</span>
+          }
+        </span>
         @if (!dialogOpen()) {
           @if (pad.canGoBack()) { <span class="hint"><span class="pad-btn wide">LS</span>Back</span> }
           <span class="hint muted keys">Keyboard: arrows, Enter, Esc, Ctrl+Tab, Alt+← back</span>
