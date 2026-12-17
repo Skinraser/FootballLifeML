@@ -207,7 +207,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
-                                       "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
+                                       "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_nation_rating_season", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job", "career_manager_contract",
                                        "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size",
                                        "career_friendlies", "career_friendly_offer", "career_set_pieces", "career_drill", "career" })
@@ -244,6 +244,12 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         EnsurePeople(squads, season, SeasonCalendar.Start(season));
         var bills = squads.ToDictionary(s => s.Key, s => WageBill(s.Key, s.Value));
         using var tx = _conn.BeginTransaction();
+        // the FIFA ranking as the season just gone ended, before the new one moves it
+        if (!first)
+            _conn.Execute("""
+                INSERT OR IGNORE INTO career_nation_rating_season (season, club_id, points, played)
+                SELECT @last, club_id, points, played FROM career_nation_rating
+                """, new { last = season - 1 }, tx);
         if (!already)
             _conn.Execute("""
                 INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, phase)

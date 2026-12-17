@@ -28,45 +28,64 @@ public sealed partial class CareerGame
 {
     /// <param name="ClubId">Our club, or null for a club of the file the database does not have.</param>
     /// <param name="Floored">The total is its association's share, not its own points.</param>
-    /// <param name="Moved">Places gained (+) or lost since the file's ranking.</param>
+    /// <param name="Moved">Places gained (+) or lost since the season before the one shown.</param>
     public sealed record ClubRankRow(int Rank, long? ClubId, string Club, string Code, string Nation, long NationId,
                                      IReadOnlyList<double?> Values, double Total, bool Floored, int Moved, bool Yours);
 
     /// <param name="Live">Counted from the career's matches; otherwise the file's table as published.</param>
+    /// <param name="Seasons">For a ranking the career keeps, the seasons it can be shown as it stood after,
+    /// newest first, back to the file's published table; <see cref="Back"/> is the index of the one shown.</param>
     public sealed record ClubRankingView(string BodyId, string BodyName, string RankingId, string Name, bool Live,
-                                         IReadOnlyList<string> Columns, IReadOnlyList<ClubRankRow> Rows);
+                                         IReadOnlyList<string> Columns, IReadOnlyList<ClubRankRow> Rows,
+                                         IReadOnlyList<string>? Seasons = null, int Back = 0);
 
     static bool LiveClubMethod(string method) => method is "uefa_club" or "caf_club";
 
     /// <summary>Every confederation's ranking of its clubs, as it stands in the career.</summary>
-    public List<ClubRankingView> ClubRankings()
+    /// <param name="bodyId">Only that confederation's rankings; with <paramref name="rankingId"/>, only that one.</param>
+    /// <param name="back">How many of the latest played editions to leave out: the ranking as it stood that many seasons ago.</param>
+    public List<ClubRankingView> ClubRankings(string? bodyId = null, string? rankingId = null, int back = 0)
     {
         var nations = _conn.Rows<(string Code, string Name, long Id)>("SELECT code, name, id FROM nation WHERE code IS NOT NULL")
             .GroupBy(n => n.Code, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => (g.First().Name, g.First().Id), StringComparer.OrdinalIgnoreCase);
         var mine = Current is { } c && Managing(c) ? c.ClubId : (long?)null;
         var views = new List<ClubRankingView>();
-        foreach (var body in Bodies().Where(b => b.Kind == "confederation"))
-        foreach (var def in body.Rankings.Where(r => r.Of == "club" && r.Table.Count > 0))
+        foreach (var body in Bodies().Where(b => b.Kind == "confederation"
+                                                 && (bodyId == null || string.Equals(b.Id, bodyId, StringComparison.OrdinalIgnoreCase))))
+        foreach (var def in body.Rankings.Where(r => r.Of == "club" && r.Table.Count > 0 && (rankingId == null || r.Id == rankingId)))
         {
             var live = LiveClubMethod(def.Method);
-            var (columns, rows, ranked) = live ? LiveClubs(body, def) : PublishedClubs(body, def);
-            var was = RankingTable.Ranked(body, def).Select((r, i) => (r, i))
-                .GroupBy(x => Key(x.r.Row.Code, x.r.Row.Name)).ToDictionary(g => g.Key, g => g.First().r.Rank);
+            var seasons = live ? RankingSeasons(body, def.Columns.LastOrDefault()?.Label) : null;
+            var leaveOut = seasons == null ? 0 : Math.Clamp(back, 0, seasons.Count - 1);
+            // the ranking as the edition after the last one counted began: every edition from it on left out
+            var editions = PlayedEditions(body);
+            int? before = leaveOut > 0 ? editions[^leaveOut] : null;
+            var (columns, rows, ranked) = live ? LiveClubs(body, def, before) : PublishedClubs(body, def);
+            // the places moved since the season before the one shown: the ranking as the shown
+            // season began, which for the oldest season played is the file's own table. Clubs are
+            // matched by our id where there is one, by the file's name where not.
+            var was = new Dictionary<string, int>();
+            if (live && leaveOut + 1 < seasons!.Count)
+            {
+                var (_, prevRows, prevRanked) = LiveClubs(body, def, editions[^(leaveOut + 1)]);
+                foreach (var r in prevRanked)
+                    was.TryAdd(Key(r.Row.Code, r.Row.Name, prevRows[r.Row]), r.Rank);
+            }
             views.Add(new ClubRankingView(body.Id, body.Name, def.Id, def.Name, live, columns,
                 ranked.Select(r =>
                 {
                     var club = rows[r.Row];
                     var name = club is { } id ? ClubName(id) : r.Row.Name ?? "";
                     var n = nations.TryGetValue(r.Row.Code, out var x) ? x : (r.Row.Code, 0L);
-                    var moved = was.TryGetValue(Key(r.Row.Code, r.Row.Name), out var before) ? before - r.Rank : 0;
+                    var moved = was.TryGetValue(Key(r.Row.Code, r.Row.Name, club), out var earlier) ? earlier - r.Rank : 0;
                     return new ClubRankRow(r.Rank, club, name, r.Row.Code, n.Item1, n.Item2,
                         r.Row.Values.ToList(), r.Total, r.Floored, moved, club != null && club == mine);
-                }).ToList()));
+                }).ToList(), seasons, leaveOut));
         }
         return views;
 
-        static string Key(string code, string? name) => $"{code}/{name}".ToLowerInvariant();
+        static string Key(string code, string? name, long? club) => club is { } id ? $"#{id}" : $"{code}/{name}".ToLowerInvariant();
     }
 
     /// <summary>A ranking the career does not keep: the file's table, its clubs found by name.</summary>

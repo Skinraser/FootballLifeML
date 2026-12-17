@@ -183,6 +183,26 @@ public class SharedPhaseTests
     }
 
     [Fact]
+    public void The_main_season_of_the_division_owning_the_shared_group_is_its_own_clubs_only()
+    {
+        // the borrowed clubs play their first match of this competition in the shared group, so
+        // reading the opening phase off the clubs made that group part of the main season: its
+        // visitors joined the table and its matches were added to the records of the hosts
+        var (tmp, db, structures, top) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", top[0]);
+        PlayOut(game, top[0]);
+
+        var secondA = Id(db, "Second A");
+        var fromTop = game.Table(Id(db, "Top Flight"), regularOnly: true).TakeLast(2).Select(r => r.ClubId).ToHashSet();
+        var main = game.Table(secondA, regularOnly: true);
+        Assert.DoesNotContain(main, r => fromTop.Contains(r.ClubId));
+        Assert.DoesNotContain(main, r => r.Group == Group1);
+    }
+
+    [Fact]
     public void A_club_playing_a_group_the_division_above_owns_still_sees_it_on_its_calendar()
     {
         // Moldova's second phase belongs to the Super Liga's competition, and a Liga 1 club sent

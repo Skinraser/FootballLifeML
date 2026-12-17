@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day } from '../core/format';
-import { CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, StandingRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
+import { CompetitionState, CupPlaces, FifaRankRow, FifaSeason, NationRankingView, NationRankRow, StandingRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
 import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionOf } from '../shared/world-map';
 
 /** A row of the lists: DataList keys its rows by a number, the API by a competition id. */
@@ -294,20 +294,42 @@ const KINDS: Record<string, string> = {
                 <button class="seg" [class.on]="fifaConfederation() === c" (click)="fifaConfederation.set(c)">{{ c || 'All' }}</button>
               }
             </div>
+            @if (fifaSeasons().length > 1) {
+              <div class="list-bar season-bar">
+                <span class="label">Season</span>
+                @for (s of fifaSeasons(); track s.season) {
+                  <button class="seg" [class.on]="fifaSeason() === s.season" (click)="pickFifaSeason(s.season)">{{ s.label }}</button>
+                }
+              </div>
+            }
             <app-data-list [items]="fifaRows()" [columns]="fifaColumns" [idOf]="fifaId"
                            [selectedId]="fifaYours()" (select)="noop()"
                            emptyText="The countries have not been ranked yet." />
             <p class="note">
+              @if (fifaSeason()) { The ranking as the {{ fifaSeasonLabel() }} season ended. }
               The ranking starts on FIFA's published table of 20 July 2026, and every international the world plays
-              moves it by FIFA's own formula. The column beside the rank is the places gained or lost since then.
+              moves it by FIFA's own formula. The column beside the rank is the places gained or lost since the season before.
             </p>
           } @else {
+          @if ((shownRanking()?.seasons?.length ?? 0) > 1) {
+            <div class="list-bar season-bar">
+              <span class="label">As it stood after</span>
+              @for (s of shownRanking()!.seasons!; track $index; let i = $index) {
+                <button class="seg" [class.on]="shownRanking()!.back === i" (click)="pickRankingSeason(i)">{{ s }}{{ i === shownRanking()!.seasons!.length - 1 ? ' · published' : '' }}</button>
+              }
+            </div>
+          }
           <app-data-list [items]="rankRows()" [columns]="rankColumns()" [idOf]="rankId"
                          [selectedId]="pickedRank() ?? yourRank()" (select)="pickedRank.set($event.key)"
                          emptyText="None of the structure files ranks its associations." />
           <p class="note">
-            The last season column is the one being played. The columns after the coefficient are the places the rank buys
-            next season; the panel beside follows the country you point at.
+            @if (shownRanking()?.back) {
+              The ranking as it stood after {{ shownRanking()!.seasons![shownRanking()!.back] }}: the seasons it counted then.
+              The places a rank buys are shown for today's ranking only. The panel beside follows the country you point at.
+            } @else {
+              The last season column is the one being played. The columns after the coefficient are the places the rank buys
+              next season; the panel beside follows the country you point at.
+            }
           </p>
           }
         }
@@ -371,6 +393,7 @@ const KINDS: Record<string, string> = {
                   <i><b [style.width.%]="seasonPct(v)"></b></i><span class="n">{{ rankNumber(v) }}</span></div>
               }
             </div>
+            @if (!shownRanking()?.back) {
             <span class="label">What the rank buys next season</span>
             @for (c of r.places ?? []; track c.competitionId) {
               <section class="cup">
@@ -380,6 +403,7 @@ const KINDS: Record<string, string> = {
                 }
               </section>
             } @empty { <p class="note">No continental place: its confederation's access lists don't reach it.</p> }
+            }
           </section>
         }
       </aside>
@@ -501,6 +525,7 @@ const KINDS: Record<string, string> = {
     .legend .faint { color: var(--faint); }
 
     .list-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; flex-wrap: wrap; }
+    .season-bar .label { margin-right: 4px; }
     .table-head, .lrow { display: grid; grid-template-columns: 170px minmax(0, 1.2fr) 74px 58px 130px minmax(0, 1fr) 118px;
       column-gap: 14px; align-items: center; padding: 0 14px; }
     .table-head.country, .lrow.country { grid-template-columns: minmax(0, 1.2fr) 74px 58px 130px minmax(0, 1fr) 80px; }
@@ -1399,6 +1424,17 @@ export class WorldPage extends CareerPage {
     this.pickedRank.set(null);
   }
 
+  /** The shown ranking as it stood after one of its seasons: 0 the latest, each one more a season further back. */
+  protected async pickRankingSeason(back: number) {
+    const r = this.shownRanking();
+    if (!r || r.back === back) return;
+    const [view] = await this.api.worldRankings({ body: r.bodyId, ranking: r.rankingId, back }).catch(() => []);
+    if (!view) return;
+    this.rankings.update(all => all.map(x => (this.key(x) === this.key(view) ? view : x)));
+    this.ranking.set(this.key(view));
+    this.pickedRank.set(null);
+  }
+
   // ------------------------------------------------------------------ FIFA's ranking of the countries
 
   protected readonly fifaOn = signal(false);
@@ -1414,7 +1450,7 @@ export class WorldPage extends CareerPage {
   protected readonly fifaYours = computed(() => this.fifa().find(r => r.yours)?.id ?? null);
   protected readonly fifaId = (r: FifaRankRow) => r.id;
 
-  /** Rank, places moved since the published table, the country, its confederation, points, matches. */
+  /** Rank, places moved since the season before, the country, its confederation, points, matches. */
   protected readonly fifaColumns: Column<FifaRankRow>[] = [
     { label: '#', value: r => r.rank, width: '48px', align: 'end' },
     { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: '48px', align: 'center', kind: 'muted' },
@@ -1430,7 +1466,20 @@ export class WorldPage extends CareerPage {
   protected async pickFifa() {
     this.fifaOn.set(true);
     this.pickedRank.set(null);
-    if (this.fifa().length === 0) this.fifa.set(await this.api.fifaRanking().catch(() => []));
+    if (this.fifa().length === 0) this.fifa.set(await this.api.fifaRanking(this.fifaSeason()).catch(() => []));
+    if (this.fifaSeasons().length === 0) this.fifaSeasons.set(await this.api.fifaSeasons().catch(() => []));
+  }
+
+  /** The seasons the FIFA ranking was kept at the end of, today's first; 0 is today's. */
+  protected readonly fifaSeasons = signal<FifaSeason[]>([]);
+  protected readonly fifaSeason = signal(0);
+  protected readonly fifaSeasonLabel = computed(() => this.fifaSeasons().find(s => s.season === this.fifaSeason())?.label ?? '');
+
+  protected async pickFifaSeason(season: number) {
+    if (season === this.fifaSeason()) return;
+    this.fifaSeason.set(season);
+    const rows = await this.api.fifaRanking(season).catch(() => null);
+    if (rows && this.fifaSeason() === season) this.fifa.set(rows);
   }
 
   protected noop() {}

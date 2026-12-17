@@ -111,15 +111,21 @@ static class WorldCalendarEndpoints
         // the confederations' rankings of their associations, as the career has them now
         // with a nation: only the ranking it is in, and only its row (a country's own screen);
         // with a body: only that confederation's (a continental competition's screen)
-        g.MapGet("/rankings", (World w, long? nation, string? body) =>
-            w.Cached($"rankings|{nation}|{body}", () => w.Read(db =>
-                Game(w, db).NationRankings(nation, string.IsNullOrEmpty(body) ? null : body))));
+        // with a ranking and back: that one ranking as it stood that many seasons ago
+        g.MapGet("/rankings", (World w, long? nation, string? body, string? ranking, int? back) =>
+            w.Cached($"rankings|{nation}|{body}|{ranking}|{back}", () => w.Read(db =>
+                Game(w, db).NationRankings(nation, string.IsNullOrEmpty(body) ? null : body,
+                    string.IsNullOrEmpty(ranking) ? null : ranking, back ?? 0))));
         // the confederations' rankings of their clubs: UEFA's and CAF's as the career has them, the rest as published
-        g.MapGet("/club-rankings", (World w) => w.Cached("club-rankings", () => w.Read(db => Game(w, db).ClubRankings())));
+        g.MapGet("/club-rankings", (World w, string? body, string? ranking, int? back) =>
+            w.Cached($"club-rankings|{body}|{ranking}|{back}", () => w.Read(db =>
+                Game(w, db).ClubRankings(string.IsNullOrEmpty(body) ? null : body, string.IsNullOrEmpty(ranking) ? null : ranking, back ?? 0))));
 
-        // FIFA's ranking of the countries, every one, as the career's internationals have moved it
-        g.MapGet("/fifa-ranking", (World w, string? confederation) =>
-            w.Read(db => Game(w, db).FifaRanking(string.IsNullOrEmpty(confederation) ? null : confederation)));
+        // FIFA's ranking of the countries, every one, as the career's internationals have moved it;
+        // with a season, as it stood when that season ended
+        g.MapGet("/fifa-ranking", (World w, string? confederation, int? season) =>
+            w.Read(db => Game(w, db).FifaRanking(string.IsNullOrEmpty(confederation) ? null : confederation, season: season)));
+        g.MapGet("/fifa-ranking/seasons", (World w) => w.Read(db => Game(w, db).FifaSeasons()));
 
         g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Read(db =>
         {

@@ -1882,7 +1882,7 @@ export interface NationRankRow {
   /** One coefficient per season the ranking counts, oldest first. */
   values: number[];
   total: number;
-  /** Places gained since the career began; negative when it has fallen. */
+  /** Places gained since the season before the one shown; negative when it has fallen. */
   moved: number;
   yours: boolean;
   /** What the rank is worth: its places in each of the body's club competitions. */
@@ -1926,7 +1926,7 @@ export interface ClubRankRow {
   total: number;
   /** The total is its association's share (UEFA's 20%), not its own points. */
   floored: boolean;
-  /** Places gained (+) or lost since the published ranking. */
+  /** Places gained (+) or lost since the season before the one shown. */
   moved: number;
   yours: boolean;
 }
@@ -1940,6 +1940,10 @@ export interface ClubRankingView {
   live: boolean;
   columns: string[];
   rows: ClubRankRow[];
+  /** For a ranking the career keeps: the seasons it can be shown as it stood after, newest first. */
+  seasons: string[] | null;
+  /** Which of `seasons` is shown: 0 the latest. */
+  back: number;
 }
 
 export interface NationRankingView {
@@ -1950,9 +1954,16 @@ export interface NationRankingView {
   region: string | null;
   columns: string[];
   rows: NationRankRow[];
-  /** The club competitions the ranking hands places out to, in the file's own order. */
+  /** The club competitions the ranking hands places out to, in the file's own order; none for a past season. */
   competitions: CupRef[];
+  /** The seasons the ranking can be shown as it stood after, newest first, back to the file's published table. */
+  seasons: string[] | null;
+  /** Which of `seasons` is shown: 0 the latest. */
+  back: number;
 }
+
+/** A season the FIFA ranking was kept at the end of; 0 is today's. */
+export interface FifaSeason { season: number; label: string }
 
 /** One country in FIFA's world ranking, as the career's internationals have moved it. */
 export interface FifaRankRow {
@@ -1966,7 +1977,7 @@ export interface FifaRankRow {
   code: string;
   /** Our own nation id, for the flag. */
   nationId: number;
-  /** Places gained since the published table the career started from; negative when it has fallen. */
+  /** Places gained since the season before (the published table, for the first); negative when it has fallen. */
   moved: number;
   yours: boolean;
 }

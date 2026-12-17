@@ -1279,6 +1279,40 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void A_past_season_of_the_association_ranking_is_the_ranking_as_it_stood_then()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        var before = game.NationRankings().Single();
+        Assert.Equal(["last"], before.Seasons!.ToArray());
+        PlayOut(game, clubs[0]);
+
+        var now = game.NationRankings().Single();
+        // the season played, then the file's own table
+        Assert.Equal(2, now.Seasons!.Count);
+        Assert.Equal(Season, int.Parse(now.Seasons[0][..4]));
+        Assert.Equal(0, now.Back);
+
+        // a season back is the ranking the career started from: its columns, its order, its totals
+        var then = game.NationRankings(rankingId: now.RankingId, back: 1).Single();
+        Assert.Equal(1, then.Back);
+        Assert.Equal(before.Columns.ToArray(), then.Columns.ToArray());
+        Assert.Equal(before.Rows.Select(r => (r.Code, r.Total)).ToArray(), then.Rows.Select(r => (r.Code, r.Total)).ToArray());
+        // a past ranking buys nothing: places are next season's, read from today's
+        Assert.Empty(then.Competitions);
+        Assert.All(then.Rows, r => Assert.Empty(r.Places!));
+        // asked for further back than there is, it is the oldest there is
+        Assert.Equal(1, game.NationRankings(back: 9).Single().Back);
+        // the places moved are counted from the season before the one shown; the file's table has none before it
+        var earlier = before.Rows.ToDictionary(r => r.Code, r => r.Rank);
+        Assert.All(now.Rows, r => Assert.Equal(earlier[r.Code] - r.Rank, r.Moved));
+        Assert.All(then.Rows, r => Assert.Equal(0, r.Moved));
+    }
+
+    [Fact]
     public void The_association_ranking_counts_the_season_the_career_has_played()
     {
         var (tmp, db, structures, clubs) = Continent(Season);

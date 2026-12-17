@@ -130,28 +130,52 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// One country in the ranking. <c>Moved</c> is the places gained since the published table the
-    /// career started from (negative when it has fallen, 0 for a country that table does not rank).
+    /// One country in the ranking. <c>Moved</c> is the places gained since the season before: the table
+    /// kept as it ended, or for the first season the published table the career started from
+    /// (negative when it has fallen, 0 for a country that table does not rank).
     /// </summary>
     public sealed record RankingRowView(int Rank, long Id, string Team, string Confederation, double Points, int Played,
         string Code = "", long NationId = 0, int Moved = 0, bool Yours = false);
 
+    /// <summary>A season the FIFA ranking can be looked at as it stood after: 0 for the ranking today.</summary>
+    public sealed record RankingSeasonView(int Season, string Label);
+
+    /// <summary>The seasons the FIFA ranking was kept at the end of, newest first, after today's.</summary>
+    public List<RankingSeasonView> FifaSeasons()
+    {
+        var kept = _conn.Rows<long>("SELECT DISTINCT season FROM career_nation_rating_season ORDER BY season DESC");
+        return [new RankingSeasonView(0, "Today"), .. kept.Select(s => new RankingSeasonView((int)s, $"{s}/{(s + 1) % 100:00}"))];
+    }
+
     /// <summary>The ranking as it stands: every country, best first.</summary>
-    public List<RankingRowView> FifaRanking(string? confederation = null, int limit = 250)
+    /// <param name="season">A season it was kept at the end of (<see cref="FifaSeasons"/>); null for today's.</param>
+    public List<RankingRowView> FifaRanking(string? confederation = null, int limit = 250, int? season = null)
     {
         EnsureNationalTeamsOnce();
         SeedRatings();
-        var rows = _conn.Rows<(long Id, string Name, long NationId, string? Code, long Confederation, double Points, long Played)>("""
+        var table = season is > 0 ? "(SELECT club_id, points, played FROM career_nation_rating_season WHERE season = @season)" : "career_nation_rating";
+        var rows = _conn.Rows<(long Id, string Name, long NationId, string? Code, long Confederation, double Points, long Played)>($"""
             SELECT c.id, c.name, n.id, n.code, n.confederation, r.points, r.played
-            FROM career_nation_rating r JOIN club c ON c.id = r.club_id JOIN nation n ON n.id = c.nation_id
+            FROM {table} r JOIN club c ON c.id = r.club_id JOIN nation n ON n.id = c.nation_id
             ORDER BY r.points DESC, c.name
-            """);
-        var published = PublishedRanking();
+            """, new { season });
+        // the places moved since the season before: the table kept as the season before this one
+        // ended (before today's, the latest kept), else the published one the career started from
+        var last = _conn.ExecuteScalar<long?>(
+            "SELECT max(season) FROM career_nation_rating_season WHERE @season IS NULL OR @season <= 0 OR season < @season", new { season });
+        var earlier = last is { } kept
+            ? _conn.Rows<long>("""
+                  SELECT r.club_id FROM career_nation_rating_season r JOIN club c ON c.id = r.club_id
+                  WHERE r.season = @kept ORDER BY r.points DESC, c.name
+                  """, new { kept }).Select((id, i) => (id, i)).ToDictionary(x => x.id, x => x.i + 1)
+            : null;
+        var published = earlier == null ? PublishedRanking() : [];
         var yours = _conn.ExecuteScalar<long?>("SELECT nation_club_id FROM career LIMIT 1");
         return rows
             .Select((r, i) => new RankingRowView(i + 1, r.Id, r.Name, ConfederationName(r.Confederation),
                 Math.Round(r.Points, 2), (int)r.Played, r.Code ?? "", r.NationId,
-                r.Code != null && published.TryGetValue(r.Code, out var start) ? start.Rank - (i + 1) : 0,
+                earlier != null ? (earlier.TryGetValue(r.Id, out var was) ? was - (i + 1) : 0)
+                : r.Code != null && published.TryGetValue(r.Code, out var start) ? start.Rank - (i + 1) : 0,
                 r.Id == yours))
             .Where(r => confederation == null || string.Equals(r.Confederation, confederation, StringComparison.OrdinalIgnoreCase))
             .Take(limit)

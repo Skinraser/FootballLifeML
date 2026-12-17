@@ -57,6 +57,7 @@ import {
   NationRankingView,
   ClubRankingView,
   FifaRankRow,
+  FifaSeason,
   OfferResult,
   OfferView,
   PlaceMark,
@@ -310,12 +311,16 @@ export class CareerApi {
   worldCup = (id: string, season?: number) => this.get<CupView | null>('/world/cup', { id, season });
   /** The confederations' rankings of their associations, counting the seasons the career has played. */
   /** Every confederation's ranking; or only the one a nation is in, with its row alone; or one body's. */
-  worldRankings = (q: { nation?: number | null; body?: string } = {}) =>
-    this.get<NationRankingView[]>('/world/rankings', { nation: q.nation ?? undefined, body: q.body });
+  /** With a ranking and `back`, that one ranking as it stood that many seasons ago. */
+  worldRankings = (q: { nation?: number | null; body?: string; ranking?: string; back?: number } = {}) =>
+    this.get<NationRankingView[]>('/world/rankings', { nation: q.nation ?? undefined, body: q.body, ranking: q.ranking, back: q.back });
   /** The confederations' rankings of their clubs: UEFA's and CAF's as the career has them, the rest as published. */
-  clubRankings = () => this.get<ClubRankingView[]>('/world/club-rankings');
-  /** FIFA's ranking of every country, moved by the internationals the career has played. */
-  fifaRanking = () => this.get<FifaRankRow[]>('/world/fifa-ranking');
+  clubRankings = (q: { body?: string; ranking?: string; back?: number } = {}) =>
+    this.get<ClubRankingView[]>('/world/club-rankings', { body: q.body, ranking: q.ranking, back: q.back });
+  /** FIFA's ranking of every country, moved by the internationals the career has played; with a season, as that season ended. */
+  fifaRanking = (season?: number) => this.get<FifaRankRow[]>('/world/fifa-ranking', { season: season || undefined });
+  /** The seasons the FIFA ranking was kept at the end of, after today's. */
+  fifaSeasons = () => this.get<FifaSeason[]>('/world/fifa-ranking/seasons');
   /** The world screen's lists: a line a league, and the world's clubs by strength. */
   worldOverview = (top?: number) => this.get<WorldOverviewView>('/world/overview', { top });
 

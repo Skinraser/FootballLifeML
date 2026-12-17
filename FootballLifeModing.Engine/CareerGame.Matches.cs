@@ -895,7 +895,15 @@ public sealed partial class CareerGame
         // the groups a league like Liga 1 opens in
         if (regularOnly)
         {
-            var opening = opens.Values.Where(p => p != null).Select(p => p!).ToHashSet();
+            // a league played in stages names its first stage's phases itself. Read off the clubs
+            // instead, a club borrowed from another league opens its season here in the group that
+            // took it: Liga 1's clubs open their Super Liga matches in its relegation group, which
+            // would then count as the Super Liga's regular season.
+            var stages = WorldLeagues().FirstOrDefault(l => l.CompetitionId == competition) is { } staged
+                ? SeasonStages.Of(staged.League) : [];
+            var opening = stages.Count > 1
+                ? StagePhases(stages[0], 0).OfType<string>().ToHashSet()
+                : opens.Values.Where(p => p != null).Select(p => p!).ToHashSet();
             fixtures = fixtures.Where(f => f.Phase == null || opening.Contains(f.Phase)).ToList();
         }
 

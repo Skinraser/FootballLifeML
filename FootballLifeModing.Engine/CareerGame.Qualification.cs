@@ -11,7 +11,7 @@ namespace FootballLifeModing.Engine;
 
 public sealed partial class CareerGame
 {
-    /// <summary>One association in a ranking, with how far the career has moved it since the file.</summary>
+    /// <summary>One association in a ranking, with how far it has moved since the season before.</summary>
     /// <param name="NationId">Our own nation id, for the flag; 0 when the database has no such country.</param>
     /// <param name="Places">What the association's rank is worth: its places in each of the body's club competitions.</param>
     public sealed record NationRankRow(int Rank, string Code, string Nation, long NationId, IReadOnlyList<double> Values,
@@ -19,9 +19,13 @@ public sealed partial class CareerGame
                                        IReadOnlyList<CupPlaces>? Places = null);
 
     /// <param name="Columns">The seasons the ranking counts, oldest first; the last is the one being played.</param>
+    /// <param name="Seasons">The seasons the ranking can be looked at as it stood after, newest first: the
+    /// one being played, then every edition before it back to the file's published table.
+    /// <see cref="Back"/> is the index of the one shown.</param>
     public sealed record NationRankingView(string BodyId, string BodyName, string RankingId, string Name, string? Region,
                                            IReadOnlyList<string> Columns, IReadOnlyList<NationRankRow> Rows,
-                                           IReadOnlyList<ContinentalCompetitionRef> Competitions);
+                                           IReadOnlyList<ContinentalCompetitionRef> Competitions,
+                                           IReadOnlyList<string>? Seasons = null, int Back = 0);
 
     /// <summary>A club competition of the body, named for the column that counts its places.</summary>
     public sealed record ContinentalCompetitionRef(string Id, string Name, string Short);
@@ -56,9 +60,13 @@ public sealed partial class CareerGame
     /// Every confederation's ranking of its associations, as it stands in the career — or, with
     /// <paramref name="nationId"/>, only the ranking that country is in, with only its row: what a
     /// country's own screen shows, without working out the places of every other association.
-    /// With <paramref name="bodyId"/>, only that confederation's (a continental competition's screen).
+    /// With <paramref name="bodyId"/>, only that confederation's (a continental competition's screen),
+    /// and with <paramref name="rankingId"/> only that one of its rankings (the AFC ranks west and east apart).
     /// </summary>
-    public List<NationRankingView> NationRankings(long? nationId = null, string? bodyId = null)
+    /// <param name="back">How many of the latest played editions to leave out: the ranking as it stood
+    /// that many seasons ago. A past ranking has no places beside it — they are what next season's
+    /// access lists give, not what that season's gave.</param>
+    public List<NationRankingView> NationRankings(long? nationId = null, string? bodyId = null, string? rankingId = null, int back = 0)
     {
         var only = nationId is { } id0 ? NationCodeOf(id0) : null;
         if (nationId != null && only == null) return [];
@@ -69,12 +77,24 @@ public sealed partial class CareerGame
         var views = new List<NationRankingView>();
         foreach (var body in Bodies().Where(b => b.Kind == "confederation"
                                                  && (bodyId == null || string.Equals(b.Id, bodyId, StringComparison.OrdinalIgnoreCase))))
-        foreach (var def in body.Rankings.Where(r => r.Of == "association"))
+        foreach (var def in body.Rankings.Where(r => r.Of == "association" && (rankingId == null || r.Id == rankingId)))
         {
-            var (columns, rows) = LiveAssociation(body, def);
+            var seasons = RankingSeasons(body, def.Columns.LastOrDefault()?.Label);
+            var leaveOut = Math.Clamp(back, 0, seasons.Count - 1);
+            var (columns, rows) = LiveAssociation(body, def, leaveOut);
             var live = LiveDef(def, columns, rows);
-            var was = RankingTable.Ranked(def).ToDictionary(r => r.Row.Code, r => r.Rank, StringComparer.OrdinalIgnoreCase);
             var members = body.Regions.FirstOrDefault(r => r.Id == def.Region)?.Members;
+            // the places moved since the season before the one shown: that ranking one more edition
+            // back, which for the oldest season played is the file's own table; the file's table has none before it
+            var was = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            if (leaveOut + 1 < seasons.Count)
+            {
+                var (pc, pr) = LiveAssociation(body, def, leaveOut + 1);
+                var at = 0;
+                foreach (var r in RankingTable.Ranked(LiveDef(def, pc, pr))
+                             .Where(r => members == null || members.Contains(r.Row.Code, StringComparer.OrdinalIgnoreCase)))
+                    was[r.Row.Code] = ++at;
+            }
             // the club competitions this ranking hands places out to, in the file's own order
             var cups = ContinentalCompetitions()
                 .Where(x => x.Body.Id == body.Id && x.Competition.Kind == "club")
@@ -90,15 +110,29 @@ public sealed partial class CareerGame
                     x.Ranked.Row.Values.Select(v => v ?? 0).ToList(), x.Ranked.Total,
                     was.TryGetValue(x.Ranked.Row.Code, out var before) ? before - x.At : 0,
                     string.Equals(x.Ranked.Row.Code, yours, StringComparison.OrdinalIgnoreCase),
-                    AssociationPlaces(body, cups, x.Ranked.Row.Code)))
+                    leaveOut == 0 ? AssociationPlaces(body, cups, x.Ranked.Row.Code) : []))
                 .ToList();
             // one country: only the ranking it is in
             if (only != null && ranked.Count == 0) continue;
             views.Add(new NationRankingView(body.Id, body.Name, def.Id, def.Name, def.Region, columns, ranked,
-                cups.Select(x => new ContinentalCompetitionRef(x.Id, x.Name, ShortName(x))).ToList()));
+                leaveOut == 0 ? cups.Select(x => new ContinentalCompetitionRef(x.Id, x.Name, ShortName(x))).ToList() : [],
+                seasons, leaveOut));
             if (only != null) return views;
         }
         return views;
+    }
+
+    /// <summary>
+    /// The seasons a ranking of the body can be shown as it stood after, newest first: every edition
+    /// the career has played, then the file's own latest season (its published table).
+    /// </summary>
+    internal List<string> RankingSeasons(BodyStructure body, string? published)
+    {
+        var all = PlayedEditions(body).AsEnumerable().Reverse().Select(e => EditionLabel(body, e)).ToList();
+        // a ranking that counts its competitions apart writes its columns "2024/25 CL": the season alone
+        var year = published == null ? null : System.Text.RegularExpressions.Regex.Match(published, @"\d{4}(/\d{2,4})?");
+        all.Add(year is { Success: true } ? year.Value : published is { Length: > 0 } ? published : "Published");
+        return all;
     }
 
     /// <summary>

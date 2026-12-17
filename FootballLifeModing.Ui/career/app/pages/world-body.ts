@@ -848,6 +848,8 @@ export class WorldBodyPage extends CareerPage {
   protected override async load() {
     const id = this.id();
     if (!id) return;
+    // another confederation starts on each competition's latest edition again
+    if (id !== this.shown) this.chosenYear = null;
     this.shown = id;
     const world = await this.api.world();
     // a body's own competitions are the ones whose scope is the body itself
@@ -860,9 +862,16 @@ export class WorldBodyPage extends CareerPage {
     padFocus([`.runs [data-pick="${this.picked()}"]`, '.runs [data-pad-row]']);
   }
 
+  /**
+   * The year you chose from View, kept while you move from one competition of this body to
+   * another; null follows each competition's own latest edition. Another body starts afresh.
+   */
+  private chosenYear: number | null = null;
+
   /** Reads whichever competition was picked: its stages, its countries and who won it. */
   protected async pick(id: string, of?: number) {
-    // picking another competition starts at its own latest edition; of is set when you ask for one
+    // a competition opens on the year you chose, or its own latest edition when you chose none
+    const want = of ?? this.chosenYear ?? undefined;
     if (id !== this.picked()) {
       this.editions.set([]);
       this.year.set(null);
@@ -874,10 +883,16 @@ export class WorldBodyPage extends CareerPage {
     this.winner.set(null);
     this.edition.set('');
     const comp = this.comps().find(c => c.id === id);
+    const isCup = !!comp && (comp.kind === 'cup' || comp.kind === 'super_cup');
     await this.notify.guard(async () => {
-      if (comp && (comp.kind === 'cup' || comp.kind === 'super_cup')) {
-        const cup = await this.api.worldCup(id, of);
+      if (isCup) {
+        let cup = await this.api.worldCup(id, want);
         if (this.picked() !== id) return;
+        const at = this.closestEdition(cup?.seasons ?? [], want);
+        if (at !== want) {
+          cup = await this.api.worldCup(id, at);
+          if (this.picked() !== id) return;
+        }
         this.rounds.set(cup?.rounds ?? []);
         this.winner.set(cup?.winner ?? null);
         this.countries.set([]);
@@ -885,8 +900,13 @@ export class WorldBodyPage extends CareerPage {
         this.year.set(cup?.year ?? null);
         return;
       }
-      const cont = await this.api.worldContinental(id, of);
+      let cont = await this.api.worldContinental(id, want);
       if (this.picked() !== id) return;
+      const at = this.closestEdition(cont?.editions ?? [], want);
+      if (at !== want) {
+        cont = await this.api.worldContinental(id, at);
+        if (this.picked() !== id) return;
+      }
       this.stages.set(cont?.stages ?? []);
       this.countries.set(cont?.countries ?? []);
       if (!this.countries().some(c => c.nationId === this.country())) this.country.set(null);
@@ -897,10 +917,21 @@ export class WorldBodyPage extends CareerPage {
     });
   }
 
+  /**
+   * The edition to show for the year asked: that year where the competition was played then, else
+   * its last edition before it (a World Cup asked for in 2027 is the 2026 one), else its latest.
+   */
+  private closestEdition(editions: { year: number }[], want: number | undefined) {
+    if (want === undefined || editions.length === 0 || editions.some(e => e.year === want)) return want;
+    return editions.filter(e => e.year < want).sort((a, b) => b.year - a.year)[0]?.year;
+  }
+
   /** An edition of its own: the same competition, read as it was played that year. */
   protected async pickYear(value: string) {
     const year = Number(value);
     if (!Number.isFinite(year) || this.picked() === null) return;
+    // the latest edition is not a choice to carry: the next competition opens on its own latest
+    this.chosenYear = year === this.editions()[0]?.year ? null : year;
     await this.pick(this.picked()!, year);
   }
 

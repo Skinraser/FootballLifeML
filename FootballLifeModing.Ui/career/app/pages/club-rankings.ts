@@ -33,6 +33,14 @@ const season = (label: string) => label.replace(/\b(19|20)(\d\d)\/(\d\d)\b/, '$2
               <button class="seg" tabindex="-1" [class.on]="shown() === r" (click)="pick(r)">{{ r.bodyName }}</button>
             }
           </div>
+          @if ((shown()?.seasons?.length ?? 0) > 1) {
+            <div class="list-bar">
+              <span class="label">As it stood after</span>
+              @for (s of shown()!.seasons!; track $index; let i = $index) {
+                <button class="seg" tabindex="-1" [class.on]="shown()!.back === i" (click)="pickSeason(i)">{{ s }}{{ i === shown()!.seasons!.length - 1 ? ' · published' : '' }}</button>
+              }
+            </div>
+          }
           <app-data-list [items]="rows()" [columns]="columns()" [idOf]="id" [selectedId]="picked() ?? yours()"
                          (select)="picked.set($event.key)"
                          [emptyText]="loading() ? 'Reading the rankings…' : 'None of the structure files ranks its clubs.'" />
@@ -49,7 +57,7 @@ const season = (label: string) => label.replace(/\b(19|20)(\d\d)\/(\d\d)\b/, '$2
             <div class="tiles">
               <div class="tile"><span class="k">Rank</span><b class="n gold">{{ r.rank }}</b></div>
               <div class="tile"><span class="k">{{ shown()?.live === false && shown()!.columns.length === 1 ? 'Rating' : 'Coefficient' }}</span><b class="n">{{ num(r.total) }}</b></div>
-              <div class="tile"><span class="k">Since the file</span>
+              <div class="tile"><span class="k">Since last season</span>
                 <b class="n" [class.up]="r.moved > 0" [class.down]="r.moved < 0">{{ r.moved > 0 ? '+' + r.moved : r.moved || '—' }}</b></div>
             </div>
             @if (r.floored) { <p class="muted small">Its own points are below a fifth of {{ r.nation }}'s coefficient, so it has that instead.</p> }
@@ -153,6 +161,7 @@ export class ClubRankingsPage extends CareerPage {
     const r = this.shown();
     if (!r) return '';
     if (!r.live) return 'As the file published it: the career does not keep this ranking from its own matches.';
+    if (r.back && r.seasons) return `The ranking as it stood after ${r.seasons[r.back]}: the seasons it counted then.`;
     return r.bodyId === 'uefa'
       ? "The file's published seasons, then one for every season played; the last column is the one being played. "
         + '* is a club whose own points are below a fifth of its association\'s coefficient. '
@@ -173,6 +182,18 @@ export class ClubRankingsPage extends CareerPage {
 
   protected pick(r: ClubRankingView) {
     this.ranking.set(r.bodyId + r.rankingId);
+    this.picked.set(null);
+  }
+
+  /** The shown ranking as it stood after one of its seasons: 0 the latest, each one more a season further back. */
+  protected async pickSeason(back: number) {
+    const r = this.shown();
+    if (!r || r.back === back) return;
+    const [view] = await this.api.clubRankings({ body: r.bodyId, ranking: r.rankingId, back }).catch(() => []);
+    if (!view) return;
+    const key = view.bodyId + view.rankingId;
+    this.rankings.update(all => all.map(x => (x.bodyId + x.rankingId === key ? view : x)));
+    this.ranking.set(key);
     this.picked.set(null);
   }
 

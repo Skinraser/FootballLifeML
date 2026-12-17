@@ -445,6 +445,14 @@ static class SchemaSql
                                                              points REAL NOT NULL, played INTEGER NOT NULL DEFAULT 0)
             """;
 
+        // the same ratings as each season ended, kept so a past season's FIFA ranking can be looked at
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_nation_rating_season (season INTEGER NOT NULL,
+                                                                    club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                                    points REAL NOT NULL, played INTEGER NOT NULL DEFAULT 0,
+                                                                    PRIMARY KEY (season, club_id))
+            """;
+
         // the internationals themselves; a country plays no league, so they are not fixtures
         yield return """
             CREATE TABLE IF NOT EXISTS career_international (id INTEGER PRIMARY KEY, window TEXT NOT NULL, date TEXT NOT NULL,
