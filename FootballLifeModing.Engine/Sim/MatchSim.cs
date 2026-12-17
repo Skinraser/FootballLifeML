@@ -136,13 +136,9 @@ public static class MatchSim
         if (rules.Penalties && rules.Level(state.HomeGoals, state.AwayGoals)) MatchEngine.Shootout(state, players, rng);
     }
 
-    /// <summary>
-    /// What a match takes out of him: a full 90 costs about a quarter of his fitness, less with
-    /// good stamina. It comes back day by day (<see cref="Recovery"/>).
-    /// </summary>
-    public static double Drain(int minutes, int stamina) => minutes / 90.0 * Math.Clamp(30 - (stamina - 60) * 0.25, 15, 35);
+    /// <summary>What a match takes out of him (<see cref="FitnessRules.Drain"/>); it comes back night by night (<see cref="FitnessRules.Recover"/>).</summary>
+    public static double Drain(int minutes, int stamina, int position = -1) => FitnessRules.Drain(minutes, stamina, position);
 
-    public const double Recovery = 8;
     public const int YellowsForBan = 5;
 
     /// <summary>His form after a match: mostly what it was, a quarter his rating.</summary>

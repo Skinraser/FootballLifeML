@@ -7,7 +7,9 @@ namespace FootballLifeModing.Engine;
 /// <summary>A player as the game link exports him: his place in the squad order and his shirt.</summary>
 /// <param name="Role">xi, bench or reserve.</param>
 /// <param name="Abilities">His 25 abilities, when the career has them.</param>
-public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role, int Level, PlayerAbilities? Abilities = null);
+/// <param name="Fitness">His fitness on the day (Sim.FitnessRules), for information: the game tires its players itself, so his abilities go to it as they are.</param>
+public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role, int Level, PlayerAbilities? Abilities = null,
+                                      double Fitness = 100);
 
 /// <param name="Instructions">The side's instructions: yours, or its manager's.</param>
 /// <param name="ManagerStyle">The manager's style by name; null for the side you manage.</param>
@@ -80,7 +82,7 @@ public sealed partial class CareerGame
         var ordered = xi.Select(x => (x.Player, Position: x.Slot.Position, Role: "xi"))
             .Concat(side.Bench.Select(b => (Player: b, b.Position, Role: "bench")))
             .Concat(rest.Select(p => (Player: p, p.Position, Role: "reserve")))
-            .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role, x.Player.Level, x.Player.Abilities)).ToList();
+            .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role, x.Player.Level, x.Player.Abilities, x.Player.Fitness)).ToList();
         var names = _conn.QuerySingle<(string Name, string? Short, string? Kit)>("SELECT name, short_name, kit_folder FROM club WHERE id = @clubId", new { clubId });
         var shortName = string.IsNullOrWhiteSpace(names.Short) ? new string(names.Name.Where(char.IsLetter).Take(3).ToArray()) : names.Short!;
         var style = clubId == MyClub(c) || clubId == c.NationClubId ? null : StyleOf(clubId).Name;

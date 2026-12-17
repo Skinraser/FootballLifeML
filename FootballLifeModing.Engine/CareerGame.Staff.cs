@@ -198,7 +198,7 @@ public sealed partial class CareerGame
         var pay = FirstTeamWage(club);
         StaffMember Of(StaffRow s, bool yours) =>
             new(s.Id, s.Role, s.Name, StaffRole.Title(s.Role), (int)s.Quality,
-                yours ? s.Wage : TrainingRules.Wage(s.Role, (int)s.Quality, pay), (int)(year - s.Born), s.ContractEnds, yours);
+                yours ? s.Wage : StaffWage(s.Role, (int)s.Quality, club), (int)(year - s.Born), s.ContractEnds, yours);
         // what a club of this standing would normally have at each job: the number the rest of the
         // world is given, and the one that says whether your backroom is better than your league
         // position deserves or the thing holding your youngsters back
@@ -231,7 +231,7 @@ public sealed partial class CareerGame
             (int)Math.Round(TrainingRules.GrowthFactor(staff, keeper, emphasis, intensity, Positions.CMF, age)
                             / TrainingRules.GrowthFactor(Coaching.None, keeper, emphasis, intensity, Positions.CMF, age) * 100);
         return new StaffEffectView(Growth(false, 24), Growth(true, 24), Growth(false, 19),
-            Math.Round(TrainingRules.Recovery(staff, intensity), 1),
+            Math.Round(TrainingRules.RecoveryPercent(staff, intensity)),
             Math.Round(TrainingRules.InjuryChance(staff, intensity) * 1000, 2),
             TrainingRules.Treated(100, staff), TrainingRules.PotentialSpread(staff));
     }
@@ -250,6 +250,10 @@ public sealed partial class CareerGame
             throw new InvalidOperationException(StaffRole.Room(s.Role) == 1
                 ? $"you already have {(StaffRole.Title(s.Role).StartsWith('A') ? "an" : "a")} {StaffRole.Title(s.Role).ToLowerInvariant()}; let him go first"
                 : $"you already have {StaffRole.Room(s.Role)} coaches; let one go first");
+        // a good man will not come down to a facility far below what he is used to
+        if (FacilityShort(s.Role, (int)s.Quality, club) > TooFarBelow)
+            throw new InvalidOperationException(
+                $"{s.Name} will not work at a {Sim.Facilities.Name(Sim.Facilities.Of(s.Role)!).ToLowerInvariant()} of level {LevelOf(club, Sim.Facilities.Of(s.Role)!)}");
         // what he asks here, at this club, not what he asked of whoever last looked
         s = s with { Wage = StaffWage(s.Role, (int)s.Quality, club) };
         var money = Finance(club);
@@ -295,8 +299,20 @@ public sealed partial class CareerGame
     }
 
     /// <summary>What a man is paid for a job at a club: by its first team's pay, not a world scale.</summary>
-    long StaffWage(string role, int quality, long? club) =>
-        TrainingRules.Wage(role, quality, club is { } at ? FirstTeamWage(at) : Economy.WageFloor);
+    long StaffWage(string role, int quality, long? club)
+    {
+        var wage = TrainingRules.Wage(role, quality, club is { } at ? FirstTeamWage(at) : Economy.WageFloor);
+        // a good man asks more to work in a facility below what he is used to (CareerGame.Facilities)
+        var short_ = club is { } here ? FacilityShort(role, quality, here) : 0;
+        return short_ > 0 ? Economy.Round(wage * (1 + 0.08 * short_)) : wage;
+    }
+
+    /// <summary>How many levels the facility of his trade at a club falls short of what a man of his quality looks for.</summary>
+    int FacilityShort(string role, int quality, long club) =>
+        Sim.Facilities.Of(role) is { } kind ? Math.Max(0, Sim.Facilities.Wanted(quality) - LevelOf(club, kind)) : 0;
+
+    /// <summary>A man will not come to a facility more than three levels below what he is used to.</summary>
+    const int TooFarBelow = 3;
 
     /// <summary>
     /// What a club's first team earns a week on average: its best-paid eighteen. The whole squad

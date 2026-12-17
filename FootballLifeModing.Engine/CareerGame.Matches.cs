@@ -212,10 +212,16 @@ public sealed partial class CareerGame
         if (matches.Count == 0) return;
         // what every club's physio is worth, read before the transaction opens (CareerGame.Staff)
         WarmStaff();
-        // and your medical department, read the same way (CareerGame.Facilities)
-        var mineForMedical = Current is { } atClub ? MyClub(atClub) ?? 0 : 0;
+        // and every club's medical centre, read the same way, with who is already on its treatment
+        // table: a man past the ones it can treat at once waits, and heals with no physio's help
+        // (CareerGame.Facilities)
         ClubStandings();
-        var medicalLift = mineForMedical == 0 ? 0 : FacilityLift(mineForMedical, Sim.Facilities.Medical, outer);
+        WarmFacilities(outer);
+        var medicalAverage = LevelAverage(Sim.Facilities.Medical);
+        var onTable = _conn.Rows<(long Club, long Count)>("""
+            SELECT p.club_id, count(*) FROM player_state s JOIN player p ON p.id = s.player_id
+            WHERE s.injured_until IS NOT NULL AND s.injured_until > @day AND p.club_id IS NOT NULL GROUP BY p.club_id
+            """, new { day = Iso(day) }, outer).ToDictionary(x => x.Club, x => (int)x.Count);
         using var own = outer == null ? _conn.BeginTransaction() : null;
         var tx = outer ?? own!;
         static int? Pens(SimResult r, bool home) => r.HomePens == 0 && r.AwayPens == 0 ? null : home ? r.HomePens : r.AwayPens;
@@ -275,9 +281,9 @@ public sealed partial class CareerGame
             .Where(b => competitive.Contains(b.Club) && !played.Contains(b.Id)).Select(b => new { id = b.Id }).ToList();
         _conn.Execute("UPDATE player_state SET banned = banned - 1 WHERE player_id = @id AND banned > 0", served, tx);
         // every player's state in three batched statements
-        var stamina = new Dictionary<long, int>();
+        var stamina = new Dictionary<long, (int Stamina, int Position)>();
         foreach (var club in clubs)
-            foreach (var p in squads.GetValueOrDefault(club) ?? []) stamina[p.Id] = p.Stamina;
+            foreach (var p in squads.GetValueOrDefault(club) ?? []) stamina[p.Id] = (p.Stamina, p.Position);
         var changes = matches.SelectMany(m =>
         {
             var injuryRng = Seeded.Rng(seed, 11, m.FixtureId);
@@ -285,13 +291,22 @@ public sealed partial class CareerGame
             return m.Result.Players.Select(p =>
             {
                 var injury = p.InjuryDays > 0 ? InjuryNames[p.InjuryDays <= 10 ? 0 : p.InjuryDays <= 30 ? 1 : 2][injuryRng.Next(4)] : null;
-                // a club's physio is what decides how long he is out (docs/training-and-staff.md)
-                var days = p.InjuryDays > 0 ? TrainingRules.Treated(p.InjuryDays, StaffAt(p.Home ? m.Home : m.Away)) : 0;
-                // and your medical department, where it is better or worse than a club your size keeps (CareerGame.Facilities)
-                if (days > 0 && (p.Home ? m.Home : m.Away) == mineForMedical) days = Sim.Facilities.Treated(days, medicalLift);
+                // a club's physio is what decides how long he is out (docs/training-and-staff.md), as
+                // much of him as its medical centre lets count, and nothing of him for a man who has
+                // to wait his turn; then the medical centre itself (CareerGame.Facilities)
+                var hurtAt = p.Home ? m.Home : m.Away;
+                var days = 0;
+                if (p.InjuryDays > 0)
+                {
+                    var medical = LevelOf(hurtAt, Sim.Facilities.Medical);
+                    var waiting = onTable.GetValueOrDefault(hurtAt);
+                    onTable[hurtAt] = waiting + 1;
+                    var share = waiting >= Sim.Facilities.TreatedAtOnce(medical) ? 0 : StaffShareAt(hurtAt, Sim.Facilities.Medical);
+                    days = Sim.Facilities.Treated(TrainingRules.Treated(p.InjuryDays, StaffAt(hurtAt), share), medical, medicalAverage);
+                }
                 return new
                 {
-                    id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, 70)), rating = p.Rating,
+                    id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, (Stamina: 70, Position: -1)).Stamina, stamina.GetValueOrDefault(p.PlayerId, (Stamina: 70, Position: -1)).Position), rating = p.Rating,
                     yellow = !counts || p.Red > 0 ? 0 : p.Yellow, red = counts ? p.Red : 0, injury, until = injury == null ? null : Iso(day.AddDays(days)),
                     limit = MatchSim.YellowsForBan,
                 };
@@ -608,23 +623,22 @@ public sealed partial class CareerGame
             SELECT s.player_id, p.name FROM player_state s JOIN player p ON p.id = s.player_id
             WHERE s.injured_until IS NOT NULL AND s.injured_until <= @d AND p.club_id = @club
             """, new { d = Iso(d), club = MyClub(c) });
-        _conn.Execute("""
-            UPDATE player_state SET fitness = min(100, fitness + @recovery);
-            UPDATE player_state SET injury = NULL, injured_until = NULL WHERE injured_until IS NOT NULL AND injured_until <= @d;
-            """, new { recovery = MatchSim.Recovery, d = Iso(d) });
-        // and your own players get back what your fitness coach and the week's work are worth,
-        // which is the world's figure above corrected to theirs (docs/training-and-staff.md)
+        // a night's rest gives everybody back a share of what he is short of (Sim.FitnessRules.Recover);
+        // your own players what your fitness coach, the week's work and your medical department make
+        // of it (docs/training-and-staff.md), everybody else a club of no particular care's
+        var mine = 1.0;
+        var club = Managing(c) ? AtWork(c) : -1;
         if (Managing(c))
         {
             var (_, intensity) = Plan();
-            var mine = TrainingRules.Recovery(StaffAt(AtWork(c)), intensity)
-                       * Sim.Facilities.Recovery(FacilityLift(AtWork(c), Sim.Facilities.Medical)) - MatchSim.Recovery;
-            if (Math.Abs(mine) > 0.01)
-                _conn.Execute("""
-                    UPDATE player_state SET fitness = max(20, min(100, fitness + @mine))
-                    WHERE player_id IN (SELECT id FROM player WHERE club_id = @club)
-                    """, new { mine, club = AtWork(c) });
+            mine = TrainingRules.Recovery(StaffAt(club), intensity)
+                   * Sim.Facilities.Recovery(LevelOf(club, Sim.Facilities.Medical), LevelAverage(Sim.Facilities.Medical));
         }
+        var (freshShare, shareLost, leastShare) = Sim.FitnessRules.SqlArgs;
+        _conn.Execute($"""
+            UPDATE player_state SET fitness = {Sim.FitnessRules.RecoverSql("CASE WHEN player_id IN (SELECT id FROM player WHERE club_id = @club) THEN @mine ELSE 1 END")};
+            UPDATE player_state SET injury = NULL, injured_until = NULL WHERE injured_until IS NOT NULL AND injured_until <= @d;
+            """, new { mine, club, freshShare, shareLost, leastShare, d = Iso(d) });
         if (back.Count > 0)
             Send(d, "medical", "Back from injury", $"Fit again: {string.Join(", ", back.Select(b => b.Name))}.",
                 data: new { card = "medical", players = back.Select(b => new { player = CardPlayerOf(b.Id, d), what = (string?)"Fit again", days = 0,

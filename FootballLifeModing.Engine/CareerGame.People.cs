@@ -195,6 +195,8 @@ public sealed partial class CareerGame
         GrowthStep(d);
         // and the rest of the world, which used to stand still (CareerGame.WorldGrowth)
         WorldGrowthStep(d);
+        // and the skills the world's players pick up at their clubs' grounds (CareerGame.Learning)
+        WorldSkills(d);
         var c = Require();
         if (MyClub(c) is not { } mine) return;
         // the end of your club's season: 30 June, or 31 December in a calendar-year country
@@ -274,6 +276,7 @@ public sealed partial class CareerGame
     {
         GrowthStep(d);
         WorldGrowthStep(d);
+        WorldSkills(d);
         ClubsSeasonEnd(d, calendarYear: false, world: true);
         // the managers' summer: standing earned or lost, and the old and the unwanted stopping
         // (CareerGame.ManagerPeople)
@@ -333,9 +336,10 @@ public sealed partial class CareerGame
         var (emphasis, intensity) = Plan();
         var focuses = Focuses();
         var myClub = MyClub(c) ?? 0;
-        // and the training ground of yours, where it stands above or below your standing (CareerGame.Facilities)
-        var ground = Sim.Facilities.Growth(FacilityLift(myClub, Sim.Facilities.Training));
+        // and every club's training ground: how fast its players improve, and how much of its coaches'
+        // quality counts (CareerGame.Facilities)
         WarmStaff();
+        WarmFacilities();
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var (club, squad) in squads.Concat(academies))
@@ -344,7 +348,11 @@ public sealed partial class CareerGame
                 var staff = StaffAt(club);
                 var mine = club == myClub;
                 var factor = TrainingRules.GrowthFactor(staff, p.Position == Positions.GK,
-                    mine ? emphasis : Emphasis.Balanced, mine ? intensity : Intensity.Normal, p.Position, p.Age) * (mine ? ground : 1);
+                    mine ? emphasis : Emphasis.Balanced, mine ? intensity : Intensity.Normal, p.Position, p.Age);
+                // the ground makes a player better faster, never slower to age (docs/facilities-plan.md)
+                var grows = TrainingRules.GrowthFactor(staff, p.Position == Positions.GK,
+                    mine ? emphasis : Emphasis.Balanced, mine ? intensity : Intensity.Normal, p.Position, p.Age,
+                    StaffShareAt(club, Sim.Facilities.Training)) * GroundGrowth(club);
                 var rng = Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber);
                 if (!growth.TryGetValue(p.Id, out var g))
                 {
@@ -376,7 +384,7 @@ public sealed partial class CareerGame
                     (who.ProfessionalismShare + who.DeterminationShare) / 2);
                 // coaching brings a player on faster and lets him go more slowly; it never turns
                 // one into the other
-                var total = g.Fraction + (step > 0 ? step * factor : step / factor);
+                var total = g.Fraction + (step > 0 ? step * grows : step / factor);
                 var change = (int)Math.Truncate(total);
                 var fraction = total - change;
                 if (change > 0 && p.Level + change > g.Potential)

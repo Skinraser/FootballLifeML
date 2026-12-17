@@ -392,7 +392,7 @@ export class MatchPage extends CareerPage implements OnDestroy {
 
   /** Which band a fitness reading is in, so the number carries its own warning. */
   protected fitBand(fitness: number): string {
-    return fitness >= 80 ? 'ok' : fitness >= 65 ? 'low' : 'out';
+    return fitness >= 60 ? 'ok' : fitness >= 40 ? 'low' : 'out';
   }
 
   protected readonly onPitch = computed(() => this.live()?.pitch.filter(p => p.onPitch) ?? []);

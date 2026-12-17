@@ -22,7 +22,7 @@ import {
   ScoutingView,
   SaleQuote, SellingView,
   MoneyRuleView,
-  FacilitiesView, SponsorExit, SponsorsView,
+  FacilitiesView, FacilityAnswer, LearningView, SponsorExit, SponsorsView,
   ContinentalView,
   ContinueResult,
   CounterResult,
@@ -411,7 +411,10 @@ export class CareerApi {
   sponsors = () => this.get<SponsorsView>('/club/sponsors');
   acceptSponsor = (id: number) => this.post<{ message: string }>(`/club/sponsors/${id}/accept`, {});
   facilities = () => this.get<FacilitiesView>('/club/facilities');
-  setFacilitySpend = (kind: string, spend: number) => this.post<FacilitiesView>(`/club/facilities/${kind}`, { spend });
+  askForLevel = (kind: string) => this.post<FacilityAnswer>(`/club/facilities/${kind}`, {});
+  learning = (playerId: number) => this.get<LearningView>(`/players/${playerId}/learning`);
+  setLearning = (playerId: number, skill: string | null, position: number | null) =>
+    this.post<LearningView>(`/players/${playerId}/learning`, { skill, position });
   askToExpand = (size: string) => this.post<{ yes: boolean; said: string; facilities: FacilitiesView }>('/club/ground/expand', { size });
   sponsorExit = (slot: string) => this.get<SponsorExit>(`/club/sponsors/${slot}/exit`);
   buyOutSponsor = (slot: string) => this.post<{ message: string }>(`/club/sponsors/${slot}/buy-out`, {});

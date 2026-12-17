@@ -29,10 +29,10 @@ public sealed partial class CareerGame
                                      DateOnly day, long seed)
     {
         if (matches.Count == 0) return;
-        var stamina = new Dictionary<long, int>();
+        var stamina = new Dictionary<long, (int Stamina, int Position)>();
         foreach (var m in matches)
             foreach (var team in new[] { m.Home, m.Away })
-                foreach (var p in squads.GetValueOrDefault(team) ?? []) stamina[p.Id] = p.Stamina;
+                foreach (var p in squads.GetValueOrDefault(team) ?? []) stamina[p.Id] = (p.Stamina, p.Position);
 
         var caps = new List<object>();
         var changes = new List<object>();
@@ -52,7 +52,7 @@ public sealed partial class CareerGame
                     : null;
                 changes.Add(new
                 {
-                    id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, 70)),
+                    id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, (Stamina: 70, Position: -1)).Stamina, stamina.GetValueOrDefault(p.PlayerId, (Stamina: 70, Position: -1)).Position),
                     rating = p.Rating, injury, until = injury == null ? null : Iso(day.AddDays(p.InjuryDays)),
                 });
             }

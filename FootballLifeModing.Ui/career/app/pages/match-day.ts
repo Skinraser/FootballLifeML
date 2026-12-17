@@ -79,6 +79,8 @@ const STAGES: Record<string, string> = {
                 <div class="tok" [class.theirs]="!t.ours" [class.today]="t.today" [style.left.%]="t.x" [style.top.%]="t.y">
                   <span class="n num">{{ t.level }}</span>
                   <span class="nm">{{ t.name }}</span>
+                  <!-- his fitness today, for information: in FL26 the game tires its players itself -->
+                  @if (t.fit !== null) { <span class="ft num" [class]="fitBand(t.fit)">{{ t.fit }}%</span> }
                 </div>
               }
               @if (tokens(m).length === 0) { <p class="empty-state over">No line-up to draw yet.</p> }
@@ -243,6 +245,10 @@ const STAGES: Record<string, string> = {
     .tok.theirs .num { background: linear-gradient(180deg, #5AA9FF, #1E5FA8); color: #04121F; }
     .tok .nm { font: 600 11px var(--body-font); padding: 1px 6px; border-radius: 5px; background: rgba(7, 10, 18, .75);
       white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+    .tok .ft { font: 700 10px var(--body-font); padding: 0 5px; border-radius: 4px; line-height: 15px; }
+    .tok .ft.ok { background: var(--good-soft); color: var(--good); }
+    .tok .ft.low { background: var(--warning-soft); color: var(--warning); }
+    .tok .ft.out { background: var(--danger-soft); color: var(--loss); }
     .empty-state.over { position: absolute; inset: 0; display: grid; place-items: center; }
     .benches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .benches .men { display: block; font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
@@ -488,7 +494,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     const ours = this.yourSide(m, true);
     const mine = (this.tactics()?.slots ?? []).filter(s => s.player).map((s, i) => ({
       key: `me-${i}`, ours: true, today: this.inToday().has(s.player!.id),
-      name: this.surname(s.player!.name), level: String(s.player!.level),
+      name: this.surname(s.player!.name), level: String(s.player!.level), fit: Math.round(s.player!.fitness) as number | null,
       ...this.place(s.x, s.y, ours),
     }));
     const theirs = (this.report()?.likelyXi ?? []).slice(0, 11).map((p, i) => {
@@ -496,7 +502,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
       // a man your scouts have not watched reads as a range: the token shows its middle, and
       // the range itself is on the token's title
       return {
-        key: `them-${i}`, ours: false, today: false, name: this.surname(p.name), level: this.middle(p.level),
+        key: `them-${i}`, ours: false, today: false, name: this.surname(p.name), level: this.middle(p.level), fit: null as number | null,
         ...this.place(spot.x, spot.y, !ours),
       };
     });
@@ -512,6 +518,11 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     return leftHalf
       ? { x: 3 + y * 0.45, y: x }
       : { x: 97 - y * 0.45, y: 100 - x };
+  }
+
+  /** Which band a fitness at kick-off is in: fresh, worn, or one to think about resting. */
+  protected fitBand(fitness: number): string {
+    return 'ft num ' + (fitness >= 85 ? 'ok' : fitness >= 70 ? 'low' : 'out');
   }
 
   /** "61–75" → 68: a level a 34px token can hold. */

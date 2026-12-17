@@ -19,8 +19,8 @@ public sealed partial class CareerGame
     {
         AcademyDecisions(d);
         MoveAcademies(d);
-        // and the training ground and medical beside it (CareerGame.Facilities)
-        MoveFacilities(d);
+        // and the facilities beside it: wear, and what the world's clubs build (CareerGame.Facilities)
+        FacilitiesSummer(d);
         YearlyIntake(d);
     }
 
@@ -75,7 +75,9 @@ public sealed partial class CareerGame
                 var spend = club == mine ? yours.Spend : Intake.AiSpend(f.Running, f.Balance);
                 lift = Intake.MoneyLift(spend, f.Running, f.Balance < 0);
             }
-            rows.Add(new { club, rating = Intake.Move(rating, standing, lift, club == mine ? headLift : 0) });
+            // and no higher than the youth facilities let it (CareerGame.Facilities)
+            var room = AcademyRoom(LevelOf(club, Sim.Facilities.Youth), LevelAverage(Sim.Facilities.Youth));
+            rows.Add(new { club, rating = Intake.Move(rating, standing, lift, club == mine ? headLift : 0, room) });
         }
         using var tx = _conn.BeginTransaction();
         _conn.Execute("""
@@ -217,6 +219,9 @@ public sealed partial class CareerGame
             ? talent.Where(t => t.Value >= 60).OrderByDescending(t => t.Value).Select(t => t.Key).Take(20).ToList()
             : [];
         var heads = clubs.ToDictionary(x => x.Club, x => StaffAt(x.Club).With(StaffRole.Youth));
+        // and the youth facilities: more boys come up where there is room for them (CareerGame.Facilities)
+        WarmFacilities();
+        var youthAverage = LevelAverage(Sim.Facilities.Youth);
         // as many boys as a world of this size loses in an ordinary year (Intake.WorldIntake),
         // shared out half where men stopped this year and half by academy (Intake.Share)
         var intake = Intake.WorldIntake((int)_conn.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id IS NOT NULL"));
@@ -245,7 +250,8 @@ public sealed partial class CareerGame
                 var held = young.GetValueOrDefault(club) ?? [];
                 var odds = Intake.Odds(nation is { } n ? talent.GetValueOrDefault(n, 50) : 50, academy);
                 var boys = first ? StartingBoys(missing, academy, academySum, rng)
-                    : YearsBoys(Intake.Share(ownRetired.GetValueOrDefault(club), academy, worldRetired, academySum, intake), rng);
+                    : YearsBoys(Intake.Share(ownRetired.GetValueOrDefault(club), academy, worldRetired, academySum, intake)
+                                + Sim.Facilities.IntakeMore(LevelOf(club, Sim.Facilities.Youth), youthAverage), rng);
                 foreach (var age in boys)
                 {
                     var position = Shortest(held, club == mine ? focus : null);

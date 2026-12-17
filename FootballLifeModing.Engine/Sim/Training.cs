@@ -108,17 +108,19 @@ public sealed record Coaching(int Assistant, int Coach, int Goalkeeping, int Fit
 /// </summary>
 public static class TrainingRules
 {
-    /// <summary>Fitness back in a day with nobody coaching it (<see cref="MatchSim.Recovery"/> is the same number).</summary>
-    public const double BaseRecovery = MatchSim.Recovery;
-
     /// <summary>
     /// What a half-season of growth is multiplied by. Coaching is the bulk of it, the week's work
     /// a push either way, and work that suits a player a little more. A club with nobody coaching
     /// at all brings players on a fifth slower than a good one brings them on faster.
     /// </summary>
-    public static double GrowthFactor(Coaching staff, bool keeper, string emphasis, string intensity, int position, int age)
+    /// <param name="coachShare">
+    /// How much of the coaches' quality counts at the club's training ground against an average one
+    /// (Facilities.StaffShare): a top coach at a poor ground works like an ordinary one.
+    /// </param>
+    public static double GrowthFactor(Coaching staff, bool keeper, string emphasis, string intensity, int position, int age,
+                                      double coachShare = 1)
     {
-        var quality = keeper ? staff.With(StaffRole.Goalkeeping) : staff.With(StaffRole.Coach);
+        var quality = (keeper ? staff.With(StaffRole.Goalkeeping) : staff.With(StaffRole.Coach)) * coachShare;
         var factor = 0.8 + quality / 100.0 * 0.4;                       // 0.80 … 1.20
         factor *= intensity switch { Intensity.Hard => 1.08, Intensity.Light => 0.93, _ => 1.0 };
         if (emphasis != Emphasis.Balanced && Emphasis.Suits(emphasis, position)) factor *= 1.05;
@@ -127,10 +129,20 @@ public static class TrainingRules
         return factor;
     }
 
-    /// <summary>How much fitness a player gets back in a day.</summary>
+    /// <summary>
+    /// How much faster than a club of no particular care a player gets his fitness back: the factor
+    /// <see cref="FitnessRules.Recover"/> takes, from about 0.7 to 1.3 by fitness coach and the week's work.
+    /// </summary>
     public static double Recovery(Coaching staff, string intensity) =>
-        BaseRecovery * (0.8 + staff.With(StaffRole.Fitness) / 100.0 * 0.35)
+        (0.8 + staff.With(StaffRole.Fitness) / 100.0 * 0.35)
                      * intensity switch { Intensity.Hard => 0.88, Intensity.Light => 1.15, _ => 1.0 };
+
+    /// <summary>
+    /// The same as the share of what a tired man is short of that comes back overnight, in percent,
+    /// for the screens: a man on 70, the morning after a match.
+    /// </summary>
+    public static double RecoveryPercent(Coaching staff, string intensity) =>
+        (1 - FitnessRules.KeptOvernight(70, Recovery(staff, intensity))) * 100;
 
     /// <summary>
     /// The chance, in one week, that a player is hurt in training. Working them hard is what does
@@ -144,8 +156,12 @@ public static class TrainingRules
     public static int InjuryDays(Random rng) => rng.NextDouble() switch { < 0.6 => rng.Next(3, 11), < 0.9 => rng.Next(11, 29), _ => rng.Next(29, 85) };
 
     /// <summary>What a physio makes of an injury: a good one has a player back a third sooner.</summary>
-    public static int Treated(int days, Coaching staff) =>
-        Math.Max(1, (int)Math.Round(days * (1.15 - staff.With(StaffRole.Physio) / 100.0 * 0.45)));
+    /// <param name="physioShare">
+    /// How much of his quality counts at the club's medical centre against an average one
+    /// (Facilities.StaffShare), and nothing for a man waiting for his turn on the table.
+    /// </param>
+    public static int Treated(int days, Coaching staff, double physioShare = 1) =>
+        Math.Max(1, (int)Math.Round(days * (1.15 - staff.With(StaffRole.Physio) * physioShare / 100.0 * 0.45)));
 
     /// <summary>
     /// How sure the club is of what a player can become. With nobody to judge him it is a guess

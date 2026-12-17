@@ -391,13 +391,12 @@ bank, as before. Tests: `MoneyRuleTests`.
 
 ## Facilities and the ground
 
-Status: built 2026-12-16 (`Sim/Facilities.cs`, `CareerGame.Facilities.cs`), on its own page, Club →
-Facilities. Your training ground and medical department are ratings that move each summer, a third
-of the way to where the money aims them: what a club keeps anyway holds them at its standing, an
-ordinary year's more on top aims them five points above, and no amount past fifteen (paid in the
-summer, as running costs). They act only where they stand above or below your standing: at most +4%
-growth, −15% training injuries, −10% injury length and +3% recovery; at worst a little less the
-other way. The world's clubs keep none and are neutral.
+Status: rebuilt 2026-12-17; see [facilities-plan.md](facilities-plan.md). Every club in the world
+keeps a training ground, a medical centre and youth facilities, each a level from 1 to 10, set at
+career start from its standing. Each level's effect is measured against the world's average level,
+so the world's growth, injuries and recovery stay where they were calibrated. A club wears a level
+off when in debt or under an asset-stripper; healthy clubs build each summer. You ask the board for
+the next level (cost, months, upkeep shown); works are paid monthly and upkeep rises with the level.
 
 The ground still grows with the club. You can ask the board for a corner (+10%), a stand (+25%) or
 a rebuilt ground (+50%), at eight seasons of a full seat's takings, paid monthly while the works run

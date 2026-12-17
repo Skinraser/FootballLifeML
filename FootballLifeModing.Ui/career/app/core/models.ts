@@ -2677,7 +2677,7 @@ export interface PapersView { saga: 'open' | 'hot' | 'over' | null; ending: stri
 /** Any club's past (CareerGame.ClubPast). */
 export interface HonourLine { competition: string; kind: 'league' | 'cup' | 'continental'; count: number; seasons: { season: string; before: boolean }[] }
 export interface ClubSeasonLine { season: string; league: string; position: number; of: number; move: string | null; trophies: string[]; manager: string | null; before: boolean }
-export interface ClubPastView { clubId: number; club: string; since: string; honours: HonourLine[]; seasons: ClubSeasonLine[]; records: ClubRecord[]; owner: string | null }
+export interface ClubPastView { clubId: number; club: string; since: string; honours: HonourLine[]; seasons: ClubSeasonLine[]; records: ClubRecord[]; owner: string | null; facilities: ClubFacilityView[] | null }
 export interface ClubMove { date: string; playerId: number; player: string; in: boolean; otherId: number | null; other: string | null; fee: number; level: number | null }
 export interface ClubWindow { window: string; spent: number; received: number; ins: ClubMove[]; outs: ClubMove[] }
 export interface ClubTransfersView { clubId: number; club: string; spent: number; received: number; recordSigning: ClubMove | null; recordSale: ClubMove | null; windows: ClubWindow[] }
@@ -2686,9 +2686,20 @@ export interface ClubTransfersView { clubId: number; club: string; spent: number
 export interface SponsorExit { slot: string; slotName: string; sponsor: string; payable: number; yearsLeft: number; exitPc: number; fee: number; today: number; gain: number; read: string }
 
 /** What stands behind the team besides its staff (CareerGame.Facilities). */
-export interface FacilityStepView { spend: number; rating: number; pc: number }
-export interface FacilityView { kind: string; name: string; rating: number; standing: number; spend: number; what: string; pc: number; next: FacilityStepView[] }
+export interface BenefitView { name: string; now: string; next: string }
+export interface FacilityNextView { level: number; cost: number; months: number; upkeep: number; starts: string; opens: string; read: string }
+export interface FacilityRankView { rank: number; clubId: number; club: string; level: number; yours: boolean }
+export interface FacilityWorksView { to: number; starts: string; opens: string; cost: number; paid: number }
+export interface FacilityLevelView { kind: string; name: string; level: number; league: number; world: number; where: string; benefits: BenefitView[];
+  next: FacilityNextView | null; works: FacilityWorksView | null; ranking: FacilityRankView[]; refused: string | null }
+export interface ClubFacilityView { kind: string; name: string; level: number; world: number }
 export interface HomeCrowdView { date: string; visitors: string; crowd: number; capacity: number }
 export interface StandView { size: string; name: string; seats: number; cost: number; starts: string; opens: string; season: number }
 export interface WorksView { size: string; seats: number; starts: string; opens: string; cost: number; paid: number }
-export interface FacilitiesView { facilities: FacilityView[]; ordinary: number; seats: number; built: number; soldOut: number; of: number; works: WorksView | null; stands: StandView[]; crowds: HomeCrowdView[] }
+export interface FacilitiesView { facilities: FacilityLevelView[]; seats: number; built: number; soldOut: number; of: number; works: WorksView | null;
+  stands: StandView[]; crowds: HomeCrowdView[]; leagueSeats: FacilityRankView[]; upkeep: number; busy: boolean }
+export interface FacilityAnswer { yes: boolean; said: string; facilities: FacilitiesView }
+export interface SkillOptionView { name: string; effort: string; missing: string | null; months: number | null }
+export interface PositionOptionView { index: number; name: string; grade: string; distance: string; months: number | null }
+export interface LearningView { playerId: number; skill: string | null; skillDone: number; position: number | null; positionName: string | null;
+  positionDone: number; groundPc: number; groundLevel: number; skills: SkillOptionView[]; positions: PositionOptionView[] }

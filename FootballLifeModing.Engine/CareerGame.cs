@@ -125,6 +125,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // the other clubs' managers are drawn from this career's seed, so the last career's are
         // nobody now (CareerGame.Managers)
         ForgetManagers();
+        ForgetFacilities();
         // a league the data keeps as several competitions becomes one before anything reads it,
         // the club you chose moving with its clubs
         MergeSourceLeagues();
@@ -195,6 +196,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         FillStaffMarket(start);
         // and the side begins in the shape the club played, the one its players know (CareerGame.MatchDay)
         AutoPick(ShapeOf(clubId));
+        // and every club's facilities, from where it stands now that the strengths are known (CareerGame.Facilities)
+        _conn.Execute("DELETE FROM club_facility");
+        ForgetFacilities();
+        WarmFacilities();
         return Info();
     }
 
@@ -210,7 +215,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_nation_rating_season", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job", "career_manager_contract",
                                        "career_international", "career_shape", "career_style", "career_manager", "career_manager_spell", "career_nation_size",
-                                       "career_friendlies", "career_friendly_offer", "career_set_pieces", "career_drill", "career" })
+                                       "career_friendlies", "career_friendly_offer", "career_set_pieces", "career_drill",
+                                       "club_facility", "player_learning", "career_facility", "career_ground", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
         // the countries themselves are rows of the club table the career made; they go with it
         _conn.Execute("DELETE FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }, tx);
@@ -799,7 +805,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // and last month's crowd, read back by your assistant (CareerGame.CrowdReport)
                 CrowdReport(d);
                 // and the works on the ground paid for, and a stand opened on its day (CareerGame.Facilities)
+                FacilityMonth(d);
                 GroundMonth(d);
+                // and what your players are learning on the training ground (CareerGame.Learning)
+                LearnMonth(d);
                 // and the new owners' money in and out (CareerGame.Takeovers)
                 OwnersMonth(d);
                 if (MyClub(c) is { } at) MonthlyReport(d, at);

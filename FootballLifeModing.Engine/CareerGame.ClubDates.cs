@@ -48,6 +48,11 @@ public sealed partial class CareerGame
                      "SELECT opens, building FROM career_ground WHERE club_id = @club AND building > 0 AND opens >= @today", new { club, today }))
             dates.Add(new ClubDateView(opens, $"The new stand opens · {seats:N0} seats", "ground"));
 
+        // a facility's new level (CareerGame.Facilities)
+        foreach (var (kind, opens, to) in _conn.Rows<(string Kind, string Opens, long To)>(
+                     "SELECT kind, opens, building_to FROM club_facility WHERE club_id = @club AND building_to IS NOT NULL AND opens >= @today", new { club, today }))
+            dates.Add(new ClubDateView(opens, $"The {Sim.Facilities.Name(kind).ToLowerInvariant()} reaches level {to}", "ground"));
+
         // the summer: the academy's new boys come in with the season's turn
         var intake = new DateOnly(c.Date.Month > 6 ? c.Date.Year + 1 : c.Date.Year, 6, 30);
         dates.Add(new ClubDateView(Iso(intake), "Academy intake", "academy"));

@@ -189,6 +189,12 @@ public static class MatchEngine
     /// </summary>
     internal const double Unlearned = 4;
 
+    /// <summary>
+    /// The computer's substitutions (AutoSubs): the chance of a change at half-time, and a minute's
+    /// chance from the 55th, which grows as the tiredest man's fitness falls under <see cref="SubFrom"/>.
+    /// </summary>
+    internal const double HalfTimeChange = 0.10, SubBase = 0.04, SubPerPoint = 0.004, SubFrom = 62;
+
     /// <summary>The places a shape is learned in: the back line and the midfield, not the keeper and the forwards.</summary>
     static bool Learning(int position) => position is Positions.CB or Positions.LB or Positions.RB or Positions.DMF or Positions.CMF
         or Positions.LMF or Positions.RMF or Positions.AMF;
@@ -883,8 +889,8 @@ public static class MatchEngine
                 var p = players.GetValueOrDefault(l.PlayerId);
                 var effort = Plan(l.Home).Effort;
                 var stamina = p?.Abilities?.Stamina ?? p?.Stamina ?? 70;
-                l.Fitness = Math.Max(10, l.Fitness - 0.30 * effort * Math.Clamp(1 - (stamina - 60) * 0.006, 0.6, 1.4));
-                var risk = 0.0002 * (1.4 - 0.3 * (p?.InjuryResistance ?? 1)) * (l.Fitness < 70 ? 1.8 : 1) * effort;
+                l.Fitness = Math.Max(10, l.Fitness - FitnessRules.PerMinute(stamina, effort, l.Position));
+                var risk = 0.0002 * (1.4 - 0.3 * (p?.InjuryResistance ?? 1)) * (l.Fitness < 30 ? 1.8 : 1) * effort;
                 if (rng.NextDouble() >= risk) continue;
                 l.InjuryDays = InjuryDays(rng);
                 l.OnPitch = false;
@@ -911,11 +917,18 @@ public static class MatchEngine
                 var on = BestFor(bench, hurt.Position);
                 if (on != null) Bring(home, on.Value, hurt.Position, minute, $"{players.GetValueOrDefault(on.Value)?.Name ?? "A substitute"} comes on for {Name(hurt)}.", hurt.PlayerId);
             }
-            // three or so changes in the last half hour, the tiredest legs first; the last one or two kept for emergencies
+            // four or so changes, nearly all after the hour, the tiredest legs first: the more tired
+            // the side, the sooner they come (real sides average about four of their five, a few at
+            // half-time). Three are used by the 70th minute at most, four by the 80th, the fifth late
             var used = home ? s.HomeSubs : s.AwaySubs;
-            if (minute is < 58 or > 86 || used >= 4 || bench.Count == 0 || rng.NextDouble() >= 0.11) return;
+            var allowed = minute < 70 ? 3 : minute < 80 ? 4 : MaxSubs;
+            if (minute is < 46 or > 88 || used >= allowed || bench.Count == 0) return;
             var tired = On(home).Where(l => l.Position != Positions.GK).OrderBy(l => l.Fitness + rng.NextDouble() * 12).FirstOrDefault();
             if (tired == null) return;
+            var chance = minute == HalfTime + 1 ? HalfTimeChange
+                : minute < 55 ? 0
+                : SubBase + SubPerPoint * Math.Max(0, SubFrom - tired.Fitness);
+            if (rng.NextDouble() >= chance) return;
             var fresh = BestFor(bench, tired.Position);
             if (fresh == null) return;
             tired.OnPitch = false;
@@ -974,13 +987,16 @@ public static class MatchEngine
             var p = players.GetValueOrDefault(l.PlayerId);
             // legs going during the match, on the same scale as Fatigue
             // a captain who has it in him keeps heads up as legs go (Steadied)
-            var tired = Math.Max(0, l.FitnessOn - l.Fitness) * 0.035 * (Steadied(l.Home) ? SteadyTiring : 1);
+            // what tiredness takes is read from his fitness now, which he started with and the match has
+            // run down (FitnessRules): a little off everything, a good deal off his legs
+            var tired = FitnessRules.General(l.Fitness) * (Steadied(l.Home) ? SteadyTiring : 1);
+            var legs = FitnessRules.Legs(l.Fitness);
             // a shape the side has not learned costs its defenders and midfielders, who have to know where to stand
             var unlearned = Learning(l.Position) ? (1 - (l.Home ? s.HomeDrill : s.AwayDrill)) * Unlearned : 0;
             var now = p == null
-                ? new Playing(PlayerAbilities.Typical(l.Position, Lineup.Empty), tired + unlearned)
+                ? new Playing(PlayerAbilities.Typical(l.Position, Lineup.Empty), tired + unlearned, legs)
                 : new Playing(p.Abilities ?? PlayerAbilities.Typical(p.Position, p.Level),
-                              p.Penalty(l.Position) + p.Fatigue - p.FormBonus - p.MoraleBonus + tired + unlearned);
+                              p.Penalty(l.Position) - p.FormBonus - p.MoraleBonus + tired + unlearned, legs);
             _now[l] = now;
             return now;
         }

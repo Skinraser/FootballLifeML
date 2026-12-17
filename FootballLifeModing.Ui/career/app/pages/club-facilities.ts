@@ -1,140 +1,178 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { day, money } from '../core/format';
-import { ClubView, FacilitiesView, FacilityStepView, FacilityView } from '../core/models';
+import { ClubView, FacilitiesView, FacilityLevelView, FacilityRankView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
-import { FacilityData, FacilityDialog } from '../shared/facility-dialog';
-import { listKey, padFocus } from '../shared/pad-list';
+import { FACILITY_COLOURS, FacilityData, FacilityDialog } from '../shared/facility-dialog';
+import { FacilityRing } from '../shared/facility-ring';
+import { padFocus } from '../shared/pad-list';
 
-/** One row of the list: the training ground, medical, or the ground. */
-interface Row { key: string; name: string; sub: string; level: number; colour: string; facility: FacilityView | null }
-
-const GOOD = '#3DD9C1';
-const GROUND = '#FFA27A';
+/** A line of a ranking, or the dots between the parts of it shown. */
+type RankLine = FacilityRankView | null;
 
 /**
- * Club → Facilities (docs/economy.md, "Facilities and the ground"): laid out as the Supporters page
- * is — the facilities at a glance on the left, the one list that takes the focus in the middle, and
- * the row you are on in full on the right. A opens the row's popup: what goes into a facility each
- * summer, or asking the board to build on the ground.
+ * Club → Facilities (docs/facilities-plan.md, part 4): one page. Four rings across the top — the
+ * training ground, the medical centre, the youth facilities, each a level cut into ten parts with
+ * the league's average marked, and the ground, lit to how full it is. ◀ ▶ moves between them; under
+ * them, for the one in focus, what it does now and at the next level, the next level with A to ask
+ * the board, and the league ranked by it. The ground in focus shows the ways to build, the season's
+ * home crowds, and the league by seats.
  */
 @Component({
   selector: 'fl-club-facilities',
-  imports: [BetweenJobs],
+  imports: [BetweenJobs, FacilityRing],
   template: `
-    <div class="screen no-tabs board-screen">
+    <div class="screen no-tabs fac-screen">
       @if (state.info()?.managing === false) {
         <fl-between-jobs what="A club's facilities" />
       } @else if (club(); as c) {
-        <div class="tabsrow">
-          <span class="season">{{ c.name }} · {{ seats(v()?.seats ?? c.finances.stadium) }} seats</span>
-        </div>
-
         @if (v(); as v) {
-          <div class="bd">
-            <section class="pn">
-              <span class="k">The facilities</span>
-              <div class="facts">
-                @for (x of v.facilities; track x.kind) {
-                  <div><small>{{ x.kind === 'training' ? 'Training ground' : 'Medical' }}</small><b [style.color]="vsColour(x)">{{ x.rating }}</b></div>
-                }
-                <div><small>A club your size</small><b>{{ v.facilities[0]?.standing ?? '—' }}</b></div>
-              </div>
-              <div class="facts">
-                <div><small>Ground</small><b style="color: #B3A8FF">{{ seats(v.seats) }}</b></div>
-                <div><small>Full at home</small><b style="color: var(--accent)">{{ v.soldOut }} of {{ v.of }}</b></div>
-                <div><small>Put in a summer</small><b>{{ money(putIn()) }}</b></div>
-              </div>
-              <div class="box"><span class="rule good"></span><div><b>What they do now</b><small>{{ doNow() }}</small></div></div>
-              <p class="note">A club your size keeps facilities like these without being asked; that is in the running costs. What you put in
-                each summer goes on top of it and lifts them a few points a season, up to fifteen above. The world's clubs keep theirs where their size puts them.</p>
-            </section>
-
-            <section class="mid">
-              <div class="hdr"><span class="k">What stands behind the team</span><span class="spacer"></span><span class="muted">two facilities and the ground</span></div>
-              <div class="asks" data-pad-list>
-                @for (r of rows(); track r.key) {
-                  <button type="button" class="ob" data-pad-row [attr.data-fac]="r.key" [class.on]="r.key === shown()?.key"
-                          (focus)="rowKey.set(r.key)" (keydown)="key($event)" (click)="rowKey.set(r.key); open(r)">
-                    <span class="pri" [style.background]="r.colour"></span>
-                    <div><b>{{ r.name }}</b><small>{{ r.sub }}</small></div>
-                    <span class="pips" [attr.aria-label]="r.name + ': ' + r.level + ' of 5'">
-                      @for (p of [1, 2, 3, 4, 5]; track p) { <i [style.background]="p <= r.level ? r.colour : null"></i> }
-                    </span>
-                  </button>
-                }
-              </div>
-              @if (shown()?.key === 'ground' && v.crowds.length) {
-                <div class="hdr crowds"><span class="k">The last home crowds</span><span class="spacer"></span>
-                  <span class="muted">a full house is {{ seats(v.crowds[0].capacity) }}</span></div>
-                <table class="plain">
-                  <thead><tr><th>Date</th><th>Visitors</th><th class="num">Crowd</th><th class="num">Full</th></tr></thead>
-                  <tbody>
-                    @for (g of v.crowds; track g.date) {
-                      <tr><td>{{ shortDate(g.date) }}</td><td>{{ g.visitors }}</td><td class="num">{{ seats(g.crowd) }}</td>
-                        <td class="num">{{ g.capacity ? (g.crowd * 100 / g.capacity).toFixed(0) : '—' }}%</td></tr>
-                    }
-                  </tbody>
-                </table>
+          <div class="tabsrow">
+            <span class="season">{{ c.name }} · {{ seats(v.seats) }} seats · upkeep {{ v.upkeep ? money(v.upkeep) + ' a season above the start' : 'as when you came' }}
+              · {{ v.busy ? 'a project under way' : 'nothing being built' }}</span>
+          </div>
+          <div class="fp">
+            <div class="cards4">
+              @for (f of v.facilities; track f.kind; let i = $index) {
+                <button type="button" class="fc" data-fac-card [attr.data-fac]="f.kind" [class.on]="f.kind === focus()"
+                        (focus)="focus.set(f.kind)" (keydown)="key($event, i)" (click)="focus.set(f.kind); ask()">
+                  <fl-facility-ring [level]="f.level" [colour]="colour(f.kind)" [average]="f.league" [size]="140">
+                    <b [style.color]="colour(f.kind)">{{ f.level }}</b><small>of 10</small>
+                  </fl-facility-ring>
+                  <h4>{{ f.name }}</h4>
+                  <div class="vs"><span>League <b>{{ f.league.toFixed(1) }}</b></span><span>World <b>{{ f.world.toFixed(1) }}</b></span></div>
+                  <span class="st" [class.up]="f.where === 'above the league'" [class.dn]="f.where !== 'above the league' && f.where !== 'level with the league'">
+                    {{ f.works ? 'building level ' + f.works.to : f.where }}</span>
+                </button>
               }
-            </section>
+              <button type="button" class="fc" data-fac-card data-fac="ground" [class.on]="focus() === 'ground'"
+                      (focus)="focus.set('ground')" (keydown)="key($event, 3)" (click)="focus.set('ground'); ask()">
+                <fl-facility-ring [fill]="fullShare()" [colour]="colour('ground')" [size]="140">
+                  <b class="seats" [style.color]="colour('ground')">{{ seats(v.seats) }}</b><small>seats · {{ (fullShare() * 100).toFixed(0) }}% full</small>
+                </fl-facility-ring>
+                <h4>The ground</h4>
+                <div class="vs"><span>League average <b>{{ seats(leagueSeats()) }}</b></span></div>
+                <span class="st">{{ v.works ? 'building' : 'full ' + v.soldOut + ' of ' + v.of + ' at home' }}</span>
+              </button>
+            </div>
 
-            <section class="pn detail">
-              @if (shown(); as r) {
-                @if (r.facility; as x) {
-                  <div class="tag"><span class="pill" [style.background]="GOOD" style="color: #0b1220">Facility</span>
-                    <span class="k">{{ x.spend ? money(x.spend) + ' each summer' : 'Nothing put in' }}</span></div>
-                  <h4>{{ x.name }}</h4>
-                  <p class="said">{{ x.what }}.</p>
-                  <div class="facts">
-                    <div><small>Rating</small><b [style.color]="vsColour(x)">{{ x.rating }}</b></div>
-                    <div><small>A club your size</small><b>{{ x.standing }}</b></div>
-                    <div><small>{{ x.kind === 'training' ? 'Growth' : 'Training injuries' }}</small>
-                      <b [style.color]="x.pc > 0 ? GOOD : x.pc < 0 ? 'var(--danger)' : null">{{ effect(x.kind, x.pc) }}</b></div>
+            @if (shown(); as f) {
+              <div class="lower">
+                <section class="pn">
+                  <div class="hdr"><span class="k">What the {{ f.name.toLowerCase() }} {{ f.kind === 'youth' ? 'do' : 'does' }}</span></div>
+                  <div>
+                    <div class="nt hd"><span></span><span class="a">Now · level {{ f.level }}</span>
+                      <span class="b">{{ f.level >= 10 ? '' : 'At level ' + (f.works?.to ?? f.level + 1) }}</span></div>
+                    @for (b of f.benefits; track b.name) {
+                      <div class="nt"><span>{{ b.name }}</span><span class="a">{{ b.now }}</span><span class="b">{{ b.next }}</span></div>
+                    }
                   </div>
-                  <span class="k">Next summer, by what you put in</span>
-                  <table class="plain">
-                    <thead><tr><th>Each summer</th><th class="num">Rating</th><th class="num">{{ x.kind === 'training' ? 'Growth' : 'Injuries' }}</th></tr></thead>
-                    <tbody>
-                      @for (n of steps(x); track n.spend) {
-                        <tr [class.yours]="n.spend === x.spend"><td>{{ n.spend ? money(n.spend) : 'Nothing extra' }}{{ n.spend === x.spend ? ' · yours' : '' }}</td>
-                          <td class="num">{{ n.rating }}</td><td class="num">{{ effect(x.kind, n.pc) }}</td></tr>
-                      }
-                    </tbody>
-                  </table>
-                  <div class="box"><span class="rule good"></span><div><b>Your assistant</b><small>{{ read(x) }}</small></div></div>
-                } @else {
-                  <div class="tag"><span class="pill" [style.background]="GROUND" style="color: #0b1220">The ground</span>
-                    <span class="k">{{ money(c.finances.ticket) }} a ticket</span></div>
-                  <h4>The ground</h4>
-                  <p class="said">Full {{ v.soldOut }} {{ v.soldOut === 1 ? 'time' : 'times' }} in the last {{ v.of }} at home. New seats earn money
-                    only on days like those.</p>
-                  <div class="facts">
-                    <div><small>Seats</small><b style="color: #B3A8FF">{{ seats(v.seats) }}</b></div>
-                    <div><small>Built by the club</small><b>{{ seats(v.built) }}</b></div>
-                    <div><small>Full, last {{ v.of }}</small><b style="color: var(--accent)">{{ v.soldOut }}</b></div>
-                  </div>
-                  @if (v.works; as w) {
+                  <p class="note">Measured against a {{ f.name.toLowerCase() }} of the world's average level, {{ f.world.toFixed(1) }}.
+                    @if (f.kind === 'training') { It never sets how long a player takes to learn; it only makes it faster or slower. }</p>
+                </section>
+
+                <section class="pn nl">
+                  @if (f.works; as w) {
                     <span class="k">Being built</span>
+                    <div class="nlb">
+                      <fl-facility-ring [level]="w.to" [colour]="colour(f.kind)" [size]="72"><span class="n" [style.color]="colour(f.kind)">{{ w.to }}</span></fl-facility-ring>
+                      <h4>{{ f.name }} level {{ w.to }}</h4>
+                    </div>
+                    <div class="cmp">
+                      <div><small>Opens</small><b>{{ day(w.opens) }}</b></div>
+                      <div><small>Paid</small><b>{{ money(w.paid) }}</b></div>
+                      <div><small>Of</small><b style="color: var(--accent)">{{ money(w.cost) }}</b></div>
+                    </div>
+                    <p class="note">Paid month by month while it is built. Nothing else is started until it opens.</p>
+                  } @else if (f.next; as n) {
+                    <span class="k">The next level</span>
+                    <div class="nlb">
+                      <fl-facility-ring [level]="n.level" [colour]="colour(f.kind)" [size]="72"><span class="n" [style.color]="colour(f.kind)">{{ n.level }}</span></fl-facility-ring>
+                      <h4>{{ f.name }} level {{ n.level }}</h4>
+                    </div>
+                    <div class="cmp">
+                      <div><small>Cost</small><b style="color: var(--accent)">{{ money(n.cost) }}</b></div>
+                      <div><small>Takes</small><b>{{ n.months === 12 ? 'a year' : n.months + ' months' }}</b></div>
+                      <div><small>Upkeep</small><b>+{{ money(n.upkeep) }}</b></div>
+                    </div>
+                    <div class="box"><span class="rule good"></span><div><b>Your assistant</b><small>{{ n.read }}</small></div></div>
+                    <span class="spacer"></span>
+                    <div class="ask" [class.off]="v.busy || !!f.refused">
+                      <span class="pad-btn a">A</span>
+                      <div><b>Ask the board for level {{ n.level }}</b>
+                        <small>{{ v.busy ? 'Another project comes first' : f.refused ? 'The board said no on ' + day(f.refused) : 'It answers on the spot' }}</small></div>
+                    </div>
+                  } @else {
+                    <span class="k">The next level</span>
+                    <p class="note">Level 10: as good as a club's can be.</p>
+                  }
+                </section>
+
+                <section class="pn">
+                  <div class="hdr"><span class="k">{{ f.name }} in the league</span><span class="spacer"></span>
+                    <span class="legend"><span class="sw"></span>average {{ f.league.toFixed(1) }}</span></div>
+                  <div class="rank">
+                    @for (r of short(f.ranking); track $index) {
+                      @if (r; as r) {
+                        <div class="lc" [class.yours]="r.yours"><span class="rk">{{ r.rank }}</span><span class="nm">{{ r.club }}</span>
+                          <div class="meter"><i [style.width.%]="r.level * 10" [style.background]="colour(f.kind)"></i><span class="avg" [style.left.%]="f.league * 10"></span></div>
+                          <span class="v">{{ r.level }}</span></div>
+                      } @else { <div class="lc"><span class="dots">· · ·</span></div> }
+                    }
+                  </div>
+                </section>
+              </div>
+            } @else {
+              <div class="lower">
+                <section class="pn">
+                  <div class="hdr"><span class="k">Ways to build</span></div>
+                  @if (v.works; as w) {
                     <div class="box"><span class="rule good"></span><div><b>{{ seats(w.seats) }} new seats</b>
                       <small>Works from {{ day(w.starts) }}, open {{ day(w.opens) }}. {{ money(w.paid) }} of {{ money(w.cost) }} paid.</small></div></div>
+                  } @else if (v.busy) {
+                    <p class="note">A facility is being built. The ground waits until it opens.</p>
                   } @else {
-                    <span class="k">Building on it</span>
-                    <table class="plain">
-                      <thead><tr><th>What</th><th class="num">Seats</th><th class="num">Cost</th><th class="num">Opens</th></tr></thead>
-                      <tbody>
-                        @for (s of v.stands; track s.size) {
-                          <tr><td>{{ s.name }}</td><td class="num">+{{ seats(s.seats) }}</td><td class="num">{{ money(s.cost) }}</td><td class="num">{{ day(s.opens) }}</td></tr>
-                        }
-                      </tbody>
-                    </table>
+                    <div>
+                      <div class="nt hd g"><span></span><span class="b">Seats</span><span class="a">Cost</span><span class="a">Opens</span><span class="a">A season</span></div>
+                      @for (s of v.stands; track s.size) {
+                        <div class="nt g"><span><b class="sn">{{ s.name }}</b></span><span class="b" [style.color]="colour('ground')">+{{ seats(s.seats) }}</span>
+                          <span class="a">{{ money(s.cost) }}</span><span class="a">{{ monthYear(s.opens) }}</span>
+                          <span class="a">{{ s.season ? money(s.season) : '—' }}</span></div>
+                      }
+                    </div>
+                    <span class="spacer"></span>
+                    <div class="ask"><span class="pad-btn a">A</span><div><b>Ask the board to build</b><small>New seats earn money only on the days the ground fills</small></div></div>
                   }
-                  <p class="note">Paid month by month while it is built, with a tenth of the ground shut. The board decides.</p>
-                }
-              }
-            </section>
+                </section>
+                <section class="pn">
+                  <div class="hdr"><span class="k">Home crowds this season</span><span class="spacer"></span>
+                    <span class="legend"><span class="sw g"></span>sold out</span></div>
+                  @if (crowds().length) {
+                    <div class="bars">
+                      @for (g of crowds(); track g.date) {
+                        <div class="c" [attr.title]="g.visitors + ': ' + seats(g.crowd)">
+                          <i [style.height.%]="g.capacity ? g.crowd * 100 / g.capacity : 0" [class.full]="g.capacity > 0 && g.crowd >= g.capacity * 0.98"></i>
+                          <small>{{ initials(g.visitors) }}</small></div>
+                      }
+                    </div>
+                  } @else { <p class="note">No home league match yet this season.</p> }
+                </section>
+                <section class="pn">
+                  <div class="hdr"><span class="k">The league by seats</span></div>
+                  <div class="rank">
+                    @for (r of short(v.leagueSeats); track $index) {
+                      @if (r; as r) {
+                        <div class="lc" [class.yours]="r.yours"><span class="rk">{{ r.rank }}</span><span class="nm">{{ r.club }}</span>
+                          <div class="meter"><i [style.width.%]="r.level * 100 / maxSeats()" [style.background]="colour('ground')"></i></div>
+                          <span class="v w">{{ seats(r.level) }}</span></div>
+                      } @else { <div class="lc"><span class="dots">· · ·</span></div> }
+                    }
+                  </div>
+                </section>
+              </div>
+            }
           </div>
         } @else {
           <p class="quiet">Nothing to show yet.</p>
@@ -143,7 +181,7 @@ const GROUND = '#FFA27A';
     </div>
   `,
   styles: `
-    .board-screen { min-height: 0; height: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .fac-screen { min-height: 0; height: 100%; display: flex; flex-direction: column; gap: 14px; }
     .tabsrow { display: flex; align-items: center; gap: 12px; min-height: 22px; }
     .tabsrow .season { margin-left: auto; font-size: 13px; color: var(--faint); }
     .spacer { flex: 1; }
@@ -151,136 +189,152 @@ const GROUND = '#FFA27A';
     .quiet { color: var(--faint); font-size: 13px; font-style: italic; margin: 4px 0; }
     .note { margin: 0; font-size: 12.5px; color: var(--faint); line-height: 1.5; }
 
-    .bd { display: grid; grid-template-columns: clamp(340px, 24vw, 420px) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+    .fp { display: flex; flex-direction: column; gap: 16px; flex: 1; min-height: 0; }
+    .cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; flex: none; }
+    .fc { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 16px; border-radius: 18px;
+      background: var(--card-face); border: 1px solid var(--line); box-shadow: var(--card-shadow); color: var(--text); font: inherit;
+      text-align: center; cursor: pointer; }
+    .fc.on { border-color: rgba(245, 184, 61, .45); }
+    .fc:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, var(--card-shadow); }
+    .fc fl-facility-ring b { font: 700 52px/1 var(--heading); }
+    .fc fl-facility-ring b.seats { font-size: 30px; }
+    .fc fl-facility-ring small { font: 600 11px var(--body-font); color: var(--faint); margin-top: 2px; }
+    .fc h4 { margin: 0; font: 700 20px var(--heading); }
+    .fc .vs { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+    .fc .vs b { color: var(--text); font-weight: 700; }
+    .st { font: 700 10px var(--body-font); letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, .06); color: var(--muted); }
+    .st.up { background: var(--good-soft); color: var(--good); }
+    .st.dn { background: var(--danger-soft); color: var(--danger); }
+
+    .lower { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(300px, .9fr); gap: 16px; flex: 1; min-height: 0; }
     .pn { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
       display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
-
-    .mid { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; }
     .hdr { display: flex; align-items: center; gap: 10px; }
-    .hdr.crowds { margin-top: 8px; }
-    .hdr .muted { font-size: 12.5px; color: var(--faint); }
-    .asks { display: flex; flex-direction: column; gap: 10px; padding: 2px; }
-    .ob { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px;
-      border-radius: 14px; background: rgba(0, 0, 0, .22); border: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-    .ob b { display: block; font: 700 17px var(--heading); }
-    .ob small { display: block; color: var(--faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ob.on { border-color: rgba(245, 184, 61, .45); }
-    .ob:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .1); box-shadow: 0 0 0 1px var(--accent) inset; }
-    .pri { width: 8px; height: 38px; border-radius: 4px; }
-    .pips { display: flex; gap: 3px; flex: none; }
-    .pips i { width: 14px; height: 8px; border-radius: 2px; background: rgba(255, 255, 255, .08); }
+    .legend { font-size: 12px; color: var(--faint); display: flex; align-items: center; gap: 6px; }
+    .legend .sw { display: inline-block; width: 3px; height: 12px; border-radius: 1px; background: var(--accent); }
+    .legend .sw.g { width: 10px; height: 10px; border-radius: 2px; background: #FFA27A; }
+    .nt { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px; gap: 10px; align-items: center; padding: 10px 4px;
+      border-top: 1px solid var(--row-line); font-size: 13.5px; }
+    .nt.g { grid-template-columns: minmax(0, 1fr) 80px 70px 80px 80px; }
+    .nt.hd { border-top: 0; font: 600 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding-bottom: 4px; }
+    .nt .a, .nt .b { text-align: right; white-space: nowrap; }
+    .nt .a { color: var(--muted); }
+    .nt .b { color: var(--good); font-weight: 700; }
+    .nt.hd .a, .nt.hd .b { color: var(--faint); font-weight: 600; }
+    .nt .sn { font: 700 15px var(--heading); }
 
-    .detail { gap: 14px; }
-    .detail .tag { display: flex; align-items: center; gap: 10px; }
-    .pill { font: 700 11px var(--body-font); letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
-    .detail h4 { margin: 0; font: 800 30px/1.1 var(--heading); }
-    .said { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
-    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .facts div { padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, .25); border: 1px solid var(--line); min-width: 0; }
-    .facts small { display: block; color: var(--faint); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-    .facts b { display: block; font: 800 22px/1.2 var(--heading); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nl .nlb { display: flex; align-items: center; gap: 16px; }
+    .nl .nlb .n { font: 700 24px var(--heading); }
+    .nl h4 { margin: 0; font: 700 24px var(--heading); }
+    .cmp { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .cmp div { padding: 10px 12px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); min-width: 0; }
+    .cmp small { display: block; font: 600 10px var(--body-font); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .cmp b { font: 700 20px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
     .box { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, .25); border: 1px solid var(--line); }
-    .box .rule { width: 4px; border-radius: 2px; flex: none; background: var(--line-strong); }
-    .box .rule.good { background: var(--good); }
+    .box .rule { width: 4px; border-radius: 2px; flex: none; background: var(--good); }
     .box b { display: block; font: 600 11px var(--body-font); color: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
     .box small { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); line-height: 1.45; }
-    .detail .note { margin-top: auto; }
+    .ask { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-line); }
+    .ask.off { opacity: .55; }
+    .ask b { display: block; font: 700 15px var(--heading); color: var(--text); }
+    .ask small { display: block; color: var(--muted); font-size: 12px; }
 
-    @media (max-width: 1200px) { .bd { grid-template-columns: minmax(0, 1fr); } }
+    .rank { display: flex; flex-direction: column; gap: 2px; }
+    .lc { display: grid; grid-template-columns: 22px minmax(0, 1fr) 70px 44px; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 9px; font-size: 12.5px; }
+    .lc .rk { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
+    .lc .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lc .v { font: 700 15px var(--heading); text-align: right; }
+    .lc .v.w { font-size: 12.5px; }
+    .lc.yours { background: var(--yours-row); box-shadow: inset 3px 0 0 var(--accent); }
+    .lc.yours .nm { font-weight: 700; }
+    .lc .dots { color: var(--faint); text-align: center; grid-column: 1 / -1; font-size: 11px; line-height: 8px; }
+    .meter { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .07); position: relative; }
+    .meter i { display: block; height: 100%; border-radius: 4px; }
+    .meter .avg { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 0 2px #10172A; }
+
+    .bars { display: flex; align-items: flex-end; gap: 6px; flex: 1; min-height: 140px; }
+    .bars .c { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bars i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: rgba(255, 162, 122, .35); min-height: 2px; }
+    .bars i.full { background: #FFA27A; }
+    .bars small { font-size: 10px; color: var(--faint); }
+
+    @media (max-width: 1200px) { .lower, .cards4 { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
 export class ClubFacilitiesPage extends CareerPage {
-  protected override readonly hints = '▲ ▼ The list · A Put money in, or ask the board to build';
+  protected override readonly hints = '◀ ▶ Facility · A Ask for the next level';
   private readonly dialog = inject(MatDialog);
   protected readonly money = money;
   protected readonly day = day;
-  protected readonly GOOD = GOOD;
-  protected readonly GROUND = GROUND;
 
   protected readonly club = signal<ClubView | null>(null);
   protected readonly v = signal<FacilitiesView | null>(null);
-  protected readonly rowKey = signal<string | null>(null);
+  protected readonly focus = signal<string>('training');
 
-  protected readonly seats = (n: number) => n.toLocaleString('en-GB');
+  protected readonly seats = (n: number) => Math.round(n).toLocaleString('en-GB');
+  protected readonly colour = (kind: string) => FACILITY_COLOURS[kind] ?? '#3DD9C1';
 
-  protected readonly rows = computed<Row[]>(() => {
-    const v = this.v();
-    if (!v) return [];
-    const pips = (q: number) => Math.max(1, Math.min(5, Math.round(q / 20)));
-    const rows: Row[] = v.facilities.map(x => {
-      const vs = x.rating - x.standing;
-      return { key: x.kind, name: x.name, level: pips(x.rating), colour: GOOD, facility: x,
-        sub: `rating ${x.rating} · ${vs === 0 ? 'as a club your size' : Math.abs(vs) + (vs > 0 ? ' above' : ' below') + ' a club your size'}` };
-    });
-    const t = this.club()?.finances.ticket;
-    rows.push({ key: 'ground', name: 'The ground', level: pips(Math.min(100, (v.seats / 60000) * 100)), colour: GROUND, facility: null,
-      sub: `${this.seats(v.seats)} seats${t ? ' · ' + money(t) + ' a ticket' : ''} · full ${v.soldOut} of the last ${v.of}` });
-    return rows;
+  protected readonly shown = computed<FacilityLevelView | null>(() => this.v()?.facilities.find(f => f.kind === this.focus()) ?? null);
+  protected readonly crowds = computed(() => [...(this.v()?.crowds ?? [])].reverse());
+  protected readonly fullShare = computed(() => {
+    const withCap = (this.v()?.crowds ?? []).filter(g => g.capacity > 0);
+    return withCap.length ? Math.min(1, withCap.reduce((a, g) => a + g.crowd / g.capacity, 0) / withCap.length) : 0;
   });
-  protected readonly shown = computed(() => this.rows().find(r => r.key === this.rowKey()) ?? this.rows()[0] ?? null);
-
-  /** What goes into both facilities each summer. */
-  protected readonly putIn = computed(() => (this.v()?.facilities ?? []).reduce((a, x) => a + x.spend, 0));
-
-  protected readonly doNow = computed(() => {
-    const f = this.v()?.facilities ?? [];
-    return f.map(x => x.what).join('. ') + '.';
+  protected readonly leagueSeats = computed(() => {
+    const l = this.v()?.leagueSeats ?? [];
+    return l.length ? l.reduce((a, r) => a + r.level, 0) / l.length : 0;
   });
+  protected readonly maxSeats = computed(() => Math.max(1, ...(this.v()?.leagueSeats ?? []).map(r => r.level)));
 
-  /** "+2%", "−1%" or "as usual". */
-  protected effect(kind: string, pc: number) {
-    if (pc === 0) return 'as usual';
-    return kind === 'training' ? `${pc > 0 ? '+' : '−'}${Math.abs(pc)}%` : `${pc > 0 ? '−' : '+'}${Math.abs(pc)}%`;
-  }
-
-  protected vsColour(x: FacilityView) {
-    return x.rating > x.standing ? GOOD : x.rating < x.standing ? 'var(--danger)' : null;
-  }
-
-  /** The table's rows: nothing, half, one and two ordinary years, and what is put in now. */
-  protected steps(x: FacilityView): FacilityStepView[] {
-    const paid = x.next.filter(n => n.spend > 0);
-    const half = paid[0]?.spend ?? 0;
-    return x.next.filter(n => n.spend === 0 || n.spend === x.spend || (half > 0 && [1, 2, 4].includes(Math.round(n.spend / half)) && n.spend % half === 0));
-  }
-
-  /** The assistant's read of where the money takes it, and whether the next step is worth it. */
-  protected read(x: FacilityView) {
-    const now = x.next.find(n => n.spend === x.spend);
-    const more = x.next.filter(n => n.spend > x.spend);
-    const next = more[0];
-    const top = more[more.length - 1];
-    const keep = now ? `Another summer at ${x.spend ? money(x.spend) : 'nothing extra'} leaves it at ${now.rating}.` : '';
-    if (!next) return `${keep} That is as far as money takes it.`;
-    if (top && top.rating - (now?.rating ?? x.rating) <= 1) return `${keep} More would barely move it now.`;
-    return `${keep} ${money(next.spend)} would make it ${next.rating}; each step after that buys less.`;
-  }
-
-  protected key(e: KeyboardEvent) {
-    if (e.key === 'Enter') {
-      const r = this.shown();
-      if (r) { e.preventDefault(); void this.open(r); return; }
+  /** The top four, yours and its neighbours, and the last, with dots where lines are left out. */
+  protected short(rows: FacilityRankView[]): RankLine[] {
+    const you = rows.find(r => r.yours)?.rank ?? 0;
+    const keep = rows.filter(r => r.rank <= 4 || Math.abs(r.rank - you) <= 1 || r.rank === rows.length);
+    const out: RankLine[] = [];
+    let prev = 0;
+    for (const r of keep) {
+      if (r.rank - prev > 1) out.push(null);
+      out.push(r);
+      prev = r.rank;
     }
-    listKey(e);
+    return out;
   }
 
-  /** A on a row: the facility's spend, or the ground's stands; the page read again if anything changed. */
-  protected async open(r: Row) {
+  /** A short name for a bar of the crowds chart. */
+  protected initials(name: string) {
+    const words = name.split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ]/.test(w) && !/^(FC|SC|SV|VfB|VfL|TSG|AC|AS|CF|CD|SD|UD|RC|FK|SK)$/.test(w));
+    return (words[0] ?? name).slice(0, 3).toUpperCase();
+  }
+
+  protected monthYear(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  }
+
+  /** ◀ ▶ between the four rings. */
+  protected key(e: KeyboardEvent, i: number) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.fac-screen [data-fac-card]'));
+    cards[Math.max(0, Math.min(cards.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))]?.focus();
+  }
+
+  /** A on a ring: the popup asking for the next level, or the ground's stands; the page read again if anything changed. */
+  protected async ask() {
     const view = this.v();
     if (!view) return;
-    const ref = openCareerDialog(this.dialog, FacilityDialog, { view, kind: r.key } satisfies FacilityData);
+    const kind = this.focus();
+    const f = view.facilities.find(x => x.kind === kind);
+    if (f && (!f.next || f.works)) return;
+    const ref = openCareerDialog(this.dialog, FacilityDialog, { view, kind } satisfies FacilityData);
     if (await firstValue(ref.afterClosed())) await this.notify.guard(() => this.load());
-    requestAnimationFrame(() => padFocus(`.board-screen [data-fac="${r.key}"]`, { take: true }));
+    requestAnimationFrame(() => padFocus(`.fac-screen [data-fac="${kind}"]`, { take: true }));
   }
 
   protected async load() {
     const [club, v] = await Promise.all([this.api.club(), this.api.facilities().catch(() => null)]);
     this.club.set(club);
     this.v.set(v);
-    padFocus('.board-screen [data-fac]');
-  }
-
-  protected shortDate(iso: string) {
-    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    requestAnimationFrame(() => padFocus(`.fac-screen [data-fac="${this.focus()}"]`));
   }
 }

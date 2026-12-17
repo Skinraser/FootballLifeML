@@ -2,6 +2,8 @@ import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { day, money } from '../core/format';
 import { ClubMove, ClubPastView, ClubTransfersView } from '../core/models';
+import { FACILITY_COLOURS } from './facility-dialog';
+import { FacilityRing } from './facility-ring';
 import { PadDialog } from './pad-dialog';
 import { POPUP_STYLES } from './squad-dialogs';
 
@@ -16,7 +18,7 @@ const TABS = ['Honours', 'Seasons', 'Records', 'Transfers'];
  */
 @Component({
   selector: 'fl-club-past-dialog',
-  imports: [MatDialogModule],
+  imports: [MatDialogModule, FacilityRing],
   template: `
     <div class="pop">
       <div>
@@ -58,6 +60,15 @@ const TABS = ['Honours', 'Seasons', 'Records', 'Transfers'];
             </table>
           }
           @case (2) {
+            @if (p.facilities?.length) {
+              <div class="fac">
+                @for (f of p.facilities; track f.kind) {
+                  <div class="fr"><fl-facility-ring [level]="f.level" [colour]="facilityColour(f.kind)" [average]="f.world" [size]="64">
+                    <b [style.color]="facilityColour(f.kind)">{{ f.level }}</b></fl-facility-ring>
+                    <div><b>{{ f.name }}</b><small>world {{ f.world.toFixed(1) }}</small></div></div>
+                }
+              </div>
+            }
             @if (!p.records.length) { <p class="quiet">No records yet: the career has not played enough.</p> }
             <table class="data">
               @for (r of p.records; track r.key) {
@@ -99,6 +110,11 @@ const TABS = ['Honours', 'Seasons', 'Records', 'Transfers'];
     </div>
   `,
   styles: POPUP_STYLES + `
+    .fac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .fr { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); }
+    .fr fl-facility-ring b { font: 700 20px var(--heading); }
+    .fr div b { display: block; font: 700 14px var(--heading); }
+    .fr div small { display: block; font-size: 11.5px; color: var(--faint); }
     .segs { display: flex; gap: 6px; align-items: center; }
     .hint { font: 800 10px var(--body-font); color: var(--faint); padding: 0 4px; }
     .seg { font: 600 12px var(--body-font); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line);
@@ -121,6 +137,7 @@ const TABS = ['Honours', 'Seasons', 'Records', 'Transfers'];
   `,
 })
 export class ClubPastDialog extends PadDialog {
+  protected readonly facilityColour = (kind: string) => FACILITY_COLOURS[kind] ?? '#3DD9C1';
   private readonly d = inject<ClubPastData>(MAT_DIALOG_DATA);
   protected readonly ref = inject(MatDialogRef<ClubPastDialog>);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

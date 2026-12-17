@@ -39,6 +39,7 @@ public sealed partial class CareerGame
         var atClubs = WorldPlayingTime(d, seniors);
         Func<SquadPlayer, double> playing = p => p.ClubId == 0 ? LocalPlaying : atClubs(p);
         WarmStaff();
+        WarmFacilities();
         var rows = new List<object>();
         var changes = new List<(long Id, int Change, int Age, double Ageing)>();
         foreach (var (p, academy) in seniors.Concat(local).Select(p => (p, false)).Concat(boys.Select(p => (p, true))))
@@ -54,7 +55,11 @@ public sealed partial class CareerGame
             var who = Personality.Of(c.Seed, p.Id);
             var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber),
                 (who.ProfessionalismShare + who.DeterminationShare) / 2);
-            var total = g.Fraction + (step > 0 ? step * factor : step / factor);
+            // the club's training ground: how fast he improves, and how much of his coaches counts (docs/facilities-plan.md)
+            var grows = p.ClubId == 0 ? factor
+                : TrainingRules.GrowthFactor(StaffAt(p.ClubId), p.Position == Positions.GK, Emphasis.Balanced, Intensity.Normal, p.Position, p.Age,
+                      StaffShareAt(p.ClubId, Sim.Facilities.Training)) * GroundGrowth(p.ClubId);
+            var total = g.Fraction + (step > 0 ? step * grows : step / factor);
             var change = (int)Math.Truncate(total);
             var fraction = total - change;
             if (change > 0 && p.Level + change > g.Potential)

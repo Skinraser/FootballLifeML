@@ -18,11 +18,11 @@ public sealed record SquadPlayer(long Id, string Name, long ClubId, int Position
                                  bool PenaltySpecialist = false)
 {
     /// <summary>
-    /// Tired players play below their level: from a fitness under 90, a level for every 25 points
-    /// of it. It is small on purpose — a level is worth a lot in a duel (MatchEngine.Skill), and a
-    /// side that plays twice a week should feel it without being beaten by it.
+    /// How far below his level tiredness has him, for picking a side (<see cref="FitnessRules.Levels"/>):
+    /// about a level at 80, two at 60. In a match the duels read it ability by ability instead —
+    /// his legs most of all (MatchEngine.Now).
     /// </summary>
-    public double Fatigue => Math.Max(0, 90 - Fitness) * 0.04;
+    public double Fatigue => FitnessRules.Levels(Fitness);
 
     /// <summary>
     /// Good form lifts him a little, bad form drags him down, by up to half a level. It was two

@@ -42,7 +42,7 @@ public class FanReachTests(ITestOutputHelper output)
     [Fact]
     public void An_empty_ground_keeps_about_as_much_home_edge_as_the_empty_stadium_seasons_did()
     {
-        const int matches = 5000;
+        const int matches = 12000;
         double Edge(double crowd)
         {
             double home = 0, away = 0;

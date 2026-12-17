@@ -283,6 +283,27 @@ Watching the effect in play is a judgement call and is left to the user.
 **Windows tests.** Line-up screen and scoreboard show the career's numbers. The XI is still the
 one picked. Run once with a number above 40.
 
+### 2c. Fitness into the game (asked by the fitness session, 2026-12-17)
+
+**Applies.** `MatchSquadPlayer` sends no fitness, so in a match played in FL27 a man the app has at
+68 walks out fresh. Playing the same eleven every time then costs nothing on the pitch. No
+condition, fatigue or starting-stamina field is known in the game's memory.
+
+**Design (recommended to the fitness session, which owns the change).**
+- Send each player's fitness, for both sides.
+- In `RunnerSquad.Abilities`, take fitness off **after** `CalibratedOutfield`, or the calibration
+  lifts it back:
+  - `FitnessRules.General(fitness)` off every slot;
+  - `FitnessRules.Legs(fitness)` more off Speed, Acceleration, Jump and PhysicalContact;
+  - Stamina only by `General`, because the game's own drain already reads it;
+  - floor 40.
+- The game's line-up screen then shows a tired man lower.
+- The drain during the match still comes from the minutes played, afterwards (`FitnessRules.Drain`).
+
+**Later (Windows discovery).** Look for a starting-stamina value in the match copy of the player
+object (around `+0xE18`, `FL26Inject/NOTES.md`). If one is found, write fitness there and keep
+only the `General` cut. Also check whether Kick Off gives random condition arrows.
+
 ---
 
 ## 3. Writing only at the main menu

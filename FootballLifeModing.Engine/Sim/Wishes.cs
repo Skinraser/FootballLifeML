@@ -67,9 +67,9 @@ public static class Wishes
     /// <param name="wantedHome">Whether his club still wants him (not listed, not let go).</param>
     /// <param name="homecoming">Whether the buyer is home to him: <see cref="HisCountry"/> or <see cref="HisClub"/>.</param>
     public static (bool Goes, string Why) AcceptsMove(Personality who, int level, double buyer, int age, long offered, long paid, bool wantedHome,
-                                                      int homecoming = 0)
+                                                      int homecoming = 0, int groundGap = 0)
     {
-        var (score, why) = MoveScore(who, level, buyer, age, offered, paid, wantedHome, homecoming);
+        var (score, why) = MoveScore(who, level, buyer, age, offered, paid, wantedHome, homecoming, groundGap);
         return (score >= 0, why);
     }
 
@@ -77,8 +77,9 @@ public static class Wishes
     /// How far a move pulls him (<see cref="AcceptsMove"/>): at or above 0 he goes, and the further
     /// above, the keener he is. What the search reads as "would join" (CareerGame.TransferSearch).
     /// </summary>
+    /// <param name="groundGap">The buying club's training ground level less his own club's (Facilities.Pull).</param>
     public static (double Score, string Why) MoveScore(Personality who, int level, double buyer, int age, long offered, long paid,
-                                                       bool wantedHome, int homecoming = 0)
+                                                       bool wantedHome, int homecoming = 0, int groundGap = 0)
     {
         var ambition = Trait(who.Ambition);
         var loyalty = Trait(who.Loyalty);
@@ -91,10 +92,15 @@ public static class Wishes
         var home = wantedHome ? -Math.Max(0, loyalty) * 1.2 : 0.5;
         var returning = age < VeteranAge ? 0
             : homecoming switch { HisClub => 0.9 + 0.6 * Math.Max(0, loyalty), HisCountry => 0.4 + 0.4 * Math.Max(0, loyalty), _ => 0 };
-        var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home) }
+        // and where he would train: a better training ground draws a young man on
+        var ground = Facilities.Pull(groundGap, 0, age, ambition);
+        var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home), (WorseGround, ground) }
             .Where(x => x.Item2 < 0).OrderBy(x => x.Item2).Select(x => x.Item1).FirstOrDefault() ?? "";
-        return (0.6 + stepDown + money + home + returning, why);
+        return (0.6 + stepDown + money + home + returning + ground, why);
     }
+
+    /// <summary>Why a young man would rather stay where he trains better.</summary>
+    public const string WorseGround = "trains better where he is";
 
     /// <summary>Why a man will not sign again at a club that turned down the move he wanted (<see cref="WantsMove"/>).</summary>
     public const string Turned = "wants the move his club turned down";

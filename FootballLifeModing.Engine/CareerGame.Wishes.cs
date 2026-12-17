@@ -23,7 +23,7 @@ public sealed partial class CareerGame
         var paid = from is null ? 0 : ContractOf(player)?.Wage ?? 0;
         var wantedHome = from is { } club && !LetGo(player, club);
         return Wishes.AcceptsMove(Personality.Of(c.Seed, player), level, buyerStrength, age, offered, paid, wantedHome,
-            age >= Wishes.VeteranAge ? Homecoming(player, buyer) : Wishes.Elsewhere);
+            age >= Wishes.VeteranAge ? Homecoming(player, buyer) : Wishes.Elsewhere, GroundGap(buyer, from));
     }
 
     /// <summary>

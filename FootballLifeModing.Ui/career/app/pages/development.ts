@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { money } from '../core/format';
-import { Fixture, PlayerCard, SquadRow, StaffMember, StaffScreen, TrainingPlayer, TrainingView } from '../core/models';
+import { Fixture, LearningView, PlayerCard, SquadRow, StaffMember, StaffScreen, TrainingPlayer, TrainingView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 
@@ -126,6 +126,32 @@ import { CareerPage } from '../shared/career-page';
                   </mat-select>
                 </mat-form-field>
               </div>
+              <!-- what he learns on the training ground: a skill and a position (docs/facilities-plan.md) -->
+              @if (learning(); as l) {
+                <div class="plan-controls learn">
+                  <mat-form-field subscriptSizing="dynamic"><mat-label>Skill he works on</mat-label>
+                    <mat-select [ngModel]="l.skill" (ngModelChange)="setLearning(p.id, $event, l.position)">
+                      <mat-option [value]="null">None</mat-option>
+                      @for (s of l.skills; track s.name) {
+                        <mat-option [value]="s.name" [disabled]="!!s.missing || s.months === null">{{ s.name }} · {{ s.effort }} · {{ s.missing ?? (s.months === null ? 'too old to learn it' : 'about ' + s.months + ' months here') }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                  <mat-form-field subscriptSizing="dynamic"><mat-label>New position</mat-label>
+                    <mat-select [ngModel]="l.position" (ngModelChange)="setLearning(p.id, l.skill, $event)">
+                      <mat-option [value]="null">None</mat-option>
+                      @for (x of l.positions; track x.index) {
+                        <mat-option [value]="x.index" [disabled]="x.months === null">{{ x.name }} · {{ x.distance }} · {{ x.months === null ? 'too old to learn it' : 'about ' + x.months + ' months' }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <p class="learn-note">
+                  @if (l.skill) { {{ l.skill }}: {{ l.skillDone }}% done. }
+                  @if (l.positionName) { {{ l.positionName }}: {{ l.positionDone }}% done. }
+                  At a level-{{ l.groundLevel }} training ground he learns {{ l.groundPc === 0 ? 'as fast as at an average one'
+                    : (l.groundPc > 0 ? l.groundPc + '% faster' : -l.groundPc + '% slower') + ' than at an average one' }}; how long it takes is his.</p>
+              }
             }
           } @else {
             <p class="empty-state">Pick a player to see how he is being brought on.</p>
@@ -258,6 +284,8 @@ import { CareerPage } from '../shared/career-page';
     .meter { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .07); margin-top: 8px; }
     .meter i { display: block; height: 100%; border-radius: 3px; }
     .plan-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: auto; }
+    .plan-controls.learn { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .learn-note { margin: 0; font-size: 12.5px; color: var(--faint); line-height: 1.45; }
 
     .staff { padding: 16px; }
     .staff-head { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 10px; }
@@ -292,6 +320,8 @@ export class DevelopmentPage extends CareerPage {
   protected readonly hiring = signal(false);
   /** The chosen player's full card, which is where his abilities are. */
   private readonly card = signal<PlayerCard | null>(null);
+  /** What the chosen player is learning, and could. */
+  protected readonly learning = signal<LearningView | null>(null);
   protected readonly money = money;
   protected readonly title = (s: string) => (s === 'none' ? 'Nothing of his own' : s.charAt(0).toUpperCase() + s.slice(1));
 
@@ -480,9 +510,11 @@ export class DevelopmentPage extends CareerPage {
     effect(() => {
       const id = this.chosen()?.id ?? null;
       untracked(() => {
-        if (id === null) { this.card.set(null); return; }
+        if (id === null) { this.card.set(null); this.learning.set(null); return; }
         if (this.card()?.id === id) return;
         void this.notify.guard(async () => this.card.set(await this.api.player(id)));
+        this.learning.set(null);
+        void this.api.learning(id).then(l => { if (this.chosen()?.id === id) this.learning.set(l); }, () => this.learning.set(null));
       });
     });
   }
@@ -503,6 +535,10 @@ export class DevelopmentPage extends CareerPage {
 
   protected async setPlan(emphasis: string, intensity: string) {
     await this.notify.guard(async () => this.training.set(await this.api.setTraining(emphasis, intensity)));
+  }
+
+  protected async setLearning(playerId: number, skill: string | null, position: number | null) {
+    await this.notify.guard(async () => this.learning.set(await this.api.setLearning(playerId, skill, position)));
   }
 
   protected async setFocus(playerId: number, focus: string) {

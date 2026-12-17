@@ -1,54 +1,142 @@
 namespace FootballLifeModing.Engine.Sim;
 
 /// <summary>
-/// A club's training ground and its medical and sports science (docs/facilities.md). Each is a
-/// 0-100 rating that moves each summer the way the academy's does (Intake.Move), and what it does is
-/// measured from the club's standing: a facility exactly where a club of its size keeps one does
-/// nothing, so every club that never touches them plays as it always did. Above it helps; below it
-/// costs, a little less than above helps, as money does for an academy (Intake.MoneyLift). None of
-/// it is worth as much as a good coach.
+/// A club's three facilities (docs/facilities-plan.md): the training ground, the medical centre and
+/// the youth facilities, each a level from 1 to 10 that every club of the world keeps. What a level
+/// does is measured against the world's average level of that facility, so the world's calibrated
+/// growth, injuries and recovery stay where they were and what a level changes is the gap between a
+/// club that built and one that did not. Nothing here touches ageing, and nothing is drawn.
 /// </summary>
 public static class Facilities
 {
     public const string Training = "training";
     public const string Medical = "medical";
-    public static readonly string[] Kinds = [Training, Medical];
+    public const string Youth = "youth";
+    public static readonly string[] Kinds = [Training, Medical, Youth];
 
-    /// <summary>How far a facility stands above (+1) or below (−1) a club of its standing, fifteen points being the most.</summary>
-    public static double Lift(double rating, int standing) => Math.Clamp((rating - standing) / Intake.AboveStanding, -1, 1);
+    public const int Lowest = 1, Highest = 10;
 
-    static double Lopsided(double d, double up, double down) => d >= 0 ? 1 + up * d : 1 + down * d;
-
-    /// <summary>The training ground on growth: four percent more at its best, three less at its worst.</summary>
-    public static double Growth(double d) => Lopsided(d, 0.04, 0.03);
-
-    /// <summary>Medical on the chance of a training injury: fifteen percent fewer at its best, ten more at its worst.</summary>
-    public static double InjuryChance(double d) => Lopsided(d, -0.15, -0.10);
-
-    /// <summary>Medical on how long an injury keeps a man out: a tenth shorter at best, seven percent longer at worst.</summary>
-    public static int Treated(int days, double d) => days <= 0 ? days : Math.Max(1, (int)Math.Round(days * Lopsided(d, -0.10, -0.07)));
-
-    /// <summary>Medical on the fitness won back a day: three percent more at best, two less at worst.</summary>
-    public static double Recovery(double d) => Lopsided(d, 0.03, 0.02);
-
-    /// <summary>
-    /// What a summer's money aims a facility at, in points on a club of its standing: an academy's money
-    /// lift (Intake.MoneyLift) three times over, so that what a club keeps anyway holds it level, an
-    /// ordinary year more on top lifts it five, and no amount takes it past fifteen. Each euro buys
-    /// less than the one before.
-    /// </summary>
-    public static double MoneyLift(long total, long runningCosts, bool inDebt) =>
-        inDebt && total <= 0 ? -6 : 3 * Intake.MoneyLift(total, runningCosts, false);
-
-    /// <summary>
-    /// A facility a summer on: a third of the way to where its money aims it, four points at most —
-    /// quicker than an academy, which grows players rather than buildings.
-    /// </summary>
-    public static double Move(double rating, int standing, double money)
+    public static string Name(string kind) => kind switch
     {
-        var target = Math.Clamp(standing + money, 0, Math.Min(100, standing + Intake.AboveStanding));
-        return Math.Clamp(rating + Math.Clamp((target - rating) / 3, -4, 4), 0, 100);
+        Training => "Training ground",
+        Medical => "Medical centre",
+        _ => "Youth facilities",
+    };
+
+    /// <summary>
+    /// What a level comes to between its two ends: <paramref name="atOne"/> at level 1, nothing at the
+    /// world's average, <paramref name="atTen"/> at level 10, in a straight line either side.
+    /// </summary>
+    public static double Scale(double level, double average, double atOne, double atTen)
+    {
+        var avg = Math.Clamp(average, Lowest + 0.5, Highest - 0.5);
+        return level >= avg ? atTen * (level - avg) / (Highest - avg) : atOne * (avg - level) / (avg - Lowest);
     }
+
+    // ---- where a club starts ----
+
+    /// <summary>
+    /// A club's level when the career begins, read from its standing (0-100, the strength of its
+    /// eleven, CareerGame.ClubStandings): the world's middle club (about 54) at 4, a mid-table
+    /// Bundesliga club (about 82) at 7, the best at 9, a part-time club at 1. A club in debt keeps its
+    /// training ground and medical centre a level lower; its youth facilities follow its academy, a
+    /// level for every eight points it stands above or below the club.
+    /// </summary>
+    public static int StartLevel(string kind, int standing, bool inDebt, int academyAboveStanding)
+    {
+        var level = 1 + 8 * Math.Pow(Math.Clamp((standing - 25) / 72.0, 0, 1), 1.25);
+        if (kind == Youth) level += academyAboveStanding / 8.0;
+        else if (inDebt) level -= 1;
+        return Math.Clamp((int)Math.Round(level), Lowest, Highest - 1);
+    }
+
+    // ---- building ----
+
+    /// <summary>
+    /// What the next level costs: it grows with the level and with the club's going rate, so a
+    /// mid-table Bundesliga club pays about €6m for level 5 and €25m for level 9.
+    /// </summary>
+    public static long Cost(int to, long going) =>
+        Economy.Round(Math.Max(1, going) * 200_000.0 * Math.Pow(Math.Clamp(to, Lowest, Highest) / 5.0, 2.43));
+
+    /// <summary>How long a level takes to build, in months: three up to level 5, six to 8, a year for 9 and 10.</summary>
+    public static int Months(int to) => to <= 5 ? 3 : to <= 8 ? 6 : 12;
+
+    /// <summary>
+    /// What keeping a level costs a season: level 1 almost nothing, level 10 about six percent of what
+    /// the club costs to run. A club pays only what its levels cost above the ones it started with,
+    /// which are in its running costs already.
+    /// </summary>
+    public static long Upkeep(int level, long runningCosts) =>
+        Economy.Round(Math.Max(0, runningCosts) * 0.06 * Math.Pow(Math.Max(0, level - 1) / 9.0, 1.5));
+
+    /// <summary>Seasons a club can go short of its upkeep, in debt or under an owner taking money out, before a level wears away.</summary>
+    public const int WearsAfter = 2;
+
+    // ---- the training ground: the football ----
+
+    /// <summary>Players improve faster: what a growth step realises, 9% slower at level 1 to 15% faster at 10.</summary>
+    public static double Growth(int level, double avg) => 1 + Scale(level, avg, -0.09, 0.15);
+
+    /// <summary>How much of a coach's (or physio's) quality counts: 70% at level 1, all of it at 10.</summary>
+    public static double StaffShare(int level) => 0.7 + 0.3 * (Math.Clamp(level, Lowest, Highest) - 1) / 9.0;
+
+    /// <summary>
+    /// Learning (a skill, a position, a formation, settling in): 30% slower at level 1 to 40% faster at 10.
+    /// It only speeds learning up or slows it down; how long it takes comes from the player.
+    /// </summary>
+    public static double Learning(int level, double avg) => 1 + Scale(level, avg, -0.30, 0.40);
+
+    // ---- the medical centre: the body ----
+
+    /// <summary>Injured players return sooner: days out 10% longer at level 1 to 20% shorter at 10.</summary>
+    public static int Treated(int days, int level, double avg) =>
+        days <= 0 ? days : Math.Max(1, (int)Math.Round(days * (1 + Scale(level, avg, 0.10, -0.20))));
+
+    /// <summary>More players treated at once: two at level 1 to nine at 10. The rest wait, and heal with no physio's help.</summary>
+    public static int TreatedAtOnce(int level) => 2 + (int)Math.Round((Math.Clamp(level, Lowest, Highest) - 1) * 7 / 9.0);
+
+    /// <summary>Players recover faster between matches: what a night gives back, 8% slower at level 1 to 10% faster at 10.</summary>
+    public static double Recovery(int level, double avg) => 1 + Scale(level, avg, -0.08, 0.10);
+
+    /// <summary>Fewer injuries in hard training weeks: 12% more at level 1 to 25% fewer at 10.</summary>
+    public static double HardWeekInjuries(int level, double avg) => 1 + Scale(level, avg, 0.12, -0.25);
+
+    // ---- the youth facilities: the academy ----
+
+    /// <summary>The academy can get better: how far above or below its club an academy can be held, three points a level from the average.</summary>
+    public static double AcademyRoom(int level, double avg) => (level - avg) * 3;
+
+    /// <summary>More youngsters come up each year: one fewer at level 1 to two more at 10.</summary>
+    public static double IntakeMore(int level, double avg) => Scale(level, avg, -1, 2);
+
+    // ---- who wants to come ----
+
+    /// <summary>
+    /// What a club's training ground against his own club's does to a player's wish to move: a
+    /// quarter for every two levels, more for an ambitious man under 26, nothing for a veteran.
+    /// </summary>
+    public static double Pull(int buyerLevel, int ownLevel, int age, double ambition)
+    {
+        if (age >= 31) return 0;
+        var pull = (buyerLevel - ownLevel) / 2.0 * 0.25;
+        return age < 26 ? pull * (1 + Math.Max(0, ambition)) : pull;
+    }
+
+    /// <summary>
+    /// The level of his trade's facility a member of staff of a quality looks for: a 50 the
+    /// world's middle, an 85 a training ground of 8 or more.
+    /// </summary>
+    public static int Wanted(int quality) => Math.Clamp((int)Math.Round(1 + quality / 100.0 * 9), Lowest, Highest);
+
+    /// <summary>The facility a member of staff works in, or none for an assistant or a scout.</summary>
+    public static string? Of(string role) => role switch
+    {
+        StaffRole.Coach or StaffRole.Goalkeeping or StaffRole.Fitness => Training,
+        StaffRole.Physio => Medical,
+        StaffRole.Youth => Youth,
+        _ => null,
+    };
 
     // ---- building the ground ----
 

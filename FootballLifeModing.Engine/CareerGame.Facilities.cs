@@ -6,85 +6,363 @@ using Microsoft.Data.Sqlite;
 
 namespace FootballLifeModing.Engine;
 
-// What stands behind the team besides its staff (docs/facilities.md): a training ground, medical
-// and sports science, and the ground itself.
+// What stands behind the team besides its staff (docs/facilities-plan.md): a training ground, a
+// medical centre and youth facilities, a level from 1 to 10 each at every club of the world, and the
+// ground itself.
 //
-// The two facilities are ratings that move each summer like the academy (Sim.Facilities.Move), from
-// what you put into them, and do something only where they stand above or below a club of yours'
-// standing. The world's clubs are not kept: theirs are where their standing puts them, which does
-// nothing. The ground grows with the club as it always has; what you can do is ask the board to
-// build on it, and new seats are worth money only to a club that fills the ones it has.
+// Each club starts where its place in the world puts it. Each summer a club short of money, or under
+// an owner taking money out, wears; a world club with healthy books builds the facility furthest below
+// what its size carries. Yours move only when you ask the board for a level and it agrees, and by wear.
+// What a level does is measured against the world's average level (Sim.Facilities). The ground grows
+// with the club as it always has; you can ask the board to build on it, and new seats are worth money
+// only to a club that fills the ones it has.
 public sealed partial class CareerGame
 {
-    // ---- the two facilities ----
+    // ---- the levels ----
 
-    /// <summary>A facility's rating at a club, and the standing it is measured from.</summary>
-    (double Rating, int Standing) FacilityOf(long club, string kind, SqliteTransaction? tx = null)
-    {
-        var standing = AcademyOf(club);
-        var rating = _conn.ExecuteScalar<double?>("SELECT rating FROM career_facility WHERE club_id = @club AND kind = @kind",
-            new { club, kind }, tx) ?? standing;
-        return (rating, standing);
-    }
+    Dictionary<(long Club, string Kind), int>? _levels;
+    Dictionary<string, double>? _levelAverages;
 
-    /// <summary>How far one of your club's facilities stands above (+1) or below (−1) its standing; 0 at any other club.</summary>
-    internal double FacilityLift(long club, string kind, SqliteTransaction? tx = null)
+    /// <summary>A level has moved: the next read works them out again.</summary>
+    internal void ForgetFacilities()
     {
-        if (Current is not { } c || MyClub(c) != club) return 0;
-        var (rating, standing) = FacilityOf(club, kind, tx);
-        return Sim.Facilities.Lift(rating, standing);
+        _levels = null;
+        _levelAverages = null;
     }
 
     /// <summary>
-    /// The summer, beside the academy: your two facilities a season on, towards your standing plus
-    /// what you put in, and what you put in paid now for the season ahead.
+    /// Reads every club's levels before a transaction opens: a connection with one gives a command
+    /// without it nothing, so a level asked for inside one has to have been read outside it first.
     /// </summary>
-    internal void MoveFacilities(DateOnly d)
+    /// <param name="tx">The transaction already open, if one is: the levels are read in it, and none are filled.</param>
+    internal void WarmFacilities(SqliteTransaction? tx = null)
+    {
+        if (tx == null) ClubStandings();
+        Levels(tx);
+    }
+
+    Dictionary<(long Club, string Kind), int> Levels(SqliteTransaction? tx = null)
+    {
+        if (_levels != null) return _levels;
+        if (tx == null && _conn.ExecuteScalar<long>("SELECT count(*) FROM club_facility") == 0) FillFacilities();
+        var rows = _conn.Rows<(long Club, string Kind, long Level)>("SELECT club_id, kind, level FROM club_facility", transaction: tx);
+        _levelAverages = Sim.Facilities.Kinds.ToDictionary(k => k,
+            k => rows.Where(r => r.Kind == k).Select(r => (double)r.Level).DefaultIfEmpty(4).Average());
+        return _levels = rows.ToDictionary(r => (r.Club, r.Kind), r => (int)r.Level);
+    }
+
+    /// <summary>A club's level of a facility; a club with none kept yet is where its place in the world puts it.</summary>
+    internal int LevelOf(long club, string kind) =>
+        Levels().TryGetValue((club, kind), out var level) ? level : Sim.Facilities.StartLevel(kind, AcademyOf(club), false, 0);
+
+    /// <summary>The world's average level of a facility, which is what every level is measured against.</summary>
+    internal double LevelAverage(string kind)
+    {
+        Levels();
+        return _levelAverages!.GetValueOrDefault(kind, 4);
+    }
+
+    /// <summary>The buying club's training ground less the one a man trains at now; nothing for a man with no club.</summary>
+    internal int GroundGap(long buyer, long? from) =>
+        from is { } f ? LevelOf(buyer, Sim.Facilities.Training) - LevelOf(f, Sim.Facilities.Training) : 0;
+
+    /// <summary>Players improve faster: the training ground's factor on a growth step.</summary>
+    internal double GroundGrowth(long club) =>
+        Sim.Facilities.Growth(LevelOf(club, Sim.Facilities.Training), LevelAverage(Sim.Facilities.Training));
+
+    /// <summary>
+    /// How much of the staff's quality counts at a club's facility, against an average one: a coach
+    /// at the training ground, a physio at the medical centre.
+    /// </summary>
+    internal double StaffShareAt(long club, string kind) =>
+        Sim.Facilities.StaffShare(LevelOf(club, kind)) / Sim.Facilities.StaffShare((int)Math.Round(LevelAverage(kind)));
+
+    /// <summary>What the training ground does to learning anything: a skill, a position, a formation.</summary>
+    internal double LearningPace(long club) =>
+        Sim.Facilities.Learning(LevelOf(club, Sim.Facilities.Training), LevelAverage(Sim.Facilities.Training));
+
+    /// <summary>
+    /// Every club's three levels on the career's first day, from its standing (the strength of its
+    /// eleven), whether it is in debt and how far its academy stands above it. An old save's
+    /// rating of your club's facilities becomes levels above that. A world whose strengths are not
+    /// known yet puts every club in the middle; the career's first day fills them again once they are.
+    /// </summary>
+    void FillFacilities()
+    {
+        var clubs = _conn.Rows<(long Club, long Balance)>("""
+            SELECT c.id, coalesce(cc.balance, 0) FROM club c LEFT JOIN career_club cc ON cc.club_id = c.id WHERE c.kind = 0
+            """);
+        var academies = AcademyRatings();
+        var old = _conn.Rows<(long Club, string Kind, double Rating)>("SELECT club_id, kind, rating FROM career_facility")
+            .ToDictionary(x => (x.Club, x.Kind), x => x.Rating);
+        var rows = new List<object>();
+        foreach (var (club, balance) in clubs)
+        {
+            var standing = AcademyOf(club);
+            var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : 0;
+            foreach (var kind in Sim.Facilities.Kinds)
+            {
+                var level = Sim.Facilities.StartLevel(kind, standing, balance < 0, above);
+                // the rating a save kept before levels: five points above its standing a level
+                if (old.TryGetValue((club, kind), out var rating))
+                    level = Math.Clamp(level + (int)Math.Round((rating - standing) / 5), Sim.Facilities.Lowest, Sim.Facilities.Highest);
+                rows.Add(new { club, kind, level });
+            }
+        }
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("INSERT OR IGNORE INTO club_facility (club_id, kind, level, base) VALUES (@club, @kind, @level, @level)", rows, tx);
+        tx.Commit();
+    }
+
+    internal sealed record FacilityRow(long ClubId, string Kind, long Level, long Base, long Worn, long? BuildingTo, string? Starts,
+                                       string? Opens, long Cost, long Paid, long Monthly, string? Refused);
+
+    const string FacilityColumns = """
+        SELECT club_id AS ClubId, kind AS Kind, level AS Level, base AS Base, worn AS Worn, building_to AS BuildingTo, starts AS Starts,
+               opens AS Opens, cost AS Cost, paid AS Paid, monthly AS Monthly, refused AS Refused FROM club_facility
+        """;
+
+    List<FacilityRow> FacilityRows(long club)
+    {
+        Levels();
+        return _conn.Rows<FacilityRow>($"{FacilityColumns} WHERE club_id = @club", new { club }).ToList();
+    }
+
+    // ---- the summer ----
+
+    /// <summary>
+    /// The summer, beside the academy, for every club whose season it is. A club in debt, or whose
+    /// owner takes money out, goes short of its upkeep, and after two seasons of it a level wears away.
+    /// A world club whose books are healthy — two seasons of profit and a season's wages in the bank —
+    /// builds the facility furthest below what a club of its place keeps, a level, from the bank; one
+    /// an investor has just bought builds one more. Yours move only by what you ask for, and by wear.
+    /// </summary>
+    internal void FacilitiesSummer(DateOnly d)
     {
         var c = Require();
-        if (MyClub(c) is not { } club || !Turning(club)) return;
-        var f = _conn.Rows<(long Balance, long Running)>(
-            "SELECT balance, (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }).FirstOrDefault();
-        var paid = 0L;
-        foreach (var kind in Sim.Facilities.Kinds)
+        var mine = MyClub(c);
+        WarmFacilities();
+        var clubs = _conn.Rows<(long Club, long Balance, long Wages)>("""
+            SELECT c.id, cc.balance, cc.wage_bill * 52 FROM club c JOIN career_club cc ON cc.club_id = c.id
+            WHERE c.kind = 0 AND c.competition_id IS NOT NULL
+            """).Where(x => Turning(x.Club)).ToList();
+        if (clubs.Count == 0) return;
+        var books = _conn.Rows<(long Club, long Season, long In, long Out)>("""
+            SELECT club_id, season, gate + tv + commercial + prize + transfers_out, wages + running + transfers_in
+            FROM career_club_finance ORDER BY season DESC
+            """).ToLookup(x => x.Club);
+        var owners = _conn.Rows<(long Club, string Kind, string Since)>("SELECT club_id, kind, since FROM career_owner")
+            .ToDictionary(x => x.Club, x => (x.Kind, x.Since));
+        var rows = _conn.Rows<FacilityRow>(FacilityColumns).ToLookup(r => r.ClubId);
+        var academies = AcademyRatings();
+        var yearAgo = Iso(d.AddYears(-1));
+        var changes = new List<(long Club, string Kind, int Level, int Worn, long Paid)>();
+        var worn = new List<(string Kind, int Level)>();
+        foreach (var (club, balance, wages) in clubs)
         {
-            var (rating, standing) = FacilityOf(club, kind);
-            var spend = _conn.ExecuteScalar<long?>("SELECT spend FROM career_facility WHERE club_id = @club AND kind = @kind",
-                new { club, kind }) ?? 0;
-            var lift = FacilityMoney(spend, f.Running, f.Balance < 0);
-            _conn.Execute("""
-                INSERT INTO career_facility (club_id, kind, rating, spend) VALUES (@club, @kind, @rating, 0)
-                ON CONFLICT(club_id, kind) DO UPDATE SET rating = excluded.rating
-                """, new { club, kind, rating = Sim.Facilities.Move(rating, standing, lift) });
-            paid += spend;
+            var have = rows[club].ToList();
+            if (have.Count == 0) continue;
+            owners.TryGetValue(club, out var owner);
+            var short_ = balance < 0 || owner.Kind == Takeover.Stripper;
+            var wear = short_ ? (int)have.Max(r => r.Worn) + 1 : 0;
+            var levels = have.ToDictionary(r => r.Kind, r => (int)r.Level);
+            long paid = 0;
+            if (wear >= Sim.Facilities.WearsAfter)
+            {
+                var top = levels.Where(l => l.Value > Sim.Facilities.Lowest).OrderByDescending(l => l.Value).Select(l => l.Key).FirstOrDefault();
+                if (top != null)
+                {
+                    levels[top]--;
+                    if (club == mine) worn.Add((top, levels[top]));
+                }
+                wear = 0;
+            }
+            if (club != mine && !short_)
+            {
+                var two = books[club].Take(2).ToList();
+                var healthy = two.Count == 2 && two.All(b => b.In > b.Out) && balance > wages;
+                var standing = AcademyOf(club);
+                var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : 0;
+                int Carry(string kind) => Sim.Facilities.StartLevel(kind, standing, false, above);
+                var going = 0L;
+                bool Build(string kind, int over)
+                {
+                    if (levels[kind] >= Math.Min(Sim.Facilities.Highest, Carry(kind) + over)) return false;
+                    if (going == 0) going = GoingRate(club);
+                    paid += Sim.Facilities.Cost(levels[kind] + 1, going);
+                    levels[kind]++;
+                    return true;
+                }
+                if (healthy)
+                {
+                    var furthest = levels.Keys.OrderByDescending(k => Carry(k) - levels[k]).First();
+                    if (Carry(furthest) > levels[furthest]) Build(furthest, 0);
+                }
+                // a new owner who came to spend builds as well, the summer after he came
+                if (owner.Kind == Takeover.Investor && string.CompareOrdinal(owner.Since, yearAgo) > 0)
+                    Build(levels.Keys.OrderBy(k => levels[k] - Carry(k)).First(), 1);
+            }
+            foreach (var r in have)
+                changes.Add((club, r.Kind, levels[r.Kind], wear, 0));
+            if (paid > 0) changes.Add((club, "", 0, 0, paid));
         }
-        if (paid > 0)
-            _conn.Execute("UPDATE career_club SET balance = balance - @paid, out_running = out_running + @paid WHERE club_id = @club",
-                new { club, paid });
+        using (var tx = _conn.BeginTransaction())
+        {
+            _conn.Execute("UPDATE club_facility SET level = @Level, worn = @Worn WHERE club_id = @Club AND kind = @Kind",
+                changes.Where(x => x.Kind != "").Select(x => new { x.Club, x.Kind, x.Level, x.Worn }), tx);
+            _conn.Execute("UPDATE career_club SET balance = balance - @Paid, out_running = out_running + @Paid WHERE club_id = @Club",
+                changes.Where(x => x.Kind == "").Select(x => new { x.Club, x.Paid }), tx);
+            tx.Commit();
+        }
+        ForgetFacilities();
+        foreach (var (kind, level) in worn)
+            Send(d, "board", $"The {Sim.Facilities.Name(kind).ToLowerInvariant()} wears down",
+                $"Two seasons short of its upkeep have taken the {Sim.Facilities.Name(kind).ToLowerInvariant()} down to level {level}.",
+                importance: Importance.Stop);
+    }
+
+    // ---- building a level ----
+
+    /// <summary>The project under way at your club, a facility's level or the ground's stand: only one at a time.</summary>
+    bool Building(long club) =>
+        FacilityRows(club).Any(r => r.BuildingTo != null) || GroundOf(club) is { Building: > 0 };
+
+    /// <summary>
+    /// What the next level of a facility would be: its cost at your going rate, when it would start
+    /// (the 1st of next month) and open, and what it adds to the upkeep each season.
+    /// </summary>
+    (int To, long Cost, int Months, DateOnly Starts, DateOnly Opens, long Upkeep) NextLevel(long club, string kind, DateOnly today)
+    {
+        var level = LevelOf(club, kind);
+        var to = Math.Min(Sim.Facilities.Highest, level + 1);
+        var months = Sim.Facilities.Months(to);
+        var starts = new DateOnly(today.Year, today.Month, 1).AddMonths(1);
+        var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        return (to, Sim.Facilities.Cost(to, GoingRate(club)), months, starts, starts.AddMonths(months),
+            Sim.Facilities.Upkeep(to, running) - Sim.Facilities.Upkeep(level, running));
+    }
+
+    /// <summary>The average level of a facility among the clubs of your league.</summary>
+    double LeagueLevel(long club, string kind)
+    {
+        var clubs = _conn.Rows<long>("""
+            SELECT id FROM club WHERE competition_id = (SELECT competition_id FROM club WHERE id = @club) AND kind = 0
+            """, new { club });
+        return clubs.Count == 0 ? LevelAverage(kind) : clubs.Average(x => LevelOf(x, kind));
     }
 
     /// <summary>
-    /// What a summer's money does: an ordinary year's upkeep is in the running costs already and keeps
-    /// a facility where a club of this size keeps it; what you put in goes on top of it, so any amount
-    /// helps. Nothing with the club in debt lets it slide.
+    /// Asks the board for the next level of a facility. It answers on the spot, from the same facts as
+    /// for the ground: the bank after paying, what it thinks of you, what kind of board it is (told only
+    /// in what it says), how far the level would put the club above its league, the owner — and your
+    /// contract: facilities belong to the club, and a board does not start a project that opens after
+    /// you have gone. A no is remembered for six weeks.
     /// </summary>
-    static double FacilityMoney(long spend, long running, bool inDebt) =>
-        spend <= 0 ? inDebt ? Sim.Facilities.MoneyLift(0, running, true) : 0
-                   : Sim.Facilities.MoneyLift(Intake.AiSpend(running, 1) + spend, running, false);
-
-    /// <summary>What you put into a facility each season, paid in the summer.</summary>
-    public FacilitiesView SetFacilitySpend(string kind, long spend)
+    public FacilityAnswer AskForLevel(string kind)
     {
         var c = Require();
         var club = AtWork(c);
         if (!Sim.Facilities.Kinds.Contains(kind)) throw new InvalidOperationException("no such facility");
-        if (spend < 0) throw new InvalidOperationException("a facility cannot be paid less than nothing");
-        var (rating, _) = FacilityOf(club, kind);
+        var name = Sim.Facilities.Name(kind).ToLowerInvariant();
+        var row = FacilityRows(club).FirstOrDefault(r => r.Kind == kind);
+        var level = LevelOf(club, kind);
+        if (level >= Sim.Facilities.Highest)
+            return new FacilityAnswer(false, $"The {name} is as good as a club's can be.", FacilitiesOf());
+        if (Building(club))
+            return new FacilityAnswer(false, "The works already agreed come first. Ask again once they are finished.", FacilitiesOf());
+        if (row?.Refused is { } r && c.Date < DateOnly.ParseExact(r, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(42))
+            return new FacilityAnswer(false, "The board gave you its answer on this not long ago. Leave it a few weeks.", FacilitiesOf());
+
+        var next = NextLevel(club, kind, c.Date);
+        var money = Finance(club);
+        var cushion = money.WageBill * 52 / 6;
+        var b = BoardCharacterOf(club, YourSeason(c)) ?? BoardCharacterToday(c, club, c.Date);
+        var income = SeasonIncome(club, money);
+        var owner = OwnerOf(club);
+        var spends = owner?.Kind == Takeover.Investor;
+        var league = LeagueLevel(club, kind);
+        var contract = OpenContract();
+        var leaves = contract == null ? (DateOnly?)null : DateOnly.ParseExact(contract.Expires, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var opensOn = next.Opens.ToString("MMMM yyyy", CultureInfo.InvariantCulture);
+
+        string? no = null;
+        if (owner?.Kind == Takeover.Stripper) no = "The owners are taking money out of this club, not putting it into buildings.";
+        else if (c.BoardConfidence < Board.WarningBelow) no = "This is not the time for you to be asking the board to build anything.";
+        else if (leaves is { } ends && ends < next.Opens)
+            no = $"Level {next.To} would open in {opensOn}, after your contract ends. The board will not start it while your future here is open. "
+                 + "Sign on, and ask again.";
+        else if (!spends && b.Careful >= 0.4 && next.To - league >= 3)
+            no = $"That would put the club's {name} far above anyone's in the league. The board ask what it is for.";
+        else if (!spends && b.Careful >= 0.6 && next.Months >= 12)
+            no = "The board will not take on a project that size. A level that opens sooner, perhaps.";
+        else if (money.Balance - next.Cost < cushion && !((b.Backed >= 0.5 || spends) && money.Balance + income - next.Cost >= cushion))
+            no = $"€{Money(next.Cost)} would leave the club with less than two months of wages in the bank. Not now.";
+        else if (!spends && b.Develops >= 0.5 && kind != Sim.Facilities.Youth
+                 && LevelOf(club, Sim.Facilities.Youth) < LeagueLevel(club, Sim.Facilities.Youth))
+            no = "The board want the youth facilities seen to first. That is where this club's future comes from.";
+
+        if (no != null)
+        {
+            _conn.Execute("UPDATE club_facility SET refused = @day WHERE club_id = @club AND kind = @kind", new { club, kind, day = Iso(c.Date) });
+            return new FacilityAnswer(false, no, FacilitiesOf());
+        }
         _conn.Execute("""
-            INSERT INTO career_facility (club_id, kind, rating, spend) VALUES (@club, @kind, @rating, @spend)
-            ON CONFLICT(club_id, kind) DO UPDATE SET spend = excluded.spend
-            """, new { club, kind, rating, spend });
-        return FacilitiesOf();
+            UPDATE club_facility SET building_to = @to, starts = @starts, opens = @opens, cost = @cost, paid = 0, monthly = @monthly, refused = NULL
+            WHERE club_id = @club AND kind = @kind
+            """, new { club, kind, to = next.To, starts = Iso(next.Starts), opens = Iso(next.Opens), cost = next.Cost,
+                       monthly = Economy.Round(next.Cost / (double)next.Months) });
+        var said = spends || b.Backed >= 0.5 ? $"The board have found the money. Level {next.To} opens in {opensOn}."
+            : $"The board agree. Work starts on {next.Starts.ToString("d MMMM", CultureInfo.InvariantCulture)} and is paid month by month; level {next.To} opens in {opensOn}.";
+        Send(c.Date, "board", $"The board agree: the {name}, level {next.To}",
+            $"€{Money(next.Cost)}, paid month by month from {next.Starts.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)}. "
+            + $"Level {next.To} opens on {next.Opens.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)}, and costs €{Money(next.Upkeep)} a season more to keep.");
+        return new FacilityAnswer(true, said, FacilitiesOf());
+    }
+
+    /// <summary>
+    /// The 1st of the month at your club: the works on a level paid for, the level opened on its day,
+    /// and the upkeep of the levels the club has built above the ones it started with.
+    /// </summary>
+    internal void FacilityMonth(DateOnly d)
+    {
+        var c = Current;
+        if (c == null || MyClub(c) is not { } club) return;
+        var today = Iso(d);
+        var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        var opened = new List<(string Kind, int Level)>();
+        long upkeep = 0;
+        using (var tx = _conn.BeginTransaction())
+        {
+            foreach (var f in _conn.Rows<FacilityRow>($"{FacilityColumns} WHERE club_id = @club", new { club }, tx))
+            {
+                upkeep += Math.Max(0, Sim.Facilities.Upkeep((int)f.Level, running) - Sim.Facilities.Upkeep((int)f.Base, running)) / 12;
+                if (f.BuildingTo is not { } to) continue;
+                var pay = f.Starts != null && string.CompareOrdinal(today, f.Starts) >= 0 ? Math.Min(f.Monthly, f.Cost - f.Paid) : 0;
+                var opens = f.Opens != null && string.CompareOrdinal(today, f.Opens) >= 0;
+                // what is left of the bill is settled with the keys
+                if (opens) pay = f.Cost - f.Paid;
+                if (pay > 0)
+                {
+                    _conn.Execute("UPDATE career_club SET balance = balance - @pay, out_running = out_running + @pay WHERE club_id = @club", new { club, pay }, tx);
+                    _conn.Execute("UPDATE club_facility SET paid = paid + @pay WHERE club_id = @club AND kind = @kind", new { club, pay, kind = f.Kind }, tx);
+                }
+                if (!opens) continue;
+                _conn.Execute("""
+                    UPDATE club_facility SET level = building_to, building_to = NULL, starts = NULL, opens = NULL, cost = 0, paid = 0, monthly = 0
+                    WHERE club_id = @club AND kind = @kind
+                    """, new { club, kind = f.Kind }, tx);
+                opened.Add((f.Kind, (int)to));
+            }
+            if (upkeep > 0)
+                _conn.Execute("UPDATE career_club SET balance = balance - @upkeep, out_running = out_running + @upkeep WHERE club_id = @club",
+                    new { club, upkeep }, tx);
+            tx.Commit();
+        }
+        if (opened.Count == 0) return;
+        ForgetFacilities();
+        foreach (var (kind, level) in opened)
+            Send(d, "news", $"The {Sim.Facilities.Name(kind).ToLowerInvariant()} reaches level {level}",
+                $"The new {Sim.Facilities.Name(kind).ToLowerInvariant()} is open from today: level {level}.", importance: Importance.Stop);
     }
 
     // ---- the ground ----
@@ -162,7 +440,7 @@ public sealed partial class CareerGame
         var c = Require();
         var club = AtWork(c);
         var g = GroundOf(club);
-        if (g is { Building: > 0 }) return new GroundAnswer(false, "The works already agreed come first. Ask again once they are finished.", FacilitiesOf());
+        if (Building(club)) return new GroundAnswer(false, "The works already agreed come first. Ask again once they are finished.", FacilitiesOf());
         if (g?.Refused is { } r && c.Date < DateOnly.ParseExact(r, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(42))
             return new GroundAnswer(false, "The board gave you its answer on this not long ago. Leave it a few weeks.", FacilitiesOf());
         var stand = Stands(club, c.Date).FirstOrDefault(s => s.Size == size) ?? throw new InvalidOperationException("no such stand");
@@ -239,77 +517,144 @@ public sealed partial class CareerGame
 
     // ---- the screen ----
 
-    /// <summary>The two facilities and the ground, for Club → Facilities.</summary>
+    /// <summary>The three facilities and the ground, for Club → Facilities.</summary>
     public FacilitiesView FacilitiesOf()
     {
         var c = Require();
         var club = AtWork(c);
-        var books = _conn.Rows<(long Balance, long Running)>(
-            "SELECT balance, (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }).FirstOrDefault();
-        var rows = Sim.Facilities.Kinds.Select(kind =>
+        WarmFacilities();
+        var rows = FacilityRows(club);
+        var leagueClubs = _conn.Rows<(long Id, string Name)>("""
+            SELECT id, name FROM club WHERE competition_id = (SELECT competition_id FROM club WHERE id = @club) AND kind = 0
+            """, new { club });
+        var contract = OpenContract();
+        var leaves = contract == null ? (DateOnly?)null : DateOnly.ParseExact(contract.Expires, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var busy = Building(club);
+        var facilities = Sim.Facilities.Kinds.Select(kind =>
         {
-            var (rating, standing) = FacilityOf(club, kind);
-            var spend = _conn.ExecuteScalar<long?>("SELECT spend FROM career_facility WHERE club_id = @club AND kind = @kind", new { club, kind }) ?? 0;
-            var d = Sim.Facilities.Lift(rating, standing);
-            var what = kind == Sim.Facilities.Training
-                ? Effect(Sim.Facilities.Growth(d), "players develop", "faster", "slower")
-                : Effect(1 / Sim.Facilities.InjuryChance(d) , "training injuries are", "rarer", "more common")
-                  + "; " + Effect(1 / (Sim.Facilities.Treated(1000, d) / 1000.0), "injuries heal", "faster", "slower");
-            // where each amount would leave it next summer, and what it would do then
-            var ordinary = Intake.AiSpend(books.Running, 1);
-            // the stepper's stops: half an ordinary year at a time, up to four years' worth, and what is put in now
-            var half = Math.Max(1000, Economy.Round(ordinary / 2.0));
-            var amounts = Enumerable.Range(0, 9).Select(k => k * half).Append(spend).Distinct().Order().ToList();
-            var next = amounts.Select(a =>
+            var level = LevelOf(club, kind);
+            var avg = LevelAverage(kind);
+            var league = leagueClubs.Count == 0 ? avg : leagueClubs.Average(x => LevelOf(x.Id, kind));
+            var ranked = leagueClubs.Select(x => (x.Id, x.Name, Level: LevelOf(x.Id, kind)))
+                .OrderByDescending(x => x.Level).ThenBy(x => x.Name).Select((x, i) => new FacilityRankView(i + 1, x.Id, x.Name, x.Level, x.Id == club)).ToList();
+            var row = rows.FirstOrDefault(r => r.Kind == kind);
+            var works = row is { BuildingTo: { } to } ? new FacilityWorksView((int)to, row.Starts!, row.Opens!, row.Cost, row.Paid) : null;
+            FacilityNextView? next = null;
+            if (level < Sim.Facilities.Highest && works == null)
             {
-                var r = Sim.Facilities.Move(rating, standing, FacilityMoney(a, books.Running, books.Balance < 0));
-                return new FacilityStepView(a, (int)Math.Round(r), EffectPc(kind, Sim.Facilities.Lift(r, standing)));
-            }).ToList();
-            return new FacilityView(kind, kind == Sim.Facilities.Training ? "Training ground" : "Medical and sports science",
-                (int)Math.Round(rating), standing, spend, UpperFirst(what), EffectPc(kind, d), next);
+                var n = NextLevel(club, kind, c.Date);
+                var rank = ranked.Count(x => x.Level > n.To) + 1;
+                var read = (leaves is { } ends && ends < n.Opens
+                        ? $"It would open after your contract ends; the board will want you to sign on first. "
+                        : "")
+                    + (n.To - league >= 3 ? "It would put you far above the rest of the league, which a careful board questions."
+                        : $"Level {n.To} would make yours the {Ordinal(rank)} best in the league.");
+                next = new FacilityNextView(n.To, n.Cost, n.Months, n.Upkeep, Iso(n.Starts), Iso(n.Opens), read.Trim());
+            }
+            var where = level - league >= 1 ? "above the league" : league - level >= 1 ? (kind == Sim.Facilities.Youth ? "holding the academy back" : "below the league") : "level with the league";
+            return new FacilityLevelView(kind, Sim.Facilities.Name(kind), level, Math.Round(league, 1), Math.Round(avg, 1), where,
+                Benefits(club, kind, level, Math.Min(Sim.Facilities.Highest, (works?.To ?? level + 1))), next, works, ranked,
+                row?.Refused is { } refused && c.Date < DateOnly.ParseExact(refused, "yyyy-MM-dd", CultureInfo.InvariantCulture).AddDays(42) ? refused : null);
         }).ToList();
         var demand = (int)(_conn.ExecuteScalar<long?>("SELECT stadium FROM career_club WHERE club_id = @club", new { club }) ?? 0);
         var g = GroundOf(club);
-        var running = books.Running;
         var (soldOut, of) = SellOuts(club);
-        return new FacilitiesView(rows, Intake.AiSpend(running, 1), demand + ExtraSeats(club, demand, c.Date), (int)(g?.Built ?? 0), soldOut, of,
+        var leagueSeats = _conn.Rows<(long Id, string Name, long Seats)>("""
+            SELECT c.id, c.name, cc.stadium FROM club c JOIN career_club cc ON cc.club_id = c.id
+            WHERE c.competition_id = (SELECT competition_id FROM club WHERE id = @club) AND c.kind = 0
+            """, new { club })
+            .Select(x => (x.Id, x.Name, Seats: x.Id == club ? demand + ExtraSeats(club, demand, c.Date) : (int)x.Seats + (int)(GroundOf(x.Id)?.Built ?? 0)))
+            .OrderByDescending(x => x.Seats).Select((x, i) => new FacilityRankView(i + 1, x.Id, x.Name, x.Seats, x.Id == club)).ToList();
+        var crowds = HomeCrowds(club);
+        var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        var upkeep = rows.Sum(r => Math.Max(0, Sim.Facilities.Upkeep((int)r.Level, running) - Sim.Facilities.Upkeep((int)r.Base, running)));
+        return new FacilitiesView(facilities, demand + ExtraSeats(club, demand, c.Date), (int)(g?.Built ?? 0), soldOut, of,
             g is { Building: > 0 } ? new WorksView(g.Size ?? "", (int)g.Building, g.Starts!, g.Opens!, g.Cost, g.Paid) : null,
-            g is { Building: > 0 } ? [] : Stands(club, c.Date), HomeCrowds(club));
+            busy ? [] : Stands(club, c.Date), crowds, leagueSeats, upkeep, busy);
     }
 
-    /// <summary>What a facility does at a lift, as a percentage: growth for the training ground, fewer training injuries for medical.</summary>
-    static double EffectPc(string kind, double lift) => Math.Round(kind == Sim.Facilities.Training
-        ? (Sim.Facilities.Growth(lift) - 1) * 100
-        : (1 - Sim.Facilities.InjuryChance(lift)) * 100, 1);
+    /// <summary>"5% faster", "3% slower", or "as at an average ground".</summary>
+    static string Pc(double factor, string better, string worse)
+    {
+        var pc = Math.Round((factor - 1) * 100);
+        return pc == 0 ? "as at an average one" : $"{Math.Abs(pc):0}% {(pc > 0 ? better : worse)}";
+    }
+
+    /// <summary>What a facility does at its level and at the next, one row a benefit, by the names the game uses.</summary>
+    List<BenefitView> Benefits(long club, string kind, int level, int next)
+    {
+        var avg = LevelAverage(kind);
+        var list = new List<BenefitView>();
+        void Add(string name, Func<int, string> at) => list.Add(new BenefitView(name, at(level), next == level ? "" : at(next)));
+        switch (kind)
+        {
+            case Sim.Facilities.Training:
+                Add("Players improve faster", l => Pc(Sim.Facilities.Growth(l, avg), "faster", "slower"));
+                Add("Coaches get more out of players", l => $"{Sim.Facilities.StaffShare(l) * 100:0}% of their quality");
+                Add("Players learn new skills", l => Pc(Sim.Facilities.Learning(l, avg), "faster", "slower"));
+                Add("Players learn a new position faster", l => Pc(Sim.Facilities.Learning(l, avg), "faster", "slower"));
+                Add("The team learns a new formation faster", l => Pc(Sim.Facilities.Learning(l, avg), "faster", "slower"));
+                break;
+            case Sim.Facilities.Medical:
+                Add("Injured players return sooner", l => Pc(2 - Sim.Facilities.Treated(1000, l, avg) / 1000.0, "sooner", "later"));
+                Add("More players treated at once", l => $"{Sim.Facilities.TreatedAtOnce(l)} at once");
+                Add("Physios get more out of players", l => $"{Sim.Facilities.StaffShare(l) * 100:0}% of their quality");
+                Add("Players recover faster between matches", l => Pc(Sim.Facilities.Recovery(l, avg), "faster", "slower"));
+                Add("Fewer injuries in hard training weeks", l => Pc(2 - Sim.Facilities.HardWeekInjuries(l, avg), "fewer", "more"));
+                break;
+            default:
+                var standing = AcademyOf(club);
+                Add("The academy can get better", l => $"up to {Math.Min(100, Math.Round(standing + AcademyRoom(l, avg)))}");
+                Add("More youngsters come up each year", l =>
+                {
+                    var more = Sim.Facilities.IntakeMore(l, avg);
+                    return Math.Abs(more) < 0.05 ? "as many as an average one" : $"{Math.Abs(more):0.#} {(more > 0 ? "more" : "fewer")} a year";
+                });
+                break;
+        }
+        return list;
+    }
+
+    /// <summary>How far above its club an academy can be held at a level of youth facilities: fifteen points at an average one, none at worst, thirty at best.</summary>
+    internal static double AcademyRoom(int level, double avg) =>
+        Math.Clamp(Intake.AboveStanding + Sim.Facilities.AcademyRoom(level, avg), 0, 2 * Intake.AboveStanding);
 
     /// <summary>The last home league crowds, newest first.</summary>
     List<HomeCrowdView> HomeCrowds(long club) => _conn.Rows<HomeCrowdView>("""
         SELECT f.date AS Date, o.name AS Visitors, a.crowd AS Crowd, a.capacity AS Capacity
         FROM career_attendance a JOIN fixture f ON f.id = a.fixture_id JOIN club o ON o.id = f.away_club_id
         WHERE f.home_club_id = @club AND f.cup IS NULL AND f.cont_match_id IS NULL AND f.international_id IS NULL
-        ORDER BY f.date DESC LIMIT 6
+        ORDER BY f.date DESC LIMIT 19
         """, new { club }).ToList();
 
-    /// <summary>"players develop 3% faster than at a club your size", or that it is the same.</summary>
-    static string Effect(double factor, string what, string better, string worse)
+    /// <summary>A club's three levels, for its records in the club-past popup.</summary>
+    internal List<ClubFacilityView> ClubFacilities(long club)
     {
-        var pc = Math.Round((factor - 1) * 100, 1);
-        return pc == 0 ? $"{what} as at any club your size"
-            : $"{what} {Math.Abs(pc).ToString("0.#", CultureInfo.InvariantCulture)}% {(pc > 0 ? better : worse)} than at a club your size";
+        WarmFacilities();
+        return Sim.Facilities.Kinds.Select(k => new ClubFacilityView(k, Sim.Facilities.Name(k), LevelOf(club, k), Math.Round(LevelAverage(k), 1))).ToList();
     }
 }
 
-/// <param name="Rating">0-100.</param>
-/// <param name="Standing">Where a club of your size keeps it.</param>
-/// <param name="Spend">What you put in each summer.</param>
-/// <param name="What">What it does, in words.</param>
-/// <param name="Pc">What it does now, in percent: faster growth, or fewer training injuries.</param>
-/// <param name="Next">Where each amount put in would leave it next summer.</param>
-public sealed record FacilityView(string Kind, string Name, int Rating, int Standing, long Spend, string What, double Pc,
-                                  IReadOnlyList<FacilityStepView> Next);
+/// <param name="Now">What it does at its level, in words ("5% faster").</param>
+/// <param name="Next">What it would do at the next level, or empty at the top.</param>
+public sealed record BenefitView(string Name, string Now, string Next);
 
-/// <summary>An amount put in for a summer, the rating it would leave, and what that would do.</summary>
-public sealed record FacilityStepView(long Spend, int Rating, double Pc);
+/// <param name="Upkeep">What the level adds to the upkeep each season.</param>
+/// <param name="Read">Your assistant's read of it.</param>
+public sealed record FacilityNextView(int Level, long Cost, int Months, long Upkeep, string Starts, string Opens, string Read);
+
+/// <param name="Level">A facility's level, or the seats of a ground.</param>
+public sealed record FacilityRankView(int Rank, long ClubId, string Club, int Level, bool Yours);
+
+public sealed record FacilityWorksView(int To, string Starts, string Opens, long Cost, long Paid);
+
+/// <param name="Where">Above the league, level with it, below it.</param>
+/// <param name="Refused">The day the board last said no, while it still holds.</param>
+public sealed record FacilityLevelView(string Kind, string Name, int Level, double League, double World, string Where,
+                                       IReadOnlyList<BenefitView> Benefits, FacilityNextView? Next, FacilityWorksView? Works,
+                                       IReadOnlyList<FacilityRankView> Ranking, string? Refused);
+
+public sealed record ClubFacilityView(string Kind, string Name, int Level, double World);
 
 public sealed record HomeCrowdView(string Date, string Visitors, long Crowd, long Capacity);
 
@@ -317,10 +662,15 @@ public sealed record StandView(string Size, string Name, int Seats, long Cost, s
 
 public sealed record WorksView(string Size, int Seats, string Starts, string Opens, long Cost, long Paid);
 
-/// <param name="Ordinary">An ordinary year's spending on a facility: a tenth of the running costs.</param>
 /// <param name="Seats">The seats today, with what has been built and less what the works have shut.</param>
 /// <param name="Built">Seats the club has added itself.</param>
-public sealed record FacilitiesView(IReadOnlyList<FacilityView> Facilities, long Ordinary, int Seats, int Built, int SoldOut, int Of,
-                                    WorksView? Works, IReadOnlyList<StandView> Stands, IReadOnlyList<HomeCrowdView> Crowds);
+/// <param name="LeagueSeats">The league's clubs by the seats of their grounds.</param>
+/// <param name="Upkeep">What the levels built above the ones the club started with cost a season.</param>
+/// <param name="Busy">A project is under way: nothing else is asked for until it opens.</param>
+public sealed record FacilitiesView(IReadOnlyList<FacilityLevelView> Facilities, int Seats, int Built, int SoldOut, int Of,
+                                    WorksView? Works, IReadOnlyList<StandView> Stands, IReadOnlyList<HomeCrowdView> Crowds,
+                                    IReadOnlyList<FacilityRankView> LeagueSeats, long Upkeep, bool Busy);
 
 public sealed record GroundAnswer(bool Yes, string Said, FacilitiesView Facilities);
+
+public sealed record FacilityAnswer(bool Yes, string Said, FacilitiesView Facilities);

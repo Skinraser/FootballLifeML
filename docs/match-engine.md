@@ -30,7 +30,8 @@ ball (or the one it's meant for) and the opponent who meets him there.
   and level, so that real squads create the 25–27 shots a match a top league does. Both sides' plans shift them further. On top come home advantage, being
   a man down, and the last half hour, when legs and concentration go.
 - **What the players bring.** They play with their real 25 abilities, minus being out of position,
-  tiredness (from match fitness and from the minutes played) and bad form.
+  tiredness and bad form. Tiredness is read from his fitness at that minute: a little off
+  everything, a good deal off his speed, acceleration, spring and strength (*Fitness* below).
 - **Who meets whom.** Who is on the ball depends on the zone: defenders and the keeper at the back,
   midfielders in the middle, forwards up top. His opponent is chosen the same way, from the
   same flank more often than not: a left winger usually meets the other side's right-back.
@@ -74,9 +75,11 @@ ball (or the one it's meant for) and the opponent who meets him there.
   - **Computer managers** each have a style of their own (an attacking pressing side, a deep
     counter-attacking one, a fast direct one, and so on). Each instruction moves a match by a few
     tenths of a goal, so that a league of mixed styles still scores like a real one.
-- **Substitutions.** An injured player is replaced once, at once. Tired legs are replaced in the
-  last half hour. No side ever has more than 11 on the pitch: the old engine could fill one
-  injury several times over.
+- **Substitutions.** An injured player is replaced once, at once. The computer makes about four
+  changes a side (four and a half when it presses high and fast), four in five after the hour, the
+  tiredest legs first and the sooner the more tired they are; one in ten sides changes a man at
+  half-time. No side ever has more than 11 on the pitch: the old engine could fill one injury
+  several times over.
 
 ### Captain, takers and a shape the side knows
 
@@ -98,6 +101,44 @@ ball (or the one it's meant for) and the opponent who meets him there.
   in common with the best shape the side knows. Each match played in a shape closes 15% of what
   is left to learn, and each week of training closes 6%. Shapes the side doesn't play lose 1
   point a match, down to 30%. A country is not tracked.
+
+## Fitness
+
+Everything about fitness is in one place, `Sim/FitnessRules.cs`.
+
+- **What a match takes.** A minute costs `0.72 × √effort × stamina × workload` points of fitness
+  (0–100). Effort is the plan's pressing and tempo (`TeamPlan.Effort`), counted by its square root
+  so that a press tires a side without leaving it on the floor; stamina runs from a fifth slower at
+  90 to a quarter faster at 50; wide men run 10% more, centre-backs 15% less and keepers a quarter
+  as much. A midfielder, forward or full-back who plays the whole 90 of a standard match finishes on
+  30–40 (centre-backs about 45, the spread of the outfield 31–52); with a high, fast press 22–42,
+  median 30. Under 30 the risk of injury is nearly doubled.
+- **What it costs.** From 100 down, every point takes 0.025 off all his abilities and 0.10 more off
+  speed, acceleration, jump and physical contact (`Playing.Legs`). At 35 that is a point and a half
+  off his passing and eight off his pace: a fresh winger off the bench runs past a tired full-back.
+  The duels read it, so it is a footrace he loses, never a flat penalty on the side.
+- **Substitutions.** The computer changes about four men a side (four and a half when pressing),
+  four in five after the hour, sooner the more tired its tiredest man is under 62.
+- **What he carries home.** Six-tenths of what the match took (`FitnessRules.Drain`, about 38 for a
+  midfielder's full 90): breath and fuel come back within hours, muscle damage and soreness take
+  most of a week.
+- **What comes back.** A night gives back a share of what he is short of (`FitnessRules.Recover`):
+  two-fifths when he is nearly fresh, less the deeper he is in it, never under 0.15. A man a little
+  tired is soon himself; one with a match on top of a match comes back slowly. Playing every minute
+  of Saturday, Wednesday, Saturday, then a free week, he starts on 100, 86, 68 and 83. Kept up, he
+  starts each match on about 94 at one a week and sinks to 55 on Saturdays and Wednesdays.
+- **Matches played in FL27.** The game tires its players itself, so their abilities go to it as
+  they are and its lineup screen shows their real level; each man's fitness goes in the squad file
+  only as information (`fitness`). Afterwards the minutes it reports drain him here as above.
+- **The hook.** How fast it comes back is one factor, `FitnessRules.KeptOvernight(fitness, factor)`:
+  1 for every club of the world; for yours the fitness coach and the week's work
+  (`TrainingRules.Recovery`) times the medical department (`Facilities.Recovery`). Anything else
+  that should speed it, such as a training ground, multiplies in there.
+- **Measured** (`FitnessTests`). An XI that never rotates through Saturdays and Wednesdays wins 26%
+  of home matches against the same players fresh, against 40%. Before this change a full 90 ended
+  on 75 for everybody, keepers included; fitness came back eight points a day, so the same XI
+  started every match on 96–100 and lost nothing; and a man on 75 played a third of a level below
+  himself.
 
 ## Every match in the world
 
@@ -216,7 +257,8 @@ ninety minutes, and is left alone: either way it reads as a draw.
   and 14); form and morale are worth up to half a level each (it was two). Left as they were, a
   winger in wide midfield cost five levels — City's XI played two and a half below its best eleven
   — and his own abilities, which the duel already reads, were being counted against him twice.
-- **Tiredness** is counted in levels on the same scale: a level for every 25 points of fitness under
-  90 (`SquadPlayer.Fatigue`), and as much again for legs going during a match. It was four times
-  that while a level was worth a quarter as much, and it sank every club with European football.
+- **Tiredness** is now read ability by ability (*Fitness* below). In levels, for picking a side
+  (`SquadPlayer.Fatigue`), a man at 80 is about a level down. It was once four times
+  what it became while a level was worth a quarter as much, and it sank every club with European
+  football; then for a while it was a level for every 25 points under 90, which was nothing at all.
 - **Speed:** about 1.5 ms per match for the engine alone.

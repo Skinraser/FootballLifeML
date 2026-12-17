@@ -36,7 +36,7 @@ public sealed partial class CareerGame
         return new TrainingView(emphasis, intensity, Sim.Emphasis.All, Intensity.All, Sim.Emphasis.Focuses, squad,
             staff.With(StaffRole.Coach), staff.With(StaffRole.Goalkeeping), staff.With(StaffRole.Fitness),
             staff.With(StaffRole.Physio), staff.With(StaffRole.Youth), staff.Assistant,
-            Math.Round(TrainingRules.Recovery(staff, intensity), 1),
+            Math.Round(TrainingRules.RecoveryPercent(staff, intensity)),
             // the chance is each player's, and the screen says what it comes to for the whole
             // squad: 0.85% a man was shown as the risk while a squad of sixty-five lost someone
             // nearly every other week
@@ -82,17 +82,25 @@ public sealed partial class CareerGame
         if (!Managing(c)) return;
         var (_, intensity) = Plan();
         var staff = StaffAt(AtWork(c));
-        // and medical, where it stands above or below your standing (CareerGame.Facilities)
-        var medical = FacilityLift(AtWork(c), Sim.Facilities.Medical);
-        var chance = TrainingRules.InjuryChance(staff, intensity) * Sim.Facilities.InjuryChance(medical);
+        // and the medical centre: fewer hurt in a hard week, sooner back, and only so many on the
+        // treatment table at once (CareerGame.Facilities)
+        var club = AtWork(c);
+        var medical = LevelOf(club, Sim.Facilities.Medical);
+        var average = LevelAverage(Sim.Facilities.Medical);
+        var chance = TrainingRules.InjuryChance(staff, intensity)
+                     * (intensity == Intensity.Hard ? Sim.Facilities.HardWeekInjuries(medical, average) : 1);
+        var waiting = (int)_conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM player_state s JOIN player p ON p.id = s.player_id WHERE p.club_id = @club AND s.injured_until > @d
+            """, new { club, d = Iso(d) });
         var hurt = new List<(long Id, string Name, int Days)>();
-        foreach (var p in Squad(AtWork(c), d))
+        foreach (var p in Squad(club, d))
         {
             var rng = Seeded.Rng(c.Seed, 32, p.Id * 1000 + d.DayNumber);
             if (rng.NextDouble() >= chance) continue;
             if (_conn.ExecuteScalar<long>("SELECT count(*) FROM player_state WHERE player_id = @id AND injured_until > @d",
                     new { id = p.Id, d = Iso(d) }) > 0) continue;
-            hurt.Add((p.Id, p.Name, Sim.Facilities.Treated(TrainingRules.Treated(TrainingRules.InjuryDays(rng), staff), medical)));
+            var share = waiting++ >= Sim.Facilities.TreatedAtOnce(medical) ? 0 : StaffShareAt(club, Sim.Facilities.Medical);
+            hurt.Add((p.Id, p.Name, Sim.Facilities.Treated(TrainingRules.Treated(TrainingRules.InjuryDays(rng), staff, share), medical, average)));
         }
         if (hurt.Count == 0) return;
         using (var tx = _conn.BeginTransaction())

@@ -60,7 +60,7 @@ All of it lives in `Sim/Training.cs`, so it can be read and tuned in one place.
 |---|---|
 | Growth | multiplied by 0.74 to 1.36, from coaching quality, intensity and whether the emphasis suits the player — and up to 1.63 for a player of 21 or under with a good head of youth |
 | Which abilities rise | the emphasis (and the player's own focus) gets an extra point where the level rises |
-| Fitness back a day | 8 by default, about 6 to 11 by fitness coach and intensity |
+| Fitness back a night | a share of what he is short of, two-fifths when nearly fresh and less the more tired he is, scaled about 0.7 to 1.3 by fitness coach and intensity (`FitnessRules.Recover`, docs/match-engine.md) |
 | Training injuries | a small weekly chance per player, higher the harder they work, lower with a good fitness coach |
 | How long an injury lasts | 0.7 to 1.15 of what the match gave him, by physio |
 | The potential range shown | Â±4 with no assistant to Â±1 with a good one |

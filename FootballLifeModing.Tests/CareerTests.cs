@@ -512,13 +512,14 @@ public partial class CareerTests
 
         // the better side wins more often than not: sixteen levels is five divisions in this
         // database, so nearly always, with the odd upset left in (docs/match-engine.md)
+        // a thousand matches, not two hundred: at 99% two hundred seeds go without an upset one time in six
         var wins = 0;
-        for (var i = 0; i < 200; i++)
+        for (var i = 0; i < 1000; i++)
         {
             var r = MatchSim.Play(Eleven(78, TeamPlan.Default), Eleven(62, TeamPlan.Default, 100), new Random(i));
             if (r.HomeGoals > r.AwayGoals) wins++;
         }
-        Assert.InRange(wins, 150, 198);
+        Assert.InRange(wins, 750, 997);
     }
 
     [Fact]

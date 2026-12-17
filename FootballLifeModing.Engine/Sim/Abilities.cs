@@ -70,26 +70,29 @@ public sealed record PlayerAbilities(
 /// A player as he plays at this moment: his abilities less what being out of position, tired
 /// legs and poor form take off (or good form adds). Duels read these, not the raw numbers.
 /// </summary>
-public readonly record struct Playing(PlayerAbilities A, double Drop)
+/// <param name="Drop">What he plays below his abilities in everything: out of position, form, morale, a tired head.</param>
+/// <param name="Legs">What tiredness takes off his speed, acceleration, spring and strength on top (<see cref="FitnessRules.Legs"/>).</param>
+public readonly record struct Playing(PlayerAbilities A, double Drop, double Legs = 0)
 {
     double V(int ability) => ability - Drop;
+    double L(int ability) => ability - Drop - Legs;
 
     // what each part of the game asks for, as one number on the ability scale
     public double Passing => (V(A.LowPass) * 2 + V(A.OffensiveAwareness) + V(A.BallControl)) / 4;
     public double LongPassing => (V(A.LoftedPass) * 2 + V(A.Curl) + V(A.KickingPower)) / 4;
-    public double Carrying => (V(A.Dribbling) * 2 + V(A.Acceleration) + V(A.Balance) + V(A.BallControl)) / 5;
-    public double KeepingTheBall => (V(A.TightPossession) * 2 + V(A.BallControl) + V(A.PhysicalContact) + V(A.Balance)) / 5;
-    public double Pace => (V(A.Speed) + V(A.Acceleration)) / 2;
-    public double Movement => (V(A.OffensiveAwareness) * 2 + V(A.Acceleration)) / 3;
+    public double Carrying => (V(A.Dribbling) * 2 + L(A.Acceleration) + V(A.Balance) + V(A.BallControl)) / 5;
+    public double KeepingTheBall => (V(A.TightPossession) * 2 + V(A.BallControl) + L(A.PhysicalContact) + V(A.Balance)) / 5;
+    public double Pace => (L(A.Speed) + L(A.Acceleration)) / 2;
+    public double Movement => (V(A.OffensiveAwareness) * 2 + L(A.Acceleration)) / 3;
     public double Shooting => (V(A.Finishing) * 3 + V(A.KickingPower) + V(A.BallControl)) / 5;
     public double LongShooting => (V(A.KickingPower) * 2 + V(A.Finishing) + V(A.Curl)) / 4;
-    public double Aerial => (V(A.Heading) * 2 + V(A.Jump) + V(A.PhysicalContact)) / 4;
+    public double Aerial => (V(A.Heading) * 2 + L(A.Jump) + L(A.PhysicalContact)) / 4;
     public double Crossing => (V(A.LoftedPass) * 2 + V(A.Curl)) / 3;
     public double SetPiece => (V(A.PlaceKicking) * 2 + V(A.Curl) + V(A.KickingPower)) / 4;
-    public double Marking => (V(A.DefensiveAwareness) * 2 + V(A.Speed) + V(A.PhysicalContact)) / 4;
-    public double Tackling => (V(A.BallWinning) * 2 + V(A.DefensiveAwareness) + V(A.Aggression) / 2.0 + V(A.PhysicalContact) / 2.0) / 4;
-    public double Pressing => (V(A.DefensiveAwareness) + V(A.BallWinning) + V(A.Stamina) + V(A.Speed)) / 4;
-    public double AerialDefending => (V(A.Jump) + V(A.Heading) + V(A.PhysicalContact) + V(A.DefensiveAwareness)) / 4;
+    public double Marking => (V(A.DefensiveAwareness) * 2 + L(A.Speed) + L(A.PhysicalContact)) / 4;
+    public double Tackling => (V(A.BallWinning) * 2 + V(A.DefensiveAwareness) + V(A.Aggression) / 2.0 + L(A.PhysicalContact) / 2.0) / 4;
+    public double Pressing => (V(A.DefensiveAwareness) + V(A.BallWinning) + V(A.Stamina) + L(A.Speed)) / 4;
+    public double AerialDefending => (L(A.Jump) + V(A.Heading) + L(A.PhysicalContact) + V(A.DefensiveAwareness)) / 4;
     public double Shotstopping => (V(A.GkReflexes) * 2 + V(A.GkReach) + V(A.GkAwareness)) / 4;
     public double Claiming => (V(A.GkCatching) + V(A.GkReach) + V(A.GkAwareness)) / 3;
     public int Aggression => A.Aggression;

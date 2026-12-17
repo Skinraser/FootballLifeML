@@ -325,7 +325,9 @@ static class CareerEndpoints
         g.MapGet("/club/sponsors/{slot}/exit", (World w, string slot) => Get(w, c => c.SponsorExit(slot)));
         g.MapPost("/club/sponsors/{slot}/buy-out", (World w, string slot) => Run(w, c => new { message = c.BuyOutSponsor(slot) }));
         g.MapGet("/club/facilities", (World w) => Get(w, c => c.FacilitiesOf()));
-        g.MapPost("/club/facilities/{kind}", (World w, string kind, FacilitySpendRequest r) => Run(w, c => c.SetFacilitySpend(kind, r.Spend)));
+        g.MapPost("/club/facilities/{kind}", (World w, string kind) => Run(w, c => c.AskForLevel(kind)));
+        g.MapGet("/players/{id:long}/learning", (World w, long id) => Get(w, c => c.LearningOf(id)));
+        g.MapPost("/players/{id:long}/learning", (World w, long id, LearningRequest r) => Run(w, c => c.SetLearning(id, r.Skill, r.Position)));
         g.MapPost("/club/ground/expand", (World w, ExpandRequest r) => Run(w, c => c.AskToExpand(r.Size)));
         g.MapGet("/club/finances/rule", (World w) => Get(w, c => c.MoneyRule()));
         g.MapPost("/club/finances/rule", (World w, MoneyRuleRequest r) => Run(w, c => c.SetMoneyRule(r.ToTransfers, r.ToWages, r.SalePc)));
@@ -430,7 +432,7 @@ public sealed record TrainingRequest(string Emphasis, string Intensity);
 
 /// <summary>What goes into your academy a season, and what your head of youth looks for (docs/youth.md).</summary>
 public sealed record AcademyPlanRequest(long Spend, string? Focus);
-public sealed record FacilitySpendRequest(long Spend);
+public sealed record LearningRequest(string? Skill, int? Position);
 public sealed record ExpandRequest(string Size);
 public sealed record MoneyRuleRequest(int ToTransfers, int ToWages, int SalePc);
 public sealed record FocusRequest(long PlayerId, string Focus);

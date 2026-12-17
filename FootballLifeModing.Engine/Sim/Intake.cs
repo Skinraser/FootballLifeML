@@ -132,9 +132,10 @@ public static class Intake
     /// <param name="standing">The club's standing, 0-100.</param>
     /// <param name="money">What spending brings, from <see cref="MoneyLift"/>: −5 to +5, nothing for an ordinary year's spending.</param>
     /// <param name="headLift">What a head of youth brings over the one a club of its standing would have; nothing for a club whose staff the career does not keep.</param>
-    public static double Move(double rating, int standing, double money, double headLift)
+    /// <param name="room">How far above its club the youth facilities let an academy be held (CareerGame.AcademyRoom); fifteen at an average one.</param>
+    public static double Move(double rating, int standing, double money, double headLift, double room = AboveStanding)
     {
-        var target = Math.Clamp(standing + money + headLift, 0, Math.Min(100, standing + AboveStanding));
+        var target = Math.Clamp(standing + money + headLift, 0, Math.Min(100, standing + room));
         return Math.Clamp(rating + Math.Clamp((target - rating) * 0.2, -MostAYear, MostAYear), 0, 100);
     }
 

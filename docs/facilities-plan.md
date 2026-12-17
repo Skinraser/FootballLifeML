@@ -1,8 +1,25 @@
 # Facilities that matter: a plan
 
-Status: **plan, 2026-12-17. Nothing here is built.** Mockup: artboards 93–96 on the
-"Squad and Tactics on a pad" canvas. Replaces the two money-moved ratings built on 2026-12-16
-(docs/economy.md, "Facilities and the ground"); the ground's stands stay as they are.
+Status: **built 2026-12-17** (`Sim/Facilities.cs`, `Sim/Learning.cs`, `CareerGame.Facilities.cs`,
+`CareerGame.Learning.cs`; Club → Facilities; tests in `FacilityLevelTests`). Not yet calibrated
+over a ten-season world run. It replaces the two money-moved ratings built on 2026-12-16; the
+ground's stands stay as they are. The mockups (artboards 93–99) are removed from the canvas.
+
+**Built differently from the plan below:**
+- *Start levels* come from the club's standing alone (the strength of its eleven, 0–100): the
+  world's middle club (about 54) at 4, a mid-table Bundesliga club (about 82) at 7, the best at 9,
+  a part-time club at 1. Debt takes a level off training and medical; the academy moves youth a
+  level per eight points it stands above or below the club.
+- *Learning* is kept in its own table, `player_learning(player_id, skill, skill_done, position,
+  position_done)`, not on `player_training`. It is set from two selects on the Development
+  page's player panel ("Skill he works on", "New position"), not a "His plan" popup. A month's
+  progress is written on the 1st; a finished skill sets the player's `skill_…` column, a
+  finished position raises its grade one step.
+- *Not built:* "New signings fit in faster" (the game has no settling yet) and formation
+  familiarity (the team learns formations at the training ground's pace already, via the drill
+  days). Faster recovery between matches applies to your club only; the world's clubs recover
+  as before.
+- *Investors* build one more level the summer after they buy a club.
 
 Paths are relative to the solution folder. `Engine` = `FootballLifeModing.Engine`,
 `UI` = `FootballLifeModing.Ui/career/app`.
@@ -59,29 +76,86 @@ From Club → Facilities, A on a row asks the board for **the next level**, as f
   in you, its character (a careful board, a board that develops its own and wants youth
   facilities first), how far the level would sit above the league's, and the owner's kind.
   A no says why in its own words; a refusal holds for six weeks.
+- **It reads your contract.** Facilities belong to the club, and managers come and go. A board
+  will not start a project that opens after your contract ends unless you have shown you are
+  staying: with six months left it turns down a year-long build ("not while your future here is
+  open"), or agrees if you sign on. A long contract makes the big projects easier to win.
 
 There is no money slider any more. What was put in on the old dial is refunded as nothing was
 paid yet; the old rating maps to a level (rating − standing → levels above the start).
 
 ### 3. What each level does
 
-Effects are measured against **the world's average level of that facility** (recomputed each
-summer), so the world's calibrated growth, injuries and ageing stay where they are; what changes
-is the gap between a club that built and one that did not. Ten levels span about the following
-(worst to best):
+Each facility has one job, and every effect shows on a screen already used:
+- **Training ground: the football.** It makes players better and more versatile.
+- **Medical centre: the body.** It decides how much the squad can carry.
+- **Youth facilities: the academy.** It decides how good the academy can get.
 
-| Facility | Mechanic | Hook | Range |
+Effects are measured against **the world's average level of that facility** (recomputed each
+summer), so the world's calibrated growth, injuries and recovery stay where they are; what changes
+is the gap between a club that built and one that did not. Nothing here touches ageing, and the
+facilities do not double what staff do: where both act, the facility decides **how much of the
+staff's quality counts**, the staff stay the quality.
+
+#### Training ground
+
+The training ground never sets a fixed time for anything. How long a player takes to learn comes
+from **him**: his age, his abilities, his professionalism, his coach and his minutes. The ground
+only makes that **faster or slower** than at a ground of the world's average level.
+
+| Benefit, as the game names it | What it does | Hook | Level 1 … 10, against the world's average |
 |---|---|---|---|
-| Training ground | growth of players 23 and under | `People.cs` growth factor (`ground`), `WorldGrowth.cs` the same | −8% … +10% |
-| | growth of older players | same | −3% … +4% |
-| | training injuries at a heavy week | `Training.cs` `InjuryChance` | +15% … −20% (heavy only) |
-| | touch and reading age slower | `Ageing.Pace` divisor, Touch/Reading kinds | −5% … +8% slower |
-| Medical centre | injury length | `Matches.cs` and `Training.cs` `Treated` | +10% … −20% |
-| | another injury soon after coming back | `Matches.cs` injury roll, 30 days after return | +30% … −40% |
-| | fitness won back between matches | `Matches.cs` `Recovery` | −3% … +5% |
-| | pace and strength age slower after 30 | `Ageing.Pace` divisor, Pace/Strength kinds | −5% … +10% slower |
-| Youth facilities | how high the academy can go | `Intake.Move` target capped at `standing + (level − avg) × 3` | caps the academy |
-| | the intake's best prospects | `Intake` draws, through the academy rating as now | via the cap |
+| **Players improve faster** | each growth step realises more of a player's growth; his focus still decides which abilities move | `People.cs` growth factor (`ground`), `WorldGrowth.cs` the same | 9% slower … 15% faster |
+| **Coaches get more out of players** | how much of a coach's quality counts: a top coach at a poor ground works like an ordinary one | `TrainingRules.GrowthFactor` staff term | 70% … 100% of his quality |
+| **Players learn new skills** (new) | a player can work on one skill that suits him (below) | new `player_training.skill`, checked each growth step | 30% slower … 40% faster |
+| **Players learn a new position faster** | speeds the staff plan's "New position" (§3.1), whose own time comes from his age, how far the position is (below), the coaches and his minutes there | the §3.1 formula, times the ground's factor | 30% slower … 40% faster |
+| **The team learns a new formation faster** | familiarity with a formation grows faster | formation familiarity, per formation | 30% slower … 40% faster |
+| **New signings fit in faster** | the weeks a new man plays below himself | settling, from the transfer plans | 30% slower … 40% faster |
+
+**How far a position is.** Named on screen in plain words, from the game's 13 positions:
+- **Next door:** the same role on the other side (LB ↔ RB, LMF ↔ RMF, LWF ↔ RWF), or one step
+  along the pitch in the same lane: CB ↔ DMF, DMF ↔ CMF, CMF ↔ AMF, AMF ↔ SS, SS ↔ CF, LB ↔ LMF,
+  RB ↔ RMF, LMF ↔ LWF, RMF ↔ RWF, LWF/RWF ↔ CF, CB ↔ LB/RB.
+- **Two steps away:** anything reached through one next-door position, e.g. CB → CMF, LB → LWF,
+  CMF → SS, DMF → AMF.
+- **Far:** three steps or more, e.g. CB → CF, LB → AMF. A goalkeeper never learns an outfield
+  position, nor an outfielder goal.
+The distance changes **how long** it takes (the staff plan's formula), never whether he may try;
+the ground's level only speeds it up or slows it down.
+
+**Learning a skill.** From the ~45 skills the game has, a player may work on one at a time, set
+in the Development page's "His plan" popup (the staff plan's popup gains a fourth row).
+- **Which skills.** Only skills that suit him: his position group and the abilities the skill
+  relies on (Heading needs height and the Heading ability; Long Range Drive needs Kicking Power and
+  Finishing; Penalty Specialist needs Finishing). A skill that doesn't suit him says what's missing,
+  e.g. "needs Finishing 75". The ground never blocks a skill.
+- **How long.** It comes from the skill and the player: the abilities it relies on (the further
+  above the need, the quicker), his age (quick under 23, slow after 28, none after 31), his
+  coach and his professionalism; then the ground's factor. A table beside the skill list gives
+  each skill how much it asks of a player, shown in plain words on screen ("quick to learn",
+  "takes a season", "a long project") and never as a fixed number of months.
+- **The world.** The world's players learn skills too, at their clubs' grounds, a few a season
+  per club, picked by the same fit, so a top club's players gather skills and the market reads it.
+- No skill is ever lost by this; the game's file is written back with the new skill bit.
+
+#### Medical centre
+
+| Benefit, as the game names it | What it does | Hook | Level 1 … 10, against the world's average |
+|---|---|---|---|
+| **Injured players return sooner** | days out | `Matches.cs` and `Training.cs` `Treated` | 10% longer … 20% shorter |
+| **More players treated at once** | players healed at full speed together; the rest wait and heal at the basic rate | `Treated` per player by queue place | 2 … 9 players |
+| **Physios get more out of players** | how much of a physio's quality counts | the physio term in `Treated` / `Recovery` | 70% … 100% of his quality |
+| **Players recover faster between matches** | the fitness won back each day between matches (sports science) | `FitnessRules.KeptOvernight(factor)`, left by the fitness retune | 8% slower … 10% faster |
+| **Fewer injuries in hard training weeks** | the training-injury risk at hard and brutal intensity | `Training.cs` `InjuryChance` | 12% more … 25% fewer |
+
+So the medical centre is what lets an XI play twice a week and a club carry Europe and a cup run.
+
+#### Youth facilities
+
+| Benefit, as the game names it | What it does | Hook | Range |
+|---|---|---|---|
+| **The academy can get better** | the academy rating can't rise past what the buildings allow: `standing + (level − avg) × 3` | `Intake.Move` | a ceiling on the academy |
+| **More youngsters come up each year** | the size of the yearly intake | `Intake` draws | 1 fewer … 2 more |
 
 **Who wants to come.** A club's facilities against the player's current club's count in
 `Wishes.MoveScore`: ±0.25 for every two levels of difference in the training ground, more for an
@@ -89,21 +163,32 @@ ambitious man under 26, nothing for a veteran. A staff candidate (`CareerGame.St
 weighs the facility of his trade: a physio the medical centre, a coach the training ground, the
 head of youth the youth facilities; below his level he asks more pay or turns you down.
 
-**The world plays too.** Every effect above holds for every club through the world's own growth
-and injuries (`WorldGrowth.cs`, the world's match injuries), so a club with a top training ground
-really does develop its young players faster, and the market reads it.
+**The world plays too.** Every effect above holds for every club through the world's own growth,
+skills and injuries (`WorldGrowth.cs`, the world's match injuries), so a club with a top training
+ground really does produce better and more varied players, and the market reads it.
 
-### 4. The screen (mockup 93–96)
+### 4. The screen (mockup 93–99)
 
-Club → Facilities stays, laid out as now:
-- **The list:** three facilities and the ground. Each row: the level as ten pips, the league's
-  average marked, the works if any.
-- **The facility in full (right):** level, league average, world average; what it does to your
-  players now in plain words and figures; the next level's cost, time and upkeep.
-- **Under the list:** your league's clubs and their levels of the facility in focus, yours
-  marked, so you see who you are up against.
-- **A:** the popup asking for the next level, with the board's answer on the spot.
-- **Other clubs' pages:** their three levels in the club-past popup's Records part.
+Club → Facilities is **one page**, no tabs.
+- **Four rings across the top:** training ground, medical centre, youth facilities, the ground.
+  Each facility's ring is cut into ten parts, one per level; the lit parts and the number inside
+  are its level, and a gold tick on the rim marks the league's average. Under it: the league's
+  and the world's average, and one word on where it stands (above the league, level with it,
+  holding the academy back). The ground's ring shows how full it is, with the seats inside.
+- **◀ ▶ moves between the rings.** Under them, for the one in focus:
+  - **what it does now and at the next level**, one row per benefit by its plain name (for the
+    training ground: players improve faster, coaches get more out of players, players learn new
+    skills, players learn a new position faster, the team learns a new formation faster, new
+    signings fit in faster), each as "x% faster than an average ground";
+  - **the next level:** its ring, cost, time, upkeep and your assistant's read, with A to ask;
+  - **the league ranked by it**, top four, your neighbours and the last, yours marked.
+- **The ground in focus:** the three ways to build (seats, cost, opening, upkeep), this season's
+  home crowds with the sell-outs lit, and the league by seats.
+
+A opens the popup asking for the next level, with both rings, what changes and the board's answer
+on the spot. Other clubs' three levels show as small rings in the club-past popup's Records part.
+Learning a skill is set from Development's "His plan" popup (mockup 99), which shows which skills
+the ground can teach him and how long each takes.
 
 ## Schema
 
@@ -112,12 +197,18 @@ Club → Facilities stays, laid out as now:
   `kind`: training, medical, youth. Old saves: filled on open from the start rule; your old
   rating maps to a level.
 - `career_ground` unchanged.
-- No new column on `player` or `club`.
+- `player_training` (from the staff plan) gets `skill INTEGER NULL` (the skill he is working on)
+  and `skill_learned REAL` (the fraction). A learned skill sets the bit in the player's `Skills`
+  column, as the game file holds them.
+- A fixed table in the engine, beside the skill list: each skill's difficulty and the position
+  groups and abilities it needs. No new column on `club`.
 
 ## Calibration
 
-- A ten-season world run: the world's average growth, average injuries per club-season and
-  average retirement age must stay within 2% of today's.
+- A ten-season world run: the world's average growth, injuries per club-season and recovery
+  must stay within 2% of today's (after the fitness retune).
+- Skills: the world's skills per player may rise a little over ten seasons (about +1 a player at
+  the top 50 clubs, near none at level-1 clubs), never more than the real game's top players carry.
 - The world's level spread after ten seasons: the median stays at 4 ± 0.5; the top 50 clubs
   between 7 and 10; nobody below 1.
 - A top-level-9 club's under-21s gain about 10% more ability over three seasons than a level-4
@@ -128,12 +219,16 @@ Club → Facilities stays, laid out as now:
 
 1. Levels for every club, the start rule, wear and world investment (no effects yet); the page
    reads levels. Check the spread on a ten-season run.
-2. The effects on growth, injuries, recovery and ageing, world and yours, against the world
-   average. Calibrate.
-3. Youth facilities' cap on the academy.
-4. Asking the board for a level; the popup.
-5. Facilities in `MoveScore` and in staff hiring.
-6. Other clubs' levels in the club-past popup.
+2. The effects on growth, coaches, injuries, the treatment queue and recovery, world and yours,
+   against the world average. Calibrate.
+3. Learning a skill: the skill difficulty and fit table, the "His plan" row, the world learning
+   them, writing the skill back. (After the staff plan's "His plan" popup; the new-position
+   factor lands with that popup.)
+4. Formation familiarity and settling speed.
+5. Youth facilities' cap on the academy and the intake size.
+6. Asking the board for a level; the popup.
+7. Facilities in `MoveScore` and in staff hiring.
+8. Other clubs' levels in the club-past popup.
 
 ## Open questions
 

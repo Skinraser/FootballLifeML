@@ -64,7 +64,8 @@ public sealed partial class CareerGame
         }
 
         var records = ClubRecords(clubId);
-        return new ClubPastView(clubId, ClubName(clubId), records.Since, honours, seasons, records.Records, OwnerWords(clubId));
+        return new ClubPastView(clubId, ClubName(clubId), records.Since, honours, seasons, records.Records, OwnerWords(clubId),
+            ClubFacilities(clubId));
     }
 
     /// <summary>A club's transfers, window by window, newest first, with the totals and the record deals.</summary>
@@ -118,7 +119,7 @@ public sealed record ClubSeasonLineView(string Season, string League, int Positi
 
 public sealed record ClubPastView(long ClubId, string Club, string Since, IReadOnlyList<HonourLineView> Honours,
                                   IReadOnlyList<ClubSeasonLineView> Seasons, IReadOnlyList<CareerGame.ClubRecordView> Records,
-                                  string? Owner = null);
+                                  string? Owner = null, IReadOnlyList<ClubFacilityView>? Facilities = null);
 
 /// <param name="In">Coming to the club; false for one leaving it.</param>
 /// <param name="Level">His level at the time of the move.</param>

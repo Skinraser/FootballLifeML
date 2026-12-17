@@ -218,7 +218,7 @@ export class StaffPage extends CareerPage {
       { k: 'Outfield growth', v: `${e.growth}%`, c: tone(e.growth), d: 'how fast they come on against a club with no coaches' },
       { k: 'Keepers', v: `${e.growthKeeper}%`, c: tone(e.growthKeeper), d: 'the same, in the goalkeeping coach’s hands' },
       { k: 'Under 21s', v: `${e.growthYoung}%`, c: tone(e.growthYoung), d: 'the young ones, where the head of youth counts too' },
-      { k: 'Fitness a day', v: `${e.recovery}`, c: '#3DD9C1', d: 'what a tired player gets back overnight' },
+      { k: 'Fitness a night', v: `${e.recovery}%`, c: '#3DD9C1', d: 'of what a tired player is short of, back overnight' },
       { k: 'Hurt in training', v: `${(e.injuryRisk / 10).toFixed(2)}%`, c: e.injuryRisk > 8 ? '#FF8C97' : '#3DD9C1',
         d: 'the chance a week that one of them breaks down' },
       { k: 'Injuries last', v: `${e.injuryWeeks}%`, c: e.injuryWeeks <= 100 ? '#6FE6D3' : '#FF8C97',

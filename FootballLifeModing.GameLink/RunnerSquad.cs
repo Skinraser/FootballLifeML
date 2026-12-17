@@ -176,7 +176,9 @@ public static class RunnerSquad
                 {
                     var name = p?.Name ?? "Reserve";
                     var position = p == null ? Positions.CMF : Array.IndexOf(Positions.Names, p.Position);
-                    return new { id = slots[i], name, @short = ShortName(name), pos = position, abil = Abilities(position, p?.Level ?? Unused, p?.Abilities) };
+                    return new { id = slots[i], name, @short = ShortName(name), pos = position, abil = Abilities(position, p?.Level ?? Unused, p?.Abilities),
+                                 // his fitness in the career on the day (0-100), for information only: nothing in the game is changed by it
+                                 fitness = (int)Math.Round(p?.Fitness ?? 100) };
                 }).ToList(),
             };
         }
@@ -215,7 +217,9 @@ public static class RunnerSquad
 
     /// <summary>
     /// The 25 values for the game's slots: the player's own abilities where the career has them,
-    /// otherwise what a player of his position and level usually has.
+    /// otherwise what a player of his position and level usually has. His fitness is never taken
+    /// off them: the game tires its players itself, and its lineup screen shows the level the career
+    /// gives him. The fitness goes along beside them, for the record (<see cref="Write"/>).
     /// </summary>
     public static int[] Abilities(int position, int level, PlayerAbilities? known)
     {

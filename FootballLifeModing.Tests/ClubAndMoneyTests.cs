@@ -6,8 +6,7 @@ using FootballLifeModing.Engine.Sim;
 namespace FootballLifeModing.Tests;
 
 /// <summary>
-/// The club and its money (docs/club-and-money-plan.md): facilities that do nothing for a club that
-/// does nothing with them, sponsors' exit fees, takeovers read from the facts, the club's dates on the
+/// The club and its money (docs/club-and-money-plan.md): building on the ground, sponsors' exit fees, takeovers read from the facts, the club's dates on the
 /// calendar, any club's past, and the month's crowd report.
 /// </summary>
 public class ClubAndMoneyTests
@@ -23,29 +22,6 @@ public class ClubAndMoneyTests
     // ---- facilities ----
 
     [Fact]
-    public void A_facility_where_a_club_of_its_size_keeps_one_changes_nothing()
-    {
-        Assert.Equal(0, Facilities.Lift(55, 55));
-        Assert.Equal(1.0, Facilities.Growth(0));
-        Assert.Equal(1.0, Facilities.InjuryChance(0));
-        Assert.Equal(1.0, Facilities.Recovery(0));
-        Assert.Equal(40, Facilities.Treated(40, 0));
-    }
-
-    [Fact]
-    public void Investment_helps_more_than_neglect_hurts_and_none_of_it_beats_a_coach()
-    {
-        Assert.Equal(1, Facilities.Lift(90, 55));
-        Assert.Equal(-1, Facilities.Lift(20, 55));
-        Assert.Equal(1.04, Facilities.Growth(1), 3);
-        Assert.Equal(0.97, Facilities.Growth(-1), 3);
-        Assert.Equal(0.85, Facilities.InjuryChance(1), 3);
-        Assert.Equal(1.10, Facilities.InjuryChance(-1), 3);
-        Assert.Equal(90, Facilities.Treated(100, 1));
-        Assert.Equal(107, Facilities.Treated(100, -1));
-    }
-
-    [Fact]
     public void New_seats_fill_only_where_the_old_ground_was_full()
     {
         // an ordinary day at a ground that never fills: the new stand stays empty
@@ -55,21 +31,6 @@ public class ClubAndMoneyTests
         Assert.Equal(25_000, Facilities.CrowdWithStands(20_000, 25_000, 1.6, 1));
         // eight seasons of a full seat, to round money
         Assert.InRange(Facilities.StandCost(100, 30), 100 * 30 * 19 * 8 * 0.98, 100 * 30 * 19 * 8 * 1.02);
-    }
-
-    [Fact]
-    public void Your_facilities_start_where_your_standing_puts_them_and_take_a_spend()
-    {
-        var (tmp, db, game, _, _) = Career();
-        using var _t = tmp;
-        using var _d = db;
-        var view = game.FacilitiesOf();
-        Assert.Equal(2, view.Facilities.Count);
-        Assert.All(view.Facilities, f => Assert.Equal(f.Standing, f.Rating));
-        Assert.All(view.Facilities, f => Assert.Contains("as at any club your size", f.What));
-        var after = game.SetFacilitySpend(Facilities.Medical, 250_000);
-        Assert.Equal(250_000, after.Facilities.Single(f => f.Kind == Facilities.Medical).Spend);
-        Assert.Equal(0, game.FacilityLift(game.Current!.ClubId, Facilities.Medical));
     }
 
     [Fact]

@@ -653,6 +653,23 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS career_facility (club_id INTEGER NOT NULL, kind TEXT NOT NULL, rating REAL NOT NULL,
                                                         spend INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (club_id, kind))
             """;
+        // every club's three facilities, a level from 1 to 10 each: the level it started the career at
+        // (what its running costs already pay for), seasons gone short of upkeep, and a level being
+        // built — what it is paid so far and when it opens (Engine.CareerGame.Facilities)
+        yield return """
+            CREATE TABLE IF NOT EXISTS club_facility (club_id INTEGER NOT NULL, kind TEXT NOT NULL, level INTEGER NOT NULL,
+                                                      base INTEGER NOT NULL, worn INTEGER NOT NULL DEFAULT 0,
+                                                      building_to INTEGER, starts TEXT, opens TEXT, cost INTEGER NOT NULL DEFAULT 0,
+                                                      paid INTEGER NOT NULL DEFAULT 0, monthly INTEGER NOT NULL DEFAULT 0, refused TEXT,
+                                                      PRIMARY KEY (club_id, kind))
+            """;
+        // what one of your players is learning on the training ground: a skill and a position, each
+        // with the share of it done (Engine.CareerGame.Learning)
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_learning (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                        skill TEXT, skill_done REAL NOT NULL DEFAULT 0,
+                                                        position INTEGER, position_done REAL NOT NULL DEFAULT 0)
+            """;
         // the ground as your club has built on it: the seats added, works agreed and how far they are
         // paid, and the day the board last said no (Engine.CareerGame.Facilities)
         yield return """

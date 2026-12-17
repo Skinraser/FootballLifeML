@@ -3,45 +3,62 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { Notify } from '@ui/core/notify';
 import { CareerApi } from '../core/career-api';
 import { day, money } from '../core/format';
-import { FacilitiesView, FacilityView } from '../core/models';
+import { FacilitiesView, FacilityLevelView } from '../core/models';
+import { FacilityRing } from './facility-ring';
 import { listKey, padFocus } from './pad-list';
 import { PadDialog } from './pad-dialog';
 import { POPUP_STYLES } from './squad-dialogs';
-import { Stepper } from './stepper';
 
-/** A facility to set the spend of, or the ground to ask about. */
+/** Each facility's colour, on the page, in this popup and on the Development page. */
+export const FACILITY_COLOURS: Record<string, string> = { training: '#3DD9C1', medical: '#5AA9FF', youth: '#8B7CFF', ground: '#FFA27A' };
+
+/** A facility to ask the next level of, or the ground to ask about. */
 export interface FacilityData { view: FacilitiesView; kind: string }
 
 /**
- * One of what stands behind the team (docs/facilities.md). For the training ground or medical: what
- * it is against a club your size, what it does, and a stepper for what goes into it each summer. For
- * the ground: the seats, how often they were full, and the three stands the board can be asked for,
- * each with its cost, its dates and what it should bring — A on one asks.
+ * Asking the board (docs/facilities-plan.md, part 2). For a facility: the level now and the next,
+ * as rings, what it costs, how long it takes and what it adds to the upkeep, what changes, and A to
+ * ask — the board answers on the spot. For the ground: the seats, how often they were full, and the
+ * three stands the board can be asked for, each with its cost, its dates and what it should bring.
  */
 @Component({
   selector: 'fl-facility-dialog',
-  imports: [MatDialogModule, Stepper],
+  imports: [MatDialogModule, FacilityRing],
   template: `
     <div class="pop">
       @if (facility(); as f) {
         <div>
-          <span class="k">What stands behind the team</span>
-          <h2>{{ f.name }}</h2>
-          <p class="sub">{{ f.what }}.</p>
+          <span class="k">Club · Facilities</span>
+          <h2>Ask for {{ f.name.toLowerCase() }} level {{ f.next?.level }}</h2>
         </div>
-        <div class="facts">
-          <div><small>Rating</small><b class="gold">{{ f.rating }}</b></div>
-          <div><small>A club your size</small><b>{{ f.standing }}</b></div>
-          <div><small>Next summer</small><b>{{ nextRating() ?? '—' }}</b></div>
-        </div>
-        <fl-stepper label="Put in each summer" [nullable]="false" [(value)]="spend" [values]="ladder()" [format]="moneyOf" />
-        <p class="sub">A club your size keeps it at {{ f.standing }} without being asked; that is in the running costs. What you put in
-          goes on top and lifts it a few points a season, never more than fifteen above; nothing, with the club in debt, lets it slide.
-          Paid each summer, with the academy's.</p>
-        <div class="buttons">
-          <button class="btn" type="button" (click)="ref.close()"><kbd>B</kbd>Cancel</button>
-          <button class="btn primary" type="button" (click)="main()"><kbd>X</kbd>Keep it</button>
-        </div>
+        @if (f.next; as n) {
+          <div class="rings">
+            <div class="rw"><fl-facility-ring [level]="f.level" [colour]="colour(f.kind)" [average]="f.league" [size]="104">
+              <b [style.color]="colour(f.kind)">{{ f.level }}</b></fl-facility-ring><small>now · {{ f.where }}</small></div>
+            <span class="arrow">→</span>
+            <div class="rw"><fl-facility-ring [level]="n.level" [colour]="colour(f.kind)" [average]="f.league" [size]="104">
+              <b [style.color]="colour(f.kind)">{{ n.level }}</b></fl-facility-ring><small>opens {{ day(n.opens) }}</small></div>
+          </div>
+          <div class="facts">
+            <div><small>Cost</small><b class="gold">{{ money(n.cost) }}</b></div>
+            <div><small>Takes</small><b>{{ n.months === 12 ? 'a year' : n.months + ' months' }}</b></div>
+            <div><small>Upkeep</small><b>+{{ money(n.upkeep) }}</b></div>
+          </div>
+          <table class="what">
+            <tr class="hd"><td>At level</td><td class="num">{{ f.level }}</td><td class="num">{{ n.level }}</td></tr>
+            @for (b of f.benefits; track b.name) {
+              <tr><td>{{ b.name }}</td><td class="num muted">{{ b.now }}</td><td class="num good">{{ b.next }}</td></tr>
+            }
+          </table>
+          @if (said(); as s) { <p class="board" [class.no]="!yes()">"{{ s }}"</p> }
+          @else { <p class="sub">{{ n.read }} Paid month by month from {{ day(n.starts) }}.</p> }
+          <div class="buttons">
+            <button class="btn" type="button" (click)="ref.close(changed)"><kbd>B</kbd>{{ said() ? 'Close' : 'Cancel' }}</button>
+            @if (!said()) {
+              <button class="btn primary" type="button" data-ask [disabled]="busy()" (click)="askLevel(f.kind)"><kbd>A</kbd>Ask the board</button>
+            }
+          </div>
+        }
       } @else {
         <div>
           <span class="k">What stands behind the team</span>
@@ -81,6 +98,18 @@ export interface FacilityData { view: FacilitiesView; kind: string }
     .stand b { display: block; font: 700 17px var(--heading); }
     .stand small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
     .stand .v { text-align: right; }
+    .board.no { background: var(--danger-soft); color: var(--danger); }
+    .rings { display: flex; align-items: center; justify-content: center; gap: 28px; }
+    .rw { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .rw b { font: 700 40px/1 var(--heading); }
+    .rw small { font-size: 12px; color: var(--faint); }
+    .arrow { font: 700 28px var(--heading); color: var(--faint); }
+    .what { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .what td { padding: 7px 4px; border-top: 1px solid var(--row-line); }
+    .what tr.hd td { border-top: 0; font: 600 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+    .what .num { text-align: right; white-space: nowrap; }
+    .what .muted { color: var(--muted); }
+    .what .good { color: var(--good); font-weight: 700; }
   `,
 })
 export class FacilityDialog extends PadDialog {
@@ -91,23 +120,37 @@ export class FacilityDialog extends PadDialog {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly money = money;
   protected readonly day = day;
-  protected readonly moneyOf = (n: number) => money(n);
+  protected readonly colour = (kind: string) => FACILITY_COLOURS[kind] ?? '#3DD9C1';
   protected readonly v = signal<FacilitiesView>(this.d.view);
-  protected readonly facility = signal<FacilityView | null>(this.d.view.facilities.find(f => f.kind === this.d.kind) ?? null);
-  protected readonly spend = signal<number | null>(this.facility()?.spend ?? 0);
-  /** The stepper stops where the engine has worked out next summer: half an ordinary year at a time, and what is put in now. */
-  protected readonly ladder = () => this.facility()?.next.map(n => n.spend) ?? [0];
-  protected readonly nextRating = () => this.facility()?.next.find(n => n.spend === this.spend())?.rating ?? null;
+  protected readonly facility = signal<FacilityLevelView | null>(this.d.view.facilities.find(f => f.kind === this.d.kind) ?? null);
   protected readonly said = signal<string | null>(null);
+  protected readonly yes = signal(false);
   protected readonly busy = signal(false);
   protected changed = false;
 
   constructor() {
     super();
-    if (!this.facility()) queueMicrotask(() => padFocus('.stand', { root: this.host.nativeElement, take: true }));
+    queueMicrotask(() => padFocus(this.facility() ? '[data-ask]' : '.stand', { root: this.host.nativeElement, take: true }));
   }
 
   protected key(e: KeyboardEvent) { listKey(e); }
+
+  /** A: the board is asked for the next level, and answers on the spot. */
+  protected async askLevel(kind: string) {
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      await this.notify.guard(async () => {
+        const r = await this.api.askForLevel(kind);
+        this.said.set(r.said);
+        this.yes.set(r.yes);
+        this.v.set(r.facilities);
+        this.changed = true;
+      });
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   protected async ask(size: string) {
     if (this.busy()) return;
@@ -126,14 +169,13 @@ export class FacilityDialog extends PadDialog {
     }
   }
 
-  protected padHints() { return this.facility() ? '◀ ▶ Spend · B Cancel · X Keep it' : 'A Ask the board · B Close'; }
+  protected padHints() {
+    return this.facility() ? (this.said() ? 'B Close' : 'A Ask the board · B Cancel') : 'A Ask the board · B Close';
+  }
 
   protected main() {
     const f = this.facility();
-    if (!f) { this.ref.close(this.changed); return; }
-    void this.notify.guard(async () => {
-      await this.api.setFacilitySpend(f.kind, this.spend() ?? 0);
-      this.ref.close(true);
-    });
+    if (f && !this.said()) { void this.askLevel(f.kind); return; }
+    this.ref.close(this.changed);
   }
 }

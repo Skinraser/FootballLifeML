@@ -239,7 +239,8 @@ public sealed partial class CareerGame
             _drillSince = (key, since);
         }
         if (!_drillSince.Value.Since.TryGetValue(club, out var from)) return 1;
-        var days = Math.Max(0, day.DayNumber - from.DayNumber);
+        // the club's training ground makes a shape learned sooner or later (CareerGame.Facilities)
+        var days = Math.Max(0, day.DayNumber - from.DayNumber) * LearningPace(club);
         return Math.Min(1, FreshShape + (1 - FreshShape) * days / DaysToLearn);
     }
 
@@ -271,7 +272,7 @@ public sealed partial class CareerGame
         var rows = DrillRows(club);
         var played = DrillOf(club, formation, day);
         var next = rows.Where(r => r.Key != formation).ToDictionary(r => r.Key, r => Math.Max(DrillFloor, r.Value - DrillFade));
-        next[formation] = played + (1 - played) * MatchDrill;
+        next[formation] = played + (1 - played) * Math.Min(1, MatchDrill * LearningPace(club));
         SaveDrills(club, next);
     }
 
@@ -279,7 +280,7 @@ public sealed partial class CareerGame
     void DrilledInTraining(long club, string formation, DateOnly day)
     {
         var now = DrillOf(club, formation, day);
-        SaveDrills(club, new Dictionary<string, double> { [formation] = now + (1 - now) * WeekDrill });
+        SaveDrills(club, new Dictionary<string, double> { [formation] = now + (1 - now) * Math.Min(1, WeekDrill * LearningPace(club)) });
     }
 
     void SaveDrills(long club, IReadOnlyDictionary<string, double> values)
