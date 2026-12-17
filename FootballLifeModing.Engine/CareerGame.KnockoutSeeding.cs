@@ -188,6 +188,25 @@ public sealed partial class CareerGame
         return KeepGroupsApart(ties, rng).SelectMany(t => new[] { t.A.Club, t.B.Club }).ToList();
     }
 
+    /// <summary>
+    /// A knockout round drawn from no table (a qualifying round) whose stage keeps associations
+    /// apart, as a board: the stronger half seeded, each drawn against one of the weaker half of
+    /// another association — or of any, where the field leaves no other way. Paired off without
+    /// it, the file's same_association_apart on such a round was never applied.
+    /// </summary>
+    public static List<long> SeededBracket(List<long> pool, Dictionary<long, double> strengths, Random rng,
+                                           Func<long, string?> association)
+    {
+        var ordered = pool.OrderByDescending(p => strengths.GetValueOrDefault(p, DefaultStrength)).ThenBy(p => p)
+            .Select(c => new KnockoutSeed(c, null)).ToList();
+        var half = ordered.Count / 2;
+        var top = ordered.Take(half).OrderBy(_ => rng.Next()).ToList();
+        var bottom = ordered.Skip(half).Take(half).OrderBy(_ => rng.Next()).ToList();
+        var ties = Pair(top, bottom, (a, b) => !(association(a.Club) is { } x && x == association(b.Club)))
+                   ?? top.Zip(bottom).ToList();
+        return ties.SelectMany(t => new[] { t.Item1.Club, t.Item2.Club }).ToList();
+    }
+
     /// <summary>Each of <paramref name="top"/> against one of <paramref name="bottom"/>, earliest choice first; null when the rule leaves no way.</summary>
     static List<(KnockoutSeed A, KnockoutSeed B)>? Pair(List<KnockoutSeed> top, List<KnockoutSeed> bottom,
                                                        Func<KnockoutSeed, KnockoutSeed, bool> allowed,

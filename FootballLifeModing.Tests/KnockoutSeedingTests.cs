@@ -97,6 +97,37 @@ public class KnockoutSeedingTests
                 Assert.False(Nation(a) == "BRA" && Nation(b) == "BRA");
         }
     }
+
+    /// <summary>
+    /// A qualifying round (no table behind it) whose file keeps associations apart does so too:
+    /// it used to be paired off seeded against unseeded with no look at the clubs' countries.
+    /// </summary>
+    [Fact]
+    public void A_qualifying_round_keeps_associations_apart_and_seeded_meet_unseeded()
+    {
+        var pool = Enumerable.Range(1, 16).Select(i => (long)i).ToList();
+        var strengths = pool.ToDictionary(c => c, c => 100.0 - c);
+        // two seeded and two unseeded clubs of one country
+        string? Nation(long club) => club is 1 or 3 or 10 or 14 ? "ENG" : $"X{club}";
+        for (var run = 0; run < 200; run++)
+        {
+            var board = SeededBracket(pool, strengths, new Random(run), Nation);
+            Assert.Equal(16, board.Distinct().Count());
+            foreach (var (a, b) in Ties(board))
+            {
+                Assert.False(Nation(a) == "ENG" && Nation(b) == "ENG");
+                Assert.True((a <= 8) != (b <= 8));
+            }
+        }
+    }
+
+    [Fact]
+    public void A_qualifying_round_that_cannot_keep_them_apart_is_still_drawn()
+    {
+        var pool = Enumerable.Range(1, 4).Select(i => (long)i).ToList();
+        var board = SeededBracket(pool, pool.ToDictionary(c => c, c => 10.0 - c), new Random(1), _ => "ENG");
+        Assert.Equal(4, board.Distinct().Count());
+    }
 }
 
 /// <summary>

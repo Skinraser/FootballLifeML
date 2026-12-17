@@ -862,6 +862,10 @@ public sealed partial class CareerGame
                 // the better placed counts as seeded: at home in the second leg
                 strengths = placed.Select((s, i) => (s.Club, i)).ToDictionary(x => x.Club, x => (double)(placed.Count - x.i));
             }
+            // a round from no table (a qualifying round) keeps the associations apart its file asks
+            // to keep apart, as the rounds out of a group stage do (PlacedBracket)
+            else if (knockout && board == null && AssociationOf(stage) is { } association)
+                board = SeededBracket(pool, strengths, rng, association);
             var matches = stage.Kind switch
             {
                 "groups" => FirstGroupsOf(competition, stage, edition, pool) is { } fixedGroups
