@@ -58,6 +58,7 @@ export const routes: Routes = [
   { path: 'club', loadComponent: () => import('./pages/club').then(m => m.ClubPage) },
   { path: 'club/finances', loadComponent: () => import('./pages/club-finances').then(m => m.ClubFinancesPage) },
   { path: 'club/support', loadComponent: () => import('./pages/club-support').then(m => m.ClubSupportPage) },
+  { path: 'club/facilities', loadComponent: () => import('./pages/club-facilities').then(m => m.ClubFacilitiesPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
   { path: 'manager/trophies', loadComponent: () => import('./pages/trophies').then(m => m.TrophiesPage) },
   { path: 'manager/watching', redirectTo: 'jobs/watching' },
@@ -142,6 +143,8 @@ export const CAREER_NAV: NavSection[] = [
       { path: '/club/support', title: 'Supporters', icon: 'country' },
       // the backroom: people the club employs and pays, weighed against the board's wage budget
       { path: '/staff', title: 'Staff', icon: 'development' },
+      // the training ground, medical and the ground itself
+      { path: '/club/facilities', title: 'Facilities', icon: 'club' },
     ],
   },
   {

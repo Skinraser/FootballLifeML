@@ -2667,7 +2667,9 @@ export interface ClubTransfersView { clubId: number; club: string; spent: number
 export interface SponsorExit { slot: string; slotName: string; sponsor: string; payable: number; yearsLeft: number; exitPc: number; fee: number; today: number; gain: number; read: string }
 
 /** What stands behind the team besides its staff (CareerGame.Facilities). */
-export interface FacilityView { kind: string; name: string; rating: number; standing: number; spend: number; what: string }
+export interface FacilityStepView { spend: number; rating: number; pc: number }
+export interface FacilityView { kind: string; name: string; rating: number; standing: number; spend: number; what: string; pc: number; next: FacilityStepView[] }
+export interface HomeCrowdView { date: string; visitors: string; crowd: number; capacity: number }
 export interface StandView { size: string; name: string; seats: number; cost: number; starts: string; opens: string; season: number }
 export interface WorksView { size: string; seats: number; starts: string; opens: string; cost: number; paid: number }
-export interface FacilitiesView { facilities: FacilityView[]; ordinary: number; seats: number; built: number; soldOut: number; of: number; works: WorksView | null; stands: StandView[] }
+export interface FacilitiesView { facilities: FacilityView[]; ordinary: number; seats: number; built: number; soldOut: number; of: number; works: WorksView | null; stands: StandView[]; crowds: HomeCrowdView[] }

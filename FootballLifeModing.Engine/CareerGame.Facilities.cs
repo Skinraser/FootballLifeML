@@ -51,8 +51,7 @@ public sealed partial class CareerGame
             var (rating, standing) = FacilityOf(club, kind);
             var spend = _conn.ExecuteScalar<long?>("SELECT spend FROM career_facility WHERE club_id = @club AND kind = @kind",
                 new { club, kind }) ?? 0;
-            // nothing spent is an ordinary year's upkeep, which keeps it where a club of this size keeps it
-            var lift = spend > 0 ? Intake.MoneyLift(spend, f.Running, f.Balance < 0) : f.Balance < 0 ? -5 : 0;
+            var lift = FacilityMoney(spend, f.Running, f.Balance < 0);
             _conn.Execute("""
                 INSERT INTO career_facility (club_id, kind, rating, spend) VALUES (@club, @kind, @rating, 0)
                 ON CONFLICT(club_id, kind) DO UPDATE SET rating = excluded.rating
@@ -63,6 +62,15 @@ public sealed partial class CareerGame
             _conn.Execute("UPDATE career_club SET balance = balance - @paid, out_running = out_running + @paid WHERE club_id = @club",
                 new { club, paid });
     }
+
+    /// <summary>
+    /// What a summer's money does: an ordinary year's upkeep is in the running costs already and keeps
+    /// a facility where a club of this size keeps it; what you put in goes on top of it, so any amount
+    /// helps. Nothing with the club in debt lets it slide.
+    /// </summary>
+    static double FacilityMoney(long spend, long running, bool inDebt) =>
+        spend <= 0 ? inDebt ? Sim.Facilities.MoneyLift(0, running, true) : 0
+                   : Sim.Facilities.MoneyLift(Intake.AiSpend(running, 1) + spend, running, false);
 
     /// <summary>What you put into a facility each season, paid in the summer.</summary>
     public FacilitiesView SetFacilitySpend(string kind, long spend)
@@ -231,11 +239,13 @@ public sealed partial class CareerGame
 
     // ---- the screen ----
 
-    /// <summary>The two facilities and the ground, for Club → Supporters → The club behind the team.</summary>
+    /// <summary>The two facilities and the ground, for Club → Facilities.</summary>
     public FacilitiesView FacilitiesOf()
     {
         var c = Require();
         var club = AtWork(c);
+        var books = _conn.Rows<(long Balance, long Running)>(
+            "SELECT balance, (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }).FirstOrDefault();
         var rows = Sim.Facilities.Kinds.Select(kind =>
         {
             var (rating, standing) = FacilityOf(club, kind);
@@ -245,23 +255,47 @@ public sealed partial class CareerGame
                 ? Effect(Sim.Facilities.Growth(d), "players develop", "faster", "slower")
                 : Effect(1 / Sim.Facilities.InjuryChance(d) , "training injuries are", "rarer", "more common")
                   + "; " + Effect(1 / (Sim.Facilities.Treated(1000, d) / 1000.0), "injuries heal", "faster", "slower");
+            // where each amount would leave it next summer, and what it would do then
+            var ordinary = Intake.AiSpend(books.Running, 1);
+            // the stepper's stops: half an ordinary year at a time, up to four years' worth, and what is put in now
+            var half = Math.Max(1000, Economy.Round(ordinary / 2.0));
+            var amounts = Enumerable.Range(0, 9).Select(k => k * half).Append(spend).Distinct().Order().ToList();
+            var next = amounts.Select(a =>
+            {
+                var r = Sim.Facilities.Move(rating, standing, FacilityMoney(a, books.Running, books.Balance < 0));
+                return new FacilityStepView(a, (int)Math.Round(r), EffectPc(kind, Sim.Facilities.Lift(r, standing)));
+            }).ToList();
             return new FacilityView(kind, kind == Sim.Facilities.Training ? "Training ground" : "Medical and sports science",
-                (int)Math.Round(rating), standing, spend, UpperFirst(what));
+                (int)Math.Round(rating), standing, spend, UpperFirst(what), EffectPc(kind, d), next);
         }).ToList();
         var demand = (int)(_conn.ExecuteScalar<long?>("SELECT stadium FROM career_club WHERE club_id = @club", new { club }) ?? 0);
         var g = GroundOf(club);
-        var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        var running = books.Running;
         var (soldOut, of) = SellOuts(club);
         return new FacilitiesView(rows, Intake.AiSpend(running, 1), demand + ExtraSeats(club, demand, c.Date), (int)(g?.Built ?? 0), soldOut, of,
             g is { Building: > 0 } ? new WorksView(g.Size ?? "", (int)g.Building, g.Starts!, g.Opens!, g.Cost, g.Paid) : null,
-            g is { Building: > 0 } ? [] : Stands(club, c.Date));
+            g is { Building: > 0 } ? [] : Stands(club, c.Date), HomeCrowds(club));
     }
+
+    /// <summary>What a facility does at a lift, as a percentage: growth for the training ground, fewer training injuries for medical.</summary>
+    static double EffectPc(string kind, double lift) => Math.Round(kind == Sim.Facilities.Training
+        ? (Sim.Facilities.Growth(lift) - 1) * 100
+        : (1 - Sim.Facilities.InjuryChance(lift)) * 100, 1);
+
+    /// <summary>The last home league crowds, newest first.</summary>
+    List<HomeCrowdView> HomeCrowds(long club) => _conn.Rows<HomeCrowdView>("""
+        SELECT f.date AS Date, o.name AS Visitors, a.crowd AS Crowd, a.capacity AS Capacity
+        FROM career_attendance a JOIN fixture f ON f.id = a.fixture_id JOIN club o ON o.id = f.away_club_id
+        WHERE f.home_club_id = @club AND f.cup IS NULL AND f.cont_match_id IS NULL AND f.international_id IS NULL
+        ORDER BY f.date DESC LIMIT 6
+        """, new { club }).ToList();
 
     /// <summary>"players develop 3% faster than at a club your size", or that it is the same.</summary>
     static string Effect(double factor, string what, string better, string worse)
     {
-        var pc = (int)Math.Round((factor - 1) * 100);
-        return pc == 0 ? $"{what} as at any club your size" : $"{what} {Math.Abs(pc)}% {(pc > 0 ? better : worse)} than at a club your size";
+        var pc = Math.Round((factor - 1) * 100, 1);
+        return pc == 0 ? $"{what} as at any club your size"
+            : $"{what} {Math.Abs(pc).ToString("0.#", CultureInfo.InvariantCulture)}% {(pc > 0 ? better : worse)} than at a club your size";
     }
 }
 
@@ -269,7 +303,15 @@ public sealed partial class CareerGame
 /// <param name="Standing">Where a club of your size keeps it.</param>
 /// <param name="Spend">What you put in each summer.</param>
 /// <param name="What">What it does, in words.</param>
-public sealed record FacilityView(string Kind, string Name, int Rating, int Standing, long Spend, string What);
+/// <param name="Pc">What it does now, in percent: faster growth, or fewer training injuries.</param>
+/// <param name="Next">Where each amount put in would leave it next summer.</param>
+public sealed record FacilityView(string Kind, string Name, int Rating, int Standing, long Spend, string What, double Pc,
+                                  IReadOnlyList<FacilityStepView> Next);
+
+/// <summary>An amount put in for a summer, the rating it would leave, and what that would do.</summary>
+public sealed record FacilityStepView(long Spend, int Rating, double Pc);
+
+public sealed record HomeCrowdView(string Date, string Visitors, long Crowd, long Capacity);
 
 public sealed record StandView(string Size, string Name, int Seats, long Cost, string Starts, string Opens, long Season);
 
@@ -279,6 +321,6 @@ public sealed record WorksView(string Size, int Seats, string Starts, string Ope
 /// <param name="Seats">The seats today, with what has been built and less what the works have shut.</param>
 /// <param name="Built">Seats the club has added itself.</param>
 public sealed record FacilitiesView(IReadOnlyList<FacilityView> Facilities, long Ordinary, int Seats, int Built, int SoldOut, int Of,
-                                    WorksView? Works, IReadOnlyList<StandView> Stands);
+                                    WorksView? Works, IReadOnlyList<StandView> Stands, IReadOnlyList<HomeCrowdView> Crowds);
 
 public sealed record GroundAnswer(bool Yes, string Said, FacilitiesView Facilities);

@@ -31,8 +31,24 @@ public static class Facilities
     /// <summary>Medical on the fitness won back a day: three percent more at best, two less at worst.</summary>
     public static double Recovery(double d) => Lopsided(d, 0.03, 0.02);
 
-    /// <summary>A facility a summer on: Intake.Move, with what money brings (Intake.MoneyLift) and no head of department.</summary>
-    public static double Move(double rating, int standing, double money) => Intake.Move(rating, standing, money, 0);
+    /// <summary>
+    /// What a summer's money aims a facility at, in points on a club of its standing: an academy's money
+    /// lift (Intake.MoneyLift) three times over, so that what a club keeps anyway holds it level, an
+    /// ordinary year more on top lifts it five, and no amount takes it past fifteen. Each euro buys
+    /// less than the one before.
+    /// </summary>
+    public static double MoneyLift(long total, long runningCosts, bool inDebt) =>
+        inDebt && total <= 0 ? -6 : 3 * Intake.MoneyLift(total, runningCosts, false);
+
+    /// <summary>
+    /// A facility a summer on: a third of the way to where its money aims it, four points at most —
+    /// quicker than an academy, which grows players rather than buildings.
+    /// </summary>
+    public static double Move(double rating, int standing, double money)
+    {
+        var target = Math.Clamp(standing + money, 0, Math.Min(100, standing + Intake.AboveStanding));
+        return Math.Clamp(rating + Math.Clamp((target - rating) / 3, -4, 4), 0, 100);
+    }
 
     // ---- building the ground ----
 

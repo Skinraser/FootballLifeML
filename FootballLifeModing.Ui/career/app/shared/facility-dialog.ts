@@ -32,12 +32,12 @@ export interface FacilityData { view: FacilitiesView; kind: string }
         <div class="facts">
           <div><small>Rating</small><b class="gold">{{ f.rating }}</b></div>
           <div><small>A club your size</small><b>{{ f.standing }}</b></div>
-          <div><small>Ordinary year</small><b>{{ money(v().ordinary) }}</b></div>
+          <div><small>Next summer</small><b>{{ nextRating() ?? '—' }}</b></div>
         </div>
-        <fl-stepper label="Put in each summer" [nullable]="false" [(value)]="spend" [min]="0" [max]="v().ordinary * 4"
-                    [step]="step()" [format]="moneyOf" />
-        <p class="sub">An ordinary year keeps it where a club your size keeps it. More moves it up a few points a season, never more than
-          fifteen above; nothing, with the club in debt, lets it slide. Paid each summer, with the academy's.</p>
+        <fl-stepper label="Put in each summer" [nullable]="false" [(value)]="spend" [values]="ladder()" [format]="moneyOf" />
+        <p class="sub">A club your size keeps it at {{ f.standing }} without being asked; that is in the running costs. What you put in
+          goes on top and lifts it a few points a season, never more than fifteen above; nothing, with the club in debt, lets it slide.
+          Paid each summer, with the academy's.</p>
         <div class="buttons">
           <button class="btn" type="button" (click)="ref.close()"><kbd>B</kbd>Cancel</button>
           <button class="btn primary" type="button" (click)="main()"><kbd>X</kbd>Keep it</button>
@@ -95,7 +95,9 @@ export class FacilityDialog extends PadDialog {
   protected readonly v = signal<FacilitiesView>(this.d.view);
   protected readonly facility = signal<FacilityView | null>(this.d.view.facilities.find(f => f.kind === this.d.kind) ?? null);
   protected readonly spend = signal<number | null>(this.facility()?.spend ?? 0);
-  protected readonly step = () => Math.max(1000, Math.round(this.v().ordinary / 10 / 1000) * 1000);
+  /** The stepper stops where the engine has worked out next summer: half an ordinary year at a time, and what is put in now. */
+  protected readonly ladder = () => this.facility()?.next.map(n => n.spend) ?? [0];
+  protected readonly nextRating = () => this.facility()?.next.find(n => n.spend === this.spend())?.rating ?? null;
   protected readonly said = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected changed = false;

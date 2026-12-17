@@ -391,9 +391,11 @@ bank, as before. Tests: `MoneyRuleTests`.
 
 ## Facilities and the ground
 
-Status: built 2026-12-16 (`Sim/Facilities.cs`, `CareerGame.Facilities.cs`). Your training ground and
-medical department are ratings that move each summer like the academy, from what you put in (paid
-then, as running costs). They act only where they stand above or below your standing: at most +4%
+Status: built 2026-12-16 (`Sim/Facilities.cs`, `CareerGame.Facilities.cs`), on its own page, Club →
+Facilities. Your training ground and medical department are ratings that move each summer, a third
+of the way to where the money aims them: what a club keeps anyway holds them at its standing, an
+ordinary year's more on top aims them five points above, and no amount past fifteen (paid in the
+summer, as running costs). They act only where they stand above or below your standing: at most +4%
 growth, −15% training injuries, −10% injury length and +3% recovery; at worst a little less the
 other way. The world's clubs keep none and are neutral.
 
