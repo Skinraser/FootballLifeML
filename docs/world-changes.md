@@ -19,7 +19,28 @@ Checked 2026-12-15 against the released zip:
 |---|---|
 | World database | None. Every table is the same as in the release. |
 | `data/additions/`, `data/nations.csv` | None. |
-| `data/structures/` | Broadcasting split in five countries, below. |
+| `data/structures/` | Broadcasting split in five countries; draw dates in 30 continental competitions, below. |
+
+### 2026-12-17: real draw dates in the continental competitions
+
+`draw_date` added to 86 stages of `data/structures/confederations/`, nothing else changed. Each is
+the real draw day of the edition the file describes, from the confederation's own announcement or
+reporting that quotes it; stages whose draw is not announced yet, or that no draw decides (finals,
+fixed brackets), have none (docs/continental-competitions.md).
+
+- UEFA: `ucl`, `uel`, `uecl` (qualifying, league phase, knockout draws), `unl` (leagues and play-offs/quarter-finals), `euro-q`.
+- CONMEBOL: `lib`, `sud` (preliminary, group and final-phase draws).
+- CONCACAF: `ccc`, `cfu-shield`, `cac`, `caribbean-cup`, `cnl` (leagues A–C), `gold-cup` (group stage).
+- CAF: `cl`, `cc` (preliminary rounds, groups), `afcon-q`.
+- AFC: `acle`, `acl2` (league/group stage; ACL Two round of 16), `acgl` (groups), `asian-cup` (groups).
+- 41 more stages whose own draw is not announced yet take the previous edition's real draw day,
+  moved on by the years between editions (4 for World Cup, EURO, Copa América and Club World Cup
+  cycles, 2 for AFCON, 1 for club seasons): `wc`, `cwc`, `euro`, `euro-po`, `uefa-wcq`,
+  `copa-america`, `afc-wcq`, `asian-cup-q`, `afcon`, `caf-wcq` (groups), `cl`, `cc` (quarter-finals
+  on), `acle` (quarter-finals, semi-finals), `acl2` (quarter-finals, semi-finals: the round of 16's
+  draw), `concacaf-wcq` (second and third rounds). Stages no draw decided in the previous edition
+  either — the ACL Elite round of 16, CAF's World Cup play-offs, CONCACAF's first round, CONMEBOL's
+  qualifiers — have none.
 
 ### 2026-12-13: broadcasting split, England, France, Germany, Italy, Spain
 

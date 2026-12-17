@@ -106,6 +106,7 @@
    "dates": [
     "2030-03-21"
    ],
+   "draw_date": "2029-11-20",
    "notes": [
     "Six teams, by FIFA ranking: the two best wait in the two finals, the other four play semi-finals (Guadalajara and Monterrey in March 2026)"
    ],
@@ -137,6 +138,7 @@
    "dates": [
     "2030-03-26"
    ],
+   "draw_date": "2029-11-20",
    "notes": [
     "Each of the two best-ranked teams against a semi-final winner; the two winners take the last two World Cup places"
    ],
@@ -196,6 +198,7 @@
     "2030-06-18",
     "2030-06-23"
    ],
+   "draw_date": "2029-12-05",
    "notes": [
     "Pots by the FIFA ranking, the hosts in pot 1"
    ],
@@ -246,6 +249,7 @@
    "dates": [
     "2030-06-28"
    ],
+   "draw_date": "2029-12-05",
    "notes": [
     "As in 2026: four group winners against runners-up, eight against third-placed teams, four runners-up against each other; which groups meet is drawn, never two of one group"
    ],
@@ -276,6 +280,7 @@
    "dates": [
     "2030-07-03"
    ],
+   "draw_date": "2029-12-05",
    "notes": [],
    "verify": []
   },
@@ -304,6 +309,7 @@
    "dates": [
     "2030-07-08"
    ],
+   "draw_date": "2029-12-05",
    "notes": [],
    "verify": []
   },
@@ -338,6 +344,7 @@
    "dates": [
     "2030-07-13"
    ],
+   "draw_date": "2029-12-05",
    "notes": [],
    "verify": []
   },

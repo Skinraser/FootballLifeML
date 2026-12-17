@@ -8,7 +8,7 @@ namespace FootballLifeModing.Tests;
 
 /// <summary>
 /// An edition's opening stage is drawn ahead of its first match day — three months for national
-/// teams, a fortnight for clubs, or the day its file names — so its matches are in the calendar
+/// teams, the season's turn for clubs, or the day its file names — so its matches are in the calendar
 /// long before they are played, not created on the day (CareerGame.Continental, DrawOpeningStagesAhead).
 /// </summary>
 public class DrawAheadTests
@@ -102,12 +102,14 @@ public class DrawAheadTests
         // a national stage: three months ahead
         Assert.Equal(new DateOnly(2028, 12, 21),
             CareerGame.DrawDayOf(stage, new DateOnly(2029, 3, 21), 0, CareerGame.NationalDrawLeadDays, club: false));
-        // a club stage: a fortnight ahead, within the same half of the year
-        Assert.Equal(new DateOnly(2027, 1, 21),
-            CareerGame.DrawDayOf(stage, new DateOnly(2027, 2, 4), 0, CareerGame.ClubDrawLeadDays, club: true));
-        // but never back across 1 July: the places are next season's
+        // a club stage: as soon as it can be, the season's turn of its own half of the year
+        Assert.Equal(new DateOnly(2027, 1, 1),
+            CareerGame.DrawDayOf(stage, new DateOnly(2027, 2, 4), 0, CareerGame.NationalDrawLeadDays, club: true));
         Assert.Equal(new DateOnly(2027, 7, 1),
-            CareerGame.DrawDayOf(stage, new DateOnly(2027, 7, 8), 0, CareerGame.ClubDrawLeadDays, club: true));
+            CareerGame.DrawDayOf(stage, new DateOnly(2027, 9, 8), 0, CareerGame.NationalDrawLeadDays, club: true));
+        // and a file's day never back across 1 July: the places are next season's
+        Assert.Equal(new DateOnly(2027, 7, 1),
+            CareerGame.DrawDayOf(new StageDef { DrawDate = "2027-06-15" }, new DateOnly(2027, 7, 8), 0, CareerGame.NationalDrawLeadDays, club: true));
         // the file's day, moved to the edition
         var dated = new StageDef { DrawDate = "2026-12-05" };
         Assert.Equal(new DateOnly(2030, 12, 5),

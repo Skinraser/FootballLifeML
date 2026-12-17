@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
-import { day, wentToPens } from '../core/format';
+import { day, drawLine, wentToPens } from '../core/format';
 import { CupRound, CupTie } from '../core/models';
 import { TeamLink } from './team-link';
 
@@ -40,6 +40,9 @@ export interface BracketRound {
   name: string;
   date: string | null;
   ties: BracketTie[];
+  /** Not drawn yet: when it is expected to be, and the round it waits for (CareerGame.ExpectedCupDraw). */
+  drawDate?: string | null;
+  drawAfter?: string | null;
   /**
    * Whether this round is the round before it, folded in half: its ties are that round's winners
    * two by two, in its order. Only such rounds belong on one board — where a round is drawn afresh
@@ -57,6 +60,8 @@ export function cupBracket(rounds: CupRound[], clubId: number | null): BracketRo
     date: r.date,
     ties: r.ties.map(t => cupTie(t, clubId)),
     bracketed: r.bracketed,
+    drawDate: r.drawDate,
+    drawAfter: r.drawAfter,
   }));
 }
 
@@ -152,7 +157,7 @@ const STEP = 140;
           </div>
           <!-- one column, read as the results are: home, score, away, and how it was settled -->
           <div class="ties">
-            @if (r.ties.length === 0) { <p class="empty-state">This round has not been drawn yet.</p> }
+            @if (r.ties.length === 0) { <p class="empty-state">This round has not been drawn yet.@if (drawLine(r.drawDate, r.drawAfter); as when) { {{ when }} }</p> }
             @else if (listed(r).length === 0) { <p class="empty-state">{{ onlyText() }}</p> }
             @for (t of listed(r); track t.key) {
               <div class="tie-row" [class.ours]="t.ours && !only()" [class.waiting]="!t.played && !!t.away">
@@ -314,6 +319,7 @@ export class Bracket {
   }
 
   protected readonly day = day;
+  protected readonly drawLine = drawLine;
   protected readonly FINAL_W = FINAL_W;
 
   /** Which early round is being read; empty is the board. */

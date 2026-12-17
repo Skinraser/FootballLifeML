@@ -640,8 +640,9 @@ public class ContinentalTests
         using var _d = db;
         var game = new CareerGame(db, structures);
         game.Start("Manager", clubs[0]);
-        // the field is settled when the edition's first stage comes round, not when the career starts
-        Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry"));
+        // the field is settled as soon as it can be: the leagues that send clubs to it are over, so
+        // the career's first day draws the edition's opening stage rather than its first night
+        Assert.Equal(8, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE competition = 'tcl'"));
         PlayOut(game, clubs[0]);
 
         var entries = db.Connection.Query<(long Club, string Stage)>(

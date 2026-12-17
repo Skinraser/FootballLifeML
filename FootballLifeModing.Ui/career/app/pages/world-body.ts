@@ -2,7 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
-import { day } from '../core/format';
+import { day, drawLine } from '../core/format';
 import { ContMatch, ContStage, CupRound, NationRankRow, WorldCompetition } from '../core/models';
 import { BracketRound, BracketTie, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
@@ -26,6 +26,8 @@ interface ResultDay { date: string; matches: ResultLine[] }
 interface MatchPhase {
   id: string; name: string; kind: 'matches'; days: ResultDay[]; paths: never[];
   total: number; played: number; span: string;
+  /** Not drawn yet: when it is expected to be, and the round it waits for. */
+  drawDate: string | null; drawAfter: string | null;
 }
 const PATH_ORDER = ['', 'champions', 'league', 'main'];
 
@@ -204,7 +206,8 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                         </div>
                       }
                     } @empty {
-                      <p class="rs-none">No clubs from {{ countryName() }} in this stage.</p>
+                      @if (r.total) { <p class="rs-none">No clubs from {{ countryName() }} in this stage.</p> }
+                      @else { <p class="rs-none">This stage has not been drawn yet.@if (drawLine(r.drawDate, r.drawAfter, shortDayOf); as when) { {{ when }} }</p> }
                     }
                   </section>
                 } @else {
@@ -230,7 +233,7 @@ const byState = (a: WorldCompetition, b: WorldCompetition) =>
                     </div>
                   } @empty {
                     @if (p.total) { <p class="rs-none">No clubs from {{ countryName() }} in this round.</p> }
-                    @else { <p class="rs-none">The draw for this round is still to come.</p> }
+                    @else { <p class="rs-none">The draw for this round is still to come.@if (drawLine(p.drawDate, p.drawAfter, shortDayOf); as when) { {{ when }} }</p> }
                   }
                 </section>
                 }
@@ -508,6 +511,9 @@ export class WorldBodyPage extends CareerPage {
     return c.stage ?? c.nextStage ?? 'under way';
   }
 
+  protected readonly drawLine = drawLine;
+  protected readonly shortDayOf = (iso: string) => this.shortDay(iso);
+
   protected shortDay(iso: string | null) {
     if (!iso) return '';
     // the year only when it is not this one: a Nations League written as "starts 5 Sep" in October
@@ -675,6 +681,8 @@ export class WorldBodyPage extends CareerPage {
       id: s.id,
       name: s.name,
       date: s.from,
+      drawDate: s.drawDate,
+      drawAfter: s.drawAfter,
       ties: this.tiesOf(s).map(t => ({
         key: t.tie,
         home: { name: t.home, clubId: t.homeId, through: t.homeThrough },
@@ -715,7 +723,7 @@ export class WorldBodyPage extends CareerPage {
       const all = [...s.matches].sort((a, b) => a.date.localeCompare(b.date));
       const first = all[0]?.date, last = all[all.length - 1]?.date;
       out.push({
-        id: s.id, name: s.name, kind: 'matches', days, paths: [],
+        id: s.id, name: s.name, kind: 'matches', days, paths: [], drawDate: s.drawDate, drawAfter: s.drawAfter,
         total: s.matches.length, played: s.matches.filter(m => m.homeGoals !== null).length,
         span: first && last ? (first === last ? this.shortDay(first) : `${this.shortDay(first)} – ${this.shortDay(last)}`) : '',
       });
@@ -743,7 +751,8 @@ export class WorldBodyPage extends CareerPage {
     // stages of the same name. They are one round to read: one tab, a heading for each path.
     const rounds: {
       id: string; name: string;
-      paths: { id: string; path: string | null; label: string; date: string | null; ties: BracketTie[]; total: number; played: number }[];
+      paths: { id: string; path: string | null; label: string; date: string | null; ties: BracketTie[]; total: number; played: number;
+               drawDate: string | null; drawAfter: string | null }[];
       total: number; played: number;
     }[] = [];
     for (const r of this.bracket()) {
@@ -752,6 +761,7 @@ export class WorldBodyPage extends CareerPage {
         id: r.id, path, label: path ? PATH_NAMES[path] ?? `${path[0].toUpperCase()}${path.slice(1)} path` : '', date: r.date,
         ties: chosen ? r.ties.filter(t => t.ours) : r.ties,
         total: r.ties.length, played: r.ties.filter(t => t.played).length,
+        drawDate: r.drawDate ?? null, drawAfter: r.drawAfter ?? null,
       };
       const same = path ? rounds.find(x => x.name === r.name && x.paths.every(p => p.path && p.path !== path)) : undefined;
       if (same) {

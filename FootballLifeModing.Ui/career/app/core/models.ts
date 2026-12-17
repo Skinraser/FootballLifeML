@@ -2023,6 +2023,10 @@ export interface CupRound {
   ties: CupTie[];
   /** Whether the round keeps the board the round before it left (CareerGame.Cups). */
   bracketed: boolean;
+  /** A round not drawn yet: the day it is expected to be drawn (CareerGame.ExpectedCupDraw). */
+  drawDate: string | null;
+  /** The round it waits for, when it is drawn once that one is over. */
+  drawAfter: string | null;
 }
 
 /** One competition your own club is in this season, for the Competition screen's picker. */
@@ -2099,6 +2103,10 @@ export interface ContStage {
   path: string | null;
   /** One place of every group ranked against the others, where only its best or worst go on. */
   rankings: ContRanking[] | null;
+  /** A stage not drawn yet: the day it is expected to be drawn (CareerGame.ExpectedDraw). */
+  drawDate: string | null;
+  /** The round it waits for, when it is drawn once that one is over. */
+  drawAfter: string | null;
 }
 
 /** The teams of one place in every group, ranked as the draw ranks them (CareerGame.Continental, RankingsOf). */

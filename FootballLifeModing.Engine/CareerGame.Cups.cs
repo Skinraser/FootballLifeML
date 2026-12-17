@@ -600,11 +600,13 @@ public sealed partial class CareerGame
         var rounds = w.Cup.Rounds.Select((r, i) =>
         {
             var mine = ties.Where(t => t.RoundNo == i).ToList();
+            var (drawDay, drawAfter) = mine.Count == 0 && season >= now ? ExpectedCupDraw(w, i, season, shift, entering, c.Date) : (null, null);
             return new CupRoundView(r.Id, r.Name, Iso(RoundDay(w.Country, r.Date, shift, season) ?? SeasonCalendar.Start(season)),
                 r.Legs == 2 && RoundDay(w.Country, r.SecondDate, shift, season) is { } sd ? Iso(sd) : null,
                 r.Legs, entering.GetValueOrDefault(r.Id), mine.Count(t => t.AwayId != null),
                 mine.Select(t => t.View()).ToList(),
-                i > 0 && entering.GetValueOrDefault(r.Id) == 0 && mine.All(t => t.AwayId != null));
+                i > 0 && entering.GetValueOrDefault(r.Id) == 0 && mine.All(t => t.AwayId != null),
+                drawDay is { } dd ? Iso(dd) : null, drawAfter);
         }).ToList();
         var won = ties.Where(t => t.RoundNo == w.Cup.Rounds.Count - 1 && t.WinnerId != null)
             .Select(t => t.WinnerId == t.HomeId ? t.Home : t.Away).FirstOrDefault();
@@ -614,6 +616,34 @@ public sealed partial class CareerGame
             .OrderDescending()
             .Select(y => new SeasonName(y, WorldCalendar.SeasonLabel(w.Country, y))).ToList();
         return new CupView(cupId, w.Cup.Name, w.Country.Name, rounds, won, season, seasons);
+    }
+
+    /// <summary>
+    /// When a cup round not drawn yet is expected to be drawn, and the round it waits for: a
+    /// country's cup draws its first round the day its entries are settled — the season's turn —
+    /// and every later round the day the one before it is over (<see cref="DrawAhead"/>). Never
+    /// before today. Nothing for a round whose day has gone by, for the first round of a play-off
+    /// (its clubs are the league's, known when the league ends), or for a calendar-year cup whose
+    /// entries wait for its country to settle.
+    /// </summary>
+    (DateOnly? Day, string? After) ExpectedCupDraw(WorldCup w, int index, int season, int shift,
+                                                   IReadOnlyDictionary<string, int> entering, DateOnly today)
+    {
+        var round = w.Cup.Rounds[index];
+        if (RoundDay(w.Country, round.Date, shift, season) is not { } own || own < today) return (null, null);
+        if (index == 0)
+        {
+            if (!w.Country.Cups.Contains(w.Cup)) return (null, null);
+            // its entries are in: it is drawn tonight
+            if (entering.Values.Sum() > 0) return (today, null);
+            var turn = SeasonCalendar.Start(season);
+            return own >= turn ? (turn < today ? today : turn, null) : (null, null);
+        }
+        var before = w.Cup.Rounds[index - 1];
+        var last = (before.Legs == 2 ? RoundDay(w.Country, before.SecondDate, shift, season) : null)
+                   ?? RoundDay(w.Country, before.Date, shift, season);
+        if (last is not { } day) return (null, null);
+        return (day < today ? today : day, before.Name);
     }
 
     /// <summary>
@@ -739,8 +769,11 @@ public sealed record CupTieView(int Slot, string Date, string? SecondDate, long 
 /// a bye, so its ties are the previous round's winners paired in that round's own order and a club
 /// stays on its side of the bracket. A round clubs enter at is drawn afresh among them all.
 /// </param>
+/// <param name="DrawDate">A round not drawn yet: the day it is expected to be drawn (CareerGame.ExpectedCupDraw).</param>
+/// <param name="DrawAfter">The round it waits for, when it is drawn once that one is over.</param>
 public sealed record CupRoundView(string Id, string Name, string Date, string? SecondDate, int Legs, int Entering, int Matches,
-                                  IReadOnlyList<CupTieView> Ties, bool Bracketed = false);
+                                  IReadOnlyList<CupTieView> Ties, bool Bracketed = false,
+                                  string? DrawDate = null, string? DrawAfter = null);
 
 /// <param name="Year">The season being read.</param>
 /// <param name="Seasons">Every season the career has, newest first, for looking back.</param>

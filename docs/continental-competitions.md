@@ -245,11 +245,27 @@ A draw is a constraint problem. One solver with backtracking handles every draw:
   rule), resolved when the tie is played.
 - **Seeded randomness:** draws use the career seed, so a season replays the same way in tests.
 - **Draw days are calendar events,** and the inbox reports your club's draw.
-- **Opening stages are drawn ahead (2026-12-15):** a fortnight before an edition's first night
-  (`ClubDrawLeadDays`), or on the stage's `draw_date`, but never back across 1 July or 1 January
-  — the season's turn is when the places, the rankings and your fixture list move on. A stage
-  fed by this edition's rounds, by holders or by extra places still waits for its first night;
-  FIFA's club competitions too. National teams draw three months ahead (docs/national-teams.md).
+- **First rounds are drawn ahead (2026-12-15):** every stage no round of the same edition sends
+  teams to — the opening stage, the Nations League's League A three days after League C, a
+  qualifying round only clubs entering at it play (2026-12-17). Clubs' as soon as they can be
+  (2026-12-17) — on the season's turn, once every league that sends clubs has finished the season
+  feeding the edition —
+  or on the stage's `draw_date`, but never back across 1 July or 1 January — the season's turn is
+  when the places, the rankings and your fixture list move on. A stage fed by this edition's
+  rounds, by holders or by extra places still waits for its first night; FIFA's club competitions
+  too. National teams draw three months ahead (docs/national-teams.md).
+- **Later rounds** — knockouts, group stages and league phases alike — are drawn the night the
+  rounds feeding them are over, or on their own `draw_date` if that comes later. A real draw held
+  before the round feeding it is played (UEFA's Q2 before Q1) waits for that round here. Holders
+  are in from the edition's start; extra places read from another competition's results wait
+  until that one has played its matches. Only FIFA's competitions (holders placed on the day) and
+  super cups keep their first day.
+- **Real draw dates (2026-12-17):** 86 stages carry the real draw day of their file's edition.
+  41 whose draw is not announced yet (the 2030 World Cup and its qualifiers, EURO 2028) carry the
+  previous edition's real draw day, moved on by the years between editions. Stages that no draw
+  decides (finals, fixed brackets, pairings by ranking) have none.
+- **Undrawn rounds show when they will be drawn:** the screens give the expected draw day — the
+  opening stage's draw day, or the last night of the round it waits for.
 
 ### 6. Calendar
 

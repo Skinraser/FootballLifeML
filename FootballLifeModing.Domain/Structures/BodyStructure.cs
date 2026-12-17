@@ -458,10 +458,11 @@ public sealed class StageDef
     /// <summary>Match dates of this edition (each leg or matchday), as yyyy-MM-dd.</summary>
     public List<string> Dates { get; set; } = [];
     /// <summary>
-    /// The day an edition's opening stage is drawn, as yyyy-MM-dd, moved with the edition as its
-    /// dates are. Null: a set lead before its first match day — three months for national teams,
-    /// two weeks for clubs (CareerGame.Continental, DrawOpeningStagesAhead). Ignored for a stage
-    /// that is not among the first to be played.
+    /// The day this stage is drawn, as yyyy-MM-dd, moved with the edition as its dates are. An
+    /// opening stage is drawn that day; a later round not before it, and not before the rounds
+    /// that send teams to it are over. Null: an opening stage is drawn three months before its
+    /// first match day for national teams, on the season's turn for clubs once their leagues are
+    /// over (CareerGame.Continental, DrawOpeningStagesAhead); a later round as soon as its field is.
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? DrawDate { get; set; }

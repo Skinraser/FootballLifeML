@@ -147,6 +147,7 @@
     "2026-11-16",
     "2026-11-19"
    ],
+   "draw_date": "2026-02-12",
    "out": [
     {
      "who": "places",
@@ -242,6 +243,7 @@
     "2026-11-16",
     "2026-11-19"
    ],
+   "draw_date": "2026-02-12",
    "out": [
     {
      "who": "places",
@@ -326,6 +328,7 @@
     "2026-11-16",
     "2026-11-19"
    ],
+   "draw_date": "2026-02-12",
    "out": [
     {
      "who": "places",
@@ -401,6 +404,7 @@
     "2026-11-16",
     "2026-11-19"
    ],
+   "draw_date": "2026-02-12",
    "out": [],
    "verify": [],
    "legs": 1,
@@ -447,6 +451,7 @@
     "2027-03-25",
     "2027-03-28"
    ],
+   "draw_date": "2026-11-20",
    "notes": [
     "League B's four runners-up against League A's two worst third-placed and two best fourth-placed teams; winners play in League A, losers in League B"
    ],
@@ -472,6 +477,7 @@
     "2027-03-25",
     "2027-03-28"
    ],
+   "draw_date": "2026-11-20",
    "notes": [
     "League C's four runners-up against League B's four fourth-placed teams; winners play in League B, losers in League C"
    ],
@@ -491,6 +497,7 @@
     "2027-03-25",
     "2027-03-28"
    ],
+   "draw_date": "2026-11-20",
    "out": [
     {
      "who": "winners",
@@ -539,6 +546,7 @@
    "dates": [
     "2027-06-04"
    ],
+   "draw_date": "2026-11-20",
    "notes": [],
    "verify": []
   },

@@ -870,6 +870,7 @@
     "2026-11-24",
     "2026-12-08"
    ],
+   "draw_date": "2026-08-18",
    "notes": [],
    "verify": [
     "Each match day is played over two days; the first is used"
@@ -926,6 +927,7 @@
     "2026-11-25",
     "2026-12-02"
    ],
+   "draw_date": "2026-08-18",
    "notes": [],
    "verify": [
     "Each match day is played over two days; the first is used"
@@ -960,6 +962,7 @@
     "2027-02-09",
     "2027-02-16"
    ],
+   "draw_date": "2026-12-17",
    "notes": [
     "A group winner against another group's runner-up; the winner hosts the second leg"
    ],
@@ -996,6 +999,7 @@
     "2027-02-10",
     "2027-02-17"
    ],
+   "draw_date": "2026-12-17",
    "notes": [],
    "verify": [
     "Each match day is played over two days; the first is used"
@@ -1028,6 +1032,7 @@
     "2027-03-02",
     "2027-03-16"
    ],
+   "draw_date": "2026-12-17",
    "notes": [],
    "verify": [
     "Each match day is played over two days; the first is used"
@@ -1060,6 +1065,7 @@
     "2027-03-10",
     "2027-03-17"
    ],
+   "draw_date": "2026-12-17",
    "notes": [],
    "verify": [
     "Each match day is played over two days; the first is used"
@@ -1092,6 +1098,7 @@
     "2027-04-06",
     "2027-04-13"
    ],
+   "draw_date": "2026-12-17",
    "notes": [],
    "verify": []
   },
@@ -1122,6 +1129,7 @@
     "2027-04-07",
     "2027-04-14"
    ],
+   "draw_date": "2026-12-17",
    "notes": [],
    "verify": []
   },

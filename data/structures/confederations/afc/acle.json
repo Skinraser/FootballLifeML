@@ -838,6 +838,7 @@
     "2027-02-08",
     "2027-02-15"
    ],
+   "draw_date": "2026-08-18",
    "notes": [
     "4 home and 4 away matches against 8 different clubs: a 4×4 grid, each club hosting the column to its right and visiting the one to its left",
     "Pots: every association's clubs in slot order, the title holder first in its association's; then all first clubs by association rank, all second clubs, and so on; the preliminary winners last",
@@ -925,6 +926,7 @@
     "2027-02-09",
     "2027-02-16"
    ],
+   "draw_date": "2026-08-18",
    "notes": [],
    "verify": [
     "Each matchday is played over two days (West Monday–Tuesday, East Tuesday–Wednesday); the first is used"
@@ -1045,6 +1047,7 @@
    "dates": [
     "2027-04-24"
    ],
+   "draw_date": "2027-03-25",
    "notes": [
     "Centralised in Saudi Arabia from here on; drawn across regions, but the two regions' top seeds can't meet before the final"
    ],
@@ -1077,6 +1080,7 @@
    "dates": [
     "2027-04-27"
    ],
+   "draw_date": "2027-03-25",
    "notes": [],
    "verify": []
   },

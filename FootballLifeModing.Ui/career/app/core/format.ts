@@ -18,6 +18,21 @@ export function day(iso: string | null | undefined): string {
 }
 
 /**
+ * When a round not drawn yet is expected to be drawn, as a sentence: "Drawn after the second
+ * round, around 14 Oct." or "Drawn on 1 Jul." Empty when the engine could not say.
+ * An abbreviation leading a round's name (UEL, CAF) keeps its capitals; a name of its own
+ * (League A) is said as it is.
+ */
+export function drawLine(date: string | null | undefined, after: string | null | undefined, when: (iso: string) => string = day): string {
+  if (!date) return '';
+  if (!after) return `Drawn on ${when(date)}.`;
+  // a name of its own ("League A", "Group 3") is said as it is; a round's ("Second round") with "the"
+  if (/^(league|group|path|division)\s+\S+$/i.test(after)) return `Drawn after ${after}, around ${when(date)}.`;
+  const name = /^[A-Z]{2}/.test(after) ? after : after.charAt(0).toLowerCase() + after.slice(1);
+  return `Drawn after the ${name}, around ${when(date)}.`;
+}
+
+/**
  * Why a player cannot play, said the way the rest of the screen says things: the engine writes
  * the day he is back as an ISO date, and a reader wants "out until 12 Feb".
  */

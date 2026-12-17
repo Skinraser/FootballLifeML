@@ -96,10 +96,11 @@ public class StructureRefreshTests
         File.WriteAllText(file, tcl.ToJsonString());
         string Name() => (string)JsonNode.Parse(File.ReadAllText(Path.Combine(own, "confederations", "test", "tcl.json")))!["name"]!;
 
-        // an edition of it is being played: a stage of it has been drawn
+        // an edition of it is being played: a stage of it has been drawn (a club edition is drawn
+        // as soon as it can be, so the career's first day may have drawn it already)
         var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club LIMIT 1");
-        db.Connection.Execute("INSERT INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@Season, 'tcl', 'tcl-grp', @club)", new { Season, club });
-        db.Connection.Execute("INSERT INTO career_cont_drawn (edition, competition, stage) VALUES (@Season, 'tcl', 'tcl-grp')", new { Season });
+        db.Connection.Execute("INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@Season, 'tcl', 'tcl-grp', @club)", new { Season, club });
+        db.Connection.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@Season, 'tcl', 'tcl-grp')", new { Season });
         game.RefreshBody("test", new DateOnly(Season, 10, 1));
         Assert.Equal("Test Champions League", Name());
 
@@ -197,6 +198,11 @@ public class StructureRefreshTests
         }
         string Name() => (string)JsonNode.Parse(File.ReadAllText(Path.Combine(own, "confederations", "test", "tcl.json")))!["name"]!;
         var day = new DateOnly(Season, 10, 1);
+        // a club edition is drawn as soon as it can be, so the career's first day drew it: undone
+        // here, for a competition nothing of which has been drawn yet
+        db.Connection.Execute("DELETE FROM career_cont_match WHERE competition = 'tcl'");
+        db.Connection.Execute("DELETE FROM career_cont_drawn WHERE competition = 'tcl'");
+        db.Connection.Execute("DELETE FROM career_cont_entry WHERE competition = 'tcl'");
         game.RefreshUpcoming(day);
 
         // teams already sent to its groups, nothing drawn: the edit is taken

@@ -844,6 +844,7 @@
     "2026-07-09",
     "2026-07-16"
    ],
+   "draw_date": "2026-06-16",
    "notes": [],
    "verify": []
   },
@@ -881,6 +882,7 @@
     "2026-07-23",
     "2026-07-30"
    ],
+   "draw_date": "2026-06-17",
    "notes": [],
    "verify": []
   },
@@ -917,6 +919,7 @@
     "2026-08-06",
     "2026-08-13"
    ],
+   "draw_date": "2026-07-20",
    "notes": [],
    "verify": []
   },
@@ -955,6 +958,7 @@
     "2026-08-06",
     "2026-08-13"
    ],
+   "draw_date": "2026-07-20",
    "notes": [],
    "verify": []
   },
@@ -992,6 +996,7 @@
     "2026-08-20",
     "2026-08-27"
    ],
+   "draw_date": "2026-08-03",
    "notes": [],
    "verify": []
   },
@@ -1056,6 +1061,7 @@
     "2027-01-21",
     "2027-01-28"
    ],
+   "draw_date": "2026-08-28",
    "notes": [
     "Pot 1 is the top 9 by club coefficient (no place for the holder)"
    ],
@@ -1090,6 +1096,7 @@
     "2027-02-18",
     "2027-02-25"
    ],
+   "draw_date": "2027-01-29",
    "notes": [
     "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
    ],
@@ -1121,6 +1128,7 @@
     "2027-03-11",
     "2027-03-18"
    ],
+   "draw_date": "2027-02-26",
    "notes": [
     "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
    ],
@@ -1152,6 +1160,7 @@
     "2027-04-08",
     "2027-04-15"
    ],
+   "draw_date": "2027-02-26",
    "notes": [
     "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
    ],
@@ -1183,6 +1192,7 @@
     "2027-04-29",
     "2027-05-06"
    ],
+   "draw_date": "2027-02-26",
    "notes": [],
    "verify": []
   },

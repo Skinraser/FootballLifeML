@@ -93,6 +93,9 @@ public sealed class RankingDelayTests
         });
         var game = new CareerGame(db, structures);
         game.Start("Manager", first[0]);
+        // the career's first day drew the edition (a club edition is drawn as soon as it can be):
+        // its matches are set by hand below instead
+        db.Connection.Execute("DELETE FROM career_cont_match WHERE competition = 'tcl'");
 
         var (a, b, c, d) = (ClubsOf(db, "TSA"), ClubsOf(db, "TSB"), ClubsOf(db, "TSC"), ClubsOf(db, "TSD"));
         // one group of four, played out: TSD 0 first, TSC 0 second, TSB 0 third, TSA 0 fourth
