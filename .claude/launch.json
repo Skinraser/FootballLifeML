@@ -629,6 +629,20 @@
       ],
       "port": 5391,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-draws",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/035132360310/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/035132360310/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5401",
+        "dotnet",
+        "/private/tmp/claude-501/s/035132360310/scratchpad/app/bin/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5401,
+      "autoPort": false
     }
   ]
 }

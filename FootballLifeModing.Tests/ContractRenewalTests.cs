@@ -2,6 +2,7 @@ using System.Globalization;
 using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Engine;
+using FootballLifeModing.Engine.Sim;
 
 namespace FootballLifeModing.Tests;
 
@@ -32,7 +33,8 @@ public class ContractRenewalTests
         using var _t = tmp;
         using var _d = db;
 
-        var player = game.SquadList().First(p => p.Age < 30).Id;
+        // a man content to stay (Sim/Renewal.cs): this is about the arithmetic of the deal, not his answer
+        var player = game.SquadList().First(p => p.Age < 30 && Personality.Of(4, p.Id).Ambition <= 10).Id;
         EndsThisSeason(db, player);
 
         // one season on a deal running to the end of 2026/27 takes it to the end of 2027/28

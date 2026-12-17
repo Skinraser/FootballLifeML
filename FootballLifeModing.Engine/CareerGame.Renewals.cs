@@ -182,6 +182,81 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
+    /// Whether one of your players will put his name to a new deal at all, before a word is said
+    /// about the money: the same answer every other club's players give theirs (<see cref="Renewal.Answer"/>),
+    /// from the minutes he has had against what his level here expects, whether he is better than
+    /// your side and ambitious enough to mind, what the club means to him when others would have
+    /// him, and his age. The money is argued afterwards (<c>WageTalk</c>), so a wage short of what
+    /// he asks is not held against you here; more than he asks still helps.
+    /// <para>
+    /// Your players used to sign whatever the rest of their situation was, so long as the wage
+    /// was right: only a move you had turned down stopped one (docs/contracts.md, part 2, "Not yet").
+    /// </para>
+    /// </summary>
+    /// <returns>His no, or that he is waiting; null when he is willing to talk terms.</returns>
+    internal OfferResult? YourRenewal(long playerId, PlayerCard p, long wage, DateOnly d)
+    {
+        var c = Require();
+        if (MyClub(c) is not { } mine || p.Contract is not { } deal || p.Terms is not { } terms) return null;
+        var name = p.Name;
+        var said = _conn.Rows<(long Club, string Ends, string Talked, string Answer, string Reason)>(
+                "SELECT club_id, contract_ends, talked_on, answer, reason FROM career_renewal WHERE player_id = @playerId",
+                new { playerId })
+            .FirstOrDefault();
+        // the answer he gave about this deal stands: a no is a no, and a man who said he would wait
+        // is asked again when the next window opens, as every other club asks its men
+        if (said.Answer != null && said.Club == mine && said.Ends == deal.Ends)
+        {
+            if (said.Answer == RenewalAnswers.Refused)
+                return new OfferResult("declined", terms.Wage,
+                    $"{name} has already turned down a new contract: he {said.Reason}. He will see his deal out and leave when it ends, unless you sell him first.",
+                    terms);
+            if (said.Answer == RenewalAnswers.Waits && string.CompareOrdinal(said.Talked, Iso(TermStarted(d))) >= 0)
+                return new OfferResult("declined", terms.Wage,
+                    $"{name} told you he wants to wait and see ({said.Reason}). Ask him again from {NextWindowOpens(d).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture)}.",
+                    terms);
+        }
+
+        var who = Personality.Of(c.Seed, playerId);
+        var squad = Squad(mine, d);
+        if (squad.Count < 11) return null;
+        // the side as he sees it: everybody fit and in ordinary form, as other clubs judge theirs
+        var eleven = Selection.BestEleven(Formations.ByName(ShapeOf(mine)),
+            squad.Select(x => x with { Available = true, Fitness = 100, Form = 6.5, Morale = Sim.Morale.Settled }).ToList()).Strength;
+        // a man you would not let go when he asked will not sign again, as at any club
+        var held = _conn.ExecuteScalar<long>("SELECT count(*) FROM career_request WHERE player_id = @playerId AND status = @refused",
+            new { playerId, refused = RequestStatus.Refused }) > 0;
+        // the last window before his deal ends, or as good as: waiting is no longer an answer
+        var lastWindow = string.CompareOrdinal(deal.Ends, Iso(NextWindowOpens(d).AddMonths(LastChanceMonths))) < 0;
+        var (answer, reason) = held
+            ? (RenewalAnswer.Refuses, Wishes.Reason)
+            : Renewal.Answer(who, new RenewalTalk(PlayedShare(playerId, d), Renewal.Expects(p.Level, eleven, p.Age), p.Level - eleven,
+                Math.Max(wage, terms.Wage), terms.Wage, p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
+        if (answer == RenewalAnswer.Signs) return null;
+
+        var kept = answer == RenewalAnswer.Refuses ? RenewalAnswers.Refused : RenewalAnswers.Waits;
+        _conn.Execute("""
+            INSERT INTO career_renewal (player_id, club_id, contract_ends, talked_on, answer, reason, offer)
+            VALUES (@playerId, @mine, @ends, @talked, @kept, @reason, @wage)
+            ON CONFLICT(player_id) DO UPDATE SET club_id = excluded.club_id, contract_ends = excluded.contract_ends,
+                talked_on = excluded.talked_on, answer = excluded.answer, reason = excluded.reason, offer = excluded.offer
+            """, new { playerId, mine, ends = deal.Ends, talked = Iso(d), kept, reason, wage });
+        var text = answer == RenewalAnswer.Refuses
+            ? $"{name} will not sign a new contract: he {reason}. He will see his deal out and leave when it ends on {deal.Ends}, unless you sell him first."
+            : $"{name} is not ready to commit: he {reason}. He wants to wait and see — ask him again from {NextWindowOpens(d).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture)}.";
+        Send(d, "contract", answer == RenewalAnswer.Refuses ? $"{name} turns down a new contract" : $"{name} wants to wait",
+            text, "player", playerId, importance: answer == RenewalAnswer.Refuses ? Importance.Stop : Importance.Normal,
+            data: MoveCard("declined", playerId, null, mine, d, wage: wage, until: deal.Ends));
+        return new OfferResult("declined", terms.Wage, text, terms);
+    }
+
+    /// <summary>The first day of the half-year a date is in: 1 January or 1 June, when a window opens.</summary>
+    static DateOnly TermStarted(DateOnly d) => d.Month >= 6 ? new DateOnly(d.Year, 6, 1) : new DateOnly(d.Year, 1, 1);
+
+    /// <summary>The day the next window opens after this one.</summary>
+    static DateOnly NextWindowOpens(DateOnly d) => d.Month >= 6 ? new DateOnly(d.Year + 1, 1, 1) : new DateOnly(d.Year, 6, 1);
+
+    /// <summary>
     /// The highest level each man has been at, as the career has seen him: at the start of a season
     /// or on the day of a move. Before the career began nothing is known but where he stood on its
     /// first day. Only the men who reached a star's level are read: nobody else's peak changes anything.

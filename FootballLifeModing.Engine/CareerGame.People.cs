@@ -164,6 +164,10 @@ public sealed partial class CareerGame
         if (money.WageBill - (p.Contract?.Wage ?? 0) + wage > money.WageBudget)
             throw new InvalidOperationException("that wage would take you over your wage budget");
 
+        // first whether he wants to stay at all, as every other club's players decide
+        // (CareerGame.Renewals, Sim/Renewal.cs); then the money
+        if (YourRenewal(playerId, p, wage, c.Date) is { } no) return no;
+
         if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk) is { } said)
         {
             if (answer == Haggle.Countered)

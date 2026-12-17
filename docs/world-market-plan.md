@@ -9,10 +9,14 @@ The rules every item keeps (project memory):
 
 - **Outcomes from factors, not dice.** A club moves because of its situation (a line short, a man
   gone, money, age, its manager). A seeded random number may break a tie or pick among equals, never
-  decide whether something happens. Today's `WorldBuyChance = 0.25` and `LendChance = 0.22` are
-  exactly the kind of roll this plan removes.
-- **Signings mostly local:** 60–70% of the world's signings from the club's own country, measured
-  after every change below.
+  decide whether something happens. Today's `WorldBuyChance = 0.25`, `ListedBidChance = 0.45`,
+  `LendChance = 0.22` and the loan-request chances are exactly the rolls this plan removes
+  (item 2).
+- **Signings mostly local — a guide, not a hard rule:** about 60–70% of the world's signings come
+  from the club's own country and the rest from abroad, measured after every change below. No club
+  is held to an exact share, but the market must never produce a first-division Ukrainian side
+  signing thirty men from all over the world in a window: `AbroadShare` and `ForeignTarget` keep each
+  club near what clubs of its level do, and item 0 flags any club far outside it.
 - **The world market runs a country at a time** (`TradeIn`), off squads read in a few queries per
   country.
 - **Fix causes, not sizes:** if squads grow or shrink, the cause is fixed (who is listed, who is
@@ -21,6 +25,62 @@ The rules every item keeps (project memory):
 Each item has: cause or design, change (with files), how to measure it on the real world file,
 performance cost, open questions. The build order is at the end; **the option-to-buy fix is the
 first, small piece.**
+
+## Key points
+
+**Decided with the user (2026-12-16/17):**
+
+- **No rolls.** Whether a club signs, lends, bids for a listed man or asks you for a loan is never a
+  chance (`WorldBuyChance`, `ListedBidChance`, `LendChance`, `LoanAskChance` all go).
+- **An assistant's plan for every club, every window** (item 2): where it is short, who performs
+  poorly (season ratings), who is getting old, whose contract is running out, who left — each a move
+  in, most with a man to move out.
+- **No limit on how many a club signs:** its needs decide. The 4–5 a summer is what the world should
+  average, counting transfers, loans in and free signings — a target to measure, never a cap.
+- **Pace by the days left:** a deal takes trading days (bid, answer, terms), and a collapsed one
+  starts over with the next man. January is quieter only because its window is shorter (about 8–9
+  trading days against 26); unmet items are dropped and the next plan starts fresh.
+- **Trading spread over the week:** each country on two fixed weekdays, everyone on deadline day; still
+  one country at a time.
+- **Deals all year, moves in a window** (item 13): offers, loan talks both ways and answers to bids
+  work any day; an agreed deal (fee held from the budget) moves on the window's opening day. Loans
+  too.
+- **Free agents join any day**, for you and the AI.
+- **The AI agrees deals before a window too**, from 1 May and 1 December, so bids for your players can
+  come early.
+- **Emergency goalkeeper loans:** left out for now.
+- **Signing protection** (item 4): a man who moved cannot move again in the same window; in the next
+  window he can, as in real life — today's rule for the world, now also for loans and your own deals.
+- **Fire sales** (item 5): how far under his worth a club sells depends on how deep its debt is.
+- **Wing-backs** (item 11): judged by everything — position ratings, playing style and abilities.
+- **Big and small clubs** (item 12): no fixed reference figures; behaviour follows each club's budget.
+- **Option to buy** (item 1): as in real life — the option fee is negotiated with the loan, and the
+  player agrees his terms when it is taken up; if he refuses, he goes back. An obligation has its
+  terms agreed with the loan.
+
+**The rest of the plan, in one line each:**
+
+- 0 — a market report on the real world file: moves per club, home share, loans, squad sizes, why
+  deals fail, time per day. Run after every step.
+- 1 — **loan option to buy (first):** the option fee is negotiated with the loan, the borrower decides
+  at the loan's end and the player agrees his terms; the AI takes it when the man would start and is
+  worth the fee.
+- 3 — AI loans by reason (development, wage relief, money trouble), any age, abroad too, several per
+  club, with fees, options and obligations.
+- 4 — a new signing stays at least to the end of the window he moved in; the rule now covers loans
+  and your own deals too.
+- 5 — a club in money trouble works out its shortfall and lists men to cover it, cheapest loss first;
+  its best man only when nothing else covers it.
+- 6 — deals that fell through are logged with the reason; clubs spending past their means are
+  flagged in the Transfer Centre.
+- 7 — ended loans are kept, so past windows keep their loans.
+- 8 — every move of a player on his profile, and a club's all-time moves in the Transfer Centre.
+- 9 — a starter who left and was not replaced is a reason to buy.
+- 10 — an old side as a whole is a reason to buy younger.
+- 11 — wing-backs a line of their own in three-back shapes.
+- 12 — big and small clubs behave differently on purpose, from a hidden stature.
+
+**Still waiting on the user:** nothing at the moment.
 
 ---
 
@@ -76,21 +136,26 @@ report reads and the game never shows. Item 6's collapse log can later feed the 
 
 **Design.**
 
-- **The lender names the option price; you take it or not.** When a club agrees a loan it says
-  whether it would sell him at the end and for what: nothing for a man its plan still counts on
-  (`SquadPlan.Needed`), otherwise `FeeValue` of what he is worth now, raised for a young man with
-  reach above his level (the club is selling his future) and for one of its key players
-  (`TransferRules`, ×1.5 as the listing does). It is not haggled in this first piece (open question).
+- **The option fee is negotiated with the loan, as in real life** (decided 2026-12-17). You may ask
+  for an option in the loan talk; the lender answers like a club asked for a fee (`TransferRules`,
+  `Haggling`): no option at all for a man its plan still counts on (`SquadPlan.Needed`), otherwise it
+  opens at `FeeValue` of what he is worth, raised for a young man with reach above his level (it is
+  selling his future) and for one of its key players (×1.5, as the listing does), and comes down as
+  you push like any fee. The wage share and the option are one talk.
 - **An option is the borrower's choice when the loan ends.** Before `ReturnLoans` (30 June, or
   31 December for a calendar-year borrower, `LoanEnd(d, borrower)`), the borrower decides:
   - **you:** an inbox item that waits seven days, the way a loan request does
     (`Engine/CareerGame.LoanRequests.cs`), from 1 June (1 December), with the price, his season
-    with you and his wage ask (`Asks`); taking it is a `Move` at the option fee if he agrees
-    (`Goes`). Ignored, he goes back.
+    with you and his wage ask (`Asks`). Taking it opens his terms, as a signing does: he agrees a
+    contract (`Goes`, the wage talk) and moves at the option fee, or he refuses and goes back —
+    the option lapses, as it does in real life when a player will not agree terms. Ignored, he goes
+    back.
   - **an AI borrower:** takes it when he would start for it next season
     (`LineCover.WouldStart`), the fee is within its transfer budget, and the fee is no more than
     what he is worth now (`FeeValue`) — a man who grew on loan is a bargain, one who flopped is not.
-- **An obligation** is a fee agreed now and paid at the end; the AI uses it in item 3.
+  An AI borrower's player answers the same way (`Goes`); a refusal is a collapse (item 6).
+- **An obligation** is a fee agreed now and paid at the end, with the player's terms agreed with the
+  loan, so he moves when it ends; the AI uses it in item 3.
 
 **Change.**
 
@@ -112,10 +177,8 @@ after item 3: options agreed and taken per season.
 
 **Cost.** One query per ended loan; nothing per day.
 
-**Open.**
-- Should the option price be haggled like the wage share, or named and fixed? (Plan: fixed first.)
-- When the player refuses the move at option time (wants more money), does the option lapse, or
-  does a wage talk open (`negotiation.md`)?
+**Open.** None (option fee haggled with the loan; terms at the time it is taken, a refusal sends
+him back: decided 2026-12-17).
 
 ---
 
@@ -146,42 +209,72 @@ roughly 4–5 in the summer and fewer in January. What makes it low, from the co
    many men it means to move this window, so departures (expiring deals, sales, releases) do not set
    off the same number of arrivals.
 
-**Design: a window plan for each club, from its situation.**
+**Decided (2026-12-16).** No roll decides whether a club signs: the plan below replaces every
+chance. Clubs work through it at a pace set by the days left. January is quieter because its window
+is shorter, not because it is winter. Trading is spread over the weekdays by country.
 
-On the first trading day of a window each club works out what it means to do this window — not a
-number drawn, a list of reasons, each worth one move in:
+**Design: the assistant's plan for each club, from its situation.**
 
-| Reason | Source |
+On its first trading day of a window each club's assistant draws up the plan — what a real
+assistant would put on the manager's desk: where the squad is short, who is not performing, who is
+getting old, whose contract is running out. Each item is a reason for one move in, and most also
+name a man to move out:
+
+| Reason | In | Out | Source |
+|---|---|---|---|
+| a line short of starters for its shape | a starter for it | — | `LineCover.Short` / `ShortLines` |
+| fewer than two keepers fit for the first team | a keeper | — | `Cover(club).Keepers` |
+| a starter performing poorly | a better man for his line | he goes on the list once replaced | `player_season` rating (`rating_sum / rated`) and starts against what his level should give, and against his line's team-mates |
+| a starter getting old | a younger man for his line (`Successor`, today 33+/35+ keepers) | he is listed or left to run down his deal | ages, `SquadAges` (item 10 for the whole side) |
+| a starter whose contract ends within a year and who has not signed (or a request granted, a suitor) | a successor | he is listed if he refused (as today, `ListRefusers`) | `ReadGoing`, `career_renewal` |
+| a starter gone since the window opened and not replaced (item 9) | a replacement | — | `transfer`, `loan` |
+| fewer senior players than `WorldShortSquad` | one per missing man | — | `held` |
+| a new manager whose shape the squad does not fit | men for his shape | the men it has no place for (`SquadPlan`) | `Needs`, `style.Fit`, the appointment (`CareerGame.Jobs`) |
+| promoted: the step up | one per line below the new league's level | — | `career_division_move` |
+| money well above the squad's worth (big clubs, item 12) | an upgrade, or a talent | — | budgets, `Talents` |
+
+The **out** side — listed men (`career_world_listed`), loans out (item 3), forced sales (item 5) —
+is part of the same plan, so what comes in and what goes out are planned together.
+
+Poor performance is new to the market: ratings are recorded per player and season (`player_season`,
+`Data/SchemaSql.cs:294-301`) but nothing reads them for transfers. A starter is under-performing when,
+over enough rated matches, his average is clearly below what his level gives in his league and below
+his line's team-mates. In January the half season counts; in summer the whole one.
+
+**No limit, and why January is quieter.** There is no cap on how many men a club signs, in a window
+or in a day (decided 2026-12-17): its plan decides, and a club with eight needs works on eight. The
+4–5 a summer is what the world should average — transfers, loans in and free signings all counted —
+a figure to measure, never a limit.
+
+Each trading day a club works on every open item, the most urgent first (keeper, short line,
+departed starter, poor performer, going starter, old starter, manager, upgrade), as far as its money
+goes. A deal takes trading days: the bid, the selling club's answer, the player's terms, each on the
+country's next trading day. One that collapses (item 6) starts over with the next man on the
+club's list. The summer window (1 June – 1 September) has about 26 trading days with two a week per
+country; January about 8–9. So in summer a club has time to get through its plan, collapses and
+all; in January an item that collapses once or twice, or waits on a man coming onto a list, runs
+out of days — January is quieter because the window is smaller. Items not met by the deadline are
+dropped; the next window's plan is drawn up again from the squad as it then is. An item is crossed
+off when a man is signed for it, or when the club has looked on several trading days and found
+nobody it could have; it is never rerolled. Deals agreed before the window (item 13) count.
+
+**Every roll goes.** The chances that decide *whether* a club acts are replaced by reasons:
+
+| Roll today | Replaced by |
 |---|---|
-| each line short of starters for its shape | `LineCover.Short` / `ShortLines` |
-| fewer than two keepers fit for the first team | `Cover(club).Keepers` |
-| each starter gone since the window opened and not replaced (item 9) | `transfer`, `loan` |
-| each starter going: deal ending, request granted, suitor | `ReadGoing`, `Successor` |
-| an old side (item 10) | `SquadAges` |
-| fewer senior players than `WorldShortSquad` (one per missing man) | `held` |
-| a new manager whose shape the squad does not fit | `Needs`, `style.Fit`, the appointment (`CareerGame.Jobs`) |
-| promoted: the step up (one per line below the new league's level) | `career_division_move` |
-| money to spend well above the squad's worth (big clubs, item 12): an upgrade, or a talent | budgets, `Talents` |
+| `WorldBuyChance = 0.25` (`WorldMarket.cs:21,341`) | the plan above |
+| `WorldListedBidChance` = `ListedBidChance = 0.45` (`Listing.cs:281,331`, `Selling.cs:22`): whether a club comes for a listed man — the world's and yours | a club comes when the listed man meets an item of its plan (`ListedPlace` already tests the place) |
+| `LendChance = 0.22` (`Loans.cs:28`) | item 3: a club lends because its plan has no place for a man |
+| `LoanAskChance = 0.18`, `LoanAskWhenOffered = 0.5` (`LoanRequests.cs:20,23`): clubs asking for your young players | a club asks when a short line of its plan matches him |
 
-and the same for **moves out**: its listed men (`career_world_listed`), its loan-outs (item 3), its
-forced sales (item 5). Summer gets more reasons than January because contracts end, managers change
-and clubs are promoted in the summer; January has mostly departures, injuries (when the engine has
-them), sacked managers and clubs that are failing. That is what makes January quieter — the
-situation, not a smaller chance.
+A seeded random number still picks among equal candidates and adds the fee's spread; it never
+decides whether something happens.
 
-Each trading day, a club with reasons left is in the market. It works through them in order of
-urgency (keeper, short line, departed starter, going starter, age, manager, upgrade). How many it
-tries in one day follows its pace: reasons left ÷ trading days left, at least one, so a club that has
-fallen behind does more near deadline day — the deadline rush comes out of the arithmetic. A reason
-is crossed off when a man is signed for it, or when the club looked for it on enough days that it
-gives up (it found nobody it could have); it does not reroll.
-
-**Spread the trading over the week.** Each country trades on one fixed weekday of a window
-(Monday–Friday, by country), and on deadline day every country trades. A country's day costs a
-fifth of today's Monday, so the plan can afford **two trading days a week per country** — more turns
-for the pace above without a heavier day. The day's shared work (`_abroad`, the shelves,
-`_settling`, `_soldLately`, `ReadVeterans`, `ReadGoing`) is read once a day as now; listings are still
-priced once a week (`ListingWeek`). Your own league trades on its own day in `Market` as now.
+**Spread the trading over the week.** Each country trades on two fixed weekdays of a window, set by
+country so every weekday carries a similar share of the world, and on deadline day every country
+trades. The day's shared work (`_abroad`, the shelves, `_settling`, `_soldLately`, `ReadVeterans`,
+`ReadGoing`) is read once a day as now; listings are still priced once a week (`ListingWeek`). Your
+own league trades in `Market` on its own day as now.
 
 **Change.**
 
@@ -190,23 +283,35 @@ priced once a week (`ListingWeek`). Your own league trades on its own day in `Ma
 - `Engine/CareerGame.WorldMarket.cs`:
   - new `WindowPlan` per club (reasons in, reasons out), built on its first trading day of the window
     and kept in a table `career_world_plan (club_id, window, reason, line, done)` so a save reloaded
-    mid-window keeps it;
-  - `TradeIn` loops over a club's reasons by pace instead of the `WorldBuyChance` roll; `Sign` is
-    given the reason (`forLine`, `replacing`, `talent`, `upgradesOnly` already are its parameters);
+    mid-window keeps it, with each item's deal in progress (the man, the stage it has reached);
+  - `TradeIn` loops over a club's plan items by pace; `WorldBuyChance` goes; `Sign` is
+    given the item (`forLine`, `replacing`, `talent`, `upgradesOnly` already are its parameters);
   - `Trader` gets mutable `Transfer`, `Bill` (a class, as `Bidder` already is), reduced on each
     signing, so two deals in a day are both paid for;
   - the header comment says what is true.
-- `Engine/CareerGame.Listing.cs`: `Bidder.Signed` becomes "has reasons left in its plan" instead of
-  one a week.
+- `Engine/CareerGame.Listing.cs`: `Bidder.Signed` becomes "has items left in its plan" instead of
+  one a week; `WorldListedBidChance` goes, and `BidsForWorldListed` asks, for each listed man, the
+  clubs whose plan he meets.
+- `Engine/CareerGame.Selling.cs` (`ListedBidChance`) and `Engine/CareerGame.LoanRequests.cs`
+  (`LoanAskChance`, `LoanAskWhenOffered`): the same for your listed and loanable players.
+- A pure `Sim/Performance.cs` (`UnderPerforming(ratings, rated, starts, level, league, lineMates)`)
+  with unit tests.
 - [contracts.md](contracts.md) part 3 and [transfer-centre.md](transfer-centre.md) "Size" updated
   with the new figures.
 
 **Measure (item 0's report).**
-- Moves in per club: summer mean 4–5 (all kinds counted), January about 1.5–2; clubs with no move in
-  a summer under 15%.
-- Home share of signings stays 60–70% overall and in every level band — each extra signing goes
-  through the same `AbroadShare` / `ForeignTarget` gate, but more deals in a band where home has
+- Moves in per club: summer mean 4–5 (transfers, loans in, free signings), January lower in
+  proportion to its shorter window; clubs with no move in a summer under 15%.
+- Plan items met, by kind and window; poor performers replaced within a window or two.
+- Bids for your listed players and loan requests to you: about as many as before the rolls went,
+  now from clubs that need the man.
+- Home share of signings stays around 60–70% overall and in every level band — each extra signing
+  goes through the same `AbroadShare` / `ForeignTarget` gate, but more deals in a band where home has
   nobody left pushes abroad: check per band.
+- No outliers: the clubs with the most signings in a window, and the clubs with the most from
+  abroad, listed with their reasons. A small club signing a whole squad from abroad, or anyone
+  signing far more than its needs explain, is a cause to find (a reason that never gets crossed
+  off, a list that never empties), never a cap to add.
 - Senior squad size flat across three seasons (fix causes, not sizes): if it grows, it is the out
   side of the plan (listing, loans out) that is wrong.
 - The funnel: share of reasons met, and why the rest were not.
@@ -220,10 +325,9 @@ days instead of one. Expect the window's total market time to rise 2–3×, each
 than today's Monday. Item 0 measures it; if the shared reads dominate, they can be kept across the
 week and only patched by the day's moves (the `Forget` calls already know what changed).
 
-**Open (the user's).**
-- Does 4–5 a summer count loans in and free signings, or transfers only? (Plan: all moves in.)
-- Trading days: one fixed weekday per country, or two? Deadline day for everybody?
-- January target: is ~1.5–2 per club right, or a ratio to summer?
+**Open.**
+- How poor is "poor performance": fit to the real world file's ratings once a season has been played
+  (the plan proposes a threshold, the report checks it).
 
 ---
 
@@ -299,33 +403,27 @@ lookup per borrower reason. Smaller than one country's `TradeIn`.
 ## 4. How long a new signing is protected
 
 **Cause.** `SettlingSince(d)` is the day the open window opened (`WorldMarket.cs:78`): a man bought
-on 31 August can be sold on 1 January. `LoansIn` only excludes today's movers (`sold`), so a man
+on 31 August can be sold on 1 January, which is right. The gaps are elsewhere: `LoansIn` only excludes today's movers (`sold`), so a man
 bought last Monday can be loaned out next Monday. Your league's AI clubs read the same rule
 (`CareerGame.Market.cs:260-262`); your own bids and loans (`Offer`, `Borrow`) do not check it.
 
-**Design.** A man who has moved is settling **through the window he moved in and the next one** —
-about a season. The doc comment on `SettlingSince` warns of the old 180-day rule holding a late
-August signing through January; here that is the intended outcome. A settling man can still go
-when, and only when, a factor says so:
+**Decided (2026-12-17): as in real life.** A man who has moved is settling until the next window:
+he cannot move again in the window he moved in, and in the next one he can, like a summer signing
+loaned out or sold in January. That is today's rule for the world's clubs (`SettlingSince`); what is
+wrong is where it is not applied.
 
-- his new club's plan has no place for him (`SquadPlan`: he flopped or the manager changed);
-- his club is in money trouble (item 5);
-- a buyer pays his release clause;
-- a young man bought for what he will be (`talent`) is loaned out to play — a big club buying a
-  boy and lending him straight out is real (item 12).
+**Change.** The same `_settling` set (`SettlingSince`) is checked in the loans (`LoansIn` today
+excludes only the day's movers; the new `WorldLoans`, item 3) and in your own `Offer` and
+`Borrow`, which answer "he has only just joined us" for a man who moved in this window. A deal
+agreed before a window (item 13) counts from the day he moves. The doc comment on `SettlingSince`
+stays as it is.
 
-**Change.** `SettlingSince` → `Settling(player, d)` reading the previous window's opening;
-`_settling` built the same way; the exceptions checked in `Sign`, `BidsForWorldListed`, the new
-`WorldLoans`; and your `Offer` / `Borrow` get the club's answer "he has only just joined us" unless
-an exception holds.
+**Measure.** Men moving twice in one window: none. Men moving in consecutive windows: listed in item
+0's report with their reasons (flopped, surplus, money), to see they are explained.
 
-**Measure.** Men moving twice within 12 months (excluding exceptions): near zero. Men moving twice
-with an exception: listed with the reason in item 0's report.
+**Cost.** None.
 
-**Cost.** None: the same set, a longer date range.
-
-**Open (the user's).** One more window (recommended), or a fixed span (e.g. 12 months from the
-move)?
+**Open.** None.
 
 ---
 
@@ -343,8 +441,17 @@ bring its balance back to nothing over the coming season, and its wage bill unde
 If there is one, it lists men to cover it, the ones that cost its side least for the money they
 bring first: by fee they would fetch (`FeeValue`) per level the eleven would lose without them (a
 surplus earner first, then cover, then a starter with cover, then its best). A key man goes when the
-rest would not cover the shortfall. They are listed with a new reason `money`, at a lower opening
-(need already does this in `Listing.Asking`), and none of the seller's protections in `Sign`
+rest would not cover the shortfall. They are listed with a new reason `money`.
+
+**How far under his worth, by the depth of the debt** (decided 2026-12-17). The deeper the club's
+hole — the shortfall against a season's income — the lower it opens and the further it comes down,
+and the sooner: a club a few weeks short lists at his worth and waits for a fair fee; one owing
+half a season's income or more takes well under his worth to have the money this window; one that
+cannot pay next month's wages takes the best offer there is. `Listing.Asking` already lowers price
+and floor by `need`; the shortfall's depth replaces that 0–1 need as the measure, so the same curve
+reaches further down for a deeper hole. Sold at a loss is a consequence, never a rule.
+
+They are listed and none of the seller's protections in `Sign`
 apply (a listed man has none). The stars-move-up rule still holds for who can buy him. Once the
 shortfall is covered by sales made, the rest come off the list. Loans out with an obligation (item 3)
 and relief loans count towards it.
@@ -364,10 +471,7 @@ trouble); no club sold under its floor (`WorldSellFloor`).
 
 **Cost.** Per club in trouble, at window open, on data `ReviewListings` already has: negligible.
 
-**Open (the user's).**
-- Does a club ever sell below what a man is worth to raise money fast (fire sale), or only list at a
-  lower opening?
-- Should money trouble ever reach administration / points deduction? (Not planned.)
+**Open.** Administration / points deductions are not planned.
 
 ---
 
@@ -522,24 +626,28 @@ slots as covered and plays wingers there; a 5-3-2 counts any full-back, defensiv
 
 **Design.** In a shape with three centre-backs, the two wide slots are a **WingBack** line. A man
 counts for it if his registered position is LB, RB, LMF or RMF *and* he can play both halves of
-the job: the source's position ratings (`pos_lb`, `pos_rb`, `pos_lmf`, `pos_rmf`, 0–2,
-`Domain/Schema/Schemas.cs:132`) show him at least fair in a defensive and an attacking wide
-position, or his playing style is an attacking full-back. Four-back shapes keep FullBack and Wide as
-now.
+the job, judged by everything (decided 2026-12-17): the source's position ratings (`pos_lb`,
+`pos_rb`, `pos_lmf`, `pos_rmf`, 0–2, `Domain/Schema/Schemas.cs:132`), his playing style (an
+attacking full-back fits, a defensive one less, a wide midfielder who never defends less still),
+and his abilities — stamina and speed to cover the flank, defending to stop a winger, crossing and
+dribbling to attack. They make one **wing-back score**; a man counts for the line when it is close
+to what his level says he should give. Four-back shapes keep FullBack and Wide as now.
 
 **Change.** `LineCover`: `Of(position, shape, fit)` overload and a `WingBack` line; `Wanted(shape)`
 returns it for 3-CB shapes; `PositionsOf(WingBack)` = LB, RB, LMF, RMF filtered by the fit. The
-market's squad queries read the four `pos_` columns (`TradeIn`, `_abroad`, `Bidders`) and
-`SquadPlayer`/`Known` carry a wing-back flag. `SquadPlan` and `ListedPlace` use the same line.
+market's pool carries no abilities (`Known` builds players with none), so the score is worked out
+once — at the career's start and whenever a man's abilities change (`CareerGame.WorldGrowth`) — and
+kept in one column (`player_growth.wingback` or a small table), which the market's squad queries
+read with the rest (`TradeIn`, `_abroad`, `Bidders`). `SquadPlan` and `ListedPlace` use the same line.
 Selection (`Engine/Sim/Squads.cs`) is out of this plan's scope; note it for the match-day planner.
 
 **Measure.** In clubs playing 3-5-2/5-3-2: share of wing-back slots filled by men who qualify, at
 start and after three seasons; signings for the WingBack line.
 
-**Cost.** Four small integer columns in the country queries; a flag per player. Small.
+**Cost.** The score for every player once at the career's start (a pass over the abilities, seconds)
+and again only for men whose abilities change; one more column in the market's queries.
 
-**Open (the user's).** Is the fit read from position ratings and playing style acceptable, or should
-wing-back be only "LB/RB/LMF/RMF in a three-back shape" (simpler, cruder)?
+**Open.** The score's weights: fit to the real world file's best-known wing-backs.
 
 ---
 
@@ -549,10 +657,10 @@ wing-back be only "LB/RB/LMF/RMF in a three-back shape" (simpler, cruder)?
 move only up, `WorldFullSquad` upgrades, bankrolled veteran reach. The result: giants buy almost
 nothing and bank their money; small clubs behave like big ones with less money.
 
-**Design.** One continuous **stature** per club, read from factors already in the career: its
-income against the world's (`career_club`, [economy.md](economy.md)), its eleven, continental
-football, and its standing in its league (coordinate with [reputation.md](reputation.md) /
-manager-standing if a club reputation exists). Not a label shown anywhere; it scales rules:
+**Design.** No fixed figures for how much a big or a small club moves (decided 2026-12-17): what a
+club does follows from its **budget**. One continuous **stature** per club is read first of all from
+its transfer and wage budgets against the world's (`career_club`, [economy.md](economy.md)), with its
+eleven and continental football after them. Not a label shown anywhere; it scales rules:
 
 | Rule | Big club | Small club |
 |---|---|---|
@@ -573,9 +681,93 @@ should move up more often; home share still 60–70%.
 
 **Cost.** One number per club a window.
 
-**Open (the user's).** Reference figures for "how much a big club / small club moves" — real
-windows (e.g. a Premier League giant ~5–8 senior arrivals and many loans out; a lower-league side
-~8–12 arrivals, mostly free and loan)? The plan uses those as rough targets unless you give others.
+**Open.** None: the budget decides; item 0 reports what each budget band does, to check it reads
+like football.
+
+---
+
+## 13. Deals agreed outside the window, moves made inside it
+
+**Cause.** Today every deal of yours is refused out of a window, not only the move: `Offer`
+(`Engine/CareerGame.Club.cs:408`), `Borrow`, `SendOut` and `Recall` (`Engine/CareerGame.Loans.cs:60,132,157`)
+throw "the transfer window is closed", and answering a club's bid for your player does too
+(`OpenOffer`, `Engine/CareerGame.Market.cs:472`); a bid still open when the window shuts lapses
+(`ExpireOffers`, `:526-532`). The shortlist has no window check in the engine
+(`setShortlisted`) or the UI; if adding to it failed outside a window, that is a different fault to
+find. The user's rule (2026-12-16): **a manager can negotiate, agree, shortlist and scout all year;
+only the move itself waits for a window.**
+
+**How real football does it.** Registration happens only in a registration period (FIFA RSTP art.
+6), and a loan is a registration too, so a loan **moves** only in a window, like a transfer. Deals are
+agreed before a window opens all the time ("he joins on 1 July"). The exceptions that associations
+allow — a player out of contract can be registered at any time in many countries, and an emergency
+loan of a goalkeeper when a club has none fit — are open questions below.
+
+**Design.**
+
+- **Talks any day.** `Offer`, `Borrow`, `SendOut`, the answer to a club's bid for your man, and the
+  loan requests clubs make of you work out of a window exactly as in one. Haggling, cool-offs and
+  the player's answer are unchanged.
+- **An agreed deal waits.** Agreed out of a window, the deal is written as **agreed** with
+  everything settled — fee, wage, years, release clause, wage share, option — and the day it moves:
+  the next window's opening (1 June / 1 January; the borrower's season for a loan to a
+  calendar-year country). Until then the player stays where he is and plays for his club.
+- **Free agents join at once, any day of the year** (decided 2026-12-17). A man without a club is
+  not a transfer: signing him is a `Move` the day he agrees, in or out of a window. That goes for
+  you and for the AI clubs: a club whose plan (item 2) has a short line out of a window may fill it
+  from the free agents, which is also how a club replaces a man injured or gone in the autumn.
+- **On the opening day** every agreed deal is made with the code that makes it today (`Move`,
+  `Lend`), before the clubs' first trading.
+- **Money.** The fee is held from the buyer's transfer budget the day it is agreed (so it cannot be
+  spent twice) and paid on the move; the wage bill changes on the move.
+- **What can undo it**, from the situation, not a roll: the player retires or is released; for a
+  loan, his club's plan needs him again (a club does not recall a deal it agreed — it stands); the
+  buyer can no longer pay (budget gone below the held fee is impossible by the hold; a club gone
+  bust out of money trouble, item 5, is the open case). An undone deal is in the collapse log
+  (item 6).
+- **The AI does the same** (decided 2026-12-17). Clubs of the world agree their plan's deals (item 2) in the weeks before
+  a window — the AI's plan is drawn up from **1 May** and **1 December**, so a club that knows what it
+  needs gets its man agreed early, and bids for your players can arrive then too. This also spreads
+  the market's work out of the window's first days.
+- **Deadline.** A deal agreed on deadline day moves that day, as now; one agreed the day after
+  waits for the next window.
+
+Emergency goalkeeper loans out of a window are **left out for now** (decided 2026-12-17).
+
+**Change.**
+
+- Table `transfer_agreed (player_id, from_club_id, to_club_id, kind, fee, wage, years, status,
+  release_clause, wage_share, option_fee, obligation, agreed_on, moves_on)`; `Data/SchemaSql.cs`,
+  migration in `Data/WorldDb.cs`.
+- `Engine/CareerGame.Club.cs` `Offer`, `Engine/CareerGame.Loans.cs` `Borrow`/`SendOut`,
+  `Engine/CareerGame.Market.cs` `OpenOffer`/`ExpireOffers`: the window check moves from the talk to
+  the move — out of a window the last step writes `transfer_agreed` instead of calling `Move`/`Lend`;
+  a bid lapses by its days, not by the window shutting.
+- `Engine/CareerGame.cs`: on the first day of a window, `CompleteAgreed(d)` before `RenewalTalks`.
+- `Engine/CareerGame.Finances.cs`: the held fee (a `transfer_held` column on `career_club`, or the
+  sum of agreed fees read when the budget is shown).
+- Views: an agreed player shows "joins {club} on 1 June" on his card and the squad screen, and the
+  Transfers **Offers** and **Loans** lists show agreed deals with their date — lines in existing
+  lists, no new screen. **Mockup first**: the player card and one list with an agreed deal.
+- `Recall` stays a window action (a recall clause is used in a window); out of one it can be
+  agreed for the next window's opening.
+- [transfer-centre.md](transfer-centre.md): an agreed deal is a deal of the window it moves in.
+- [loans.md](loans.md), [negotiation.md](negotiation.md), [selling.md](selling.md): the window rule.
+
+**Measure.** Tests: an offer agreed in March moves on 1 June, the fee held in March and paid in
+June, the player playing for his old club in between; a loan agreed in October moves on 1 January.
+On the real world file: share of each window's deals agreed before it opened (real summers: a large
+share of big deals are announced before 1 June / 1 July); the market's first trading days no longer
+the heaviest.
+
+**Cost.** One small table; the opening day makes every agreed deal at once (hundreds to a few
+thousand moves, the size of one of today's Mondays). AI planning from 1 May / 1 December adds
+trading days out of the window — the same per-day cost as item 2's days.
+
+**Notes.**
+- Loans follow the real rule: agreed any time, moved in a window.
+- Pre-contracts with a man in his last six months are the **plan-transfer-deals** session's
+  (Bosman); this item only moves agreed deals to the window.
 
 ---
 
@@ -583,28 +775,38 @@ windows (e.g. a Premier League giant ~5–8 senior arrivals and many loans out; 
 
 1. **Option to buy (item 1)** — small, first: lender names the price, the UI sends it, the borrower
    decides at the end, AI too. Mockup of the loan step and the end-of-loan item first.
-2. **Market report (item 0)** — baseline numbers on the real world file before anything else moves.
-3. **Loan history (item 7)** — tiny, and items 1, 3, 8 need it.
-4. **Signing protection (item 4)** — small; changes the baseline, so before item 5's measuring.
-5. **Window plan and weekday trading (item 2)**, with **departures (item 9)** and **the age check
+2. **Deals agreed outside the window (item 13)** — your own talks first (offers, loans, answering
+   bids), with a mockup of the agreed deal on the card and in the lists; the AI agreeing early comes
+   with item 2.
+3. **Market report (item 0)** — baseline numbers on the real world file before anything else moves.
+4. **Loan history (item 7)** — tiny, and items 1, 3, 8 need it.
+5. **Signing protection (item 4)** — small: the same rule applied to loans and your own deals.
+6. **Window plan and weekday trading (item 2)**, with **departures (item 9)** and **the age check
    (item 10)** as its first reasons. Re-measure: moves, home share, squad sizes, time.
-6. **AI loans (item 3)** — the out side of the plan; re-measure squad sizes and home share.
-7. **Forced sales (item 5)** — with the plan-club-money session.
-8. **Collapse log and overspend flag (item 6)** — UI after a mockup.
-9. **Transfer history (item 8)** — UI after a mockup; with the plan-player-past session.
-10. **Wing-backs (item 11)**.
-11. **Big and small clubs (item 12)** — last, because it tunes constants items 2, 3 and 5 introduce;
+7. **AI loans (item 3)** — the out side of the plan; re-measure squad sizes and home share.
+8. **Forced sales (item 5)** — with the plan-club-money session.
+9. **Collapse log and overspend flag (item 6)** — UI after a mockup.
+10. **Transfer history (item 8)** — UI after a mockup; with the plan-player-past session.
+11. **Wing-backs (item 11)**.
+12. **Big and small clubs (item 12)** — last, because it tunes constants items 2, 3 and 5 introduce;
     final measurement of everything, home share included.
 
 After each step the report (item 0) is run on the real world file and the figures go into the doc
 the step changed; a step that moves the home share outside 60–70% is not done.
 
-## Decisions waiting on the user
+## Decisions
 
-- Item 2: does the 4–5 count loans and free signings; one or two trading days a week per country;
-  the January target.
-- Item 4: protected through the next window, or a fixed span.
-- Item 5: fire sales below worth; administration (not planned).
-- Item 11: wing-back fit from ratings and style, or by slot only.
-- Item 12: reference figures for big vs small clubs.
-- Item 1: option price fixed or haggled; what happens when the player refuses at option time.
+All taken (2026-12-16/17):
+
+- Item 1: option fee negotiated with the loan; terms agreed when it is taken up; a refusal sends him
+  back. An obligation's terms are agreed with the loan.
+- Item 2: no rolls; no limit on signings — needs decide; the 4–5 counts transfers, loans in and free
+  signings; pace by the days left; January quieter by its size; weekday trading.
+- Item 4: as in real life — no second move in the same window, free to move in the next.
+- Item 5: how far under his worth a club sells depends on how deep its debt is.
+- Item 11: wing-backs judged by everything — ratings, style, abilities.
+- Item 12: no reference figures; behaviour follows the budget.
+- Item 13: talks and agreement all year, the move only in a window; free agents join any day;
+  the AI agrees deals before a window too; emergency goalkeeper loans left out for now.
+- Home share: 60–70% from home is a guide, not a rule per club — but no club signs a squad from
+  abroad.

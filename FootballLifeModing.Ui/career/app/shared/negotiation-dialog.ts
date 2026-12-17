@@ -478,9 +478,11 @@ export class NegotiationDialog {
     }
     // what he asked for is not the last word any more: he names a figure, and it comes down a
     // little each time you go back to him — until he has had enough (docs/negotiation.md)
-    this.say({ who: this.p.name, text: r.message, tone: r.answer === 'broken' ? 'bad' : 'him' });
+    // 'declined': he will not sign, or wants to wait, whatever the money (Sim/Renewal.cs)
+    const over = r.answer === 'broken' || r.answer === 'declined';
+    this.say({ who: this.p.name, text: r.message, tone: over ? 'bad' : 'him' });
     if (r.terms) this.wage = r.terms.wage;
-    if (r.answer === 'broken') this.done.set(true);
+    if (over) this.done.set(true);
   }
 
   private async loan() {

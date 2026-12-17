@@ -97,8 +97,17 @@ went from about 33 a season to 13–23 — mostly good squad players at big club
 (Ben White, Joe Gomez, Gallagher), and a few who wanted a bigger club (Alphonso Davies at Newcastle).
 A refuser simply runs his deal down for now; part 3 is what lets his club sell him first.
 
-Not yet: your own players' answers do not use these reasons (they are negotiated on their cards as
-before), the world's players are judged on their role's share of minutes rather than the minutes
+**Your own players answer the same way** (`CareerGame.YourRenewal`, 2026-12-17). Before a word about
+money, an offer from their card goes through `Renewal.Answer` with the same inputs: the minutes he
+has actually had over the last year (`PlayedShare`) against what his level here expects, how far he
+is above your eleven, other clubs that would have him, his age, and the last-window rule. A wage
+below what he asks is left to the haggle that follows; more than he asks still helps. He signs (the
+wage talk goes on), **waits** (ask again from the next window's first day), or **refuses** (not again
+for this deal; he leaves when it ends unless you sell him). A man whose request to leave you turned
+down refuses, as at any other club. The answer is kept in `career_renewal` like everybody else's.
+Before this, a player of yours signed whatever his situation if the wage was right.
+
+Not yet: the world's players are judged on their role's share of minutes rather than the minutes
 they actually played, and nobody at another club has a mood that carries over between talks.
 
 ### 3. A transfer list for every club (built)
