@@ -269,6 +269,17 @@ public sealed partial class CareerGame
                     ratingSum = p.Rating, rated = 1 })), tx);
         _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
             matches.SelectMany(m => m.Result.Events.Select(e => new { fixtureId = m.FixtureId, e.Minute, e.Kind, club = e.Home ? m.Home : m.Away, e.PlayerId, e.OtherId })), tx);
+        // who a fully kept club went without, hurt or banned, so that missing it is not counted as
+        // being left out (PlayedShare); a friendly counts for nothing, so its absences are not kept
+        _conn.Execute("DELETE FROM career_absence WHERE fixture_id IN @ids", new { ids }, tx);
+        _conn.Execute("INSERT OR IGNORE INTO career_absence (fixture_id, player_id) VALUES (@fixtureId, @id)",
+            matches.Where(m => !friendlies.Contains(m.FixtureId)).SelectMany(m =>
+            {
+                var on = m.Result.Players.Select(p => p.PlayerId).ToHashSet();
+                return new[] { m.Home, m.Away }.Where(FullyRecorded)
+                    .SelectMany(club => (squads.GetValueOrDefault(club) ?? []).Where(p => !p.Available && !on.Contains(p.Id)))
+                    .Select(p => new { fixtureId = m.FixtureId, id = p.Id });
+            }), tx);
 
         // a ban is served by missing a match of the club's; the new ones start after this one
         // (the few banned players are looked up and matched here: a statement over thousands of ids is slow)

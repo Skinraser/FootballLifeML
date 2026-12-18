@@ -99,7 +99,9 @@ A refuser simply runs his deal down for now; part 3 is what lets his club sell h
 
 **Your own players answer the same way** (`CareerGame.YourRenewal`, 2026-12-17). Before a word about
 money, an offer from their card goes through `Renewal.Answer` with the same inputs: the minutes he
-has actually had over the last year (`PlayedShare`) against what his level here expects, how far he
+has actually had (`PlayedShare`: his share of the club's last 15 matches he could have played in,
+only since he joined, leaving out matches he missed hurt or banned, kept in `career_absence`)
+against what his level here expects, how far he
 is above your eleven, other clubs that would have him, his age, and the last-window rule. A wage
 below what he asks is left to the haggle that follows; more than he asks still helps. He signs (the
 wage talk goes on), **waits** (ask again from the next window's first day), or **refuses** (not again

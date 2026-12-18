@@ -284,6 +284,12 @@ static class SchemaSql
             WITHOUT ROWID
             """;
         yield return "CREATE INDEX IF NOT EXISTS player_match_player ON player_match (player_id)";
+        // who a fully kept club was without in a match, hurt or banned: a man who could not play
+        // was not left out, and his share of the minutes is read without those matches (PlayedShare)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_absence (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                       player_id INTEGER NOT NULL, PRIMARY KEY (player_id, fixture_id))
+            """;
         // schema 62: every player's season, club by club, added to as each match of the world is
         // kept. player_match keeps a row for everybody only in your own league — elsewhere only for
         // a goal, an assist, a card or an injury, which is most of what it costs — so a club of any

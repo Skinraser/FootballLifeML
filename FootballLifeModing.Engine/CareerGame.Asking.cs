@@ -63,6 +63,9 @@ public sealed partial class CareerGame
     /// <summary>Within how long his minutes are counted, and how many of his club's matches make them worth reading.</summary>
     const int PlayedOver = 365, PlayedLeast = 5;
 
+    /// <summary>How many of his club's latest matches he could have played in are read: about three months of a season.</summary>
+    const int PlayedRecent = 15;
+
     /// <summary>How long on a reserve's deal before he counts as stuck there.</summary>
     const int StuckAfter = 365;
 
@@ -70,10 +73,18 @@ public sealed partial class CareerGame
     const double Stuck = 0.3;
 
     /// <summary>
-    /// How much a man has been playing, 0–1: his share of his club's minutes over the last year,
-    /// where the club's matches are written down in full (FullyRecorded); anywhere else the place
-    /// his contract gives him — and a reserve who has been one for over a year as hardly playing.
-    /// A free agent counts as playing: what he is short of is a club, and that is Unsigned.
+    /// How much a man has been playing, 0–1: his share of the minutes of his club's last
+    /// <see cref="PlayedRecent"/> matches he could have played in, where the club's matches are
+    /// written down in full (FullyRecorded); anywhere else the place his contract gives him — and a
+    /// reserve who has been one for over a year as hardly playing. A free agent counts as playing:
+    /// what he is short of is a club, and that is Unsigned.
+    /// <para>
+    /// Only matches since he joined the club count, and none he missed hurt or banned
+    /// (career_absence): it used to be every match of the club's last year, so a man signed in
+    /// January, or back from three months out, read as a squad player who never got a game. And it
+    /// is his recent run, not the year: a man left out in the autumn who has played every week since
+    /// is a man who plays.
+    /// </para>
     /// </summary>
     internal double PlayedShare(long playerId, DateOnly d)
     {
@@ -92,19 +103,25 @@ public sealed partial class CareerGame
         var club = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @playerId", new { playerId }) ?? k.ClubId;
         if (FullyRecorded(club))
         {
-            var range = new { from = Iso(d.AddDays(-PlayedOver)), to = Iso(d), club, playerId };
-            var matches = _conn.ExecuteScalar<long>($"""
-                SELECT count(*) FROM fixture f WHERE home_goals IS NOT NULL AND date > @from AND date <= @to
-                  AND (home_club_id = @club OR away_club_id = @club) AND {NotFriendly("f")}
-                """, range);
-            if (matches >= PlayedLeast)
-            {
-                var minutes = _conn.ExecuteScalar<long?>($"""
-                    SELECT sum(m.minute_off - m.minute_on) FROM player_match m JOIN fixture f ON f.id = m.fixture_id
-                    WHERE m.player_id = @playerId AND m.club_id = @club AND f.date > @from AND f.date <= @to AND {NotFriendly("f")}
-                    """, range) ?? 0;
-                return Math.Clamp(minutes / (matches * 90.0), 0, 1);
-            }
+            // from the day he came, if that was within the year: a transfer, or the start of a loan
+            var joined = _conn.ExecuteScalar<string?>("""
+                SELECT max(day) FROM (SELECT date AS day FROM transfer WHERE player_id = @playerId AND to_club_id = @club AND date <= @to
+                                      UNION ALL SELECT started FROM loan WHERE player_id = @playerId AND club_id = @club)
+                """, new { playerId, club, to = Iso(d) });
+            var from = Iso(d.AddDays(-PlayedOver));
+            if (joined != null && string.CompareOrdinal(joined, from) > 0) from = joined;
+            var (matches, minutes) = _conn.QuerySingle<(long, long)>($"""
+                WITH recent AS (
+                    SELECT f.id FROM fixture f
+                    WHERE f.home_goals IS NOT NULL AND f.date > @from AND f.date <= @to
+                      AND (f.home_club_id = @club OR f.away_club_id = @club) AND {NotFriendly("f")}
+                      AND f.id NOT IN (SELECT fixture_id FROM career_absence WHERE player_id = @playerId)
+                    ORDER BY f.date DESC LIMIT @recent)
+                SELECT (SELECT count(*) FROM recent),
+                       (SELECT coalesce(sum(m.minute_off - m.minute_on), 0) FROM player_match m
+                        WHERE m.player_id = @playerId AND m.club_id = @club AND m.fixture_id IN (SELECT id FROM recent))
+                """, new { from, to = Iso(d), club, playerId, recent = PlayedRecent });
+            if (matches >= PlayedLeast) return Math.Clamp(minutes / (matches * 90.0), 0, 1);
         }
         if (k.Status == SquadStatus.Backup && DateOnly.TryParse(k.Starts, out var since) && d.DayNumber - since.DayNumber > StuckAfter)
             return Stuck;
