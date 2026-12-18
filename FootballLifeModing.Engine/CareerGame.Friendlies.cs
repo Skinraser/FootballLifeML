@@ -504,15 +504,18 @@ public sealed partial class CareerGame
             SELECT id, date, club_id, home FROM career_friendly_offer WHERE season = @season AND club_id_for = @club AND picked = 1 AND club_id <> 0
             ORDER BY date
             """, new { season, club }).ToList();
+        var c = Require();
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var p in picks)
             {
                 var (home, away) = p.Home != 0 ? (club, p.Other) : (p.Other, club);
+                // the fixture is in the season its day falls in: a friendly on 28 June is still the
+                // old season's, which is the one the calendar looks for your matches in until 1 July
                 var fixture = _conn.ExecuteScalar<long>("""
                     INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup)
                     VALUES (@season, NULL, 0, @date, @home, @away, @friendly) RETURNING id
-                    """, new { season, date = p.Date, home, away, friendly = Friendly }, tx);
+                    """, new { season = FriendlySeason(c, (int)season, p.Date), date = p.Date, home, away, friendly = Friendly }, tx);
                 _conn.Execute("UPDATE career_friendly_offer SET fixture_id = @fixture WHERE id = @id", new { fixture, id = p.Id }, tx);
             }
             _conn.Execute("UPDATE career_friendlies SET answered = @today WHERE club_id = @club AND season = @season",
@@ -524,6 +527,43 @@ public sealed partial class CareerGame
         Send(today, "fixtures", byAssistant ? "The assistant arranged the friendlies" : "Friendlies arranged",
             byAssistant ? $"Nobody answered the clubs, so the assistant took his own pick. {line}" : line, linkKind: "fixtures", read: true);
         return line;
+    }
+
+    /// <summary>The season of yours a friendly's day falls in: the one before when it is played before the new one opens.</summary>
+    int FriendlySeason(Row c, int season, string date) =>
+        DateOnly.ParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture) < YourSeasonOpens(c, season) ? season - 1 : season;
+
+    /// <summary>
+    /// Friendlies arranged before they took the season of their own day: one before 1 July carried
+    /// the next season, which the calendar does not look in until 1 July, so it went by unplayed
+    /// and was found only once its day had gone. One still to come is put in its day's season; one
+    /// whose day has already gone is called off, as it can no longer be played on its day.
+    /// </summary>
+    void MendFriendlies(Row c)
+    {
+        if (MyClub(c) is not { } club) return;
+        var today = Iso(c.Date);
+        var rows = _conn.Rows<(long Id, long Season, string Date, long Home, long Away)>("""
+            SELECT id, season, date, home_club_id, away_club_id FROM fixture
+            WHERE cup = @friendly AND international_id IS NULL AND home_goals IS NULL
+              AND (home_club_id = @club OR away_club_id = @club)
+            """, new { friendly = Friendly, club }).ToList();
+        foreach (var f in rows)
+        {
+            if (string.CompareOrdinal(f.Date, today) < 0)
+            {
+                _conn.Execute("UPDATE career_friendly_offer SET fixture_id = NULL WHERE fixture_id = @id", new { id = f.Id });
+                _conn.Execute("DELETE FROM fixture WHERE id = @id", new { id = f.Id });
+                var other = ClubName(f.Home == club ? f.Away : f.Home);
+                var day = FriendlyDay(DateOnly.ParseExact(f.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture));
+                Send(c.Date, "fixtures", $"Friendly against {other} called off",
+                    $"The friendly on {day} went by without being played, so it is off. The rest stand.", linkKind: "fixtures");
+                continue;
+            }
+            var season = FriendlySeason(c, (int)f.Season, f.Date);
+            if (season != f.Season)
+                _conn.Execute("UPDATE fixture SET season = @season WHERE id = @id", new { season, id = f.Id });
+        }
     }
 
     /// <summary>The money a friendly of yours was agreed for, or null for a fixture that is not one.</summary>

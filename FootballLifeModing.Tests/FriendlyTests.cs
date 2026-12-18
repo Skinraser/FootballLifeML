@@ -116,4 +116,37 @@ public class FriendlyTests
             Assert.All(game.Table(), r => Assert.Equal(0, r.Played));
         }
     }
+
+    [Fact]
+    public void A_friendly_written_in_the_next_season_s_name_still_stops_the_calendar_on_its_day()
+    {
+        // a friendly on 28 June used to carry the season after, which the calendar does not look
+        // in until 1 July: it went by, and was found on 1 July with its day gone and no way to play it
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db) { PreSeasonOn = false };
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            var today = DateOnly.Parse(game.Info().Date!, CultureInfo.InvariantCulture);
+            string Day(int n) => today.AddDays(n).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            long Friendly(string date, long other) => db.Connection.ExecuteScalar<long>("""
+                INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup)
+                VALUES (2027, NULL, 0, @date, @home, @other, 'friendly') RETURNING id
+                """, new { date, home = clubs[3], other });
+            var missed = Friendly(Day(-1), clubs[4]);
+            var ahead = Friendly(Day(3), clubs[5]);
+
+            var r = game.ContinueStep();
+            for (var i = 0; i < 10 && r.Stopped != "match"; i++) r = game.ContinueStep();
+
+            // the one whose day had gone is called off rather than left in the way
+            Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM fixture WHERE id = @missed", new { missed }));
+            Assert.Contains(game.Inbox(), m => m.Subject.Contains("called off"));
+            // and the calendar stops on the other's own day, where it can be played
+            Assert.Equal("match", r.Stopped);
+            Assert.Equal(ahead, r.Fixture);
+            Assert.Equal(Day(3), game.Info().Date);
+        }
+    }
 }

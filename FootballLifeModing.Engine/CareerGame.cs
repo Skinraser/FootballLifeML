@@ -505,6 +505,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         EnsureNationalTeamsOnce();
         EnsureCompetitionSeasonsOnce(c.SeasonYear);
         RepairOverrunningStagesOnce();
+        // a friendly arranged in the next season's name before 1 July is put in its own day's (CareerGame.Friendlies)
+        MendFriendlies(c);
         // a match of yours that is due and not played — today's, or a cup tie drawn while the
         // career went by — is the next thing to happen, whatever else is in the calendar
         if (MatchWaiting(0, []) is { } waiting) return waiting;
