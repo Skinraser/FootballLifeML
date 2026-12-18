@@ -28,6 +28,8 @@ public sealed partial class CareerGame
     {
         _levels = null;
         _levelAverages = null;
+        _recoveryMonth = null;
+        _prestige = null;
     }
 
     /// <summary>
@@ -53,7 +55,7 @@ public sealed partial class CareerGame
 
     /// <summary>A club's level of a facility; a club with none kept yet is where its place in the world puts it.</summary>
     internal int LevelOf(long club, string kind) =>
-        Levels().TryGetValue((club, kind), out var level) ? level : Sim.Facilities.StartLevel(kind, AcademyOf(club), false, 0);
+        Levels().TryGetValue((club, kind), out var level) ? level : StartOf(club, kind, false, 0);
 
     /// <summary>The world's average level of a facility, which is what every level is measured against.</summary>
     internal double LevelAverage(string kind)
@@ -99,10 +101,10 @@ public sealed partial class CareerGame
         foreach (var (club, balance) in clubs)
         {
             var standing = AcademyOf(club);
-            var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : 0;
+            var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : YouthAbove(club);
             foreach (var kind in Sim.Facilities.Kinds)
             {
-                var level = Sim.Facilities.StartLevel(kind, standing, balance < 0, above);
+                var level = StartOf(club, kind, balance < 0, above);
                 // the rating a save kept before levels: five points above its standing a level
                 if (old.TryGetValue((club, kind), out var rating))
                     level = Math.Clamp(level + (int)Math.Round((rating - standing) / 5), Sim.Facilities.Lowest, Sim.Facilities.Highest);
@@ -112,6 +114,84 @@ public sealed partial class CareerGame
         using var tx = _conn.BeginTransaction();
         _conn.Execute("INSERT OR IGNORE INTO club_facility (club_id, kind, level, base) VALUES (@club, @kind, @level, @level)", rows, tx);
         tx.Commit();
+    }
+
+    /// <summary>A club's start level of one kind, from its prestige and money (Sim.Facilities.StartLevel).</summary>
+    int StartOf(long club, string kind, bool inDebt, int academyAbove)
+    {
+        var (prestige, money, _) = ClubPrestige().GetValueOrDefault(club, (70.0, 0.0, 0.0));
+        return Sim.Facilities.StartLevel(kind, prestige, inDebt, academyAbove, money);
+    }
+
+    /// <summary>A club's young men against its league's, in academy points, where its academy has no rating yet.</summary>
+    int YouthAbove(long club) => (int)Math.Round(ClubPrestige().GetValueOrDefault(club).Youth);
+
+    Dictionary<long, (double Prestige, double Money, double Youth)>? _prestige;
+
+    /// <summary>
+    /// Every club's prestige, for what it has been able to build, and its money against its league's
+    /// typical club. Prestige is its country's top flight on Opta's world scale (Sim/LeaguePrestige.cs)
+    /// plus how far the club's eleven stands above or below that top flight's average, on the same
+    /// scale: so a country's divisions keep their gaps and a club keeps its place in its league, while
+    /// the order between countries is the world's, not their squads'. A country Opta doesn't rate is
+    /// placed by its top flight's strength on the line the rated ones draw. Money is the log of the
+    /// club's income (television, sponsors, a season's gates) over its league's median. Youth is how far
+    /// the club's under-21s stand above its league's, in academy points (two a level point), for the
+    /// youth facilities of a club whose academy has no rating yet: a club whose young men are good has
+    /// built for them.
+    /// </summary>
+    internal Dictionary<long, (double Prestige, double Money, double Youth)> ClubPrestige()
+    {
+        if (_prestige != null) return _prestige;
+        var standings = ClubStandings();
+        var top = TopFlights(LeagueTiers());
+        var clubs = _conn.Rows<(long Club, long? Competition, long Nation, long Game, long Income)>("""
+            SELECT c.id, c.competition_id, c.nation_id, n.game_id,
+                   coalesce(cc.tv_income, 0) + coalesce(cc.commercial_income, 0) + coalesce(cc.gate_match, 0) * 19
+            FROM club c JOIN nation n ON n.id = c.nation_id LEFT JOIN career_club cc ON cc.club_id = c.id WHERE c.kind = 0
+            """).ToList();
+        double Standing(long club) => standings.TryGetValue(club, out var s) ? s : OrdinaryAcademy;
+        var topMean = clubs.Where(c => c.Competition is { } k && top.Contains(k)).GroupBy(c => c.Nation)
+            .ToDictionary(g => g.Key, g => g.Average(c => Standing(c.Club)));
+        // the line the rated countries draw: Opta's number against their top flight's average standing
+        var points = clubs.Select(c => (c.Nation, c.Game)).Distinct()
+            .Where(x => topMean.ContainsKey(x.Nation) && Sim.LeaguePrestige.TopFlight.ContainsKey(x.Game))
+            .Select(x => (X: topMean[x.Nation], Y: Sim.LeaguePrestige.TopFlight[x.Game])).ToList();
+        double slope = 0.55, intercept = 45;
+        if (points.Count >= 5)
+        {
+            var mx = points.Average(p => p.X);
+            var my = points.Average(p => p.Y);
+            var sxx = points.Sum(p => (p.X - mx) * (p.X - mx));
+            if (sxx > 0)
+            {
+                slope = points.Sum(p => (p.X - mx) * (p.Y - my)) / sxx;
+                intercept = my - slope * mx;
+            }
+        }
+        var leagueIncome = clubs.Where(c => c.Competition != null && c.Income > 0).GroupBy(c => c.Competition!.Value)
+            .ToDictionary(g => g.Key, g => { var v = g.Select(c => (double)c.Income).OrderBy(x => x).ToList(); return v[v.Count / 2]; });
+        var today = _conn.ExecuteScalar<string?>("SELECT game_date FROM career WHERE id = 1") ?? "2026-07-01";
+        var young = _conn.Rows<(long Club, double Level)>("""
+            SELECT club_id, avg(level) FROM player WHERE club_id IS NOT NULL AND birth_date > date(@today, '-21 years') GROUP BY club_id
+            """, new { today }).ToDictionary(x => x.Club, x => x.Level);
+        var leagueYoung = clubs.Where(c => c.Competition != null && young.ContainsKey(c.Club)).GroupBy(c => c.Competition!.Value)
+            .ToDictionary(g => g.Key, g => g.Average(c => young[c.Club]));
+        var result = new Dictionary<long, (double, double, double)>();
+        foreach (var c in clubs)
+        {
+            var standing = Standing(c.Club);
+            var mean = topMean.TryGetValue(c.Nation, out var m) ? m : standing;
+            var rating = Sim.LeaguePrestige.TopFlight.TryGetValue(c.Game, out var r) ? r : intercept + slope * mean;
+            var money = c.Competition is { } k && leagueIncome.TryGetValue(k, out var median) && c.Income > 0
+                ? Math.Log(c.Income / median) : 0;
+            var youth = c.Competition is { } y && leagueYoung.TryGetValue(y, out var typical) && young.TryGetValue(c.Club, out var own)
+                ? 2 * (own - typical) : 0;
+            // a country's divisions and a league's clubs at three quarters of the gap their elevens would say:
+            // buildings outlast squads, so a pyramid's levels are flatter than its football
+            result[c.Club] = (rating + Sim.Facilities.WithinCountry * slope * (standing - mean), money, youth);
+        }
+        return _prestige = result;
     }
 
     internal sealed record FacilityRow(long ClubId, string Kind, long Level, long Base, long Worn, long? BuildingTo, string? Starts,
@@ -182,12 +262,12 @@ public sealed partial class CareerGame
                 var two = books[club].Take(2).ToList();
                 var healthy = two.Count == 2 && two.All(b => b.In > b.Out) && balance > wages;
                 var standing = AcademyOf(club);
-                var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : 0;
-                int Carry(string kind) => Sim.Facilities.StartLevel(kind, standing, false, above);
+                var above = academies.TryGetValue(club, out var a) ? (int)Math.Round(a - standing) : YouthAbove(club);
+                int Carry(string kind) => StartOf(club, kind, false, above);
                 var going = 0L;
                 bool Build(string kind, int over)
                 {
-                    if (levels[kind] >= Math.Min(Sim.Facilities.Highest, Carry(kind) + over)) return false;
+                    if (levels[kind] >= Math.Min(Sim.Facilities.HighestWorld, Carry(kind) + over)) return false;
                     if (going == 0) going = GoingRate(club);
                     paid += Sim.Facilities.Cost(levels[kind] + 1, going);
                     levels[kind]++;

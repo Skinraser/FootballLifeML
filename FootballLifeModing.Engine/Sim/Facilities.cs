@@ -35,19 +35,39 @@ public static class Facilities
 
     // ---- where a club starts ----
 
+    /// <summary>The highest level any club starts a career with: 9 and 10 are only ever built.</summary>
+    public const int HighestStart = 8;
+
+    /// <summary>The highest level the world's clubs build to on their own; only your club goes to 10.</summary>
+    public const int HighestWorld = 9;
+
+    /// <summary>How much of the gap between their elevens a country's divisions, and a league's clubs, keep in prestige.</summary>
+    public const double WithinCountry = 0.75;
+
+    /// <summary>The prestige that starts at level 1, and the span up to the highest start.</summary>
+    const double FloorPrestige = 55, PrestigeSpan = 41;
+
     /// <summary>
-    /// A club's level when the career begins, read from its standing (0-100, the strength of its
-    /// eleven, CareerGame.ClubStandings): the world's middle club (about 54) at 4, a mid-table
-    /// Bundesliga club (about 82) at 7, the best at 9, a part-time club at 1. A club in debt keeps its
-    /// training ground and medical centre a level lower; its youth facilities follow its academy, a
-    /// level for every eight points it stands above or below the club.
+    /// A club's level when the career begins, from its prestige: how highly its country's top flight
+    /// stands in the world (Sim/LeaguePrestige.cs) and how far the club stands above or below that
+    /// league's level, division by division (CareerGame.ClubPrestige). A prestige of 55 or less (San
+    /// Marino, the lowest divisions) starts at 1; a big Premier League club (about 96) at 8, the most
+    /// anyone starts with. The three differ by what each depends on:
+    /// - the training ground on prestige alone, a level lower for a club in debt;
+    /// - the medical centre also on money: up to a level higher for a club far richer than its
+    ///   league's typical club, a level lower for one far poorer, and a level lower in debt;
+    /// - the youth facilities on the academy: a level for every eight points it stands above or below the club.
     /// </summary>
-    public static int StartLevel(string kind, int standing, bool inDebt, int academyAboveStanding)
+    public static int StartLevel(string kind, double prestige, bool inDebt, int academyAboveStanding, double moneyAboveLeague)
     {
-        var level = 1 + 8 * Math.Pow(Math.Clamp((standing - 25) / 72.0, 0, 1), 1.25);
+        var level = 1 + (HighestStart - 1) * Math.Clamp((prestige - FloorPrestige) / PrestigeSpan, 0, 1);
         if (kind == Youth) level += academyAboveStanding / 8.0;
-        else if (inDebt) level -= 1;
-        return Math.Clamp((int)Math.Round(level), Lowest, Highest - 1);
+        else
+        {
+            if (inDebt) level -= 1;
+            if (kind == Medical) level += Math.Clamp(moneyAboveLeague * 1.2, -1, 1);
+        }
+        return Math.Clamp((int)Math.Round(level), Lowest, HighestStart);
     }
 
     // ---- building ----
@@ -82,7 +102,7 @@ public static class Facilities
     public static double StaffShare(int level) => 0.7 + 0.3 * (Math.Clamp(level, Lowest, Highest) - 1) / 9.0;
 
     /// <summary>
-    /// Learning (a skill, a position, a formation, settling in): 30% slower at level 1 to 40% faster at 10.
+    /// Learning (a skill, a position, a formation): 30% slower at level 1 to 40% faster at 10.
     /// It only speeds learning up or slows it down; how long it takes comes from the player.
     /// </summary>
     public static double Learning(int level, double avg) => 1 + Scale(level, avg, -0.30, 0.40);

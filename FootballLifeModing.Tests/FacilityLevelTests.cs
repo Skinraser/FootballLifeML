@@ -36,16 +36,21 @@ public class FacilityLevelTests
     }
 
     [Fact]
-    public void Clubs_start_where_their_standing_puts_them()
+    public void Clubs_start_where_their_prestige_puts_them()
     {
-        // the world's middle club, a mid-table Bundesliga club, the best, a part-time club
-        Assert.Equal(4, Facilities.StartLevel(Facilities.Training, 54, false, 0));
-        Assert.Equal(7, Facilities.StartLevel(Facilities.Training, 82, false, 0));
-        Assert.Equal(9, Facilities.StartLevel(Facilities.Training, 100, false, 0));
-        Assert.Equal(1, Facilities.StartLevel(Facilities.Training, 20, false, 0));
+        // a big Premier League club, a mid-table Bundesliga club, Moldova's top flight, San Marino
+        Assert.Equal(8, Facilities.StartLevel(Facilities.Training, 97, false, 0, 0));
+        Assert.Equal(8, Facilities.StartLevel(Facilities.Training, 120, false, 0, 0));
+        Assert.Equal(6, Facilities.StartLevel(Facilities.Training, 85, false, 0, 0));
+        Assert.Equal(3, Facilities.StartLevel(Facilities.Training, 67, false, 0, 0));
+        Assert.Equal(1, Facilities.StartLevel(Facilities.Training, 45, false, 0, 0));
         // a club in debt has let its buildings go a little; its academy decides its youth facilities
-        Assert.Equal(3, Facilities.StartLevel(Facilities.Medical, 54, true, 0));
-        Assert.Equal(5, Facilities.StartLevel(Facilities.Youth, 54, true, 8));
+        Assert.Equal(5, Facilities.StartLevel(Facilities.Medical, 85, true, 0, 0));
+        Assert.Equal(7, Facilities.StartLevel(Facilities.Youth, 85, true, 8, 0));
+        // money moves the medical centre, never the training ground
+        Assert.Equal(7, Facilities.StartLevel(Facilities.Medical, 85, false, 0, 1.0));
+        Assert.Equal(5, Facilities.StartLevel(Facilities.Medical, 85, false, 0, -1.0));
+        Assert.Equal(6, Facilities.StartLevel(Facilities.Training, 85, false, 0, 1.0));
     }
 
     [Fact]

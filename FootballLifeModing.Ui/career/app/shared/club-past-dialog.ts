@@ -73,7 +73,7 @@ const TABS = ['Honours', 'Seasons', 'Records', 'Transfers'];
             <table class="data">
               @for (r of p.records; track r.key) {
                 <tr><td class="muted">{{ r.title }}</td><td><b>{{ r.value }}</b>@if (r.holder && r.key !== 'win' && r.key !== 'defeat') { · {{ r.holder }} }</td>
-                  <td class="num muted">{{ r.date ? day(r.date) : '' }}</td></tr>
+                  <td class="num muted">{{ r.date ? (r.date.includes('/') ? r.date : day(r.date)) : '' }}</td></tr>
               }
             </table>
             <p class="quiet">Counted from {{ day(p.since) }}, when the career's world began.</p>

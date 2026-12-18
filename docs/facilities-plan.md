@@ -6,19 +6,31 @@ over a ten-season world run. It replaces the two money-moved ratings built on 20
 ground's stands stay as they are. The mockups (artboards 93–99) are removed from the canvas.
 
 **Built differently from the plan below:**
-- *Start levels* come from the club's standing alone (the strength of its eleven, 0–100): the
-  world's middle club (about 54) at 4, a mid-table Bundesliga club (about 82) at 7, the best at 9,
-  a part-time club at 1. Debt takes a level off training and medical; the academy moves youth a
-  level per eight points it stands above or below the club.
+- *Start levels* come from the club's prestige (decided 2026-12-18, `CareerGame.ClubPrestige`):
+  its country's top flight on Opta's world scale for leagues (`Sim/LeaguePrestige.cs`, from
+  `data/strength/opta-leagues-2026-11-26.json`), plus how far the club's eleven stands above or
+  below that top flight's average, on the same scale at three quarters (buildings outlast squads,
+  so a pyramid's levels are a little flatter than its football). A country's divisions keep their
+  order and a club keeps its place in its league, while the order between countries is the world's, not their
+  squads' (so Morocco and Egypt sit above Mali and Sudan, Belgium above Saudi Arabia). A country
+  Opta doesn't rate is placed by its top flight's strength on the line the rated ones draw.
+  Prestige 55 or less starts at 1, a big Premier League club (about 96) at 8. **No club starts
+  above 8**, and the world's clubs build to 9 at most; only your club can reach 10.
+- *Training and medical differ:* the training ground follows prestige alone; the medical centre
+  also follows money, up to a level higher for a club far richer than its league's median and a
+  level lower for one far poorer. Debt takes a level off both; the academy moves youth a level per
+  eight points it stands above or below the club; until the academy has a rating (the first summer),
+  youth follows how far the club's under-21s stand above its league's.
 - *Learning* is kept in its own table, `player_learning(player_id, skill, skill_done, position,
   position_done)`, not on `player_training`. It is set from two selects on the Development
   page's player panel ("Skill he works on", "New position"), not a "His plan" popup. A month's
   progress is written on the 1st; a finished skill sets the player's `skill_…` column, a
   finished position raises its grade one step.
-- *Not built:* "New signings fit in faster" (the game has no settling yet) and formation
-  familiarity (the team learns formations at the training ground's pace already, via the drill
-  days). Faster recovery between matches applies to your club only; the world's clubs recover
-  as before.
+- *Dropped:* "New signings fit in faster" — the game has no settling-in, so the training ground
+  has no such benefit (decided 2026-12-17). Formation familiarity is the drill days', sped up or
+  slowed by the training ground.
+- *Recovery* between matches works the same for every club: its fitness coach and its medical
+  centre, with the week's work at a normal intensity for the world's clubs.
 - *Investors* build one more level the summer after they buy a club.
 
 Paths are relative to the solution folder. `Engine` = `FootballLifeModing.Engine`,
@@ -47,10 +59,10 @@ Three facilities, each a **level from 1 to 10**, for every club in the world:
 
 The ground is not a level: it is seats, built as now (`career_ground`).
 
-**At career start** each club's levels are read from what it is, not drawn: its standing
-(`ClubStandings`), its league's wealth (average income, as takeovers read it) and its balance.
-The world's median club sits at level 4; a top-five club of Europe's richest leagues at 8–9;
-a part-time club at 1–2. Nothing is random: two clubs alike start alike.
+**At career start** each club's levels are read from what it is, not drawn: its prestige (its
+league's standing in the world and its place in it), its money against its league and its
+balance. A big club of Europe's richest leagues starts at 8, the most anyone starts with; a
+part-time club at 1–2. Nothing is random: two clubs alike start alike.
 
 **Each summer, before the budgets** (`SeasonTurn`, beside `Takeovers`), every club in a
 turning country is read once:
@@ -110,7 +122,6 @@ only makes that **faster or slower** than at a ground of the world's average lev
 | **Players learn new skills** (new) | a player can work on one skill that suits him (below) | new `player_training.skill`, checked each growth step | 30% slower … 40% faster |
 | **Players learn a new position faster** | speeds the staff plan's "New position" (§3.1), whose own time comes from his age, how far the position is (below), the coaches and his minutes there | the §3.1 formula, times the ground's factor | 30% slower … 40% faster |
 | **The team learns a new formation faster** | familiarity with a formation grows faster | formation familiarity, per formation | 30% slower … 40% faster |
-| **New signings fit in faster** | the weeks a new man plays below himself | settling, from the transfer plans | 30% slower … 40% faster |
 
 **How far a position is.** Named on screen in plain words, from the game's 13 positions:
 - **Next door:** the same role on the other side (LB ↔ RB, LMF ↔ RMF, LWF ↔ RWF), or one step
@@ -178,8 +189,7 @@ Club → Facilities is **one page**, no tabs.
 - **◀ ▶ moves between the rings.** Under them, for the one in focus:
   - **what it does now and at the next level**, one row per benefit by its plain name (for the
     training ground: players improve faster, coaches get more out of players, players learn new
-    skills, players learn a new position faster, the team learns a new formation faster, new
-    signings fit in faster), each as "x% faster than an average ground";
+    skills, players learn a new position faster, the team learns a new formation faster), each as "x% faster than an average ground";
   - **the next level:** its ring, cost, time, upkeep and your assistant's read, with A to ask;
   - **the league ranked by it**, top four, your neighbours and the last, yours marked.
 - **The ground in focus:** the three ways to build (seats, cost, opening, upkeep), this season's
@@ -209,8 +219,10 @@ the ground can teach him and how long each takes.
   must stay within 2% of today's (after the fitness retune).
 - Skills: the world's skills per player may rise a little over ten seasons (about +1 a player at
   the top 50 clubs, near none at level-1 clubs), never more than the real game's top players carry.
-- The world's level spread after ten seasons: the median stays at 4 ± 0.5; the top 50 clubs
-  between 7 and 10; nobody below 1.
+- The world's level spread after ten seasons: each country's divisions keep their order and the
+  countries keep Opta's; the top 50 clubs between 7 and 9 (nobody in the world above 9); nobody
+  below 1. The world's median is not a target: most clubs play in lower and small-country
+  divisions, so it sits near 3.
 - A top-level-9 club's under-21s gain about 10% more ability over three seasons than a level-4
   club's with the same coach, minutes and potential.
 - Signings: the home share (60–70%) must not move.
@@ -224,7 +236,7 @@ the ground can teach him and how long each takes.
 3. Learning a skill: the skill difficulty and fit table, the "His plan" row, the world learning
    them, writing the skill back. (After the staff plan's "His plan" popup; the new-position
    factor lands with that popup.)
-4. Formation familiarity and settling speed.
+4. Formation familiarity.
 5. Youth facilities' cap on the academy and the intake size.
 6. Asking the board for a level; the popup.
 7. Facilities in `MoveScore` and in staff hiring.

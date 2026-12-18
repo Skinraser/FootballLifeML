@@ -623,26 +623,55 @@ public sealed partial class CareerGame
             SELECT s.player_id, p.name FROM player_state s JOIN player p ON p.id = s.player_id
             WHERE s.injured_until IS NOT NULL AND s.injured_until <= @d AND p.club_id = @club
             """, new { d = Iso(d), club = MyClub(c) });
-        // a night's rest gives everybody back a share of what he is short of (Sim.FitnessRules.Recover);
-        // your own players what your fitness coach, the week's work and your medical department make
-        // of it (docs/training-and-staff.md), everybody else a club of no particular care's
-        var mine = 1.0;
-        var club = Managing(c) ? AtWork(c) : -1;
+        // a night's rest gives everybody back a share of what he is short of (Sim.FitnessRules.Recover),
+        // as much of it as his club's fitness coach, the week's work and its medical centre make of it
+        // (docs/training-and-staff.md, docs/facilities-plan.md): the same rule at every club
+        ClubRecovery(d);
         if (Managing(c))
         {
             var (_, intensity) = Plan();
-            mine = TrainingRules.Recovery(StaffAt(club), intensity)
-                   * Sim.Facilities.Recovery(LevelOf(club, Sim.Facilities.Medical), LevelAverage(Sim.Facilities.Medical));
+            var club = AtWork(c);
+            _conn.Execute("INSERT OR REPLACE INTO temp.club_recovery (club_id, f) VALUES (@club, @f)",
+                new { club, f = RecoveryAt(club, intensity) });
         }
         var (freshShare, shareLost, leastShare) = Sim.FitnessRules.SqlArgs;
         _conn.Execute($"""
-            UPDATE player_state SET fitness = {Sim.FitnessRules.RecoverSql("CASE WHEN player_id IN (SELECT id FROM player WHERE club_id = @club) THEN @mine ELSE 1 END")};
+            UPDATE player_state SET fitness = {Sim.FitnessRules.RecoverSql(
+                "coalesce((SELECT r.f FROM temp.club_recovery r JOIN player p ON p.club_id = r.club_id WHERE p.id = player_state.player_id), 1)")};
             UPDATE player_state SET injury = NULL, injured_until = NULL WHERE injured_until IS NOT NULL AND injured_until <= @d;
-            """, new { mine, club, freshShare, shareLost, leastShare, d = Iso(d) });
+            """, new { freshShare, shareLost, leastShare, d = Iso(d) });
         if (back.Count > 0)
             Send(d, "medical", "Back from injury", $"Fit again: {string.Join(", ", back.Select(b => b.Name))}.",
                 data: new { card = "medical", players = back.Select(b => new { player = CardPlayerOf(b.Id, d), what = (string?)"Fit again", days = 0,
                     until = (string?)null, banned = 0, fit = true }).ToList() });
+    }
+
+    /// <summary>How much faster than a club of no particular care a club's players get their fitness back.</summary>
+    double RecoveryAt(long club, string intensity) =>
+        TrainingRules.Recovery(StaffAt(club), intensity)
+        * Sim.Facilities.Recovery(LevelOf(club, Sim.Facilities.Medical), LevelAverage(Sim.Facilities.Medical));
+
+    string? _recoveryMonth;
+
+    /// <summary>
+    /// Every club's recovery factor, kept in a table of the connection's own and worked out again
+    /// each month (staff and medical centres change slowly); the world's clubs train at a normal
+    /// intensity. Yours is put in fresh each night, as your plan can change any day.
+    /// </summary>
+    void ClubRecovery(DateOnly d)
+    {
+        _conn.Execute("CREATE TEMP TABLE IF NOT EXISTS club_recovery (club_id INTEGER PRIMARY KEY, f REAL NOT NULL)");
+        var month = d.ToString("yyyy-MM");
+        if (_recoveryMonth == month && _conn.ExecuteScalar<long>("SELECT count(*) FROM temp.club_recovery") > 0) return;
+        var clubs = _conn.Rows<long>("SELECT DISTINCT club_id FROM player WHERE club_id IS NOT NULL").ToList();
+        var rows = clubs.Select(club => new { club, f = RecoveryAt(club, Intensity.Normal) }).ToList();
+        using (var tx = _conn.BeginTransaction())
+        {
+            _conn.Execute("DELETE FROM temp.club_recovery", transaction: tx);
+            _conn.Execute("INSERT INTO temp.club_recovery (club_id, f) VALUES (@club, @f)", rows, tx);
+            tx.Commit();
+        }
+        _recoveryMonth = month;
     }
 
     // ---- reading matches ----
