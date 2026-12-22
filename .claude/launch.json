@@ -643,6 +643,62 @@
       ],
       "port": 5401,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-market",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/993557339664/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/993557339664/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5411",
+        "dotnet",
+        "/private/tmp/claude-501/s/993557339664/scratchpad/app/bin/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5411,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-news",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/726300932782/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/726300932782/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5421",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5421,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-review",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/053920816066/scratchpad/rev/home",
+        "FL26_DB=/private/tmp/claude-501/s/053920816066/scratchpad/rev/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5431",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5431,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-bteam",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "HOME=/private/tmp/claude-501/s/132052241831/scratchpad/app/home",
+        "FL26_DB=/private/tmp/claude-501/s/132052241831/scratchpad/app/home/Library/Application Support/FL26CareerMode/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5441",
+        "dotnet",
+        "FootballLifeModing.CareerDesktop/bin/Debug/net9.0/FL26Career.dll",
+        "--no-window"
+      ],
+      "port": 5441,
+      "autoPort": false
     }
   ]
 }
