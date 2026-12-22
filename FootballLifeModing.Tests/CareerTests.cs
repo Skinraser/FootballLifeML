@@ -118,6 +118,15 @@ public partial class CareerTests
         var secondOrder = rounds.Skip(perPass).Take(perPass).Select(r => r.Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away))).ToHashSet()).ToList();
         Assert.True(Enumerable.Range(0, perPass).Count(i => firstOrder[i].SetEquals(secondOrder[i])) <= perPass / 3,
             $"seed {seed}: the second pass keeps the first one's order");
+        // ... nor the first one shifted along or turned back: the rounds are shuffled, so few that
+        // followed each other in the first pass follow each other again
+        if (perPass >= 5)
+        {
+            var index = secondOrder.Select(s => firstOrder.FindIndex(f => f.SetEquals(s))).ToList();
+            var neighbours = Enumerable.Range(1, perPass - 1)
+                .Count(i => Math.Abs(index[i] - index[i - 1]) is 1 || Math.Abs(index[i] - index[i - 1]) == perPass - 1);
+            Assert.True(neighbours <= perPass / 3, $"seed {seed}: the second pass is the first one shifted ({string.Join(",", index)})");
+        }
         // nobody meets the same club in two rounds running, and no club plays four running at home or away
         for (var i = 1; i < rounds.Count; i++)
             Assert.Empty(rounds[i].Select(p => (Math.Min(p.Home, p.Away), Math.Max(p.Home, p.Away)))

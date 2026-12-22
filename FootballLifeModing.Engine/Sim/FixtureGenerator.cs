@@ -2,7 +2,7 @@ namespace FootballLifeModing.Engine.Sim;
 
 public sealed record PlannedFixture(int Round, DateOnly Date, long Home, long Away);
 
-/// <summary>A league season: every club plays every other home and away (the circle method, drawn afresh for each half), on weekend dates.</summary>
+/// <summary>A league season: every club plays every other home and away (the circle method; the second half's rounds shuffled), on weekend dates.</summary>
 public static class FixtureGenerator
 {
     public static List<PlannedFixture> DoubleRoundRobin(IReadOnlyList<long> clubs, int season, Random rng,
@@ -17,14 +17,11 @@ public static class FixtureGenerator
     /// <summary>
     /// Every club meets every other <paramref name="meetings"/> times, as rounds of pairings. The
     /// clubs are drawn into the places of the circle method (one place fixed, the rest turning),
-    /// which gives the first pass. Every later pass plays the same pairings in another order, as
-    /// real leagues draw the second half of a season instead of playing the first one again: the
-    /// round at step s of the pass is the first pass's round u·s + c, for a stride u and start c
-    /// chosen from all of them. A return pass (the second, the fourth) swaps every venue. Of all
-    /// the orders, the ones kept are those where nobody plays three running at home or away, pairs
-    /// meet again only after a while, and the order is not the old one shifted or turned back
-    /// (stride 1 or −1) — unless a league is too small to have anything else — and of the best of
-    /// those one is drawn.
+    /// which gives the first pass. Every later pass plays the same pairings with its rounds
+    /// shuffled, as real leagues draw the second half of a season instead of playing the first one
+    /// again — never the old order shifted along or turned back. A return pass (the second, the
+    /// fourth) swaps every venue. The shuffle is searched for one where nobody plays three running
+    /// at home or away and pairs meet again only after a while.
     /// </summary>
     public static List<List<(long Home, long Away)>> Rounds(IReadOnlyList<long> clubs, int meetings, Random rng)
     {
@@ -46,23 +43,10 @@ public static class FixtureGenerator
         for (var pass = 0; pass < Math.Max(1, meetings); pass++)
         {
             var swap = pass % 2 == 1;
-            var (u, c) = (1, 0);
-            if (pass > 0)
+            var order = pass == 0 ? Enumerable.Range(0, m).ToArray() : Shuffled(swap);
+            foreach (var k in order)
             {
-                var scored = new List<(double Cost, int U, int C)>();
-                for (var uu = 1; uu < m; uu++)
-                {
-                    if (Gcd(uu, m) != 1) continue;
-                    for (var cc = 0; cc < m; cc++) scored.Add((Cost(uu, cc, swap), uu, cc));
-                }
-                if (scored.Count == 0) scored.Add((0, 1, 0));
-                var least = scored.Min(x => x.Cost);
-                var pick = scored.Where(x => x.Cost <= least + 2).ToList();
-                (_, u, c) = pick[rng.Next(pick.Count)];
-            }
-            for (var step = 0; step < m; step++)
-            {
-                var round = circle[(u * step + c) % m].Select(p => swap ? (Home: p.Away, Away: p.Home) : p).ToList();
+                var round = circle[k].Select(p => swap ? (Home: p.Away, Away: p.Home) : p).ToList();
                 var at = rounds.Count;
                 foreach (var (h, a) in round)
                 {
@@ -77,44 +61,89 @@ public static class FixtureGenerator
         return rounds.Select(r => r.Where(p => places[p.Home] != null && places[p.Away] != null)
             .Select(p => (places[p.Home]!.Value, places[p.Away]!.Value)).ToList()).ToList();
 
-        // how badly a pass in this order sits after the rounds so far
-        double Cost(int uu, int cc, bool swapped)
+        // the first pass's rounds in a drawn order, then bettered by swapping two at a time
+        // (annealing: a worse swap is sometimes kept early on, so the search does not settle on
+        // the first order that cannot be bettered by one swap)
+        int[] Shuffled(bool swapped)
         {
-            var cost = uu == 1 || uu == m - 1 ? 40.0 : 0.0;
-            var gap = Math.Max(1, m / 2);
-            var run = new (int Venue, int Length)[n];
+            // what the cost of an order reads, worked out once: each round's real pairings as
+            // they will be played, when each pair last met, and every place's run of venues so far
+            var pairs = circle.Select(r => r.Where(p => places[p.Home] != null && places[p.Away] != null)
+                .Select(p => swapped ? (Home: p.Away, Away: p.Home, Met: met[p.Home, p.Away]) : (p.Home, p.Away, Met: met[p.Home, p.Away]))
+                .ToArray()).ToArray();
+            var startVenue = new int[n];
+            var startLength = new int[n];
             for (var t = 0; t < n; t++)
+                for (var i = Math.Max(0, venues[t].Count - 2); i < venues[t].Count; i++)
+                    if (venues[t][i] is var x and not 0)
+                        (startVenue[t], startLength[t]) = x == startVenue[t] ? (x, startLength[t] + 1) : (x, 1);
+            var runVenue = new int[n];
+            var runLength = new int[n];
+
+            var order = Enumerable.Range(0, m).OrderBy(_ => rng.Next()).ToArray();
+            if (m <= 7)
+                // few rounds: every order is weighed, the best drawn among those as good
+                return Orders(order).Select(o => (Order: o, Cost: Cost(o))).ToList()
+                    .MinBy(x => (x.Cost, rng.Next())).Order;
+            var cost = Cost(order);
+            var best = (Cost: cost, Order: (int[])order.Clone());
+            var heat = 5.0;
+            for (var i = 0; i < 120 * m; i++)
             {
-                var v = venues[t];
-                var (venue, length) = (0, 0);
-                foreach (var x in v.Skip(Math.Max(0, v.Count - 2)))
-                    if (x != 0) (venue, length) = x == venue ? (venue, length + 1) : (x, 1);
-                run[t] = (venue, length);
+                var (x, y) = (rng.Next(m), rng.Next(m - 1));
+                if (y >= x) y++;
+                (order[x], order[y]) = (order[y], order[x]);
+                var next = Cost(order);
+                if (next <= cost || rng.NextDouble() < Math.Exp((cost - next) / heat)) cost = next;
+                else (order[x], order[y]) = (order[y], order[x]);
+                if (cost < best.Cost) best = (cost, (int[])order.Clone());
+                heat = Math.Max(0.05, heat * 0.995);
             }
-            for (var step = 0; step < m; step++)
+            return best.Order;
+
+            // how badly a pass in this order sits after the rounds so far
+            double Cost(int[] order)
             {
-                var at = rounds.Count + step;
-                foreach (var p in circle[(uu * step + cc) % m])
+                var cost = 0.0;
+                // two rounds next to each other in the first pass played next to each other
+                // again, forwards or back: the start of a shifted or turned-back order
+                for (var s = 1; s < m; s++)
+                    if ((order[s] - order[s - 1] + m) % m is 1 || (order[s - 1] - order[s] + m) % m is 1) cost += 15;
+                var gap = Math.Max(1, m / 2);
+                Array.Copy(startVenue, runVenue, n);
+                Array.Copy(startLength, runLength, n);
+                for (var step = 0; step < m; step++)
                 {
-                    var (h, a) = swapped ? (p.Away, p.Home) : p;
-                    if (places[h] == null || places[a] == null) continue;
-                    var apart = at - met[h, a];
-                    if (met[h, a] >= 0 && apart <= 1) cost += 50;
-                    else if (met[h, a] >= 0 && apart < gap) cost += 3.0 * (gap - apart);
-                    Venue(h, 1);
-                    Venue(a, -1);
+                    var at = rounds.Count + step;
+                    foreach (var (h, a, last) in pairs[order[step]])
+                    {
+                        var apart = at - last;
+                        if (last >= 0 && apart <= 1) cost += 50;
+                        else if (last >= 0 && apart < gap) cost += 3.0 * (gap - apart);
+                        Venue(h, 1);
+                        Venue(a, -1);
+                    }
+                }
+                return cost;
+
+                void Venue(int t, int venue)
+                {
+                    var length = runVenue[t] == venue ? runLength[t] + 1 : 1;
+                    (runVenue[t], runLength[t]) = (venue, length);
+                    if (length == 2) cost += 1;
+                    else if (length >= 3) cost += 30;
                 }
             }
-            return cost;
-
-            void Venue(int t, int venue)
-            {
-                var length = run[t].Venue == venue ? run[t].Length + 1 : 1;
-                run[t] = (venue, length);
-                if (length == 2) cost += 1;
-                else if (length >= 3) cost += 8;
-            }
         }
+    }
+
+    // every order of the given items, the first one included
+    static IEnumerable<int[]> Orders(int[] items)
+    {
+        if (items.Length <= 1) { yield return (int[])items.Clone(); yield break; }
+        for (var i = 0; i < items.Length; i++)
+            foreach (var rest in Orders(items.Where((_, j) => j != i).ToArray()))
+                yield return [items[i], .. rest];
     }
 
     /// <summary>
@@ -138,8 +167,6 @@ public static class FixtureGenerator
         }
         return pass;
     }
-
-    static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);
 
     /// <summary>
     /// Saturdays from the second weekend of August to late May, spread evenly over the rounds; when
