@@ -1,7 +1,7 @@
 # Awards
 
 What each league hands out, when, and how it is decided. The season's own awards (player, young
-player, top scorer, team of the season) are older and live in `Engine/CareerGame.Awards.cs`; this
+player, top scorer, top assists, team of the season) are older and live in `Engine/CareerGame.Awards.cs`; this
 page covers those added in December 2026 (`Engine/CareerGame.LeagueAwards.cs`,
 `Engine/Sim/SeasonManagers.cs`). The plan they came from is item 10 of
 [news-and-stories-plan.md](news-and-stories-plan.md); the screens are artboards 69–72 of the Design

@@ -11,7 +11,7 @@ namespace FootballLifeModing.Engine;
 public sealed partial class CareerGame
 {
     public const string PlayerOfTheSeason = "Player of the season", YoungPlayer = "Young player of the season",
-        GoldenBoot = "Top scorer", TeamOfTheSeason = "Team of the season";
+        GoldenBoot = "Top scorer", TopAssists = "Top assists", TeamOfTheSeason = "Team of the season";
 
     /// <summary>The team of the season's lines, a 4-3-3: how many of each it takes.</summary>
     static readonly (string Line, int Count)[] TeamShape = [("GK", 1), ("DEF", 4), ("MID", 3), ("FWD", 3)];
@@ -150,6 +150,13 @@ public sealed partial class CareerGame
             Award(season, GoldenBoot, boot.PlayerId, boot.ClubId, $"{boot.Goals}", c.CompetitionId);
             lines.Add($"Top scorer: {boot.Player} ({boot.Club}) with {boot.Goals} goals.");
             items.Add(Item(GoldenBoot, boot, $"{boot.Goals} goals"));
+        }
+        // the one who made the most of them: the scorer's award has its other half
+        if (leaders.MaxBy(l => l.Assists) is { Assists: > 0 } maker)
+        {
+            Award(season, TopAssists, maker.PlayerId, maker.ClubId, $"{maker.Assists}", c.CompetitionId);
+            lines.Add($"Most assists: {maker.Player} ({maker.Club}) with {maker.Assists}.");
+            items.Add(Item(TopAssists, maker, $"{maker.Assists} assists"));
         }
         var team = TeamOfTheSeasonPicks(scored);
         foreach (var p in team) Award(season, TeamOfTheSeason, p.Player.PlayerId, p.Player.ClubId, p.Position, c.CompetitionId);

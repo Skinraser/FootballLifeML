@@ -2,11 +2,12 @@ import { Component, computed, effect, input, signal } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
 import { Award, ManagerAward } from '../core/models';
 
-/** The season's three headline awards, in the order they are shown, each with its own look. */
+/** The season's headline awards, in the order they are shown, each with its own look. */
 const HEADLINE = [
   { award: 'Player of the season', icon: '🏆', tone: '#F5B83D', figure: 'avg rating' },
   { award: 'Young player of the season', icon: '⭐', tone: '#3DD9C1', figure: 'avg rating' },
   { award: 'Top scorer', icon: '👟', tone: '#FF8C97', figure: 'goals' },
+  { award: 'Top assists', icon: '🎯', tone: '#5AA9FF', figure: 'assists' },
 ] as const;
 
 const TEAM = 'Team of the season';
