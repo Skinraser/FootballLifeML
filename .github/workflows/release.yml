@@ -9,6 +9,8 @@
 # the same release without their files colliding. The release notes are the commit subjects
 # since the tag before.
 name: Release
+# the run's title in the Actions tab: "Release v0.2.0", from the typed version or the pushed tag
+run-name: Release ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
 
 on:
   push:
