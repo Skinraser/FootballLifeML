@@ -21,6 +21,32 @@ public sealed record ReserveBreach(long LowerId, string Message)
 /// </summary>
 public static partial class ReserveTeams
 {
+    // ---- who may play where (docs/b-team-plan.md, part 2): one rule for every country ----
+
+    /// <summary>A man younger than this on the season's 1 January moves freely between a club's sides and may be picked for any of them.</summary>
+    public const int AgeLimit = 23;
+
+    /// <summary>The most men at or over <see cref="AgeLimit"/> a lower side may field in one match.</summary>
+    public const int OverAgeMen = 3;
+
+    /// <summary>A man who started for a side above, or played more than this many minutes for it, sits out the lower side's match of the same round.</summary>
+    public const int SameRoundMinutes = 45;
+
+    /// <summary>How many days back "the same round" reaches: a weekend, Friday to Sunday.</summary>
+    public const int SameRoundDays = 2;
+
+    /// <summary>
+    /// The day the age rule is read on: the 1 January inside the season a day belongs to (a
+    /// July-to-June season's January is the next one; a day from January to June is in it already).
+    /// </summary>
+    public static DateOnly AgeDay(DateOnly day) => new(day.Month >= 7 ? day.Year + 1 : day.Year, 1, 1);
+
+    /// <summary>Whether a man of this age on <see cref="AgeDay"/> is under the limit.</summary>
+    public static bool UnderLimit(int ageOnAgeDay) => ageOnAgeDay < AgeLimit;
+
+    /// <summary>Whether a match line keeps a man out of a lower side's match in the same round: he started, or played more than 45 minutes.</summary>
+    public static bool SitsOut(bool started, int minutes) => started || minutes > SameRoundMinutes;
+
     /// <summary>
     /// The names the team directly above a reserve side might have, most likely first:
     /// "Rodina-3 Moscow" → "Rodina-2 Moscow", "Rodina Moscow"; "Sheriff Tiraspol 2" → "Sheriff Tiraspol";

@@ -191,6 +191,17 @@ export const NATION_TEAM_PAGES: RailItem[] = [
   { path: '/country', title: 'Call-ups', icon: 'country' },
 ];
 
+/**
+ * The B team's Team screens: its squad, where you move men between the sides. Its coach picks
+ * its side, so it has no tactics of yours (docs/b-team-plan.md).
+ */
+export const RESERVE_TEAM_PAGES: RailItem[] = [
+  { path: '/squad', title: 'Squad', icon: 'squad' },
+];
+
+/** The B team's Season screens: its matches, and who plays them. */
+export const RESERVE_SEASON_PAGES = new Set(['/fixtures']);
+
 /** The club's Team screens that a country has a version of, so the switch leaves you on them. */
 export const SHARED_TEAM_PAGES = new Set(['/squad', '/tactics']);
 

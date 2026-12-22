@@ -58,7 +58,7 @@ function signed(v: number) {
                 <span class="sub">{{ money(f.season.transfersIn) }} in from sales, {{ money(f.season.transfersOut) }} spent</span></div>
               <div class="kp"><span class="k">Wages</span><b>{{ money(f.wageBill) }} <small>a week</small></b>
                 <div class="mt"><i [style.width.%]="wageShare()" [style.background]="wageShare() > 95 ? 'var(--danger)' : wageShare() > 85 ? 'var(--accent)' : 'var(--good)'"></i></div>
-                <span class="sub">{{ wageShare() }}% of the {{ money(f.wageBudget) }} budget</span></div>
+                <span class="sub">{{ wageShare() }}% of the {{ money(f.wageBudget) }} budget@if (f.reserveWages) { · {{ money(f.reserveWages) }} of it {{ state.info()?.reserve ?? 'the B team' }} }</span></div>
               <div class="kp"><span class="k">Season profit</span>
                 <b [class.pos]="expectedProfit() >= 0" [class.neg]="expectedProfit() < 0">{{ signed(expectedProfit()) }}</b>
                 <span class="sub">expected by the end · {{ signed(f.season.profit) }} so far</span></div>

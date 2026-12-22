@@ -164,6 +164,17 @@ public sealed partial class CareerGame
     {
         var v = JobAt(club, kind, day, size);
         var best = CandidatesFor(v, day).FirstOrDefault(x => x.Score >= (int)v.Reputation - AssistantBelow);
+        // a club with a B team thinks first of the man who runs it, as Madrid did of Zidane and
+        // Barcelona of Guardiola: he has the job unless a name bigger than the job wants it
+        // (docs/b-team-plan.md, More from real life 1)
+        if (kind == "club" && LowerSides(club).FirstOrDefault() is > 0 and var reserve && ManagerAt(reserve) is { } coach
+            && coach.AgeIn(day.Year) < OldestManager - 5 && (best == null || best.Score < (int)v.Reputation))
+        {
+            Appoint(coach.Id, club, day);
+            ForgetContests();
+            OpenVacancyAt(reserve, day, $"Their coach, {coach.Name}, has stepped up to run {ClubName(club)}", ClubKindOf(reserve));
+            return coach.Id;
+        }
         if (best == null) return NewManagerFor(club, kind, (int)v.Reputation, day);
         if (best.InWork && best.Man.ClubId is { } left)
         {

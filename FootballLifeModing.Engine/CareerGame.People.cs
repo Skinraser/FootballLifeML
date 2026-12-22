@@ -67,6 +67,12 @@ public sealed partial class CareerGame
     void EnsurePeople(Dictionary<long, List<SquadPlayer>> squads, int season, DateOnly at)
     {
         var c = Require();
+        // a club's B team is the same club (docs/b-team-plan.md): its men are under contract to it
+        // as the first team's are, wherever its own league is
+        squads = new Dictionary<long, List<SquadPlayer>>(squads);
+        foreach (var club in squads.Keys.ToList())
+            foreach (var side in LowerSides(club).Where(s => !squads.ContainsKey(s)))
+                squads[side] = Squad(side, at);
         var contracts = _conn.Rows<(long Player, long Club)>("SELECT player_id, club_id FROM contract").ToDictionary(x => x.Player, x => x.Club);
         var growth = _conn.Rows<long>("SELECT player_id FROM player_growth").ToHashSet();
         using var tx = _conn.BeginTransaction();

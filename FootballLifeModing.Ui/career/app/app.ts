@@ -8,7 +8,7 @@ import { Pad } from '@ui/core/pad';
 import { Crest } from '@ui/shared/crest';
 import { Page } from '@ui/core/page';
 import { Updates } from '@ui/core/updates';
-import { CAREER_NAV, CLUB_SECTIONS, NATION_TEAM_PAGES, NavSection, RailItem, SHARED_TEAM_PAGES } from './app.routes';
+import { CAREER_NAV, CLUB_SECTIONS, NATION_TEAM_PAGES, NavSection, RESERVE_SEASON_PAGES, RESERVE_TEAM_PAGES, RailItem, SHARED_TEAM_PAGES } from './app.routes';
 import { CareerApi } from './core/career-api';
 import { CareerState, Side } from './core/career-state';
 import { MyCompetition, WorldCompetition } from './core/models';
@@ -106,9 +106,17 @@ function parseHints(hints: string) {
             <button role="radio" [class.on]="state.side() === 'club'" [attr.aria-checked]="state.side() === 'club'" (click)="switchTo('club')">
               <fl-crest kind="clubs" [id]="info()?.clubId" [name]="info()?.club ?? ''" style="--crest-size: 18px" />{{ info()?.club }}
             </button>
-            <button role="radio" [class.on]="state.side() === 'nation'" [attr.aria-checked]="state.side() === 'nation'" (click)="switchTo('nation')">
-              <fl-crest kind="clubs" [id]="info()?.nationTeamId" [name]="info()?.nationTeam ?? ''" style="--crest-size: 18px" />{{ info()?.nationTeam }}
-            </button>
+            @if (state.hasReserve()) {
+              <!-- the club's B team (docs/b-team-plan.md): its squad and its matches -->
+              <button role="radio" [class.on]="state.side() === 'reserve'" [attr.aria-checked]="state.side() === 'reserve'" (click)="switchTo('reserve')">
+                <fl-crest kind="clubs" [id]="info()?.reserveId" [name]="info()?.reserve ?? ''" style="--crest-size: 18px" />{{ info()?.reserve }}
+              </button>
+            }
+            @if (state.hasNation()) {
+              <button role="radio" [class.on]="state.side() === 'nation'" [attr.aria-checked]="state.side() === 'nation'" (click)="switchTo('nation')">
+                <fl-crest kind="clubs" [id]="info()?.nationTeamId" [name]="info()?.nationTeam ?? ''" style="--crest-size: 18px" />{{ info()?.nationTeam }}
+              </button>
+            }
           </span>
         }
         @for (p of pages(); track p.path) {
@@ -192,6 +200,7 @@ export class App {
    */
   protected readonly sections = computed<NavSection[]>(() => {
     const nation = this.state.side() === 'nation';
+    const reserve = this.state.side() === 'reserve';
     const between = this.info()?.managing === false;
     return CAREER_NAV
       .map(s => between ? { ...s, pages: s.pages.filter(p => !CLUB_SECTIONS.has(p.path)) } : s)
@@ -199,6 +208,10 @@ export class App {
       .map(s => this.info()?.nationTeamId ? s : { ...s, pages: s.pages.filter(p => p.path !== '/association') })
       // the country on show: the Team tab is the national team's, whatever the club's is
       .map(s => s.id === 'team' && nation ? { ...s, pages: NATION_TEAM_PAGES } : s)
+      // the B team on show: its squad and its matches; its coach picks its side
+      .map(s => !reserve ? s
+        : s.id === 'team' ? { ...s, pages: RESERVE_TEAM_PAGES }
+        : s.id === 'season' ? { ...s, pages: s.pages.filter(p => RESERVE_SEASON_PAGES.has(p.path)) } : s)
       .filter(s => s.pages.length > 0);
   });
 
@@ -215,6 +228,12 @@ export class App {
     this.state.setSide(side);
     const url = this.current();
     // the squad and the tactics are both teams' screens: the switch leaves you where you are
+    // the B team has its squad and its fixtures, and nothing else of the two tabs
+    if (side === 'reserve') {
+      if (this.section()?.id === 'season' && !RESERVE_SEASON_PAGES.has(url)) void this.router.navigateByUrl('/fixtures');
+      else if (this.section()?.id === 'team' && url !== '/squad') void this.router.navigateByUrl('/squad');
+      return;
+    }
     if (side === 'nation' && CLUB_SECTIONS.has(url) && !SHARED_TEAM_PAGES.has(url)) void this.router.navigateByUrl('/squad');
     else if (side === 'club' && url === '/country') void this.router.navigateByUrl('/squad');
     else if (url === '/competition') void this.router.navigateByUrl('/competition');

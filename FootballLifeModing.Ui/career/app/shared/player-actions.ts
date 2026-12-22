@@ -8,7 +8,8 @@ import { Notify } from '@ui/core/notify';
 import { POSITION_PLURAL, monthYear } from '../pages/squad-common';
 import { firstValue, openCareerDialog } from './dialogs';
 import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
-import { ReleaseData, ReleaseDialog, SellData, SellDialog, SellResult } from './squad-dialogs';
+import { ReleaseData, ReleaseDialog, SellData, SellDialog, SellResult, SideMoveDialog } from './squad-dialogs';
+import { SideMove } from '../core/models';
 
 /** One thing you can do with one of your players. */
 export interface PlayerAct { key: string; label: string; short: string; sub: string; danger?: boolean }
@@ -32,7 +33,14 @@ export class PlayerActions {
     if (!p) return [];
     if (row?.loan?.startsWith('On loan from')) return [];
     const k = p.contract;
+    // a club with a B team moves men between the two: no fee, the same contract (docs/b-team-plan.md)
+    const b = this.state.info()?.reserveId ?? null;
+    const side: PlayerAct[] = b === null || !p.yours ? []
+      : p.clubId === b
+        ? [{ key: 'side', label: 'Call up to the first team', short: 'Call up', sub: `Into ${this.state.info()?.club ?? 'the first team'}'s squad` }]
+        : [{ key: 'side', label: 'Send to the B team', short: 'To the B team', sub: `Games at ${this.state.info()?.reserve ?? 'the B team'}; same contract` }];
     return [
+      ...side,
       { key: 'renew', label: 'Offer a new contract', short: 'New contract', sub: k ? `Now ${money(k.wage)}/wk until ${monthYear(k.ends)}` : 'Talk terms with him' },
       listedAt !== null
         ? { key: 'sell', label: 'Change his price', short: 'Change price', sub: `Up for sale at ${money(listedAt)}; or take him off the list` }
@@ -45,12 +53,29 @@ export class PlayerActions {
   /** Does one of them; the squad (for how many of his position are left) only matters to a release. */
   async run(key: string, p: PlayerCard, squad: SquadRow[]): Promise<ActOutcome> {
     switch (key) {
+      case 'side': return this.moveSide(p);
       case 'renew': return this.talk('renew', p);
       case 'loan': return this.talk('loan-out', p);
       case 'sell': return this.sell(p);
       case 'release': return this.release(p, squad);
       default: return 'none';
     }
+  }
+
+  /** The move popup: what it means and what the B team's coach makes of it; A sends him. */
+  private async moveSide(p: PlayerCard): Promise<ActOutcome> {
+    let out: ActOutcome = 'none';
+    await this.notify.guard(async () => {
+      const view = await this.api.sideMove(p.id);
+      const ref = openCareerDialog<SideMoveDialog, SideMove, boolean>(this.dialog, SideMoveDialog, view,
+        { width: 'min(720px, 92vw)', autoFocus: false });
+      if (!(await firstValue(ref.afterClosed()))) return;
+      await this.api.moveSide(p.id, view.toId);
+      this.notify.info(`${p.name} ${view.down ? 'goes down to' : 'comes up to'} ${view.to}`);
+      // he has left the list on show for the other side's
+      out = 'released';
+    });
+    return out;
   }
 
   private async talk(kind: TalkKind, p: PlayerCard): Promise<ActOutcome> {

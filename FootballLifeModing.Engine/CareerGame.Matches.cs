@@ -182,6 +182,8 @@ public sealed partial class CareerGame
         // with nobody and lose by twenty.
         foreach (var club in fixtures.SelectMany(f => new[] { f.Home, f.Away }).Distinct().Where(club => !squads.ContainsKey(club)))
             squads[club] = Squad(club, day);
+        // the clubs that play today, with their reserve sides' rule applied (CareerGame.Family)
+        WithFamilies(squads, day, fixtures.SelectMany(f => new[] { f.Home, f.Away }));
         // every match is played first, then the whole matchday is written in one transaction
         var results = fixtures.Select(f => (f.Id, f.Home, f.Away, Result: MatchSim.Play(
             SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []), RngFor(f.Id)))).ToList();
@@ -280,6 +282,8 @@ public sealed partial class CareerGame
                     .SelectMany(club => (squads.GetValueOrDefault(club) ?? []).Where(p => !p.Available && !on.Contains(p.Id)))
                     .Select(p => new { fixtureId = m.FixtureId, id = p.Id });
             }), tx);
+        // and the B team's men who played for the first team, for the same-round rule (CareerGame.Family)
+        KeepFamilyLines(matches.Where(m => !friendlies.Contains(m.FixtureId)).ToList(), squads, day, tx);
 
         // a ban is served by missing a match of the club's; the new ones start after this one
         // (the few banned players are looked up and matched here: a statement over thousands of ids is slow)
@@ -514,7 +518,7 @@ public sealed partial class CareerGame
         var f = _conn.Rows<(long Home, long Away, string Date, long? Goals)>(
             "SELECT home_club_id, away_club_id, date, home_goals FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
         if (f.Date == null) throw new KeyNotFoundException($"no fixture {fixtureId}");
-        var mine = new[] { MyClub(c) ?? 0, c.NationClubId ?? 0 };
+        var mine = new[] { MyClub(c) ?? 0, c.NationClubId ?? 0 }.Concat(SidesYouPlay(c)).ToArray();
         if (!mine.Contains(f.Home) && !mine.Contains(f.Away)) throw new InvalidOperationException("that isn't your match");
         if (f.Goals != null && !allowPlayed) throw new InvalidOperationException("that match has been played");
         if (string.CompareOrdinal(f.Date, c.GameDate) > 0) throw new InvalidOperationException($"that match is on {f.Date}; continue until then");
@@ -524,6 +528,8 @@ public sealed partial class CareerGame
         var countries = NationsAmong([f.Home, f.Away]).ToHashSet();
         foreach (var club in new[] { f.Home, f.Away }.Where(club => !squads.ContainsKey(club)))
             squads[club] = countries.Contains(club) ? NationalSquadOn(club, c.Date) : Squad(club, c.Date);
+        // the two sides of the match, with their reserve sides' rule applied (CareerGame.Family)
+        WithFamilies(squads, c.Date, [f.Home, f.Away]);
         return (c, (f.Home, f.Away), squads);
     }
 
@@ -761,8 +767,8 @@ public sealed partial class CareerGame
         return _conn.ExecuteScalar<long?>("""
             SELECT id FROM fixture WHERE season IN @s AND home_goals IS NULL
               AND (home_club_id IN @sides OR away_club_id IN @sides)
-            ORDER BY date, id LIMIT 1
-            """, new { s = MySeasons(c), sides });
+            ORDER BY date, (home_club_id IN @lower OR away_club_id IN @lower), id LIMIT 1
+            """, new { s = MySeasons(c), sides, lower = YourLowerSides(c) });
     }
 
     /// <summary>

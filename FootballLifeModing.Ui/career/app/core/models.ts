@@ -24,6 +24,10 @@ export interface CareerInfo {
   nationTeam: string | null;
   /** Clubs have asked for pre-season friendlies, and the answer is still yours to give. */
   friendlies?: boolean;
+  /** Your club's B team, if it has one: its id, its name, and whether you play its matches yourself. */
+  reserveId?: number | null;
+  reserve?: string | null;
+  reserveYouPlay?: boolean;
 }
 
 export interface Fixture {
@@ -548,6 +552,47 @@ export interface SquadRow {
   clubId?: number | null;
   /** Another team's man as your scouts read him: "?" unwatched, a range once watched; absent for your own. */
   levelRead?: string | null;
+  /** Your B team's squad: his games this season for the first team. */
+  firstTeam?: number | null;
+  /** Your B team's squad: over the age limit, one of the three it may field. */
+  overAge?: boolean;
+  /** Your B team's squad: named for your first team's next match. */
+  picked?: boolean;
+}
+
+/** One of your reserve sides (docs/b-team-plan.md). */
+export interface LowerSide {
+  id: number;
+  name: string;
+  league: string | null;
+  coach: string | null;
+  /** You play its matches yourself; otherwise its coach does. */
+  youPlay: boolean;
+  depth: number;
+  aboveId: number;
+}
+
+/** Moving a man between your sides: what it means, and why he cannot go when he cannot. */
+export interface SideMove {
+  playerId: number;
+  player: string;
+  position: string;
+  age: number;
+  level: number;
+  fromId: number;
+  from: string;
+  toId: number;
+  to: string;
+  down: boolean;
+  underAge: boolean;
+  now: boolean;
+  when: string;
+  contract: string;
+  overAge: number;
+  overAgeLimit: number;
+  coach: string;
+  says: string;
+  blocked: string | null;
 }
 
 export interface ContractView { wage: number; starts: string; ends: string; releaseClause: number | null; status: string }
@@ -1065,6 +1110,8 @@ export interface OfferResult {
 
 export interface Finances {
   balance: number; transferBudget: number; wageBudget: number; wageBill: number; squadValue: number;
+  /** What the club's B team costs a week, part of the wage bill (docs/b-team-plan.md). */
+  reserveWages?: number;
   /** What the ground holds, what a home match brings in, and what one head through the turnstile is worth. */
   stadium: number; gateMatch: number; ticket: number;
   /** What the club is reckoned to earn over a whole season. */

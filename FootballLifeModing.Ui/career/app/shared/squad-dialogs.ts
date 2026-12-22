@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { money } from '../core/format';
-import { PlayerCard, SaleQuote } from '../core/models';
+import { PlayerCard, SaleQuote, SideMove } from '../core/models';
 import { PadDialog } from './pad-dialog';
 import { Stepper, stepFor } from './stepper';
 
@@ -188,5 +188,59 @@ export class ReleaseDialog extends PadDialog {
   constructor() {
     super();
     setTimeout(() => document.querySelector<HTMLElement>('fl-release-dialog .keep')?.focus(), 60);
+  }
+}
+
+
+/**
+ * Moving a man between the first team and the B team (docs/b-team-plan.md, mockup 120): no fee and
+ * the same contract; a young man goes today, an older one only in a window. The B team's coach
+ * says what he will do with him. Starts on "Not now", as a release does.
+ */
+@Component({
+  selector: 'fl-side-move-dialog',
+  imports: [MatDialogModule],
+  template: `
+    <div class="pop">
+      <div>
+        <span class="k">{{ d.down ? 'To the B team' : 'Call up' }}</span>
+        <h2>{{ d.down ? 'Send ' + d.player + ' to ' + d.to + '?' : 'Bring ' + d.player + ' up to ' + d.to + '?' }}</h2>
+        <p class="sub">{{ d.contract }}</p>
+      </div>
+      <div class="facts">
+        <div><small>{{ d.position }} · age</small><b>{{ d.age }}</b></div>
+        <div><small>When</small><b [class.bad]="!d.now">{{ d.when }}</b></div>
+        <div><small>Over-age at the B team</small><b [class.bad]="d.overAge >= d.overAgeLimit">{{ d.overAge }} <span class="of">/ {{ d.overAgeLimit }} a match</span></b></div>
+      </div>
+      <div class="says">
+        <span class="k">{{ d.coach }}</span>
+        <p>{{ d.says }}</p>
+      </div>
+      @if (d.blocked) { <p class="blocked">{{ d.blocked }}</p> }
+      <div class="buttons">
+        <button class="btn keep" type="button" (click)="ref.close(false)"><kbd>B</kbd>Not now</button>
+        @if (!d.blocked) {
+          <button class="btn primary" type="button" (click)="main()"><kbd>X</kbd>{{ d.down ? 'Send him down' : 'Call him up' }}</button>
+        }
+      </div>
+    </div>
+  `,
+  styles: POPUP_STYLES + `
+    .of { font: 500 12px var(--body-font); color: var(--faint); }
+    .says { padding: 14px 16px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); }
+    .says p { margin: 6px 0 0; color: var(--text-2); font-size: 14px; line-height: 1.45; font-style: italic; }
+    .blocked { margin: 0; color: var(--warning); font-size: 14px; }
+  `,
+})
+export class SideMoveDialog extends PadDialog {
+  protected readonly d = inject<SideMove>(MAT_DIALOG_DATA);
+  protected readonly ref = inject(MatDialogRef<SideMoveDialog, boolean>);
+
+  protected padHints() { return this.d.blocked ? 'B Close' : 'A Choose · B Not now · X ' + (this.d.down ? 'Send him down' : 'Call him up'); }
+  protected main() { if (!this.d.blocked) this.ref.close(true); }
+
+  constructor() {
+    super();
+    setTimeout(() => document.querySelector<HTMLElement>('fl-side-move-dialog .keep')?.focus(), 60);
   }
 }

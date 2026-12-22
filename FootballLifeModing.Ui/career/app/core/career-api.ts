@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
+  LowerSide, SideMove,
   ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, NewsFeed, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
@@ -179,6 +180,11 @@ export class CareerApi {
   /** What your squad has been doing on the ball; your own club only (docs/match-detail.md). */
   player = (id: number) => this.get<PlayerCard>(`/players/${id}`);
   release = (id: number) => this.post<boolean>(`/players/${id}/release`);
+  /** Your reserve sides, who plays their matches, and moving a man between them and the first team (docs/b-team-plan.md). */
+  sides = () => this.get<LowerSide[]>('/sides');
+  setSidePlay = (id: number, you: boolean) => this.put<LowerSide>(`/sides/${id}/play`, { you });
+  sideMove = (id: number, to?: number) => this.get<SideMove>(`/players/${id}/side`, { to });
+  moveSide = (id: number, to: number) => this.post<SideMove>(`/players/${id}/side`, { to });
   renew = (id: number, wage: number, years: number) => this.post<PlayerCard>(`/players/${id}/renew`, { wage, years });
   /** The same offer, but giving back what he said rather than failing when he says no. */
   talkContract = (id: number, wage: number, years: number) => this.post<OfferResult>(`/players/${id}/talk`, { wage, years });

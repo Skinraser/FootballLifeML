@@ -85,7 +85,8 @@ public sealed partial class CareerGame
                              int level = 0)
     {
         var c = Current;
-        if (c != null && MyClub(c) is { } mine && clubId == mine) return Scouting.Yours;
+        // your club's men, and your reserve sides' (CareerGame.Family)
+        if (c != null && MyClub(c) is { } mine && clubId is { } at && FamilyRoot(at) == mine) return Scouting.Yours;
         var (league, nation, continent) = WhereYouWork();
         var near =
             competitionId != null && competitionId == league ? Scouting.OwnLeague

@@ -102,6 +102,12 @@ static class CareerEndpoints
         g.MapGet("/managers", (World w) => Get(w, c => c.Managers()));
         g.MapGet("/managers/{id:long}", (World w, long id) => Get(w, c => c.ManagerProfile(id)));
         g.MapGet("/players/{id:long}", (World w, long id) => Get(w, c => c.Player(id)));
+        // your reserve sides (docs/b-team-plan.md): which you have, who plays their matches, and
+        // moving a man between them and the first team (CareerGame.Family)
+        g.MapGet("/sides", (World w) => Get(w, c => c.MySidesBelow()));
+        g.MapPut("/sides/{id:long}/play", (World w, long id, SidePlayRequest r) => Run(w, c => c.SetYouPlay(id, r.You)));
+        g.MapGet("/players/{id:long}/side", (World w, long id, long? to) => Get(w, c => c.SideMove(id, to)));
+        g.MapPost("/players/{id:long}/side", (World w, long id, SideMoveRequest r) => Run(w, c => c.MoveSide(id, r.To)));
         g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
         // the same offer, but giving back what he said rather than throwing when he says no:
@@ -425,6 +431,8 @@ public sealed record TacticsRequest(string Formation, List<long?> Players, List<
 public sealed record AutoPickRequest(string? Formation);
 public sealed record TodayXiRequest(List<long?> Players, List<long?>? Bench = null);
 public sealed record TakerRequest(long? PlayerId);
+public sealed record SidePlayRequest(bool You);
+public sealed record SideMoveRequest(long To);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);
 public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years);

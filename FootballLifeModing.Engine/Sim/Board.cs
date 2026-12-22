@@ -49,6 +49,12 @@ public static class SeasonCalendar
     };
 
     /// <summary>The first day of the window open on this date, or null when none is open.</summary>
+    /// <summary>The day the next window opens, seen from a day out of one: 1 June, or 1 January.</summary>
+    public static DateOnly NextWindowOpens(DateOnly d) => d.Month is >= 2 and <= 5 ? new DateOnly(d.Year, 6, 1) : new DateOnly(d.Year + 1, 1, 1);
+
+    /// <summary>The day the window open now shuts, or, out of one, the day the next one will.</summary>
+    public static DateOnly ShutsNext(DateOnly d) => WindowEnds(d) ?? WindowEnds(NextWindowOpens(d))!.Value;
+
     public static DateOnly? WindowOpened(DateOnly d) => Window(d) switch
     {
         "Summer window" => new DateOnly(d.Year, 6, 1),

@@ -12,7 +12,9 @@ public sealed record CareerInfo(bool Started, string? Manager = null, long? Club
                                 // the country you manage beside the club, if you manage one: its team's id and name
                                 long? NationTeamId = null, string? NationTeam = null,
                                 // clubs have asked for pre-season friendlies and the answer is still yours to give
-                                bool Friendlies = false);
+                                bool Friendlies = false,
+                                // your club's B team, if it has one: its id, its name, and whether you play its matches (docs/b-team-plan.md)
+                                long? ReserveId = null, string? Reserve = null, bool ReserveYouPlay = false);
 
 /// <summary>
 /// A match on a screen. <paramref name="Kind"/> says which competition it belongs to — league,
@@ -159,7 +161,13 @@ public sealed record SquadRow(long Id, string Name, string Position, string Line
                               /// yours has watched, a range for one who has been (CareerGame.SquadAsSeen). Null for
                               /// your own players, whose Level is the truth.
                               /// </summary>
-                              string? LevelRead = null);
+                              string? LevelRead = null,
+                              /// <summary>A reserve side of yours: his games this season for the sides above it.</summary>
+                              int? FirstTeam = null,
+                              /// <summary>A reserve side of yours: over the age limit, so one of the three it may field.</summary>
+                              bool OverAge = false,
+                              /// <summary>A reserve side of yours: named for your first team's next match.</summary>
+                              bool Picked = false);
 
 public sealed record ContractView(long Wage, string Starts, string Ends, long? ReleaseClause, string Status);
 
@@ -250,8 +258,9 @@ public sealed record OfferResult(string Answer, long Asking, string Message, Ter
 /// <param name="Ticket">What one head through the turnstile is worth.</param>
 /// <param name="Income">What the club is reckoned to earn over a whole season.</param>
 /// <param name="Season">What it has actually taken and spent since the season began.</param>
+/// <param name="ReserveWages">What the club's reserve sides cost a week in wages, included in the wage bill (docs/b-team-plan.md).</param>
 public sealed record FinanceView(long Balance, long TransferBudget, long WageBudget, long WageBill, long SquadValue,
-                                 int Stadium, long GateMatch, long Ticket, IncomeView Income, LedgerView Season);
+                                 int Stadium, long GateMatch, long Ticket, IncomeView Income, LedgerView Season, long ReserveWages = 0);
 
 /// <param name="Club">The club he is at, for a player of yours out on loan; the club that owns him for one you have in.</param>
 public sealed record LoanView(long PlayerId, string Name, string Position, int Level, int Age, string Club,
@@ -511,3 +520,15 @@ public sealed record ClubChoice(long Id, string Name, int Players, int Strength,
 /// </summary>
 public sealed record TodayXiView(long FixtureId, bool Nation, bool Picked, bool Started, TacticsView Side,
                                  IReadOnlyList<long?> SheetXi, IReadOnlyList<long> SheetBench);
+
+/// <summary>One of your reserve sides: its name, league, coach, and whether you play its matches yourself.</summary>
+public sealed record LowerSideView(long Id, string Name, string? League, string? Coach, bool YouPlay, int Depth, long AboveId);
+
+/// <summary>
+/// Moving a man between your sides (docs/b-team-plan.md, part 3): who, from where to where, when
+/// he can go, his contract (which stays as it is), the over-age count below, and the coach's word.
+/// Blocked says why he cannot go, when he cannot.
+/// </summary>
+public sealed record SideMoveView(long PlayerId, string Player, string Position, int Age, int Level, long FromId, string From,
+                                  long ToId, string To, bool Down, bool UnderAge, bool Now, string When, string Contract,
+                                  int OverAge, int OverAgeLimit, string Coach, string Says, string? Blocked);

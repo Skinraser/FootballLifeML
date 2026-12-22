@@ -13,6 +13,7 @@ import { TeamTalk } from '../shared/team-talk';
 import { TeamLink } from '../shared/team-link';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TabBar } from '../shared/tab-bar';
+import { ChoiceRow } from '../shared/stepper';
 
 const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: '🟥', injury: '✚', sub: '⇄' };
 
@@ -23,7 +24,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
  */
 @Component({
   selector: 'fl-fixtures',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, TeamTalk, TeamLink, TabBar],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, TeamTalk, TeamLink, TabBar, ChoiceRow],
   template: `
     <div class="screen fixtures">
       <!-- the competitions are the screen's tabs (LT / RT), as on the mockup -->
@@ -31,6 +32,11 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
         <fl-tab-bar [tabs]="compLabels()" [selected]="compIndex()" (pick)="pickComp($event)" />
         <span class="muted comp-note">Competition</span>
         <span class="spacer"></span>
+        @if (state.side() === 'reserve') {
+          <!-- who plays the B team's matches (docs/b-team-plan.md, mockup 122): its coach unless you take them -->
+          <fl-choice class="who-plays" label="B team matches" [options]="whoPlays()" [value]="state.info()?.reserveYouPlay ?? false"
+                     (valueChange)="setWhoPlays(!!$event)" />
+        }
         @if (state.info()?.friendlies) {
           <button type="button" class="chip warn friendlies-chip" (click)="state.openFriendlies()">Pre-season friendlies to choose</button>
         }
@@ -299,6 +305,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     /* ------------------------------------------- the competitions, as tabs */
     .fx-top { display: flex; align-items: center; gap: 14px; }
     .fx-top .comp-note, .fx-top .season-note { font-size: 13px; }
+    .fx-top .who-plays { width: 420px; }
 
     /* --------------------------------------------- the season, month by month */
     .season-list { display: flex; flex-direction: column; min-height: 0; padding: 12px; }
@@ -724,11 +731,14 @@ export class FixturesPage extends CareerPage {
   protected async load() {
     const [list, link, home] = await Promise.all([
       // the team on show: a country has no league, so no table either to draw the pace from
-      this.api.fixtures(this.state.side() === 'nation' ? { side: 'nation' } : {}), this.api.gameLink(),
-      this.state.side() === 'nation' ? Promise.resolve(null) : this.api.home().catch(() => null),
+      this.api.fixtures(this.state.side() === 'nation' ? { side: 'nation' }
+        : this.state.side() === 'reserve' ? { clubId: this.state.teamId() ?? undefined } : {}), this.api.gameLink(),
+      this.state.side() !== 'club' ? Promise.resolve(null) : this.api.home().catch(() => null),
     ]);
     this.fixtures.set(list);
     this.link.set(link);
+    if (this.state.side() === 'reserve')
+      void this.api.sides().then(s => this.coach.set(s.find(x => x.id === this.state.teamId())?.coach ?? null)).catch(() => null);
     void this.api.gameOfWeek().then(g => this.gotw.set(g)).catch(() => this.gotw.set(null));
     // the table is what the pace lines are drawn from (the race card)
     this.table.set((home?.table ?? []).map(r => ({ club: r.club, points: r.points, played: r.played })));
@@ -776,8 +786,26 @@ export class FixturesPage extends CareerPage {
     return f.homeId === yours ? { id: f.awayId, name: f.away } : { id: f.homeId, name: f.home };
   }
 
+  /** The B team's matches: its coach's, or yours. */
+  protected readonly whoPlays = computed(() => [
+    { key: false, label: `${this.coach() ?? 'Its coach'} plays them` },
+    { key: true, label: 'You play them' },
+  ]);
+  private readonly coach = signal<string | null>(null);
+
+  protected async setWhoPlays(you: boolean) {
+    const id = this.state.teamId();
+    if (id === null || you === (this.state.info()?.reserveYouPlay ?? false)) return;
+    await this.notify.guard(async () => {
+      await this.api.setSidePlay(id, you);
+      this.notify.info(you ? 'You play the B team\'s matches from now on' : 'The B team\'s coach plays its matches from now on');
+      await this.state.refresh();
+    });
+  }
+
   protected playedBy(by: string | null) {
-    return by === 'live' ? 'Played here, minute by minute'
+    return by === 'coach' ? 'Played by the B team\'s coach'
+      : by === 'live' ? 'Played here, minute by minute'
       : by === 'fl26-detail' ? 'Played in FL26'
       : by === 'fl26' ? 'Played in FL26 (score only; the detail is the sim\'s)' : 'Simulated';
   }

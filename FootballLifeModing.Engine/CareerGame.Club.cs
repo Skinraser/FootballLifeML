@@ -26,8 +26,11 @@ public sealed partial class CareerGame
         var slots = new Dictionary<long, string>();
         if (club == MyClub(c))
             foreach (var (p, s) in OnSheet(() => LineupOf(club, squad)).Filled) slots[p.Id] = s.Name;
-        return squad.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
+        var rows = squad.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
             .Select(p => SquadRowOf(p, x, slots.GetValueOrDefault(p.Id))).ToList();
+        // a reserve side of yours: each man's games for the sides above, whether he is over the age
+        // limit, and whether you have named him for your first team (CareerGame.Family)
+        return IsLowerSide(club) && MyClub(c) is { } mine && FamilyRoot(club) == mine ? LowerSideRows(club, rows, c.Date) : rows;
     }
 
     /// <summary>
@@ -40,7 +43,7 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var rows = SquadList(clubId);
-        if (clubId is not { } club || club == MyClub(c) || club == c.NationClubId) return rows;
+        if (clubId is not { } club || club == MyClub(c) || club == c.NationClubId || FamilyRoot(club) == MyClub(c)) return rows;
         return rows.Select(r =>
         {
             var known = KnowledgeOf(r.Id);
@@ -105,8 +108,10 @@ public sealed partial class CareerGame
         var scale = PayScale(clubId);
         long Unwritten(int level, int age) =>
             Contracts.Wage(Economy.Value(level, age), SquadStatus.Of(levels.Count(l => l > level), age), scale);
-        return new RowContext(SeasonStats(ClubSeason(clubId), players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
-            TrainingRules.PotentialSpread(StaffAt(clubId)), Unwritten);
+        // your reserve sides are yours to know as your first team is (CareerGame.Family)
+        return new RowContext(SeasonStats(ClubSeason(clubId), players), ContractsAt(clubId), growth, state, c.GameDate,
+            MyClub(c) is { } mine && FamilyRoot(clubId) == mine, loans,
+            TrainingRules.PotentialSpread(StaffAt(FamilyRoot(clubId))), Unwritten);
     }
 
     static SquadRow SquadRowOf(SquadPlayer p, RowContext x, string? slot)
@@ -138,24 +143,29 @@ public sealed partial class CareerGame
     {
         var c = Require();
         if (MyClub(c) is not { } club) return null;
-        var squad = Squad(club, c.Date);
+        // the first team as it plays, with the B team's men you named; and the rest of the B team's
+        // young men after the first team's own, to be named (CareerGame.Family)
+        var squad = PlayingSquad(club, c.Date);
         var lineup = LineupOf(club, squad);
         var x = ContextFor(club, squad.Select(p => p.Id).ToList());
+        SquadRow RowOf(SquadPlayer p, string? slot) => p.ClubId == club ? SquadRowOf(p, x, slot) : BelowRow(p, slot);
+        var below = BelowForFirstTeam(club, c.Date).Where(p => squad.All(m => m.Id != p.Id)).ToList();
         var squads = Squads(c.CompetitionId, c.Date);
         var slots = lineup.Formation.Slots.Select((s, i) =>
         {
             var p = lineup.Players[i];
-            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : SquadRowOf(p, x, s.Name), p?.LevelAt(s.Position),
-                squad.ToDictionary(m => m.Id, m => m.LevelAt(s.Position)));
+            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : RowOf(p, s.Name), p?.LevelAt(s.Position),
+                squad.Concat(below).ToDictionary(m => m.Id, m => m.LevelAt(s.Position)));
         }).ToList();
         var inXi = lineup.Filled.Select(f => f.Player.Id).ToHashSet();
         var bench = squad.Where(p => !inXi.Contains(p.Id)).OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
-            .Select(p => SquadRowOf(p, x, null)).ToList();
+            .Select(p => RowOf(p, null))
+            .Concat(below.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level).Select(p => BelowRow(p, null))).ToList();
         // your XI against the other clubs' best
         var strength = lineup.Strength;
         var rank = 1 + squads.Where(s => s.Key != club).Count(s => BestXi(s.Key, s.Value).Strength > strength);
         var plan = MyPlan();
-        var subs = FillBench(lineup, squad, SavedBench(false)).Select(p => SquadRowOf(p, x, null)).ToList();
+        var subs = FillBench(lineup, squad, SavedBench(false)).Select(p => RowOf(p, null)).ToList();
         return new TacticsView(c.Formation, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(strength, 1), bench, rank,
             squads.Count, Of(plan), Shape(lineup, plan), subs, SetPiecesOf(lineup, NamedFor(false)), Drills(club, c.Date));
     }
@@ -173,7 +183,8 @@ public sealed partial class CareerGame
         var club = AtWork(c);
         var f = Formations.ByName(formation);
         if (players.Count > f.Slots.Count) throw new ArgumentException($"{formation} has {f.Slots.Count} places");
-        var squad = Squad(club, c.Date).Select(p => p.Id).ToHashSet();
+        // your own men, and the B team's under the age limit (CareerGame.Family)
+        var squad = Squad(club, c.Date).Concat(BelowForFirstTeam(club, c.Date)).Select(p => p.Id).ToHashSet();
         var ids = players.OfType<long>().ToList();
         if (ids.Any(id => !squad.Contains(id))) throw new ArgumentException("only your own players can be picked");
         if (ids.Distinct().Count() != ids.Count) throw new ArgumentException("a player can only play in one place");
@@ -185,7 +196,7 @@ public sealed partial class CareerGame
             players.Select((p, i) => (p, i)).Where(x => x.p != null).Select(x => new { slot = x.i, player = x.p }), tx);
         tx.Commit();
         // fill the gaps now, so what's saved is what plays
-        var lineup = LineupOf(club, Squad(club, c.Date));
+        var lineup = LineupOf(club, PlayingSquad(club, c.Date));
         SaveLineup(lineup);
         return Tactics()!;
     }
@@ -245,7 +256,8 @@ public sealed partial class CareerGame
         var reckon = Reckon(level, id, known);
         var valueRead = ValueAsRead(id, level, reckon, age, clubId, (int)growth.Potential);
         var mine = MyClub(c);
-        var yours = clubId == mine;
+        // a man of your B team is yours as surely as one of the first team (CareerGame.Family)
+        var yours = clubId is { } registered && mine is { } managing && FamilyRoot(registered) == managing;
         var k = ContractOf(id);
         var contract = k == null ? null : new ContractView(k.Wage, k.Starts, k.Ends, k.ReleaseClause, k.Status);
         // what he is paid now: his contract, or — for the many men the world never wrote one for —
@@ -256,7 +268,7 @@ public sealed partial class CareerGame
         var paid = k?.Wage ?? (clubId is { } his ? Uncontracted(id, his, c.Date) : Economy.Wage(value));
 
         long? asking = null;
-        if (clubId is { } other && other != mine) asking = AskingFor(id, level, age, other, k?.Ends, c.Date, KeyPlayer(other, id, c.Date));
+        if (clubId is { } other && !yours) asking = AskingFor(id, level, age, other, k?.Ends, c.Date, KeyPlayer(other, id, c.Date));
         else if (clubId == null) asking = 0;
         TermsView? terms = null;
         if (growth.Retired == 0)

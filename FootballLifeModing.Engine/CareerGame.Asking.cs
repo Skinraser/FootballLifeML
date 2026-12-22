@@ -101,6 +101,12 @@ public sealed partial class CareerGame
     {
         if (ContractOf(playerId) is not { } k) return 1;
         var club = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @playerId", new { playerId }) ?? k.ClubId;
+        // a man over the age limit in a reserve side has been dropped: his football is the first
+        // team's, and what he plays down there is not it (docs/b-team-plan.md, part 6). A young man's
+        // B team minutes are his football, and count as they are.
+        if (IsLowerSide(club) && _conn.ExecuteScalar<string?>("SELECT birth_date FROM player WHERE id = @playerId", new { playerId }) is { } born
+            && !UnderAgeLimit(born, d))
+            club = FamilyRoot(club);
         if (FullyRecorded(club))
         {
             // from the day he came, if that was within the year: a transfer, or the start of a loan

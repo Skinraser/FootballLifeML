@@ -607,6 +607,8 @@ public sealed partial class CareerGame
                 squads[p.ClubId].Add(p);
         // a national team owns nobody; it fields the squad picked for the window it is playing in
         foreach (var id in NationsAmong(ids)) squads[id] = NationalSquadOn(id, at);
+        // a club and its reserve sides share their men under one rule (CareerGame.Family)
+        WithFamilies(squads, at);
         foreach (var id in ids.Where(id => squads[id].Count(p => p.Available) < 11 || !squads[id].Any(p => p.Available && p.Position == Positions.GK)))
             squads[id] = StandIns(id, squads[id]);
         return squads;

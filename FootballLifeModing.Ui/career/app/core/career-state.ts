@@ -8,11 +8,15 @@ import { FriendliesDialog } from '../shared/friendlies-dialog';
 import { CareerApi } from './career-api';
 import { CareerInfo, ContinueResult, HomeView, Message } from './models';
 
-export type Side = 'club' | 'nation';
+/** The team the Team and Season screens show: the club, the country you manage beside it, or the club's B team. */
+export type Side = 'club' | 'nation' | 'reserve';
 const SIDE_KEY = 'fl-career-side';
 
 function readSide(): Side {
-  try { return localStorage.getItem(SIDE_KEY) === 'nation' ? 'nation' : 'club'; } catch { return 'club'; }
+  try {
+    const s = localStorage.getItem(SIDE_KEY);
+    return s === 'nation' || s === 'reserve' ? s : 'club';
+  } catch { return 'club'; }
 }
 
 /**
@@ -85,15 +89,29 @@ export class CareerState {
   private readonly chosenSide = signal<Side>(readSide());
   readonly hasNation = computed(() => (this.info()?.nationTeamId ?? null) !== null);
   /** Both jobs at once: only then is there anything to switch between. */
-  readonly canSwitch = computed(() => this.hasNation() && this.info()?.managing !== false);
+  /** Your club has a B team (docs/b-team-plan.md): the switch can show it too. */
+  readonly hasReserve = computed(() => (this.info()?.reserveId ?? null) !== null && this.info()?.managing !== false);
+  readonly canSwitch = computed(() => (this.hasNation() && this.info()?.managing !== false) || this.hasReserve());
   readonly side = computed<Side>(() => {
-    if (!this.hasNation()) return 'club';
-    if (this.info()?.managing === false) return 'nation';
-    return this.chosenSide();
+    if (this.info()?.managing === false) return this.hasNation() ? 'nation' : 'club';
+    const chosen = this.chosenSide();
+    if (chosen === 'nation' && this.hasNation()) return 'nation';
+    if (chosen === 'reserve' && this.hasReserve()) return 'reserve';
+    return 'club';
   });
-  /** The team on show: the club's id, or the country's team's. */
-  readonly teamId = computed(() => this.side() === 'nation' ? this.info()?.nationTeamId ?? null : this.info()?.clubId ?? null);
-  readonly teamName = computed(() => this.side() === 'nation' ? this.info()?.nationTeam ?? '' : this.info()?.club ?? '');
+  /** The side for the screens a B team has no version of (tactics): the club's or the country's. */
+  readonly team = computed<'club' | 'nation'>(() => this.side() === 'nation' ? 'nation' : 'club');
+  /** The team on show: the club's id, the country's team's, or the B team's. */
+  readonly teamId = computed(() => {
+    const i = this.info();
+    const side = this.side();
+    return side === 'nation' ? i?.nationTeamId ?? null : side === 'reserve' ? i?.reserveId ?? null : i?.clubId ?? null;
+  });
+  readonly teamName = computed(() => {
+    const i = this.info();
+    const side = this.side();
+    return side === 'nation' ? i?.nationTeam ?? '' : side === 'reserve' ? i?.reserve ?? '' : i?.club ?? '';
+  });
 
   setSide(side: Side) {
     this.chosenSide.set(side);

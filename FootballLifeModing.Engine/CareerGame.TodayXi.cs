@@ -93,7 +93,7 @@ public sealed partial class CareerGame
     }
 
     IReadOnlyList<SquadPlayer> SideSquad(bool nation, long side) =>
-        nation ? NationalSquadOn(side, Require().Date) : Squad(side, Require().Date);
+        nation ? NationalSquadOn(side, Require().Date) : PlayingSquad(side, Require().Date);
 
     /// <summary>
     /// The side for a match: as it plays today (the pick, or the sheet when there is none), and the
@@ -130,7 +130,8 @@ public sealed partial class CareerGame
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM match_live WHERE fixture_id = @fixtureId", new { fixtureId }) > 0)
             throw new InvalidOperationException("the match has kicked off: make changes from the touchline");
         var squad = SideSquad(nation, side);
-        var ids = squad.Select(p => p.Id).ToHashSet();
+        // your own men and the B team's under the age limit, whom a pick may name without moving them (CareerGame.Family)
+        var ids = squad.Select(p => p.Id).Concat(nation ? [] : BelowForFirstTeam(side, Require().Date).Select(p => p.Id)).ToHashSet();
         var slots = OnSheet(() => LineupOf(side, squad)).Formation.Slots.Count;
         if (players.Count > slots) throw new ArgumentException($"the side has {slots} places");
         var xi = players.OfType<long>().ToList();
@@ -143,6 +144,8 @@ public sealed partial class CareerGame
         if (subs.Distinct().Count() != subs.Count) throw new ArgumentException("a player can only sit in one place");
 
         WritePick(nation, fixtureId, players, named);
+        // the side as it now plays, with the B team's men just named in it
+        squad = WithPick(fixtureId, () => SideSquad(nation, side));
         // fill the gaps now, as the sheet does, so what is kept is what plays
         var (filledXi, filledBench) = WithPick(fixtureId, () => XiAndBench(side, squad));
         var (sheetXi, sheetBench) = OnSheet(() => XiAndBench(side, squad));

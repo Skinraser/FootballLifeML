@@ -396,11 +396,21 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             WHERE cl.id = @club AND co.id = @competition
             """, new { club = c.ClubId, competition = c.CompetitionId });
         var unread = (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM message WHERE read = 0");
+        // a career started before B teams were one club with their first team gets its B team's
+        // contracts and potentials the first time it is opened (CareerGame.Family)
+        if (Managing(c) && MyClub(c) is { } mine && LowerSides(mine).Count > 0 && _conn.ExecuteScalar<long>("""
+                SELECT count(*) FROM player p LEFT JOIN contract k ON k.player_id = p.id
+                WHERE p.club_id IN (SELECT id FROM club WHERE parent_club_id = @mine) AND k.player_id IS NULL
+                """, new { mine }) > 0)
+            EnsurePeople(new() { [mine] = Squad(mine, c.Date) }, c.SeasonYear, c.Date);
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
+        // your B team, the one the Team and Season screens can show beside the first team (CareerGame.Family)
+        var reserve = Managing(c) ? MySidesBelow().FirstOrDefault() : null;
         return new CareerInfo(true, c.ManagerName, c.ClubId, names.Club, c.CompetitionId, names.Competition, names.Nation, c.GameDate,
             YourSeasonLabel(c, YourSeason(c)), unread, SeasonCalendar.Window(c.Date), (int)c.BoardConfidence, SeasonOverForNow(c), position,
             Managing(c), Arrives() is { } arrives ? Iso(arrives) : null,
-            c.NationClubId, c.NationClubId is { } nation ? ClubName(nation) : null, FriendliesToChoose(c));
+            c.NationClubId, c.NationClubId is { } nation ? ClubName(nation) : null, FriendliesToChoose(c),
+            reserve?.Id, reserve?.Name, reserve?.YouPlay ?? false);
     }
 
     /// <summary>Contracts for a running career that has none, with wage budgets that fit them.</summary>
@@ -570,8 +580,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var mineToday = _conn.ExecuteScalar<long?>("""
             SELECT id FROM fixture WHERE date <= @next AND home_goals IS NULL
               AND (home_club_id IN @sides OR away_club_id IN @sides)
-            ORDER BY date, id LIMIT 1
-            """, new { next, sides = MySides(c) });
+            ORDER BY date, (home_club_id IN @lower OR away_club_id IN @lower), id LIMIT 1
+            """, new { next, sides = MySides(c), lower = YourLowerSides(c) });
         var raisedToday = upTo.Raised.Concat(RaisedSince(beforePlay)).DistinctBy(m => m.Id).ToList();
         if (mineToday != null)
         {
@@ -599,8 +609,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             SELECT f.id, h.name, a.name, f.date FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
             WHERE f.season IN @s AND f.home_goals IS NULL AND f.date <= @date
               AND (f.home_club_id IN @sides OR f.away_club_id IN @sides)
-            ORDER BY f.date, f.id
-            """, new { s = MySeasons(c), date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
+            ORDER BY f.date, (f.home_club_id IN @lower OR f.away_club_id IN @lower), f.id
+            """, new { s = MySeasons(c), date = c.GameDate, sides = MySides(c), lower = YourLowerSides(c) }).FirstOrDefault();
         if (waiting.Id != 0)
             return new ContinueResult(waiting.Date, "match", played, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it",
                                       news.Alerts, Fixture: waiting.Id, News: news.News);
@@ -750,6 +760,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             ScoutsReport(d);
             if (d.DayOfWeek == DayOfWeek.Monday)
             {
+                // the world's clubs put their men where they will play: the young outside the best
+                // twenty down to the B team, a short first team filled from it (CareerGame.Family)
+                FamilyMoves(d);
                 PayWeekly();
                 // and where that leaves your own books, kept week by week for the finances screen
                 KeepFinanceWeek(d);
@@ -814,6 +827,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // and the new owners' money in and out (CareerGame.Takeovers)
                 OwnersMonth(d);
                 if (MyClub(c) is { } at) MonthlyReport(d, at);
+                // and the B team coach's read of his young men (CareerGame.Family)
+                if (!_beforeYouArrived) CoachesRead(d);
                 PlayerOfTheMonth(d);
                 // the month just gone, in the manager's diary (CareerGame.Diary)
                 if (!_beforeYouArrived) WriteDiary(d);
@@ -838,6 +853,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // next round is only drawn once every tie of this one is decided. So the world stops
             // here and gives the match back to you, rather than running on past the days that
             // round would have been drawn on and leaving the knockout stuck for the season.
+            // whatever a reserve side took or spent today is its first team's (CareerGame.Family)
+            SweepFamilies();
             // a job falling open, a club making up its mind about you, an offer put to you
             JobsDay(d, c.SeasonYear);
             // and a contract of yours about to run out, which is a warning rather than news
@@ -940,6 +957,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var sides = new List<long>();
         if (Managing(c)) sides.Add(c.ClubId);
         if (c.NationClubId is { } team) sides.Add(team);
+        // and your reserve sides whose matches you play yourself (CareerGame.Family)
+        if (Managing(c)) sides.AddRange(SidesYouPlay(c));
         return sides.Count == 0 ? [0] : sides;
     }
 

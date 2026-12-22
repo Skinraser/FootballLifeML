@@ -132,7 +132,7 @@ export interface TodayXiData { fixtureId: number; opponent: string; when: string
                     <button class="man cand" type="button" [class.out]="c.unavailable" [class.playing]="c.at !== null" [attr.data-cand]="ci"
                             (keydown)="candKey($event, ci)" (focus)="candOn.set(ci)" (click)="choose(c)">
                       <span class="pos" [style.color]="lineColour(c.line)">{{ c.position }}</span>
-                      <span class="nm">{{ c.name }}@if (c.at !== null) { <small class="xi"> · XI {{ slotName(c.at) }}</small> }@if (c.sub !== null) { <small class="xi"> · Sub {{ c.sub + 1 }}</small> }@if (c.unavailable) { <small> · {{ reason(c.unavailable) }}</small> }</span>
+                      <span class="nm">{{ c.name }}@if (!x.nation && c.club) { <small class="b" [title]="'From ' + c.club + ': plays for you without moving'">B</small> }@if (c.at !== null) { <small class="xi"> · XI {{ slotName(c.at) }}</small> }@if (c.sub !== null) { <small class="xi"> · Sub {{ c.sub + 1 }}</small> }@if (c.unavailable) { <small> · {{ reason(c.unavailable) }}</small> }</span>
                       <span class="fit"><i [style.width.%]="c.fitness" [style.background]="fitColour(c.fitness)"></i></span>
                       <span class="ovr n" [class]="band(c.there)">{{ c.there }}</span>
                     </button>
@@ -259,6 +259,7 @@ export interface TodayXiData { fixtureId: number; opponent: string; when: string
     .man .nm { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .man .nm small { color: var(--pink); }
     .man .xi { color: #6fe6d3 !important; }
+    .man .nm small.b { margin-left: 6px; padding: 0 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 10px; }
     .man .fit { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
     .man .fit i { display: block; height: 100%; border-radius: 3px; }
     .man .ovr { text-align: center; border-radius: 7px; font-size: 15px; }

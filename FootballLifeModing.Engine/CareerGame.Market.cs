@@ -98,7 +98,7 @@ public sealed partial class CareerGame
         var deals = new List<BoughtDeal>();
         foreach (var (club, squad) in squads)
         {
-            if (club == MyClub(c)) continue;
+            if (club == MyClub(c) || IsLowerSide(club)) continue;
             var rng = Seeded.Rng(c.Seed, 8, club * 100_000 + d.DayNumber);
             // a line of his shape without the starters it needs puts him in the market whatever the
             // day, and it is that line he goes for (Sim/LineCover.cs)

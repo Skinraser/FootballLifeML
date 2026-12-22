@@ -45,6 +45,8 @@ public sealed partial class CareerGame
         public const string Rival = "rival";
         /// <summary>The weekly wage bill kept under a figure.</summary>
         public const string Wages = "wages";
+        /// <summary>The B team kept in its league (docs/b-team-plan.md).</summary>
+        public const string Reserves = "reserves";
     }
 
     /// <summary>How hard a board presses an ask, and what meeting or missing it is worth (docs/board.md).</summary>

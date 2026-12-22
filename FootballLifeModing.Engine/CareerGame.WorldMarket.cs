@@ -329,6 +329,8 @@ public sealed partial class CareerGame
 
         foreach (var club in traders)
         {
+            // a reserve side's men are its first team's, and so is the buying (CareerGame.Family)
+            if (IsLowerSide(club.Club)) continue;
             var rng = Seeded.Rng(seed, 22, club.Club * 100_000 + d.DayNumber);
             // a club without the keepers it needs is in the market every day it can be, not one in four
             // a club with a line it cannot fill from its own starters is in the market every day it

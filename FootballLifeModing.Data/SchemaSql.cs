@@ -1285,6 +1285,18 @@ static class SchemaSql
                                                            score REAL NOT NULL, why TEXT, parts TEXT, yours INTEGER NOT NULL DEFAULT 0,
                                                            named TEXT NOT NULL, PRIMARY KEY (season, award, place))
             """;
+        // a club and its reserve sides are one club (docs/b-team-plan.md). Your own lower sides:
+        // whether you play their matches yourself or their coach does (no row: the coach)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_lower_side (club_id INTEGER PRIMARY KEY, you_play INTEGER NOT NULL DEFAULT 0)
+            """;
+        // a man of a lower side who played for a side above it: the day, the side, and how long, so
+        // he sits out the lower side's match of the same round, and his first-team games can be counted
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_family_played (player_id INTEGER NOT NULL, date TEXT NOT NULL, club_id INTEGER NOT NULL,
+                                                             started INTEGER NOT NULL, minutes INTEGER NOT NULL,
+                                                             PRIMARY KEY (player_id, date, club_id))
+            """;
     }
 
     static string Column(FieldDef f)

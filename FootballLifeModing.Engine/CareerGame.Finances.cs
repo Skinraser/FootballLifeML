@@ -181,6 +181,31 @@ public sealed partial class CareerGame
             };
         }).ToList();
 
+        // a club and its reserve sides are one club (docs/b-team-plan.md): the B team's wages, its
+        // running costs and what it takes are its first team's, and its own row keeps nothing but
+        // the name the table needs. The first team's wage budget grows by what the B team costs,
+        // so paying it is planned for rather than found missing every Monday.
+        if (Parents().Count > 0)
+        {
+            var byClub = plans.ToDictionary(p => p.club);
+            foreach (var side in Parents().Keys.OrderByDescending(k => ReserveTeams.Depth(k, ParentOf())))
+            {
+                if (!byClub.TryGetValue(side, out var l) || !byClub.TryGetValue(FamilyRoot(side), out var r)) continue;
+                var familyBill = r.bill + l.bill;
+                byClub[r.club] = r with
+                {
+                    bill = familyBill, running = ClubFinance.Running(familyBill), operating = r.operating + l.operating,
+                    tv = r.tv + l.tv, commercial = r.commercial + l.commercial, gate = r.gate + l.gate, wage = r.wage + l.bill,
+                };
+                byClub[side] = l with
+                {
+                    bill = 0, running = 0, operating = 0, tv = 0, commercial = 0, gate = 0, wage = 0, transfer = 0,
+                    balance = balances.ContainsKey(side) ? l.balance : 0,
+                };
+            }
+            plans = plans.Select(p => byClub[p.club]).ToList();
+        }
+
         // only the clubs whose season ends today are given the next one's money (CareerGame.SeasonTurn)
         plans = plans.Where(p => Turning(p.club)).ToList();
         using var tx = _conn.BeginTransaction();
@@ -494,6 +519,9 @@ public sealed partial class CareerGame
     void MoveMoney(long? from, long to, long fee, long wage, long oldWage, (long Transfers, long WagesWeekly) toBudgets,
                    SqliteTransaction tx)
     {
+        // a reserve side has no money of its own: a man bought into it, or sold out of it, is its first team's business
+        to = FamilyRoot(to);
+        if (from is { } f) from = FamilyRoot(f);
         _conn.Execute("""
             UPDATE career_club SET balance = balance - @fee, transfer_budget = transfer_budget - @fee,
                                    out_transfers = out_transfers + @fee,
@@ -517,7 +545,7 @@ public sealed partial class CareerGame
             UPDATE career_club SET wage_bill = max(0, wage_bill - @wage),
                                    running_cost = max(0, wage_bill - @wage) * @running / 100
             WHERE club_id = @club
-            """, new { club, wage, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
+            """, new { club = FamilyRoot(club), wage, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
 
     // ---- what is shown ----
 
@@ -528,14 +556,16 @@ public sealed partial class CareerGame
         var m = _conn.Rows<MoneyRow>($"SELECT {MoneyColumns} FROM career_club WHERE club_id = @clubId", new { clubId }).FirstOrDefault()
                 ?? new MoneyRow();
         var gate = m.GateMatch * ClubFinance.HomeMatches;
-        return new FinanceView(m.Balance, m.TransferBudget, m.WageBudget, WageBill(clubId, squad),
+        // a club's reserve sides are paid out of its wage bill and budget (CareerGame.Family)
+        var reserves = LowerSides(clubId).Count > 0 ? LowerSidesWages(clubId, c.Date) : 0;
+        return new FinanceView(m.Balance, m.TransferBudget, m.WageBudget, WageBill(clubId, squad) + reserves,
             squad.Sum(p => Economy.Value(p.Level, p.Age)),
             (int)m.Stadium, m.GateMatch, ClubFinance.Ticket(gate, (int)Math.Max(1, m.Stadium)),
             new IncomeView(gate, m.TvIncome, m.CommercialIncome, gate + m.TvIncome + m.CommercialIncome),
             new LedgerView(m.InGate, m.InTv, m.InCommercial, m.InPrize, m.InTransfers,
                 m.OutWages, m.OutRunning, m.OutTransfers,
                 m.InGate + m.InTv + m.InCommercial + m.InPrize + m.InTransfers
-                - m.OutWages - m.OutRunning - m.OutTransfers));
+                - m.OutWages - m.OutRunning - m.OutTransfers), reserves);
     }
 
     const string MoneyColumns = """

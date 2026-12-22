@@ -31,6 +31,7 @@ public sealed partial class CareerGame
         if (b.Local >= 0.6) AskForHomePlayers(c, on, season, b, opens);
         AskToFinishAboveTheRival(c, on, season, b);
         if (b.Careful >= 0.7 && f.WageBill * 52 > income * 0.6) AskToHoldTheWages(c, on, season, f);
+        if (b.Develops >= 0.45) AskToKeepTheBTeamUp(c, on, season, b);
         _askRanks = null;
     }
 
@@ -180,6 +181,36 @@ public sealed partial class CareerGame
             weight: ObjectiveWeights.Should);
     }
 
+    // ---- the B team ----
+
+    /// <summary>
+    /// Keep the B team in its league (docs/b-team-plan.md, More from real life 2): asked only where
+    /// it means something — a board that develops its own, a B team in a league that sends clubs
+    /// down, and either a level below the first team, where the young men are closest to it, or
+    /// with a squad that would be in a fight. Judged on the B team's place in its table.
+    /// </summary>
+    void AskToKeepTheBTeamUp(Row c, DateOnly on, int season, BoardCharacter b)
+    {
+        if (LowerSides(c.ClubId).FirstOrDefault() is not (> 0 and var side)) return;
+        if (_conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @side", new { side }) is not { } league) return;
+        var drop = DropFrom(league);
+        if (drop <= 1) return;
+        var levels = LeagueTiers();
+        var gap = levels.GetValueOrDefault(league, 2) - levels.GetValueOrDefault(c.CompetitionId, 1);
+        var squads = Squads(league, on);
+        var ranks = StrengthRanks(squads);
+        var rank = ranks.GetValueOrDefault(side, squads.Count);
+        var fight = rank >= drop - 3;
+        if (gap != 1 && !fight) return;
+        var name = ClubName(side);
+        var said = gap == 1
+            ? $"{name} a division below the first team is where the club's young men learn the game, and the board wants it kept there."
+            : $"{name}'s squad would be in a fight this year, and the board would rather the young men played at this level than the one below.";
+        Objective(c, on, season, ObjectiveKinds.Reserves, league.ToString(CultureInfo.InvariantCulture), "The B team", 1,
+            $"Keep {name} up", $"{said} Judged on its final table: above the places that go down.",
+            weight: b.Develops >= 0.75 && fight ? ObjectiveWeights.Should : ObjectiveWeights.Like);
+    }
+
     // ---- judging them ----
 
     /// <summary>Where one of these asks stands at the season's write-up, and what to say about it.</summary>
@@ -220,6 +251,15 @@ public sealed partial class CareerGame
             {
                 var bill = Finance(club).WageBill;
                 return (bill, $"finished with a wage bill of €{Money(bill)} a week");
+            }
+            case ObjectiveKinds.Reserves:
+            {
+                if (!long.TryParse(o.Competition, NumberStyles.Integer, CultureInfo.InvariantCulture, out var league)) return (null, "");
+                var side = LowerSides(club).FirstOrDefault();
+                var row = Table(league, season: season).FirstOrDefault(r => r.ClubId == side);
+                var drop = DropFrom(league);
+                if (row == null || drop <= 1) return (null, "");
+                return (row.Position < drop ? 1 : 0, $"{row.Club} finished {Ordinal(row.Position)}");
             }
             default:
                 return (null, "");

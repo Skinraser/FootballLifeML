@@ -47,6 +47,16 @@ const COLUMNS: { key: string; label: string; title: string; num?: boolean; value
 ];
 
 /**
+ * The B team's columns (docs/b-team-plan.md, mockup 119): the club's, with his games for the first
+ * team this season beside his level.
+ */
+const RESERVE_COLUMNS: typeof COLUMNS = [
+  ...COLUMNS.slice(0, 4),
+  { key: 'first', label: '1st', title: 'Games for the first team this season', num: true, value: r => r.firstTeam ?? 0 },
+  ...COLUMNS.slice(4),
+];
+
+/**
  * A national squad's columns: no contracts, wages or potential — a country pays nobody and
  * develops nobody — but each man's club, and his caps, goals and ratings for the country.
  */
@@ -91,7 +101,7 @@ const RADAR: [string, string[]][] = [
       <!-- --------------------------------------------------- the shape of it -->
       <div class="strip">
         <div class="title">
-          <span class="label team">{{ nation() ? 'National squad' : 'First team' }} · {{ rows().length }} players</span>
+          <span class="label team">{{ nation() ? 'National squad' : reserve() ? state.info()?.reserve : 'First team' }} · {{ rows().length }} players</span>
           <h1>Squad</h1>
           <p>Avg level <b class="n">{{ averages().level }}</b> · age <b class="n">{{ averages().age }}</b>
              · value <b class="n">{{ money(averages().value) }}</b></p>
@@ -157,10 +167,13 @@ const RADAR: [string, string[]][] = [
                       @if (p.slot) { <span class="xi" title="In your starting XI">XI</span> }
                       @if (p.unavailable) { <span class="flag out" [title]="reason(p.unavailable)">{{ reasonTag(p.unavailable) }}</span> }
                       @if (p.loan) { <span class="flag loan" [title]="p.loan">LOAN</span> }
+                      @if (p.overAge) { <span class="flag over" title="Over 23: one of the three over-age men the B team may field">23+</span> }
+                      @if (p.picked) { <span class="flag first" title="Named for the first team's next match">1ST</span> }
                     </td>
                     @if (nation()) { <td class="club">{{ p.club }}</td> }
                     <td class="num">{{ p.age }}</td>
                     <td class="num"><span class="ovr n" [class]="tier(p.level)">{{ p.level }}</span></td>
+                    @if (reserve()) { <td class="num">{{ p.firstTeam || '' }}</td> }
                     @if (!nation()) {
                       <td class="num pot">{{ p.potential ?? '' }}</td>
                       <td class="num" [class.up]="p.levelChange > 0" [class.down]="p.levelChange < 0">{{ p.levelChange > 0 ? '+' + p.levelChange : p.levelChange || '' }}</td>
@@ -345,6 +358,8 @@ const RADAR: [string, string[]][] = [
     td.name .xi { background: var(--accent-soft); color: var(--accent); }
     td.name .flag.out { background: var(--danger-soft); color: var(--pink); }
     td.name .flag.loan { background: rgba(90, 169, 255, .14); color: var(--info); }
+    td.name .flag.over { background: var(--fill); color: var(--muted); }
+    td.name .flag.first { background: var(--accent-soft); color: var(--accent); }
     td.pot { color: #b3a8ff; }
     td.up { color: var(--good); }
     td.down { color: var(--pink); }
@@ -543,9 +558,11 @@ export class SquadPage extends CareerPage {
 
   /** The country you manage on show: its call-ups, read like a club's squad (CareerState.side). */
   protected readonly nation = computed(() => this.state.side() === 'nation');
+  /** Your B team on show (docs/b-team-plan.md): its squad, with each man's games for the first team. */
+  protected readonly reserve = computed(() => this.state.side() === 'reserve');
   /** What you can do with the man on the card; a country has no contracts to offer or players to sell. */
   protected readonly acts = computed(() => this.nation() ? [] : this.doing.acts(this.card(), this.row(), this.listedAt()));
-  protected readonly cols = computed(() => this.nation() ? NATION_COLUMNS : COLUMNS);
+  protected readonly cols = computed(() => this.nation() ? NATION_COLUMNS : this.reserve() ? RESERVE_COLUMNS : COLUMNS);
   /** The column the list is sorted by; by position, keeper first, until you pick another. */
   protected readonly sort = this.flow.sort;
   protected override readonly tab = this.flow.tab;
@@ -801,8 +818,8 @@ export class SquadPage extends CareerPage {
   protected async load() {
     const nation = this.nation();
     const [rows, room] = await Promise.all([
-      nation ? this.api.squad(undefined, 'nation') : this.api.squad(),
-      nation ? Promise.resolve(null) : this.api.dressingRoom().catch(() => null),
+      nation ? this.api.squad(undefined, 'nation') : this.reserve() ? this.api.squad(this.state.teamId() ?? undefined) : this.api.squad(),
+      nation || this.reserve() ? Promise.resolve(null) : this.api.dressingRoom().catch(() => null),
     ]);
     this.rows.set(rows);
     this.room.set(room);

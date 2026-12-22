@@ -48,7 +48,7 @@ const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
   selector: 'fl-tactics',
   imports: [BetweenJobs],
   template: `
-    @if (state.info()?.managing === false && state.side() === 'club') {
+    @if (state.info()?.managing === false && state.team() === 'club') {
       <fl-between-jobs what="Picking a side" />
     } @else if (t(); as t) {
       <div class="tactics">
@@ -122,7 +122,7 @@ const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
             </div>
             <span class="kb">RT</span>
             <span class="spacer"></span>
-            @if (state.side() === 'nation') {
+            @if (state.team() === 'nation') {
               <!-- a country is measured by the world ranking, not against a league -->
               <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} in the world</span>
             } @else {
@@ -501,7 +501,7 @@ export class TacticsPage extends CareerPage {
     const miss = t.slots.filter(s => !s.player).length;
     return miss
       ? `${shape}. ${miss} place${miss === 1 ? '' : 's'} still empty — the engine fills them with whoever is left.`
-      : this.state.side() === 'nation'
+      : this.state.team() === 'nation'
         ? `${shape}. Strength ${t.strength}; the country is ${ordinal(t.strengthRank)} in the world ranking.`
         : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.`;
   });
@@ -601,12 +601,12 @@ export class TacticsPage extends CareerPage {
   }
 
   private async instructions(i: Instructions) {
-    await this.notify.guard(async () => this.t.set(await this.api.setInstructions(i, this.state.side())));
+    await this.notify.guard(async () => this.t.set(await this.api.setInstructions(i, this.state.team())));
   }
 
   protected async load() {
     // the team on show: your club's side, or the country's (CareerState.side)
-    const t = await this.api.tactics(this.state.side());
+    const t = await this.api.tactics(this.state.team());
     this.t.set(t);
     if (!document.querySelector('.cdk-overlay-pane') && this.slot() === null
         && !(document.activeElement as HTMLElement | null)?.closest('fl-tactics')) this.focusSlot(this.here());
@@ -614,7 +614,7 @@ export class TacticsPage extends CareerPage {
   }
 
   private async loadScout() {
-    if (this.state.side() === 'nation') {
+    if (this.state.team() === 'nation') {
       // the country's next opponent, from its own list; what the other country's staff would put
       // out is not read here, so only the name is shown
       try {
@@ -651,7 +651,7 @@ export class TacticsPage extends CareerPage {
   }
 
   private async save(formation: string, players: (number | null)[], bench?: (number | null)[]) {
-    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.side(), bench)));
+    await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players, this.state.team(), bench)));
     this.slot.set(null);
   }
 
@@ -660,7 +660,7 @@ export class TacticsPage extends CareerPage {
   }
 
   protected async auto() {
-    await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation, this.state.side())));
+    await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation, this.state.team())));
     this.slot.set(null);
   }
 
@@ -776,7 +776,7 @@ export class TacticsPage extends CareerPage {
   /** A on a job: who could have it, as a popup. */
   protected taker(job: TakerJob) {
     const ref = openCareerDialog<TakerDialog, TakerData, Tactics | undefined>(
-      this.dialog, TakerDialog, { job, side: this.state.side() }, { width: 'min(1120px, 94vw)', autoFocus: false });
+      this.dialog, TakerDialog, { job, side: this.state.team() }, { width: 'min(1120px, 94vw)', autoFocus: false });
     ref.afterClosed().subscribe(t => {
       if (t) this.t.set(t);
       const at = TAKER_JOBS.indexOf(job);
@@ -920,7 +920,7 @@ export class TacticsPage extends CareerPage {
     const t = this.t();
     if (!t) return;
     const ref = openCareerDialog<TacticsPlanDialog, TacticsPlanData, Tactics>(
-      this.dialog, TacticsPlanDialog, { tactics: t, side: this.state.side() }, { width: 'min(980px, 94vw)', autoFocus: false });
+      this.dialog, TacticsPlanDialog, { tactics: t, side: this.state.team() }, { width: 'min(980px, 94vw)', autoFocus: false });
     ref.afterClosed().subscribe(() => void this.load().then(() => this.focusSlot(this.here())));
   }
 }
