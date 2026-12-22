@@ -677,7 +677,9 @@ export interface LoanAskData {
       </div>
     </div>
   `,
-  styles: POPUP_STYLES + SCALE_STYLES + REPLY_STYLES + SHARE_STYLES,
+  // Not LoanOutDialog's exact styles: two components with identical inline styles stall the production
+  // build (@angular/build 21.2), which writes its output and then never exits.
+  styles: POPUP_STYLES + SCALE_STYLES + REPLY_STYLES + SHARE_STYLES + `:host { --loan-dialog: ask; }`,
 })
 export class LoanAskDialog extends PadDialog {
   protected readonly d = inject<LoanAskData>(MAT_DIALOG_DATA);
