@@ -35,14 +35,18 @@ public class TodayXiTests
         var sheet = game.Tactics()!;
         var sheetXi = sheet.Slots.Select(s => s.Player?.Id).ToList();
         var sheetBench = (sheet.Subs ?? []).Select(p => p.Id).ToList();
-        // the sheet's centre-forward (or last man) rests; the best man not in the eighteen plays instead
+        // the sheet's centre-forward (or last man) rests; the best fit man not in the eighteen plays
+        // instead, or, when the squad has nobody fit outside it (a thin squad with a man hurt in
+        // training), the last fit sub, the rested man taking his place on the bench
         var place = sheet.Slots.Count - 1;
         var rested = sheetXi[place]!.Value;
-        var fresh = sheet.Bench.First(p => p.Unavailable == null && !sheetBench.Contains(p.Id)).Id;
+        var fit = sheet.Bench.Where(p => p.Unavailable == null).Select(p => p.Id).ToList();
+        var fresh = fit.Where(id => !sheetBench.Contains(id)).Cast<long?>().FirstOrDefault()
+                    ?? sheetBench.Last(fit.Contains);
         var players = sheetXi.ToList();
         players[place] = fresh;
         var bench = sheetBench.Select(id => (long?)id).ToList();
-        bench[^1] = rested;
+        bench[sheetBench.Contains(fresh) ? sheetBench.IndexOf(fresh) : bench.Count - 1] = rested;
 
         var today = game.SetTodayXi(fixture, players, bench);
         Assert.True(today.Picked);
