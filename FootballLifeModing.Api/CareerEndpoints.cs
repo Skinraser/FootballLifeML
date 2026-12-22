@@ -344,6 +344,12 @@ static class CareerEndpoints
         g.MapGet("/manager/trophies", (World w) => Get(w, c => c.Trophies()));
         g.MapGet("/manager/trophies/season", (World w, string reference, long club) => Get(w, c => c.SeasonDetail(reference, club)));
         // a season of yours looked back on, and a club's records since the career began (docs/history.md)
+        g.MapGet("/season/reviews", (World w) => Get(w, c => c.ReviewSeasons()));
+        g.MapGet("/season/review/league", (World w, int season, long? club) =>
+            // kept until the career next moves (World.Cached): it takes seconds to read, and a season
+            // looked back on again — LT RT and back, the popup opened twice — is answered at once
+            w.Cached($"review-league|{season}|{club}", () =>
+                Get(w, c => c.SeasonReviewLeague(season, club) ?? throw new KeyNotFoundException($"No league season {season} of yours."))));
         g.MapGet("/season/review", (World w, int season, long? club) =>
             Get(w, c => c.SeasonReview(season, club) ?? throw new KeyNotFoundException($"no season {season} of yours there")));
         g.MapGet("/club/records", (World w, long? club) => Get(w, c => c.ClubRecords(club)));

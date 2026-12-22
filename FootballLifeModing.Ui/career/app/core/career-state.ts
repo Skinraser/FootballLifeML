@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Notify } from '@ui/core/notify';
 import { AlertsDialog } from '../shared/alerts-dialog';
+import { openSeasonReview } from '../shared/season-review-dialog';
 import { FriendliesDialog } from '../shared/friendlies-dialog';
 import { CareerApi } from './career-api';
 import { CareerInfo, ContinueResult, Message } from './models';
@@ -101,8 +102,24 @@ export class CareerState {
     this.news = [];
     // the warnings first, because they are what stopped you; then the rest of the day's news. The
     // clubs asking for friendlies have a popup of their own, which follows
-    const items = [...alerts, ...news.filter(n => !alerts.some(a => a.id === n.id))].filter(n => n.linkKind !== 'friendlies');
-    if (items.length === 0) { void this.offerFriendlies(); return; }
+    let items = [...alerts, ...news.filter(n => !alerts.some(a => a.id === n.id))].filter(n => n.linkKind !== 'friendlies');
+    // the season's end is one popup, the season review (docs/history.md): the board's verdict is
+    // its first page and the league's awards its last, so neither card stops you on its own. They
+    // stay in the inbox, read
+    const end = items.find(n => n.data?.card === 'season' && n.data.season && n.data.clubId);
+    if (end) {
+      const folded = items.filter(n => n === end || (n.data?.card === 'awards' && !n.data.title));
+      items = items.filter(n => !folded.includes(n));
+      this.showing = true;
+      const d = end.data as { season: number; clubId: number };
+      await openSeasonReview(this.dialog, this.api, d.season, d.clubId);
+      this.showing = false;
+      await this.notify.guard(async () => { for (const n of folded) if (!n.read) await this.api.read(n.id); });
+    }
+    if (items.length === 0) { void this.notify.guard(async () => {
+      if (alerts.length) await this.api.alertsSeen(alerts.map(a => a.id));
+      await this.refresh();
+    }); void this.offerFriendlies(); return; }
     this.showing = true;
     const ref = this.dialog.open(AlertsDialog, {
       data: items,

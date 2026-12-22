@@ -8,8 +8,8 @@ import { listKey } from './pad-list';
 /** What a place can lead to, in the order a row shows them and a zone takes its colour from. */
 const MOVES = ['promotion', 'playoff-up', 'playoff', 'playoff-down', 'relegation', 'group'];
 /** Continental competitions take these in turn, in the order the table first meets them. */
-const CONTINENTAL = ['#60a5fa', '#a78bfa', '#2dd4bf', '#f472b6', '#38bdf8', '#c084fc'];
-const MOVE_COLOUR: Record<string, string> = {
+export const CONTINENTAL = ['#60a5fa', '#a78bfa', '#2dd4bf', '#f472b6', '#38bdf8', '#c084fc'];
+export const MOVE_COLOUR: Record<string, string> = {
   promotion: '#34d399', 'playoff-up': '#a3e635', playoff: '#fbbf24', 'playoff-down': '#fb923c',
   relegation: '#f87171', group: '#94a3b8',
 };

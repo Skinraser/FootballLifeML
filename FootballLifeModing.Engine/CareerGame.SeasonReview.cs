@@ -35,7 +35,8 @@ public sealed partial class CareerGame
                                           IReadOnlyList<string> Runs, ReviewMatch? BestWin, ReviewMatch? WorstDefeat,
                                           int? AverageCrowd, int? HighestCrowd, IReadOnlyList<ClubRecordView> Records,
                                           IReadOnlyList<StoryView>? Stories = null, IReadOnlyList<StoryView>? SeasonEnd = null,
-                                          ManagerAwardView? ManagerOfTheSeason = null);
+                                          ManagerAwardView? ManagerOfTheSeason = null, ReviewBoard? Board = null,
+                                          ReviewFigures? Figures = null);
 
     /// <summary>The first and last day of a season of a league: July to June, or the calendar year where its country plays one.</summary>
     (DateOnly From, DateOnly To) SeasonSpan(long competitionId, int season) =>
@@ -48,8 +49,8 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var id = club ?? c.ClubId;
-        var row = _conn.Rows<(long Competition, string League, long Position, long Points, string? Summary, string? Left)>("""
-            SELECT s.competition_id, co.name, s.position, s.points, s.summary, s.left_on
+        var row = _conn.Rows<(long Competition, string League, long Position, long Points, string? Summary, string? Left, long Confidence)>("""
+            SELECT s.competition_id, co.name, s.position, s.points, s.summary, s.left_on, s.board_confidence
             FROM career_season s JOIN competition co ON co.id = s.competition_id
             WHERE s.season = @season AND s.club_id = @id
             """, new { season, id }).FirstOrDefault();
@@ -147,6 +148,7 @@ public sealed partial class CareerGame
             .Where(r => r.Date != null && (r.Date == label || (string.CompareOrdinal(r.Date, fromIso) >= 0 && string.CompareOrdinal(r.Date, toIso) <= 0)))
             .ToList();
 
+        var table = ReviewTable(row.Competition, season, id);
         var w = inLeague.Count(r => r.For > r.Against);
         var d = inLeague.Count(r => r.For == r.Against);
         var stories = SeasonStories(season).Where(x => x.Yours || x.Kind is StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Race).ToList();
@@ -157,6 +159,9 @@ public sealed partial class CareerGame
             // the season's stories, and the ones it ended on (CareerGame.Stories)
             stories.Where(x => x.Kind is not (StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Retiring)).Take(6).ToList(),
             stories.Where(x => x.Kind is StoryKinds.FinalDay or StoryKinds.Escape or StoryKinds.Retiring).Take(6).ToList(),
-            ManagerAwards(row.Competition).FirstOrDefault(m => m.Year == season && m.Place == 1));
+            ManagerAwards(row.Competition).FirstOrDefault(m => m.Year == season && m.Place == 1),
+            // the board's page and the league's (CareerGame.SeasonReviewParts)
+            // the board's page; the league's is read on its own (SeasonReviewLeague)
+            ReviewBoardOf(season, id, table, row.Confidence), FiguresOf(results, lines.Count));
     }
 }

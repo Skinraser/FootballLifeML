@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
-  ClubRecords, SeasonReview, Edition, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
+  ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
   Award, ManagerAward,
@@ -429,6 +429,10 @@ export class CareerApi {
   /** One season of one competition under you: its matches, record and scorers. */
   seasonDetail = (reference: string, club: number) => this.get<SeasonDetailView>('/manager/trophies/season', { reference, club });
   /** A season of yours looked back on, and a club's records since the career began (docs/history.md). */
+  /** Every season of yours that has a review, newest first. */
+  seasonReviews = () => this.get<ReviewSeasonView[]>('/season/reviews');
+  /** The review's league page, read on its own: it takes longer than the rest. */
+  seasonReviewLeague = (season: number, club?: number) => this.get<ReviewLeague>('/season/review/league', club ? { season, club } : { season });
   seasonReview = (season: number, club?: number) => this.get<SeasonReview>('/season/review', club ? { season, club } : { season });
   clubRecords = (club?: number) => this.get<ClubRecords>('/club/records', club ? { club } : {});
 

@@ -95,20 +95,29 @@ same four-a-day cap:
 
 ## The season review (`CareerGame.SeasonReview`)
 
-A popup, opened from the season-end card (its button is now Season review) and from any league
-season on Trophies (the season detail's Season review button). Nothing is kept for it: it is read
-from the season row and the season's matches, so it is still there after a change of job, when
-the inbox is cleared.
+One popup for the season's end: when your league season is over it opens by itself, in place
+of the board's verdict card and the awards card (both stay in the inbox, read). It also opens from
+your record on the Manager screen (A on a season; X now opens the club) and from Trophies. Nothing
+is kept for it: it is read from the season row, the objectives, the confidence ledger, the
+promises and the season's matches, so a season five years back reads as it did the night it ended.
 
-- Left: the place, points, W–D–L, goals, promotion or relegation, the board's own words, and the
-  cups and continental competitions beside the league.
-- Middle: who did what (top scorer, most assists, most appearances, best rating, signing of the
-  season, young player), and the debuts.
-- Right: the season's longest runs, best win and worst defeat, crowds, club records set.
-- LT RT walk your other seasons.
+Three pages; ◀ ▶ walk them, A goes on and says "Got it" on the last; LT RT walk your other seasons.
+
+- **The board**: the place against the target, the record, board confidence over the season, the
+  board's words, the five rows around you; every objective with its result and your promises
+  (kept or broken); what the board asked the season after; on the latest season, your contract
+  and the transfer budget.
+- **Your season**: the figures over every competitive match (matches, W–D–L, goals, clean
+  sheets, players used, crowd), who did what, debuts, runs, best and worst matches, crowds, the
+  season's stories and the club records set.
+- **The league** (`SeasonReviewLeague`, read on its own as the table's places take a few
+  seconds): the final table cut to its marked places and the rows around yours, who came up, the
+  country's cups, the league's awards (with Top assists), the team of the season, scorers and
+  assists, the league in numbers, and the league records that fell — most and fewest points, most
+  goals, fewest conceded, biggest win and most goals by a player, counted from the career's first
+  season.
 
 ## Not done
 
 - Record transfers, and titles won and clubs relegated around the world as news.
-- League-wide records (most points in a season across a league).
 - Head-to-head history.

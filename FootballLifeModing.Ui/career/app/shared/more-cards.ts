@@ -282,51 +282,16 @@ export function moreChipOf(d: MessageCard): { lead: string; strong: string; tail
     }
 
     @if (season(); as x) {
+      <!-- the season's end in a line: the board's verdict, its asks and your promises are the
+           season review's first page, which this card's link opens (docs/history.md) -->
       <div class="board">
         <div class="mc-row between wrap">
           <div><small class="caps">{{ x.group ?? 'Final position' }}</small>
-            <div class="mc-row base"><b class="h huge">{{ ordinal(x.place) }}</b><span class="faint">of {{ x.of }}</span></div></div>
+            <div class="mc-row base"><b class="h huge">{{ ordinal(x.place) }}</b><span class="faint">of {{ x.of }} · {{ x.points }} pts · champions {{ x.champion.name }}</span></div></div>
           @if (x.move; as mv) { <span class="pill" [class.win]="mv.up" [class.bad]="!mv.up">{{ mv.up ? 'Promoted to ' : 'Relegated to ' }}{{ mv.to }}</span> }
           @else { <span class="pill" [class.win]="x.place <= x.target" [class.bad]="x.place > x.target">{{ x.place <= x.target ? 'Target met' : 'Target missed' }}</span> }
         </div>
-        <div class="record">
-          <div><b class="h">{{ x.points }}</b><small>Points</small></div>
-          <div><b class="h">{{ x.won }}–{{ x.drawn }}–{{ x.lost }}</b><small>Won–drawn–lost</small></div>
-          <div><b class="h">{{ x.goalsFor }}:{{ x.goalsAgainst }}</b><small>Goals</small></div>
-          <div><b class="h">{{ ordinal(x.target) }}</b><small>Board's target</small></div>
-        </div>
       </div>
-      <div class="mc-tiles two">
-        <div class="mc-tile mc-row"><fl-crest kind="clubs" [id]="x.champion.id" [name]="x.champion.name" style="--crest-size: 36px" />
-          <div class="grow"><small>Champions</small><b class="h sm">{{ x.champion.name }}</b></div><b class="h val">{{ x.championPoints }} pts</b></div>
-        <div class="mc-tile purple-line">
-          <div class="meter-head"><span>Board confidence</span>
-            @if (x.confidence !== x.confidenceWas) { <span [class.up]="x.confidence > x.confidenceWas" [class.down]="x.confidence < x.confidenceWas">{{ x.confidence > x.confidenceWas ? '▲' : '▼' }} {{ abs(x.confidence - x.confidenceWas) }}</span> }</div>
-          <b class="h">{{ x.confidence }}</b>
-          <div class="track thin"><i [style.width.%]="x.confidence" style="background: var(--purple)"></i></div>
-        </div>
-      </div>
-      @if (x.objectives.length) {
-        <div class="list">
-          @for (o of x.objectives; track $index) {
-            <div class="mc-tile mc-row">
-              <div class="grow"><small>{{ o.name }}</small><b class="sm-b">{{ o.text }}</b>@if (o.result) {<small>{{ o.result }}</small>}</div>
-              <span class="pill" [class.win]="o.outcome === 'met'" [class.bad]="o.outcome === 'missed'">{{ o.outcome === 'met' ? 'Met' : o.outcome === 'missed' ? 'Missed' : o.outcome === 'superseded' ? 'Replaced' : 'Open' }}</span>
-            </div>
-          }
-        </div>
-      }
-      @if (x.pledges?.length) {
-        <div class="list">
-          @for (w of x.pledges; track $index) {
-            <div class="mc-tile mc-row">
-              <div class="grow"><small>Your word · {{ w.to === 'fans' ? 'the supporters' : 'the board' }}</small><b class="sm-b">You said you would {{ w.detail }}.</b>
-                @if (w.reactions.length) {<small>{{ w.reactions.join(' ') }}</small>}</div>
-              <span class="pill" [class.win]="w.kept" [class.bad]="!w.kept">{{ w.kept ? 'Kept' : 'Broken' }}</span>
-            </div>
-          }
-        </div>
-      }
     }
 
     @if (movement(); as x) {

@@ -7,7 +7,7 @@ import { padFocus, sectionStep } from '../shared/pad-list';
 import { PageHead } from '../shared/page-head';
 import { openCareerDialog } from '../shared/dialogs';
 import { SeasonDetailData, SeasonDetailDialog } from '../shared/season-detail-dialog';
-import { ReviewSeason, SeasonReviewData, SeasonReviewDialog } from '../shared/season-review-dialog';
+import { openSeasonReview } from '../shared/season-review-dialog';
 
 /** The four kinds of competition, as the screen heads them, in the order it shows them. */
 const KINDS: { kind: HonourRow['kind']; title: string; colour: string }[] = [
@@ -405,22 +405,9 @@ export class TrophiesPage extends CareerPage {
     }
   }
 
-  /** Every league season of yours, newest first: what the season review walks with LT RT. */
-  protected reviewSeasons(): ReviewSeason[] {
-    return this.rows().filter(r => r.kind === 'league').flatMap(r => r.seasons)
-      .map(e => ({ season: Number(e.ref.split(':')[2]), clubId: e.clubId, since: e.since }))
-      .filter(x => !isNaN(x.season))
-      .sort((a, b) => b.season - a.season || b.since.localeCompare(a.since))
-      .map(({ season, clubId }) => ({ season, clubId }));
-  }
-
-  /** The season review of one season, over the cabinet. */
+  /** The season review of one season, over the cabinet, with every other season of yours beside it. */
   protected openReview(season: number, club: number) {
-    const seasons = this.reviewSeasons();
-    let index = seasons.findIndex(s => s.season === season && s.clubId === club);
-    if (index < 0) { seasons.unshift({ season, clubId: club }); index = 0; }
-    openCareerDialog<SeasonReviewDialog, SeasonReviewData, void>(this.dialog, SeasonReviewDialog, { seasons, index },
-      { width: 'min(1240px, 94vw)', maxWidth: '94vw', maxHeight: '92vh', panelClass: ['career-dialog', 'stop-card'] });
+    void openSeasonReview(this.dialog, this.api, season, club);
   }
 
   /** Opens a season of a competition: its matches, record, players and table. */

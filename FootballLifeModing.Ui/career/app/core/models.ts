@@ -2607,7 +2607,46 @@ export interface SeasonReview {
   stories?: StoryView[] | null;
   seasonEnd?: StoryView[] | null;
   managerOfTheSeason?: ManagerAward | null;
+  /** The board's page (CareerGame.SeasonReviewParts); older servers send none. */
+  board?: ReviewBoard | null;
+  /** The season in figures, over every competitive match. */
+  figures?: ReviewFigures | null;
 }
+
+/** A row of a table as the review cuts it, with what its place led to. */
+export interface ReviewTableRow {
+  position: number; clubId: number; club: string; points: number; goalDifference: number; yours: boolean;
+  zone: string | null; zoneKind: string | null; group: string | null;
+}
+
+export interface ReviewBoard {
+  target: number | null; targetText: string | null; championId: number | null; champion: string | null; championPoints: number | null;
+  confidence: number; confidenceWas: number | null; objectives: ObjectiveView[];
+  pledges: { to: 'fans' | 'board'; detail: string; kept: boolean }[];
+  around: ReviewTableRow[]; nextAsk: string | null; contractEnds: string | null; transferBudget: number | null;
+}
+
+export interface ReviewFigures {
+  matches: number; won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; cleanSheets: number; playersUsed: number;
+}
+
+export interface ReviewAward { award: string; playerId: number; player: string; clubId: number | null; club: string | null; value: string | null; yours: boolean }
+export interface ReviewLeader { playerId: number; player: string; clubId: number; club: string; value: number; yours: boolean }
+
+export interface ReviewLeague {
+  competitionId: number; league: string; table: ReviewTableRow[]; up: { clubId: number; club: string; from: string }[];
+  cups: { cup: string; clubId: number; club: string }[];
+  awards: ReviewAward[]; team: ReviewAward[]; scorers: ReviewLeader[]; assists: ReviewLeader[];
+  numbers: {
+    matches: number; goals: number; homeWins: number; draws: number; awayWins: number;
+    bestAttack: string | null; bestAttackGoals: number | null; bestDefence: string | null; bestDefenceConceded: number | null;
+    biggestWin: { fixtureId: number; home: string; away: string; homeGoals: number; awayGoals: number } | null;
+  };
+  records: string[];
+}
+
+/** A season of yours the review opens on. */
+export interface ReviewSeasonView { season: number; clubId: number; club: string; label: string }
 
 /** A storyline the paper followed. */
 export interface StoryView {

@@ -2,7 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { ordinal } from '../core/format';
-import { DiaryMonth, KnownIn, ManagerLabel, ManagerView, RecordLine, Spell, WatchingClub } from '../core/models';
+import { DiaryMonth, KnownIn, ManagerLabel, ManagerView, RecordLine, ReviewSeasonView, Spell, WatchingClub } from '../core/models';
+import { openSeasonReview } from '../shared/season-review-dialog';
 import { DiaryData, DiaryDialog } from '../shared/diary-dialog';
 import { openCareerDialog } from '../shared/dialogs';
 import { CareerPage } from '../shared/career-page';
@@ -82,7 +83,7 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                 <div class="asks" data-pad-list [attr.data-tab]="tab()">
                   @for (r of record(); track $index) {
                     <button type="button" class="ob" data-pad-row [class.nt]="r.kind === 'nation'" [class.on]="$index === recordAt()"
-                            (focus)="recordFocus.set($index)" (click)="recordFocus.set($index)" (keydown)="rowKey($event, r.clubId)">
+                            (focus)="recordFocus.set($index)" (click)="recordFocus.set($index)" (keydown)="recordKey($event, r)">
                       <span class="pri" [style.background]="stripe(r.tone)"></span>
                       <div><b>{{ r.season }} · {{ r.job }}</b><small>{{ r.league }}{{ r.asked !== '—' ? ' · asked: ' + r.asked : '' }}</small></div>
                       <span class="st"><b>{{ r.finished }}</b><span class="pill" [class]="'pill ' + r.tone">{{ r.verdict }}</span></span>
@@ -128,7 +129,10 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
                       }
                     </div>
                   }
-                  @if (s.r.clubId > 0) { <p class="note">A opens {{ s.r.job }}.</p> }
+                  @if (reviewOf(s.r); as rv) {
+                    <button type="button" class="month review" tabindex="-1" (click)="openReview(s.r)"><span>A</span><b>Season review · the board, your season, the league</b></button>
+                  }
+                  @if (s.r.clubId > 0) { <p class="note">{{ reviewOf(s.r) ? 'A opens the season review · X opens ' + s.r.job : 'A opens ' + s.r.job }}.</p> }
                 } @else {
                   <p class="quiet">Your first season shows here once it is written up.</p>
                 }
@@ -353,6 +357,8 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
     .month { display: flex; justify-content: space-between; gap: 10px; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent;
       background: rgba(255, 255, 255, .02); font: inherit; font-size: 13px; color: var(--text-2); cursor: pointer; text-align: left; }
     .month b { color: var(--text); white-space: nowrap; }
+    .month.review { margin-top: 4px; border-color: var(--accent-soft); background: var(--accent-soft); }
+    .month.review span { font-weight: 700; color: var(--accent); }
     .month:focus, .month:hover { outline: none; border-color: var(--accent-line); background: var(--accent-soft); }
     @media (max-width: 1200px) { .bd { grid-template-columns: minmax(0, 1fr); } }
 
@@ -437,7 +443,7 @@ type KnownRow = { key: string; label?: ManagerLabel; known?: KnownIn };
 export class ManagerPage extends CareerPage {
   private readonly router = inject(Router);
   protected override readonly tabs = ['Your record', 'Career path', 'Known for'];
-  protected override readonly hints = '▲ ▼ Rows · A Open the club · Y Who is watching you';
+  protected override readonly hints = '▲ ▼ Seasons · A Season review · X Open the club · Y Who is watching you';
   protected override readonly hasSecondary = true;
 
   protected readonly m = signal<ManagerView | null>(null);
@@ -482,6 +488,38 @@ export class ManagerPage extends CareerPage {
     this.tab.set(i);
     // the new tab's list, not the one still on screen until the switch is drawn
     padFocus(`.manager [data-tab="${i}"] [data-pad-row].on`, { take: true });
+  }
+
+  /** Your seasons that have a review (CareerGame.SeasonReviewParts). */
+  private readonly reviews = signal<ReviewSeasonView[]>([]);
+
+  /** The review of a season in your record, if the career wrote one: club seasons only. */
+  protected reviewOf(r: RecordLine): ReviewSeasonView | null {
+    if (r.kind !== 'club' || r.clubId <= 0) return null;
+    const mine = this.reviews().filter(v => v.clubId === r.clubId);
+    return mine.find(v => v.label === r.season) ?? mine.find(v => v.label.slice(0, 4) === r.season.slice(0, 4)) ?? null;
+  }
+
+  protected openReview(r: RecordLine) {
+    const v = this.reviewOf(r);
+    if (v) void openSeasonReview(this.dialog, this.api, v.season, v.clubId);
+  }
+
+  /** A on a season of your record: its review, or its club where the season has none. */
+  protected recordKey(e: KeyboardEvent, r: RecordLine) {
+    if (listKey(e)) return;
+    if (e.key === 'Enter' && this.reviewOf(r)) {
+      e.preventDefault();
+      this.openReview(r);
+      return;
+    }
+    this.rowKey(e, r.clubId);
+  }
+
+  /** X: on your record, the club of the season in focus. */
+  protected override primary() {
+    const s = this.seasonShown();
+    if (this.tab() === 0 && s && s.r.clubId > 0) void this.router.navigate(['/team'], { queryParams: { id: s.r.clubId } });
   }
 
   /** ▲ ▼ move through the one list; A on a season or a job opens its club. */
@@ -711,6 +749,7 @@ export class ManagerPage extends CareerPage {
   protected async load() {
     const [m, watching] = await Promise.all([this.api.manager(), this.api.watching().catch(() => [] as WatchingClub[])]);
     this.m.set(m);
+    void this.api.seasonReviews().then(x => this.reviews.set(x)).catch(() => this.reviews.set([]));
     void this.api.diaryMonths().then(x => this.diaryMonths.set(x)).catch(() => this.diaryMonths.set([]));
     this.watching.set(watching);
     padFocus('.manager [data-pad-row].on');
