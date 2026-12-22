@@ -1,5 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { LoanAskingView, LoansView, Listed, OfferView, SquadNeed, TransferTarget } from '../../core/models';
+import { LoanAskingView, LoansView, Listed, OfferView, SentOffer, SquadNeed, TransferTarget } from '../../core/models';
 import { BetweenJobs } from '../../shared/between-jobs';
 import { TransferStep, TxBar, TX_STYLES, needQuery } from './common';
 
@@ -40,8 +40,8 @@ import { TransferStep, TxBar, TX_STYLES, needQuery } from './common';
             <span class="big">{{ shortlist().length }}<small>players</small></span>
           </button>
           <button type="button" class="hub" (click)="go('/transfers/bids')">
-            @if (bidNote(); as b) { <span class="badge hot">{{ b }}</span> }
-            <span class="k">Bids</span><h2>Offers for yours</h2><p>Clubs who want your players</p>
+            @if (toReply()) { <span class="badge hot">{{ toReply() }} to reply to</span> } @else if (bidNote(); as b) { <span class="badge hot">{{ b }}</span> }
+            <span class="k">Bids</span><h2>Offers for yours</h2><p>{{ sent().length ? sent().length + ' of your own offer' + (sent().length === 1 ? '' : 's') + ' out' : 'Clubs who want your players' }}</p>
             <span class="big">{{ offers().length }}<small>open</small></span>
           </button>
           <button type="button" class="hub" (click)="go('/transfers/selling')">
@@ -90,6 +90,8 @@ export class TransfersHomePage extends TransferStep {
 
   protected readonly shortlist = signal<TransferTarget[]>([]);
   protected readonly offers = signal<OfferView[]>([]);
+  protected readonly sent = signal<SentOffer[]>([]);
+  protected readonly toReply = computed(() => this.sent().filter(s => s.status === 'answered').length);
   protected readonly selling = signal<Listed[]>([]);
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
   protected readonly asking = signal<LoanAskingView>({ requests: [], offered: [] });
@@ -112,9 +114,10 @@ export class TransfersHomePage extends TransferStep {
       if (this.tabName() === 'offers') { void this.router.navigate(['/transfers/bids'], { replaceUrl: true }); return; }
     }
     if (this.state.info()?.managing === false) return;
-    const [shortlist, offers, selling, loans, asking] = await Promise.all([
-      this.api.shortlist(), this.api.offers(), this.api.selling(), this.api.loans(), this.api.loanAsking(),
+    const [shortlist, offers, selling, loans, asking, sent] = await Promise.all([
+      this.api.shortlist(), this.api.offers(), this.api.selling(), this.api.loans(), this.api.loanAsking(), this.api.sentOffers(),
     ]);
+    this.sent.set(sent);
     this.shortlist.set(shortlist);
     this.offers.set(offers);
     this.selling.set(selling.listed);

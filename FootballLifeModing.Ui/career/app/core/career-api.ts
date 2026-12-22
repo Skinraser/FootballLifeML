@@ -59,7 +59,7 @@ import {
   ClubRankingView,
   FifaRankRow,
   FifaSeason,
-  OfferResult,
+  OfferResult, SentOffer,
   OfferView,
   PlaceMark,
   PlayerCard,
@@ -83,6 +83,10 @@ import {
   SeasonBooks,
   SeasonFinance,
   LoansView,
+  AgreedDeal,
+  OptionQuote,
+  PlayerMove,
+  ClubMarketHistory,
   LoanResult,
   StaffScreen,
   TrainingView,
@@ -271,6 +275,10 @@ export class CareerApi {
   shortlist = () => this.get<TransferTarget[]>('/shortlist');
   setShortlisted = (id: number, on: boolean) => (on ? this.put<boolean>(`/shortlist/${id}`) : this.delete<boolean>(`/shortlist/${id}`));
   offer = (playerId: number, fee: number, wage: number, years: number) => this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years });
+  /** Your offers for other clubs' players still out, or answered and waiting on you. */
+  sentOffers = () => this.get<SentOffer[]>('/sent');
+  sentFor = (playerId: number) => this.get<{ sent: SentOffer | null }>(`/sent/${playerId}`).then(r => r.sent);
+  withdrawSent = (id: number) => this.delete<{ message: string }>(`/sent/${id}`);
   offers = () => this.get<OfferView[]>('/offers');
   acceptOffer = (id: number) => this.post<{ message: string }>(`/offers/${id}/accept`);
   rejectOffer = (id: number) => this.post<boolean>(`/offers/${id}/reject`);
@@ -367,6 +375,17 @@ export class CareerApi {
   loans = () => this.get<LoansView>('/loans');
   borrow = (playerId: number, wageShare: number, optionFee?: number) =>
     this.post<LoanResult>('/loans/borrow', { playerId, wageShare, optionFee: optionFee ?? null });
+  /** What his club opens at for an option to buy him at the end of a loan. */
+  optionAsk = (playerId: number) => this.get<{ fee: number }>(`/loans/${playerId}/option-ask`);
+  /** The option on a man you have on loan: what it would mean, and your answer. */
+  optionQuote = (playerId: number) => this.get<OptionQuote>(`/loans/${playerId}/option`);
+  takeOption = (playerId: number) => this.post<LoanResult>(`/loans/${playerId}/option/take`, {});
+  declineOption = (playerId: number) => this.post<LoanResult>(`/loans/${playerId}/option/decline`, {});
+  /** Your deals agreed out of a window, waiting for the next one. */
+  agreedDeals = () => this.get<AgreedDeal[]>('/transfers/agreed');
+  /** A man's every move in the career, and a club's market since it began. */
+  playerMoves = (id: number) => this.get<PlayerMove[]>(`/players/${id}/moves`);
+  clubMarket = (id: number) => this.get<ClubMarketHistory>(`/transfer-centre/clubs/${id}/history`);
   sendOnLoan = (playerId: number, wageShare: number) => this.post<LoanResult>('/loans/out', { playerId, wageShare });
   recallLoan = (playerId: number) => this.post<LoanResult>(`/loans/${playerId}/recall`, {});
   /** Clubs asking you for one of your players on loan, and the ones you have said can go. */

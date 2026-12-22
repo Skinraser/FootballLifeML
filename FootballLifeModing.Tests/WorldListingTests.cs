@@ -9,6 +9,13 @@ namespace FootballLifeModing.Tests;
 /// <summary>Every other club's transfer list (CareerGame.Listing, docs/contracts.md parts 3 and 4).</summary>
 public class WorldListingTests
 {
+    /// <summary>A week of a window: the lists reviewed and priced on the Monday, and bids for listed men on each country's own trading days.</summary>
+    static void Week(CareerGame game, DateOnly monday)
+    {
+        game.ListingWeek(monday);
+        for (var i = 0; i < 5; i++) game.BidsForWorldListed(monday.AddDays(i));
+    }
+
     static (TempDir Tmp, WorldDb Db, CareerGame Game, List<long> Clubs) Career()
     {
         var (tmp, db, clubs) = CareerTests.League();
@@ -152,7 +159,7 @@ public class WorldListingTests
         db.Connection.Execute("UPDATE contract SET wage = 20000 WHERE player_id IN (@poor, @rich)", new { poor, rich });
         game.ReviewListings(new DateOnly(2027, 1, 4));
         // a window on the list, ending on its last Monday
-        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+        foreach (var day in new[] { 4, 11, 18, 25 }) Week(game, new DateOnly(2027, 1, day));
 
         Assert.Null(db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @poor", new { poor }));
         Assert.Equal(clubs[6], db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @rich", new { rich }));
@@ -210,51 +217,103 @@ public class WorldListingTests
     }
 
     [Fact]
-    public void A_club_signs_one_man_off_the_lists_a_week_and_one_full_of_foreigners_buys_none_from_abroad()
+    public void A_club_full_of_foreigners_buys_none_from_abroad()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
         // the club abroad still fields the men it had, every one of them a foreigner there now
         var (men, abroad) = ListedAtMidLevel(db, clubs);
-        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+        foreach (var day in new[] { 4, 11, 18, 25 }) Week(game, new DateOnly(2027, 1, day));
 
         var moves = db.Connection.Query<(string Date, long To)>(
             "SELECT date, to_club_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
         Assert.NotEmpty(moves);
-        Assert.All(moves.GroupBy(m => (m.Date, m.To)), g => Assert.True(g.Count() == 1, $"{g.Key.To} signed {g.Count()} on {g.Key.Date}"));
+        // it holds far more foreigners than it did when the career began, and its scouts do not
+        // work in their country: it keeps to its way (CareerGame.ClubWays)
         Assert.DoesNotContain(moves, m => m.To == abroad);
     }
 
+    /// <summary>The club abroad is made of its own country's men, and goes about the market the way the biggest clubs do.</summary>
+    static void ShapedAbroad(WorldDb db, long abroad, long? scoutsIn)
+    {
+        db.Connection.Execute("""
+            UPDATE player SET nation_id = (SELECT nation_id FROM club WHERE id = @club) WHERE club_id = @club
+            """, new { club = abroad });
+        db.Connection.Execute("UPDATE career_club SET wage_budget = 60000000 WHERE club_id = @club", new { club = abroad });
+        db.Connection.Execute("UPDATE career_club_way SET purpose = 'best there is', quality = 1, share = 0 WHERE club_id = @club", new { club = abroad });
+        db.Connection.Execute("DELETE FROM career_club_scouting WHERE club_id = @club", new { club = abroad });
+        if (scoutsIn is { } nation)
+            db.Connection.Execute("INSERT INTO career_club_scouting (club_id, nation_id, weight) VALUES (@club, @nation, 5)", new { club = abroad, nation });
+    }
+
     [Fact]
-    public void A_club_with_room_for_foreigners_buys_some_of_its_men_abroad()
+    public void A_club_whose_scouts_work_in_a_country_comes_in_for_its_listed_men()
     {
         var (tmp, db, game, clubs) = Career();
         using var _t = tmp;
         using var _d = db;
         var (men, abroad) = ListedAtMidLevel(db, clubs);
-        // the club abroad is made of its own country's men: it has room for some from elsewhere
-        db.Connection.Execute("""
-            UPDATE player SET nation_id = (SELECT nation_id FROM club WHERE id = @club) WHERE club_id = @club
-            """, new { club = abroad });
-        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+        var home = db.Connection.ExecuteScalar<long>("SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @club", new { club = clubs[7] });
+        // its scouts work in the listed men's country, and it takes the best man wherever he is:
+        // a man from abroad costs it nothing over one from home (Sim/ClubWay.cs). There is no roll
+        ShapedAbroad(db, abroad, home);
+        foreach (var day in new[] { 4, 11, 18, 25 }) Week(game, new DateOnly(2027, 1, day));
 
         var to = db.Connection.Query<long>("SELECT to_club_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
         Assert.Contains(abroad, to);
-        // and most of them still stay in the country they were listed in
-        Assert.True(to.Count(t => t != abroad) > to.Count(t => t == abroad), string.Join(", ", to));
     }
 
     [Fact]
-    public void Bigger_clubs_hold_more_foreigners_and_look_abroad_more_often()
+    public void A_club_abroad_does_not_hear_of_men_where_its_scouts_do_not_work()
     {
-        // what the world's squads hold at the start: about one in eight at 60, a sixth at 66, a third at 78
-        Assert.InRange(CareerGame.ForeignTarget(60), 0.10, 0.13);
-        Assert.InRange(CareerGame.ForeignTarget(66), 0.15, 0.17);
-        Assert.InRange(CareerGame.ForeignTarget(78), 0.28, 0.36);
-        // and the share of signings sought abroad: under a third in the middle, some even at the bottom
-        Assert.InRange(CareerGame.AbroadShare(65), 0.25, 0.35);
-        Assert.True(CareerGame.AbroadShare(55) < CareerGame.AbroadShare(65) && CareerGame.AbroadShare(65) < CareerGame.AbroadShare(80));
-        Assert.True(CareerGame.AbroadShare(40) >= 0.1);
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var (men, abroad) = ListedAtMidLevel(db, clubs);
+        // the same club, as keen on the best wherever he is, but with no scouts in their country
+        ShapedAbroad(db, abroad, scoutsIn: null);
+        foreach (var day in new[] { 4, 11, 18, 25 }) Week(game, new DateOnly(2027, 1, day));
+
+        var to = db.Connection.Query<long>("SELECT to_club_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
+        Assert.DoesNotContain(abroad, to);
+    }
+
+    [Fact]
+    public void A_club_s_purpose_is_read_from_its_squad()
+    {
+        // well under its league's better-off clubs though as well off as its middle club: its own first (Dynamo Kyiv)
+        Assert.Equal(ClubWay.Purpose.OwnFirst, ClubWay.Of(share: 0.14, peersShare: 0.22, leagueShare: 0.16, youngForeigners: 0.4, stature: 0.7, leagueStature: 0.4));
+        // more foreigners than its league, most of them young: buys to sell on (Shakhtar)
+        Assert.Equal(ClubWay.Purpose.SellOn, ClubWay.Of(0.32, 0.22, 0.16, 0.6, 0.75, 0.4));
+        // about as many as its better-off peers, not young, at a rich club: the best there is (Chelsea)
+        Assert.Equal(ClubWay.Purpose.BestThereIs, ClubWay.Of(0.46, 0.48, 0.47, 0.3, 0.98, 0.9));
+        // among the world's poorest: getting by, whatever its squad
+        Assert.Equal(ClubWay.Purpose.GetBy, ClubWay.Of(0.0, 0.06, 0.05, 0, 0.1, 0.15));
+    }
+
+    [Fact]
+    public void A_man_from_abroad_has_to_be_better_the_more_a_club_looks_to_its_own()
+    {
+        // its own first asks most of a foreigner, then getting by; the best there is asks nothing
+        Assert.True(ClubWay.AwayCost(ClubWay.Purpose.OwnFirst, 1, 26, 0) > ClubWay.AwayCost(ClubWay.Purpose.GetBy, 1, 26, 0));
+        Assert.True(ClubWay.AwayCost(ClubWay.Purpose.GetBy, 1, 26, 0) > ClubWay.AwayCost(ClubWay.Purpose.SellOn, 1, 26, 0));
+        Assert.Equal(0, ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0));
+        // selling on asks nothing of a young man, something of an older one
+        Assert.Equal(0, ClubWay.AwayCost(ClubWay.Purpose.SellOn, 1, 21, 0));
+        // a poor network is trusted less, and a club that has strayed from its way asks more
+        Assert.True(ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 0.2, 26, 0) > ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 0.9, 26, 0));
+        Assert.True(ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0.1) > ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0));
+    }
+
+    [Fact]
+    public void A_thin_route_costs_more_than_a_worn_one()
+    {
+        // one man from a country is a contact, not a network: an Argentine to a side with one asks
+        // more than a Brazilian to a side with a dozen, and a famous man carries no route at all
+        var one = ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0, routeMen: 1);
+        var dozen = ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0, routeMen: 12);
+        Assert.True(one > dozen + 1);
+        Assert.Equal(0, ClubWay.AwayCost(ClubWay.Purpose.BestThereIs, 1, 26, 0, routeMen: 0));
     }
 }

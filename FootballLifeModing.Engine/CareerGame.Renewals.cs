@@ -133,8 +133,8 @@ public sealed partial class CareerGame
                     if (answer == RenewalAnswer.Signs)
                     {
                         var rng = Seeded.Rng(c.Seed, 8, p.Id * 10_000 + d.DayNumber);
-                        renewed.Add((p.Id, club.Key, offer, deal.Wage, Contracts.Years(p.Age, rng), status, deal.Ends,
-                            Contracts.ReleaseClause(value, rng)));
+                        renewed.Add((p.Id, club.Key, offer, deal.Wage, Contracts.Years(p.Age, status), status, deal.Ends,
+                            Contracts.ReleaseClause(value, status)));
                         bill += offer - deal.Wage;
                     }
                     else if (answer == RenewalAnswer.Refuses)
@@ -194,7 +194,7 @@ public sealed partial class CareerGame
     /// </para>
     /// </summary>
     /// <returns>His no, or that he is waiting; null when he is willing to talk terms.</returns>
-    internal OfferResult? YourRenewal(long playerId, PlayerCard p, long wage, DateOnly d)
+    internal OfferResult? YourRenewal(long playerId, PlayerCard p, long wage, DateOnly d, bool sending = false)
     {
         var c = Require();
         if (MyClub(c) is not { } mine || p.Contract is not { } deal || p.Terms is not { } terms) return null;
@@ -216,6 +216,9 @@ public sealed partial class CareerGame
                     $"{name} told you he wants to wait and see ({said.Reason}). Ask him again from {NextWindowOpens(d).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture)}.",
                     terms);
         }
+
+        // an offer on its way to him: only an answer he has already given comes back at once
+        if (sending) return null;
 
         var who = Personality.Of(c.Seed, playerId);
         var squad = Squad(mine, d);

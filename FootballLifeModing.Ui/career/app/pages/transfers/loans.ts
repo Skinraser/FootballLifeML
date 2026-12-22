@@ -1,11 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../../core/format';
-import { LoanAskingView, LoanRequest, LoanView, LoansView, SquadRow } from '../../core/models';
+import { AgreedDeal, LoanAskingView, LoanRequest, LoanView, LoansView, SquadRow } from '../../core/models';
 import { confirm, firstValue, openCareerDialog } from '../../shared/dialogs';
-import { LetGoAnswer, LetGoData, LetGoDialog, LoanAnswer, LoanRequestDialog } from '../../shared/loan-dialogs';
-import { NegotiationDialog, TalkData } from '../../shared/negotiation-dialog';
+import { LetGoAnswer, LetGoData, LetGoDialog, LoanAnswer, LoanRequestDialog, OptionAnswer, OptionData, OptionDialog } from '../../shared/loan-dialogs';
+import { haggleLoanRequest, loanOut } from '../../shared/price-talks';
 import { padFocus } from '../../shared/pad-list';
 import { PickPlayerData, PickPlayerDialog } from '../../shared/pick-player-dialog';
 import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES, daysLeft } from './common';
@@ -56,7 +56,7 @@ import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES, daysLeft }
 
         <div class="split">
           <div>
-            <div class="sec" data-sec="1"><h3>Out on loan</h3><small>{{ loans().out.length || 'nobody' }}</small></div>
+            <div class="sec" data-sec="1"><h3>Out on loan</h3><small>{{ count(loans().out.length, agreedOut().length) }}</small></div>
             <div class="cards two">
               @for (l of loans().out; track l.playerId) {
                 <button type="button" class="pc" data-card [attr.data-player]="l.playerId" (click)="recall(l)">
@@ -67,22 +67,60 @@ import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES, daysLeft }
                   </div>
                   <div class="ft"><span>they pay {{ l.wageShare }}% of his wages · back {{ day(l.until) }}</span><span class="sp"></span><kbd>A</kbd>Call back</div>
                 </button>
-              } @empty { <p class="muted none">Nobody is out on loan.</p> }
+              }
+              @for (a of agreedOut(); track a.playerId) {
+                <button type="button" class="pc" data-card [attr.data-player]="a.playerId" (click)="his(a.playerId)">
+                  <div class="hd">
+                    <fl-crest kind="clubs" [id]="a.toClubId" [name]="a.toClub" />
+                    <div class="who"><b>{{ a.player }}</b><small>{{ a.position }} · {{ a.age }} · level {{ a.level }} · to {{ a.toClub }}</small></div>
+                    <span class="pill info">agreed</span>
+                  </div>
+                  <div class="ft"><span>leaves {{ day(a.movesOn) }} · they pay {{ a.wageShare ?? 0 }}%</span><span class="sp"></span><kbd>A</kbd>His page</div>
+                </button>
+              }
+              @if (!loans().out.length && !agreedOut().length) { <p class="muted none">Nobody is out on loan.</p> }
             </div>
           </div>
           <div>
-            <div class="sec" data-sec="2"><h3>In on loan</h3><small>{{ loans().in.length || 'nobody' }}</small></div>
+            <div class="sec" data-sec="2"><h3>In on loan</h3><small>{{ count(loans().in.length, agreedIn().length) }}</small></div>
             <div class="cards one">
               @for (l of loans().in; track l.playerId) {
-                <button type="button" class="pc" data-card [attr.data-player]="l.playerId" (click)="his(l.playerId)">
+                <button type="button" class="pc" data-card [attr.data-player]="l.playerId" (click)="openIn(l)">
                   <div class="hd">
                     <fl-crest kind="clubs" [id]="null" [name]="l.club" />
                     <div class="who"><b>{{ l.name }}</b><small>{{ l.position }} · {{ l.age }} · level {{ l.level }} · from {{ l.club }}</small></div>
                     <span class="ring" [style.background]="ring(l.wageShare, 'var(--info)')"><span>{{ l.wageShare }}%</span></span>
                   </div>
-                  <div class="ft"><span>you pay {{ l.wageShare }}% of his wages · goes back {{ day(l.until) }}</span><span class="sp"></span><kbd>A</kbd>His page</div>
+                  @if (l.optionFee !== null) {
+                    <div class="optline">
+                      @if (l.obligation) { <span class="pill mute">must buy</span><span>for</span> }
+                      @else { <span class="pill purple">option</span><span>to buy for</span> }
+                      <b>{{ money(l.optionFee) }}</b><span class="sp"></span>
+                      <span>{{ l.obligation ? 'when the loan ends' : l.optionTaken === true ? 'taken up: he stays' : l.optionTaken === false ? 'let go: he goes back' : 'yours to decide from ' + day(decideFrom(l.until)) }}</span>
+                    </div>
+                  }
+                  <div class="ft"><span>you pay {{ l.wageShare }}% of his wages · goes back {{ day(l.until) }}</span><span class="sp"></span>
+                    <kbd>A</kbd>{{ undecided(l) ? 'The option' : 'His page' }}</div>
                 </button>
-              } @empty { <p class="muted none">Nobody. Find a young player in Search and choose “Loan him” on his profile.</p> }
+              }
+              @for (a of agreedIn(); track a.playerId) {
+                <button type="button" class="pc" data-card [attr.data-player]="a.playerId" (click)="his(a.playerId)">
+                  <div class="hd">
+                    <fl-crest kind="clubs" [id]="a.fromClubId" [name]="a.fromClub" />
+                    <div class="who"><b>{{ a.player }}</b><small>{{ a.position }} · {{ a.age }} · level {{ a.level }} · from {{ a.fromClub }}</small></div>
+                    <span class="pill info">agreed</span>
+                  </div>
+                  @if (a.optionFee !== null) {
+                    <div class="optline">
+                      @if (a.obligation) { <span class="pill mute">must buy</span><span>for</span> }
+                      @else { <span class="pill purple">option</span><span>to buy for</span> }
+                      <b>{{ money(a.optionFee) }}</b><span class="sp"></span><span>when the loan ends</span>
+                    </div>
+                  }
+                  <div class="ft"><span>joins {{ day(a.movesOn) }} · you pay {{ a.wageShare ?? 0 }}%</span><span class="sp"></span><kbd>A</kbd>His page</div>
+                </button>
+              }
+              @if (!loans().in.length && !agreedIn().length) { <p class="muted none">Nobody. Find a young player in Search and choose “Loan him” on his profile.</p> }
             </div>
           </div>
         </div>
@@ -98,6 +136,10 @@ import { CARD_STYLES, POSITION_ORDER, TransferStep, TxBar, TX_STYLES, daysLeft }
     .who b.small { font-size: 16px; }
     .wait { margin: 0; color: var(--muted); font-size: 14px; }
     .none { margin: 6px 0; font-size: 14px; }
+    .optline { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line);
+      font-size: 13px; color: var(--muted); }
+    .optline b { font: 800 17px var(--heading); color: var(--accent); }
+    .optline .sp { flex: 1; }
   `],
 })
 export class TransfersLoansPage extends TransferStep {
@@ -108,11 +150,17 @@ export class TransfersLoansPage extends TransferStep {
   protected readonly loans = signal<LoansView>({ out: [], in: [] });
   protected readonly asking = signal<LoanAskingView>({ requests: [], offered: [] });
   protected readonly squad = signal<SquadRow[]>([]);
+  /** Your loans agreed out of a window, waiting for the next one. */
+  protected readonly agreed = signal<AgreedDeal[]>([]);
+  protected readonly agreedIn = computed(() => this.agreed().filter(a => a.kind === 'loan' && a.in));
+  protected readonly agreedOut = computed(() => this.agreed().filter(a => a.kind === 'loan' && !a.in));
   private first = true;
 
   protected async load() {
-    const [loans, asking, squad] = await Promise.all([this.api.loans(), this.api.loanAsking(), this.api.squad().catch(() => [])]);
+    const [loans, asking, squad, agreed] = await Promise.all([this.api.loans(), this.api.loanAsking(), this.api.squad().catch(() => []),
+      this.api.agreedDeals().catch(() => [])]);
     this.loans.set(loans);
+    this.agreed.set(agreed);
     this.asking.set(asking);
     this.squad.set(squad);
     if (this.first) { this.first = false; padFocus('.tx [data-first]'); }
@@ -141,11 +189,7 @@ export class TransfersLoansPage extends TransferStep {
         this.notify.info(res.text);
         if (a === 'yes') await this.state.changed(); else await this.load();
       } else if (a === 'more') {
-        const card = await this.api.player(r.playerId);
-        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-          kind: 'loan-ask', card, yourClub: this.state.info()?.club ?? null, request: r,
-        });
-        if (await firstValue(talk.afterClosed())) await this.state.changed();
+        if (await haggleLoanRequest(this.dialog, r, this.state.info()?.club ?? null)) await this.state.changed();
         else await this.load();
       }
     });
@@ -176,10 +220,7 @@ export class TransfersLoansPage extends TransferStep {
       else if (a === 'keep') { this.notify.info((await this.api.keepHim(p.id)).message); await this.load(); }
       else if (a === 'agree') {
         const card = await this.api.player(p.id);
-        const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-          kind: 'loan-out', card, yourClub: this.state.info()?.club ?? null,
-        });
-        if (await firstValue(talk.afterClosed())) await this.state.changed();
+        if (await loanOut(this.dialog, card, this.state.info()?.club ?? null)) await this.state.changed();
       }
     });
     this.again(`[data-player="${p.id}"]`);
@@ -197,6 +238,36 @@ export class TransfersLoansPage extends TransferStep {
         await this.state.changed();
       });
     }
+    this.again(`[data-player="${l.playerId}"]`);
+  }
+
+  protected count(now: number, agreed: number) {
+    if (!now && !agreed) return 'nobody';
+    return agreed ? `${now} · ${agreed} agreed` : `${now}`;
+  }
+
+  /** The day the option is put to you: a month before the loan ends. */
+  protected decideFrom(until: string) {
+    const d = new Date(until + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() - 30);
+    return d.toISOString().slice(0, 10);
+  }
+
+  protected undecided(l: LoanView) { return l.optionFee !== null && !l.obligation && l.optionTaken === null; }
+
+  /** A man in on loan: the option, while it is yours to answer; else his page. */
+  protected async openIn(l: LoanView) {
+    if (!this.undecided(l)) { this.his(l.playerId); return; }
+    await this.notify.guard(async () => {
+      const [quote, card] = await Promise.all([this.api.optionQuote(l.playerId), this.api.player(l.playerId)]);
+      const ref = openCareerDialog<OptionDialog, OptionData, OptionAnswer>(this.dialog, OptionDialog, { quote, card },
+        { width: 'min(900px, 92vw)', autoFocus: false });
+      const a = await firstValue(ref.afterClosed());
+      if (!a) return;
+      const res = a === 'take' ? await this.api.takeOption(l.playerId) : await this.api.declineOption(l.playerId);
+      this.notify.info(res.text);
+      await this.state.changed();
+    });
     this.again(`[data-player="${l.playerId}"]`);
   }
 

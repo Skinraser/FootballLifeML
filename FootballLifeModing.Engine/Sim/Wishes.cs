@@ -11,7 +11,10 @@ public static class Wishes
 
     /// <summary>Why a man will not go to a club that has agreed a fee for him.</summary>
     public const string StepDown = "does not want to drop down", LessMoney = "will not take less money than he is paid",
-        Stays = "wants to stay where he is";
+        Stays = "wants to stay where he is", StaysHome = "does not want to move abroad";
+
+    /// <summary>Where a move takes a man: within the country he plays in, abroad, or to another part of the world.</summary>
+    public const int SameCountry = 0, Abroad = 1, FarAbroad = 2;
 
     static double Trait(int value) => (value - 10.5) / 9.5;   // -1 to +1, 0 for an ordinary man
 
@@ -66,10 +69,11 @@ public static class Wishes
     /// <param name="paid">The wage he is paid now (0 for a free agent).</param>
     /// <param name="wantedHome">Whether his club still wants him (not listed, not let go).</param>
     /// <param name="homecoming">Whether the buyer is home to him: <see cref="HisCountry"/> or <see cref="HisClub"/>.</param>
+    /// <param name="abroad">Where the move takes him: <see cref="SameCountry"/>, <see cref="Abroad"/> or <see cref="FarAbroad"/>.</param>
     public static (bool Goes, string Why) AcceptsMove(Personality who, int level, double buyer, int age, long offered, long paid, bool wantedHome,
-                                                      int homecoming = 0, int groundGap = 0)
+                                                      int homecoming = 0, int groundGap = 0, int abroad = SameCountry)
     {
-        var (score, why) = MoveScore(who, level, buyer, age, offered, paid, wantedHome, homecoming, groundGap);
+        var (score, why) = MoveScore(who, level, buyer, age, offered, paid, wantedHome, homecoming, groundGap, abroad);
         return (score >= 0, why);
     }
 
@@ -78,8 +82,9 @@ public static class Wishes
     /// above, the keener he is. What the search reads as "would join" (CareerGame.TransferSearch).
     /// </summary>
     /// <param name="groundGap">The buying club's training ground level less his own club's (Facilities.Pull).</param>
+    /// <param name="abroad">Where the move takes him (<see cref="AcceptsMove"/>).</param>
     public static (double Score, string Why) MoveScore(Personality who, int level, double buyer, int age, long offered, long paid,
-                                                       bool wantedHome, int homecoming = 0, int groundGap = 0)
+                                                       bool wantedHome, int homecoming = 0, int groundGap = 0, int abroad = SameCountry)
     {
         var ambition = Trait(who.Ambition);
         var loyalty = Trait(who.Loyalty);
@@ -94,10 +99,31 @@ public static class Wishes
             : homecoming switch { HisClub => 0.9 + 0.6 * Math.Max(0, loyalty), HisCountry => 0.4 + 0.4 * Math.Max(0, loyalty), _ => 0 };
         // and where he would train: a better training ground draws a young man on
         var ground = Facilities.Pull(groundGap, 0, age, ambition);
-        var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home), (WorseGround, ground) }
+        var away = AwayPull(abroad, level, buyer, ambition, homecoming);
+        var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home), (WorseGround, ground), (StaysHome, away) }
             .Where(x => x.Item2 < 0).OrderBy(x => x.Item2).Select(x => x.Item1).FirstOrDefault() ?? "";
-        return (0.6 + stepDown + money + home + returning + ground, why);
+        return (0.6 + stepDown + money + home + returning + ground + away, why);
     }
+
+    /// <summary>
+    /// What moving abroad costs him: a new country, a new language, his family uprooted — more for
+    /// another part of the world than for the next country. A step up takes most of it away: a man
+    /// goes abroad readily to play at a higher level, and an ambitious man minds the move least. Money
+    /// counts on its own (<see cref="MoveScore"/>), and a man going home is not going abroad. No roll:
+    /// his personality and the facts.
+    /// </summary>
+    public static double AwayPull(int abroad, int level, double buyer, double ambition, int homecoming)
+    {
+        if (abroad == SameCountry || homecoming == HisCountry || homecoming == HisClub) return 0;
+        var step = Math.Clamp((buyer - level) / StepUpTakesAll, 0, 1);
+        return -(abroad == FarAbroad ? FarCost : NearCost) * (1 - step) * (1 - 0.5 * Math.Max(0, ambition));
+    }
+
+    /// <summary>What moving abroad costs a man who gains no level by it, in the terms of <see cref="MoveScore"/>: next door and far away.</summary>
+    public const double NearCost = 0.3, FarCost = 0.6;
+
+    /// <summary>How many levels up the buying club's side must be for a move abroad to cost him nothing.</summary>
+    public const double StepUpTakesAll = 5;
 
     /// <summary>Why a young man would rather stay where he trains better.</summary>
     public const string WorseGround = "trains better where he is";

@@ -97,7 +97,8 @@ went from about 33 a season to 13–23 — mostly good squad players at big club
 (Ben White, Joe Gomez, Gallagher), and a few who wanted a bigger club (Alphonso Davies at Newcastle).
 A refuser simply runs his deal down for now; part 3 is what lets his club sell him first.
 
-**Your own players answer the same way** (`CareerGame.YourRenewal`, 2026-12-17). Before a word about
+**Your own players answer the same way** (`CareerGame.YourRenewal`, 2026-12-17). He takes a day over it
+(docs/negotiation.md, 2026-12-22). Before a word about
 money, an offer from their card goes through `Renewal.Answer` with the same inputs: the minutes he
 has actually had (`PlayedShare`: his share of the club's last 15 matches he could have played in,
 only since he joined, leaving out matches he missed hurt or banned, kept in `career_absence`)

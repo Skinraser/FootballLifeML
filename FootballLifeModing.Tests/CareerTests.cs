@@ -247,7 +247,7 @@ public partial class CareerTests
             var card = game.Player(target.Id);
             Assert.False(card.Yours);
 
-            var low = game.Offer(target.Id, card.Asking!.Value / 3);
+            var low = game.Offer(target.Id, card.Asking!.Value / 2);
             Assert.Equal("rejected", low.Answer);
             var close = game.Offer(target.Id, (long)(card.Asking.Value * 0.8));
             Assert.Equal("countered", close.Answer);
@@ -288,7 +288,7 @@ public partial class CareerTests
             var young = game.Player(squad.Where(p => p.Age <= 25).OrderBy(p => p.ContractEnds).First().Id);
             var terms = young.Terms!;
             Assert.True(terms.Renewal);
-            Assert.Throws<InvalidOperationException>(() => game.Renew(young.Id, terms.Wage - 1000, terms.MaxYears));
+            Assert.Throws<InvalidOperationException>(() => game.Renew(young.Id, terms.Wage * 9 / 10, terms.MaxYears));
             // the seasons he signs for are added to the deal he has, not counted from this one
             var ran = int.Parse(young.Contract!.Ends[..4], System.Globalization.CultureInfo.InvariantCulture);
             var renewed = game.Renew(young.Id, terms.Wage, terms.MaxYears);
@@ -298,7 +298,7 @@ public partial class CareerTests
             // to join you he asks more than he earns now
             var target = game.Player(game.Search(null, null, null, null, null).Last(t => t.ClubId == clubs[0] && t.Age < 30).Id);
             Assert.True(target.Terms!.Wage > target.Contract!.Wage);
-            var cheap = game.Offer(target.Id, target.Asking!.Value, target.Terms.Wage / 2, 2);
+            var cheap = game.Offer(target.Id, target.Asking!.Value, target.Terms.Wage * 85 / 100, 2);
             Assert.Equal("terms", cheap.Answer);
             Assert.False(game.Player(target.Id).Yours);
             Assert.Equal("accepted", game.Offer(target.Id, target.Asking.Value, target.Terms.Wage, 2).Answer);
@@ -445,8 +445,8 @@ public partial class CareerTests
     {
         const long value = 1_000_000, rich = 1_000_000_000;
         // the same bid, told apart by one thing at a time
-        long Of(int level = 70, int strength = 70, int age = 26, int days = 60, double roll = 0.4, long budget = rich) =>
-            TransferRules.Ceiling(value, budget, level, strength, age, days, roll);
+        long Of(int level = 70, int strength = 70, int age = 26, int days = 60, long budget = rich) =>
+            TransferRules.Ceiling(value, budget, level, strength, age, days);
 
         // a player who walks into their side is worth more than one who would not get in
         Assert.True(Of(level: 78) > Of(level: 70));
@@ -458,10 +458,9 @@ public partial class CareerTests
         Assert.True(Of(days: 3) > Of(days: 60));
         // a club that would have to find the money will not stretch as far as one that has it
         Assert.True(Of(budget: rich) > Of(budget: 1_200_000));
-        // and two clubs in the same position are not the same buyer
-        Assert.NotEqual(Of(roll: 0.05), Of(roll: 0.95));
+        // and two clubs in the same position are the same buyer: there is no roll
         // whatever it adds up to, they cannot pay what they do not have
-        Assert.Equal(300_000, Of(budget: 300_000, level: 90, age: 19, days: 1, roll: 0.99));
+        Assert.Equal(300_000, Of(budget: 300_000, level: 90, age: 19, days: 1));
     }
 
     [Fact]

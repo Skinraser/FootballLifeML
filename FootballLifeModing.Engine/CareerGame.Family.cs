@@ -254,7 +254,7 @@ public sealed partial class CareerGame
                   AND p.id NOT IN (SELECT player_id FROM loan) AND p.id NOT IN (SELECT player_id FROM transfer_agreed)
                 """, new { chunk }))
             .GroupBy(m => m.Club).ToDictionary(g => g.Key, g => g.ToList());
-        var window = SeasonCalendar.Window(d) != null;
+        var window = !WindowShut(d);
         var moves = new List<(long Player, long To)>();
         foreach (var root in roots)
         {
@@ -363,7 +363,7 @@ public sealed partial class CareerGame
         var age = PlayerItem.AgeAt(p.Birth, d);
         var young = UnderAgeLimit(p.Birth, d);
         var down = ReserveTeams.Depth(target, ParentOf()) > ReserveTeams.Depth(from, ParentOf());
-        var now = young || SeasonCalendar.Window(d) != null;
+        var now = young || !WindowShut(d);
         var when = now ? "Today" : $"When the window opens on {SeasonCalendar.NextWindowOpens(d).ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture)}";
         string? blocked = null;
         if (p.Youth != 0) blocked = "He is still in the academy: bring him through first";

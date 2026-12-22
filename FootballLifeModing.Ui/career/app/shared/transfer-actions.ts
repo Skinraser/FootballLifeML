@@ -6,7 +6,7 @@ import { money } from '../core/format';
 import { OfferView, SquadRow } from '../core/models';
 import { firstValue, openCareerDialog } from './dialogs';
 import { BidAnswer, BidData, BidDialog } from './inbox-dialogs';
-import { NegotiationDialog, TalkData } from './negotiation-dialog';
+import { haggleBid } from './price-talks';
 import { SellData, SellDialog, SellResult } from './squad-dialogs';
 
 /** What the popups below need from the screen that opens them. */
@@ -47,11 +47,7 @@ export async function answerBid(c: TransferContext, o: OfferView, squad: SquadRo
       await c.state.changed();
       moved = true;
     } else if (r === 'more') {
-      const card = await c.api.player(o.playerId);
-      const talk = openCareerDialog<NegotiationDialog, TalkData, boolean>(c.dialog, NegotiationDialog, {
-        kind: 'sell', card, yourClub: c.state.info()?.club ?? null, offer: o,
-      });
-      if (await firstValue(talk.afterClosed())) { await c.state.changed(); moved = true; }
+      if (await haggleBid(c.dialog, c.api, c.state, o)) { await c.state.changed(); moved = true; }
     }
   });
   return moved;

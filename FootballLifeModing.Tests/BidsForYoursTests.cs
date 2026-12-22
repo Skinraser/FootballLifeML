@@ -50,6 +50,12 @@ public class BidsForYoursTests
             WHERE c.competition_id IS NOT NULL AND c.competition_id <> @myLeague
             """, new { myLeague });
         Assert.True(abroad > 0, "the test world has nobody outside your league at all");
+        // a club bids only with a reason — he would be a clear step up in its eleven — so one of
+        // yours stands out: in this world every man of yours is a 57, no better than any buyer's starters
+        db.Connection.Execute("""
+            UPDATE player SET level = 65
+            WHERE id = (SELECT id FROM player WHERE club_id = @mine AND youth = 0 AND registered_position <> 0 LIMIT 1)
+            """, new { mine });
 
         Mondays(game, mine, weeks: 60);
 
@@ -73,6 +79,12 @@ public class BidsForYoursTests
         var game = new CareerGame(db, structures);
         var mine = clubs[0];
         game.Start("Manager", mine, seed: 3);
+        // a club bids only with a reason (docs/world-market-plan.md, item 2): one man of yours
+        // stands out, where every other is a 57 and a step up for nobody
+        db.Connection.Execute("""
+            UPDATE player SET level = 65
+            WHERE id = (SELECT id FROM player WHERE club_id = @mine AND youth = 0 AND registered_position <> 0 LIMIT 1)
+            """, new { mine });
         Mondays(game, mine, weeks: 60);
 
         var offers = game.Inbox().Where(m => m.Kind == "offer").ToList();
@@ -128,20 +140,22 @@ public class BidsForYoursTests
 
         // and the lists watched as the weeks go by: a man a club has put up for sale goes for the
         // price it asks that week, which comes down while nobody buys (WorldListingTests)
-        var listedAt = new Dictionary<long, long>();
+        // by the club that listed him: a man one club put up for sale may be sold on later by the
+        // club that bought him, which never listed him and asks what it likes
+        var listedAt = new Dictionary<(long Player, long Club), long>();
         for (var i = 0; i < 40 * 9; i++)
         {
             var r = game.Continue();
             if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(clubs[0]) is { } next) game.Simulate(next);
-            foreach (var (player, asking) in db.Connection.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed WHERE waiting = 0"))
-                listedAt[player] = Math.Min(asking, listedAt.GetValueOrDefault(player, long.MaxValue));
+            foreach (var (player, club, asking) in db.Connection.Rows<(long Player, long Club, long Asking)>("SELECT player_id, club_id, asking FROM career_world_listed WHERE waiting = 0"))
+                listedAt[(player, club)] = Math.Min(asking, listedAt.GetValueOrDefault((player, club), long.MaxValue));
         }
 
         // every fee the world paid is at least what the selling club would have asked: nobody
         // took a player off anybody for less than the asking price
-        var paid = db.Connection.Rows<(string Date, long Fee, long Level, string BirthDate, long Id)>("""
-            SELECT t.date, t.fee, p.level, p.birth_date, p.id FROM transfer t JOIN player p ON p.id = t.player_id
+        var paid = db.Connection.Rows<(string Date, long Fee, long Level, string BirthDate, long Id, long Seller)>("""
+            SELECT t.date, t.fee, p.level, p.birth_date, p.id, t.from_club_id FROM transfer t JOIN player p ON p.id = t.player_id
             WHERE t.from_club_id IS NOT NULL AND t.fee > 0
             """);
         Assert.NotEmpty(paid);
@@ -155,7 +169,7 @@ public class BidsForYoursTests
             // a listed man's price is set again on the morning he is sold, before anybody comes, so it
             // may be a week's step below the last one seen here: under a tenth of what he opened at
             // (Listing.Asking), which near the floor is up to a sixth of what was being asked
-            if (listedAt.TryGetValue(x.Id, out var asked))
+            if (listedAt.TryGetValue((x.Id, x.Seller), out var asked))
                 Assert.True(x.Fee >= asked * 0.8, $"a listed player went for {x.Fee} on {x.Date}, under the {asked} his club asked");
             else
                 // what a club asks is 1.1 of what he is worth for the time left on his deal (FeeValue),
@@ -202,7 +216,8 @@ public class BidsForYoursTests
             """, new { his });
 
         // the world's clubs go to market, over and over, as they would across a window
-        for (var i = 0; i < 40; i++) game.WorldMarket(new DateOnly(Season, 7, 6).AddDays(i * 7));
+        // every day of a window, each country on its own days (CareerGame.WindowPlan)
+        for (var i = 0; i < 56; i++) game.WorldMarket(new DateOnly(Season, 7, 6).AddDays(i));
 
         // a free agent is nobody's, and a good one is known about wherever he is
         var now = db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @man", new { man });

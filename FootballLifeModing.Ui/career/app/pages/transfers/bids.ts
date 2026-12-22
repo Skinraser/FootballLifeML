@@ -2,13 +2,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { day, money } from '../../core/format';
-import { OfferView, SquadRow } from '../../core/models';
+import { AgreedDeal, OfferView, SentOffer, SquadRow } from '../../core/models';
 import { padFocus } from '../../shared/pad-list';
+import { openSentOffer } from '../../shared/sent-offer';
 import { answerBid } from '../../shared/transfer-actions';
 import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common';
 
 /**
- * The bids for your players (docs/mockups, Transfers on a pad): what is on the table in four tiles,
+ * Your own offers beside the bids for your players (docs/mockups, 126): the ones answered first, for
+ * they wait on you, then the rest by the day the answer comes, each opening the offer popup where its
+ * talk stands. The bids for your players (docs/mockups, Transfers on a pad): what is on the table in tiles,
  * then a card a bid, soonest to run out first, with the fee against his value. A on a card answers
  * it in the inbox's popup, so a bid is answered the same way wherever you meet it.
  */
@@ -18,17 +21,71 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
   template: `
     <div class="tx">
       <fl-tx-bar [crumbs]="['Transfers', 'Bids']" />
-      @if (offers().length) {
+      @if (offers().length || sold().length || sent().length) {
         <div class="sum">
-          <div><span class="k">Open bids</span><b>{{ offers().length }}</b></div>
-          <div><span class="k">On the table</span><b class="gold">{{ money(total()) }}</b></div>
-          <div><span class="k">Next to run out</span><b>{{ day(offers()[0].expires) }}</b>@if (left(offers()[0]); as n) { <small>{{ n }}</small> }</div>
-          <div><span class="k">If you took them all</span><b class="good">−{{ money(wages()) }}</b><small>off the wage bill a week</small></div>
+          @if (sent().length) {
+            <div><span class="k">Your offers out</span><b>{{ sent().length }}</b><small>{{ answered() ? answered() + ' answered' : 'waiting for an answer' }}</small></div>
+            @if (nextAnswer(); as n) { <div><span class="k">Next answer</span><b>{{ short(n) }}</b><small>{{ inDays(n) }}</small></div> }
+            @if (cost()) { <div><span class="k">If they all say yes</span><b class="gold">{{ money(cost()) }}</b><small>in fees; nothing is held until then</small></div> }
+          }
+          <div><span class="k">{{ sent().length ? 'Bids for yours' : 'Open bids' }}</span><b>{{ offers().length }}</b></div>
+          @if (!sent().length) { <div><span class="k">On the table</span><b class="gold">{{ money(total()) }}</b></div> }
+          @if (offers().length) {
+            <div><span class="k">Next to run out</span><b>{{ day(offers()[0].expires) }}</b>@if (left(offers()[0]); as n) { <small>{{ n }}</small> }</div>
+          }
+          @if (sold().length) {
+            <div><span class="k">Agreed</span><b class="info">{{ sold().length }}</b><small>leaves {{ day(sold()[0].movesOn) }} · {{ money(soldFees()) }}</small></div>
+          }
+          @if (offers().length && !sent().length) {
+            <div><span class="k">If you took them all</span><b class="good">−{{ money(wages()) }}</b><small>off the wage bill a week</small></div>
+          }
         </div>
+        <div class="lanes" [class.split]="both()">
+        @if (sent().length) {
+          <div class="lane">
+            <div class="sec"><h3>Your offers</h3><small>answered ones first, then the soonest answer</small></div>
+            <div class="scroll"><div class="cards" [class.two]="both()">
+              @for (s of sent(); track s.id; let i = $index) {
+                <button type="button" class="pc" [attr.data-first]="i === 0 ? '' : null" [attr.data-sent]="s.playerId" (click)="open(s)">
+                  <div class="hd">
+                    @if (s.clubId) { <fl-crest kind="clubs" [id]="s.clubId" [name]="s.club ?? ''" /> }
+                    <div class="who"><b>{{ s.club ?? 'Free agent' }}</b><small>{{ s.status === 'answered' ? 'answered ' + short(s.due) : 'sent ' + short(s.sent) }}</small></div>
+                    <span class="pill" [class.hot]="s.status === 'answered'" [class.info]="s.status === 'waiting' && s.stage === 'man'" [class.mute]="s.status === 'waiting' && s.stage === 'club'">
+                      {{ s.status === 'answered' ? 'Reply' : (s.stage === 'man' ? 'he answers ' : 'by ') + short(s.due) }}</span>
+                  </div>
+                  <div class="amt">{{ figure(s) }}<small>{{ against(s) }}</small></div>
+                  <div><div class="name">{{ s.player }}</div><div class="sub">{{ s.position }} · {{ s.age }} · level {{ s.level }}</div></div>
+                  <div class="ft"><span>{{ standing(s) }}</span><span class="sp"></span><kbd>A</kbd>{{ s.status === 'answered' ? 'Reply' : 'See it' }}</div>
+                </button>
+              }
+            </div></div>
+          </div>
+        }
+        @if (offers().length || sold().length || !sent().length) {
+        <div class="lane">
+          @if (sent().length) { <div class="sec"><h3>Bids for your players</h3></div> }
         <div class="scroll">
-          <div class="cards">
+          <div class="cards" [class.two]="both()">
+            @for (a of sold(); track a.playerId; let i = $index) {
+              <button type="button" class="pc" [attr.data-first]="i === 0 && !sent().length ? '' : null" [attr.data-sold]="a.playerId" (click)="his(a.playerId)">
+                <div class="hd">
+                  <fl-crest kind="clubs" [id]="a.toClubId" [name]="a.toClub" />
+                  <div class="who"><b>{{ a.toClub }}</b><small>agreed {{ day(a.agreedOn) }}</small></div>
+                  <span class="pill info">agreed</span>
+                </div>
+                <div class="amt">{{ money(a.fee) }}<small>for</small></div>
+                <div><div class="name">{{ a.player }}</div><div class="sub">{{ lineOf(a.playerId) }}</div></div>
+                <div class="agreedline">Agreed {{ day(a.agreedOn) }} · he leaves for {{ a.toClub }} on {{ day(a.movesOn) }}</div>
+                <div class="ft">
+                  @if (worthOf(a.playerId); as v) {
+                    <span>{{ a.fee >= v ? 'Over' : 'Under' }} his value by <b [class.good]="a.fee >= v" [class.bad]="a.fee < v">{{ money(abs(a.fee - v)) }}</b></span>
+                  }
+                  <span class="sp"></span><kbd>A</kbd>His page
+                </div>
+              </button>
+            }
             @for (o of offers(); track o.id; let i = $index) {
-              <button type="button" class="pc" [attr.data-first]="i === 0 ? '' : null" [attr.data-bid]="o.id" (click)="answer(o)">
+              <button type="button" class="pc" [attr.data-first]="i === 0 && !sold().length && !sent().length ? '' : null" [attr.data-bid]="o.id" (click)="answer(o)">
                 <div class="hd">
                   <fl-crest kind="clubs" [id]="o.buyerId" [name]="o.buyer" />
                   <div class="who"><b>{{ o.buyer }}</b><small>bid {{ day(o.date) }}</small></div>
@@ -49,19 +106,32 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
             }
           </div>
         </div>
+        </div>
+        }
+        </div>
       } @else {
-        <p class="empty">No bids for your players right now. Clubs bid during the transfer windows, and far more often for a player
+        <p class="empty">No offers of yours out, and no bids for your players right now. Clubs bid during the transfer windows, and far more often for a player
           you have put up for sale.</p>
       }
     </div>
   `,
   styles: [TX_STYLES, CARD_STYLES, `
+    .agreedline { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--info-soft);
+      color: #8cc4ff; font-size: 13px; font-weight: 600; }
+    .lanes { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .lanes.split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .lane { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec { display: flex; align-items: baseline; gap: 10px; }
+    .sec h3 { margin: 0; font: 800 22px var(--heading); }
+    .sec small { color: var(--faint); }
+    .sum b.info { color: var(--info); }
     .fans { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
     .fans b { margin-right: 4px; font: 600 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: #B3A8FF; }
   `],
 })
 export class TransfersBidsPage extends TransferStep {
-  protected override readonly hints = 'A Answer · Y His profile · B Back';
+  protected override readonly hints = 'A Reply / answer · Y His profile · B Back';
   protected override readonly hasSecondary = true;
   private readonly dialog = inject(MatDialog);
   protected readonly day = day;
@@ -69,7 +139,17 @@ export class TransfersBidsPage extends TransferStep {
   /** His value sits two thirds of the way along the bar, so a bid half as much again fills it. */
   protected readonly mark = 100 / 1.5;
   protected readonly offers = signal<OfferView[]>([]);
+  /** Your own offers: answered ones first, then by the day the answer comes (CareerGame.SentOffers). */
+  protected readonly sent = signal<SentOffer[]>([]);
+  /** Offers of yours and something of theirs: two lanes side by side. */
+  protected readonly both = computed(() => this.sent().length > 0 && this.offers().length + this.sold().length > 0);
+  protected readonly answered = computed(() => this.sent().filter(s => s.status === 'answered').length);
+  protected readonly nextAnswer = computed(() => this.sent().find(s => s.status === 'waiting')?.due ?? null);
+  protected readonly cost = computed(() => this.sent().reduce((n, s) => n + s.fee, 0));
   protected readonly squad = signal<SquadRow[]>([]);
+  /** Your players sold out of a window, waiting for the next one to leave. */
+  protected readonly sold = signal<AgreedDeal[]>([]);
+  protected readonly soldFees = computed(() => this.sold().reduce((s, a) => s + a.fee, 0));
   protected readonly total = computed(() => this.offers().reduce((s, o) => s + o.fee, 0));
   protected readonly wages = computed(() => {
     const ids = new Set(this.offers().map(o => o.playerId));
@@ -77,16 +157,65 @@ export class TransfersBidsPage extends TransferStep {
   });
 
   protected async load() {
-    const [offers, squad] = await Promise.all([this.api.offers(), this.api.squad().catch(() => [])]);
+    const [offers, squad, agreed, sent] = await Promise.all([this.api.offers(), this.api.squad().catch(() => []), this.api.agreedDeals().catch(() => []),
+      this.api.sentOffers()]);
+    this.sent.set(sent);
     this.offers.set([...offers].sort((a, b) => a.expires.localeCompare(b.expires)));
+    this.sold.set(agreed.filter(a => a.kind === 'transfer' && !a.in));
     this.squad.set(squad);
     this.focus('[data-first]');
   }
 
-  protected line(o: OfferView) {
-    const h = this.squad().find(p => p.id === o.playerId);
+  protected short(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  protected inDays(iso: string) {
+    const n = daysLeft(this.state.info()?.date, iso);
+    return n === null ? '' : n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
+  }
+
+  protected figure(s: SentOffer) {
+    return s.kind === 'loan' ? `${s.wageShare}%` : s.clubId ? money(s.fee) : money(s.wage);
+  }
+
+  protected against(s: SentOffer) {
+    if (s.kind === 'loan') return s.answer === 'countered' && s.asking ? `they want ${s.asking}%` : 'of his wages, on loan';
+    if (!s.clubId) return 'a week';
+    if (s.stage === 'man' || s.answer === 'terms') return 'agreed';
+    const wants = s.asking ?? s.talk?.wants;
+    return wants ? `they want ${money(wants)}` : '';
+  }
+
+  /** The one line that says where it stands. */
+  protected standing(s: SentOffer) {
+    const t = s.talk;
+    if (s.status === 'answered') {
+      const tries = t ? `${t.left} more ${t.left === 1 ? 'try' : 'tries'}` : '';
+      if (s.answer === 'terms') return `He wants ${money(s.wageAsked ?? t?.wants ?? 0)} a week`;
+      if (s.answer === 'option') return `The option: they want ${money(s.asking ?? 0)}`;
+      return t?.moved && s.kind !== 'loan' ? `Down from ${money(t.opening)} · ${tries}` : tries;
+    }
+    if (s.stage === 'man') return s.clubId ? `${s.club} said yes: it is up to him now` : 'He is thinking it over';
+    return t?.rival ? `${t.rival} are in for him too` : 'They are thinking it over';
+  }
+
+  protected async open(s: SentOffer) {
+    await this.notify.guard(() => openSentOffer(this.dialog, this.api, this.state, s.playerId));
+    await this.load();
+    requestAnimationFrame(() => padFocus([`.tx [data-sent="${s.playerId}"]`, '.tx [data-first]'], { take: true }));
+  }
+
+  protected line(o: OfferView) { return this.lineOf(o.playerId); }
+
+  protected lineOf(id: number) {
+    const h = this.squad().find(p => p.id === id);
     return h ? `${h.position} · ${h.age} · level ${h.level} · ${money(h.wage)} a week` : '';
   }
+
+  protected worthOf(id: number) { return this.squad().find(p => p.id === id)?.value ?? null; }
+
+  protected his(id: number) { void this.router.navigate(['/squad/player', id]); }
 
   protected left(o: OfferView): string | null {
     const n = daysLeft(this.state.info()?.date, o.expires);
@@ -109,11 +238,17 @@ export class TransfersBidsPage extends TransferStep {
   }
 
   private current(): OfferView | null {
+    const sold = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-sold'));
+    if (sold) return null;
     const id = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-bid'));
     return this.offers().find(o => o.id === id) ?? this.offers()[0] ?? null;
   }
 
   protected override secondary() {
+    const mine = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-sent'));
+    if (mine) { void this.router.navigate(['/transfers/player', mine]); return; }
+    const sold = Number((document.activeElement as HTMLElement | null)?.getAttribute('data-sold'));
+    if (sold) { this.his(sold); return; }
     const o = this.current();
     if (o) void this.router.navigate(['/transfers/player', o.playerId]);
   }

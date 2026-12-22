@@ -38,11 +38,14 @@ solve. The screen marks a price well over the going rate as **steep**.
 
 ## Who comes, and how often
 
-A listed player draws a bid on **45% of the Mondays in a window**, against 15% for a bid out of
-the blue at the whole squad — being on the list is the point of being on the list. The buyer is
-found the same way as any other: the clubs anywhere in the world whose eleven puts him in their
-band and whose transfer budget covers the fee, biggest first
-([roadmap.md](roadmap.md) §5). The bid lands in `transfer_offer` like every other, so accepting,
+There is no roll (decided 2026-12-17, [world-market-plan.md](world-market-plan.md) item 2). On a
+Monday of a window every listed player a club has a place for draws a bid: one of the clubs anywhere
+in the world whose eleven puts him in their band, whose transfer budget covers the fee, and whose
+squad has room for him as a starter or the cover behind one, biggest first. A club you turned down
+does not come back for him in the same window. A bid out of the blue for a man you have not listed
+comes the same way, from a club he would be a clear step up for (three levels better than the starter
+he would replace) or that is short in his line. A bid can be answered on any day: out of a window the
+sale is agreed and he moves when the next one opens. The bid lands in `transfer_offer` like every other, so accepting,
 rejecting and haggling are unchanged, and the message says which league it came from.
 
 ## Coming off the list

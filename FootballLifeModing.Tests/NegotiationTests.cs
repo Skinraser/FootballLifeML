@@ -24,7 +24,7 @@ public class NegotiationTests
     [Fact]
     public void A_side_that_does_not_want_the_deal_never_moves_off_its_price()
     {
-        var firm = Haggling.From(asking: 1_000_000, keenness: 0, mostGivenAway: 0.4, roll: 0.5);
+        var firm = Haggling.From(asking: 1_000_000, keenness: 0, mostGivenAway: 0.4);
         Assert.True(firm.Firm);
         Assert.Equal(firm.Asking, firm.Floor);
         // however many times you go back, the number is the number
@@ -35,7 +35,7 @@ public class NegotiationTests
     [Fact]
     public void A_side_that_wants_it_done_comes_down_and_never_below_what_it_would_take()
     {
-        var keen = Haggling.From(asking: 1_000_000, keenness: 1, mostGivenAway: 0.4, roll: 0.5);
+        var keen = Haggling.From(asking: 1_000_000, keenness: 1, mostGivenAway: 0.4);
         Assert.False(keen.Firm);
         Assert.Equal(600_000, keen.Floor);
 
@@ -52,7 +52,7 @@ public class NegotiationTests
     [Fact]
     public void An_insult_costs_two_goes_but_does_not_end_the_talks()
     {
-        var s = Haggling.From(asking: 1_000_000, keenness: 0.6, mostGivenAway: 0.4, roll: 0.5);
+        var s = Haggling.From(asking: 1_000_000, keenness: 0.6, mostGivenAway: 0.4);
         var (derisory, _) = Haggling.Weigh(s, offered: 1, round: 0);
         Assert.Equal(Haggle.Rejected, derisory);
         Assert.Equal(2, Haggling.Spends(derisory));
@@ -71,8 +71,8 @@ public class NegotiationTests
     [Fact]
     public void Patience_runs_out_and_a_side_that_does_not_want_it_runs_out_first()
     {
-        var keen = Haggling.From(asking: 100, keenness: 1, mostGivenAway: 0.4, roll: 0.5);
-        var cold = Haggling.From(asking: 100, keenness: 0, mostGivenAway: 0.4, roll: 0.5);
+        var keen = Haggling.From(asking: 100, keenness: 1, mostGivenAway: 0.4);
+        var cold = Haggling.From(asking: 100, keenness: 0, mostGivenAway: 0.4);
         Assert.True(Haggling.Patience(keen.Resolve) > Haggling.Patience(cold.Resolve),
             "a side that needs the deal will talk longer than one that does not");
 
@@ -172,6 +172,9 @@ public class NegotiationTests
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[7], season: 2026, seed: 7);
             var man = game.Player(game.SquadList(clubs[0]).OrderByDescending(p => p.Level).Skip(5).First().Id);
+            // years left on his deal to begin with: a contract's length follows his age and place,
+            // and a man past thirty is signed for a season or two
+            db.Connection.Execute("UPDATE contract SET ends = '2030-06-30' WHERE player_id = @id", new { id = man.Id });
             var before = Keenness(game, clubs[0], man).Keenness;
 
             // run his deal down to this summer: it is sell him now or lose him for nothing
@@ -394,16 +397,16 @@ public class NegotiationTests
     [Fact]
     public void A_deadline_squeezes_a_real_club_harder_than_an_open_window_does()
     {
-        var early = Haggling.From(1_000_000, Haggling.Pressed(0.8, 60), 0.4, 0.5);
-        var late = Haggling.From(1_000_000, Haggling.Pressed(0.8, 3), 0.4, 0.5);
+        var early = Haggling.From(1_000_000, Haggling.Pressed(0.8, 60), 0.4);
+        var late = Haggling.From(1_000_000, Haggling.Pressed(0.8, 3), 0.4);
         Assert.True(late.Floor < early.Floor, "a club out of time should take less");
         Assert.True(late.Resolve < early.Resolve, "and hold out less hard");
         Assert.True(Haggling.Patience(late.Resolve) >= Haggling.Patience(early.Resolve),
             "and it will keep talking, because it needs the deal");
 
         // the other way for a side that did not want it: the deadline is when it stops listening
-        var firmEarly = Haggling.From(1_000_000, Haggling.Pressed(0.2, 60), 0.4, 0.5);
-        var firmLate = Haggling.From(1_000_000, Haggling.Pressed(0.2, 3), 0.4, 0.5);
+        var firmEarly = Haggling.From(1_000_000, Haggling.Pressed(0.2, 60), 0.4);
+        var firmLate = Haggling.From(1_000_000, Haggling.Pressed(0.2, 3), 0.4);
         Assert.True(firmLate.Floor > firmEarly.Floor, "a club out of time to replace him should want more");
         Assert.True(Haggling.Patience(firmLate.Resolve) <= Haggling.Patience(firmEarly.Resolve));
     }
@@ -413,8 +416,8 @@ public class NegotiationTests
     [Fact]
     public void A_rival_hardens_the_club_you_are_talking_to()
     {
-        var alone = Haggling.From(1_000_000, 0.8, 0.4, 0.5);
-        var contested = Haggling.From(1_000_000, 0.8 * Haggling.RivalHardens, 0.4, 0.5);
+        var alone = Haggling.From(1_000_000, 0.8, 0.4);
+        var contested = Haggling.From(1_000_000, 0.8 * Haggling.RivalHardens, 0.4);
         Assert.True(contested.Floor > alone.Floor, "a club with another buyer should not come down as far");
         Assert.True(contested.Resolve > alone.Resolve, "and should hold out harder");
         Assert.True(Haggling.Patience(contested.Resolve) <= Haggling.Patience(alone.Resolve),
@@ -454,7 +457,39 @@ public class NegotiationTests
     }
 
     [Fact]
-    public void A_club_in_against_you_can_sign_him_while_you_are_still_arguing()
+    public void A_club_in_against_you_signs_him_when_it_pays_more_and_he_prefers_it()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 3);
+        var day = game.Current!.Date;
+        db.Connection.Execute("UPDATE career_club SET transfer_budget = 900000000");
+
+        foreach (var club in clubs.Skip(1))
+        foreach (var p in game.SquadList(club).Take(8))
+        {
+            var fee = Economy.Value(p.Level, p.Age);
+            if (game.RivalFor(p.Id, p.Level, fee, club, day) is not { } rival) continue;
+            var talk = game.BeginTalk(CareerGame.TalkKinds.Transfer, p.Id, club, null, fee, 0.5,
+                0.4, p.Id, "they would listen", day, rival: rival);
+            // half his worth and hardly a wage: they pay more, and he would rather go there
+            if (game.RivalTakes(talk, fee / 2, 1, day) is not { } gone) continue;
+
+            var rivalName = db.Connection.ExecuteScalar<string>("SELECT name FROM club WHERE id = @rival", new { rival });
+            Assert.Contains(rivalName!, gone, StringComparison.Ordinal);
+            Assert.Contains("paid more", gone, StringComparison.Ordinal);
+            // and he has actually moved, not merely been talked about
+            Assert.Equal(rival, db.Connection.ExecuteScalar<long>("SELECT club_id FROM player WHERE id = @id", new { id = p.Id }));
+            Assert.DoesNotContain(p.Id, game.SquadList(club).Select(x => x.Id));
+            return;
+        }
+        Assert.Fail("nobody was signed from under us over the whole test world");
+    }
+
+    [Fact]
+    public void A_rival_you_outbid_drops_out_and_his_club_is_as_keen_as_before()
     {
         var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
         using var _t = tmp;
@@ -470,50 +505,27 @@ public class NegotiationTests
             if (game.RivalFor(p.Id, p.Level, fee, club, day) is not { } rival) continue;
             var talk = game.BeginTalk(CareerGame.TalkKinds.Transfer, p.Id, club, null, fee, 0.5,
                 0.4, p.Id, "they would listen", day, rival: rival);
-            // push until the club in against you gets bored of waiting for you
-            for (var round = 0; round < 30; round++)
-            {
-                game.Push(talk, fee / 2, day);
-                var now = game.TalkOn(CareerGame.TalkKinds.Transfer, p.Id);
-                if (now == null) break;
-                if (game.Snatched(now, day) is not { } gone) continue;
-
-                Assert.Contains("while you were still talking", gone, StringComparison.Ordinal);
-                var rivalName = db.Connection.ExecuteScalar<string>(
-                    "SELECT name FROM club WHERE id = @rival", new { rival });
-                Assert.Contains(rivalName, gone, StringComparison.Ordinal);
-                // and he has actually moved, not merely been talked about
-                Assert.Equal(rival, db.Connection.ExecuteScalar<long>(
-                    "SELECT club_id FROM player WHERE id = @id", new { id = p.Id }));
-                Assert.DoesNotContain(p.Id, game.SquadList(club).Select(x => x.Id));
-                return;
-            }
+            Assert.Null(game.RivalTakes(talk, fee * 5, 1_000_000, day));
+            var after = game.TalkOn(CareerGame.TalkKinds.Transfer, p.Id)!;
+            Assert.Null(after.RivalClubId);
+            Assert.InRange(after.Keen!.Value, 49, 51);
+            return;
         }
-        Assert.Fail("nobody was signed from under us over the whole test world");
+        Assert.Fail("nobody in the test world had a rival");
     }
 
     [Fact]
-    public void Nobody_is_signed_from_under_you_when_there_is_no_rival()
+    public void An_insult_ends_it_at_once_only_with_a_side_that_did_not_want_to_sell()
     {
-        var (tmp, db, clubs) = CareerTests.League();
-        using (tmp)
-        using (db)
-        {
-            var game = new CareerGame(db);
-            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
-            var p = game.SquadList(clubs[0]).First();
-            var talk = game.BeginTalk(CareerGame.TalkKinds.Transfer, p.Id, clubs[0], null, p.Value, 0.5,
-                0.4, p.Id, "they would listen", game.Current!.Date);
-            for (var round = 0; round < 20; round++)
-            {
-                game.Push(talk, p.Value / 2, game.Current!.Date);
-                var now = game.TalkOn(CareerGame.TalkKinds.Transfer, p.Id);
-                if (now == null) break;
-                Assert.Null(game.Snatched(now, game.Current!.Date));
-            }
-            Assert.Equal(clubs[0], db.Connection.ExecuteScalar<long>(
-                "SELECT club_id FROM player WHERE id = @id", new { id = p.Id }));
-        }
+        var cold = Haggling.From(10_000_000, 0.2, 0.4);
+        var line = (long)(cold.Floor * Haggling.FeeInsult);
+        Assert.Equal(Haggle.BrokenOff, Haggling.Weigh(cold, line - 1, 0, line).Answer);
+        Assert.NotEqual(Haggle.BrokenOff, Haggling.Weigh(cold, line, 0, line).Answer);
+
+        // one that wants to sell only counts it as a low bid
+        var keen = Haggling.From(10_000_000, 0.7, 0.4);
+        line = (long)(keen.Floor * Haggling.FeeInsult);
+        Assert.Equal(Haggle.Rejected, Haggling.Weigh(keen, line - 1, 0, line).Answer);
     }
 
     // ---- helpers ----

@@ -1,7 +1,7 @@
 # Haggling
 
-Status: 2026-11-10. Code: `FootballLifeModing.Engine/Sim/Haggling.cs`,
-`FootballLifeModing.Engine/CareerGame.Bargaining.cs`. Schema 39.
+Status: 2026-12-22. Code: `FootballLifeModing.Engine/Sim/Haggling.cs`,
+`FootballLifeModing.Engine/CareerGame.Bargaining.cs`, `CareerGame.Replies.cs`. Schema 39.
 Screens: the negotiation dialog, from **Transfers**, **Squad** and a player's card.
 
 ## What this replaced
@@ -126,16 +126,46 @@ What it does:
   to come down, and does not have all day. Measured live, contested targets ran out of patience in
   2–3 goes against 4–5 for uncontested ones, and stalled near their asking price instead of sliding
   towards a floor.
-- **He can go.** Each time you push, a **16%** chance the rival simply signs him and the talks are
-  over — *"Alavés have signed him from Shakhtar Donetsk for €2.9m while you were still talking
-  about the fee."* He has really moved: a new club, a new contract, a row in `transfer`. Across 51
-  contested negotiations on the real world file, **9 ended with somebody else signing him**.
-
-That last part is what makes pushing a decision rather than a free optimisation. Before it, going
-back one more time cost nothing but the other side's patience.
+- **He can go, on the day they answer** (`RivalTakes`, 2026-12-22). Nothing is rolled. When your offer
+  comes up for its answer the rival's is on the table beside it, and he goes to them when what they
+  would pay (`TransferRules.Ceiling`) beats your fee and is a price his club would sell at, **and** he
+  would rather go there (`Wishes.MoveScore`). He has really moved: a new club, a new contract, a row in
+  `transfer`, and the message says why.
+- **You can outbid them.** When your offer beats what they would pay, or he would rather come to you,
+  they drop out for good, and his club is as keen again as it was before they came in.
 
 **On a contract it only hardens him.** A man under contract cannot be signed from under you, so a
 rival makes him hold his figure and nothing more; what it costs you is in June, not today.
+
+## An offer is sent, and answered some days later
+
+Since 2026-12-22 (`CareerGame.Replies.cs`, table `career_sent`; docs/transfer-deals-plan.md, 0b). An
+offer waits, whole, until the day the other side answers, and is then put to them by the rules on this
+page. You cannot send a second one about the same man meanwhile, but you can withdraw it.
+
+| | answers after |
+|---|---|
+| A side that wants the deal (keenness 0.6 or more) | 1 day |
+| An ordinary one | 2 |
+| A firm one | 3 |
+| The fee is over a quarter of the seller's own transfer budget | +1 |
+| Another club is in for him | +2 |
+| Three days or less of the window left | 1, whatever else |
+| The window's last day | at once |
+| The man himself, once his club has said yes; your own player on a new contract | 1 |
+
+The answer is an alert, so it stops the calendar, and its card opens the talk where it stands. His
+club's yes is ordinary news: the alert is his own answer a day later. A club that has said yes holds to
+it for 21 days, so arguing on about his wage goes straight to him. **Nothing is held from your budget
+while offers wait.** One you can no longer pay for on the day, or for a man who has moved, falls through
+and says so. Leaving the club takes its offers with you.
+
+## An insulting offer
+
+A fee under **half** of what his club would actually take ends the talks the first time, when the club
+did not want to sell. On wages it is under **70%** of what he earns now, or of the least he would take
+if that is lower. A side that does want the deal only counts it as a low offer. Then the 21 days below
+run as after any other end.
 
 ## Walking away
 
@@ -228,8 +258,7 @@ The three things you can do are the three things anybody can do: meet them, push
 ## What is not modelled
 
 Agents, and a player who wants a cut of the fee. Terms other than the money: minutes played, a loan
-fee, an option or obligation to buy argued over rather than named, bonuses, image rights. A rival
-you can **outbid** — it signs him or it does not, and paying more does not see it off. A side coming
+fee, an option or obligation to buy argued over rather than named, bonuses, image rights. A side coming
 back to *you* a week later with a better offer, rather than waiting to be asked. A bidding war for
 one of **your** players, where two clubs in for him should be worth money to you and currently is
 not. And the whole of the world's own transfers, where clubs still settle with each other in one

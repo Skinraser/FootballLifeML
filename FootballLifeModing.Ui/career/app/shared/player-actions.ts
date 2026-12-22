@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
@@ -7,7 +8,8 @@ import { PlayerCard, SquadRow } from '../core/models';
 import { Notify } from '@ui/core/notify';
 import { POSITION_PLURAL, monthYear } from '../pages/squad-common';
 import { firstValue, openCareerDialog } from './dialogs';
-import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
+import { openPlayerHistory } from './player-history-dialog';
+import { loanOut, renewContract } from './price-talks';
 import { ReleaseData, ReleaseDialog, SellData, SellDialog, SellResult, SideMoveDialog } from './squad-dialogs';
 import { SideMove } from '../core/models';
 
@@ -27,6 +29,7 @@ export class PlayerActions {
   private readonly state = inject(CareerState);
   private readonly notify = inject(Notify);
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
 
   /** What you can do with him. A loaned-in man is not yours to sell, renew or release. */
   acts(p: PlayerCard | null, row: SquadRow | null, listedAt: number | null): PlayerAct[] {
@@ -46,6 +49,7 @@ export class PlayerActions {
         ? { key: 'sell', label: 'Change his price', short: 'Change price', sub: `Up for sale at ${money(listedAt)}; or take him off the list` }
         : { key: 'sell', label: 'Put up for sale', short: 'Sell', sub: 'Name a price; clubs that want a player of his kind come to you' },
       { key: 'loan', label: 'Loan him out', short: 'Loan out', sub: 'Find him games somewhere else' },
+      { key: 'history', label: 'His history', short: 'History', sub: 'Every move he has made' },
       { key: 'release', label: 'Release', short: 'Release', sub: 'He leaves today on a free; no fee', danger: true },
     ];
   }
@@ -53,13 +57,28 @@ export class PlayerActions {
   /** Does one of them; the squad (for how many of his position are left) only matters to a release. */
   async run(key: string, p: PlayerCard, squad: SquadRow[]): Promise<ActOutcome> {
     switch (key) {
-      case 'side': return this.moveSide(p);
       case 'renew': return this.talk('renew', p);
       case 'loan': return this.talk('loan-out', p);
       case 'sell': return this.sell(p);
       case 'release': return this.release(p, squad);
+      case 'history': await this.history(p); return 'none';
+      case 'side': return this.moveSide(p);
       default: return 'none';
     }
+  }
+
+  /** His History popup; A on a move goes to that club's page. */
+  async history(p: PlayerCard) {
+    await this.notify.guard(async () => {
+      const club = await openPlayerHistory(this.dialog, p, await this.api.playerMoves(p.id));
+      if (club) void this.router.navigate(['/team'], { queryParams: { id: club } });
+    });
+  }
+
+  private async talk(kind: 'renew' | 'loan-out', p: PlayerCard): Promise<ActOutcome> {
+    const club = this.state.info()?.club ?? null;
+    const done = kind === 'renew' ? await renewContract(this.dialog, p, club) : await loanOut(this.dialog, p, club);
+    return done ? 'changed' : 'none';
   }
 
   /** The move popup: what it means and what the B team's coach makes of it; A sends him. */
@@ -76,12 +95,6 @@ export class PlayerActions {
       out = 'released';
     });
     return out;
-  }
-
-  private async talk(kind: TalkKind, p: PlayerCard): Promise<ActOutcome> {
-    const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(
-      this.dialog, NegotiationDialog, { kind, card: p, yourClub: this.state.info()?.club ?? null });
-    return (await firstValue(ref.afterClosed())) ? 'changed' : 'none';
   }
 
   private async sell(p: PlayerCard): Promise<ActOutcome> {

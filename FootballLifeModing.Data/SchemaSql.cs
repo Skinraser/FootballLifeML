@@ -118,7 +118,9 @@ static class SchemaSql
         yield return $"""
             CREATE TABLE IF NOT EXISTS career_club (club_id INTEGER PRIMARY KEY REFERENCES club(id), balance INTEGER NOT NULL,
                                                     transfer_budget INTEGER NOT NULL, wage_budget INTEGER NOT NULL,
-                                                    {string.Join(",\n                                                    ", ClubMoneyColumns.Select(c => $"{c} INTEGER NOT NULL DEFAULT 0"))})
+                                                    {string.Join(",\n                                                    ", ClubMoneyColumns.Select(c => $"{c} INTEGER NOT NULL DEFAULT 0"))},
+                                                    -- its budget the day the window opened (docs/world-market-plan.md, item 6)
+                                                    window_budget INTEGER)
             """;
         // the staff of a club, and the staff to be had (docs/training-and-staff.md). Rows exist
         // for the clubs the career has reached — yours above all — and for the free agents of the
@@ -156,8 +158,55 @@ static class SchemaSql
                                              -- what share of his wages the club he is at pays, as a percentage
                                              wage_share INTEGER NOT NULL,
                                              -- what he may be bought for when the loan ends, and whether it must be taken
-                                             option_fee INTEGER, obligation INTEGER NOT NULL DEFAULT 0)
+                                             option_fee INTEGER, obligation INTEGER NOT NULL DEFAULT 0,
+                                             -- the borrower's answer to the option: 1 taken, 0 let go, null not yet;
+                                             -- and the wage he agreed to come for when it was taken (docs/loans.md)
+                                             option_taken INTEGER, option_wage INTEGER,
+                                             -- what the borrower paid the owner for the loan (docs/loans.md)
+                                             fee INTEGER)
             """;
+        // every loan that has ended, and how: a loan used to be forgotten the day it ended, and
+        // with it the season a man spent somewhere else (docs/loans.md, "When a loan ends")
+        yield return """
+            CREATE TABLE IF NOT EXISTS loan_past (id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL,
+                                                  owner_club_id INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                  started TEXT NOT NULL, ended TEXT NOT NULL, wage_share INTEGER NOT NULL,
+                                                  option_fee INTEGER, obligation INTEGER NOT NULL DEFAULT 0,
+                                                  -- returned, recalled, option or obligation
+                                                  outcome TEXT NOT NULL, fee INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS loan_past_player ON loan_past (player_id)";
+        // a deal of the world's that fell through after a club had picked its man: at which stage,
+        // and why (docs/world-market-plan.md, item 6). Kept for this season and the last
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_world_collapse (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
+                                                              from_club_id INTEGER, to_club_id INTEGER NOT NULL,
+                                                              fee INTEGER NOT NULL DEFAULT 0, wage INTEGER NOT NULL DEFAULT 0,
+                                                              stage TEXT NOT NULL, reason TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_world_collapse_date ON career_world_collapse (date)";
+        // every club's way in the market (docs/home-and-abroad-plan.md): its purpose, how well its
+        // scouts work, its share of foreigners when this was read, and the countries its scouts work in
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_club_way (club_id INTEGER PRIMARY KEY, purpose TEXT NOT NULL,
+                                                        quality REAL NOT NULL, share REAL NOT NULL, since TEXT NOT NULL)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_club_scouting (club_id INTEGER NOT NULL, nation_id INTEGER NOT NULL,
+                                                             weight INTEGER NOT NULL, PRIMARY KEY (club_id, nation_id))
+            """;
+        // a deal agreed out of a window, waiting for the next one to open: the move is made then
+        // (docs/world-market-plan.md, item 13). The fee is held from the buyer's budget meanwhile.
+        yield return """
+            CREATE TABLE IF NOT EXISTS transfer_agreed (player_id INTEGER PRIMARY KEY, from_club_id INTEGER NOT NULL,
+                                                        to_club_id INTEGER NOT NULL, kind TEXT NOT NULL,
+                                                        fee INTEGER NOT NULL DEFAULT 0, wage INTEGER NOT NULL DEFAULT 0,
+                                                        years INTEGER NOT NULL DEFAULT 0, status TEXT,
+                                                        release_clause INTEGER, wage_share INTEGER, option_fee INTEGER,
+                                                        obligation INTEGER NOT NULL DEFAULT 0,
+                                                        agreed_on TEXT NOT NULL, moves_on TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS loan_past_started ON loan_past (started)";
         yield return "CREATE INDEX IF NOT EXISTS loan_owner ON loan (owner_club_id)";
         yield return "CREATE INDEX IF NOT EXISTS loan_club ON loan (club_id)";
         yield return """
@@ -244,6 +293,9 @@ static class SchemaSql
         // season, and without it every question about one man's history read all of them (the summer's
         // UnsignedRetirements ran for hours on a save a season old). Made on every open, like the tables.
         yield return "CREATE INDEX IF NOT EXISTS transfer_player ON transfer (player_id, date)";
+        // and by club, for a club's history (docs/world-market-plan.md, item 8)
+        yield return "CREATE INDEX IF NOT EXISTS transfer_to ON transfer (to_club_id, date)";
+        yield return "CREATE INDEX IF NOT EXISTS transfer_from ON transfer (from_club_id, date)";
         // schema 5: each player's contract (one at a time; loans come later)
         yield return """
             CREATE TABLE IF NOT EXISTS contract (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
@@ -757,6 +809,28 @@ static class SchemaSql
                                                     status TEXT NOT NULL, why TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_bargain_who ON career_bargain (kind, player_id, status)";
+
+        // An offer of yours the other side is thinking over (docs/transfer-deals-plan.md, 0b): the
+        // whole package as you sent it, put to them on the day it is due.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_sent (id INTEGER PRIMARY KEY,
+                                                 -- 'offer', 'renew' or 'loan'
+                                                 kind TEXT NOT NULL,
+                                                 player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                 -- the club you sent it as, and the club he is at (none for a free agent)
+                                                 mine INTEGER NOT NULL REFERENCES club(id),
+                                                 club_id INTEGER REFERENCES club(id),
+                                                 fee INTEGER NOT NULL, wage INTEGER NOT NULL, years INTEGER NOT NULL,
+                                                 wage_share INTEGER, option_fee INTEGER,
+                                                 -- who has it: 'club', then 'man' once his club has said yes
+                                                 stage TEXT NOT NULL,
+                                                 sent TEXT NOT NULL, due TEXT NOT NULL,
+                                                 -- 'waiting', 'answered' (your move), 'closed' or 'withdrawn'
+                                                 status TEXT NOT NULL,
+                                                 -- what they said, and the fee and the wage they named
+                                                 answer TEXT, message TEXT, asking INTEGER, wage_asked INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_sent_open ON career_sent (status, player_id)";
 
         // What you know about a player, and the scouts out looking (docs/scouting.md). Until this
         // the transfer search handed you every player alive with his true level on it, so there

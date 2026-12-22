@@ -75,8 +75,8 @@ public sealed partial class CareerGame
             var age = Domain.Model.PlayerItem.AgeAt(p.Birth, d);
             var status = StatusIn(Squad(s.Suitor, d), player, (int)p.Level, age);
             var rng = Seeded.Rng(c.Seed, 31, player * 10_000 + d.DayNumber);
-            Move(player, null, s.Suitor, 0, s.Wage, Contracts.Years(age, rng), status,
-                Contracts.ReleaseClause(Economy.Value((int)p.Level, age), rng), d);
+            Move(player, null, s.Suitor, 0, s.Wage, Contracts.Years(age, status), status,
+                Contracts.ReleaseClause(Economy.Value((int)p.Level, age), status), d);
             if (s.Suitor == yours)
                 Send(d, "transfer", $"{p.Name} joins you",
                     $"{p.Name}'s contract at {ClubName(club)} has run out, and he has joined you on a free, on the €{Money(s.Wage)} a week you offered.",

@@ -87,8 +87,8 @@ public sealed partial class CareerGame
                     var rng = Seeded.Rng(c.Seed, 3, p.Id);
                     var status = SquadStatus.Of(i, p.Age);
                     var value = Economy.Value(p.Level, p.Age);
-                    SignContract(p.Id, club, Contracts.Wage(value, status, PayScale(club)), Contracts.Years(p.Age, rng), status, season,
-                        at.AddYears(-rng.Next(0, 3)), Contracts.ReleaseClause(value, rng), tx);
+                    SignContract(p.Id, club, Contracts.Wage(value, status, PayScale(club)), Contracts.Years(p.Age, status), status, season,
+                        at.AddYears(-rng.Next(0, 3)), Contracts.ReleaseClause(value, status), tx);
                 }
                 if (growth.Contains(p.Id))
                     _conn.Execute("UPDATE player_growth SET season_start_level = @level WHERE player_id = @id", new { level = p.Level, id = p.Id }, tx);
@@ -151,7 +151,9 @@ public sealed partial class CareerGame
     /// names his figure and holds it however often you go back.
     /// </para>
     /// </summary>
-    public OfferResult Talk(long playerId, long wage, int years)
+    public OfferResult Talk(long playerId, long wage, int years) => Talk(playerId, wage, years, OfferStep.Man);
+
+    OfferResult Talk(long playerId, long wage, int years, OfferStep step)
     {
         var c = Require();
         AtWork(c);
@@ -172,7 +174,15 @@ public sealed partial class CareerGame
 
         // first whether he wants to stay at all, as every other club's players decide
         // (CareerGame.Renewals, Sim/Renewal.cs); then the money
-        if (YourRenewal(playerId, p, wage, c.Date) is { } no) return no;
+        if (YourRenewal(playerId, p, wage, c.Date, sending: step == OfferStep.Send) is { } no) return no;
+        if (step == OfferStep.Send)
+        {
+            if (Frozen(TalkKinds.Contract, playerId, c.Date) == null)
+            {
+                var due = Post(SentKinds.Renew, playerId, null, 0, wage, years, null, null, "man", 1, c.Date);
+                return new OfferResult("sent", terms.Wage, "He has your offer and wants the night to think it over.", terms, null, Iso(due));
+            }
+        }
 
         if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk) is { } said)
         {
@@ -293,6 +303,8 @@ public sealed partial class CareerGame
         ManagersSummer(d, (int)Require().Season);
         // men leave the game over a summer and others come back into it
         FillStaffMarket(d);
+        // and the world's collapsed deals of two seasons ago are let go (CareerGame.Collapses)
+        PruneCollapses(d);
     }
 
     /// <summary>

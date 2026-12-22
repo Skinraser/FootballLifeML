@@ -160,6 +160,18 @@ public enum BidAnswer
 public static class TransferRules
 {
     /// <summary>
+    /// What a club opens with for a man, against what he is worth for the time left on his deal:
+    /// his worth, more when it needs him for a place it is short of or a man it is losing, more as
+    /// the window runs out, and a little more when the money is nothing to it. It used to be his
+    /// worth and a random nought to thirty in a hundred on top.
+    /// </summary>
+    public static long Opening(long worth, bool needed, int daysLeft, long budget)
+    {
+        var keen = 1.0 + (needed ? 0.15 : 0) + (daysLeft <= 7 ? 0.1 : daysLeft <= 21 ? 0.05 : 0) + (budget > worth * 6 ? 0.05 : 0);
+        return Economy.Round(worth * keen);
+    }
+
+    /// <summary>
     /// How a club answers a fee for one of its players. A club asks more for one of its three
     /// best players, and a lot more when it couldn't replace him.
     /// </summary>
@@ -209,9 +221,6 @@ public static class TransferRules
     ///     fee; one scraping it together feels every euro.</item>
     ///   <item>How late it is. With days left in the window and nobody else to buy, clubs pay
     ///     what in July they would have laughed at.</item>
-    ///   <item>The club itself, through <paramref name="roll"/>: drawn once per bid from the
-    ///     career's seed, so the same club is the same club however often you ask, and two clubs
-    ///     in the same position are not the same buyer.</item>
     /// </list>
     /// Whatever it comes to, it is still capped by the money they actually have.
     /// </summary>
@@ -221,8 +230,7 @@ public static class TransferRules
     /// <param name="strength">The level of the buying club's best eleven.</param>
     /// <param name="age">His age.</param>
     /// <param name="daysLeft">Days until the window shuts.</param>
-    /// <param name="roll">A number in [0,1) drawn once for this bid.</param>
-    public static long Ceiling(long value, long budget, int level, int strength, int age, int daysLeft, double roll)
+    public static long Ceiling(long value, long budget, int level, int strength, int age, int daysLeft)
     {
         var want = 1.15;
         // what he would do for their side, which is most of it
@@ -232,7 +240,6 @@ public static class TransferRules
         want += budget > value * 6 ? 0.15 : budget < value * 1.5 ? -0.1 : 0.0;
         // the last days of a window, when there is nobody else left to buy
         want += daysLeft <= 7 ? 0.18 : daysLeft <= 21 ? 0.08 : 0.0;
-        want += (roll - 0.4) * 0.3;
         return Math.Min(budget, Economy.Round(value * Math.Clamp(want, 0.75, 2.2)));
     }
 }

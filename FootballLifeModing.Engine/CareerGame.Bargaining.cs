@@ -39,7 +39,8 @@ public sealed partial class CareerGame
 
     internal static class TalkKinds
     {
-        public const string Transfer = "transfer", Contract = "contract", Loan = "loan", LoanOut = "loanout";
+        public const string Transfer = "transfer", Contract = "contract", Loan = "loan", LoanOut = "loanout",
+            LoanOption = "loanoption";
     }
 
     internal sealed record TalkRow(long Id, string Kind, long PlayerId, long? ClubId, long? RefId, string Opened,
@@ -100,8 +101,7 @@ public sealed partial class CareerGame
         var keen = keenness
                  * (WalkedBefore(kind, playerId) ? Remembered : 1)
                  * (rival != null ? Haggling.RivalHardens : 1);
-        var roll = Seeded.Rng(c.Seed, 28, salt).NextDouble();
-        var s = Haggling.From(asking, Haggling.Pressed(keen, DaysLeft(kind, playerId, d)), mostGivenAway, roll);
+        var s = Haggling.From(asking, Haggling.Pressed(keen, DaysLeft(kind, playerId, d)), mostGivenAway);
         var id = _conn.ExecuteScalar<long>("""
             INSERT INTO career_bargain (kind, player_id, club_id, ref_id, opened, touched, asking, floor, resolve,
                                         round, wants, keen, roll, rival_club_id, status, why)
@@ -112,7 +112,7 @@ public sealed partial class CareerGame
         {
             kind, playerId, club, refId, day = Iso(d), asking = s.Asking, floor = s.Floor, round = alreadySaid,
             resolve = (long)Math.Round(s.Resolve * 100), rival,
-            keen = (long)Math.Round(keen * 100), rollAt = (long)Math.Round(roll * 10_000),
+            keen = (long)Math.Round(keen * 100), rollAt = 0L,
             why = $"{why} — {Haggling.Read(keen, kind == TalkKinds.Contract)}",
         });
         return TalkOn(kind, playerId) ?? throw new InvalidOperationException($"talk {id} did not open");
@@ -121,7 +121,7 @@ public sealed partial class CareerGame
     /// <summary>The furthest under its asking price this kind of deal ever goes.</summary>
     static double GiveawayOf(string kind) => kind switch
     {
-        TalkKinds.Transfer => SellGiveaway,
+        TalkKinds.Transfer or TalkKinds.LoanOption => SellGiveaway,
         TalkKinds.Contract => WageGiveaway,
         _ => LoanGiveaway,
     };
@@ -138,7 +138,8 @@ public sealed partial class CareerGame
             var ends = ParseDate(ContractOf(playerId)?.Ends);
             return ends is { } e ? Math.Max(0, e.DayNumber - d.DayNumber) : 999;
         }
-        return SeasonCalendar.WindowEnds(d) is { } shuts ? Math.Max(0, shuts.DayNumber - d.DayNumber) : 0;
+        // out of a window, the window the deal would move in: a talk in March is not on deadline day
+        return Math.Max(0, SeasonCalendar.ShutsNext(d).DayNumber - d.DayNumber);
     }
 
     /// <summary>
@@ -148,9 +149,8 @@ public sealed partial class CareerGame
     /// </summary>
     Stance StanceOf(TalkRow t, DateOnly d)
     {
-        if (t.Keen is not { } keen || t.Roll is not { } roll) return new Stance(t.Asking, t.Floor, t.Resolve / 100.0);
-        return Haggling.From(t.Asking, Haggling.Pressed(keen / 100.0, DaysLeft(t.Kind, t.PlayerId, d)),
-            GiveawayOf(t.Kind), roll / 10_000.0);
+        if (t.Keen is not { } keen) return new Stance(t.Asking, t.Floor, t.Resolve / 100.0);
+        return Haggling.From(t.Asking, Haggling.Pressed(keen / 100.0, DaysLeft(t.Kind, t.PlayerId, d)), GiveawayOf(t.Kind));
     }
 
     /// <summary>
@@ -159,7 +159,7 @@ public sealed partial class CareerGame
     /// </summary>
     internal (Haggle Answer, long Wants) Push(TalkRow t, long offered, DateOnly d)
     {
-        var (answer, wants) = Haggling.Weigh(StanceOf(t, d), offered, (int)t.Round);
+        var (answer, wants) = Haggling.Weigh(StanceOf(t, d), offered, (int)t.Round, InsultLine(t, d));
         // a round is spent only when they say no. Meeting what they want costs you nothing, which
         // matters when a club has agreed a fee and the player then turns the wage down: you do not
         // have to argue the fee again, and you have not quietly worn them down by not arguing it
@@ -175,6 +175,20 @@ public sealed partial class CareerGame
         });
         return (answer, wants);
     }
+
+    /// <summary>
+    /// The figure under which this side ends the talks at the first go: half the fee they would take,
+    /// or seven tenths of the wage he is on. A share of wages has none: nobody walks out over a loan.
+    /// </summary>
+    long InsultLine(TalkRow t, DateOnly d) => t.Kind switch
+    {
+        TalkKinds.Transfer => (long)(StanceOf(t, d).Floor * Haggling.FeeInsult),
+        // an older man may ask for a good deal less than he is on: nothing he would take is an insult
+        TalkKinds.Contract => Math.Min(StanceOf(t, d).Floor, (long)((ContractOf(t.PlayerId)?.Wage ?? 0) * Haggling.WageInsult)),
+        _ => 0,
+    };
+
+    bool Insulted(TalkRow t, long offered, DateOnly d) => Haggling.Insulted(StanceOf(t, d), offered, InsultLine(t, d));
 
     /// <summary>Closes a talk by hand: the deal was made, or abandoned, some other way.</summary>
     internal void CloseTalk(string kind, long playerId, string status = "agreed") =>
@@ -397,11 +411,14 @@ public sealed partial class CareerGame
         var t = BeginTalk(TalkKinds.Contract, playerId, staying ? MyClub(c) : p.ClubId, null, p.Terms!.Wage, keen,
             WageGiveaway, playerId * 3 + 1, why, c.Date,
             rival: staying ? RivalFor(playerId, p.Level, 0, MyClub(c) ?? 0, c.Date) : null);
+        var insulted = Insulted(t, offered, c.Date);
         (answer, wants) = Push(t, offered, c.Date);
         talk = ViewOf(TalkOn(TalkKinds.Contract, playerId) ?? t, c.Date);
         return answer switch
         {
             Haggle.Agreed => null,
+            Haggle.BrokenOff when insulted => $"{p.Name} is paid €{Money(ContractOf(playerId)?.Wage ?? 0)} a week and takes €{Money(offered)} as an insult. "
+                             + $"The talks are over, and he will not sit down again for {TalkCoolOff} days.",
             Haggle.BrokenOff => $"{p.Name} has broken off contract talks. He will not sit down again for {TalkCoolOff} days.",
             Haggle.Rejected => $"{p.Name} will not look at €{Money(offered)} a week. He wants €{Money(wants)}, "
                              + $"and another offer like that will end it — {t.Why}.",
@@ -419,9 +436,6 @@ public sealed partial class CareerGame
     /// <summary>How many of the clubs that could take him are looked at when deciding if one is in.</summary>
     const int RivalsLookedAt = 10;
 
-    /// <summary>The chance, each time you push, that the club in against you simply signs him.</summary>
-    const double SnatchChance = 0.16;
-
     /// <summary>
     /// Whether somebody else is in for this player, and who.
     ///
@@ -431,12 +445,13 @@ public sealed partial class CareerGame
     /// drawn from the clubs that could actually take him — his level against their eleven, and a
     /// transfer budget that covers the fee — which is the same question
     /// <see cref="Buyer"/> asks for a bid out of the blue. A player nobody else could take has no
-    /// rival however the dice fall, and a player half the continent could take usually has one.
+    /// rival, and a club is in for him only if it has a place for him in its own side
+    /// (<see cref="ListedPlace"/>): the biggest of those is the one. There is no roll.
     /// </para>
     ///
     /// <para>
-    /// It is drawn once, when the talk opens, from the career's own seed: going back to the club
-    /// tomorrow cannot conjure a rival away, or one into being.
+    /// It is settled once, when the talk opens: going back to the club tomorrow cannot conjure a
+    /// rival away, or one into being.
     /// </para>
     /// </summary>
     internal long? RivalFor(long playerId, int level, long fee, long seller, DateOnly d)
@@ -450,46 +465,76 @@ public sealed partial class CareerGame
               AND cl.kind = 0 AND cl.parent_club_id IS NULL AND cl.competition_id IS NOT NULL
             ORDER BY s.strength DESC LIMIT @look
             """, new { level, mine = MyClub(c) ?? 0, seller, fee, look = RivalsLookedAt });
-        if (able.Count == 0) return null;
-        var rng = Seeded.Rng(c.Seed, 29, playerId * 31 + d.DayNumber / 7);
-        // the more clubs could have him, the likelier one of them actually is in for him
-        if (rng.NextDouble() >= Math.Min(0.6, able.Count * 0.07)) return null;
-        return able[rng.Next(able.Count)].Club;
+        var position = PositionOf(playerId);
+        foreach (var (club, _) in able)
+        {
+            var squad = Squad(club, d).Select(x => (x.Position, x.Level)).ToList();
+            if (ListedPlace(squad, Formations.ByName(ShapeOf(club)), position, level)) return club;
+        }
+        return null;
     }
 
     /// <summary>
-    /// The club in against you signs him while you are still arguing, which is what makes pushing
-    /// a decision rather than a free optimisation: before this, going back one more time cost
-    /// nothing but the other side's patience.
+    /// The day his club answers you is the day it has heard from both. The club in against you goes to
+    /// its own ceiling (TransferRules.Ceiling), and if that beats what you offered, is a price they
+    /// would sell at, and he would rather go there than to you, he signs for them. Otherwise they are
+    /// out of it, and his club, with nobody else to wait for, is as keen as it was before them.
     /// </summary>
     /// <returns>The news, when he has gone; null when he is still there.</returns>
-    internal string? Snatched(TalkRow t, DateOnly d)
+    internal string? RivalTakes(TalkRow t, long offered, long wage, DateOnly d)
     {
         if (t.RivalClubId is not { } rival || t.ClubId is not { } seller) return null;
         var c = Require();
-        if (Seeded.Rng(c.Seed, 30, t.Id * 100 + t.Round).NextDouble() >= SnatchChance) return null;
-
-        var fee = t.Wants ?? t.Asking;
-        if (Budgets(rival).Transfer < fee) return null;
         var level = LevelOf(t.PlayerId);
         var age = AgeOf(t.PlayerId, d);
+        var value = Economy.Value(level, age);
         var squad = Squad(rival, d);
-        // whether their squad is full is a question about their FIRST TEAM, not a head count: the
-        // source data lists whole clubs, youth and reserves included, so nearly every club in the
-        // world is over thirty players and a raw count says every squad is full — which is why
-        // nobody was ever signed from under anybody (the same trap as CareerGame.Market)
         var xi = BestXi(rival, squad).Strength;
-        if (squad.Count(q => q.Level >= xi - FirstTeamBelow) >= FullSquad) return null;
-        var rng = Seeded.Rng(c.Seed, 31, t.Id);
+        var budget = Budgets(rival).Transfer;
+        var ceiling = TransferRules.Ceiling(value, budget, level, (int)Math.Round(xi), age, DaysLeft(t.Kind, t.PlayerId, d));
+        // what they would let him go for to them: a step over you, and never under what they ask today
+        var fee = Math.Max(Haggling.AskAt(StanceOf(t, d), (int)t.Round), Economy.Round((long)(offered * RivalStep)));
+        // whether their squad is full is a question about their FIRST TEAM, not a head count: the
+        // source data lists whole clubs, youth and reserves included (the same trap as CareerGame.Market)
+        var full = squad.Count(q => q.Level >= xi - FirstTeamBelow) >= FullSquad;
         var status = StatusIn(squad, t.PlayerId, level, age);
-        var wage = Asks(t.PlayerId, Economy.Value(level, age), level, age, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false, 0, rival, d);
+        var pays = Asks(t.PlayerId, value, level, age, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false, 0, rival, d);
+        var paysMore = ceiling > offered && ceiling >= fee;
+        if (full || !paysMore || !Prefers(t.PlayerId, level, age, seller, (rival, xi, pays), (MyClub(c) ?? 0, ClubStrength(MyClub(c) ?? 0), wage)))
+        {
+            _conn.Execute("UPDATE career_bargain SET rival_club_id = NULL, keen = min(100, round(keen / @hard)) WHERE id = @Id",
+                new { t.Id, hard = Haggling.RivalHardens });
+            return null;
+        }
         var name = PlayerName(t.PlayerId);
-        Move(t.PlayerId, seller, rival, fee, wage, Contracts.Years(age, rng), status,
-            Contracts.ReleaseClause(Economy.Value(level, age), rng), d);
-        var text = $"{ClubName(rival)} have signed {name} from {ClubName(seller)} for €{Money(fee)} "
-                 + "while you were still talking about the fee.";
+        // out of a window the rival agrees the deal, and he moves when one opens (CareerGame.Agreed)
+        if (WindowShut(d))
+            Agree(t.PlayerId, seller, rival, AgreedKinds.Transfer, fee, pays, Contracts.Years(age, status), status,
+                Contracts.ReleaseClause(value, status), null, null, false, d);
+        else
+            Move(t.PlayerId, seller, rival, fee, pays, Contracts.Years(age, status), status, Contracts.ReleaseClause(value, status), d);
+        var text = $"{ClubName(rival)} have " + (WindowShut(d) ? "agreed a deal for" : "signed") + $" {name} from {ClubName(seller)} for €{Money(fee)}. "
+                 + $"You offered €{Money(offered)}: they paid more, and he preferred to go there.";
         Send(d, "transfer", $"{name} joins {ClubName(rival)}", text, "player", t.PlayerId, Importance.Alert,
             data: MoveCard("lost", t.PlayerId, seller, rival, d, fee: fee));
         return text;
+    }
+
+    /// <summary>How far over your bid a rival has to go for his club to take theirs.</summary>
+    const double RivalStep = 1.05;
+
+    /// <summary>Whether a man would go to the first club, and rather than to the second (Wishes.MoveScore).</summary>
+    bool Prefers(long player, int level, int age, long from, (long Club, double Strength, long Wage) first, (long Club, double Strength, long Wage) second)
+    {
+        var who = Personality.Of(Seed, player);
+        var paid = ContractOf(player)?.Wage ?? 0;
+        var home = !LetGo(player, from);
+        double Score((long Club, double Strength, long Wage) k) => Wishes.MoveScore(who, level, k.Strength, age, k.Wage, paid, home,
+            age >= Wishes.VeteranAge ? Homecoming(player, k.Club) : Wishes.Elsewhere, GroundGap(k.Club, from), Away(player, from, k.Club)).Score;
+        var there = Score(first);
+        if (there < 0) return false;
+        var here = Score(second);
+        // the same pull either way: he takes the better side
+        return there > here || (there == here && first.Strength > second.Strength);
     }
 }

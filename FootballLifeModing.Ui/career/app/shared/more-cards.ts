@@ -37,7 +37,8 @@ const JOB_STAGES: Record<Of<'job'>['stage'], [string, string]> = {
 const MOVE_STAGES: Record<Of<'move'>['stage'], [string, string]> = {
   signed: ['Signed', 'win'], sold: ['Sold', 'info'], released: ['Released', 'warn'], loanIn: ['Loan in', 'win'], loanOut: ['Loan out', 'info'],
   recalled: ['Recalled', 'info'], loanRefused: ['Loan refused', 'bad'], rejected: ['Bid rejected', 'bad'], countered: ['Counter-offer', 'warn'],
-  talksOff: ['Talks off', 'bad'], declined: ['Turned you down', 'bad'], lost: ['Signed elsewhere', 'bad'], renewWants: ['Wants more', 'warn'],
+  talksOff: ['Talks off', 'bad'], declined: ['Turned you down', 'bad'], lost: ['Signed elsewhere', 'bad'], agreed: ['Deal agreed', 'win'],
+  wants: ['Wants more', 'warn'], lapsed: ['Fallen through', 'bad'], loanWants: ['Their terms', 'warn'], renewWants: ['Wants more', 'warn'],
   renewed: ['New contract', 'win'], promoted: ['First contract', 'win'], youthReleased: ['Released', 'warn'],
 };
 
@@ -652,8 +653,8 @@ export class MoreCards {
     const t: { label: string; value: string; unit?: string; tone: string }[] = [];
     if (x.fee > 0) t.push({ label: x.stage === 'rejected' || x.stage === 'countered' || x.stage === 'talksOff' ? 'You offered' : 'Fee', value: money(x.fee), tone: 'blue' });
     else if (x.stage === 'signed' && x.from) t.push({ label: 'Fee', value: 'Free', tone: 'blue' });
-    if (x.asking) t.push({ label: x.stage === 'renewWants' ? 'He wants' : 'They want', value: money(x.asking), unit: x.stage === 'renewWants' ? 'a week' : undefined, tone: 'bad' });
-    if (x.wage > 0) t.push({ label: x.stage === 'renewWants' ? 'You offered' : 'Wages', value: money(x.wage), unit: 'a week', tone: '' });
+    if (x.asking) t.push({ label: x.stage === 'renewWants' || x.stage === 'wants' ? 'He wants' : 'They want', value: money(x.asking), unit: x.stage === 'renewWants' || x.stage === 'wants' ? 'a week' : undefined, tone: 'bad' });
+    if (x.wage > 0) t.push({ label: x.stage === 'renewWants' || x.stage === 'wants' ? 'You offered' : 'Wages', value: money(x.wage), unit: 'a week', tone: '' });
     if (x.wageShare !== null) t.push({ label: x.stage === 'loanIn' ? 'You pay of his wages' : 'They pay of his wages', value: `${x.wageShare}%`, tone: 'good' });
     if (x.until) t.push({ label: 'Until', value: this.withYear(x.until), tone: '' });
     if (x.cost > 0) t.push({ label: 'Paying him off', value: money(x.cost), tone: 'bad' });

@@ -9,8 +9,12 @@ import { TransferCentreQuery, TransferCentreView, TransferClubsView, TransferDea
 import { CareerPage } from '../shared/career-page';
 import { PageHead } from '../shared/page-head';
 import { openTransferDetail } from '../shared/transfer-detail';
+import { feeWord, reasonWord, stageWord } from '../shared/transfer-words';
 
-const TYPES = [{ key: '', name: 'All' }, { key: 'Transfer', name: 'Transfers' }, { key: 'Loan', name: 'Loans' }, { key: 'Free', name: 'Free' }];
+const TYPES = [{ key: '', name: 'All' }, { key: 'Transfer', name: 'Transfers' }, { key: 'Loan', name: 'Loans' }, { key: 'Free', name: 'Free' },
+  { key: 'Fell through', name: 'Fell through' }];
+const FELL = 'Fell through';
+
 const LINES = ['GK', 'DEF', 'MID', 'ATT'];
 
 /**
@@ -94,7 +98,7 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
               <div class="row">
                 <ng-container [ngTemplateOutlet]="placeTpl" [ngTemplateOutletContext]="{ league: true }" />
                 <div class="seg">
-                  @for (t of types; track t.key) { <button [class.on]="(q().type ?? '') === t.key" (click)="set({ type: t.key || undefined })">{{ t.name }}</button> }
+                  @for (t of types; track t.key) { <button [class.on]="(q().type ?? '') === t.key" [class.fell]="t.key === FELL" (click)="set({ type: t.key || undefined })">{{ t.name }}</button> }
                 </div>
                 <div class="seg">
                   @for (l of lines; track l) { <button [class.on]="q().line === l" (click)="set({ line: q().line === l ? undefined : l })">{{ l }}</button> }
@@ -112,9 +116,9 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
             <div class="tablewrap">
               <table>
                 <thead><tr>
-                  @for (c of cols; track c.key) {
+                  @for (c of cols; track $index) {
                     <th [class.r]="c.right" [class.sorted]="sort() === c.key" (click)="c.key && sortBy(c.key)">
-                      {{ c.name }}@if (c.key) {<span class="s">{{ sort() === c.key ? (q().asc ? '↑' : '↓') : '↕' }}</span>}
+                      {{ c.name === 'Type' && fell() ? 'Why' : c.name }}@if (c.key) {<span class="s">{{ sort() === c.key ? (q().asc ? '↑' : '↓') : '↕' }}</span>}
                     </th>
                   }
                 </tr></thead>
@@ -126,21 +130,27 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
                       <td>@if (d.from; as f) { <div class="cl"><fl-crest kind="clubs" [id]="f.id" [name]="f.name" /><span>{{ f.name }}<small>{{ f.league ?? f.country }}</small></span></div> } @else { <span class="faint">Free agent</span> }</td>
                       <td class="arr">→</td>
                       <td><div class="cl"><fl-crest kind="clubs" [id]="d.to.id" [name]="d.to.name" /><span>{{ d.to.name }}<small>{{ d.to.league ?? d.to.country }}</small></span></div></td>
+                      @if (d.type === FELL) {
+                        <td><span class="type Fell">Fell through</span><span class="why">{{ stageWord(d.stage) }} · {{ reasonWord(d.stage, d.reason) }}</span></td>
+                        <td class="r lvl">{{ d.level }}</td>
+                        <td class="r"><div class="feecell"><span class="num struck">{{ d.fee ? money(d.fee) : 'Free' }}</span><small>{{ feeWord(d.stage, d.reason) }}</small></div></td>
+                      } @else {
                       <td><span class="type {{ d.type }}">{{ d.type }}</span></td>
                       <td class="r lvl">{{ d.level }}</td>
                       <td class="r"><div class="feecell">
                         <span class="num" [class.big]="d.fee >= v.topFee * .4 && d.fee > 0">{{ d.type === 'Transfer' ? money(d.fee) : d.type === 'Loan' ? 'Loan' : 'Free' }}</span>
                         <span class="bar"><i [style.width.%]="v.topFee ? Math.max(2, d.fee / v.topFee * 100) : 2"></i></span>
                       </div></td>
+                      }
                     </tr>
                   } @empty {
-                    <tr><td colspan="8" class="empty">No transfers match these filters.</td></tr>
+                    <tr><td colspan="8" class="empty">{{ fell() ? 'No deal fell through here.' : 'No transfers match these filters.' }}</td></tr>
                   }
                 </tbody>
               </table>
             </div>
             <div class="foot">
-              <span>{{ v.total ? 'Showing ' + ((v.page - 1) * 25 + 1) + '–' + Math.min(v.page * 25, v.total) + ' of ' + v.total.toLocaleString('en-GB') + ' deals' : '0 deals' }}</span>
+              <span>{{ v.total ? 'Showing ' + ((v.page - 1) * 25 + 1) + '–' + Math.min(v.page * 25, v.total) + ' of ' + v.total.toLocaleString('en-GB') + (fell() ? ' deals that fell through' : ' deals') : '0 deals' }}</span>
               <div class="pager">
                 <button [disabled]="v.page <= 1" (click)="go(v.page - 1)">‹</button>
                 @for (p of pageList(); track $index) {
@@ -152,6 +162,16 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
           </section>
 
           <aside class="side">
+            @if (fell()) {
+              <section class="card">
+                <h3>Fell through</h3>
+                <p class="faint small">{{ v.fellThrough.toLocaleString('en-GB') }} deals a club had picked its man for, by where they broke. None of them is in the figures above.</p>
+                @for (st of v.fellStages; track st.key) {
+                  <div class="stage-row"><span>{{ stageWord(st.key) }}</span><b>{{ st.deals }}</b>
+                    <div class="track"><i [style.width.%]="st.deals / (v.fellStages[0].deals || 1) * 100"></i></div></div>
+                } @empty { <span class="faint">None this window</span> }
+              </section>
+            }
             <section class="card">
               <h3>Spending by league <button class="all" (click)="selectTab(1)">See all ›</button></h3>
               <div class="bars">
@@ -235,7 +255,7 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
                   <tbody>
                     @for (c of cv.rows; track c.club.id; let i = $index) {
                       <tr (click)="openClub(c.club)">
-                        <td><div class="cl"><span class="rk">{{ (cv.page - 1) * 25 + i + 1 }}</span><fl-crest kind="clubs" [id]="c.club.id" [name]="c.club.name" /><span>{{ c.club.name }}<small>{{ c.club.league ?? c.club.country }}</small></span></div></td>
+                        <td><div class="cl"><span class="rk">{{ (cv.page - 1) * 25 + i + 1 }}</span><fl-crest kind="clubs" [id]="c.club.id" [name]="c.club.name" /><span>{{ c.club.name }}<small>{{ c.club.league ?? c.club.country }}</small></span>@if (c.overspending) { <span class="flag">Overspending</span> }</div></td>
                         <td class="r money gold">{{ big(c.spent) }}</td>
                         <td class="r money">{{ big(c.received) }}</td>
                         <td class="r money" [class.neg]="c.net < 0" [class.up]="c.net > 0">{{ signed(c.net) }}</td>
@@ -400,6 +420,18 @@ const LINES = ['GK', 'DEF', 'MID', 'ATT'];
     .type.Transfer { background: var(--fill); color: var(--muted); }
     .type.Loan { background: var(--purple-soft); color: var(--purple); }
     .type.Free { background: var(--good-soft); color: var(--good); }
+    .type.Fell { background: var(--danger-soft); color: var(--pink); white-space: nowrap; }
+    .why { display: block; margin-top: 4px; color: var(--faint); font-size: 11.5px; white-space: nowrap; }
+    .feecell .num.struck { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(255, 92, 108, .7); }
+    .feecell small { color: var(--faint); font-size: 11px; }
+    .seg button.fell.on { background: var(--danger-soft); color: var(--pink); box-shadow: inset 0 0 0 1px rgba(255, 92, 108, .35); }
+    .flag { margin-left: 8px; padding: 3px 9px; border-radius: 999px; font: 700 10.5px var(--body-font); letter-spacing: .06em; text-transform: uppercase;
+      background: var(--danger-soft); color: var(--pink); white-space: nowrap; }
+    .stage-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; font-size: 13px; margin-bottom: 9px; }
+    .stage-row b { font: 700 15px var(--heading); }
+    .stage-row .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--panel-3); overflow: hidden; }
+    .stage-row .track i { display: block; height: 100%; background: linear-gradient(90deg, #c9485a, var(--loss)); }
+    .small { font-size: 12.5px; margin: 0 0 10px; }
     .lvl { font: 700 16px var(--heading); }
     .feecell { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .feecell .num { font: 700 17px var(--heading); }
@@ -475,6 +507,11 @@ export class TransferCentrePage extends CareerPage {
   protected readonly lines = LINES;
   protected readonly money = money;
   protected readonly Math = Math;
+  protected readonly FELL = FELL;
+  protected readonly stageWord = stageWord;
+  protected readonly feeWord = feeWord;
+  protected readonly reasonWord = reasonWord;
+  protected readonly fell = computed(() => this.q().type === FELL);
   protected readonly tints = ['rgba(245,184,61,.22)', 'rgba(90,169,255,.2)', 'rgba(139,124,255,.2)', 'rgba(61,217,193,.18)', 'rgba(255,92,108,.18)'];
   protected readonly cols = [
     { key: 'date', name: 'Date', right: false }, { key: 'player', name: 'Player', right: false }, { key: 'from', name: 'From', right: false },
@@ -531,7 +568,7 @@ export class TransferCentrePage extends CareerPage {
     if (q.confederation) out.push({ label: q.confederation, clear: { confederation: undefined, country: undefined, league: undefined } });
     if (q.country) out.push({ label: v?.countries.find(c => +c.key === q.country)?.name ?? 'Country', clear: { country: undefined, league: undefined } });
     if (q.league) out.push({ label: v?.leagues.find(l => +l.key === q.league)?.name ?? 'League', clear: { league: undefined } });
-    if (q.type) out.push({ label: q.type === 'Free' ? 'Free transfers' : q.type + 's', clear: { type: undefined } });
+    if (q.type) out.push({ label: q.type === 'Free' ? 'Free transfers' : q.type === FELL ? FELL : q.type + 's', clear: { type: undefined } });
     if (q.line) out.push({ label: q.line, clear: { line: undefined } });
     if (q.q) out.push({ label: `“${q.q}”`, clear: { q: undefined } });
     if (q.mine) out.push({ label: 'My club', clear: { mine: undefined } });
@@ -603,7 +640,7 @@ export class TransferCentrePage extends CareerPage {
   }
 
   protected openDeal(d: TransferDeal) {
-    openTransferDetail(this.dialog, { kind: 'deal', deal: d }, this.v()?.period ?? '');
+    openTransferDetail(this.dialog, { kind: 'deal', deal: d }, this.v()?.period ?? '', this.v()?.periods);
   }
 
   protected openLeague(id: number, name: string) {
@@ -611,7 +648,7 @@ export class TransferCentrePage extends CareerPage {
   }
 
   protected openClub(c: TransferSide) {
-    openTransferDetail(this.dialog, { kind: 'club', id: c.id, name: c.name }, this.v()?.period ?? '');
+    openTransferDetail(this.dialog, { kind: 'club', id: c.id, name: c.name }, this.v()?.period ?? '', this.v()?.periods);
   }
 
   protected signed(v: number) {

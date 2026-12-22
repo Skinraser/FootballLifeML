@@ -444,9 +444,11 @@ export type MessageCard =
   | {
       card: 'move';
       stage: 'signed' | 'sold' | 'released' | 'loanIn' | 'loanOut' | 'recalled' | 'loanRefused' | 'rejected' | 'countered' | 'talksOff'
-        | 'declined' | 'lost' | 'renewWants' | 'renewed' | 'promoted' | 'youthReleased';
+        | 'declined' | 'lost' | 'agreed' | 'wants' | 'lapsed' | 'loanWants' | 'renewWants' | 'renewed' | 'promoted' | 'youthReleased';
       player: CardPlayer | null; from: CardClub | null; to: CardClub | null;
       fee: number; wage: number; wageShare: number | null; until: string | null; asking: number | null; cost: number;
+      /** The offer of yours this answers. */
+      sentId?: number;
     }
   | {
       card: 'people'; tone: 'good' | 'bad' | 'warn' | 'neutral' | 'dev';
@@ -649,6 +651,8 @@ export interface PlayerCard {
   word: string;
   /** What he is worth as you see him; the search list shows the same. Show this, not `value`. */
   valueRead: number;
+  /** The move he has agreed and is waiting for the window to make. */
+  agreed: AgreedDeal | null;
 }
 
 export interface SlotView {
@@ -1101,11 +1105,30 @@ export interface Negotiation {
 }
 
 export interface OfferResult {
-  answer: 'accepted' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone' | 'declined';
+  /** 'sent': they have it, and answer by `due` (CareerGame.Replies). */
+  answer: 'sent' | 'accepted' | 'agreed' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone' | 'declined';
   asking: number;
   message: string;
   terms: Terms | null;
   talk: Negotiation | null;
+  due?: string | null;
+}
+
+/** An offer of yours the other side has, or has answered and is waiting on you for (docs/transfer-deals-plan.md, 0b). */
+export interface SentOffer {
+  id: number; kind: 'offer' | 'renew' | 'loan';
+  playerId: number; player: string; position: string; age: number; level: string;
+  clubId: number | null; club: string | null;
+  fee: number; wage: number; years: number; wageShare: number | null; optionFee: number | null;
+  /** Who has it: his club, then the man himself once his club has said yes. */
+  stage: 'club' | 'man';
+  sent: string; due: string;
+  status: 'waiting' | 'answered' | 'broken';
+  answer: string | null; message: string | null;
+  asking: number | null; wageAsked: number | null;
+  talk: Negotiation | null;
+  /** The day a new offer sent today is answered by, when it is your move; the day they talk again, once broken off. */
+  next: string | null;
 }
 
 export interface Finances {
@@ -1124,6 +1147,39 @@ export interface LoanView {
   playerId: number; name: string; position: string; level: number; age: number;
   /** The club he is at, for one of yours who is out; the club that owns him for one you have in. */
   club: string; until: string; wageShare: number; optionFee: number | null;
+  /** Null while the option is yours to decide; true once taken up, false once let go. */
+  optionTaken: boolean | null;
+  /** He must be bought when the loan ends. */
+  obligation: boolean;
+}
+
+/** A deal of yours agreed out of a window, waiting for the next one (docs/world-market-plan.md, item 13). */
+export interface AgreedDeal {
+  playerId: number; player: string; position: string; age: number; level: number;
+  fromClubId: number; fromClub: string; toClubId: number; toClub: string;
+  kind: 'transfer' | 'loan'; fee: number; wage: number; years: number; wageShare: number | null;
+  optionFee: number | null; obligation: boolean; agreedOn: string; movesOn: string;
+  /** He is coming to you; false when he is one of yours going. */
+  in: boolean;
+}
+
+/** What taking up the option on a man you have on loan would mean. */
+export interface OptionQuote {
+  playerId: number; player: string; ownerClubId: number; owner: string; fee: number; until: string; decideBy: string;
+  value: number; wageAsk: number; budget: number; wageRoom: number; taken: boolean | null;
+}
+
+/** One move of a man's in the career. */
+export interface PlayerMove {
+  date: string; fromId: number | null; from: string | null; toId: number | null; to: string | null; fee: number;
+  kind: 'transfer' | 'free' | 'released' | 'loan'; until: string | null; outcome: string | null;
+}
+
+/** A club's market since the career began. */
+export interface ClubMarketHistory {
+  clubId: number; club: string; spent: number; received: number; in: number; out: number;
+  recordBuy: PlayerMove | null; recordBuyName: string | null; recordSale: PlayerMove | null; recordSaleName: string | null;
+  seasons: { season: number; spent: number; received: number; in: number; out: number }[];
 }
 
 export interface LoansView { out: LoanView[]; in: LoanView[] }
@@ -1225,7 +1281,7 @@ export interface TrainingView {
 }
 
 /** @param talk The negotiation as it stands, when one is on the table (docs/negotiation.md). */
-export interface LoanResult { done: boolean; text: string; talk: Negotiation | null }
+export interface LoanResult { done: boolean; text: string; talk: Negotiation | null; due?: string | null }
 
 export interface IncomeView { gate: number; tv: number; commercial: number; total: number }
 
@@ -2405,9 +2461,11 @@ export interface TransferDeal {
   id: number; date: string; playerId: number; player: string; position: string; line: string; age: number;
   nation: string | null; nationId: number | null;
   /** How your scouts read him: "68" for a man you know, "61–75" for one you do not. */
-  level: string; fee: number; type: 'Transfer' | 'Free' | 'Loan';
+  level: string; fee: number; type: 'Transfer' | 'Free' | 'Loan' | 'Fell through';
   /** Null when he came as a free agent. */
   from: TransferSide | null; to: TransferSide; yours: boolean; tags: string[];
+  /** For a deal that fell through: where it broke (seller, player, money) and why. */
+  stage: string | null; reason: string | null; wage: number;
 }
 export interface TransferFacet { key: string; name: string; deals: number }
 export interface TransferCentreView {
@@ -2418,6 +2476,8 @@ export interface TransferCentreView {
   rows: TransferDeal[]; total: number; page: number; pages: number; topFee: number;
   byLeague: { id: number; name: string; spent: number }[];
   net: { club: TransferSide; net: number }[];
+  /** The deals that fell through in this part of the world, and how many broke at each stage. */
+  fellThrough: number; fellStages: TransferFacet[];
 }
 export interface TransferCentreQuery {
   period?: string; confederation?: string; country?: number; league?: number; type?: string; line?: string;
@@ -2426,7 +2486,10 @@ export interface TransferCentreQuery {
 /** What a club did in a window; net is what it took in less what it paid. */
 export interface TransferClubTotals {
   club: TransferSide; spent: number; received: number; net: number; in: number; out: number; biggestBuy: TransferDeal | null;
+  overspending: boolean;
 }
+/** A club spending past its means in the window that is open. */
+export interface TransferOverspend { over: boolean; spent: number; budget: number; wageBill: number; wageBudget: number; balance: number }
 export interface TransferLeagueTotals {
   id: number; name: string; nationId: number; country: string; confederation: string;
   spent: number; received: number; net: number; in: number; out: number; clubs: number; biggestBuy: TransferDeal | null;
@@ -2439,6 +2502,7 @@ export interface TransferLeagueDetail {
 }
 export interface TransferClubDetail {
   period: string; periodLabel: string; totals: TransferClubTotals; ins: TransferDeal[]; outs: TransferDeal[];
+  overspend: TransferOverspend | null;
 }
 
 /** Any club of the world, as its own page heads it (CareerGame.Team). */

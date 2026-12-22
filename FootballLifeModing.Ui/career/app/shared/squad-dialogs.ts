@@ -29,6 +29,30 @@ export const POPUP_STYLES = `
     background: rgba(0, 0, 0, .25); }
 `;
 
+/**
+ * The price scale under a big stepper (the sale price popup, and the haggles built like it): a
+ * track, figures marked on it (`.mark`, `.mark.up` above the line, `.mark.gold` for the one that
+ * matters), the white dot where your figure stands, and a verdict line under it.
+ */
+export const SCALE_STYLES = `
+  .scale { position: relative; height: 84px; margin: 0 10px; }
+  .track { position: absolute; left: 0; right: 0; top: 34px; height: 6px; border-radius: 3px; background: rgba(255, 92, 108, .35); }
+  .track .ok { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--good), var(--accent)); }
+  .mark { position: absolute; top: 48px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+    font-size: 11px; color: var(--faint); white-space: nowrap; }
+  .mark::before { content: ''; position: absolute; top: -14px; width: 2px; height: 10px; background: rgba(255, 255, 255, .5); }
+  .mark.up { top: 0; flex-direction: column-reverse; }
+  .mark.up::before { top: auto; bottom: -12px; }
+  .mark b { font: 700 13px var(--heading); color: var(--muted); }
+  .mark.gold b { color: var(--accent); }
+  .now { position: absolute; top: 28px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #f5f7fa;
+    box-shadow: 0 0 0 4px rgba(245, 247, 250, .18); transition: left .15s ease; }
+  .verdict { margin: 0; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 14px; }
+  .verdict.good { background: var(--good-soft); color: var(--good); }
+  .verdict.wait { background: var(--accent-soft); color: var(--accent); }
+  .verdict.bad { background: var(--danger-soft); color: var(--danger); }
+`;
+
 export interface SellData {
   card: PlayerCard;
   quote: SaleQuote;
@@ -61,9 +85,9 @@ export type SellResult = { list: number } | { unlist: true } | undefined;
 
       <div class="scale" aria-hidden="true">
         <div class="track"><i class="ok" [style.width.%]="at(d.quote.ceiling)"></i></div>
-        <span class="mark worth" [style.left.%]="at(d.quote.worth)"><b>{{ money(d.quote.worth) }}</b>his worth</span>
-        <span class="mark ask" [style.left.%]="at(d.quote.suggested)"><b>{{ money(d.quote.suggested) }}</b>the price that sells</span>
-        <span class="mark top" [style.left.%]="at(d.quote.ceiling)"><b>{{ money(d.quote.ceiling) }}</b>nobody comes</span>
+        <span class="mark up" [style.left.%]="at(d.quote.worth)"><b>{{ money(d.quote.worth) }}</b>his worth</span>
+        <span class="mark gold" [style.left.%]="at(d.quote.suggested)"><b>{{ money(d.quote.suggested) }}</b>the price that sells</span>
+        <span class="mark" [style.left.%]="at(d.quote.ceiling)"><b>{{ money(d.quote.ceiling) }}</b>nobody comes</span>
         <span class="now" [style.left.%]="at(price() ?? 0)"></span>
       </div>
       <p class="verdict" [class]="verdict().tone">{{ verdict().text }}</p>
@@ -83,24 +107,7 @@ export type SellResult = { list: number } | { unlist: true } | undefined;
       </div>
     </div>
   `,
-  styles: POPUP_STYLES + `
-    /* his worth reads above the line, the price that sells and the price nobody pays under it, so close figures never sit on each other */
-    .scale { position: relative; height: 84px; margin: 0 10px; }
-    .track { position: absolute; left: 0; right: 0; top: 34px; height: 6px; border-radius: 3px; background: rgba(255, 92, 108, .35); }
-    .track .ok { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--good), var(--accent)); }
-    .mark { position: absolute; top: 48px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
-      font-size: 11px; color: var(--faint); white-space: nowrap; }
-    .mark::before { content: ''; position: absolute; top: -14px; width: 2px; height: 10px; background: rgba(255, 255, 255, .5); }
-    .mark.worth { top: 0; flex-direction: column-reverse; }
-    .mark.worth::before { top: auto; bottom: -12px; }
-    .mark b { font: 700 13px var(--heading); color: var(--muted); }
-    .mark.ask b { color: var(--accent); }
-    .now { position: absolute; top: 28px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #f5f7fa;
-      box-shadow: 0 0 0 4px rgba(245, 247, 250, .18); transition: left .15s ease; }
-    .verdict { margin: 0; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 14px; }
-    .verdict.good { background: var(--good-soft); color: var(--good); }
-    .verdict.wait { background: var(--accent-soft); color: var(--accent); }
-    .verdict.bad { background: var(--danger-soft); color: var(--danger); }
+  styles: POPUP_STYLES + SCALE_STYLES + `
     .per { font: 500 12px var(--body-font); color: var(--faint); margin-left: 2px; }
   `,
 })

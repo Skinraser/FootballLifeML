@@ -21,7 +21,7 @@ public sealed record TransferSide(long Id, string Name, long NationId, string Co
 /// </summary>
 public sealed record TransferDeal(long Id, string Date, long PlayerId, string Player, string Position, string Line, int Age,
     string? Nation, long? NationId, string Level, long Fee, string Type, TransferSide? From, TransferSide To, bool Yours,
-    IReadOnlyList<string> Tags);
+    IReadOnlyList<string> Tags, string? Stage = null, string? Reason = null, long Wage = 0);
 
 public sealed record TransferPeriod(string Key, string Label);
 public sealed record TransferFacet(string Key, string Name, int Deals);
@@ -34,13 +34,15 @@ public sealed record TransferCentreView(
     IReadOnlyList<TransferFacet> Confederations, IReadOnlyList<TransferFacet> Countries, IReadOnlyList<TransferFacet> Leagues,
     TransferSummary Summary, IReadOnlyList<TransferDeal> Headlines,
     IReadOnlyList<TransferDeal> Rows, int Total, int Page, int Pages, long TopFee,
-    IReadOnlyList<TransferSpend> ByLeague, IReadOnlyList<TransferNet> Net);
+    IReadOnlyList<TransferSpend> ByLeague, IReadOnlyList<TransferNet> Net,
+    int FellThrough = 0, IReadOnlyList<TransferFacet>? FellStages = null);
 
 /// <summary>
 /// What a club did in a window. <c>Net</c> is what it took in less what it paid, so a club that
 /// spent is below zero. <c>In</c> and <c>Out</c> count every move, loans and free ones too.
 /// </summary>
-public sealed record TransferClubTotals(TransferSide Club, long Spent, long Received, long Net, int In, int Out, TransferDeal? BiggestBuy);
+public sealed record TransferClubTotals(TransferSide Club, long Spent, long Received, long Net, int In, int Out, TransferDeal? BiggestBuy,
+    bool Overspending = false);
 
 /// <summary>The same for a league: the sum of its clubs, as they are now.</summary>
 public sealed record TransferLeagueTotals(long Id, string Name, long NationId, string Country, string Confederation,
@@ -51,7 +53,7 @@ public sealed record TransferClubsView(string Period, IReadOnlyList<TransferClub
 public sealed record TransferLeagueDetail(string Period, string PeriodLabel, TransferLeagueTotals Totals,
     IReadOnlyList<TransferDeal> Buys, IReadOnlyList<TransferDeal> Sales, IReadOnlyList<TransferClubTotals> Clubs);
 public sealed record TransferClubDetail(string Period, string PeriodLabel, TransferClubTotals Totals,
-    IReadOnlyList<TransferDeal> Ins, IReadOnlyList<TransferDeal> Outs);
+    IReadOnlyList<TransferDeal> Ins, IReadOnlyList<TransferDeal> Outs, TransferOverspend? Overspend = null);
 
 // The Transfer Centre: every move in the world in one window, the biggest of them up top, and
 // what each league and each club made of it (docs/transfer-centre.md).
@@ -129,7 +131,7 @@ public sealed partial class CareerGame
         var today = c.Date;
         var mine = MyClub(c);
 
-        var periods = _conn.Rows<string>("SELECT DISTINCT substr(date, 1, 7) FROM transfer WHERE to_club_id IS NOT NULL UNION SELECT DISTINCT substr(started, 1, 7) FROM loan")
+        var periods = _conn.Rows<string>("SELECT DISTINCT substr(date, 1, 7) FROM transfer WHERE to_club_id IS NOT NULL UNION SELECT DISTINCT substr(started, 1, 7) FROM loan UNION SELECT DISTINCT substr(started, 1, 7) FROM loan_past")
             .Select(PeriodOf).Append(PeriodOf(Iso(today))).Distinct().OrderDescending().ToList();
         // the window to open on: the one asked for, else the latest one that has moves in it
         var period = asked != null && periods.Contains(asked) ? asked
@@ -148,13 +150,21 @@ public sealed partial class CareerGame
                    p.level, 0, 'Loan', l.owner_club_id, l.club_id
             FROM loan l JOIN player p ON p.id = l.player_id LEFT JOIN nation pn ON pn.id = p.nation_id
             WHERE l.started BETWEEN @from AND @to
+            UNION ALL
+            -- a loan that has ended is still a deal of the window it began in (loan_past)
+            SELECT -(1000000000000 + l.id), l.started, l.player_id, p.name, p.birth_date, p.registered_position, p.nation_id, pn.name,
+                   p.level, 0, 'Loan', l.owner_club_id, l.club_id
+            FROM loan_past l JOIN player p ON p.id = l.player_id LEFT JOIN nation pn ON pn.id = p.nation_id
+            WHERE l.started BETWEEN @from AND @to
             """, new { from, to });
 
         var sides = _conn.Rows<SideRow>(SideSql + """
 
             WHERE c.id IN (SELECT from_club_id FROM transfer WHERE date BETWEEN @from AND @to
                            UNION SELECT to_club_id FROM transfer WHERE date BETWEEN @from AND @to
-                           UNION SELECT owner_club_id FROM loan UNION SELECT club_id FROM loan)
+                           UNION SELECT owner_club_id FROM loan UNION SELECT club_id FROM loan
+                           UNION SELECT owner_club_id FROM loan_past WHERE started BETWEEN @from AND @to
+                           UNION SELECT club_id FROM loan_past WHERE started BETWEEN @from AND @to)
             """, new { from, to })
             .ToDictionary(s => s.Id, Side);
 
@@ -198,6 +208,7 @@ public sealed partial class CareerGame
             return _conn.ExecuteScalar<long>("""
                 SELECT EXISTS (SELECT 1 FROM transfer WHERE to_club_id IS NOT NULL AND date BETWEEN @a AND @b)
                     OR EXISTS (SELECT 1 FROM loan WHERE started BETWEEN @a AND @b)
+                    OR EXISTS (SELECT 1 FROM loan_past WHERE started BETWEEN @a AND @b)
                 """, new { a, b }) > 0;
         }
     }
@@ -249,9 +260,15 @@ public sealed partial class CareerGame
             scoped.Count(d => d.Type == "Free"), paid.Count == 0 ? 0 : spent / paid.Count, paid.MaxBy(d => d.Fee));
         var headlines = paid.OrderByDescending(d => d.Fee).ThenBy(d => d.Date, StringComparer.Ordinal).Take(5).ToList();
 
+        // the deals that fell through are not deals: they are kept out of every figure above, and
+        // listed only when asked for (docs/world-market-plan.md, item 6)
+        var fell = Collapses(w.Period).Where(d => In(d, conf, q.Country, q.League)).ToList();
+        var fellStages = fell.GroupBy(d => d.Stage ?? "").OrderByDescending(g => g.Count())
+            .Select(g => new TransferFacet(g.Key, g.Key, g.Count())).ToList();
+
         // the table: the part of the world, then what kind of move, where he plays, who, and yours
         var search = q.Search?.Trim();
-        var listed = scoped.Where(d =>
+        var listed = (q.Type == FellThrough ? fell : scoped).Where(d =>
                 (string.IsNullOrEmpty(q.Type) || d.Type == q.Type)
                 && (string.IsNullOrEmpty(q.Line) || d.Line == q.Line)
                 && (!q.Mine || d.Yours)
@@ -284,8 +301,9 @@ public sealed partial class CareerGame
         return new TransferCentreView(w.Period, w.Label, w.Periods.Select(p => new TransferPeriod(p, PeriodRange(p).Label)).ToList(),
             window, daysLeft, confederations, countries, leagues,
             summary with { Record = summary.Record is { } rec ? Read(w, rec) : null }, headlines.Select(d => Read(w, d)).ToList(),
-            sorted.Skip((page - 1) * size).Take(size).Select(d => Read(w, d)).ToList(), listed.Count, page, pages,
-            scoped.Count == 0 ? 0 : scoped.Max(d => d.Fee), byLeague, net);
+            sorted.Skip((page - 1) * size).Take(size).Select(d => d.Type == FellThrough ? d : Read(w, d)).ToList(), listed.Count, page, pages,
+            q.Type == FellThrough ? (fell.Count == 0 ? 0 : fell.Max(d => d.Fee)) : scoped.Count == 0 ? 0 : scoped.Max(d => d.Fee),
+            byLeague, net, fell.Count, fellStages);
     }
 
     static (int Page, int Pages, int Size) Paging(int count, TransferCentreQuery q)
@@ -369,7 +387,11 @@ public sealed partial class CareerGame
         var (page, pages, size) = Paging(clubs.Count, q);
         return new TransferClubsView(w.Period,
             sorted.Skip((page - 1) * size).Take(size)
-                .Select(c => c with { BiggestBuy = c.BiggestBuy is { } b ? Read(w, b) : null }).ToList(),
+                .Select(c => c with
+                {
+                    BiggestBuy = c.BiggestBuy is { } b ? Read(w, b) : null,
+                    Overspending = OverspendOf(c.Club.Id, w.Period)?.Over ?? false,
+                }).ToList(),
             clubs.Count, page, pages);
     }
 
@@ -403,7 +425,7 @@ public sealed partial class CareerGame
         return new TransferClubDetail(w.Period, w.Label,
             totals with { BiggestBuy = totals.BiggestBuy is { } b ? Read(w, b) : null },
             Biggest(deals.Where(d => d.To.Id == clubId)).Select(d => Read(w, d)).ToList(),
-            Biggest(deals.Where(d => d.From?.Id == clubId)).Select(d => Read(w, d)).ToList());
+            Biggest(deals.Where(d => d.From?.Id == clubId)).Select(d => Read(w, d)).ToList(), OverspendOf(clubId, w.Period));
     }
 
     /// <summary>A league with nothing done in the window, named all the same.</summary>

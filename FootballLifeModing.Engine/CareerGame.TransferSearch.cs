@@ -187,7 +187,8 @@ public sealed partial class CareerGame
                   : r["nation_id"] is long pn && myCountry == pn ? Wishes.HisCountry : Wishes.Elsewhere
                 : Wishes.Elsewhere;
             var (score, why) = Wishes.MoveScore(Personality.Of(c.Seed, id), level, myStrength, age, wage, wage,
-                clubId != null && !letGo.Contains(id), home, mine is { } buying ? GroundGap(buying, clubId) : 0);
+                clubId != null && !letGo.Contains(id), home, mine is { } buying ? GroundGap(buying, clubId) : 0,
+                mine is { } going ? Away(id, clubId, going) : Wishes.SameCountry);
             var join = score >= 1 ? Joins.Keen : score >= 0 ? Joins.Open : Joins.Unlikely;
             if (q.Willing && join == Joins.Unlikely) continue;
 
@@ -409,7 +410,7 @@ public sealed partial class CareerGame
         var home = p.Age >= Wishes.VeteranAge ? Homecoming(id, club) : Wishes.Elsewhere;
         var paid = p.ClubId == null ? 0 : p.Wage;
         var (score, why) = Wishes.MoveScore(Personality.Of(c.Seed, id), p.Level, ClubStrength(club), p.Age, Math.Max(wage, paid), paid,
-            p.ClubId is { } from && !LetGo(id, from), home, GroundGap(club, p.ClubId));
+            p.ClubId is { } from && !LetGo(id, from), home, GroundGap(club, p.ClubId), Away(id, p.ClubId, club));
         var join = score >= 1 ? Joins.Keen : score >= 0 ? Joins.Open : Joins.Unlikely;
         return new TransferFitView(id, fit, against?.Name, against?.Level, compare, fee, wage, p.Contract?.Ends, share, wageNote,
             fee <= money.TransferBudget && wage <= room, join, join == Joins.Keen ? null : why,

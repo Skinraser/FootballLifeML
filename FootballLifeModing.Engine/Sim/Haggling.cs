@@ -90,17 +90,13 @@ public static class Haggling
     /// of air in it; a wage has much less, because a player who has said what he wants has usually
     /// worked it out.
     /// </param>
-    /// <param name="roll">
-    /// A number in [0,1) drawn once for this negotiation, so the same club is the same club
-    /// however often you go back to it, and two sides in the same position are not the same side.
-    /// </param>
-    public static Stance From(long asking, double keenness, double mostGivenAway, double roll)
+    public static Stance From(long asking, double keenness, double mostGivenAway)
     {
         var keen = Math.Clamp(keenness, 0, 1);
         var floor = Economy.Round(asking * (1 - keen * mostGivenAway));
-        // the roll moves how stubborn they are, not how far they would go: two clubs that need
-        // the money equally can still be a hard negotiation and an easy one
-        var resolve = Math.Clamp(1 - keen + (roll - 0.5) * 0.3, 0, 1);
+        // how stubborn they are follows from how badly they want it, and nothing else: it used to
+        // have a roll on top, so two clubs in the same position could haggle differently
+        var resolve = Math.Clamp(1 - keen, 0, 1);
         return new Stance(asking, Math.Max(1, Math.Min(floor, asking)), resolve);
     }
 
@@ -183,13 +179,27 @@ public static class Haggling
     /// <param name="s">Their position.</param>
     /// <param name="offered">What you have put to them.</param>
     /// <param name="round">How many times you have already been to them. 0 is your first word.</param>
-    public static (Haggle Answer, long Wants) Weigh(Stance s, long offered, int round)
+    /// <param name="insult">
+    /// The figure under which an offer ends the talks at once, to a side that did not want the deal
+    /// in the first place (<see cref="Insulted"/>). 0 for none.
+    /// </param>
+    public static (Haggle Answer, long Wants) Weigh(Stance s, long offered, int round, long insult = 0)
     {
         var wants = AskAt(s, round);
         if (offered >= wants) return (Haggle.Agreed, wants);
+        if (Insulted(s, offered, insult)) return (Haggle.BrokenOff, wants);
         if (round >= Patience(s.Resolve)) return (Haggle.BrokenOff, wants);
         return (offered < s.Floor * Insulting ? Haggle.Rejected : Haggle.Countered, wants);
     }
+
+    /// <summary>A fee under this share of what they would take is no bid at all to a club that did not want to sell.</summary>
+    public const double FeeInsult = 0.5;
+
+    /// <summary>And a wage under this share of what a man is paid now, to one who is not keen.</summary>
+    public const double WageInsult = 0.7;
+
+    /// <summary>Whether an offer is one they get up and leave over: under the line, to a side less keen than the middle.</summary>
+    public static bool Insulted(Stance s, long offered, long insult) => offered < insult && 1 - s.Resolve < Middle;
 
     /// <summary>What a round of this costs them in patience. An insult costs double.</summary>
     public static int Spends(Haggle answer) => answer switch

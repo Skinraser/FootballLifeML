@@ -22,8 +22,26 @@ public sealed partial class CareerGame
         var c = Require();
         var paid = from is null ? 0 : ContractOf(player)?.Wage ?? 0;
         var wantedHome = from is { } club && !LetGo(player, club);
+        var homecoming = age >= Wishes.VeteranAge ? Homecoming(player, buyer) : Wishes.Elsewhere;
         return Wishes.AcceptsMove(Personality.Of(c.Seed, player), level, buyerStrength, age, offered, paid, wantedHome,
-            age >= Wishes.VeteranAge ? Homecoming(player, buyer) : Wishes.Elsewhere, GroundGap(buyer, from));
+            homecoming, GroundGap(buyer, from), Away(player, from, buyer));
+    }
+
+    /// <summary>
+    /// Where a move takes a man (Wishes.AwayPull): within the country he plays in, or a free agent's
+    /// own; abroad; or to another confederation. Going to the country he is from is going home.
+    /// </summary>
+    int Away(long player, long? from, long buyer)
+    {
+        var (to, at, his) = _conn.QueryFirstOrDefault<(long? To, long? At, long? His)>("""
+            SELECT (SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @buyer),
+                   (SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @from),
+                   (SELECT nation_id FROM player WHERE id = @player)
+            """, new { player, from, buyer });
+        var here = at ?? his;
+        if (to == null || here == null || to == here || to == his) return Wishes.SameCountry;
+        if (_confederationOf.Count == 0) ReadConfederations();
+        return _confederationOf.GetValueOrDefault(to.Value) == _confederationOf.GetValueOrDefault(here.Value) ? Wishes.Abroad : Wishes.FarAbroad;
     }
 
     /// <summary>

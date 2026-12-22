@@ -69,6 +69,7 @@ public sealed partial class CareerGame
         return _conn.ExecuteScalar<long>("""
             SELECT EXISTS (SELECT 1 FROM transfer WHERE player_id = @player AND to_club_id = @club AND date >= @began)
                 OR EXISTS (SELECT 1 FROM loan WHERE player_id = @player AND club_id = @club)
+                OR EXISTS (SELECT 1 FROM loan_past WHERE player_id = @player AND club_id = @club AND started >= @began)
             """, new { player, club, began }) != 0;
     }
 

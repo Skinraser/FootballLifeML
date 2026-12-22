@@ -27,15 +27,37 @@ public static class Listing
 
     /// <summary>
     /// How short a club is: of wage room (its bill over its budget) or of money (a balance below
-    /// nothing, against half a season of its wage budget). 0 is a club at ease, 1 one in trouble.
+    /// nothing, against half a season of its wage budget). 0 is a club at ease, 1 one in trouble,
+    /// and up to <see cref="Desperate"/> one whose hole is a whole season deep — that cannot pay
+    /// next month's wages without selling, and takes the best offer there is.
     /// </summary>
     public static double Need(long balance, long wageBudget, long wageBill)
     {
         if (wageBudget <= 0) return 0;
         var overWages = Math.Max(0, (wageBill - wageBudget) / (double)wageBudget) * 2;
         var overdrawn = balance < 0 ? -balance / (wageBudget * 26.0) : 0;
-        return Math.Clamp(Math.Max(overWages, overdrawn), 0, 1);
+        return Math.Clamp(Math.Max(overWages, overdrawn), 0, Desperate);
     }
+
+    /// <summary>The deepest a club's need goes: a hole of a whole season's wages.</summary>
+    public const double Desperate = 2.0;
+
+    /// <summary>
+    /// What a club has to raise by selling (docs/world-market-plan.md, item 5): the money to bring
+    /// its balance back to nothing, and half a season of whatever its wage bill runs over its budget.
+    /// Nothing for a club at ease.
+    /// </summary>
+    public static long Shortfall(long balance, long wageBudget, long wageBill) =>
+        Math.Max(0, -balance) + Math.Max(0, wageBill - wageBudget) * 26;
+
+    /// <summary>
+    /// The order a club in money trouble puts its men up for sale: the most money for the least the
+    /// side loses. A man outside its eleven costs the side nothing; a starter costs it the gap to
+    /// whoever would play instead; one of its three best goes only when the hole is deep (need of 1
+    /// or more) and the rest would not cover it.
+    /// </summary>
+    /// <param name="loss">How many levels the eleven would lose without him.</param>
+    public static double SellFirst(long fee, double loss) => fee / (1.0 + Math.Max(0, loss));
 
     /// <summary>
     /// What the club asks after <paramref name="weeksListed"/> window weeks without a sale. It comes
@@ -49,8 +71,12 @@ public static class Listing
     /// <param name="wageWeight">His wages as a share of the club's wage bill.</param>
     public static long Asking(long opening, int weeksListed, double need, double wageWeight, int monthsLeft)
     {
+        // the deeper the hole, the sooner and the further it comes down: past a need of 1 the floor
+        // itself gives way, to half of it for a club that cannot pay next month's wages
+        var trouble = Math.Min(need, 1);
         var pace = 0.015 + 0.03 * need + 0.5 * Math.Min(wageWeight, 0.1);
-        var floor = (monthsLeft >= 12 ? 0.6 : monthsLeft >= 6 ? 0.45 : 0.25) * (1 - 0.3 * need);
+        var floor = (monthsLeft >= 12 ? 0.6 : monthsLeft >= 6 ? 0.45 : 0.25) * (1 - 0.3 * trouble)
+                  * (1 - 0.5 * Math.Max(0, need - 1) / (Desperate - 1));
         var down = 1 - pace * Math.Max(0, weeksListed);
         var share = down >= floor ? down : Math.Max(floor * LastPrice, floor - (floor - down) / 3);
         return Economy.Round(opening * share);

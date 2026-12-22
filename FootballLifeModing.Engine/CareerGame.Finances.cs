@@ -219,6 +219,12 @@ public sealed partial class CareerGame
                 gate_match = excluded.gate_match, tv_income = excluded.tv_income, commercial_income = excluded.commercial_income,
                 wage_bill = excluded.wage_bill, running_cost = excluded.running_cost, operating_cost = excluded.operating_cost
             """, plans, tx);
+        // a fee agreed for a deal that has not moved yet is still held out of the new budget (CareerGame.Agreed)
+        _conn.Execute("""
+            UPDATE career_club SET transfer_budget = transfer_budget
+                - (SELECT coalesce(sum(fee), 0) FROM transfer_agreed WHERE to_club_id = career_club.club_id)
+            WHERE club_id IN (SELECT to_club_id FROM transfer_agreed) AND club_id IN @turning
+            """, new { turning = plans.Select(p => p.club).ToList() }, tx);
         tx.Commit();
         // what a European night pays is read from these books, which have just been rewritten,
         // and so is the most a league pays one man (LeagueWageCaps)

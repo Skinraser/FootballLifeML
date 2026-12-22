@@ -95,4 +95,19 @@ public class WishesTests
         Assert.True(Wishes.AcceptsMove(Ordinary, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true, homecoming: Wishes.HisCountry).Goes);
         Assert.False(Wishes.AcceptsMove(Ambitious, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true, homecoming: Wishes.HisCountry).Goes);
     }
+
+    [Fact]
+    public void Moving_abroad_costs_a_man_something_unless_it_is_a_step_up_or_home()
+    {
+        // the same move, at home and abroad: abroad he minds it, further away more
+        var home = Wishes.MoveScore(Ordinary, 70, 70, 26, 10_000, 10_000, wantedHome: false).Score;
+        var near = Wishes.MoveScore(Ordinary, 70, 70, 26, 10_000, 10_000, wantedHome: false, abroad: Wishes.Abroad).Score;
+        var far = Wishes.MoveScore(Ordinary, 70, 70, 26, 10_000, 10_000, wantedHome: false, abroad: Wishes.FarAbroad).Score;
+        Assert.True(home > near && near > far);
+        // a club well above him takes it away, and going to his own country is no move abroad
+        Assert.Equal(0, Wishes.AwayPull(Wishes.FarAbroad, 70, 76, 0, Wishes.Elsewhere));
+        Assert.Equal(0, Wishes.AwayPull(Wishes.FarAbroad, 70, 70, 0, Wishes.HisCountry));
+        // an ambitious man minds it less
+        Assert.True(Wishes.AwayPull(Wishes.Abroad, 70, 70, 1, Wishes.Elsewhere) > Wishes.AwayPull(Wishes.Abroad, 70, 70, 0, Wishes.Elsewhere));
+    }
 }

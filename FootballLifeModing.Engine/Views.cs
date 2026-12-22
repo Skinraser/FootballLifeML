@@ -203,7 +203,9 @@ public sealed record PlayerCard(long Id, string Name, string Position, int Age, 
                                 /// <summary>0–100, how well you know him (docs/scouting.md).</summary>
                                 int Known = 100, string Word = "known",
                                 /// <summary>What he is worth as you see him, which is what a screen shows; <see cref="Value"/> is the truth.</summary>
-                                long ValueRead = 0);
+                                long ValueRead = 0,
+                                /// <summary>The move he has agreed and is waiting for the window to make, if any.</summary>
+                                AgreedDealView? Agreed = null);
 
 /// <param name="Levels">What each man of the squad would be worth in this place, by id: who plays here, best first.</param>
 public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere,
@@ -251,7 +253,8 @@ public sealed record TransferRecordView(long Id, string Date, long PlayerId, str
 /// <param name="Answer">accepted, countered, terms, refused or broken.</param>
 /// <param name="Asking">What the other side wants now, which moves as you argue (docs/negotiation.md).</param>
 /// <param name="Talk">The negotiation as it stands, when there is one on the table.</param>
-public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null, NegotiationView? Talk = null);
+public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null, NegotiationView? Talk = null,
+                                 string? Due = null);
 
 /// <param name="Stadium">What the ground holds.</param>
 /// <param name="GateMatch">What a home match brings in.</param>
@@ -263,8 +266,10 @@ public sealed record FinanceView(long Balance, long TransferBudget, long WageBud
                                  int Stadium, long GateMatch, long Ticket, IncomeView Income, LedgerView Season, long ReserveWages = 0);
 
 /// <param name="Club">The club he is at, for a player of yours out on loan; the club that owns him for one you have in.</param>
+/// <param name="OptionTaken">The borrower's answer to an option to buy: true taken, false let go, null not yet.</param>
+/// <param name="Obligation">Whether the borrower must buy him when the loan ends.</param>
 public sealed record LoanView(long PlayerId, string Name, string Position, int Level, int Age, string Club,
-                              string Until, int WageShare, long? OptionFee);
+                              string Until, int WageShare, long? OptionFee, bool? OptionTaken = null, bool Obligation = false);
 
 public sealed record LoansView(IReadOnlyList<LoanView> Out, IReadOnlyList<LoanView> In);
 
@@ -335,7 +340,7 @@ public sealed record TrainingView(string Emphasis, string Intensity, IReadOnlyLi
                                   int Physio, int Youth, int Assistant, double Recovery, double InjuryRisk);
 
 /// <param name="Talk">The negotiation as it stands, when one is on the table (docs/negotiation.md).</param>
-public sealed record LoanResult(bool Done, string Text, NegotiationView? Talk = null);
+public sealed record LoanResult(bool Done, string Text, NegotiationView? Talk = null, string? Due = null);
 
 public sealed record IncomeView(long Gate, long Tv, long Commercial, long Total);
 

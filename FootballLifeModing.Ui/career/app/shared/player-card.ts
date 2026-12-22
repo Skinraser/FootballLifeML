@@ -6,10 +6,14 @@ import { Notify } from '@ui/core/notify';
 import { ratingClass } from '@ui/shared/data-list';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
-import { money, status, reason } from '../core/format';
+import { day, money, status, reason } from '../core/format';
 import { PlayerCard } from '../core/models';
 import { confirm, firstValue, openCareerDialog } from './dialogs';
-import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
+import { OfferData, OfferDialog } from './offer-dialog';
+import { loanOut, renewContract } from './price-talks';
+
+/** Which deal the card's buttons open. */
+type TalkKind = 'sign' | 'loan-in' | 'renew' | 'loan-out';
 import { TeamLink } from './team-link';
 
 /**
@@ -33,6 +37,9 @@ import { TeamLink } from './team-link';
         </div>
       </div>
       @if (p.unavailable) { <p class="note out">{{ reason(p.unavailable) }}</p> }
+      @if (p.agreed; as a) {
+        <p class="note agreed">Agreed {{ day(a.agreedOn) }}: joins {{ a.toClub }} on {{ day(a.movesOn) }}{{ a.kind === 'loan' ? ', on loan' : a.fee ? ' for ' + money(a.fee) : '' }}. Nothing more can be agreed for him.</p>
+      }
       <!-- what you know of him, which is the first thing to say about a man you have never
            watched: everything under it is read through this (docs/scouting.md) -->
       @if (p.levelRead === '?') {
@@ -76,15 +83,15 @@ import { TeamLink } from './team-link';
       @if (p.retired) {
         <p class="note">He has retired.</p>
       } @else {
-        <!-- the deals are talked over in their own dialog (negotiation-dialog), which keeps the
-             numbers, the answers and the buttons that act on them in one place; the card is what
+        <!-- the deals are talked over in their own popups (offer-dialog, price-talks), which keep
+             the numbers, the answers and the buttons that act on them in one place; the card is what
              he is, not a form -->
         <div class="actions">
           @if (!p.yours) {
-            <button matButton="filled" [disabled]="!!p.unavailable" (click)="talk('sign')">Make an offer</button>
+            <button matButton="filled" [disabled]="!!p.unavailable || !!p.agreed" (click)="talk('sign')">{{ p.agreed ? 'Deal agreed' : 'Make an offer' }}</button>
             <button matButton="tonal" (click)="shortlist(!p.shortlisted)">{{ p.shortlisted ? 'Unshortlist' : 'Shortlist' }}</button>
             @if (p.known < 92) { <button matButton (click)="scout(p.id)">Scout him</button> }
-            @if (p.clubId) { <button matButton (click)="talk('loan-in')">Loan him</button> }
+            @if (p.clubId && !p.agreed) { <button matButton (click)="talk('loan-in')">Loan him</button> }
           } @else {
             @if (p.terms) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
             @if (listedAt(); as asking) {
@@ -127,6 +134,7 @@ import { TeamLink } from './team-link';
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .contract { margin-top: 12px; }
     .out { color: var(--danger); margin: 0 0 12px; }
+    .agreed { margin: 0 0 12px; padding: 9px 12px; border-radius: 12px; background: var(--info-soft); color: #8cc4ff; font-weight: 600; font-size: 13px; }
     .small { font-size: 12px; }
     .section { font: 700 14px var(--heading); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
     .abilities { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
@@ -136,6 +144,7 @@ import { TeamLink } from './team-link';
 })
 export class PlayerCardView {
   protected readonly reason = reason;
+  protected readonly day = day;
   private readonly router = inject(Router);
 
   /** Takes you to the scouting screen with him already picked, which is where you send somebody. */
@@ -234,10 +243,16 @@ export class PlayerCardView {
   protected async talk(kind: TalkKind) {
     const p = this.card();
     if (!p) return;
-    const budget = kind === 'sign' ? await this.api.home().then(h => h.finances?.transferBudget ?? null).catch(() => null) : null;
-    const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(
-      this.dialog, NegotiationDialog, { kind, card: p, yourClub: this.state.info()?.club ?? null, budget });
-    if (await firstValue(ref.afterClosed())) {
+    const club = this.state.info()?.club ?? null;
+    let done: boolean;
+    if (kind === 'renew') done = await renewContract(this.dialog, p, club);
+    else if (kind === 'loan-out') done = await loanOut(this.dialog, p, club);
+    else {
+      const budget = kind === 'sign' ? await this.api.home().then(h => h.finances?.transferBudget ?? null).catch(() => null) : null;
+      done = !!(await firstValue(openCareerDialog<OfferDialog, OfferData, boolean>(this.dialog, OfferDialog,
+        { card: p, kind: kind === 'sign' ? 'sign' : 'loan', budget }, { width: 'min(980px, 94vw)', maxHeight: '92vh', autoFocus: false }).afterClosed()));
+    }
+    if (done) {
       await this.load(p.id);
       await this.state.refresh();
       this.changed.emit();

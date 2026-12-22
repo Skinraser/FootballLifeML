@@ -8,9 +8,10 @@ import { Crest } from '@ui/shared/crest';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money, shortDay } from '../core/format';
-import { CardClub, LoanRequest, Message, MessageCard, OfferView } from '../core/models';
-import { confirm, firstValue, openCareerDialog } from './dialogs';
-import { NegotiationDialog, TalkData } from './negotiation-dialog';
+import { CardClub, LoanRequest, Message, MessageCard, OfferView, SentOffer } from '../core/models';
+import { confirm } from './dialogs';
+import { haggleBid } from './price-talks';
+import { openSentOffer } from './sent-offer';
 import { CARD_STYLES } from './card-styles';
 import { MoreCards, MORE_CARDS, moreChipOf } from './more-cards';
 import { NewsCards, NEWS_CARDS, newsChipOf } from './news-cards';
@@ -372,6 +373,8 @@ const SHAPES: Record<string, [string, string]> = {
         } @else if (a === 'loan') {
           <button matButton="outlined" class="danger" (click)="answerLoan(false)">Keep him</button>
           <button matButton="filled" (click)="answerLoan(true)">Let him go on loan</button>
+        } @else if (a === 'sent') {
+          <button matButton="filled" (click)="replyTo()">Reply</button>
         }
       </div>
     }
@@ -436,7 +439,7 @@ export class MessageCardView {
     const k = this.data()?.card;
     if (!k) return true;
     const d = this.data()!;
-    if (d.card === 'move') return ['rejected', 'countered', 'talksOff', 'declined', 'loanRefused', 'renewWants', 'lost'].includes(d.stage);
+    if (d.card === 'move') return ['rejected', 'countered', 'talksOff', 'declined', 'loanRefused', 'renewWants', 'lost', 'agreed', 'wants', 'lapsed', 'loanWants'].includes(d.stage);
     if (d.card === 'dressing') return d.stage === 'unhappy' || d.stage === 'asked';
     return ['bid', 'loan', 'suitor', 'confidence', 'sponsor', 'season', 'reputation'].includes(k);
   });
@@ -451,7 +454,9 @@ export class MessageCardView {
   /** The bid or the request as it stands now, so the card offers an answer only while one is still wanted. */
   protected readonly liveOffer = signal<OfferView | null>(null);
   private readonly liveRequest = signal<LoanRequest | null>(null);
-  protected readonly actions = computed(() => this.liveOffer() ? 'bid' : this.liveRequest() ? 'loan' : null);
+  /** An answer to an offer of yours that is still waiting on you. */
+  private readonly liveSent = signal<SentOffer | null>(null);
+  protected readonly actions = computed(() => this.liveOffer() ? 'bid' : this.liveRequest() ? 'loan' : this.liveSent() ? 'sent' : null);
 
   constructor() {
     effect(() => {
@@ -464,12 +469,16 @@ export class MessageCardView {
   private async loadLive(d: MessageCard | null) {
     this.liveOffer.set(null);
     this.liveRequest.set(null);
+    this.liveSent.set(null);
     if (d?.card === 'bid') {
       const offers = await this.api.offers().catch(() => []);
       if (this.data() === d) this.liveOffer.set(offers.find(o => o.id === d.offerId) ?? null);
     } else if (d?.card === 'loan') {
       const asking = await this.api.loanAsking().catch(() => null);
       if (this.data() === d) this.liveRequest.set(asking?.requests.find(r => r.id === d.requestId) ?? null);
+    } else if (d?.card === 'move' && d.sentId && this.message().linkId) {
+      const sent = await this.api.sentFor(this.message().linkId!).catch(() => null);
+      if (this.data() === d) this.liveSent.set(sent?.id === d.sentId && sent.status === 'answered' ? sent : null);
     }
   }
 
@@ -496,11 +505,18 @@ export class MessageCardView {
     const o = this.liveOffer();
     if (!o) return;
     await this.notify.guard(async () => {
-      const card = await this.api.player(o.playerId);
-      const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(this.dialog, NegotiationDialog, {
-        kind: 'sell', card, yourClub: this.state.info()?.club ?? null, offer: o,
-      });
-      if (await firstValue(ref.afterClosed())) { this.answered.emit(); await this.state.changed(); }
+      if (await haggleBid(this.dialog, this.api, this.state, o)) { this.answered.emit(); await this.state.changed(); }
+    });
+  }
+
+  /** Their answer, in the popup the offer was made in. */
+  protected async replyTo() {
+    const s = this.liveSent();
+    if (!s) return;
+    await this.notify.guard(async () => {
+      await openSentOffer(this.dialog, this.api, this.state, s.playerId);
+      this.answered.emit();
+      await this.loadLive(this.data());
     });
   }
 

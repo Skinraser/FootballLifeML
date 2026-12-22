@@ -1,9 +1,23 @@
 # Transfer deals, agents and contract terms: plan
 
-Status: **plan only, 2026-12-15.** Nothing here is built. It answers the gaps listed in
+Status: **planned 2026-12-15, decisions taken 2026-12-22.** Of this plan only the first half of §5
+is built (your players answer a renewal by `Renewal.Answer`). It answers the gaps listed in
 [gaffer-comparison.md](gaffer-comparison.md) under *Transfers (yours)* and *Contracts and agents*,
 plus items 9 (your bids are answered at once) and 11 (an insulting bid does not end the talks) of
 *may not work as wanted*.
+
+**What the world-market work has changed since this was written**
+([world-market-plan.md](world-market-plan.md)). Where a section below disagrees, this list is right:
+
+- Bids, loans and answers work on any day. Out of a window the deal waits in `transfer_agreed` and
+  the player moves when the window opens (`Engine/CareerGame.Agreed.cs`).
+- The rolls are gone: the rival's snatch and existence, the bid chances, the appetite in
+  `CeilingFor`. A rival now signs him after you have gone back to his club twice (`RivalWaits`);
+  §6.1 still replaces that count with the rival's own answer day.
+- A release clause is written for a club's key men at three times their value
+  (`Contracts.ReleaseClause`), not by a 35% roll.
+- Loans have a working option to buy (`Engine/CareerGame.LoanOptions.cs`).
+- Line numbers below are those of 2026-12-15.
 
 Read with [negotiation.md](negotiation.md) (the stance, patience, clock and rival),
 [contracts.md](contracts.md) (squad plan, renewals, lists, wishes, suitors),
@@ -93,6 +107,13 @@ Those two are `ALTER TABLE`s: **schema 66**.
 
 ### 0b. Answers take days
 
+**Built 2026-12-22**, from mockups 125–129; how it works now is in [negotiation.md](negotiation.md).
+Where it differs from the design below: offers live in a table of their own, `career_sent`, so no
+schema bump was needed and the talk itself has no `waiting` status; the code is
+`Engine/CareerGame.Replies.cs`. The rival is settled on your answer day, not on a day of its own. On
+the window's last day everybody answers at once, until deadline day (§6) gives it rounds. The insulting
+bid is built with it. Not built yet: the agent's extra days (§3).
+
 This is item 9. Your bid is answered inside the call that makes it, while a club's bid for your
 player waits seven days (`OfferDays`, `Engine/CareerGame.Market.cs:24`). That makes pushing a free
 action. It also makes deadline day and stalling impossible, because there is no time for anything
@@ -131,8 +152,7 @@ come back to you by Thursday."* The answer arrives as a message whose card opens
 the new line. Transfers → Bids gets a lane for **your** waiting offers, above the bids for your
 players.
 
-**Open:** should a renewal with your own player also take a day? The plan says yes, one day: he
-talks it over with his agent. A free agent's answer comes the next day.
+**Decided:** a renewal with your own player takes a day too. A free agent's answer comes the next day.
 
 ---
 
@@ -206,11 +226,11 @@ man already at his ceiling makes a sell-on worth nothing to a seller, and the di
 `Engine/CareerGame.Market.cs:414`). The buyer's ceiling (`TransferRules.Ceiling`) drops by the
 same expected value, counted from its side, so a sell-on costs you fee today. When he is later
 sold anywhere in the world, `Moved` (`Market.cs:38`) looks up open `sell_on` rows for the player
-and pays the payee `share × (fee − fee paid for him)`, or `share × fee` if the user's chosen
-wording is "of the whole fee" (see Open). This is the one place the world's own deals read a
+and pays the payee `share × (fee − fee paid for him)`, nothing when that is not a profit. This is the one place the world's own deals read a
 clause, and it is one indexed look-up per move.
 
-**Open:** *share of the profit* (the usual kind) or *share of the next fee*? The plan says profit.
+**Decided:** a share of the **profit**. You buy him for €10m with a 20% sell-on and later sell him
+for €30m: the profit is €20m, so his old club gets €4m. Sold for €10m or less, it gets nothing.
 
 ### 1.4 Setting a release clause
 
@@ -234,13 +254,11 @@ of yours cannot cost you anything.
 
 **The world's clauses.** The 35% roll is replaced: a clause is written when the player had leverage
 at signing (above the buying club's strength and ambitious), at the 2–4× range read from how far
-above. Whether a country writes a clause into every contract, as Spain does, is a question for
-the user (see Open).
+above.
 
 **UI.** One more line in the contract step: **Release clause: none / €X** on a stepper.
 
-**Open:** a per-country rule ("every contract here has a clause") would live in the structures
-files, like everything else that is per country. Wanted, or leverage only?
+**Decided:** no country writes a clause into every contract. Leverage is the only reason for one.
 
 ### 1.5 Squad role as a term
 
@@ -280,8 +298,7 @@ the bonuses it **expects** to pay.
 **Data.** `CREATE TABLE IF NOT EXISTS career_contract_bonus (player_id PK, appearance INTEGER, goal INTEGER)`,
 for your players only. It is dropped when he leaves.
 
-**Open:** is this worth a step of its own? The plan's view: a nice-to-have, built last. Cut it if the
-terms step feels long.
+**Decided:** built, last in the order.
 
 ---
 
@@ -327,9 +344,7 @@ player's id, as `Personality.Of` is, so it costs nothing to keep. It has two tra
 - **Reach**, how many clubs he talks to, which follows the player's level (a star's agent knows
   every big club).
 
-A handful of made-up **agencies** per confederation, named, represent the better players, so one
-agency's men behave alike. That makes a pattern a player can learn ("Halden Sports men always
-drag it out"). This is a question for the user; see Open.
+He has no name and belongs to no named agency (decided): he is always "his agent".
 
 ### 3.1 The agent's fee
 
@@ -389,11 +404,8 @@ open.
 Agents offer only what exists, so this cannot invent players. On a fresh world there are few free
 agents, and most offers come in late summer when contracts have run out.
 
-**Open:**
-- named agencies, or just "his agent"? The plan says named agencies for players of 75+ (a few dozen
-  names), and "his agent" below that.
-- should agents also offer players **under contract** who want out ("my client would like to talk
-  to you")? It fits `Wishes.AsksToLeave` neatly but is more traffic. The plan leaves it out for now.
+**Decided:** no names. Agents offer free agents only, not players under contract who want out (the
+plan's own proposal; the user did not object).
 
 ---
 
@@ -431,9 +443,7 @@ contract ends. The world's clubs doing the same among themselves belongs to the 
 (pre-contract)** in place of *Make an offer*, opening the negotiation dialog at the wage step. The
 squad page marks your men who have agreed elsewhere.
 
-**Open:** does the six-month rule apply between two clubs of the **same** country? In England a
-domestic pre-contract cannot be signed until a later date. The plan says the same rule everywhere
-for simplicity.
+**Decided:** one six-month rule everywhere, between two clubs of the same country too.
 
 ---
 
@@ -506,8 +516,7 @@ talks with their state ("waiting, answer this afternoon"), bids for your men, an
 deals in your league. X advances to the next round. It replaces today's inbox message
 (`CareerGame.cs:720`) and closes with the window.
 
-**Open:** three rounds, or a single popup with no rounds (everything answered at once)? Three gives
-the drama; one is simpler. The plan recommends three.
+**Decided:** three rounds.
 
 ### 6.3 Deadline-day collapse
 
@@ -640,8 +649,7 @@ fan effect is one line in the fans code (`Engine/CareerGame.Fans.cs`).
 **Engine.** `Move` sends a `MoveCard("unveiled")` with the full terms when the test above holds.
 A shirt number is not on the paper, because editable numbers belong to the match-day area.
 
-**Open:** should the unveiling have its own press question ("what will he bring?"), answered like
-any press question? The plan says yes, through `Topics`, and only for a record.
+**Decided:** yes, through `Topics`, and only for a record signing.
 
 ---
 
@@ -678,11 +686,11 @@ roll in `CeilingFor` (`Market.cs:449-456`) and `Contracts.ReleaseClause` (`Sim/P
 | Change | Kind |
 |---|---|
 | `career_deal_clause` | new table, `CREATE IF NOT EXISTS` |
-| `career_contract_bonus` | new table, `CREATE IF NOT EXISTS` (last, optional) |
+| `career_contract_bonus` | new table, `CREATE IF NOT EXISTS` (last) |
 | `career_bargain.answer_due`, `.terms`; statuses `waiting`, `medical`, `conditional`; kind `agent` | **schema 66**, `ALTER TABLE` |
 | `transfer_offer.terms` | schema 66 |
 | `career_suitor.agreed`, `.years`, `.agent_fee` | schema 66 |
-| Agents | none: derived from seed and player id; agency names a fixed list in code or a JSON file |
+| Agents | none: derived from seed and player id |
 
 Old saves: open talks get `answer_due = touched` (answered on the next day they are looked at),
 old bids `terms = NULL` (fee only), and suitor rows `agreed = 0` (as today).
@@ -730,7 +738,7 @@ the rival and clause changes, which touch the world.
 9. **Deadline day**: rounds, late bids, collapses, the popup (§6.2–6.3). It needs 1, 2 and 7 to have
    anything to show.
 10. **The unveiling** (§9).
-11. **Player bonuses** (§1.6), if still wanted.
+11. **Player bonuses** (§1.6).
 
 ## Screens that need a mockup
 
@@ -750,15 +758,6 @@ theirs:
 8. **Search: the loan / one club / value filters** (rows in the refine screen, no new screen; a
    mockup only if the refine screen's seven rows overflow).
 
-## Open questions for the user
+## Questions for the user
 
-1. Should a renewal with your own player also take a day to answer (§0b)?
-2. Release clauses: leverage only, or also a per-country rule written in the structures files, such
-   as "every contract in Spain has one" (§1.4)?
-3. A sell-on: share of the **profit** or of the **whole next fee** (§1.3)?
-4. Agents: named agencies for good players, or always just "his agent" (§3)?
-5. Should agents also offer players under contract who want out (§3.4)?
-6. Pre-contracts: one six-month rule everywhere, or a country's own rule for moves at home (§4)?
-7. Deadline day: three rounds, or one popup with everything answered at once (§6.2)?
-8. Player bonuses (§1.6): build, or cut?
-9. The unveiling's press question for a record signing (§9): yes or no?
+All were answered on 2026-12-22 and are marked **Decided** in their sections.

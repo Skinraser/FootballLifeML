@@ -200,6 +200,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         _conn.Execute("DELETE FROM club_facility");
         ForgetFacilities();
         WarmFacilities();
+        // and every club's way in the market, from its real squad (CareerGame.ClubWays)
+        FillClubWays(start);
         return Info();
     }
 
@@ -736,6 +738,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 continue;
             }
             var window = SeasonCalendar.Window(d);
+            // the deals agreed out of a window move the day one opens, before anybody trades (CareerGame.Agreed)
+            CompleteAgreed(d);
             // a window's news comes on its first day and on deadline day, its last, as in real life:
             // the window shuts that evening, so the day itself is still yours to do deals
             if (window != null && window != SeasonCalendar.Window(d.AddDays(-1)))
@@ -744,6 +748,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                     importance: Importance.Stop);
                 // and the money a board promised you when you took the job is found, or not (CareerGame.JobPromises)
                 KeepJobPromises(d);
+                // and every club's budget as it stands, to judge its window by (CareerGame.Collapses)
+                KeepWindowBudgets();
             }
             if (window != null && window != SeasonCalendar.Window(d.AddDays(1)))
                 Send(d, "news", $"Deadline day: the {InSentence(window)} closes tonight",
@@ -798,14 +804,18 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                     // (CareerGame.Listing)
                     ListingWeek(d);
                     Market(d);
-                    // and the rest of the world does its week's business too (CareerGame.WorldMarket)
-                    WorldMarket(d);
                 }
                 // the paper: the week's rumours and storylines, the game of the week, and the
                 // edition made of all of it (docs/news-and-stories.md)
                 if (!_beforeYouArrived) PaperWeek(d);
             }
+            // the rest of the world does its business on its own days: each country two weekdays and
+            // deadline day, and from 1 May and 1 December deals agreed for the window to come
+            // (CareerGame.WindowPlan)
+            if (MarketOpen(d)) WorldMarket(d);
             if (d.DayOfWeek == DayOfWeek.Thursday && !_beforeYouArrived) MidweekEdition(d);
+            // a loan of yours with an option to buy, a month from its end: the question is put (CareerGame.LoanOptions)
+            OptionsDue(d);
             if (d.Day == 1)
             {
                 // a month without the club's own young players on the pitch, where the board said not to
@@ -874,6 +884,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // a campaign of your country's that has just finished — a qualifying group, a finals
             // tournament — is written up the day it is over (CareerGame.NationReputation.cs)
             SettleNationalCampaigns(d);
+            // and what the other side says to an offer of yours, on the day it said it would (CareerGame.Replies)
+            AnswersComing(d);
 
             // What today raised is what decides whether the calendar goes on. There is no list of
             // special days here any more: a message says for itself whether it is worth stopping

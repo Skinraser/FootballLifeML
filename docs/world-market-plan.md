@@ -1,6 +1,42 @@
 # The world's transfer market: a plan for what is missing
 
-Status: 2026-12-15, a plan only — nothing here is built. It answers the gaps found in
+Status: 2026-12-17, being built. Done in the engine, with tests: 0 (market report,
+`Tests/MarketReportRunTests.cs`), 1 (option to buy, `CareerGame.LoanOptions.cs`), 2 with 9 and 10
+(each club's window plan, no rolls, two trading weekdays per country, `CareerGame.WindowPlan.cs`),
+3 (`CareerGame.WorldLoans.cs`, `Sim/LoanTerms.cs`; measured below, home share of purchases to
+watch), 4, 5 (`ToCover`, `Listing.Shortfall`), 6 (`career_world_collapse`, `Overspending`,
+`CareerGame.Collapses.cs`), 7 (`loan_past`), 8 (`PlayerMoves`, `ClubMarket`, endpoints), 12 in part
+(`Sim/Stature.cs`: talent held and the key-man premium by size) and 13 (`CareerGame.Agreed.cs`).
+Item 11 (wing-backs) is dropped (2026-12-18). The screens for 1, 6, 8 and 13 are built from artboards 100–110 on the
+"Squad and Tactics on a pad" canvas: the Option step in the loan popup and the option popup on
+Transfers → Loans (`shared/offer-dialog.ts`, `shared/loan-dialogs.ts`); agreed deals in the offer
+answer, on his page and card, and on Loans and Bids (`/transfers/agreed`, `PlayerCard.Agreed`); the
+Transfer Centre's "Fell through" filter and popup, and the club popup's Overspending flag and window
+picker with "All time" (`shared/transfer-detail.ts`); a man's moves in a History popup on both
+profiles (`shared/player-history-dialog.ts`). His clubs from before the career, and its Seasons and
+Injuries pages, wait for the player-past work.
+
+Item 3 measured 2026-12-18 on the real world file, 12 countries, July 2026 to July 2027 (38 min,
+was 29): summer 2026 loans 11 → 1,596 to 702 clubs (most 16, mostly B teams), 18% abroad (January
+42%, summer 2027 22%), 96% under 24 with 61 older men lent off the bill (fee and option), 68% of
+the summer's loanees started half their borrower's matches. Home share of bought signings, loans
+apart: 72% summer 2026, 73% January, 61% summer 2027 — the first season a little over 70%.
+
+Home share fixed 2026-12-21. The lists of men for sale were drawn up only on a window's first
+Monday, and a club looking abroad buys off them: on 1–3 July (and from 1 May and 1 December) nobody
+anywhere was listed, so every club that looked abroad bought at home, and the day's loans then
+filled the gaps it would have bought abroad for. The lists are now drawn up on the first day anybody
+trades for a window (`WorldMarket`). Re-measured, July 2026 to July 2027 (40 min): bought from home
+67% summer 2026, 65% January, 62% summer 2027; summer loans 1,436, 14% abroad (January 32%, summer
+2027 21%) — the career's first summer is under the 20–35% for loans abroad.
+
+Measured on the real world file, 12 countries, July 2026 to January 2027 (item 0's report, before →
+after): summer signings 2,452 → 2,840 (2.0 a club), from home 58% → 63%; January 1,210 → 1,904,
+from home 69% → 69%; deals spread over the weekdays instead of all on Mondays. Still wrong: the
+world's clubs made 11 loans in a summer (item 3 is not done), and the stretch took 29 minutes to
+play against 12.
+
+It answers the gaps found in
 [gaffer-comparison.md](gaffer-comparison.md): items 1–4 and 12 under *may not work as wanted*, and
 the *World market* list. Paths are relative to the solution folder; `Engine` =
 `FootballLifeModing.Engine`, `UI` = `FootballLifeModing.Ui/career/app`.
@@ -52,7 +88,6 @@ first, small piece.**
 - **Signing protection** (item 4): a man who moved cannot move again in the same window; in the next
   window he can, as in real life — today's rule for the world, now also for loans and your own deals.
 - **Fire sales** (item 5): how far under his worth a club sells depends on how deep its debt is.
-- **Wing-backs** (item 11): judged by everything — position ratings, playing style and abilities.
 - **Big and small clubs** (item 12): no fixed reference figures; behaviour follows each club's budget.
 - **Option to buy** (item 1): as in real life — the option fee is negotiated with the loan, and the
   player agrees his terms when it is taken up; if he refuses, he goes back. An obligation has its
@@ -77,7 +112,7 @@ first, small piece.**
 - 8 — every move of a player on his profile, and a club's all-time moves in the Transfer Centre.
 - 9 — a starter who left and was not replaced is a reason to buy.
 - 10 — an old side as a whole is a reason to buy younger.
-- 11 — wing-backs a line of their own in three-back shapes.
+- 11 — dropped: wing-backs as a line of their own.
 - 12 — big and small clubs behave differently on purpose, from a hidden stature.
 
 **Still waiting on the user:** nothing at the moment.
@@ -617,39 +652,10 @@ start, as `ForeignTarget` was.
 
 ---
 
-## 11. Wing-backs as a line of their own
+## 11. Wing-backs as a line of their own — dropped
 
-**Cause.** FL26 has no wing-back position. The shapes use **LMF/RMF** as wing-backs in 3-5-2 and
-**LB/RB** in 5-3-2 (`Engine/Sim/Formations.cs:42-45`). `LineCover.Of` (`Engine/Sim/LineCover.cs`)
-puts LMF/RMF in *Wide* with the wingers (LWF/RWF), so a 3-5-2 with two wingers counts its wing-back
-slots as covered and plays wingers there; a 5-3-2 counts any full-back, defensive or not.
-
-**Design.** In a shape with three centre-backs, the two wide slots are a **WingBack** line. A man
-counts for it if his registered position is LB, RB, LMF or RMF *and* he can play both halves of
-the job, judged by everything (decided 2026-12-17): the source's position ratings (`pos_lb`,
-`pos_rb`, `pos_lmf`, `pos_rmf`, 0–2, `Domain/Schema/Schemas.cs:132`), his playing style (an
-attacking full-back fits, a defensive one less, a wide midfielder who never defends less still),
-and his abilities — stamina and speed to cover the flank, defending to stop a winger, crossing and
-dribbling to attack. They make one **wing-back score**; a man counts for the line when it is close
-to what his level says he should give. Four-back shapes keep FullBack and Wide as now.
-
-**Change.** `LineCover`: `Of(position, shape, fit)` overload and a `WingBack` line; `Wanted(shape)`
-returns it for 3-CB shapes; `PositionsOf(WingBack)` = LB, RB, LMF, RMF filtered by the fit. The
-market's pool carries no abilities (`Known` builds players with none), so the score is worked out
-once — at the career's start and whenever a man's abilities change (`CareerGame.WorldGrowth`) — and
-kept in one column (`player_growth.wingback` or a small table), which the market's squad queries
-read with the rest (`TradeIn`, `_abroad`, `Bidders`). `SquadPlan` and `ListedPlace` use the same line.
-Selection (`Engine/Sim/Squads.cs`) is out of this plan's scope; note it for the match-day planner.
-
-**Measure.** In clubs playing 3-5-2/5-3-2: share of wing-back slots filled by men who qualify, at
-start and after three seasons; signings for the WingBack line.
-
-**Cost.** The score for every player once at the career's start (a pass over the abilities, seconds)
-and again only for men whose abilities change; one more column in the market's queries.
-
-**Open.** The score's weights: fit to the real world file's best-known wing-backs.
-
----
+Dropped 2026-12-18: not worth doing. The wide slots of a three-back shape stay counted as they are
+(LMF/RMF with the wide men, LB/RB with the full-backs).
 
 ## 12. Big and small clubs behave differently on purpose
 
@@ -787,7 +793,7 @@ trading days out of the window — the same per-day cost as item 2's days.
 8. **Forced sales (item 5)** — with the plan-club-money session.
 9. **Collapse log and overspend flag (item 6)** — UI after a mockup.
 10. **Transfer history (item 8)** — UI after a mockup; with the plan-player-past session.
-11. **Wing-backs (item 11)**.
+11. ~~Wing-backs (item 11)~~ — dropped.
 12. **Big and small clubs (item 12)** — last, because it tunes constants items 2, 3 and 5 introduce;
     final measurement of everything, home share included.
 
@@ -804,7 +810,7 @@ All taken (2026-12-16/17):
   signings; pace by the days left; January quieter by its size; weekday trading.
 - Item 4: as in real life — no second move in the same window, free to move in the next.
 - Item 5: how far under his worth a club sells depends on how deep its debt is.
-- Item 11: wing-backs judged by everything — ratings, style, abilities.
+- Item 11: dropped (2026-12-18).
 - Item 12: no reference figures; behaviour follows the budget.
 - Item 13: talks and agreement all year, the move only in a window; free agents join any day;
   the AI agrees deals before a window too; emergency goalkeeper loans left out for now.

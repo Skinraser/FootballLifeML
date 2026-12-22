@@ -1,11 +1,12 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
-import { status } from '../../core/format';
+import { day, status } from '../../core/format';
 import { Finances, PlayerCard, TransferFit } from '../../core/models';
 import { PlayerCardView } from '../../shared/player-card';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
 import { OfferData, OfferDialog } from '../../shared/offer-dialog';
+import { PlayerActions } from '../../shared/player-actions';
 import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
 
 /**
@@ -29,23 +30,35 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
             <span class="rating huge" [class]="p.levelRead === '?' ? 'rating huge unseen' : rating(p.reckon || p.level)">{{ p.levelRead === '?' ? '?' : p.reckon || p.level }}</span>
             <div class="who">
               <h2>{{ p.name }}</h2>
-              <p>{{ p.position }} · {{ p.age }} · {{ p.nation ?? 'No nationality' }} · {{ p.club ?? 'Free agent' }}{{ p.contract ? ' · contract to ' + p.contract.ends : '' }}</p>
+              <p>{{ p.position }} · {{ p.age }} · {{ p.nation ?? 'No nationality' }} · {{ p.club ?? 'Free agent' }}{{ p.agreed ? ' · ' + joins(p) : p.contract ? ' · contract to ' + p.contract.ends : '' }}</p>
               @if (p.unavailable) { <p class="out">{{ p.unavailable }}</p> }
             </div>
             <div class="read"><span class="k">Level, as your scouts read it</span><b>{{ p.levelRead === '?' ? 'Not scouted' : p.levelRead || p.reckon }}</b></div>
           </div>
 
           <div class="acts">
-            <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')"><kbd>X</kbd>Make an offer</button>
+            @if (p.agreed) {
+              <button type="button" class="big-btn primary" data-first disabled><kbd>X</kbd>Deal agreed</button>
+            } @else {
+              <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')"><kbd>X</kbd>Make an offer</button>
+            }
             <button type="button" class="big-btn" (click)="secondary()"><kbd>Y</kbd>{{ p.shortlisted ? '★ On your shortlist' : 'Shortlist' }}</button>
-            @if (p.clubId) { <button type="button" class="big-btn" data-loan (click)="offer('loan')">Loan him</button> }
+            @if (p.clubId && !p.agreed) { <button type="button" class="big-btn" data-loan (click)="offer('loan')">Loan him</button> }
             @if (p.known < 92) { <button type="button" class="big-btn" (click)="scout()">Send a scout</button> }
+            <button type="button" class="big-btn" (click)="history(p)">History</button>
             <span class="sp"></span>
             @if (neighbours(); as n) {
               <button type="button" class="big-btn" [disabled]="n.prev === null" (click)="step(n.prev)">‹ Previous</button>
               <button type="button" class="big-btn" [disabled]="n.next === null" (click)="step(n.next)">Next ›</button>
             }
           </div>
+
+          @if (p.agreed; as a) {
+            <div class="verdict info agreed"><span class="pill info">agreed</span>
+              <span>{{ a.in ? 'Joins you' : 'Joins ' + a.toClub }} on <b>{{ day(a.movesOn) }}</b>, when the window opens. Agreed {{ day(a.agreedOn) }}:
+                {{ a.kind === 'loan' ? 'on loan, ' + (a.wageShare ?? 0) + '% of his wages' : money(a.fee) + (a.in ? ', held from your budget' : '') }}{{ a.kind === 'transfer' && a.wage ? '; ' + money(a.wage) + ' a week for ' + a.years + ' season' + (a.years === 1 ? '' : 's') : '' }}.
+                Until then he plays for {{ a.fromClub }}.</span></div>
+          }
 
           <div class="tabs" role="tablist">
             <span class="pad">LT</span>
@@ -75,6 +88,21 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
                   } @else { <p class="muted">Reading him…</p> }
                 </div>
                 <div class="card">
+                  @if (p.agreed; as a) {
+                  <h3>What was agreed</h3>
+                  <div class="lines">
+                    @if (a.kind === 'transfer') {
+                      <div><span>Fee to {{ a.fromClub }}</span><b class="gold">{{ money(a.fee) }}</b></div>
+                      <div><span>His wage</span><b>{{ money(a.wage) }} /wk</b></div>
+                      <div><span>Seasons</span><b>{{ a.years }}</b></div>
+                    } @else {
+                      <div><span>On loan, you pay</span><b class="gold">{{ a.wageShare ?? 0 }}% of his wages</b></div>
+                      @if (a.optionFee !== null) { <div><span>{{ a.obligation ? 'Must buy for' : 'Option to buy' }}</span><b>{{ money(a.optionFee) }}</b></div> }
+                    }
+                    <div><span>Moves</span><b>{{ day(a.movesOn) }}</b></div>
+                    @if (a.in && a.fee) { <div><span>Held from your budget</span><b>{{ money(a.fee) }}</b></div> }
+                  </div>
+                  } @else {
                   <h3>What it would take</h3>
                   <div class="lines">
                     <div><span>{{ p.clubId ? 'Fee his club would want' : 'Fee' }}</span><b class="gold">{{ p.clubId ? money(fit()?.fee ?? p.asking ?? p.value) : 'None, a free agent' }}</b></div>
@@ -87,6 +115,7 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
                       @if (f.personality) { <div><span>Staff say he is</span><b class="soft">{{ f.personality }}</b></div> }
                     }
                   </div>
+                  }
                 </div>
               </div>
             }
@@ -172,6 +201,10 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
   `,
   styles: [TX_STYLES, `
     .own { flex: 1; overflow: auto; }
+    .verdict.agreed { display: flex; align-items: center; gap: 12px; background: var(--info-soft); color: #8cc4ff; }
+    .verdict.agreed b { color: var(--text); }
+    .pill { padding: 3px 10px; border-radius: 999px; font: 700 11px var(--body-font); letter-spacing: .06em; text-transform: uppercase; }
+    .pill.info { background: var(--info-soft); color: var(--info); }
     .top { display: flex; align-items: center; gap: 18px; }
     .rating.huge { min-width: 72px; height: 72px; font-size: 36px; border-radius: 16px; }
     .who h2 { margin: 0; font: 800 38px/1 var(--heading); }
@@ -213,6 +246,12 @@ export class TransfersPlayerPage extends TransferStep {
   protected override readonly hasSecondary = true;
   protected readonly joinWord = joinWord;
   protected readonly status = status;
+  protected readonly day = day;
+  /** "joins Brentford on 1 January": a deal agreed out of a window, waiting for the next one. */
+  protected joins(p: PlayerCard) {
+    const a = p.agreed!;
+    return `joins ${a.in ? 'you' : a.toClub} on ${day(a.movesOn)}`;
+  }
   protected readonly rating = (v: number) => 'rating ' + ratingClass(v);
   protected readonly card = signal<PlayerCard | null>(null);
   protected readonly fit = signal<TransferFit | null>(null);
@@ -264,6 +303,10 @@ export class TransfersPlayerPage extends TransferStep {
     this.focus(kind === 'loan' ? '[data-loan]' : '[data-first]');
   }
 
+  private readonly doing = inject(PlayerActions);
+
+  protected history(p: PlayerCard) { void this.doing.history(p); }
+
   protected scout() {
     const p = this.card();
     if (p) void this.router.navigate(['/scouting'], { queryParams: { player: p.id } });
@@ -276,7 +319,7 @@ export class TransfersPlayerPage extends TransferStep {
     void this.router.navigate(['/transfers/player', id], { replaceUrl: true }).then(() => this.reload());
   }
 
-  protected override primary() { this.offer('sign'); }
+  protected override primary() { if (!this.card()?.agreed) this.offer('sign'); }
 
   protected override secondary() {
     const p = this.card();

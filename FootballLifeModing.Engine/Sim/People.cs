@@ -60,13 +60,21 @@ public static class Contracts
     /// <summary>The longest contract he'll sign: older players only want short ones.</summary>
     public static int MaxYears(int age) => age >= 33 ? 1 : age >= 30 ? 3 : 5;
 
-    /// <summary>How long a contract given to him at a club runs, in seasons.</summary>
-    public static int Years(int age, Random rng) => Math.Min(MaxYears(age), age switch
+    /// <summary>
+    /// How long a contract given to him at a club runs, in seasons: a young man the club means to
+    /// play is tied down longest, a man in his prime for as long as he is in its plans, and a man
+    /// past thirty for a season or two. It used to be drawn at random within those bounds.
+    /// </summary>
+    public static int Years(int age, string status)
     {
-        <= 23 => rng.Next(2, 6),
-        <= 29 => rng.Next(1, 5),
-        _ => rng.Next(1, 3),
-    });
+        var plays = status is SquadStatus.Key or SquadStatus.Regular;
+        return Math.Min(MaxYears(age), age switch
+        {
+            <= 23 => plays ? 5 : 4,
+            <= 29 => plays ? 4 : 3,
+            _ => status == SquadStatus.Key ? 2 : 1,
+        });
+    }
 
     /// <summary>
     /// The wage he asks: what he is worth, not the place a club has for him. It is his rating and
@@ -172,9 +180,15 @@ public static class Contracts
     /// </summary>
     public static double Unsigned(int months) => Math.Max(0.45, 1 - Math.Max(0, months) / 12.0);
 
-    /// <summary>Some contracts have a release clause: a fee his club can't refuse.</summary>
-    public static long? ReleaseClause(long value, Random rng) =>
-        rng.NextDouble() < 0.35 ? Economy.Round(value * (2 + rng.NextDouble() * 2)) : null;
+    /// <summary>
+    /// A release clause, a fee his club can't refuse: what one of a club's key men asks for, so the
+    /// club that wants him most can have him at a price set high enough to keep everybody else off.
+    /// It used to be a one-in-three chance on any contract, at a random two to four times his value.
+    /// </summary>
+    public const double ClauseTimes = 3.0;
+
+    public static long? ReleaseClause(long value, string status) =>
+        status == SquadStatus.Key ? Economy.Round(value * ClauseTimes) : null;
 
     /// <summary>The share of his remaining wages a club pays to end his contract early.</summary>
     public const double PayOff = 0.5;

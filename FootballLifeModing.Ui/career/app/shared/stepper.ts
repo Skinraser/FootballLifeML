@@ -51,6 +51,8 @@ export class Stepper {
   readonly format = input<(v: number) => string>(v => String(v));
   /** Up and down take bigger steps: for a stepper on its own. */
   readonly big = input(false);
+  /** Whether up and down take the bigger steps; by default a big stepper does. False leaves them to move between controls. */
+  readonly jumps = input<boolean | null>(null);
 
   protected readonly shown = computed(() => {
     const v = this.value();
@@ -59,7 +61,7 @@ export class Stepper {
 
   protected key(e: KeyboardEvent) {
     const dir = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
-    const big = this.big() && (e.key === 'ArrowUp' || e.key === 'ArrowDown') ? (e.key === 'ArrowUp' ? 1 : -1) : 0;
+    const big = (this.jumps() ?? this.big()) && (e.key === 'ArrowUp' || e.key === 'ArrowDown') ? (e.key === 'ArrowUp' ? 1 : -1) : 0;
     if (!dir && !big) return;
     e.preventDefault();
     e.stopPropagation();

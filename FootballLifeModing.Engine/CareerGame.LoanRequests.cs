@@ -16,11 +16,6 @@ namespace FootballLifeModing.Engine;
 // say a player is available, which is what turns one request a season into a steady trickle.
 public sealed partial class CareerGame
 {
-    /// <summary>The chance, each Monday of a window, that somebody asks for a player of yours.</summary>
-    const double LoanAskChance = 0.18;
-
-    /// <summary>And the chance when you have said he can go, which is the point of saying so.</summary>
-    const double LoanAskWhenOffered = 0.5;
 
     /// <summary>How long a club waits for your answer.</summary>
     const int LoanAskDays = 7;
@@ -55,9 +50,7 @@ public sealed partial class CareerGame
         if (LoanOf(playerId) != null) throw new InvalidOperationException($"{p.Name} is already out on loan");
         _conn.Execute("INSERT OR IGNORE INTO career_loanable (player_id, listed) VALUES (@playerId, @day)",
             new { playerId, day = Iso(c.Date) });
-        return p.Age > LoanAge
-            ? $"{p.Name} is available for loan, though at {p.Age} he is past the age clubs take men on loan at."
-            : $"{p.Name} is available for loan. Clubs short in his position will come and ask.";
+        return $"{p.Name} is available for loan. Clubs short in his position will come and ask.";
     }
 
     /// <summary>Takes him back off the loan list.</summary>
@@ -237,10 +230,11 @@ public sealed partial class CareerGame
     // ---- who asks ----
 
     /// <summary>
-    /// A Monday in a window: somebody asks for one of your young players. It is far likelier for
-    /// a player you have said can go — that is what saying so is for — and it only ever happens
-    /// for a man who is not in your side, because a club asking for your best player would be
-    /// asking for a transfer, not a loan.
+    /// A Monday in a window: a club short in his position asks for a young player of yours who is
+    /// not getting a game, or one you have said can go — that is what saying so is for. It only
+    /// ever happens for a man who is not in your side, because a club asking for your best player
+    /// would be asking for a transfer, not a loan. Each man is asked about once a window. It used
+    /// to be a roll, one Monday in five (one in two for a man you offered), for one of them.
     /// </summary>
     internal void LoanRequests(DateOnly d)
     {
@@ -250,22 +244,28 @@ public sealed partial class CareerGame
         var squad = Squad(mine, d);
         if (squad.Count <= LendFloor) return;
         var strength = squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
-        var asked = _conn.Rows<long>("SELECT player_id FROM career_loan_request WHERE status = 'open'").ToHashSet();
+        var asked = _conn.Rows<long>("SELECT player_id FROM career_loan_request WHERE status = 'open' OR date >= @since",
+            new { since = SettlingSince(d) }).ToHashSet();
+        var starts = Starts(d);
         var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
         var offered = _conn.Rows<long>("SELECT player_id FROM career_loanable").ToHashSet();
 
-        // a young man who is not in your side: the ones a loan is actually for
+        // a man who is not in your side: there is no age past which nobody would take him
+        // (docs/world-market-plan.md, item 3), as the world's clubs lend their older men too
         var spare = squad
-            .Where(p => p.Age <= LoanAge && p.Level <= strength - SurplusBelow)
+            .Where(p => p.Level <= strength - SurplusBelow)
             .Where(p => !asked.Contains(p.Id) && !lent.Contains(p.Id))
             .ToList();
-        if (spare.Count == 0) return;
-        // one you have offered will be asked about far more often than one you have not
-        var wanted = spare.Where(p => offered.Contains(p.Id)).ToList();
-        var chance = wanted.Count > 0 ? LoanAskWhenOffered : LoanAskChance;
-        if (rng.NextDouble() >= chance) return;
-        var pick = (wanted.Count > 0 ? wanted : spare)[rng.Next(wanted.Count > 0 ? wanted.Count : spare.Count)];
+        // one you have offered, or a young one who is not getting a game: a club that needs a man in
+        // his position hears about him
+        foreach (var pick in spare.Where(p => offered.Contains(p.Id)
+                                              || p.Age <= LoanTerms.DevelopmentAge && starts.GetValueOrDefault(p.Id) < NotPlaying))
+            AskFor(pick, d, rng);
+    }
 
+    /// <summary>The club short in his position that would pay the most of his wages asks for him, if there is one.</summary>
+    void AskFor(SquadPlayer pick, DateOnly d, Random rng)
+    {
         var wage = ContractOf(pick.Id)?.Wage ?? Economy.Wage(Economy.Value(pick.Level, pick.Age));
         // the club offers the most of his wages it can carry, which is the best answer you could
         // have got by going and asking yourself
@@ -273,7 +273,7 @@ public sealed partial class CareerGame
         {
             var takers = WhoWouldTake(pick.Id, pick.Level, pick.Age, pick.Position, wage, share, d);
             if (takers.Count == 0) continue;
-            var club = takers[rng.Next(takers.Count)];
+            var club = takers[0];
             _conn.Execute("""
                 INSERT INTO career_loan_request (date, player_id, club_id, wage_share, status, expires)
                 VALUES (@date, @player, @club, @share, 'open', @expires)

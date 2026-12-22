@@ -962,6 +962,13 @@ public sealed class WorldDb : IDisposable
                          // where a club was expected to finish (docs/manager-standing.md)
                          ("career_league_final", "expected", "INTEGER"),
                          ("career_job", "contract_ends", "TEXT"),
+                         // a loan's option to buy, taken or not, and the wage agreed with it (docs/loans.md)
+                         ("loan", "option_taken", "INTEGER"), ("loan", "option_wage", "INTEGER"),
+                         // a loan's fee, paid by the borrower on the day (docs/world-market-plan.md, item 3)
+                         ("loan", "fee", "INTEGER"), ("loan_past", "fee", "INTEGER"),
+                         // the transfer budget a club had the day the window opened, which is what
+                         // its spending is judged against (docs/world-market-plan.md, item 6)
+                         ("career_club", "window_budget", "INTEGER"),
                      })
                 if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = @table", new { table }, tx) > 0
                     && _conn.ExecuteScalar<long>($"SELECT count(*) FROM pragma_table_info('{table}') WHERE name = @column", new { column }, tx) == 0)

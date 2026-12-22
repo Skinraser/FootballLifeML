@@ -1,11 +1,12 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { day, money } from '../core/format';
-import { LoanRequest, SquadRow } from '../core/models';
+import { LoanRequest, OptionQuote, PlayerCard, SquadRow } from '../core/models';
 import { PadDialog } from './pad-dialog';
 import { padFocus } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
+import { Stepper } from './stepper';
 
 // The loans' small decisions as popups over the Loans screen (docs/mockups, Transfers on a pad).
 
@@ -126,4 +127,73 @@ export class LetGoDialog extends PadDialog {
 
   protected padHints() { return '▲ ▼ Choose · A Take it · B Cancel'; }
   protected main() {}
+}
+
+export type OptionAnswer = 'take' | 'let-go' | undefined;
+
+export interface OptionData { quote: OptionQuote; card: PlayerCard }
+
+/**
+ * The option on a man you have on loan (docs/loans.md, "An option to buy"): the fee agreed with the
+ * loan against what he is worth now, what he asks to stay, and one ◀ ▶ answer — take it up or let
+ * it go. B leaves it for later; left unanswered, he goes back.
+ */
+@Component({
+  selector: 'fl-option-dialog',
+  imports: [MatDialogModule, Stepper],
+  template: `
+    <div class="pop">
+      <div><span class="k">Option to buy · answer by {{ day(q.decideBy) }}</span><h2>{{ q.player }}</h2>
+        <p class="sub">{{ c.position }} · {{ c.age }} · level {{ c.reckon || c.level }} · on loan from {{ q.owner }} to {{ day(q.until) }}</p></div>
+      <div class="feebig"><b>{{ money(q.fee) }}</b><span>the option agreed with {{ q.owner }}</span></div>
+      <div class="facts four">
+        <div><small>His season</small><b>{{ c.apps }} games</b><span class="per">{{ c.goals }} goals · {{ c.assists }} assists{{ c.rating ? ' · ' + c.rating.toFixed(2) : '' }}</span></div>
+        <div><small>Worth now</small><b>{{ money(q.value) }}</b></div>
+        <div><small>{{ under() >= 0 ? 'Under his worth' : 'Over his worth' }}</small><b [class.good]="under() >= 0" [class.bad]="under() < 0">{{ under() >= 0 ? '−' : '+' }}{{ money(abs(under())) }}</b>
+          <span class="per">{{ under() >= 0 ? 'a bargain' : 'dear' }}</span></div>
+        <div><small>Budget after</small><b [class.bad]="q.budget < q.fee">{{ money(q.budget - q.fee) }}</b><span class="per">of {{ money(q.budget) }}</span></div>
+      </div>
+      <p class="terms">He asks <b>{{ money(q.wageAsk) }} a week</b> to stay, {{ q.wageRoom >= q.wageAsk ? 'which leaves you ' + money(q.wageRoom - q.wageAsk) + ' of wage room' : 'more than the ' + money(q.wageRoom) + ' of wage room you have' }}.
+        Take it up and he answers there and then: yes, and he joins when the loan ends; no, and he goes back to {{ q.owner }}.</p>
+      <fl-stepper [nullable]="false" label="Your answer" [values]="[1, 2]" [format]="word" [(value)]="choice" (keydown.enter)="answer($event)" />
+      <div class="buttons"><span class="muted">◀ ▶ Take it up · Let it go</span>
+        <button class="btn" type="button" (click)="ref.close()"><kbd>B</kbd>Decide later</button>
+        <button class="btn primary" type="button" (click)="ref.close(choice() === 1 ? 'take' : 'let-go')"><kbd>A</kbd>Answer</button></div>
+    </div>
+  `,
+  styles: POPUP_STYLES + CHOICE_STYLES + `
+    .feebig { display: flex; align-items: baseline; gap: 14px; }
+    .feebig b { font: 800 72px/1 var(--heading); color: var(--accent); }
+    .feebig span { color: var(--faint); font-size: 13px; }
+    .facts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .per { font: 500 12px var(--body-font); color: var(--faint); }
+    .terms { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+    .terms b { color: var(--text); }
+  `,
+})
+export class OptionDialog extends PadDialog {
+  protected readonly d = inject<OptionData>(MAT_DIALOG_DATA);
+  protected readonly ref = inject(MatDialogRef<OptionDialog, OptionAnswer>);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly q = this.d.quote;
+  protected readonly c = this.d.card;
+  protected readonly money = money;
+  protected readonly day = day;
+  protected readonly abs = Math.abs;
+  protected readonly choice = signal<number | null>(1);
+  protected readonly under = computed(() => this.q.value - this.q.fee);
+  protected readonly word = (v: number) => v === 1 ? 'Take up the option' : 'Let it go';
+
+  constructor() {
+    super();
+    padFocus('.stepper', { root: this.host.nativeElement, take: true });
+  }
+
+  protected answer(e: Event) {
+    e.preventDefault();
+    this.ref.close(this.choice() === 1 ? 'take' : 'let-go');
+  }
+
+  protected padHints() { return '◀ ▶ Choose · A Answer · B Decide later'; }
+  protected main() { this.ref.close(this.choice() === 1 ? 'take' : 'let-go'); }
 }

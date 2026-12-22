@@ -326,7 +326,8 @@ export class SquadPlayerPage extends CareerPage {
     const p = this.card();
     if (!p || this.nation()) return [];
     const loan = this.row()?.loan;
-    if (loan?.startsWith('On loan from')) return [{ key: 'back', label: 'Back to the squad', sub: `${loan}: he isn't yours to sell or release.` }];
+    if (loan?.startsWith('On loan from')) return [{ key: 'back', label: 'Back to the squad', sub: `${loan}: he isn't yours to sell or release.` },
+      { key: 'history', label: 'His history', sub: 'Every move he has made' }];
     return this.doing.acts(p, this.row(), this.listedAt());
   });
 

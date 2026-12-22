@@ -3,13 +3,15 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money, status } from '../core/format';
-import { Negotiation, PlayerCard } from '../core/models';
+import { Router } from '@angular/router';
+import { Negotiation, PlayerCard, SentOffer } from '../core/models';
+import { answerDay } from './sent-day';
 import { PadDialog } from './pad-dialog';
 import { padFocus } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
 import { Stepper, stepFor } from './stepper';
 
-type Step = 'fee' | 'wage' | 'years' | 'share' | 'send' | 'done';
+type Step = 'fee' | 'wage' | 'years' | 'share' | 'option' | 'send' | 'sent' | 'done';
 
 /** One thing the other side said. */
 interface Reply { who: string; text: string; tone: 'them' | 'him' | 'good' | 'bad' }
@@ -19,14 +21,18 @@ export interface OfferData {
   kind: 'sign' | 'loan';
   /** The transfer budget as it stands. */
   budget: number | null;
+  /** The offer already out for him or answered, when the caller has it; left out, the popup looks. */
+  sent?: SentOffer | null;
 }
 
 /**
  * An offer, one number at a time, as a popup over his profile (docs/mockups, Transfers on a pad):
  * the fee, then his wage, then the seasons, then a last look before it goes. Each step is one big
  * figure moved with ◀ ▶ (▲ ▼ for bigger jumps) over a bar that says where it sits against what
- * they want. Their answer comes back in the popup and sends you to the step it is about. A loan is
- * one step: how much of his wages you pay. A and X go a step on, B a step back and out at the first.
+ * they want. Sent, it is with them until the day it says, and can be taken back with Y; their answer
+ * comes to the inbox, and opened again the popup is at the step it is about. A loan is
+ * two: how much of his wages you pay, and what you would pay to buy him when it ends ("No option"
+ * below the lowest fee). Out of a window a deal is agreed now and he joins when the next one opens. A and X go a step on, B a step back and out at the first.
  * Closes with whether a deal was done.
  */
 @Component({
@@ -57,6 +63,7 @@ export interface OfferData {
                         [min]="0" [max]="1e9" [step]="feeStep()" [bigStep]="feeStep() * 5" [format]="fmt" [(value)]="fee" (keydown.enter)="enter($event)" />
             <div class="scale"><div class="zones"></div><u [style.left.%]="mark(fee(), want())"></u></div>
             <div class="legend"><span>they'll laugh</span><span>they'll think about it</span><span>they'll take it</span></div>
+            @if (nextBy(); as n) { <p class="hint">A new offer is answered by {{ answerDay(n) }}.</p> }
           </div>
         }
         @case ('wage') {
@@ -81,6 +88,19 @@ export interface OfferData {
             <p class="hint">A loan runs to the end of the season. You pay {{ money(shareMoney()) }} a week, {{ p.club }} the rest.</p>
           </div>
         }
+        @case ('option') {
+          <div class="dial">
+            <fl-stepper [big]="true" [nullable]="true" anyLabel="No option" [label]="'Buy him for, when the loan ends?'"
+                        [min]="optionStep()" [max]="1e9" [step]="optionStep()" [bigStep]="optionStep() * 5" [start]="optionWant()"
+                        [format]="fmt" [(value)]="option" (keydown.enter)="enter($event)" />
+            @if (option() !== null) {
+              <div class="scale"><div class="zones"></div><u [style.left.%]="mark(option(), optionWant())"></u></div>
+              <div class="legend"><span>they'll laugh</span><span>they'll think about it</span><span>they'll take it</span></div>
+            }
+            <p class="hint">{{ option() === null ? 'A plain loan: he goes back to ' + p.club + ' when it ends.'
+              : 'Yours to take up or let go a month before the loan ends, if he agrees a contract.' }}</p>
+          </div>
+        }
         @case ('send') {
           <div class="review">
             <h3>{{ loan() ? 'Ask ' + p.club + ' to loan him' : 'Send the offer' }}</h3>
@@ -88,9 +108,18 @@ export interface OfferData {
               {{ busy() ? 'Waiting for an answer…' : loan() ? 'Ask for the loan' : 'Send the offer' }}</button>
           </div>
         }
+        @case ('sent') {
+          <div class="review">
+            <h3>{{ withHim() ? 'He answers' : 'They answer' }} by {{ answerDay(due()) }}</h3>
+            <p class="hint">Keep playing: {{ withHim() ? 'his' : 'their' }} answer comes to your inbox and stops the calendar.</p>
+            <button type="button" class="send" data-done [disabled]="busy()" (click)="leave()">Back to Transfers</button>
+          </div>
+        }
         @case ('done') {
           <div class="review">
-            <h3>{{ agreed() ? 'Done.' : 'That is the end of it.' }}</h3>
+            <h3>{{ waits() ? 'Agreed.' : agreed() ? 'Done.' : 'That is the end of it.' }}</h3>
+            @if (waits()) { <p class="hint">He moves when the window opens. Until then the deal is in Transfers, and on his page.</p> }
+            @if (shutUntil(); as u) { <p class="hint">{{ p.club ?? 'He' }} will not {{ p.club ? 'discuss him' : 'sit down' }} again until {{ answerDay(u) }}.</p> }
             <button type="button" class="send" data-done (click)="ref.close(agreed())">{{ agreed() ? 'Back to Transfers' : 'Back to him' }}</button>
           </div>
         }
@@ -100,7 +129,9 @@ export interface OfferData {
         @if (loan()) {
           <div><small>His wage</small><b>{{ money(p.wage) }}<span class="per">/wk</span></b></div>
           <div><small>You pay</small><b class="gold">{{ share() }}%</b><span class="per">{{ money(shareMoney()) }} a week</span></div>
-          <div><small>Until</small><b>end of season</b></div>
+          <div><small>Option to buy</small><b [class.gold]="option() !== null">{{ option() === null ? 'none' : money(option()!) }}</b>
+            @if (option() !== null) { <span class="per">they want {{ money(optionWant()) }}</span> }</div>
+          <div><small>{{ windowShut() ? 'He joins' : 'Until' }}</small><b>{{ windowShut() ? 'when the window opens' : 'end of season' }}</b></div>
         } @else {
           @if (p.clubId) {
             <div><small>Your fee</small><b class="gold">{{ money(fee()) }}</b><span class="per">they want {{ money(want()) }}</span></div>
@@ -108,12 +139,12 @@ export interface OfferData {
           <div><small>His wage</small><b class="gold">{{ money(wage()) }}<span class="per">/wk</span></b><span class="per">he wants {{ money(heWants()) }}</span></div>
           <div><small>Seasons</small><b>{{ years() }}</b></div>
           @if (d.budget !== null && p.clubId) {
-            <div><small>Budget after</small><b [class.bad]="budgetAfter() < 0">{{ money(budgetAfter()) }}</b></div>
+            <div><small>{{ step() === 'sent' ? 'Budget if they say yes' : 'Budget after' }}</small><b [class.bad]="budgetAfter() < 0">{{ money(budgetAfter()) }}</b></div>
           }
         }
         @if (talk(); as t) {
           <div class="mood" [class.firm]="t.firm"><small>The talks</small><b>{{ t.why ?? t.mood }}</b>
-            <span class="per">{{ t.rival ? t.rival + ' are in for him too. ' : '' }}{{ patience(t) }}</span></div>
+            <span class="per">{{ t.rival ? t.rival + ' are in for him too. ' : '' }}{{ step() === 'done' ? '' : patience(t) }}</span></div>
         } @else if (p.terms && !loan()) {
           <div class="mood"><small>He would join as</small><b>a {{ status(p.terms.status) }} player</b></div>
         }
@@ -122,7 +153,9 @@ export interface OfferData {
       <div class="buttons">
         <span class="muted">{{ stepping() ? '◀ ▶ change · ▲ ▼ faster' : '' }}</span>
         <button class="btn" type="button" (click)="backStep()"><kbd>B</kbd>{{ atFirst() ? 'Close' : 'Back a step' }}</button>
-        @if (step() !== 'done') {
+        @if (step() === 'sent') {
+          <button class="btn" type="button" [disabled]="busy()" (click)="withdraw()"><kbd>Y</kbd>Withdraw the offer</button>
+        } @else if (step() !== 'done') {
           <button class="btn primary" type="button" [disabled]="busy()" (click)="main()"><kbd>A</kbd>{{ nextLabel() }}</button>
         }
       </div>
@@ -172,36 +205,52 @@ export class OfferDialog extends PadDialog {
   private readonly api = inject(CareerApi);
   private readonly state = inject(CareerState);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly router = inject(Router);
+  protected readonly answerDay = answerDay;
   protected readonly p = this.d.card;
   protected readonly money = money;
   protected readonly status = status;
-  protected readonly names: Record<Step, string> = { fee: 'Fee', wage: 'His wage', years: 'Seasons', share: 'His wages', send: 'Send', done: 'Answer' };
+  protected readonly names: Record<Step, string> = { fee: 'Fee', wage: 'His wage', years: 'Seasons', share: 'His wages', option: 'Option', send: 'Send', sent: 'Sent', done: 'Answer' };
 
   protected readonly step = signal<Step>('fee');
   protected readonly fee = signal<number | null>(this.p.asking ?? this.p.value);
   protected readonly wage = signal<number | null>(this.p.terms?.wage ?? this.p.wage);
   protected readonly years = signal<number | null>(Math.min(3, this.p.terms?.maxYears ?? 3));
   protected readonly share = signal<number | null>(50);
+  /** What you would pay to buy him when the loan ends; null for a plain loan. */
+  protected readonly option = signal<number | null>(null);
+  /** What his club opens at for the option, which their answers bring down. */
+  protected readonly optionWant = signal(this.p.valueRead || this.p.value);
   protected readonly reply = signal<Reply | null>(null);
   protected readonly talk = signal<Negotiation | null>(null);
   protected readonly busy = signal(false);
+  /** The offer they have, and the day they answer it by. */
+  private readonly out = signal<SentOffer | null>(null);
+  /** They ended the talks: the day they will discuss him again. */
+  protected readonly shutUntil = signal<string | null>(null);
+  protected readonly due = signal<string | null>(null);
+  /** When a new offer would be answered, once they have answered the last. */
+  protected readonly nextBy = signal<string | null>(null);
+  protected readonly withHim = computed(() => !this.p.clubId || this.out()?.stage === 'man');
   protected readonly agreed = signal(false);
+  /** Agreed out of a window: the move waits for the next one. */
+  protected readonly waits = signal(false);
   /** What his club wants and what he wants, which their answers bring down. */
   protected readonly want = signal(this.p.asking ?? this.p.value);
   protected readonly heWants = signal(this.p.terms?.wage ?? this.p.wage);
 
   protected readonly loan = computed(() => this.d.kind === 'loan');
   protected readonly steps = computed<Step[]>(() => {
-    if (this.loan()) return ['share', 'send'];
+    if (this.loan()) return ['share', 'option', 'send'];
     return this.p.clubId ? ['fee', 'wage', 'years', 'send'] : ['wage', 'years', 'send'];
   });
   protected readonly stepsDone = computed(() => {
     const all = this.steps();
-    const at = this.step() === 'done' ? all.length : all.indexOf(this.step());
+    const at = this.step() === 'done' || this.step() === 'sent' ? all.length : all.indexOf(this.step());
     return all.slice(0, at);
   });
-  protected readonly atFirst = computed(() => this.step() === 'done' || this.steps().indexOf(this.step()) <= 0);
-  protected readonly stepping = computed(() => !['send', 'done'].includes(this.step()));
+  protected readonly atFirst = computed(() => this.step() === 'done' || this.step() === 'sent' || this.steps().indexOf(this.step()) <= 0);
+  protected readonly stepping = computed(() => !['send', 'sent', 'done'].includes(this.step()));
   protected readonly nextLabel = computed(() => {
     const all = this.steps();
     const s = this.step();
@@ -210,6 +259,9 @@ export class OfferDialog extends PadDialog {
     return next === 'send' ? 'Next: a last look' : `Next: ${this.names[next].toLowerCase()}`;
   });
   protected readonly feeStep = computed(() => stepFor(this.want() || 100_000));
+  protected readonly optionStep = computed(() => stepFor(this.optionWant() || 100_000));
+  /** Out of a window a deal is agreed now, and the move waits for the next one. */
+  protected readonly windowShut = computed(() => !this.state.info()?.window);
   protected readonly wageStep = computed(() => stepFor(this.heWants() || 1000));
   protected readonly budgetAfter = computed(() => (this.d.budget ?? 0) - (this.fee() ?? 0));
   protected readonly shareMoney = computed(() => Math.round((this.p.wage ?? 0) * (this.share() ?? 0) / 100));
@@ -229,14 +281,86 @@ export class OfferDialog extends PadDialog {
     });
     this.ref.backdropClick().subscribe(() => { if (!this.busy()) this.ref.close(this.agreed()); });
     this.focusStep();
+    if (this.d.sent !== undefined) this.pickUp(this.d.sent);
+    else void this.api.sentFor(this.p.id).then(s => this.pickUp(s)).catch(() => undefined);
+    if (this.loan()) void this.api.optionAsk(this.p.id).then(r => this.optionWant.set(r.fee)).catch(() => undefined);
   }
 
-  protected padHints() { return 'A / X Next · ◀ ▶ Change · ▲ ▼ Faster · B Back a step'; }
+  protected padHints() {
+    if (this.step() === 'done') return 'A / B Close';
+    return this.step() === 'sent' ? 'A Back to Transfers · Y Withdraw the offer · B Close' : 'A / X Next · ◀ ▶ Change · ▲ ▼ Faster · B Back a step';
+  }
+
+  /** An offer already out, or answered and waiting on you: the popup opens where that talk stands. */
+  private pickUp(s: SentOffer | null) {
+    if (!s || this.busy() || (s.kind === 'loan') !== this.loan()) {
+      if (s?.status === 'waiting') this.reply.set({ who: s.club ?? s.player, text: `Your ${s.kind === 'loan' ? 'loan request' : 'offer'} is still with them; the answer comes by ${answerDay(s.due)}.`, tone: 'them' });
+      return;
+    }
+    this.fee.set(s.fee); this.wage.set(s.wage); this.years.set(s.years || 1);
+    if (this.loan()) { this.share.set(s.wageShare ?? 50); this.option.set(s.optionFee); }
+    this.talk.set(s.talk);
+    if (s.asking && !this.loan()) this.want.set(s.asking);
+    if (s.wageAsked) this.heWants.set(s.wageAsked);
+    if (s.status === 'broken') {
+      this.talk.set(null);
+      this.shutUntil.set(s.next);
+      this.reply.set({ who: `${s.stage === 'man' ? s.player : s.club ?? s.player} · ${answerDay(s.due)}`, text: s.message ?? '', tone: 'bad' });
+      this.step.set('done');
+      this.claim();
+      this.focusStep();
+      return;
+    }
+    if (s.status === 'waiting') {
+      this.isSent(s, s.stage === 'man' ? (s.clubId ? `${s.club} have said yes: it is up to him now.` : 'He has your offer.')
+        : 'The offer is with them.' + (s.talk?.rival ? ` ${s.talk.rival} are in for him too, and they want to hear both before they answer.` : ''));
+      return;
+    }
+    this.nextBy.set(s.next);
+    const his = s.answer === 'terms';
+    this.reply.set({ who: `${his ? s.player : s.club ?? s.player} · ${answerDay(s.due)}`, text: s.message ?? '', tone: his ? 'him' : s.answer === 'rejected' ? 'bad' : 'them' });
+    if (this.loan()) {
+      if (s.answer === 'option' && s.asking) { this.optionWant.set(s.asking); this.option.set(s.asking); this.step.set('option'); }
+      else { if (s.asking) this.share.set(s.asking); this.step.set('share'); }
+    } else if (his) { if (s.wageAsked) this.wage.set(s.wageAsked); this.step.set('wage'); }
+    else { if (s.asking) this.fee.set(Math.max(s.fee, s.asking)); this.step.set(this.p.clubId ? 'fee' : 'wage'); }
+    this.focusStep();
+  }
+
+  /** They have it: the day they answer, and Y takes it back. */
+  private isSent(s: SentOffer | null, text: string) {
+    this.out.set(s);
+    this.due.set(s?.due ?? null);
+    this.reply.set({ who: s?.stage === 'man' ? this.p.name : this.p.club ?? this.p.name, text, tone: 'them' });
+    this.step.set('sent');
+    this.second = () => void this.withdraw();
+    this.claim();
+    this.focusStep();
+  }
+
+  protected async withdraw() {
+    const s = this.out();
+    if (!s || this.busy()) return;
+    this.busy.set(true);
+    try {
+      await this.api.withdrawSent(s.id);
+      this.ref.close(false);
+    } catch (e) {
+      this.reply.set({ who: this.state.info()?.club ?? 'Your club', text: e instanceof Error ? e.message : String(e), tone: 'bad' });
+    } finally { this.busy.set(false); }
+  }
+
+  /** Back to Transfers: from his page that is a step up, from a list or the inbox it is where you were. */
+  protected leave() {
+    this.ref.close(false);
+    if (this.router.url.startsWith('/transfers/player')) void this.router.navigateByUrl('/transfers');
+  }
 
   /** A and X: on a step, the next one; on the last look, send it; once answered, close. */
   protected main() {
     const s = this.step();
     if (s === 'done') { this.ref.close(this.agreed()); return; }
+    if (s === 'sent') { this.leave(); return; }
     if (s === 'send') { void this.send(); return; }
     this.next();
   }
@@ -300,8 +424,14 @@ export class OfferDialog extends PadDialog {
     const them = p.club ?? 'His agent';
     this.talk.set(r.talk);
     switch (r.answer) {
+      case 'sent':
+        this.isSent(await this.api.sentFor(p.id), r.message);
+        break;
       case 'accepted':
+      case 'agreed':
+        // agreed out of a window: the fee is held from your budget now, and he joins when it opens
         this.reply.set({ who: them, text: r.message, tone: 'good' });
+        this.waits.set(r.answer === 'agreed');
         this.finish(true);
         break;
       case 'countered':
@@ -327,17 +457,24 @@ export class OfferDialog extends PadDialog {
   private async askLoan() {
     const p = this.p;
     const share = Math.max(0, Math.min(100, Math.round(this.share() ?? 0)));
-    const r = await this.api.borrow(p.id, share);
+    const option = this.option();
+    const r = await this.api.borrow(p.id, share, option === null ? undefined : Math.round(option));
     this.talk.set(r.talk);
-    this.reply.set({ who: p.club ?? 'His club', text: r.text, tone: r.done ? 'good' : 'bad' });
-    if (r.done) { this.finish(true); return; }
-    if (r.talk && !r.talk.firm && r.talk.left > 0) { this.share.set(r.talk.wants); this.step.set('share'); }
+    if (r.due) { this.isSent(await this.api.sentFor(p.id), r.text); return; }
+    this.reply.set({ who: p.club ?? 'His club', text: r.text, tone: r.done ? 'good' : r.talk?.kind === 'loanoption' ? 'them' : 'bad' });
+    if (r.done) { this.waits.set(this.windowShut()); this.finish(true); return; }
+    if (r.talk && !r.talk.firm && r.talk.left > 0) {
+      // the loan is agreed but not the option: back to the option, with their price in front of you
+      if (r.talk.kind === 'loanoption') { this.optionWant.set(r.talk.wants); this.option.set(Math.max(option ?? 0, r.talk.wants)); this.step.set('option'); }
+      else { this.share.set(r.talk.wants); this.step.set('share'); }
+    }
     else this.finish(false);
   }
 
   private finish(agreed: boolean) {
     this.agreed.set(agreed);
     this.step.set('done');
+    this.claim();
     if (agreed) void this.state.changed();
   }
 }

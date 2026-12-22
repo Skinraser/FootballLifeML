@@ -20,26 +20,26 @@ public sealed partial class CareerGame
     const int LendFloor = MinSquad + 2;
     /// <summary>A club with this many players borrows nobody.</summary>
     const int BorrowFull = 22;
-    /// <summary>The oldest a player a club will take on loan: a loan is for a young man's football.</summary>
-    const int LoanAge = 23;
     /// <summary>How far below his club's first eleven a player has to be before it will let him go out.</summary>
     const int SurplusBelow = 4;
-    /// <summary>The chance, on a day of a window its country trades, that a club sends a player out.</summary>
-    const double LendChance = 0.22;
 
     internal sealed record LoanRow(long PlayerId, long OwnerClubId, long ClubId, string Started, string Until,
-                                   long WageShare, long? OptionFee, long Obligation);
+                                   long WageShare, long? OptionFee, long Obligation, long? OptionTaken = null, long? OptionWage = null,
+                                   long Fee = 0);
 
     const string LoanColumns = """
         player_id AS PlayerId, owner_club_id AS OwnerClubId, club_id AS ClubId, started AS Started, until AS Until,
-        wage_share AS WageShare, option_fee AS OptionFee, obligation AS Obligation
+        wage_share AS WageShare, option_fee AS OptionFee, obligation AS Obligation,
+        option_taken AS OptionTaken, option_wage AS OptionWage, coalesce(fee, 0) AS Fee
         """;
 
     internal LoanRow? LoanOf(long playerId) =>
         _conn.Rows<LoanRow>($"SELECT {LoanColumns} FROM loan WHERE player_id = @playerId", new { playerId }).FirstOrDefault();
 
     /// <summary>The day a loan agreed today runs to: the end of the season being played.</summary>
-    DateOnly LoanEnd(DateOnly d) => SeasonCalendar.End(d.Month >= 7 ? d.Year : d.Year - 1);
+    /// A loan agreed in June, in the summer window, runs through the season to come: it used to be
+    /// read as the end of the season just finishing, and went back on 30 June a fortnight later.
+    DateOnly LoanEnd(DateOnly d) => SeasonCalendar.End(d.Month >= 6 ? d.Year : d.Year - 1);
 
     /// <summary>The end of a loan to a club: the end of ITS season, 31 December in a calendar-year country.</summary>
     DateOnly LoanEnd(DateOnly d, long borrower) => OnCalendarYear(borrower) ? new DateOnly(d.Year, 12, 31) : LoanEnd(d);
@@ -53,14 +53,17 @@ public sealed partial class CareerGame
     /// </summary>
     /// <param name="wageShare">The share of his wages you offer to pay, as a percentage.</param>
     /// <param name="optionFee">What you may buy him for when the loan ends, if his club agrees to one.</param>
-    public LoanResult Borrow(long playerId, int wageShare, long? optionFee = null)
+    public LoanResult Borrow(long playerId, int wageShare, long? optionFee = null) => Borrow(playerId, wageShare, optionFee, OfferStep.Club);
+
+    LoanResult Borrow(long playerId, int wageShare, long? optionFee, OfferStep step)
     {
         var c = Require();
         var at = AtWork(c);
-        if (SeasonCalendar.Window(c.Date) == null) throw new InvalidOperationException("the transfer window is closed");
+        // the talk is any day; the move waits for a window (CareerGame.Agreed)
         if (wageShare is < 0 or > 100) throw new ArgumentException("the share of his wages must be between 0 and 100");
         var p = Player(playerId);
         if (p.Yours) throw new InvalidOperationException($"{p.Name} is already your player");
+        NotAgreedYet(playerId, p.Name);
         if (p.Retired) throw new InvalidOperationException($"{p.Name} has retired");
         if (p.ClubId is not { } owner) throw new InvalidOperationException($"{p.Name} has no club to be loaned from; sign him instead");
         if (LoanOf(playerId) != null) throw new InvalidOperationException($"{p.Name} is already out on loan");
@@ -75,9 +78,11 @@ public sealed partial class CareerGame
         var wage = ContractOf(playerId)?.Wage ?? Economy.Wage(p.Value);
         var money = Finance(at);
         var share = Economy.Round(wage * wageShare / 100.0);
-        if (money.WageBill + share > money.WageBudget)
+        if (money.WageBill + Pending(at).Wages + share > money.WageBudget)
             throw new InvalidOperationException($"paying €{Money(share)} a week of his wages would take you over your wage budget");
 
+        if (MovedThisWindow(playerId, c.Date))
+            return Refused(playerId, p.Name, p.Club!, $"{p.Name} only joined {p.Club} in this window; they will not lend him until the next one.");
         if (Lends(owner, playerId, p.Level, p.Age, c.Date) is { } no) return Refused(playerId, p.Name, p.Club!, no);
         // he goes out to play: a club where he would sit on the bench is no use to him, and that
         // is his answer, not his club's, so it is settled before any money is discussed
@@ -94,8 +99,14 @@ public sealed partial class CareerGame
                 $"{p.Club} broke off talks over {p.Name} and will not discuss him again for {days} day{(days == 1 ? "" : "s")}.");
         }
         var (keen, why) = LendKeenness(owner, playerId, p.Level, p.Age, c.Date);
-        var talk = BeginTalk(TalkKinds.Loan, playerId, owner, null, WageShareWanted(p.Age, p.Level), keen,
+        var talk = BeginTalk(TalkKinds.Loan, playerId, owner, null, LoanTerms.WageShare(LendWhy(playerId, p.Age), p.Age, p.Level), keen,
             LoanGiveaway, playerId * 3 + 2, why, c.Date);
+        if (step == OfferStep.Send)
+        {
+            if (optionFee is <= 0) throw new ArgumentException("an option to buy needs a fee");
+            var due = Post(SentKinds.Loan, playerId, owner, 0, wage, 0, wageShare, optionFee, "club", AnswerDays(talk, 0, c.Date), c.Date);
+            return new LoanResult(false, $"{p.Club} have your request.", ViewOf(talk), Iso(due));
+        }
         var (answer, want) = Push(talk, wageShare, c.Date);
         if (answer != Haggle.Agreed)
         {
@@ -111,9 +122,45 @@ public sealed partial class CareerGame
             return Refused(playerId, p.Name, p.Club!, said, ViewOf(TalkOn(TalkKinds.Loan, playerId) ?? talk));
         }
 
+        // and an option to buy him when it ends, if you asked for one: the fee is argued with his club
+        // like any fee, in a talk of its own (docs/loans.md, "An option to buy")
+        if (optionFee is { } option)
+        {
+            if (option <= 0) throw new ArgumentException("an option to buy needs a fee");
+            if (Frozen(TalkKinds.LoanOption, playerId, c.Date) != null)
+                return new LoanResult(false, $"{p.Club} will not talk about an option on {p.Name} for now. Ask for the loan without one.");
+            var price = OptionPrice(owner, playerId, p.Level, p.Age, c.Date);
+            var optionTalk = BeginTalk(TalkKinds.LoanOption, playerId, owner, null, price, keen,
+                SellGiveaway, playerId * 3 + 1, why, c.Date);
+            var (optionAnswer, optionWant) = Push(optionTalk, option, c.Date);
+            if (optionAnswer != Haggle.Agreed)
+            {
+                var said = optionAnswer switch
+                {
+                    Haggle.Rejected => $"{p.Club} would lend {p.Name} for {wageShare}% of his wages, but not with an option to buy him "
+                                     + $"for €{Money(option)}. They want €{Money(optionWant)}, and another offer like that will end it.",
+                    Haggle.Countered => $"{p.Club} would lend {p.Name} for {wageShare}% of his wages, with an option to buy him "
+                                      + $"for €{Money(optionWant)}" + (optionWant < optionTalk.Asking ? $", down from €{Money(optionTalk.Asking)}." : "."),
+                    _ => $"{p.Club} have broken off talks over an option on {p.Name}. Ask for the loan without one, or come back "
+                       + $"in {TalkCoolOff} days.",
+                };
+                return Refused(playerId, p.Name, p.Club!, said, ViewOf(TalkOn(TalkKinds.LoanOption, playerId) ?? optionTalk));
+            }
+            CloseTalk(TalkKinds.LoanOption, playerId);
+        }
+
         CloseTalk(TalkKinds.Loan, playerId);
+        if (WindowShut(c.Date))
+        {
+            var moves = Agree(playerId, owner, at, AgreedKinds.Loan, 0, wage, 0, null, null, wageShare, optionFee, false, c.Date);
+            var waits = $"{p.Club} have agreed to lend you {p.Name}: he joins on {JoinsOn(moves)}, when the window opens, with you "
+                       + $"paying {wageShare}% of his wages" + (optionFee is { } o ? $" and an option to buy him for €{Money(o)}." : ".");
+            Send(c.Date, "transfer", $"{p.Name}: loan agreed", waits, "player", playerId);
+            return new LoanResult(true, waits);
+        }
         Lend(playerId, owner, at, wage, wageShare, optionFee, obligation: false, c.Date);
-        var text = $"{p.Name} has joined on loan from {p.Club} until {Iso(LoanEnd(c.Date))}, with you paying {wageShare}% of his wages.";
+        var text = $"{p.Name} has joined on loan from {p.Club} until {Iso(LoanEnd(c.Date))}, with you paying {wageShare}% of his wages"
+                 + (optionFee is { } agreed ? $" and an option to buy him for €{Money(agreed)} when it ends." : ".");
         Send(c.Date, "transfer", $"{p.Name} joins on loan", text, "player", playerId,
             data: MoveCard("loanIn", playerId, owner, at, c.Date, wage: wage, wageShare: wageShare, until: Iso(LoanEnd(c.Date))));
         return new LoanResult(true, text);
@@ -129,10 +176,10 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var at = AtWork(c);
-        if (SeasonCalendar.Window(c.Date) == null) throw new InvalidOperationException("the transfer window is closed");
         if (wageShare is < 0 or > 100) throw new ArgumentException("the share of his wages must be between 0 and 100");
         var p = Player(playerId);
         if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        NotAgreedYet(playerId, p.Name);
         if (LoanOf(playerId) != null) throw new InvalidOperationException($"{p.Name} is already out on loan");
         var mine = Squad(at, c.Date);
         if (mine.Count <= LendFloor)
@@ -142,7 +189,14 @@ public sealed partial class CareerGame
         var takers = WhoWouldTake(p.Id, p.Level, p.Age, PositionOf(playerId), wage, wageShare, c.Date);
         if (takers.Count == 0)
             return new LoanResult(false, $"No club will take {p.Name} on loan with you keeping {100 - wageShare}% of his wages.");
-        var club = takers[Seeded.Rng(c.Seed, 24, playerId * 1000 + c.Date.DayNumber).Next(takers.Count)];
+        var club = takers[0];
+        if (WindowShut(c.Date))
+        {
+            var moves = Agree(playerId, at, club, AgreedKinds.Loan, 0, wage, 0, null, null, wageShare, null, false, c.Date);
+            var agreed = $"{ClubName(club)} will take {p.Name} on loan from {JoinsOn(moves)}, when the window opens; they pay {wageShare}% of his wages.";
+            Send(c.Date, "transfer", $"{p.Name}: loan agreed", agreed, "player", playerId);
+            return new LoanResult(true, agreed);
+        }
         Lend(playerId, at, club, wage, wageShare, null, obligation: false, c.Date);
         var text = $"{p.Name} has gone to {ClubName(club)} on loan until {Iso(LoanEnd(c.Date))}; they pay {wageShare}% of his wages.";
         Send(c.Date, "transfer", $"{p.Name} out on loan", text, "player", playerId,
@@ -159,7 +213,7 @@ public sealed partial class CareerGame
         if (loan.OwnerClubId != AtWork(c)) throw new InvalidOperationException("he is not your player");
         var name = PlayerName(playerId);
         var at = ClubName(loan.ClubId);
-        End(loan, c.Date, bought: false);
+        End(loan, c.Date, bought: false, outcome: LoanOutcomes.Recalled);
         var text = $"{name} has been recalled from his loan at {at}.";
         Send(c.Date, "transfer", $"{name} recalled", text, "player", playerId,
             data: MoveCard("recalled", playerId, loan.ClubId, loan.OwnerClubId, c.Date));
@@ -171,9 +225,9 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var rows = _conn.Rows<(long Player, string Name, long Level, string BirthDate, long Position, long Owner, string OwnerName,
-                               long Club, string ClubName, string Until, long Share, long? Option)>($"""
+                               long Club, string ClubName, string Until, long Share, long? Option, long? Taken, long Obligation)>($"""
             SELECT l.player_id, p.name, p.level, p.birth_date, p.registered_position, l.owner_club_id, o.name,
-                   l.club_id, t.name, l.until, l.wage_share, l.option_fee
+                   l.club_id, t.name, l.until, l.wage_share, l.option_fee, l.option_taken, l.obligation
             FROM loan l JOIN player p ON p.id = l.player_id JOIN club o ON o.id = l.owner_club_id JOIN club t ON t.id = l.club_id
             WHERE l.owner_club_id = @club OR l.club_id = @club
             ORDER BY p.name
@@ -181,75 +235,117 @@ public sealed partial class CareerGame
         List<LoanView> Of(bool out_) => rows
             .Where(r => out_ ? r.Owner == MyClub(c) : r.Club == MyClub(c))
             .Select(r => new LoanView(r.Player, r.Name, Positions.Names[(int)r.Position], (int)r.Level,
-                PlayerItem.AgeAt(r.BirthDate, c.Date), out_ ? r.ClubName : r.OwnerName, r.Until, (int)r.Share, r.Option))
+                PlayerItem.AgeAt(r.BirthDate, c.Date), out_ ? r.ClubName : r.OwnerName, r.Until, (int)r.Share, r.Option,
+                r.Taken is { } t ? t == 1 : null, r.Obligation != 0))
             .ToList();
         return new LoansView(Of(true), Of(false));
     }
 
     // ---- the deal itself ----
 
-    /// <summary>Why a club will not lend a player out, or null when it will.</summary>
+    /// <summary>
+    /// Why a club will not lend a player out, or null when it will. It answers by its own reasons
+    /// (Sim/LoanTerms.cs), as it does with the world's clubs: a young man outside its side goes out to
+    /// play; an older one only when its plan has no place for him or it needs the money — there is
+    /// no age past which nobody is lent, so a man of 28 his club wants off its bill can be borrowed.
+    /// </summary>
     string? Lends(long owner, long playerId, int level, int age, DateOnly d)
     {
         var squad = Squad(owner, d);
         if (squad.Count <= LendFloor) return $"{ClubName(owner)} are too short of players to let anyone go.";
-        if (age > LoanAge) return $"{ClubName(owner)} will only let their younger players go out on loan.";
         var xi = squad.OrderByDescending(p => p.Level).Take(11).ToList();
         if (xi.Any(p => p.Id == playerId)) return $"{PlayerName(playerId)} is in {ClubName(owner)}'s side; they will not lend him out.";
-        if (level > xi.Min(p => p.Level) - SurplusBelow / 2) return $"{ClubName(owner)} count on {PlayerName(playerId)} and want him with them.";
-        return null;
+        if (age <= LoanTerms.DevelopmentAge)
+            return level > xi.Min(p => p.Level) - SurplusBelow / 2 ? $"{ClubName(owner)} count on {PlayerName(playerId)} and want him with them." : null;
+        return LendWhy(playerId, age) == LendReason.Development
+            ? $"{ClubName(owner)} have a place for {PlayerName(playerId)} in their plans; they lend out only the men they can do without."
+            : null;
     }
 
-    /// <summary>The least a club will let a player's wages be covered for: the better he is, the more it wants paid.</summary>
-    static int WageShareWanted(int age, int level) => Math.Clamp(30 + (level - 55) * 2 + (23 - age) * -2, 20, 90);
+    /// <summary>
+    /// Why his club would let him go on loan, as far as you can be told: the money it is short of, a
+    /// man its plan has no place for, or a young man to play (Sim/LoanTerms.cs). Read off its list.
+    /// </summary>
+    LendReason LendWhy(long playerId, int age) =>
+        _conn.ExecuteScalar<string?>("SELECT reason FROM career_world_listed WHERE player_id = @playerId", new { playerId }) switch
+        {
+            ListingReasons.Money => LendReason.Money,
+            ListingReasons.Surplus when age > LoanTerms.DevelopmentAge => LendReason.Relief,
+            _ => LendReason.Development,
+        };
+
 
     /// <summary>The clubs that would take this player on loan and give him a game.</summary>
     List<long> WhoWouldTake(long playerId, int level, int age, int position, long wage, int wageShare, DateOnly d)
     {
         var share = Economy.Round(wage * wageShare / 100.0);
         // a club that would play him: short of players, with nobody better in his position, and
-        // able to pay its share of his wages. Its academy boys are not its squad. Clubs of the world, in his own country first.
+        // able to pay its share of his wages. Its academy boys are not its squad. Clubs of the
+        // world, best fit first: his own country before abroad, then the side nearest his level —
+        // the first of them is the one that takes him (it used to be one of them at random)
+        var mine = MyClub(Require()) ?? 0;
+        var home = _conn.ExecuteScalar<long?>(
+            "SELECT co.nation_id FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @mine", new { mine });
         return _conn.Rows<long>("""
             SELECT k.club_id FROM career_club k
-            JOIN club c ON c.id = k.club_id
-            JOIN (SELECT club_id, count(*) AS held,
+            JOIN club c ON c.id = k.club_id JOIN competition co ON co.id = c.competition_id
+            JOIN (SELECT club_id, count(*) AS held, avg(level) AS side,
                          sum(CASE WHEN registered_position = @position AND level >= @level THEN 1 ELSE 0 END) AS better
                   FROM player WHERE club_id IS NOT NULL AND coalesce(youth, 0) = 0 GROUP BY club_id) s ON s.club_id = c.id
-            WHERE c.competition_id IS NOT NULL AND c.id <> @mine AND c.kind = 0
+            WHERE c.id <> @mine AND c.kind = 0
               AND s.held < @full AND s.better = 0
               AND k.wage_budget - k.wage_bill >= @share
               AND c.id NOT IN (SELECT club_id FROM loan)
+            ORDER BY (co.nation_id IS @home) DESC, abs(s.side - @level), c.id
             LIMIT 40
-            """, new { position, level, mine = MyClub(Require()) ?? 0, full = BorrowFull, share }).ToList();
+            """, new { position, level, mine, home, full = BorrowFull, share }).ToList();
     }
 
     /// <summary>Puts a loan in place: he moves, the row is written, and both clubs' wage bills change.</summary>
+    /// <param name="fee">What the borrower pays the owner for the loan, on the day (docs/loans.md, "The rest of the world").</param>
     void Lend(long playerId, long owner, long to, long wage, int wageShare, long? optionFee, bool obligation, DateOnly d,
-              SqliteTransaction? outer = null)
+              SqliteTransaction? outer = null, long fee = 0)
     {
         using var own = outer == null ? _conn.BeginTransaction() : null;
         var tx = outer ?? own!;
         var share = Economy.Round(wage * wageShare / 100.0);
         db.Update(Schemas.Player, playerId, new Dictionary<string, object?> { ["club_id"] = to }, "career", tx);
         _conn.Execute("""
-            INSERT INTO loan (player_id, owner_club_id, club_id, started, until, wage_share, option_fee, obligation)
-            VALUES (@playerId, @owner, @to, @started, @until, @wageShare, @optionFee, @obligation)
+            INSERT INTO loan (player_id, owner_club_id, club_id, started, until, wage_share, option_fee, obligation, fee)
+            VALUES (@playerId, @owner, @to, @started, @until, @wageShare, @optionFee, @obligation, @fee)
             ON CONFLICT(player_id) DO UPDATE SET owner_club_id = excluded.owner_club_id, club_id = excluded.club_id,
                 started = excluded.started, until = excluded.until, wage_share = excluded.wage_share,
-                option_fee = excluded.option_fee, obligation = excluded.obligation
+                option_fee = excluded.option_fee, obligation = excluded.obligation, fee = excluded.fee
             """, new
             {
                 playerId, owner, to, started = Iso(d), until = Iso(LoanEnd(d, to)), wageShare, optionFee,
-                obligation = obligation ? 1 : 0,
+                obligation = obligation ? 1 : 0, fee,
             }, tx);
+        // a loan fee is paid on the day, through the books as a fee is, half of it to the lender's
+        // transfer budget; no transfer row, because he has not been sold (CareerGame.Finances, MoveMoney)
+        if (fee > 0) MoveMoney(owner, to, fee, 0, 0, (fee / 2, 0L), tx);
         _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
         AddToWageBill(to, share, tx);
         AddToWageBill(owner, -share, tx);
         own?.Commit();
     }
 
+    /// <summary>How a loan ended, as <c>loan_past</c> keeps it.</summary>
+    internal static class LoanOutcomes
+    {
+        public const string Returned = "returned", Recalled = "recalled", Option = "option", Obligation = "obligation";
+    }
+
+    /// <summary>The loan, kept once it is over: who, where, when, and how it ended.</summary>
+    void KeepPast(LoanRow loan, DateOnly d, string outcome, SqliteTransaction? tx = null) =>
+        _conn.Execute("""
+            INSERT INTO loan_past (player_id, owner_club_id, club_id, started, ended, wage_share, option_fee, obligation, outcome, fee)
+            VALUES (@PlayerId, @OwnerClubId, @ClubId, @Started, @ended, @WageShare, @OptionFee, @Obligation, @outcome, @Fee)
+            """, new { loan.PlayerId, loan.OwnerClubId, loan.ClubId, loan.Started, ended = Iso(d), loan.WageShare,
+                       loan.OptionFee, loan.Obligation, outcome, loan.Fee }, tx);
+
     /// <summary>A loan is over: he goes back, or the club he was at buys him.</summary>
-    void End(LoanRow loan, DateOnly d, bool bought, SqliteTransaction? outer = null)
+    void End(LoanRow loan, DateOnly d, bool bought, SqliteTransaction? outer = null, string outcome = LoanOutcomes.Returned)
     {
         var wage = ContractOf(loan.PlayerId)?.Wage
                    ?? Economy.Wage(Economy.Value(LevelOf(loan.PlayerId), AgeOf(loan.PlayerId, d)));
@@ -257,6 +353,7 @@ public sealed partial class CareerGame
         if (bought && loan.OptionFee is { } fee)
         {
             // he is bought by the club he spent the season at: the loan ends and a transfer is made
+            KeepPast(loan, d, loan.Obligation != 0 ? LoanOutcomes.Obligation : LoanOutcomes.Option);
             _conn.Execute("DELETE FROM loan WHERE player_id = @player", new { player = loan.PlayerId });
             AddToWageBill(loan.ClubId, -share);
             AddToWageBill(loan.OwnerClubId, share);
@@ -266,13 +363,15 @@ public sealed partial class CareerGame
             var rng = Seeded.Rng(Require().Seed, 25, loan.PlayerId);
             var status = StatusIn(squad, loan.PlayerId, level, age);
             Move(loan.PlayerId, loan.OwnerClubId, loan.ClubId, fee,
-                Asks(loan.PlayerId, Economy.Value(level, age), level, age, wage, staying: false, 0, loan.ClubId, d), Contracts.Years(age, rng), status,
-                Contracts.ReleaseClause(Economy.Value(level, age), rng), d);
+                loan.OptionWage ?? Asks(loan.PlayerId, Economy.Value(level, age), level, age, wage, staying: false, 0, loan.ClubId, d),
+                Contracts.Years(age, status), status,
+                Contracts.ReleaseClause(Economy.Value(level, age), status), d);
             return;
         }
         using var own = outer == null ? _conn.BeginTransaction() : null;
         var tx = outer ?? own!;
         db.Update(Schemas.Player, loan.PlayerId, new Dictionary<string, object?> { ["club_id"] = loan.OwnerClubId }, "career", tx);
+        KeepPast(loan, d, outcome, tx);
         _conn.Execute("DELETE FROM loan WHERE player_id = @player", new { player = loan.PlayerId }, tx);
         _conn.Execute("DELETE FROM career_lineup WHERE player_id = @player", new { player = loan.PlayerId }, tx);
         AddToWageBill(loan.ClubId, -share, tx);
@@ -288,7 +387,12 @@ public sealed partial class CareerGame
     {
         var over = _conn.Rows<LoanRow>($"SELECT {LoanColumns} FROM loan WHERE until <= @day", new { day = Iso(d) })
             .Where(l => Turning(l.ClubId)).ToList();
-        foreach (var loan in over) End(loan, d, bought: loan.Obligation != 0 && loan.OptionFee != null);
+        var mine = Current is { } now ? MyClub(now) : null;
+        foreach (var loan in over)
+            End(loan, d, bought: loan.OptionFee != null
+                                 && (loan.Obligation != 0 || loan.OptionTaken == 1
+                                     // a club of the world answers its option on the day: you answered yours (TakeOption)
+                                     || loan.ClubId != mine && loan.OptionTaken == null && TakesOption(loan, d)));
         if (Current is { } c && MyClub(c) is { } at && over.FirstOrDefault(l => l.OwnerClubId == at) != null)
             Send(d, "transfer", "Loans end",
                 $"{over.Count(l => l.OwnerClubId == at)} of your players are back from their loans: " +
@@ -300,56 +404,12 @@ public sealed partial class CareerGame
 
     // ---- the rest of the world ----
 
-    /// <summary>
-    /// A country's clubs lend their surplus youngsters out, to clubs of the same country that are
-    /// short of players and would play them. Run from <see cref="TradeIn"/>, off the squads it has
-    /// already read, so a country's loans cost no queries of their own beyond the deals made.
-    /// </summary>
-    void LoansIn(List<Trader> traders, Dictionary<long, long> at, Dictionary<long, int> held, HashSet<long> sold, DateOnly d, long seed)
+    /// <summary>How many of a club's men are within <see cref="FirstTeamBelow"/> of its eleven.</summary>
+    static int FirstTeam(Trader club)
     {
-        var onLoan = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
-        var borrowed = _conn.Rows<long>("SELECT club_id FROM loan").ToHashSet();
-        foreach (var club in traders)
-        {
-            var rng = Seeded.Rng(seed, 23, club.Club * 100_000 + d.DayNumber);
-            if (rng.NextDouble() >= LendChance) continue;
-            if (held.GetValueOrDefault(club.Club) <= LendFloor) continue;
-            var xi = club.Squad.OrderByDescending(p => p.Level).Take(11).ToList();
-            if (xi.Count < 11) continue;
-            var cut = xi.Min(p => p.Level) - SurplusBelow;
-            var surplus = club.Squad
-                .Where(p => p.Age <= LoanAge && p.Level <= cut && !sold.Contains(p.Id) && !onLoan.Contains(p.Id))
-                .OrderBy(p => p.Level).FirstOrDefault();
-            if (surplus == null) continue;
-
-            var taker = traders.FirstOrDefault(t =>
-                t.Club != club.Club && !borrowed.Contains(t.Club)
-                && held.GetValueOrDefault(t.Club) < BorrowFull
-                && t.Squad.All(q => q.Position != surplus.Position || q.Level < surplus.Level)
-                && t.Squad.Count >= 11);
-            if (taker == null) continue;
-
-            var wage = Economy.Wage(Economy.Value(surplus.Level, surplus.Age));
-            var share = WageShareWanted(surplus.Age, surplus.Level);
-            if (taker.Squad.Sum(p => Economy.Wage(Economy.Value(p.Level, p.Age))) + Economy.Round(wage * share / 100.0) > taker.Wage) continue;
-
-            Lend(surplus.Id, club.Club, taker.Club, wage, share, null, obligation: false, d);
-            onLoan.Add(surplus.Id);
-            borrowed.Add(taker.Club);
-            sold.Add(surplus.Id);
-            held[club.Club] = held.GetValueOrDefault(club.Club) - 1;
-            held[taker.Club] = held.GetValueOrDefault(taker.Club) + 1;
-            at[surplus.Id] = taker.Club;
-            club.Squad.Remove(surplus);
-            taker.Squad.Add(surplus);
-            // a loan moves a man between two squads exactly as a transfer does, so what is
-            // remembered about both of them is wrong from here on. It used to be left standing,
-            // and a club that lent or borrowed today kept the line cover it had this morning for
-            // every country that traded after it — it could refuse to sell a man it could spare,
-            // or sell one it could not (CareerGame.WorldMarket, Forget).
-            Forget(club);
-            Forget(taker);
-        }
+        if (club.Squad.Count == 0) return 0;
+        var eleven = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
+        return club.Squad.Count(p => p.Level >= eleven - FirstTeamBelow);
     }
 
     // ---- what the rest of the career needs to know ----

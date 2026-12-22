@@ -112,7 +112,7 @@ static class CareerEndpoints
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
         // the same offer, but giving back what he said rather than throwing when he says no:
         // he signs, he names a figure of his own, or he walks out (docs/negotiation.md)
-        g.MapPost("/players/{id:long}/talk", (World w, long id, RenewRequest r) => Run(w, c => c.Talk(id, r.Wage, r.Years)));
+        g.MapPost("/players/{id:long}/talk", (World w, long id, RenewRequest r) => Run(w, c => c.SendTerms(id, r.Wage, r.Years)));
 
         // side=nation: the country's own shape, XI and instructions, which its matches are played with
         g.MapGet("/tactics", (World w, string? side) => Get(w, c => side == "nation" ? c.NationTactics() : c.Tactics()));
@@ -218,7 +218,11 @@ static class CareerEndpoints
         g.MapGet("/shortlist", (World w) => Get(w, c => c.Shortlist()));
         g.MapPut("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, true); return true; }));
         g.MapDelete("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, false); return true; }));
-        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.Offer(r.PlayerId, r.Fee, r.Wage, r.Years)));
+        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.SendOffer(r.PlayerId, r.Fee, r.Wage, r.Years)));
+        // your offers the other side has or has answered, one man's, and taking one back (CareerGame.Replies)
+        g.MapGet("/sent", (World w) => Get(w, c => c.SentOffers()));
+        g.MapGet("/sent/{player:long}", (World w, long player) => Get(w, c => new { sent = c.SentFor(player) }));
+        g.MapDelete("/sent/{id:long}", (World w, long id) => Run(w, c => new { message = c.WithdrawOffer(id) }));
         g.MapGet("/offers", (World w) => Get(w, c => c.Offers()));
         g.MapPost("/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptOffer(id) }));
         g.MapPost("/offers/{id:long}/reject", (World w, long id) => Run(w, c => { c.RejectOffer(id); return true; }));
@@ -254,6 +258,9 @@ static class CareerEndpoints
                 Sort: sort, Ascending: asc ?? false, Page: page ?? 1))));
         g.MapGet("/transfer-centre/leagues/{id:long}", (World w, long id, string? period) => Get(w, c => c.TransferLeague(id, period)));
         g.MapGet("/transfer-centre/clubs/{id:long}", (World w, long id, string? period) => Get(w, c => c.TransferClub(id, period)));
+        // a club's market since the career began, and a man's every move (docs/world-market-plan.md, item 8)
+        g.MapGet("/transfer-centre/clubs/{id:long}/history", (World w, long id) => Get(w, c => c.ClubMarket(id)));
+        g.MapGet("/players/{id:long}/moves", (World w, long id) => Get(w, c => c.PlayerMoves(id)));
         // the players you have put up for sale, and what you want for them (docs/selling.md)
         g.MapGet("/selling", (World w) => Get(w, c => c.Selling()));
         g.MapGet("/selling/{playerId:long}/quote", (World w, long playerId) => Get(w, c => c.QuoteSale(playerId)));
@@ -263,9 +270,16 @@ static class CareerEndpoints
             Run(w, c => new { message = c.Unlist(playerId) }));
 
         g.MapGet("/loans", (World w) => Get(w, c => c.Loans()));
-        g.MapPost("/loans/borrow", (World w, BorrowRequest r) => Run(w, c => c.Borrow(r.PlayerId, r.WageShare, r.OptionFee)));
+        g.MapPost("/loans/borrow", (World w, BorrowRequest r) => Run(w, c => c.SendLoan(r.PlayerId, r.WageShare, r.OptionFee)));
         g.MapPost("/loans/out", (World w, SendOutRequest r) => Run(w, c => c.SendOut(r.PlayerId, r.WageShare)));
         g.MapPost("/loans/{playerId:long}/recall", (World w, long playerId) => Run(w, c => c.Recall(playerId)));
+        // the option to buy a man you have on loan, taken up or let go (docs/loans.md)
+        g.MapPost("/loans/{playerId:long}/option/take", (World w, long playerId) => Run(w, c => c.TakeOption(playerId)));
+        g.MapPost("/loans/{playerId:long}/option/decline", (World w, long playerId) => Run(w, c => c.DeclineOption(playerId)));
+        g.MapGet("/loans/{playerId:long}/option", (World w, long playerId) => Get(w, c => c.OptionQuote(playerId)));
+        g.MapGet("/loans/{playerId:long}/option-ask", (World w, long playerId) => Get(w, c => new { fee = c.OptionAsk(playerId) }));
+        // your deals agreed out of a window, waiting for the next one (docs/world-market-plan.md, item 13)
+        g.MapGet("/transfers/agreed", (World w) => Get(w, c => c.AgreedDeals()));
         // clubs asking you for one of your players, and the ones you have said can go (docs/loans.md)
         g.MapGet("/loans/asking", (World w) => Get(w, c => c.LoanAsking()));
         g.MapPost("/loans/asking/{id:long}/accept", (World w, long id) => Run(w, c => c.AcceptLoanRequest(id)));
