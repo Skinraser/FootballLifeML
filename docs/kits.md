@@ -36,7 +36,7 @@ its files (`config.txt` and the `.ftex` pictures of `g1`, `p1`, `p2`, `p3`), int
 - `data/kits/` is not committed (like `data/badges/`): it is large and is rebuilt from the game. It is part of the published
   world instead: **Publish the world** packs it as `kits-<hash>-1.zip`, `-2.zip`, … (only when it changed): the library is about
   3 GB and a release file must stay under 2 GB, so it is cut into parts of about 1 GB between kit folders, and a part still
-  over the limit leaves the whole library out, with a note in the log. A device installing the world writes every part installing the world writes it into its own `kits` folder
+  over the limit leaves the whole library out, with a note in the log. A device installing the world writes every part
   into its own `kits` folder (docs/world-updates.md). Nothing copies it back into a game folder.
 - Not tested in the game's real library (the extraction was written without the game or a .NET build at hand).
 
