@@ -16,6 +16,10 @@ ground's stands stay as they are. The mockups (artboards 93–99) are removed fr
   Opta doesn't rate is placed by its top flight's strength on the line the rated ones draw.
   Prestige 55 or less starts at 1, a big Premier League club (about 96) at 8. **No club starts
   above 8**, and the world's clubs build to 9 at most; only your club can reach 10.
+- *Calibration accepted as it is* (2026-12-18): over ten seasons of the big five, growth runs about
+  4% (under-23s) to 8% (all) above the pre-facilities baseline, about +0.04 levels a player a
+  season, and the top 50 clubs end with about one skill a player more; injuries and the home share
+  of signings are unchanged. Not to be tuned down.
 - *Training and medical differ:* the training ground follows prestige alone; the medical centre
   also follows money, up to a level higher for a club far richer than its league's median and a
   level lower for one far poorer. Debt takes a level off both; the academy moves youth a level per

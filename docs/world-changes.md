@@ -13,13 +13,13 @@ starts again under the new deploy.**
 
 ## Since then
 
-Checked 2026-12-15 against the released zip:
+Checked 2026-12-17 against the released zip:
 
 | Part | Change |
 |---|---|
 | World database | None. Every table is the same as in the release. |
 | `data/additions/`, `data/nations.csv` | None. |
-| `data/structures/` | Broadcasting split in five countries; draw dates in 30 continental competitions, below. |
+| `data/structures/` | Broadcasting split in five countries; draw dates in 31 continental competitions, below. |
 
 ### 2026-12-17: real draw dates in the continental competitions
 
