@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
-  ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
+  ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, NewsFeed, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
   Award, ManagerAward,
@@ -439,6 +439,9 @@ export class CareerApi {
   /** The paper: an edition (the latest with none given), the ticker, the game of the week (docs/news-and-stories.md). */
   paper = (id?: number) => this.get<Edition>('/paper', id ? { id } : {});
   ticker = () => this.get<Ticker | null>('/paper/ticker');
+  /** Home's news card: what the world did since the run began; and the mark a run sets as it starts. */
+  news = () => this.get<NewsFeed>('/news');
+  newsMark = () => this.post<boolean>('/news/mark', {});
   gameOfWeek = () => this.get<GameOfWeek>('/paper/game-of-week');
   /** The manager's diary: a month (the latest with none given), and every month kept. */
   diary = (month?: string) => this.get<DiaryView>('/diary', month ? { month } : {});

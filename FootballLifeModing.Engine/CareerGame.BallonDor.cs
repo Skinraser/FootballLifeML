@@ -101,7 +101,7 @@ public sealed partial class CareerGame
         if (manager.Name != null) facts.Add((ManagerAward, manager.Name));
         Breaking(d, "ballon", $"{ballon.Name} wins the Ballon d'Or",
             $"{ballon.Name}{(ballon.Club is { } cl ? $" of {ClubName(cl)}" : "")}: {ballon.Why}.", ballon.Club, yours: Current is { } c && ballon.Club == MyClub(c),
-            weight: 92, facts: facts);
+            weight: 92, facts: facts, stops: Current is { } you && ballon.Club == MyClub(you));
         _conn.Execute("UPDATE message SET data = json_set(data, '$.stage', 'named') WHERE json_extract(data, '$.card') = 'ballon' AND json_extract(data, '$.season') = @season",
             new { season });
     }

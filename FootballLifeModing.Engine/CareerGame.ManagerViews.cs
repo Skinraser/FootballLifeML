@@ -412,6 +412,10 @@ public sealed partial class CareerGame
             "sacked" => $"{name} have sacked {m.Name}" + (why is { Length: > 0 } ? $": {LowerFirst(why.TrimEnd('.'))}." : "."),
             _ => $"{m.Name} has retired from management at {age}, leaving {name}.",
         };
+        // a sacking makes the paper by itself (SackingNews); a new man and a retirement are the
+        // manager's own news, and go on Home's news card with it
+        if (stage != "sacked")
+            NewsItem(day, stage, "world", inYours || formerClub || forYou != null ? 55 : 45, subject, body, club, yours: InYourCountry(club));
         Send(day, "news", subject, body, "manager", m.Id, read: reason == "World" || (!inYours && !formerClub && forYou == null),
             data: new
             {

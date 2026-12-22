@@ -41,16 +41,19 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// A story big enough to stop the day: the alerts popup with a Breaking chip, and the next
-    /// edition carries it too. Only for what is: your man sold or a saga ending, a record fee in
-    /// your country, a big club sacking its manager, a title or relegation settled, the Ballon d'Or.
+    /// A big story: a record fee, a big club sacking its manager, a title settled, the Ballon d'Or.
+    /// It carries a Breaking chip in the paper and on Home's news card, and its card goes in the
+    /// inbox already read. It stops the day only when <paramref name="stops"/> says it is about you
+    /// (your man wins the Ballon d'Or): the world's news is read on Home, gathered from the day you
+    /// last pressed Continue (Feed), and a run of days no longer halts for each of them.
     /// </summary>
     internal void Breaking(DateOnly d, string kind, string headline, string text, long? club = null, long? player = null,
-                           bool yours = true, int weight = 80, IEnumerable<(string Label, string Value)>? facts = null)
+                           bool yours = true, int weight = 80, IEnumerable<(string Label, string Value)>? facts = null,
+                           bool stops = false)
     {
         NewsItem(d, kind, "world", weight, headline, text, club, player: player, yours: yours, breaking: true);
         Send(d, "news", headline, text, player is { } p ? "player" : club is { } cl ? "club" : null, player ?? club,
-            importance: Importance.Stop,
+            importance: stops ? Importance.Stop : Importance.Normal, read: !stops,
             data: new
             {
                 card = "breaking", kind, headline, text,
@@ -152,7 +155,7 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// A league's season settled: its champions, and a club anybody has heard of going down. Your
-    /// own league's stops the day; the leagues you would have heard of make the paper.
+    /// own league's is Breaking news on Home; the leagues you would have heard of make the paper.
     /// </summary>
     internal void TablesSettledNews(long competition, int season, DateOnly d)
     {
@@ -583,4 +586,52 @@ public sealed partial class CareerGame
     public long? EditionOn(string date) =>
         _conn.ExecuteScalar<long?>("SELECT id FROM career_edition WHERE date >= @date ORDER BY date LIMIT 1", new { date })
         ?? _conn.ExecuteScalar<long?>("SELECT id FROM career_edition WHERE date <= @date ORDER BY date DESC LIMIT 1", new { date });
+
+    // ---- the news since you last pressed Continue (Home's news card) ----
+
+    /// <summary>Where the last run began: the last story written before it, and the day it was.</summary>
+    const string FeedFromKey = "career_news_seen_id", FeedFromDayKey = "career_news_seen_day";
+
+    /// <summary>A story on Home's news card.</summary>
+    public sealed record NewsFeedItem(long Id, string Date, string Kind, int Weight, string Headline, string? Text,
+                                  long? ClubId, string? Club, long? PlayerId, bool Yours, bool Breaking);
+
+    /// <summary>The stories of a run of days, biggest first, and the days they cover.</summary>
+    public sealed record NewsFeed(string From, string To, int Count, List<NewsFeedItem> Items);
+
+    /// <summary>
+    /// A run of days starts: everything written so far has had its turn on Home, and the card will
+    /// show only what the run writes. Called when you press Continue or run on to a day, not for
+    /// each day of the run, so a run of three weeks is one list and a run of one day is another.
+    /// </summary>
+    public void MarkFeed()
+    {
+        var c = Require();
+        db.SetMeta(FeedFromKey, (_conn.ExecuteScalar<long?>("SELECT max(id) FROM career_news_item") ?? 0)
+            .ToString(CultureInfo.InvariantCulture));
+        db.SetMeta(FeedFromDayKey, c.GameDate);
+    }
+
+    /// <summary>
+    /// What the world did from the day you last pressed Continue to today: every story written since,
+    /// nothing older and nothing missed, so a long run is read in one place rather than stopped for.
+    /// A career that has never marked a run shows its last week. The biggest come first; a run
+    /// that wrote more than the card can hold keeps the rest for the card to scroll to.
+    /// </summary>
+    public NewsFeed Feed()
+    {
+        var c = Require();
+        var mark = db.GetMeta(FeedFromKey) is { } m && long.TryParse(m, CultureInfo.InvariantCulture, out var id) ? id : (long?)null;
+        var from = mark != null ? db.GetMeta(FeedFromDayKey) ?? c.GameDate : Iso(c.Date.AddDays(-7));
+        var rows = _conn.Rows<(long Id, string Date, string Kind, long Weight, string Headline, string? Text, long? Club,
+                               string? ClubName, long? Player, long Yours, long Breaking)>("""
+            SELECT n.id, n.date, n.kind, n.weight, n.headline, n.text, n.club_id, cl.name, n.player_id, n.yours, n.breaking
+            FROM career_news_item n LEFT JOIN club cl ON cl.id = n.club_id
+            WHERE (@mark IS NULL AND n.date >= @from OR n.id > @mark) AND n.date <= @today
+            ORDER BY n.breaking DESC, n.weight DESC, n.date DESC, n.id DESC
+            """, new { mark, from, today = c.GameDate });
+        var items = rows.Take(60).Select(r => new NewsFeedItem(r.Id, r.Date, r.Kind, (int)r.Weight, r.Headline, r.Text, r.Club,
+            r.ClubName, r.Player, r.Yours != 0, r.Breaking != 0)).ToList();
+        return new NewsFeed(from, c.GameDate, rows.Count, items);
+    }
 }

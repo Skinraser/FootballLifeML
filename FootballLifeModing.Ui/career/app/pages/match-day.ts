@@ -1,14 +1,15 @@
-import { Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, reason } from '../core/format';
-import { ExportReport, GameLinkStatus, MarkTarget, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView, TodayXi } from '../core/models';
+import { ExportReport, Fixture, GameLinkStatus, MarkTarget, MatchView, OppositionReport, StandingRow, Tactics, TalkOptionsView, TodayXi } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { firstValue, openCareerDialog } from '../shared/dialogs';
 import { ScoreData, ScoreDialog, ScoreResult, TalkData, TalkDialog } from '../shared/match-dialogs';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TodayXiData, TodayXiDialog, xiChanges } from '../shared/today-xi-dialog';
+import { MatchPreview } from '../shared/match-preview';
 
 /** The match runner's steps, in words. */
 function ordinal(n: number) {
@@ -31,7 +32,7 @@ const STAGES: Record<string, string> = {
  */
 @Component({
   selector: 'fl-match-day',
-  imports: [Crest, RouterLink],
+  imports: [Crest, RouterLink, MatchPreview],
   template: `
     @if (match(); as m) {
       <div class="md-screen">
@@ -49,7 +50,15 @@ const STAGES: Record<string, string> = {
             <span class="k">{{ compLine(m) }}</span>
             <span class="muted">{{ where(m) }}</span>
           </div>
-          @if (odds(m); as o) {
+          @if (m.fixture.homeGoals === null) {
+            <!-- where you are in getting it played: the match, the team, then playing it -->
+            <div class="steps">
+              <span [class.on]="onPreview()"><i>1</i>The match</span>
+              <span [class.on]="!onPreview()"><i>2</i>Your team</span>
+              <span><i>3</i>Play it</span>
+            </div>
+          }
+          @if (!onPreview() && odds(m); as o) {
             <div class="odds">
               <div class="meter"><i [style.width.%]="o.home" class="h"></i><i [style.width.%]="o.draw" class="d"></i><i [style.width.%]="o.away" class="a"></i></div>
               <div class="lg"><span><b>{{ o.home }}%</b> win</span><span><b>{{ o.draw }}%</b> draw</span><span><b>{{ o.away }}%</b> win</span></div>
@@ -57,6 +66,35 @@ const STAGES: Record<string, string> = {
           }
         </section>
 
+        @if (onPreview()) {
+          <!-- the first step: the match before the team (shared/match-preview.ts), each side's run beside it -->
+          <div class="row">
+            <section class="panel preview">
+              <fl-match-preview [match]="m" [table]="table()" [ours]="oursId(m)" [nation]="nationPlays(m)" [today]="state.info()?.date ?? null" />
+            </section>
+            <section class="panel work runs-card" data-pad-list>
+              @for (r of runs(); track r.name) {
+                <div class="head-row"><span class="k">{{ r.ours ? 'Your last five' : 'Their last five' }}</span><span class="spacer"></span>
+                  <span class="muted">{{ r.name }}@if (r.points !== null) { · {{ r.points }} pts }</span></div>
+                <div class="runs">
+                  @for (f of r.last; track f.id) {
+                    <div class="r">
+                      <span class="d">{{ f.day }}</span>
+                      <fl-crest kind="clubs" [id]="f.oppId" [name]="f.opp" style="--crest-size: 20px" />
+                      <span class="o">{{ f.opp }} <span class="muted">{{ f.ha }}</span></span>
+                      <span class="s">{{ f.score }}</span>
+                      <span class="res" [class]="f.result">{{ f.result }}</span>
+                    </div>
+                  } @empty { <p class="muted">Nothing played yet this season.</p> }
+                </div>
+              }
+              <button class="pick" data-pad-row data-first (keydown)="listKey($event)" (click)="pickTeam(m)">
+                <kbd>X</kbd><span><b>Pick the team</b><small>the XI on the pitch, a word before kick-off, then how you play it</small></span>
+                <span class="arrow">›</span>
+              </button>
+            </section>
+          </div>
+        } @else {
         <div class="row">
           <!-- the two sides -->
           <section class="panel sides">
@@ -191,6 +229,7 @@ const STAGES: Record<string, string> = {
             }
           </section>
         </div>
+        }
       </div>
     } @else {
       <div class="md-screen empty"><section class="panel"><p class="muted">No match to get ready for.</p></section></div>
@@ -286,6 +325,38 @@ const STAGES: Record<string, string> = {
     .score-box { text-align: center; }
     .big-score { font: 700 48px var(--heading); letter-spacing: .04em; }
 
+    /* the steps, as the offer popup draws them (offer-dialog.ts) */
+    .steps { margin-left: auto; display: flex; gap: 6px; flex: none; }
+    .steps + .odds { margin-left: 18px; }
+    .steps span { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      font: 600 13px var(--body-font); color: var(--faint); border: 1px solid var(--line); }
+    .steps i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center;
+      justify-content: center; background: var(--fill); font-size: 11px; }
+    .steps span.on { color: var(--text); border-color: var(--accent); }
+    .steps span.on i { background: var(--accent); color: var(--accent-ink); }
+
+    /* the first step: the match, and each side's run */
+    .panel.preview { padding: 0; display: flex; flex-direction: column; border-color: var(--accent-line); }
+    .preview fl-match-preview { flex: 1; min-height: 0; }
+    .runs-card { gap: 10px; }
+    .runs { display: flex; flex-direction: column; }
+    .runs .r { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr) auto 22px; gap: 10px; align-items: center;
+      height: 30px; border-bottom: 1px solid var(--row-line); font-size: 13px; }
+    .runs .d { color: var(--faint); font: 700 12px var(--heading); }
+    .runs .o { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .runs .s { font: 700 15px var(--heading); }
+    .res { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center;
+      font: 800 12px var(--heading); color: #0b1220; background: var(--draw); }
+    .res.W { background: var(--win); } .res.L { background: var(--loss); }
+    .pick { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 0; border-radius: 14px;
+      text-align: left; cursor: pointer; color: #1A1205; background: linear-gradient(180deg, #FFCD63, #EFA42A);
+      box-shadow: 0 8px 20px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .pick:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pick kbd { width: 24px; height: 24px; background: #5AA9FF; margin: 0; }
+    .pick b { display: block; font: 800 20px var(--heading); }
+    .pick small { display: block; font-size: 12px; opacity: .8; }
+    .pick .arrow { margin-left: auto; font: 800 26px var(--heading); }
+
     @media (max-width: 1500px) { .row { grid-template-columns: minmax(0, 1fr) 420px; } }
   `,
 })
@@ -301,6 +372,63 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
 
   /** The match being got ready, from ?fixture=. */
   readonly fixture = input<string | undefined>();
+  /** ?step=team: past the first step, the match, to the team; without it a match to play opens on the match. */
+  readonly step = input<string | undefined>();
+
+  /** The first step: a match still to play, before you go on to the team. */
+  protected readonly onPreview = computed(() => {
+    const m = this.match();
+    return !!m && m.fixture.homeGoals === null && this.step() !== 'team';
+  });
+
+  /** Each side's last five, yours first, from its own fixtures. */
+  protected readonly runs = signal<{ name: string; ours: boolean; points: number | null;
+    last: { id: number; day: string; oppId: number; opp: string; ha: string; score: string; result: string }[] }[]>([]);
+
+  constructor() {
+    super();
+    // the step changes without the match loading again: the hints and the focus follow it
+    effect(() => {
+      this.step();
+      const m = untracked(() => this.match());
+      if (!m) return;
+      untracked(() => {
+        const first = this.onPreview();
+        this.setHints(first ? 'X Pick the team · View Tactics' : this.hints);
+        if (first && this.runs().length === 0) void this.loadRuns(m);
+        padFocus(first ? '.work [data-first]' : ['.work [data-way="watch"]:not(:disabled)', '.work [data-pad-row]:not(:disabled)'], { take: true });
+      });
+    });
+  }
+
+  /** X on the first step: on to the team. The match's step stays one step back (LS) behind it. */
+  protected pickTeam(m: MatchView) {
+    void this.router.navigate(['/matchday'], { queryParams: { fixture: m.fixture.id, step: 'team' } });
+  }
+
+  /** Your side in it: the country you manage when it plays, else your club. */
+  protected oursId(m: MatchView): number | null {
+    const info = this.state.info();
+    return this.nationPlays(m) ? info?.nationTeamId ?? null : info?.clubId ?? null;
+  }
+
+  private async loadRuns(m: MatchView) {
+    const ours = this.oursId(m);
+    const sides = [m.fixture.homeId, m.fixture.awayId].sort((a, b) => (a === ours ? -1 : b === ours ? 1 : 0));
+    const lists = await Promise.all(sides.map(id => this.api.fixtures({ clubId: id }).catch(() => [] as Fixture[])));
+    this.runs.set(sides.map((id, i) => {
+      const played = lists[i].filter(f => f.homeGoals !== null && (f.homeId === id || f.awayId === id)).slice(-5).reverse();
+      const fx = played.map(f => {
+        const home = f.homeId === id;
+        const us = home ? f.homeGoals! : f.awayGoals!, them = home ? f.awayGoals! : f.homeGoals!;
+        return { id: f.id, day: new Date(f.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+          oppId: home ? f.awayId : f.homeId, opp: home ? f.away : f.home, ha: home ? 'H' : 'A',
+          score: `${us}–${them}`, result: us > them ? 'W' : us < them ? 'L' : 'D' };
+      });
+      const points = fx.length ? fx.reduce((p, f) => p + (f.result === 'W' ? 3 : f.result === 'D' ? 1 : 0), 0) : null;
+      return { name: id === m.fixture.homeId ? m.fixture.home : m.fixture.away, ours: id === ours, points, last: fx };
+    }));
+  }
 
   protected readonly match = signal<MatchView | null>(null);
   protected readonly tactics = signal<Tactics | null>(null);
@@ -338,14 +466,18 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
     this.tactics.set(tactics);
     this.link.set(link);
     void this.api.opposition(id).then(r => this.report.set(r)).catch(() => undefined);
-    // where the two stand, for the line under the names (a league match only: a cup tie has no table)
-    if (match.fixture.kind === 'league') void this.api.home().then(h => this.table.set(h.table)).catch(() => undefined);
+    // where the two stand: the line under the names, and the match's own step. A cup tie between two
+    // clubs of your league still has them in it; a club from elsewhere simply has no place shown
+    void this.api.home().then(h => this.table.set(h.table)).catch(() => undefined);
+    const first = this.onPreview();
+    this.setHints(first ? 'X Pick the team · View Tactics' : this.hints);
+    if (first) void this.loadRuns(match);
     if (match.fixture.yours && match.fixture.homeGoals === null) void this.loadTalk(id);
     if (link.installed && match.fixture.homeGoals === null) void this.api.markTargets(id).then(t => this.markTargets.set(t)).catch(() => this.markTargets.set([]));
     else this.markTargets.set([]);
     if (link.play.running) this.watch();
     // the focus starts on what comes next: the report once it is played, else kicking off here
-    padFocus(match.fixture.homeGoals !== null ? '.work [data-first]' : ['.work [data-way="watch"]:not(:disabled)', '.work [data-pad-row]:not(:disabled)']);
+    padFocus(match.fixture.homeGoals !== null || first ? '.work [data-first]' : ['.work [data-way="watch"]:not(:disabled)', '.work [data-pad-row]:not(:disabled)']);
   }
 
   override ngOnDestroy() {
@@ -677,6 +809,7 @@ export class MatchDayPage extends CareerPage implements OnDestroy {
   /** X: kick off here, on the day. */
   protected override primary() {
     const m = this.match();
+    if (m && this.onPreview()) return this.pickTeam(m);
     if (m && m.fixture.homeGoals === null && this.today())
       void this.router.navigate(['/match'], { queryParams: { fixture: m.fixture.id } });
   }

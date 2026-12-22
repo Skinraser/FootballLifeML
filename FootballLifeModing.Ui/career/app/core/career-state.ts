@@ -6,7 +6,7 @@ import { AlertsDialog } from '../shared/alerts-dialog';
 import { openSeasonReview } from '../shared/season-review-dialog';
 import { FriendliesDialog } from '../shared/friendlies-dialog';
 import { CareerApi } from './career-api';
-import { CareerInfo, ContinueResult, Message } from './models';
+import { CareerInfo, ContinueResult, HomeView, Message } from './models';
 
 export type Side = 'club' | 'nation';
 const SIDE_KEY = 'fl-career-side';
@@ -37,6 +37,45 @@ export class CareerState {
    * your own matches on it, so each result shows as its day is done rather than when the run ends.
    */
   readonly dayDone = signal(0);
+
+  /**
+   * Your match is today and still to play. The career lands on Home when a run reaches it, and
+   * from then on Continue — the top bar's, Home's, Start — goes to the match rather than past it.
+   * Read off Home's answer (noteHome), so a reload on match day still knows.
+   */
+  readonly matchToday = signal<{ fixture: number; date: string } | null>(null);
+
+  /** Home's answer, read for whether your next match is today. */
+  noteHome(h: HomeView) {
+    const n = h.next;
+    this.matchToday.set(n && n.id > 0 && n.homeGoals === null && n.date === h.career.date ? { fixture: n.id, date: n.date } : null);
+  }
+
+  /** Match day: its first step, the match before the team (pages/match-day.ts). */
+  goToMatch() {
+    const m = this.matchToday();
+    if (m) void this.router.navigate(['/matchday'], { queryParams: { fixture: m.fixture } });
+    else void this.router.navigateByUrl('/fixtures');
+  }
+
+  /**
+   * A run begins: what the world has written so far has had its turn on Home, and the news card
+   * will hold only what this run writes (CareerGame.MarkFeed).
+   */
+  private async markNews() {
+    await this.api.newsMark().catch(() => false);
+  }
+
+  /**
+   * Whether a match of yours is still waiting today, asked again rather than trusted: the bar's
+   * answer can be a moment old when a result has just gone in.
+   */
+  private async stillToday(): Promise<boolean> {
+    if (!this.matchToday()) return false;
+    const h = await this.api.home().catch(() => null);
+    if (h) this.noteHome(h);
+    return this.matchToday() !== null;
+  }
 
   /**
    * Which of your teams the screens show: the club or the country you manage beside it. The Team
@@ -184,8 +223,11 @@ export class CareerState {
   async continue() {
     const info = this.info();
     if (!info?.started || this.busy()) return;
+    // your match is today: Continue is the way to it, not past it
+    if (await this.stillToday()) { this.goToMatch(); return; }
     this.busy.set(true);
     try {
+      await this.markNews();
       // a day at a time, the clock moved on after each so the calendar shows the days going by
       // rather than jumping to the next match day when it is all over. Only the clock, though:
       // bumping the version makes the open screen load everything it shows again — the home page
@@ -202,7 +244,7 @@ export class CareerState {
         played += r.simulated;
       }
       this.tell(r, r.stopped === 'day' ? `${r.date}: ${played} matches played` : r.text);
-      if (r.stopped === 'match') this.openMatchDay(r);
+      if (r.stopped === 'match') this.landForMatch(r);
       // a friendly of your country's not on the fixture list is played where its squad is picked
       else if (r.stopped === 'international') this.router.navigateByUrl('/country');
       // the season's end is a report worth reading rather than a line in a toast: the league's
@@ -210,8 +252,8 @@ export class CareerState {
       else if (r.stopped === 'season-end') this.router.navigateByUrl('/competition');
     } catch (e) {
       this.notify.error(e);
-      // the usual reason: your match is waiting
-      if (e instanceof Error && e.message.includes('is today')) this.router.navigateByUrl('/fixtures');
+      // the usual reason: your match is waiting, and Home has the way to it
+      if (e instanceof Error && e.message.includes('is today')) this.router.navigateByUrl('/');
     } finally {
       this.busy.set(false);
       await this.changed();
@@ -219,13 +261,13 @@ export class CareerState {
   }
 
   /**
-   * The career stopped because a match of yours is due: that match has a screen of its own, and
-   * it is the one to open. Without the fixture the server named there is nothing to open, so the
-   * fixture list stands in — it is where the match day is reached from by hand.
+   * The career stopped because a match of yours is due. It lands on Home, where the news of the
+   * run is and the match's own button: the match is one press away, and nothing is missed on the
+   * way to it. Without the fixture the server named, Home finds it from its own answer.
    */
-  private openMatchDay(r: ContinueResult) {
-    if (r.fixture) this.router.navigate(['/matchday'], { queryParams: { fixture: r.fixture } });
-    else this.router.navigateByUrl('/fixtures');
+  private landForMatch(r: ContinueResult) {
+    if (r.fixture) this.matchToday.set({ fixture: r.fixture, date: r.date });
+    this.router.navigateByUrl('/');
   }
 
   /**
@@ -244,6 +286,7 @@ export class CareerState {
     this.busy.set(true);
     this.simulatingTo.set(date);
     try {
+      await this.markNews();
       for (let step = 0; step < 2000; step++) {
         const r = await this.api.simulateTo(date, 1, true);
         await this.refresh();
@@ -252,7 +295,7 @@ export class CareerState {
         // your match on the day itself: the day is reached, and the match is yours to play
         if (r.date >= date && (r.stopped === 'match' || r.stopped === 'international')) {
           this.tell(r, r.text);
-          if (r.stopped === 'match') this.openMatchDay(r);
+          if (r.stopped === 'match') this.landForMatch(r);
           else this.router.navigateByUrl('/country');
           return;
         }
@@ -263,7 +306,7 @@ export class CareerState {
         // it stopped short of the day asked for, and said why: that is worth reading
         if (r.stopped !== 'day') {
           this.tell(r, r.text);
-          if (r.stopped === 'match') this.openMatchDay(r);
+          if (r.stopped === 'match') this.landForMatch(r);
           return;
         }
       }

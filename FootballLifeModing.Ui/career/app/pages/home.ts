@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day, money, ordinal, outcome } from '../core/format';
-import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow, Ticker } from '../core/models';
+import { DressingRoomView, Fixture, HomeView, MatchView, NewsFeed, NewsFeedItem, OfferView, PlaceMark, SquadRow, StandingRow, Ticker } from '../core/models';
 import { openCareerDialog } from '../shared/dialogs';
 import { PaperData, PaperDialog } from '../shared/paper-dialog';
 import { CareerPage } from '../shared/career-page';
@@ -25,19 +25,11 @@ interface Todo {
   done: boolean;
 }
 
-/** A row of the head-to-head tape: the same number for both clubs, with a bar each way. */
-interface Tape {
-  key: string;
-  left: string;
-  right: string;
-  leftWidth: string;
-  rightWidth: string;
-}
-
 /**
- * Home, as the design canvas draws it: the match in front of you across the top left, what is
- * waiting on your desk beside it, and underneath the table, the season so far, the club's pulse
- * and the run-in.
+ * Home: the next match on one line and the world's news since you last pressed Continue across
+ * the top left, what is waiting on your desk beside it, and underneath the table and the season
+ * so far. The match itself — the two sides, the odds, the scorers — is match day's first step
+ * (shared/match-preview.ts): you read it on the way to picking the team, not every day before.
  */
 @Component({
   selector: 'fl-home',
@@ -46,118 +38,65 @@ interface Tape {
     @if (home(); as h) {
       <div class="home">
 
-        <!-- ---------------------------------------------------- the next match -->
-        <section class="panel preview" aria-label="Match preview">
-          <div class="glow" aria-hidden="true"></div>
-          <svg class="pitch" viewBox="0 0 1100 300" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="30" y="20" width="1040" height="260" /><path d="M550 20v260" />
-            <circle cx="550" cy="150" r="70" /><rect x="30" y="80" width="120" height="140" /><rect x="950" y="80" width="120" height="140" />
-          </svg>
-
-          @if (h.next; as n) {
-            <div class="pre-head">
-              <span class="comp"><i></i>{{ n.competition ?? h.career.competition }}@if (n.round) { <span> · Round {{ n.round }}</span> }</span>
-              <span class="muted">{{ atHome() ? 'Home' : 'Away' }} · {{ day(n.date) }}</span>
+        <div class="home-left">
+          <!-- ------------------------------------------------ the next match, one line -->
+          <!-- the match itself is match day's first step (shared/match-preview.ts); Home only says when -->
+          <section class="panel next-line" [class.today]="matchDay()" aria-label="Next match">
+            <span class="label">Next</span>
+            @if (h.next; as n) {
+              <div class="pair">
+                <fl-crest kind="clubs" [id]="n.homeId" [flTeam]="n.homeId" [name]="n.home" style="--crest-size: 34px" />
+                <b>{{ n.home }}</b><span class="v">v</span><b>{{ n.away }}</b>
+                <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 34px" />
+              </div>
+              <div class="info">
+                <span>{{ compLine(n) }}</span>
+                <small>{{ atHome() ? 'Home' : 'Away' }} · {{ shortDay(n.date) }}{{ standing() }}</small>
+              </div>
               <span class="spacer"></span>
-              <span class="label">Kick-off in</span>
-              <span class="n hot">{{ untilNext() }}</span>
-            </div>
-
-            <div class="sides">
-              <div class="side">
-                <fl-crest kind="clubs" [id]="n.homeId" [flTeam]="n.homeId" [name]="n.home" style="--crest-size: 72px" />
-                <div>
-                  <div class="club">{{ n.home }}</div>
-                  <div class="under">
-                    @if (rowOf(n.homeId); as r) {
-                      <span class="n">{{ ordinal(r.position) }}</span><span>{{ r.points }} pt{{ r.points === 1 ? '' : 's' }} · home</span>
-                    } @else { <span>home</span> }
-                  </div>
-                  <div class="form">@for (f of formOf(n.homeId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</div>
-                </div>
-              </div>
-
-              <div class="middle">
-                <div class="label">{{ weekday(n.date) }}</div>
-                <div class="n kick">{{ kickTime() }}</div>
+              @if (matchDay()) {
+                <span class="chip accent">Today</span>
+                <button class="go-match" (click)="state.goToMatch()"><kbd>X</kbd>Go to the match</button>
+              } @else {
                 @if (odds(); as o) {
-                  <div class="xi">
-                    <span>XI <b class="n">{{ o.homeXi }}</b></span>
-                    <span><b class="n">{{ o.awayXi }}</b> XI</span>
-                  </div>
-                  <div class="odds">
-                    <div class="meter">
-                      <span [style.width.%]="o.home"></span><span class="draw" [style.width.%]="o.draw"></span><span class="away" [style.width.%]="o.away"></span>
-                    </div>
-                    <div class="legend">
-                      <span><b class="n">{{ o.home }}%</b> win</span>
-                      <span><b class="n draw">{{ o.draw }}%</b> draw</span>
-                      <span><b class="n away">{{ o.away }}%</b> win</span>
-                    </div>
+                  <div class="mini">
+                    <div class="meter"><span [style.width.%]="o.home"></span><span class="draw" [style.width.%]="o.draw"></span><span class="away" [style.width.%]="o.away"></span></div>
+                    <small><b>{{ o.home }}%</b> · {{ o.draw }}% draw · {{ o.away }}%</small>
                   </div>
                 }
-              </div>
-
-              <div class="side away">
-                <div>
-                  <div class="club">{{ n.away }}</div>
-                  <div class="under">
-                    @if (rowOf(n.awayId); as r) {
-                      <span>{{ r.points }} pt{{ r.points === 1 ? '' : 's' }} · away</span><span class="n">{{ ordinal(r.position) }}</span>
-                    } @else { <span>away</span> }
-                  </div>
-                  <div class="form">@for (f of formOf(n.awayId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</div>
-                </div>
-                <fl-crest kind="clubs" [id]="n.awayId" [flTeam]="n.awayId" [name]="n.away" style="--crest-size: 72px" />
-              </div>
-            </div>
-
-            <div class="pre-foot" [class.single]="tape().length === 0">
-              <!-- the comparison needs both clubs in one table, which a national team's match hasn't -->
-              @if (tape().length) {
-              <div class="tape">
-                @for (r of tape(); track r.key) {
-                  <div class="tape-row">
-                    <span class="n left">{{ r.left }}</span>
-                    <span class="bar l"><i [style.width]="r.leftWidth"></i></span>
-                    <span class="key">{{ r.key }}</span>
-                    <span class="bar r"><i [style.width]="r.rightWidth"></i></span>
-                    <span class="n right">{{ r.right }}</span>
-                  </div>
-                }
-              </div>
+                <div class="until"><span class="label">Kick-off in</span><span class="n">{{ untilNext() }}</span></div>
               }
+            } @else {
+              <span class="muted">Nothing left to play this season.</span>
+            }
+          </section>
 
-              <div class="battle">
-                <span class="label">Top scorers</span>
-                @for (p of battle(); track p.id) {
-                  <div class="man">
-                    <span class="rating" [class]="(p.level ? ratingClass(p.level) : 'rating unseen') + (('' + (p.levelRead ?? '')).includes('–') ? ' range' : '')">{{ p.levelRead ?? p.level }}</span>
-                    <div>
-                      <b>{{ p.name }}</b>
-                      <small>{{ p.position }} · {{ p.side }} · {{ p.apps }} games</small>
-                    </div>
-                    <span class="n goals">{{ p.goals }}</span>
-                  </div>
-                }
-                <div class="out">
-                  <span class="label">Out</span>
-                  <span class="who">
-                    @for (p of outs().ours; track p.id) { <span><b>{{ p.name }}</b> {{ p.unavailable }}</span> }
-                    @if (outs().ours.length === 0) { <span>nobody of ours</span> }
-                    <span class="sep">·</span>
-                    <span>theirs:</span>
-                    @for (p of outs().theirs; track p.id) { <span><b>{{ p.name }}</b> {{ p.unavailable }}</span> }
-                    @if (outs().theirs.length === 0) { <span>nobody</span> }
-                  </span>
-                </div>
-              </div>
+          <!-- ------------------------------------- the world's news since you last pressed Continue -->
+          <section class="panel news" aria-label="Around the world">
+            <div class="card-head">
+              <i class="dot"></i>
+              <span class="label strong">Around the world</span>
+              <span class="range">{{ newsRange() }}</span>
+              <span class="spacer"></span>
+              <span class="muted">{{ newsCount() }}</span>
+              @if (ticker(); as tk) { <a (click)="openPaper(tk.editionId)">The paper ›</a> }
             </div>
-          } @else {
-            <div class="pre-head"><span class="comp"><i></i>{{ h.career.competition }}</span></div>
-            <p class="empty-state">Nothing left to play this season.</p>
-          }
-        </section>
+            <div class="news-list" data-pad-list>
+              @for (s of news()?.items ?? []; track s.id) {
+                <button class="story" data-pad-row (keydown)="listKey($event)" (click)="openStory(s)">
+                  @if (s.clubId) { <fl-crest kind="clubs" [id]="s.clubId" [name]="s.club ?? ''" style="--crest-size: 20px" /> } @else { <span></span> }
+                  <div class="what">
+                    <span class="line"><small class="kind" [class]="'kind ' + kindOf(s.kind).tone">{{ kindOf(s.kind).label }}</small>@if (s.text) { <small class="txt">{{ s.text }}</small> }</span>
+                    <b>{{ s.headline }}</b>
+                  </div>
+                  <span class="day">{{ weekdayShort(s.date) }}</span>
+                </button>
+              } @empty {
+                <p class="empty-state">Nothing from the rest of the world since you last pressed Continue.</p>
+              }
+            </div>
+          </section>
+        </div>
 
         <!-- ------------------------------------------------ before you advance -->
         <section class="panel desk" aria-label="Before you advance">
@@ -174,18 +113,6 @@ interface Tape {
               {{ waiting() === 0 ? 'All clear' : waiting() + ' waiting' }}</span>
           </div>
           <div class="todos" data-pad-list>
-            <!-- the latest paper, one line at the top of the desk (docs/news-and-stories.md) -->
-            @if (ticker(); as tk) {
-              <button class="todo ticker" data-pad-row (keydown)="listKey($event)" (click)="openPaper(tk.editionId)">
-                <span class="icon paper">P</span>
-                <div class="what">
-                  <span class="line"><small class="tag paper">The paper</small><small class="when">{{ tk.kind === 'midweek' ? 'Midweek' : 'Monday' }}</small></span>
-                  <b>{{ tk.headlines[0] }}</b>
-                  @if (tk.headlines.length > 1) { <small class="sub">{{ tk.headlines.slice(1, 3).join(' · ') }}</small> }
-                </div>
-                <span class="go">Read ›</span>
-              </button>
-            }
             @for (t of todos(); track t.title) {
               <button class="todo" [class.done]="t.done" data-pad-row [attr.data-open]="t.done ? null : ''" (keydown)="listKey($event)" [routerLink]="t.to">
                 <span class="icon" [style.background]="t.tone + '22'" [style.color]="t.tone">
@@ -217,9 +144,14 @@ interface Tape {
               <span>Wages used <b class="n">{{ wagesUsed() }}%</b></span>
             </div>
           </div>
+          <!-- your match is today: the desk's button goes to it (CareerState.matchToday) -->
           <button class="go-on" (click)="state.continue()" [disabled]="state.busy()">
             <kbd class="x">X</kbd>
-            <span><b>Continue</b><small>{{ continueNote() }}</small></span>
+            @if (matchDay()) {
+              <span><b>Go to the match</b><small>{{ h.next?.home }} v {{ h.next?.away }} · the match, then your team</small></span>
+            } @else {
+              <span><b>Continue</b><small>{{ continueNote() }}</small></span>
+            }
           </button>
         </section>
 
@@ -272,7 +204,7 @@ interface Tape {
               }
               @empty { <p class="empty-state">Nothing played yet.</p> }
             </div>
-            <span class="label">{{ h.next ? 'After ' + weekday(h.next.date) : 'Still to play' }}</span>
+            <span class="label">{{ h.next ? (matchDay() ? 'After today' : 'After ' + weekday(h.next.date)) : 'Still to play' }}</span>
             <div class="ahead">
               @for (f of runIn(); track f.id) {
                 <a class="fix" routerLink="/fixtures">
@@ -307,85 +239,58 @@ interface Tape {
     .label.hot { color: var(--accent); }
     .label.strong { color: var(--text); }
 
-    /* ------------------------------------------------------------- the preview */
-    .preview { display: flex; flex-direction: column; padding: 0; min-height: 0; }
-    .preview .glow { position: absolute; inset: 0;
-      background: radial-gradient(520px 300px at 18% 34%, rgba(150, 96, 64, .3), transparent 70%),
-                  radial-gradient(520px 300px at 82% 34%, rgba(30, 138, 85, .26), transparent 70%); }
-    .preview .pitch { position: absolute; left: 0; top: 0; width: 100%; height: 300px; fill: none;
-      stroke: rgba(255, 255, 255, .05); stroke-width: 1.5; }
-    .preview > :not(.glow):not(.pitch) { position: relative; }
+    /* --------------------------------------------- the next match and the news */
+    .home-left { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .panel.next-line { flex: none; display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 12px 18px; }
+    .next-line .pair { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .next-line .pair b { font: 800 22px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .next-line .pair .v { color: var(--faint); font: 600 14px var(--heading); }
+    .next-line .info { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+    .next-line .info span, .next-line .info small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .next-line .info small { color: var(--faint); font-size: 12px; }
+    .next-line .mini { width: 170px; flex: none; display: flex; flex-direction: column; gap: 4px; }
+    .next-line .mini .meter { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; }
+    .next-line .mini .meter span { background: var(--accent); }
+    .next-line .mini .meter .draw { background: var(--draw); }
+    .next-line .mini .meter .away { background: var(--win); }
+    .next-line .mini small { font-size: 11px; color: var(--faint); }
+    .next-line .mini small b { color: var(--accent); font: 700 13px var(--heading); }
+    .next-line .until { text-align: right; flex: none; }
+    .next-line .until .n { display: block; font-size: 20px; color: var(--accent); }
+    .next-line.today { border-color: var(--accent-line); background: linear-gradient(180deg, rgba(245, 184, 61, .12), #0e1422); }
+    .next-line .go-match { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 0;
+      border-radius: 12px; cursor: pointer; color: var(--accent-ink); font: 800 17px var(--heading); white-space: nowrap;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent-lip));
+      box-shadow: 0 8px 20px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .next-line .go-match kbd { font: 800 11px var(--body-font); width: 22px; height: 22px; border-radius: 50%;
+      display: inline-grid; place-items: center; background: #5AA9FF; color: #1A1205; }
 
-    .pre-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px 0; flex: none; }
-    .pre-head .comp { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
-    .pre-head .comp i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-    .pre-head .n.hot { font-size: 20px; color: var(--accent); }
-
-    .sides { display: grid; grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr); align-items: center; gap: 16px; padding: 6px 22px 0; flex: none; }
-    .side { display: flex; align-items: center; gap: 16px; min-width: 0; }
-    .side > div { min-width: 0; }
-    .side fl-crest { flex: none; }
-    .side.away { justify-content: flex-end; text-align: right; }
-    /* one line, as on the canvas: a long name is cut rather than wrapped onto a second */
-    .side .club { font: 800 30px/1.1 var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .side .under { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); }
-    .side.away .under { justify-content: flex-end; }
-    .side .under .n { font-size: 16px; color: var(--text); }
-    .side .form { display: flex; gap: 3px; margin-top: 6px; }
-    .side.away .form { justify-content: flex-end; }
-
-    .middle { text-align: center; }
-    .middle .kick { font-size: 36px; line-height: 1; margin-top: 4px; letter-spacing: .02em; }
-    .xi { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--faint); }
-    .xi b { font-size: 15px; color: var(--text); }
-    .odds { margin-top: 6px; }
-    .odds .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
-    .odds .meter span { background: var(--accent); }
-    .odds .meter .draw { background: var(--draw); }
-    .odds .meter .away { background: var(--win); }
-    .odds .legend { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--faint); }
-    .odds .legend b { font-size: 14px; color: var(--accent); }
-    .odds .legend b.draw { color: var(--muted); }
-    .odds .legend b.away { color: #7fdca9; }
-
-    .pre-foot { flex: 1; min-height: 0; margin: 12px 16px 16px; display: grid; overflow: hidden;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
-    .pre-foot.single { grid-template-columns: minmax(0, 1fr); }
-    .tape { background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-around; gap: 4px; min-height: 0; }
-    .tape-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 110px minmax(0, 1fr) 34px; align-items: center; gap: 8px; }
-    .tape-row .n { font-size: 15px; }
-    .tape-row .right { text-align: right; }
-    .tape-row .key { text-align: center; font-size: 12px; color: var(--faint); }
-    .tape-row .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: flex; overflow: hidden; }
-    .tape-row .bar.l { justify-content: flex-end; }
-    .tape-row .bar i { display: block; height: 100%; border-radius: 3px; }
-    .tape-row .bar.l i { background: linear-gradient(90deg, rgba(196, 140, 98, .4), #d9a57c); }
-    .tape-row .bar.l i { background: var(--accent); }
-    .tape-row .bar.r i { background: var(--info); }
-
-    .battle { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; background: var(--inset);
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
-    .man { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-    /* the canvas's small ringed square; a scouted range ("78–81") widens it rather than spilling out */
-    .man .rating { min-width: 34px; height: 34px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; font: 800 15px var(--heading);
-      display: grid; place-items: center; white-space: nowrap; }
-    .man .rating.range { font-size: 12px; }
-    .man b { display: block; font: 700 15px var(--heading); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .man small { display: block; font-size: 12px; color: var(--faint); margin-top: 2px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .man .goals { font-size: 18px; }
-    .out { display: flex; gap: 10px; align-items: baseline; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
-      font-size: 12px; color: var(--faint); }
-    .out .who { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
-    .out b { color: var(--text); font-weight: 600; }
+    .panel.news { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    .news .range { font: 700 15px var(--heading); color: var(--text); }
+    .news .card-head a { cursor: pointer; }
+    .news-list { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-auto-rows: min-content; gap: 6px 14px; padding: 2px; }
+    .news-list .empty-state { grid-column: 1 / -1; margin: 0; }
+    .story { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px;
+      border-radius: 10px; background: var(--inset); border: 1px solid var(--line); color: var(--text); font: inherit;
+      text-align: left; cursor: pointer; min-width: 0; }
+    .story:focus { outline: none; border-color: var(--accent); background: rgba(245, 184, 61, .09); }
+    .story:hover b { color: var(--accent); }
+    .story .what { min-width: 0; }
+    .story .line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .story b { display: block; font: 700 15px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .story .txt { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .story .day { font: 700 12px var(--heading); color: var(--faint); }
+    .story .kind { flex: none; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px;
+      border-radius: 5px; white-space: nowrap; background: var(--fill); color: var(--muted); }
+    .kind.bad { background: var(--danger-soft); color: var(--pink); }
+    .kind.gold { background: var(--accent-soft); color: var(--accent); }
+    .kind.info { background: var(--info-soft); color: #8cc4ff; }
+    .kind.good { background: var(--good-soft); color: var(--good); }
+    .kind.purple { background: var(--purple-soft); color: #b3a8ff; }
 
     /* ---------------------------------------------------------------- the desk */
     .desk { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; padding: 0; min-height: 0; }
-    .todo.ticker { border-color: var(--accent-line); background: var(--accent-soft); }
-    .icon.paper { background: var(--accent-soft); color: var(--accent); font: 800 15px var(--heading); }
-    .tag.paper { background: var(--accent-soft); color: var(--accent); }
     .desk-head { display: flex; align-items: center; gap: 16px; padding: 20px 22px 14px; }
     .desk-head .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
     .desk-head .ring .n { width: 44px; height: 44px; border-radius: 50%; background: #111827; display: grid;
@@ -503,7 +408,7 @@ export class HomePage extends CareerPage {
   protected override readonly hasThird = true;
   protected readonly listKey = listKey;
 
-  /** X: on with the career, as Start does everywhere. */
+  /** X: on with the career, as Start does everywhere; on match day, to the match. */
   protected override primary() {
     void this.state.continue();
   }
@@ -518,8 +423,10 @@ export class HomePage extends CareerPage {
     void this.router.navigateByUrl('/competition');
   }
   protected readonly home = signal<HomeView | null>(null);
-  /** The latest edition's headlines, for the line at the top of the desk. */
+  /** The latest edition, which the news card's head opens. */
   protected readonly ticker = signal<Ticker | null>(null);
+  /** The world's stories from the day you last pressed Continue to today (CareerGame.Feed). */
+  protected readonly news = signal<NewsFeed | null>(null);
   private readonly dialog = inject(MatDialog);
   protected readonly day = day;
   protected readonly money = money;
@@ -527,9 +434,6 @@ export class HomePage extends CareerPage {
 
   private readonly offers = signal<OfferView[]>([]);
   private readonly squad = signal<SquadRow[]>([]);
-  private readonly theirSquad = signal<SquadRow[]>([]);
-  /** Your side in the next match: the club's squad, or the country's on its match day. */
-  private readonly ourSquad = signal<SquadRow[] | null>(null);
   private readonly room = signal<DressingRoomView | null>(null);
   private readonly fixtures = signal<Fixture[]>([]);
   private readonly places = signal<PlaceMark[]>([]);
@@ -563,15 +467,6 @@ export class HomePage extends CareerPage {
   });
 
   /**
-   * The career keeps a date, not a clock. Rather than invent a kick-off time, the middle of the
-   * card carries the day itself, which is the thing you are counting down to.
-   */
-  protected readonly kickTime = computed(() => {
-    const d = this.home()?.next?.date;
-    return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—';
-  });
-
-  /**
    * What the match looks like from the two XIs, which is the only honest basis the career has for
    * a forecast: the strengths the match screen itself shows, turned into three percentages.
    * They are read as the card is laid out — the home side's chance on the left, the away side's
@@ -589,57 +484,64 @@ export class HomePage extends CareerPage {
       homeXi: Math.round(m.homeStrength), awayXi: Math.round(m.awayStrength) };
   });
 
-  /** The last five results of a club, as its form string reads them. */
-  protected formOf(clubId: number): string[] {
-    return (this.rowOf(clubId)?.form ?? '').slice(-5).split('');
+  /** Your next match is today and still to play: Home says so, and its buttons go to it. */
+  protected readonly matchDay = computed(() => {
+    const h = this.home(), n = h?.next;
+    return !!n && n.homeGoals === null && n.date === h?.career.date;
+  });
+
+  /** "Premier League · Round 18", or the cup and its round. */
+  protected compLine(n: Fixture): string {
+    const comp = n.competition ?? this.home()?.career.competition ?? '';
+    return [comp, n.stage ?? (n.round ? `Round ${n.round}` : '')].filter(x => x).join(' · ');
   }
 
-  /** The four numbers the two clubs are compared on, each scaled against the bigger of the two. */
-  protected readonly tape = computed<Tape[]>(() => {
-    const h = this.home();
-    const n = h?.next;
-    if (!h || !n) return [];
-    const a = this.rowOf(n.homeId);
-    const b = this.rowOf(n.awayId);
-    if (!a || !b) return [];
-    const formPoints = (f: string) => f.slice(-5).split('').reduce((p, c) => p + (c === 'W' ? 3 : c === 'D' ? 1 : 0), 0);
-    const rows: [string, number, number][] = [
-      ['Points', a.points, b.points],
-      ['Scored', a.goalsFor, b.goalsFor],
-      ['Conceded', a.goalsAgainst, b.goalsAgainst],
-      ['Last five (pts)', formPoints(a.form ?? ''), formPoints(b.form ?? '')],
-    ];
-    return rows.map(([key, l, r]) => {
-      const span = Math.max(Math.abs(l), Math.abs(r), 1);
-      return {
-        key,
-        left: String(Math.abs(l)),
-        right: String(Math.abs(r)),
-        leftWidth: `${Math.round((Math.abs(l) / span) * 100)}%`,
-        rightWidth: `${Math.round((Math.abs(r) / span) * 100)}%`,
-      };
-    });
-  });
-
-  /** The man each side leads the line with: the top scorer of each squad. */
-  protected readonly battle = computed(() => {
-    const top = (list: SquadRow[]) => [...list].sort((x, y) => y.goals - x.goals || y.level - x.level)[0] ?? null;
-    const mine = top(this.ourSquad() ?? this.squad());
-    const theirs = top(this.theirSquad());
+  /** " · 4th v 5th", where both are in your table. */
+  protected readonly standing = computed(() => {
     const n = this.home()?.next;
-    const ourName = n ? (this.atHome() ? n.home : n.away) : '';
-    const theirName = n ? (this.atHome() ? n.away : n.home) : '';
-    return [
-      mine ? { ...mine, side: ourName } : null,
-      theirs ? { ...theirs, side: theirName } : null,
-    ].filter(p => p != null);
+    const a = n ? this.rowOf(n.homeId)?.position : undefined, b = n ? this.rowOf(n.awayId)?.position : undefined;
+    return a && b ? ` · ${ordinal(a)} v ${ordinal(b)}` : '';
   });
 
-  /** Who can't play on either side, as far as the squads say: two names a side at most. */
-  protected readonly outs = computed(() => {
-    const out = (list: SquadRow[]) => list.filter(p => p.unavailable).slice(0, 2);
-    return { ours: out(this.ourSquad() ?? this.squad()), theirs: out(this.theirSquad()) };
+  // ---------------------------------------------------------------- the news
+
+  /** "Tue 15 → Thu 17 Dec": the days the card covers, from the day you last pressed Continue. */
+  protected readonly newsRange = computed(() => {
+    const f = this.news();
+    if (!f) return '';
+    const from = this.shortDay(f.from), to = this.shortDay(f.to);
+    return from === to ? to : `${from} → ${to}`;
   });
+
+  protected readonly newsCount = computed(() => {
+    const f = this.news();
+    if (!f || f.count === 0) return '';
+    const shown = f.items.length;
+    return `${f.count} ${f.count === 1 ? 'story' : 'stories'} since you pressed Continue` + (f.count > shown ? ` · the biggest ${shown}` : '');
+  });
+
+  /** What a story is, in the chip's few letters and colour. */
+  protected kindOf(kind: string): { label: string; tone: string } {
+    return ({
+      sacked: { label: 'Sacked', tone: 'bad' }, appointed: { label: 'Appointed', tone: 'info' },
+      retired: { label: 'Retires', tone: '' }, record: { label: 'Record', tone: 'gold' },
+      title: { label: 'Champions', tone: 'good' }, relegated: { label: 'Down', tone: 'bad' },
+      ballon: { label: "Ballon d'Or", tone: 'gold' }, sold: { label: 'Sold', tone: 'purple' },
+      homecoming: { label: 'Home', tone: 'purple' }, result: { label: 'Result', tone: '' },
+      haul: { label: 'Hat-trick', tone: 'good' }, retiring: { label: 'Retiring', tone: '' },
+      saga: { label: 'Saga', tone: 'purple' }, jeered: { label: 'Jeered', tone: 'bad' },
+    } as Record<string, { label: string; tone: string }>)[kind] ?? { label: kind, tone: '' };
+  }
+
+  /** A: a story's club, or the paper when it has none. */
+  protected openStory(s: NewsFeedItem) {
+    if (s.clubId) void this.router.navigate(['/team'], { queryParams: { id: s.clubId } });
+    else { const tk = this.ticker(); if (tk) this.openPaper(tk.editionId); }
+  }
+
+  protected weekdayShort(iso: string): string {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short' });
+  }
 
   /** The club you meet next, ringed in the table. */
   protected isNextOpponent(clubId: number): boolean {
@@ -896,7 +798,10 @@ export class HomePage extends CareerPage {
       this.api.tablePlaces().catch(() => []),
     ]);
     this.home.set(home);
+    this.state.noteHome(home);
+    this.setHints(this.matchDay() ? 'A Open · X Go to the match · Y Set line-up · View Full table' : this.hints);
     void this.api.ticker().then(t => this.ticker.set(t)).catch(() => this.ticker.set(null));
+    void this.api.news().then(f => this.news.set(f)).catch(() => this.news.set(null));
     // a league longer than the card: your own row brought into view, the card's scroll and not the page's
     requestAnimationFrame(() => {
       const row = document.querySelector<HTMLElement>('.t-body [data-yours]');
@@ -911,20 +816,9 @@ export class HomePage extends CareerPage {
     this.fixtures.set(fixtures);
     this.places.set(places);
 
-    // the match itself: the two XIs' strengths, and the other club's squad for the key battle
+    // the two XIs' strengths, for the odds on the next-match line
     const next = home.next;
-    if (!next) { this.preview.set(null); this.theirSquad.set([]); return; }
-    const ours = this.ours();
-    const country = ours !== null && ours === home.career.nationTeamId;
-    const oppId = next.homeId === ours ? next.awayId : next.homeId;
-    const [match, theirs, mine] = await Promise.all([
-      next.id > 0 ? this.api.match(next.id).catch(() => null) : Promise.resolve(null),
-      this.api.squad(oppId).catch(() => []),
-      country ? this.api.squad(undefined, 'nation').catch(() => null) : Promise.resolve(null),
-    ]);
-    this.preview.set(match);
-    this.theirSquad.set(theirs);
-    this.ourSquad.set(mine);
+    this.preview.set(next && next.id > 0 ? await this.api.match(next.id).catch(() => null) : null);
   }
 
   protected shortDay(iso: string | null | undefined): string {

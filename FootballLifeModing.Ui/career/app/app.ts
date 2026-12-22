@@ -88,8 +88,9 @@ function parseHints(hints: string) {
           <span class="pad" [class.connected]="pad.status() !== 'No gamepad'" [title]="pad.status()"><i></i></span>
           <button class="advance" (click)="state.continue()" [disabled]="state.busy()">
             <span>
-              <b>{{ state.busy() ? 'Playing…' : 'Continue' }}</b>
-              <small>{{ nextMatch()?.text ?? 'to the next thing that wants you' }}</small>
+              <!-- your match is today: the button goes to it rather than past it (CareerState.matchToday) -->
+              <b>{{ state.busy() ? 'Playing…' : state.matchToday() ? 'Go to the match' : 'Continue' }}</b>
+              <small>{{ nextMatch() ? nextMatch()!.text + (state.matchToday() ? ' · today' : '') : 'to the next thing that wants you' }}</small>
             </span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="m6 6 6 6-6 6M13 6l6 6-6 6" />
@@ -373,6 +374,7 @@ export class App {
     }
     try {
       const h = await this.api.home();
+      this.state.noteHome(h);
       const n = h.next;
       this.nextUp.set(n
         ? { text: `${n.homeId === h.career.clubId ? 'Home' : 'Away'} · ${n.homeId === h.career.clubId ? n.away : n.home}`,

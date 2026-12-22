@@ -44,6 +44,17 @@ export abstract class CareerPage implements OnDestroy {
     this.page.clear(this.actions);
   }
 
+  /**
+   * The hint bar again, for a screen whose buttons change with what it shows: Home on match day,
+   * match day's two steps. The screen's own actions stay as they were.
+   */
+  protected setHints(hints: string) {
+    queueMicrotask(() => {
+      this.actions = { ...this.actions, hints };
+      this.page.set(this.actions);
+    });
+  }
+
   protected abstract load(): Promise<void>;
 
   /** X: the screen's main action, if it has one. */

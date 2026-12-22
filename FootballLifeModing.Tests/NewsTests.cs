@@ -162,4 +162,34 @@ public class NewsTests
         game.NameWorldAwards(Season, new DateOnly(Season + 1, 12, 1));
         Assert.Equal(1, conn.ExecuteScalar<long>("SELECT count(*) FROM message WHERE json_extract(data, '$.card') = 'breaking' AND json_extract(data, '$.kind') = 'ballon'"));
     }
+
+    [Fact]
+    public void Home_news_holds_the_last_run_and_the_world_never_stops_it()
+    {
+        var (tmp, db, structures, top) = SharedPhaseTests.World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", top[0], seed: 7);
+        var conn = db.Connection;
+        var today = conn.ExecuteScalar<string>("SELECT game_date FROM career")!;
+        var day = DateOnly.Parse(today, System.Globalization.CultureInfo.InvariantCulture);
+
+        // before the first run: the last week
+        game.NewsItem(day, "sacked", "world", 50, "An old story", club: top[1]);
+        Assert.Contains(game.Feed().Items, i => i.Headline == "An old story");
+
+        // a run starts: what came before it has had its turn, and only the run's stories show
+        game.MarkFeed();
+        game.NewsItem(day, "title", "world", 60, "A new story", club: top[1]);
+        game.Breaking(day, "sacked", "A big club sacks its man", "", top[2]);
+        var feed = game.Feed();
+        Assert.DoesNotContain(feed.Items, i => i.Headline == "An old story");
+        Assert.Equal(["A big club sacks its man", "A new story"], feed.Items.Select(i => i.Headline).ToArray());
+        Assert.Equal(today, feed.From);
+
+        // the world's breaking news is read on Home: it neither stops the day nor waits unread
+        Assert.Equal(0, conn.ExecuteScalar<long>(
+            "SELECT count(*) FROM message WHERE subject = 'A big club sacks its man' AND (importance <> 'normal' OR read = 0)"));
+    }
 }

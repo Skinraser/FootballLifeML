@@ -2675,6 +2675,14 @@ export interface Edition {
 
 export interface Ticker { editionId: number; date: string; kind: string; headlines: string[] }
 
+/** A story on Home's news card (CareerGame.Feed). */
+export interface NewsFeedItem {
+  id: number; date: string; kind: string; weight: number; headline: string; text: string | null;
+  clubId: number | null; club: string | null; playerId: number | null; yours: boolean; breaking: boolean;
+}
+/** The world's stories from the day you last pressed Continue to today, biggest first. */
+export interface NewsFeed { from: string; to: string; count: number; items: NewsFeedItem[] }
+
 export interface GameOfWeek {
   current: {
     fixtureId: number; date: string; home: CardClub; away: CardClub; stakes: string[];

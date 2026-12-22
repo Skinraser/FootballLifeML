@@ -189,6 +189,9 @@ static class CareerEndpoints
         g.MapGet("/paper", (World w, long? id) => Get(w, c => (id is { } e ? c.Edition(e) : c.LatestEdition())
                                                               ?? throw new KeyNotFoundException("no paper yet")));
         g.MapGet("/paper/ticker", (World w) => Get(w, c => c.Ticker()));
+        // Home's news card: the world's stories since the run began, and the mark a run sets as it starts
+        g.MapGet("/news", (World w) => Get(w, c => c.Feed()));
+        g.MapPost("/news/mark", (World w) => Quiet(w, c => { c.MarkFeed(); return true; }));
         g.MapGet("/paper/game-of-week", (World w) => Get(w, c => new { current = c.GameOfWeek(), fixtures = c.GamesOfWeek() }));
         g.MapGet("/diary", (World w, string? month) => Get(w, c => c.Diary(month) ?? throw new KeyNotFoundException("no diary yet")));
         g.MapGet("/diary/months", (World w) => Get(w, c => c.DiaryMonths()));
