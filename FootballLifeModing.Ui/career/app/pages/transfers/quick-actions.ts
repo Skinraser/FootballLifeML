@@ -10,6 +10,8 @@ export interface QuickTarget {
   id: number;
   name: string;
   clubId: number | null;
+  /** His club would lend him, for this percentage of his wages: the loan is the first thing offered. */
+  loanShare?: number | null;
   shortlisted: boolean;
   /** How well your scouts know him, 0–100: past 92 there is nothing left to send a scout for. */
   known: number;
@@ -28,8 +30,9 @@ export type QuickDone = { kind: 'shortlist'; on: boolean } | { kind: 'signed' } 
   template: `
     @if (target(); as t) {
       <div class="quick">
-        <button type="button" class="big-btn primary" [disabled]="busy()" (click)="offer('sign')">Make an offer</button>
-        @if (t.clubId) { <button type="button" class="big-btn" [disabled]="busy()" (click)="offer('loan')">Loan him</button> }
+        @if (t.loanShare != null) { <button type="button" class="big-btn primary" [disabled]="busy()" (click)="offer('loan')">Loan him</button> }
+        <button type="button" class="big-btn" [class.primary]="t.loanShare == null" [disabled]="busy()" (click)="offer('sign')">Make an offer</button>
+        @if (t.clubId && t.loanShare == null) { <button type="button" class="big-btn" [disabled]="busy()" (click)="offer('loan')">Loan him</button> }
         @if (showShortlist()) {
           <button type="button" class="big-btn" [disabled]="busy()" (click)="shortlist()">{{ t.shortlisted ? '★ On your shortlist' : 'Shortlist' }}</button>
         }

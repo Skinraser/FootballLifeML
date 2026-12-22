@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { CareerApi } from '../../core/career-api';
 import { CareerState } from '../../core/career-state';
 import { money } from '../../core/format';
-import { Finances, SavedSearch, SearchOptions, SearchQuery, SearchResult, SquadNeed } from '../../core/models';
+import { Finances, SavedSearch, SearchOption, SearchOptions, SearchQuery, SearchResult, SquadNeed } from '../../core/models';
 import { CareerPage } from '../../shared/career-page';
 
 // Transfers on a pad (docs/mockups/transfers-gamepad.html): the one screen that held the tabs, the
@@ -14,6 +14,12 @@ import { CareerPage } from '../../shared/career-page';
 
 /** A fresh search: the best fit first, a hundred to a page. */
 export const NEW_QUERY: SearchQuery = { sort: 'fit', page: 0, pageSize: 100 };
+
+/** "worth €1m–€5m", as the filters and the results name the value asked for; empty when none is. */
+export function worthLabel(q: SearchQuery): string {
+  const { minValue: from, maxValue: to } = q;
+  return from && to ? `worth ${money(from)}–${money(to)}` : from ? `worth ${money(from)}+` : to ? `worth ≤ ${money(to)}` : '';
+}
 
 /** What a hole in the squad searches for: men for that place who would come and you can pay for. */
 export function needQuery(n: SquadNeed): SearchQuery {
@@ -51,7 +57,22 @@ export class TransferFlow {
     this.query.set({ ...this.query(), ...patch, page: 0 });
   }
 
+  /** The clubs of the league last picked from, for the club filter and its name. */
+  private readonly clubs = signal<{ league: number; list: SearchOption[] } | null>(null);
+  readonly clubName = computed(() => this.clubs()?.list.find(c => c.id === this.query().club)?.name ?? null);
+
+  async clubsOf(league: number): Promise<SearchOption[]> {
+    const now = this.clubs();
+    if (now?.league === league) return now.list;
+    const list = await this.api.searchClubs(league);
+    this.clubs.set({ league, list });
+    return list;
+  }
+
   async loadLists() {
+    // a saved search brings a club back by its number: its name is read with its league's
+    const { club, league } = this.query();
+    if (club != null && league != null) await this.clubsOf(league).catch(() => []);
     const [options, saved, needs] = await Promise.all([
       this.options() ? Promise.resolve(this.options()!) : this.api.searchOptions(),
       this.api.savedSearches(), this.api.squadNeeds().catch(() => []),
@@ -258,6 +279,7 @@ export const CARD_STYLES = `
   .pill.good { background: var(--good-soft); color: var(--good); }
   .pill.info { background: var(--info-soft); color: var(--info); }
   .pill.mute { background: var(--fill); color: var(--muted); }
+  .pill.purple { background: var(--purple-soft); color: #b3a8ff; }
   .pc.add { border-style: dashed; background: transparent; align-items: center; justify-content: center; text-align: center; color: var(--muted); min-height: 220px; }
   .pc.add .plus { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     font: 800 30px var(--heading); background: var(--accent-soft); color: var(--accent); }

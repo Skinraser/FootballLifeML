@@ -7,7 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { firstValue, openCareerDialog } from '../../shared/dialogs';
 import { ListPickData, ListPickDialog } from '../../shared/list-pick-dialog';
 import { ChoiceRow } from '../../shared/stepper';
-import { NEW_QUERY, Stepper, TransferStep, TxBar, TX_STYLES, moneyLadder } from './common';
+import { NEW_QUERY, Stepper, TransferStep, TxBar, TX_STYLES, moneyLadder, worthLabel } from './common';
 
 type Group = 'position' | 'age' | 'money' | 'availability' | 'where' | 'profile' | 'scouting';
 
@@ -73,6 +73,9 @@ const PITCH: { name: string; x: number; y: number }[] = [
                 <i></i>Affordable now<small>the fee in your budget, his wage in your wage room</small></button>
               <fl-stepper label="Fee up to" [values]="fees" [format]="fmt" [value]="q().maxFee ?? null" (valueChange)="set({ maxFee: $event })" />
               <fl-stepper label="Wage up to, a week" [values]="wages" [format]="fmt" [value]="q().maxWage ?? null" (valueChange)="set({ maxWage: $event })" />
+              <fl-stepper label="Worth from" [values]="fees" [format]="fmt" [value]="q().minValue ?? null" (valueChange)="set({ minValue: $event })" />
+              <fl-stepper label="Worth up to" [values]="fees" [format]="fmt" [value]="q().maxValue ?? null" (valueChange)="set({ maxValue: $event })" />
+              <p class="fine">The fee is what his club would ask. What he is worth is as your scouts read him.</p>
             }
             @case ('availability') {
               <h3>Availability</h3>
@@ -92,6 +95,7 @@ const PITCH: { name: string; x: number; y: number }[] = [
               </div>
               <button type="button" class="list-row" (click)="pickCountries()"><span>Countries</span><b [class.set]="(q().countries ?? []).length">{{ countriesShown() }}</b><em>A ›</em></button>
               <button type="button" class="list-row" (click)="pickLeague()"><span>League</span><b [class.set]="q().league != null">{{ leagueShown() }}</b><em>A ›</em></button>
+              <button type="button" class="list-row" (click)="pickClub()"><span>Club</span><b [class.set]="q().club != null">{{ clubShown() }}</b><em>A ›</em></button>
               <button type="button" class="list-row" (click)="pickNation()"><span>His nationality</span><b [class.set]="q().nationality != null">{{ nationShown() }}</b><em>A ›</em></button>
             }
             @case ('profile') {
@@ -212,6 +216,7 @@ export class TransfersRefinePage extends TransferStep {
     return names.length <= 3 ? names.join(', ') : `${names.length} picked`;
   });
   protected readonly leagueShown = computed(() => this.options()?.leagues.find(l => l.id === this.q().league)?.name ?? 'any league');
+  protected readonly clubShown = computed(() => this.q().club == null ? 'any club' : this.flow.clubName() ?? 'one club');
   protected readonly nationShown = computed(() => this.options()?.countries.find(c => c.id === this.q().nationality)?.name ?? 'any');
 
   private readonly recount = debounce(() => void this.countNow(), 250);
@@ -244,10 +249,10 @@ export class TransfersRefinePage extends TransferStep {
     return {
       position: (q.positions ?? []).join(', ') + (q.positions?.length && q.canPlay ? ' (can play)' : '') || 'any',
       age: [age && `age ${age}`, q.minLevel ? `level ${q.minLevel}+` : '', q.minPotential ? `potential ${q.minPotential}+` : ''].filter(Boolean).join(' · ') || 'any',
-      money: [q.affordable ? 'affordable now' : '', q.maxFee ? `fee ≤ ${money(q.maxFee)}` : '', q.maxWage ? `wage ≤ ${money(q.maxWage)}` : ''].filter(Boolean).join(' · ') || 'any',
+      money: [q.affordable ? 'affordable now' : '', q.maxFee ? `fee ≤ ${money(q.maxFee)}` : '', q.maxWage ? `wage ≤ ${money(q.maxWage)}` : '', worthLabel(q)].filter(Boolean).join(' · ') || 'any',
       availability: [(AVAILABILITY.find(a => a.key === (q.availability ?? null))?.label ?? 'Anyone').toLowerCase(),
         q.willing ? 'would come' : '', q.hideInjured ? 'fit' : '', q.hideRivals ? 'no rivals' : ''].filter(x => x && x !== 'anyone').join(' · ') || 'anyone',
-      where: [conf, nc ? `${nc} countr${nc === 1 ? 'y' : 'ies'}` : '', q.league ? o?.leagues.find(l => l.id === q.league)?.name : '',
+      where: [conf, nc ? `${nc} countr${nc === 1 ? 'y' : 'ies'}` : '', q.league ? o?.leagues.find(l => l.id === q.league)?.name : '', q.club ? this.clubShown() : '',
         q.nationality ? `${o?.countries.find(c => c.id === q.nationality)?.name ?? ''} nationality` : '',
         (q.clubLevels ?? []).join('/')].filter(Boolean).join(' · ') || 'the whole world',
       profile: [q.foot === 1 ? 'left foot' : q.foot === 0 ? 'right foot' : '', q.minHeight ? `${q.minHeight}cm+` : '', q.skill ?? '', q.personality ?? '']
@@ -283,10 +288,10 @@ export class TransfersRefinePage extends TransferStep {
     const now = this.q().clubLevels ?? [];
     this.set({ clubLevels: now.includes(k) ? now.filter(x => x !== k) : [...now, k] });
   }
-  protected setConfederation(id: number | null) { this.set({ confederation: id, countries: null, league: null }); }
+  protected setConfederation(id: number | null) { this.set({ confederation: id, countries: null, league: null, club: null }); }
   protected toggleCountry(id: number) {
     const now = this.q().countries ?? [];
-    this.set({ countries: now.includes(id) ? now.filter(x => x !== id) : [...now, id], league: null });
+    this.set({ countries: now.includes(id) ? now.filter(x => x !== id) : [...now, id], league: null, club: null });
   }
   /** A long list in a popup; resolves to what was picked, or undefined when left with B. */
   private async list<T>(data: ListPickData<T>): Promise<T[] | undefined> {
@@ -305,15 +310,36 @@ export class TransfersRefinePage extends TransferStep {
     const conf = this.options()?.confederations.find(c => c.id === this.q().confederation)?.name;
     const r = await this.list<number>({ title: 'Countries', sub: conf ? `in ${conf}` : 'anywhere', multi: true,
       options: this.countryChoices().map(c => ({ key: c.id, label: c.name })), picked: this.q().countries ?? [] });
-    if (r) this.set({ countries: r.length ? r : null, league: null });
+    if (r) this.set({ countries: r.length ? r : null, league: null, club: null });
     this.sheetBack('Countries');
   }
 
   protected async pickLeague() {
     const r = await this.list<number>({ title: 'League', multi: false, anyLabel: 'Any league',
       options: this.leagueChoices().map(l => ({ key: l.id, label: l.name })), picked: this.q().league != null ? [this.q().league!] : [] });
-    if (r) this.set({ league: r[0] ?? null });
+    if (r) this.set({ league: r[0] ?? null, club: null });
     this.sheetBack('League');
+  }
+
+  /** A club is picked from its league: the one set, or one asked for first. */
+  protected async pickClub() {
+    let league = this.q().league;
+    if (league == null) {
+      const l = await this.list<number>({ title: 'Club', sub: 'which league is it in?', multi: false, anyLabel: 'Any club',
+        options: this.leagueChoices().map(x => ({ key: x.id, label: x.name })), picked: [] });
+      if (l && !l.length) this.set({ club: null });
+      league = l?.[0] ?? null;
+    }
+    if (league != null) {
+      const from = league;
+      await this.notify.guard(async () => {
+        const clubs = await this.flow.clubsOf(from);
+        const r = await this.list<number>({ title: 'Club', sub: this.options()?.leagues.find(l => l.id === from)?.name, multi: false, anyLabel: 'Any club',
+          options: clubs.map(c => ({ key: c.id, label: c.name })), picked: this.q().club != null ? [this.q().club!] : [] });
+        if (r) this.set(r.length ? { league: from, club: r[0] } : { club: null });
+      });
+    }
+    this.sheetBack('Club');
   }
 
   protected async pickNation() {

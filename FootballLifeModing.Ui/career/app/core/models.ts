@@ -753,7 +753,10 @@ export interface SearchQuery {
   maxWage?: number | null;
   /** The fee in your budget and his wage in your wage room. */
   affordable?: boolean;
-  /** listed, expiring or free. */
+  /** Worth at least and at most, as your scouts read him. */
+  minValue?: number | null;
+  maxValue?: number | null;
+  /** listed, loan, expiring or free. */
   availability?: string | null;
   willing?: boolean;
   hideInjured?: boolean;
@@ -761,6 +764,8 @@ export interface SearchQuery {
   confederation?: number | null;
   countries?: number[] | null;
   league?: number | null;
+  /** The men of one club. */
+  club?: number | null;
   nationality?: number | null;
   /** stronger, similar, weaker. */
   clubLevels?: string[] | null;
@@ -806,6 +811,8 @@ export interface SearchRow {
   shortlisted: boolean;
   injured: boolean;
   affordable: boolean;
+  /** On the loan list: the percentage of his wages his club would ask you to pay. */
+  loanShare?: number | null;
 }
 
 export interface SearchResult { rows: SearchRow[]; total: number; page: number; pageSize: number; capped: boolean; world: number }

@@ -17,7 +17,7 @@ public sealed partial class CareerGame
 {
     public static class Availability
     {
-        public const string Listed = "listed", Expiring = "expiring", Free = "free";
+        public const string Listed = "listed", Loan = "loan", Expiring = "expiring", Free = "free";
     }
 
     public static class Joins
@@ -74,6 +74,7 @@ public sealed partial class CareerGame
         var countries = (q.Countries ?? []).Distinct().ToList();
         if (countries.Count > 0) where.Add($"coalesce(cl.nation_id, p.nation_id) IN ({string.Join(",", countries)})");
         if (q.League is { } league) { where.Add("cl.competition_id = @league"); args.Add("league", league); }
+        if (q.Club is { } oneClub) { where.Add("p.club_id = @oneClub"); args.Add("oneClub", oneClub); }
         if (q.Nationality is { } nat) { where.Add("p.nation_id = @nat"); args.Add("nat", nat); }
         if (q.Foot is { } foot and >= 0) { where.Add("p.stronger_foot = @foot"); args.Add("foot", foot); }
         if (q.MinHeight is { } tall) { where.Add("p.height >= @tall"); args.Add("tall", tall); }
@@ -81,8 +82,14 @@ public sealed partial class CareerGame
         if (q.HideInjured) where.Add("NOT EXISTS (SELECT 1 FROM player_state s WHERE s.player_id = p.id AND s.injured_until > @today)");
         if (q.HideRivals && myLeague is { } ownLeague) { where.Add("(cl.competition_id IS NULL OR cl.competition_id <> @own)"); args.Add("own", ownLeague); }
         if (q.ShortlistOnly) where.Add("p.id IN (SELECT player_id FROM shortlist)");
+        // the men another club would lend you, and the share of the wages each would ask you to pay
+        var loans = q.Availability == Availability.Loan ? LoanMen(d) : null;
         switch (q.Availability)
         {
+            case Availability.Loan:
+                where.Add("p.id IN (SELECT value FROM json_each(@loans))");
+                args.Add("loans", JsonSerializer.Serialize(loans!.Keys));
+                break;
             case Availability.Listed: where.Add("p.id IN (SELECT player_id FROM career_world_listed)"); break;
             case Availability.Free: where.Add("p.club_id IS NULL"); break;
             case Availability.Expiring:
@@ -161,6 +168,8 @@ public sealed partial class CareerGame
             var ends = has ? k.Ends : null;
             var wage = has ? k.Wage : clubId is { } at ? wages.GetValueOrDefault(id) : 0;
             var value = ValueAsRead(id, level, reckon, age, clubId, (int)L(r["potential"]));
+            if (q.MinValue is { } worthLeast && value < worthLeast) continue;
+            if (q.MaxValue is { } worthMost && value > worthMost) continue;
             var isListed = listed.TryGetValue(id, out var asking);
             // the fee is his club's, not your guess: a club prices the man it has, and asks the same
             // here as it does when you open his profile or make an offer. Your read of him (value)
@@ -168,13 +177,17 @@ public sealed partial class CareerGame
             // an 84 and listed at €90m against the €38m his club wanted
             var fee = clubId is not { } seller ? 0 : isListed ? asking
                 : AskingFor(id, level, age, seller, ends, d, keyMen.Contains(id));
-            if (q.MaxFee is { } most && fee > most) continue;
+            var onLoanTerms = loans != null;
+            var share = onLoanTerms ? loans!.GetValueOrDefault(id) : (int?)null;
+            // a loan costs no fee, only a share of his wages
+            if (!onLoanTerms && q.MaxFee is { } most && fee > most) continue;
             if (q.MaxWage is { } dearest && wage > dearest) continue;
             // a free agent is paid nothing now, and would ask what a man of his standing in your squad is paid
             var wants = clubId == null && mine is { } us
                 ? Contracts.Wage(Economy.Value(level, age), SquadStatus.Of(myLevels.Count(x => x > level), age), myScale!.Value)
                 : wage;
-            var affordable = money != null && fee <= money.TransferBudget && wants <= room;
+            var affordable = money != null && (share is { } part ? Economy.Round(wage * part / 100.0) <= room
+                : fee <= money.TransferBudget && wants <= room);
             if (q.Affordable && !affordable) continue;
 
             var theirs = clubId is { } tc ? strengths.GetValueOrDefault(tc, DefaultStrength) : myStrength;
@@ -190,17 +203,24 @@ public sealed partial class CareerGame
                 clubId != null && !letGo.Contains(id), home, mine is { } buying ? GroundGap(buying, clubId) : 0,
                 mine is { } going ? Away(id, clubId, going) : Wishes.SameCountry);
             var join = score >= 1 ? Joins.Keen : score >= 0 ? Joins.Open : Joins.Unlikely;
+            if (onLoanTerms)
+            {
+                // on loan he asks one thing, whether he would play: the rule Borrow answers by
+                var ahead = ownSquad.Count(p => p.Position == position && p.Level > level);
+                (join, why) = ahead >= 2 ? (Joins.Unlikely, "he would not get a game with you")
+                    : ahead == 1 ? (Joins.Open, "you have a better man in his position") : (Joins.Keen, why);
+            }
             if (q.Willing && join == Joins.Unlikely) continue;
 
             var alt = Schemas.Positions.Select((p, i) => (p, i))
                 .Where(x => x.i != position && L(r[Schemas.PositionColumn(x.p)]) == 2).Select(x => x.p).Take(2);
-            var status = isListed ? Availability.Listed : clubId == null ? Availability.Free
+            var status = onLoanTerms ? Availability.Loan : isListed ? Availability.Listed : clubId == null ? Availability.Free
                 : ends != null && string.CompareOrdinal(ends, Iso(d.AddMonths(ExpiringMonths))) <= 0 ? Availability.Expiring : null;
             // an unwatched man has no level to sort or rank by: 0, and his value orders him among the rest
             var row = new SearchRow(id, (string)r["name"]!, Schemas.Positions[position], string.Join(", ", alt), age, looked ? reckon : 0,
                 ReadLevel(level, id, known), known, WordOf(id, known), potential, clubId, r["club"] as string, r["league"] as string,
                 r["nation"] as string, ends, wants, value, fee, isListed ? asking : null, status, join, join == Joins.Keen ? null : why,
-                shortlist.Contains(id), L(r["injured"]) > 0, affordable);
+                shortlist.Contains(id), L(r["injured"]) > 0, affordable, share);
 
             // how much he would be to you: the gap to the man he would replace, whether he would
             // come, whether you can pay for him, and for a young man the room he has to grow
@@ -228,6 +248,50 @@ public sealed partial class CareerGame
         return new SearchResultView(sorted.Skip(page * size).Take(size).Select(x => x.Row).ToList(), rows.Count, page, size,
             fetched.Count >= SearchFetch, WorldPlayers());
     }
+
+    /// <summary>
+    /// The men of the world their clubs would lend you, with the share of his wages each club would
+    /// open at: a reason to lend (LoanTerms.Why, as between the world's clubs), and nothing in the
+    /// way of it when you ask (Lends, Borrow). Not one already lent, moving, or signed in this window.
+    /// </summary>
+    Dictionary<long, int> LoanMen(DateOnly d)
+    {
+        var mine = MyClub(Require()) ?? -1;
+        var listed = _conn.Rows<(long Player, string Reason)>("SELECT player_id, reason FROM career_world_listed")
+            .ToDictionary(x => x.Player, x => x.Reason);
+        var starts = Starts(d);
+        var staying = _conn.Rows<long>("""
+            SELECT player_id FROM loan UNION SELECT player_id FROM transfer_agreed
+            UNION SELECT player_id FROM transfer WHERE date >= @since
+            """, new { since = SettlingSince(d) }).ToHashSet();
+        var men = new Dictionary<long, int>();
+        foreach (var squad in _conn.Rows<(long Id, long Club, long Level, string Born)>("""
+                     SELECT p.id, p.club_id, p.level, p.birth_date FROM player p JOIN club c ON c.id = p.club_id
+                     WHERE p.youth = 0 AND c.kind = 0 AND p.club_id <> @mine
+                     """, new { mine }).GroupBy(p => p.Club))
+        {
+            var held = squad.ToList();
+            if (held.Count <= LendFloor || FamilyRoot(squad.Key) == mine) continue;
+            var weakest = held.Select(p => p.Level).OrderDescending().Take(11).Min();
+            foreach (var p in held)
+            {
+                // his club's eleven stays; and a young man it counts on is one close to it
+                if (p.Level >= weakest || staying.Contains(p.Id)) continue;
+                var age = PlayerItem.AgeAt(p.Born, d);
+                if (age <= LoanTerms.DevelopmentAge && p.Level > weakest - SurplusBelow / 2) continue;
+                var reason = listed.GetValueOrDefault(p.Id);
+                if (LoanTerms.Why(age, starts.GetValueOrDefault(p.Id) < NotPlaying, p.Level <= weakest - SurplusBelow,
+                        reason == ListingReasons.Surplus, reason == ListingReasons.Money) is not { } why) continue;
+                men[p.Id] = LoanTerms.WageShare(why, age, (int)p.Level);
+            }
+        }
+        return men;
+    }
+
+    /// <summary>The clubs of one league, by name: what the search's club filter is picked from.</summary>
+    public IReadOnlyList<OptionView> SearchClubs(long league) =>
+        _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club WHERE competition_id = @league AND kind = 0 AND id <> @mine ORDER BY name",
+            new { league, mine = MyClub(Require()) ?? -1 }).Select(c => new OptionView(c.Id, c.Name, (int)league)).ToList();
 
     static long L(object? v) => v switch { long l => l, int i => i, null => 0, _ => Convert.ToInt64(v) };
 
@@ -445,12 +509,14 @@ public sealed partial class CareerGame
 /// <param name="MinLevel">At least this, as your scouts reckon him.</param>
 /// <param name="MinPotential">At least this at the top of what your staff think he could become; a man they cannot judge yet is left out.</param>
 /// <param name="Affordable">The fee within your transfer budget and the wage he is on within your wage room.</param>
-/// <param name="Availability">listed, expiring (inside six months) or free.</param>
+/// <param name="Availability">listed, loan (his club would lend him), expiring (inside six months) or free.</param>
 /// <param name="Willing">Leave out the men who would not consider you.</param>
 /// <param name="Countries">Where he plays: his club's country, or his own for a free agent.</param>
 /// <param name="ClubLevels">stronger, similar, weaker: his club against yours.</param>
 /// <param name="Personality">What the staff would say about him (Personality.Read), for a man watched enough to know.</param>
 /// <param name="Knowledge">well, partly or unknown.</param>
+/// <param name="Club">The men of one club.</param>
+/// <param name="MinValue">Worth at least this, as your scouts read him; not what his club would ask.</param>
 /// <param name="Sort">fit, level, potential, value, wage, age or contract.</param>
 public sealed record SearchQuery(
     string? Text = null, string[]? Positions = null, bool CanPlay = false, int? MinAge = null, int? MaxAge = null,
@@ -458,20 +524,22 @@ public sealed record SearchQuery(
     string? Availability = null, bool Willing = false, bool HideInjured = false, bool HideRivals = false,
     int? Confederation = null, long[]? Countries = null, long? League = null, long? Nationality = null, string[]? ClubLevels = null,
     int? Foot = null, int? MinHeight = null, string? Skill = null, string? Personality = null, string? Knowledge = null,
-    bool ShortlistOnly = false, string Sort = "fit", int Page = 0, int PageSize = 50);
+    bool ShortlistOnly = false, string Sort = "fit", int Page = 0, int PageSize = 50,
+    long? Club = null, long? MinValue = null, long? MaxValue = null);
 
 /// <param name="Level">Your guess at his level.</param>
 /// <param name="Potential">What your staff think he could become, or null until they have watched enough of him.</param>
 /// <param name="Wage">What he is paid now; for a free agent, what he would ask of you.</param>
 /// <param name="Fee">What his club would want: its listing price, the fee his contract leaves, none for a free agent.</param>
 /// <param name="Asking">His club's price, when it has listed him.</param>
-/// <param name="Status">listed, expiring, free, or null.</param>
+/// <param name="LoanShare">On the loan list, the percentage of his wages his club would ask you to pay.</param>
+/// <param name="Status">listed, loan, expiring, free, or null.</param>
 /// <param name="Join">keen, open or unlikely: whether he would come to you.</param>
 /// <param name="JoinWhy">Why not, when he is not keen.</param>
 public sealed record SearchRow(long Id, string Name, string Position, string Alt, int Age, int Level, string LevelRead, int Known,
                                string Word, string? Potential, long? ClubId, string? Club, string? League, string? Nation,
                                string? ContractEnds, long Wage, long Value, long Fee, long? Asking, string? Status, string Join,
-                               string? JoinWhy, bool Shortlisted, bool Injured, bool Affordable);
+                               string? JoinWhy, bool Shortlisted, bool Injured, bool Affordable, int? LoanShare = null);
 
 /// <param name="Total">How many match, of what was fetched.</param>
 /// <param name="Capped">The fetch hit its limit: narrow the search to see everybody.</param>

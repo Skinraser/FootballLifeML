@@ -14,7 +14,7 @@ const PITCH: { name: string; x: number; y: number }[] = [
 ];
 
 export const AVAILABILITY: { key: string | null; label: string }[] = [
-  { key: null, label: 'Anyone' }, { key: 'listed', label: 'Listed' },
+  { key: null, label: 'Anyone' }, { key: 'listed', label: 'Listed' }, { key: 'loan', label: 'Up for loan' },
   { key: 'expiring', label: 'Contract ≤ 6 months' }, { key: 'free', label: 'Free agents' },
 ];
 

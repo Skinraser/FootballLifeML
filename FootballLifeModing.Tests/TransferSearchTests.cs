@@ -155,4 +155,66 @@ public class TransferSearchTests
             Assert.Empty(game.SavedSearches());
         }
     }
+
+    [Fact]
+    public void One_clubs_men_and_what_they_are_worth_can_be_asked_for()
+    {
+        var (tmp, db, game, _, clubs) = Career();
+        using (tmp)
+        using (db)
+        {
+            var squad = game.Find(new SearchQuery(Club: clubs[0], PageSize: 200));
+            Assert.Equal(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @c AND youth = 0", new { c = clubs[0] }), squad.Total);
+            Assert.All(squad.Rows, r => Assert.Equal(clubs[0], r.ClubId));
+
+            var values = squad.Rows.Select(r => r.Value).Order().ToList();
+            long from = values[values.Count / 4], to = values[values.Count * 3 / 4];
+            var between = game.Find(new SearchQuery(Club: clubs[0], MinValue: from, MaxValue: to, PageSize: 200));
+            Assert.Equal(values.Count(v => v >= from && v <= to), between.Total);
+            Assert.All(between.Rows, r => Assert.InRange(r.Value, from, to));
+
+            var league = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @c", new { c = clubs[0] });
+            var offered = game.SearchClubs(league).Select(c => c.Id).ToList();
+            Assert.Contains(clubs[0], offered);
+            Assert.DoesNotContain(clubs[3], offered);
+        }
+    }
+
+    [Fact]
+    public void The_loan_list_is_the_men_their_clubs_would_lend()
+    {
+        var (tmp, db, game, _, clubs) = Career();
+        using (tmp)
+        using (db)
+        {
+            var c = clubs[0];
+            // room above the floor a club lends down to
+            db.Connection.Execute("UPDATE player SET club_id = @c WHERE id IN (SELECT id FROM player WHERE club_id = @from AND youth = 0 LIMIT 8)", new { c, from = clubs[1] });
+            var ids = db.Connection.Query<long>("SELECT id FROM player WHERE club_id = @c AND youth = 0 ORDER BY level DESC, id", new { c }).ToList();
+            var weakest = db.Connection.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id = ids[10] });
+            void Make(long id, long level, string born) =>
+                db.Connection.Execute("UPDATE player SET level = @level, birth_date = @born WHERE id = @id", new { id, level, born });
+            // a boy well below the side who has not played; an older man as far below it, and one his club has no place for
+            long boy = ids[^1], kept = ids[^2], surplus = ids[^3], starter = ids[0];
+            Make(boy, weakest - 8, "2006-01-15");
+            Make(kept, weakest - 8, "1998-01-15");
+            Make(surplus, weakest - 8, "1998-01-15");
+            db.Connection.Execute("DELETE FROM career_world_listed");
+            foreach (var id in new[] { surplus, starter })
+                db.Connection.Execute("INSERT INTO career_world_listed (player_id, club_id, since, reason, waiting, opening, asking) VALUES (@id, @c, '2026-07-01', 'surplus', 0, 1000000, 1000000)", new { id, c });
+
+            List<SearchRow> Loans() => game.Find(new SearchQuery(Availability: CareerGame.Availability.Loan, Club: c, PageSize: 200)).Rows.ToList();
+            var found = Loans();
+            Assert.Contains(found, r => r.Id == boy);
+            Assert.DoesNotContain(found, r => r.Id == kept);
+            Assert.DoesNotContain(found, r => r.Id == starter);
+            var man = Assert.Single(found, r => r.Id == surplus);
+            Assert.Equal(CareerGame.Availability.Loan, man.Status);
+            Assert.InRange(man.LoanShare!.Value, LoanTerms.ReliefShare, 100);
+
+            // a man already out on loan is not to be had
+            db.Connection.Execute("INSERT INTO loan (player_id, owner_club_id, club_id, started, until, wage_share) VALUES (@boy, @c, @to, '2026-07-01', '2027-06-30', 50)", new { boy, c, to = clubs[1] });
+            Assert.DoesNotContain(Loans(), r => r.Id == boy);
+        }
+    }
 }

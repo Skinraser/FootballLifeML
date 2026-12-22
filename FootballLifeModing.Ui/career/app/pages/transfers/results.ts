@@ -4,7 +4,7 @@ import { debounce } from '@ui/shared/debounce';
 import { money } from '../../core/format';
 import { SearchQuery, SearchRow, TransferFit } from '../../core/models';
 import { AVAILABILITY } from '../../shared/search-filters';
-import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
+import { TransferStep, TxBar, TX_STYLES, joinWord, worthLabel } from './common';
 import { QuickDone, TxQuickActions } from './quick-actions';
 
 const SORTS = [
@@ -49,7 +49,8 @@ const SORTS = [
             <span class="muted">{{ r.position }}{{ r.alt ? ' · also ' + r.alt : '' }} · {{ r.age }} · {{ r.nation ?? '' }}</span>
             @if (fit()?.playerId === r.id) { <div class="verdict">{{ fit()!.fit }}</div> }
             <div class="three">
-              <div><span class="k">Fee</span><b>{{ r.clubId ? money(r.fee) : 'Free' }}</b></div>
+              @if (r.loanShare != null) { <div><span class="k">You pay</span><b>{{ r.loanShare }}%</b></div> }
+              @else { <div><span class="k">Fee</span><b>{{ r.clubId ? money(r.fee) : 'Free' }}</b></div> }
               <div><span class="k">Wage</span><b>{{ r.wage ? money(r.wage) : '—' }}</b></div>
               <div><span class="k">Contract</span><b>{{ r.status === 'listed' ? 'Listed' : r.contractEnds?.slice(0, 4) ?? '—' }}</b></div>
             </div>
@@ -107,7 +108,7 @@ export class TransfersResultsPage extends TransferStep {
     { label: 'Club', value: r => r.club ?? 'Free agent', kind: 'muted', crest: r => ({ kind: 'clubs' as const, id: r.clubId ?? null, name: r.club ?? '' }) },
     // what his club wants, the same figure his profile and an offer start from; your scouts' guess
     // at what he is worth is on his profile, named as a guess
-    { label: 'Fee', value: r => r.clubId ? money(r.fee) : 'Free', width: '80px', align: 'end' },
+    { label: 'Fee', value: r => r.loanShare != null ? 'Loan' : r.clubId ? money(r.fee) : 'Free', width: '80px', align: 'end' },
     { label: 'Join?', value: r => joinWord(r.join), width: '84px', kind: 'badge' },
     { label: '★', value: r => r.shortlisted, width: '34px', align: 'center', kind: 'check' },
   ];
@@ -135,6 +136,7 @@ export class TransfersResultsPage extends TransferStep {
     if (q.minPotential) out.push({ label: `potential ${q.minPotential}+`, clear: { minPotential: null } });
     if (q.maxFee) out.push({ label: `fee ≤ ${money(q.maxFee)}`, clear: { maxFee: null } });
     if (q.maxWage) out.push({ label: `wage ≤ ${money(q.maxWage)}`, clear: { maxWage: null } });
+    if (q.minValue || q.maxValue) out.push({ label: worthLabel(q), clear: { minValue: null, maxValue: null } });
     if (q.affordable) out.push({ label: 'affordable', clear: { affordable: false } });
     if (q.availability) out.push({ label: (AVAILABILITY.find(a => a.key === q.availability)?.label ?? q.availability).toLowerCase(), clear: { availability: null } });
     if (q.willing) out.push({ label: 'would come', clear: { willing: false } });
@@ -142,7 +144,8 @@ export class TransfersResultsPage extends TransferStep {
     if (q.hideRivals) out.push({ label: 'no rivals', clear: { hideRivals: false } });
     if (q.confederation) out.push({ label: o?.confederations.find(c => c.id === q.confederation)?.name ?? 'confederation', clear: { confederation: null } });
     if (q.countries?.length) out.push({ label: `${q.countries.length} countr${q.countries.length === 1 ? 'y' : 'ies'}`, clear: { countries: null } });
-    if (q.league) out.push({ label: o?.leagues.find(l => l.id === q.league)?.name ?? 'league', clear: { league: null } });
+    if (q.league) out.push({ label: o?.leagues.find(l => l.id === q.league)?.name ?? 'league', clear: { league: null, club: null } });
+    if (q.club) out.push({ label: this.flow.clubName() ?? 'one club', clear: { club: null } });
     if (q.nationality) out.push({ label: `${o?.countries.find(c => c.id === q.nationality)?.name ?? ''} nationality`, clear: { nationality: null } });
     if (q.clubLevels?.length) out.push({ label: `${q.clubLevels.join('/')} clubs`, clear: { clubLevels: null } });
     if (q.foot != null) out.push({ label: q.foot === 1 ? 'left foot' : 'right foot', clear: { foot: null } });

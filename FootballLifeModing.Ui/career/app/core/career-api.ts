@@ -90,7 +90,7 @@ import {
   LoanResult,
   StaffScreen,
   TrainingView,
-  TeamView, SearchQuery, SearchResult, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView,
+  TeamView, SearchQuery, SearchResult, SearchOption, SearchOptions, SquadNeed, TransferFit, SavedSearch, NationBoardView,
   Dugout, ManagerRow, ManagerProfile,
   BoardAskResult, BoardAskView, BoardMeetingView, BoardWatchView, JobTermsView, ContractAnswer,
 } from './models';
@@ -267,6 +267,7 @@ export class CareerApi {
   // the full search, where the squad is short, one man's fit and cost, and saved searches (docs/transfers-search.md)
   find = (q: SearchQuery) => this.post<SearchResult>('/transfers/find', q);
   searchOptions = () => this.get<SearchOptions>('/transfers/options');
+  searchClubs = (league: number) => this.get<SearchOption[]>(`/transfers/clubs/${league}`);
   squadNeeds = () => this.get<SquadNeed[]>('/transfers/needs');
   transferFit = (id: number) => this.get<TransferFit | null>(`/transfers/fit/${id}`);
   savedSearches = () => this.get<SavedSearch[]>('/transfers/saved');

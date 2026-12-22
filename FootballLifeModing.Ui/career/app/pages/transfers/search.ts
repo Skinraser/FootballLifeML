@@ -85,6 +85,7 @@ export class TransfersSearchPage extends TransferStep {
       ...this.flow.saved().map(s => ({ title: `“${s.name}”`, text: 'Your saved search', meta: 'Its filters as you left them', query: s.query })),
       { title: 'Free agents', text: 'No fee to agree: only his wages.', meta: 'Out of contract', query: { availability: 'free' } },
       { title: 'Up for sale', text: 'Players their clubs have listed: they will sell.', meta: 'Listed', query: { availability: 'listed' } },
+      { title: 'Up for loan', text: 'Players their clubs would lend: a share of his wages and no fee.', meta: 'Loan', query: { availability: 'loan' } },
       { title: 'Contracts running out', text: 'Six months or less left: cheap now, free in the summer.', meta: 'Contract ≤ 6 months', query: { availability: 'expiring' } },
     ];
     this.needs.set(needs);

@@ -210,6 +210,7 @@ static class CareerEndpoints
         // the full search, squad needs, one man's fit and cost, and saved searches (docs/transfers-search.md)
         g.MapPost("/transfers/find", (World w, SearchQuery q) => Get(w, c => c.Find(q)));
         g.MapGet("/transfers/options", (World w) => Get(w, c => c.SearchOptions()));
+        g.MapGet("/transfers/clubs/{league:long}", (World w, long league) => Get(w, c => c.SearchClubs(league)));
         g.MapGet("/transfers/needs", (World w) => Get(w, c => c.SquadNeeds()));
         g.MapGet("/transfers/fit/{id:long}", (World w, long id) => Get(w, c => c.TransferFit(id)));
         g.MapGet("/transfers/saved", (World w) => Get(w, c => c.SavedSearches()));

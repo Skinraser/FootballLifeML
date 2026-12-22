@@ -1,9 +1,9 @@
 # Transfers → Search: filters, squad needs, fit and cost
 
-Status: 2026-11-28. Code: `FootballLifeModing.Engine/CareerGame.TransferSearch.cs`; the "would join"
+Status: 2026-12-22. Code: `FootballLifeModing.Engine/CareerGame.TransferSearch.cs`; the "would join"
 score is `Wishes.MoveScore` (`Sim/Wishes.cs`), the same rule an offer meets. Screens:
 `career/app/pages/transfers.ts` (Search tab), `shared/search-filters.ts`, `shared/transfer-fit.ts`.
-API: `POST /transfers/find`, `GET /transfers/options`, `GET /transfers/needs`, `GET /transfers/fit/{id}`,
+API: `POST /transfers/find`, `GET /transfers/options`, `GET /transfers/clubs/{league}`, `GET /transfers/needs`, `GET /transfers/fit/{id}`,
 `GET|POST /transfers/saved`, `DELETE /transfers/saved/{id}`. Saved searches live in
 `career_saved_search` (a career table, made on every open). Tests: `TransferSearchTests`.
 
@@ -21,9 +21,9 @@ where he plays, his contract and wage, whether his club has listed him, his foot
 | Name | part of a name; saved searches (the same name again replaces one) |
 | Position | any of the positions picked on the pitch; *natural* (his own, or one he plays as well — an A) or *can play there* (a B) |
 | Age and ability | age from–to; level at least (as reckoned); potential at least (top of the range your staff give; a man they cannot judge yet is left out) |
-| Money | fee up to; wage up to; *affordable now* — the fee his club would want inside your transfer budget, and his wage inside your wage room |
-| Availability | anyone, listed, contract ending inside six months, free agents; would consider joining us; hide injured; hide league rivals |
-| Where | confederation; countries (his club's, or his own for a free agent); league; nationality; his club against yours (stronger / similar / weaker, ±3 of strength) |
+| Money | fee up to; wage up to; *affordable now* — the fee his club would want inside your transfer budget, and his wage inside your wage room; worth from–to, as your scouts read him |
+| Availability | anyone, listed, up for loan, contract ending inside six months, free agents; would consider joining us; hide injured; hide league rivals |
+| Where | confederation; countries (his club's, or his own for a free agent); league; one club, picked from its league (your scouts' view of its whole squad); nationality; his club against yours (stronger / similar / weaker, ±3 of strength) |
 | Profile | stronger foot, height, a skill, a personality |
 | Scouting | known well (70+), partly (20–69), not scouted; shortlist only |
 
@@ -34,6 +34,19 @@ squad would be paid.
 
 **Would join** is `Wishes.MoveScore` at the wage he is on: keen at 1 or more, open from 0, unlikely
 below. It is the rule an offer meets, so a man the list calls unlikely is the man who turns you down.
+
+## Up for loan
+
+The men their clubs would lend (`LoanMen`): a reason to lend by the rule the world's clubs trade loans
+on (`LoanTerms.Why`: a young man well below the side and not playing, a man the club's plan has no
+place for, a club short of money), and none of the reasons his club would give for keeping him (`Lends`):
+what is left to argue is the share of his wages. A man on loan, with a move agreed or signed in the open window is left
+out, and so are the men of your own lower sides.
+
+On this list a row shows the share of his wages his club opens at instead of a fee, *affordable* is that
+share inside your wage room, the fee filter is not applied, and *would join* is the one thing he asks of
+a loan: two better men of yours in his position and he says no. **Loan him** is the first button beside
+the list.
 
 ## Sorting
 
@@ -59,8 +72,7 @@ the budget the fee is, whether the wage fits, whether he would come and, once kn
 
 ## Not modelled
 
-Playing styles have no names in the data, so there is no style filter. Other clubs do not list men for
-loan, so there is no loan-listed filter. Nationality limits on foreigners are not applied anywhere.
+Playing styles have no names in the data, so there is no style filter. Nationality limits on foreigners are not applied anywhere.
 
 ## The screens (made for the pad)
 
