@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
   LowerSide, SideMove,
+  DealTerms, DealCountView, OwedView,
   ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, NewsFeed, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
@@ -275,7 +276,7 @@ export class CareerApi {
   deleteSearch = (id: number) => this.delete<boolean>(`/transfers/saved/${id}`);
   shortlist = () => this.get<TransferTarget[]>('/shortlist');
   setShortlisted = (id: number, on: boolean) => (on ? this.put<boolean>(`/shortlist/${id}`) : this.delete<boolean>(`/shortlist/${id}`));
-  offer = (playerId: number, fee: number, wage: number, years: number) => this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years });
+  offer = (playerId: number, fee: number, wage: number, years: number, deal?: DealTerms) => this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years, deal });
   /** Your offers for other clubs' players still out, or answered and waiting on you. */
   sentOffers = () => this.get<SentOffer[]>('/sent');
   sentFor = (playerId: number) => this.get<{ sent: SentOffer | null }>(`/sent/${playerId}`).then(r => r.sent);
@@ -284,7 +285,11 @@ export class CareerApi {
   acceptOffer = (id: number) => this.post<{ message: string }>(`/offers/${id}/accept`);
   rejectOffer = (id: number) => this.post<boolean>(`/offers/${id}/reject`);
   /** Asks a bidding club for more than it offered: it pays, it improves its bid, or it walks away. */
-  counterOffer = (id: number, fee: number) => this.post<CounterResult>(`/offers/${id}/counter`, { fee });
+  counterOffer = (id: number, fee: number, deal?: DealTerms) => this.post<CounterResult>(`/offers/${id}/counter`, { fee, deal });
+  /** What a bidder counts your share of the next sale at. */
+  bidShare = (id: number, fee: number, sellOn: number) => this.get<{ worth: number }>(`/offers/${id}/share`, { fee, sellOn }).then(r => r.worth);
+  countTerms = (playerId: number, fee: number, deal: DealTerms, years: number) => this.post<DealCountView>('/transfers/count', { playerId, fee, deal, years });
+  owed = () => this.get<OwedView>('/club/owed');
   transfers = () => this.get<TransferRecord[]>('/transfers');
   transferCentre = (q: TransferCentreQuery) => this.get<TransferCentreView>('/transfer-centre', { ...q });
   transferLeagues = (q: TransferCentreQuery) => this.get<TransferLeaguesView>('/transfer-centre/leagues', { ...q });

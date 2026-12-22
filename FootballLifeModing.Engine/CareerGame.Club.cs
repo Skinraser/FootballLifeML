@@ -413,11 +413,14 @@ public sealed partial class CareerGame
     /// counter-offer with its price, or no (a fee at his release clause can't be refused). Then
     /// he answers the contract: he signs if the wage and length suit him.
     /// </summary>
-    public OfferResult Offer(long playerId, long fee, long? wage = null, int? years = null) => Offer(playerId, fee, wage, years, OfferStep.Now);
+    public OfferResult Offer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null) =>
+        Offer(playerId, fee, wage, years, OfferStep.Now, deal);
 
     /// <summary>The same, one step of it at a time (CareerGame.Replies): sending it, his club's answer, then his.</summary>
-    OfferResult Offer(long playerId, long fee, long? wage, int? years, OfferStep step)
+    OfferResult Offer(long playerId, long fee, long? wage, int? years, OfferStep step, DealTerms? deal = null)
     {
+        deal ??= DealTerms.None;
+        deal.Check();
         var c = Require();
         AtWork(c);
         // a bid is any day; a man under contract moves only in a window (CareerGame.Agreed)
@@ -435,24 +438,33 @@ public sealed partial class CareerGame
         var y = years ?? Math.Min(3, terms.MaxYears);
         if (y < 1 || y > terms.MaxYears) throw new ArgumentException($"{p.Name} will sign for 1 to {terms.MaxYears} season{(terms.MaxYears == 1 ? "" : "s")}");
         var money = Finance(c.ClubId);
-        if (fee > money.TransferBudget) throw new InvalidOperationException($"the fee is more than your transfer budget (€{Money(money.TransferBudget)})");
+        // a free agent has no club to pay
+        if (p.ClubId == null) deal = DealTerms.None;
+        var now = deal.Now(fee);
+        if (now > money.TransferBudget) throw new InvalidOperationException($"what you would pay now is more than your transfer budget (€{Money(money.TransferBudget)})");
         if (money.WageBill + Pending(c.ClubId).Wages + w > money.WageBudget)
             throw new InvalidOperationException($"a wage of €{Money(w)} a week would take you over your wage budget");
         // his club first, then him. A release clause is not a negotiation: it is a number his club
         // agreed to in writing, and meeting it ends the argument before it starts
         long asking = 0;
         NegotiationView? talk = null;
+        // a clause is met by money on the day, not by promises of it
+        var cash = now;
         // a man who moved in this window has only just arrived, and his club keeps him until the
         // next one — unless his release clause is paid, which nobody can refuse
-        if (step != OfferStep.Man && p.ClubId is { } settled && MovedThisWindow(playerId, c.Date) && !(p.Contract?.ReleaseClause is { } paid && fee >= paid))
+        if (step != OfferStep.Man && p.ClubId is { } settled && MovedThisWindow(playerId, c.Date) && !(p.Contract?.ReleaseClause is { } paid && cash >= paid))
             return new OfferResult("rejected", 0, $"{p.Name} only joined {p.Club} in this window; they will not talk about him until the next one.", terms);
         // a man who walked out of talks about his wages is not asked again through his club
         if (step == OfferStep.Send && Frozen(TalkKinds.Contract, playerId, c.Date) is { } sour)
             return new OfferResult("broken", sour.Asking,
                 $"{p.Name} walked away from talks with you and will not sit down again until {DayLong(Iso(DateOnly.Parse(sour.Touched).AddDays(TalkCoolOff)))}.", terms);
-        if (step != OfferStep.Man && p.ClubId is { } seller && !(p.Contract?.ReleaseClause is { } clause && fee >= clause)
-            && !(step == OfferStep.Send && SaidYes(playerId, seller, fee, c.Date)))
+        if (step != OfferStep.Man && p.ClubId is { } seller && !(p.Contract?.ReleaseClause is { } clause && cash >= clause)
+            && !(step == OfferStep.Send && SaidYes(playerId, seller, fee, deal, y, c.Date)))
         {
+            // everything you put to them, in one figure: the fee and what they count the rest at
+            var outlook = OutlookFor(playerId, seller, c.ClubId, y, c.Date);
+            var count = DealCounting.Count(fee, deal, outlook);
+            var offered = deal.Plain ? fee : count.Total;
             if (Frozen(TalkKinds.Transfer, playerId, c.Date) is { } cold)
             {
                 var days = TalkCoolOff - (c.Date.DayNumber - DateOnly.Parse(cold.Touched).DayNumber);
@@ -466,7 +478,7 @@ public sealed partial class CareerGame
                 c.Date, rival: RivalFor(playerId, p.Level, want, seller, c.Date));
             if (step == OfferStep.Send)
             {
-                var due = Post(SentKinds.Offer, playerId, seller, fee, w, y, null, null, "club", AnswerDays(t, fee, c.Date), c.Date);
+                var due = Post(SentKinds.Offer, playerId, seller, fee, w, y, null, null, "club", AnswerDays(t, fee, c.Date), c.Date, deal);
                 var waits = ViewOf(t, c.Date);
                 return new OfferResult("sent", want, "The offer is with them."
                     + (waits.Rival is { } other ? $" {other} are in for him too, and they want to hear both before they answer." : ""),
@@ -474,30 +486,39 @@ public sealed partial class CareerGame
             }
             // the club in against you has its say first: it can take him, or drop out (docs/negotiation.md)
             var against = t.RivalClubId;
-            if (RivalTakes(t, fee, w, c.Date) is { } gone)
+            if (RivalTakes(t, offered, w, c.Date, fee) is { } gone)
             {
                 CloseTalks(playerId);
                 return new OfferResult("gone", t.Wants ?? t.Asking, gone, terms, ViewOf(t, c.Date));
             }
             t = TalkOn(TalkKinds.Transfer, playerId) ?? t;
-            var insulted = Insulted(t, fee, c.Date);
-            var (answer, wants) = Push(t, fee, c.Date);
+            var insulted = Insulted(t, offered, c.Date);
+            var (answer, wants) = Push(t, offered, c.Date);
             asking = wants;
             talk = ViewOf(TalkOn(TalkKinds.Transfer, playerId) ?? t, c.Date);
             if (answer != Haggle.Agreed)
             {
+                // selling a young man they think will be worth more, they would take your fee with a
+                // share of what you make on him, where that is what closes the gap
+                var share = answer == Haggle.Countered ? ShareTheyWant(outlook, p.Age, fee, deal, wants) : null;
+                var ask = share is { } part ? deal with { SellOn = part } : null;
+                var with = deal.Plain ? "" : $" They count your offer, terms and all, at €{Money(offered)}.";
                 var text = answer switch
                 {
+                    Haggle.Countered when share is { } pc =>
+                        $"€{Money(fee)} is not enough on its own, but he is {p.Age} and {p.Club} think he will be worth a lot more. They would take it with "
+                        + $"{pc}% of the profit if you ever sell him on. Without that they want €{Money(wants)}."
+                        + (against is { } other ? $" {ClubName(other)} are out of it." : ""),
                     Haggle.Rejected =>
                         $"{p.Club} rejected €{Money(fee)} for {p.Name} out of hand. They want €{Money(wants)}, "
-                        + $"and asking like that again will end the conversation — {t.Why}.",
+                        + $"and asking like that again will end the conversation — {t.Why}." + with,
                     Haggle.Countered =>
                         $"{p.Club} want €{Money(wants)} for {p.Name}"
                         + (wants < t.Asking ? $", down from the €{Money(t.Asking)} they opened at. " : ". ")
                         + $"{Capital(t.Why)}"
                         + (talk.Clock is { } clock ? $", {clock}" : "")
                         + (against is { } rival ? $". {ClubName(rival)} are out of it" : "")
-                        + ".",
+                        + "." + with,
                     _ when insulted => $"{p.Club} did not want to sell, and €{Money(fee)} for a man they value at €{Money(wants)} is not an offer they will "
                         + $"answer twice. The talks are over: they will not discuss him again until {JoinsOn(c.Date.AddDays(TalkCoolOff))}.",
                     _ => $"{p.Club} have broken off talks over {p.Name}. They will not discuss him again for {TalkCoolOff} days.",
@@ -513,13 +534,13 @@ public sealed partial class CareerGame
                 // then he waits for you (CareerGame.Suitors)
                 if (answer == Haggle.BrokenOff && Turned(playerId, seller, c.ClubId, w, c.Date))
                     text += $" {p.Name} wanted the move, though: he will not sign again there, and joins you when his contract runs out.";
-                return new OfferResult(answer == Haggle.BrokenOff ? "broken" : answer.ToString().ToLowerInvariant(), wants, text, terms, talk);
+                return new OfferResult(answer == Haggle.BrokenOff ? "broken" : answer.ToString().ToLowerInvariant(), wants, text, terms, talk, Ask: ask);
             }
         }
         if (step == OfferStep.Send)
         {
             // nobody to ask but him: a free agent, a release clause met, or a club that has said yes
-            var due = Post(SentKinds.Offer, playerId, p.ClubId, fee, w, y, null, null, "man", 1, c.Date);
+            var due = Post(SentKinds.Offer, playerId, p.ClubId, fee, w, y, null, null, "man", 1, c.Date, deal);
             return new OfferResult("sent", 0, p.ClubId == null ? $"{p.Name} has your offer." : $"{p.Club} have said yes to that: it is up to him now.",
                 terms, null, Iso(due));
         }
@@ -562,13 +583,13 @@ public sealed partial class CareerGame
         // agent is nobody's and joins today
         if (p.ClubId is { } from && WindowShut(c.Date))
         {
-            var moves = Agree(playerId, from, c.ClubId, AgreedKinds.Transfer, fee, w, y, terms.Status, null, null, null, false, c.Date);
+            var moves = Agree(playerId, from, c.ClubId, AgreedKinds.Transfer, fee, w, y, terms.Status, null, null, null, false, c.Date, deal);
             var agreed = $"{p.Club} accept €{Money(fee)} and {p.Name} has agreed €{Money(w)} a week: he joins you on {JoinsOn(moves)}, "
                        + "when the window opens.";
             Send(c.Date, "transfer", $"{p.Name}: deal agreed", agreed, "player", playerId);
             return new OfferResult("agreed", asking, agreed, terms);
         }
-        Move(playerId, p.ClubId, c.ClubId, fee, w, y, terms.Status, null, c.Date);
+        Move(playerId, p.ClubId, c.ClubId, fee, w, y, terms.Status, null, c.Date, deal);
         var done = p.ClubId == null
             ? $"{p.Name} has joined you on a free transfer, on €{Money(w)} a week."
             : $"{p.Name} has joined you from {p.Club} for €{Money(fee)}, on €{Money(w)} a week.";

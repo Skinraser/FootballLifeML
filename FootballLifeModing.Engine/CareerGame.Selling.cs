@@ -167,13 +167,15 @@ public sealed partial class CareerGame
                 INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires)
                 VALUES (@date, @player, @buyer, @bid, 'pending', @expires)
                 """, new { date = Iso(d), player = want.Id, buyer, bid, expires = Iso(OfferExpires(d)) });
+            var offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()");
+            var parts = BidInParts(offerId, buyer, bid);
             Send(d, "offer", $"{ClubName(buyer)} bid for {want.Name}",
                 $"{ClubName(buyer)}{Whereabouts(buyer)} have come in for {want.Name}, who is on the transfer list at "
-                + $"€{Money(asking)}. They offer €{Money(bid)}"
+                + $"€{Money(asking)}. They offer €{Money(bid)}{InParts(bid, parts, d)}"
                 + (bid < asking ? ", which is under what you are asking. " : ". ")
                 + AnswerBy(d),
                 "player", want.Id, Importance.Alert,
-                data: new { card = "bid", offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()"), buyer = CardClubOf(buyer), player = CardPlayerOf(want.Id, d), fee = bid, value,
+                data: new { card = "bid", offerId, buyer = CardClubOf(buyer), player = CardPlayerOf(want.Id, d), fee = bid, value,
                             asking = (long?)asking, by = Iso(OfferExpires(d)) });
         }
     }

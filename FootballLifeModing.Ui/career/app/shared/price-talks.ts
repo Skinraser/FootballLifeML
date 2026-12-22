@@ -1,14 +1,15 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { day, money } from '../core/format';
-import { LoanRequest, Negotiation, OfferView, PlayerCard, SaleQuote, SentOffer } from '../core/models';
+import { DealTerms, LoanRequest, Negotiation, OfferView, PlayerCard, SaleQuote, SentOffer } from '../core/models';
 import { firstValue, openCareerDialog } from './dialogs';
 import { PadDialog } from './pad-dialog';
+import { PLAIN, inParts } from './deal-terms';
 import { answerDay } from './sent-day';
-import { padFocus } from './pad-list';
+import { padFocus, stepperColumn } from './pad-list';
 import { POPUP_STYLES, SCALE_STYLES } from './squad-dialogs';
 import { Stepper, stepFor } from './stepper';
 
@@ -52,7 +53,8 @@ export interface HaggleData {
 
 /**
  * Asking a bidding club for more: your price on the big stepper, starting a step over the price that
- * sells, never under their bid; the scale marks their bid, the price that sells and the price nobody
+ * sells, never under their bid, with a share of the next sale and the seasons they pay over under it
+ * (docs/mockups, 132), which ▲ ▼ move between; the scale marks their bid, the price that sells and the price nobody
  * pays. X asks, Y takes the bid as it stands. Their answer comes back in the popup: paid, improved
  * (the bid and the floor move up), or walked away. Closes with whether anything changed.
  */
@@ -60,12 +62,12 @@ export interface HaggleData {
   selector: 'fl-haggle-dialog',
   imports: [MatDialogModule, Stepper],
   template: `
-    <div class="pop">
+    <div class="pop" (keydown)="column($event)">
       <div>
         <span class="k">Ask {{ bid().buyer }} for more</span>
         <h2>{{ p.name }}</h2>
         <p class="sub">{{ p.position }} · {{ p.age }} yrs · level {{ p.level }}.
-          They offer {{ money(bid().fee) }}, open until {{ day(bid().expires) }}. Ask too much and they walk away, and the bid goes with them.</p>
+          They offer {{ money(bid().fee) }}{{ bidParts() ? ', ' + bidParts() : '' }}, open until {{ day(bid().expires) }}. Ask too much and they walk away, and the bid goes with them.</p>
       </div>
 
       @if (reply(); as r) {
@@ -73,8 +75,8 @@ export interface HaggleData {
       }
 
       @if (!done()) {
-        <fl-stepper label="Your price" [big]="true" [nullable]="false" [(value)]="price"
-                    [min]="floor()" [max]="top()" [step]="step()" [bigStep]="step() * 10" [format]="fmt" (keydown.enter)="enter($event)" />
+        <fl-stepper label="Your price" [nullable]="false" [(value)]="price"
+                    [min]="floor()" [max]="top()" [step]="step()" [format]="fmt" (keydown.enter)="enter($event)" />
 
         @if (d.quote; as q) {
           <div class="scale" aria-hidden="true">
@@ -85,18 +87,28 @@ export interface HaggleData {
             <span class="now" [style.left.%]="at(price() ?? 0)"></span>
           </div>
         }
+        <div class="term"><fl-stepper label="Your share if they sell him on" anyLabel="none" [min]="5" [max]="30" [step]="5" [format]="ofProfit"
+            [(value)]="share" (keydown.enter)="enter($event)" />
+          <span>@if (share()) { @if (shareWorth()) { they count it as <b class="bad">{{ money(shareWorth()) }}</b> of the price } @else { they do not expect to make a profit on him } }</span></div>
+        <div class="term"><fl-stepper label="They pay it over" anyLabel="all now" [min]="2" [max]="4" [format]="seasonsOf" [(value)]="over" (keydown.enter)="enter($event)" />
+          <span>@if (askParts(); as a) { {{ a }} }</span></div>
         <p class="verdict" [class]="verdict().tone">{{ verdict().text }}</p>
       }
 
       <div class="facts">
-        <div><small>Their bid</small><b class="gold">{{ money(bid().fee) }}</b></div>
+        <div><small>Their bid</small><b class="gold">{{ money(bid().fee) }}</b>@if (bidParts(); as b) { <span class="per">{{ b }}</span> }</div>
         <div><small>He is worth</small><b>{{ money(bid().value) }}</b>
           <span class="per">{{ bid().fee >= bid().value ? 'bid over by ' : 'bid under by ' }}{{ money(abs(bid().fee - bid().value)) }}</span></div>
-        <div><small>Wage off the bill</small><b class="good">{{ money(p.wage) }}<span class="per">/wk</span></b></div>
+        @if (share() && !done()) {
+          <div><small>If they sell him for {{ money((price() ?? 0) * 2) }}</small><b class="good">{{ money((price() ?? 0) * share()! / 100) }}</b>
+            <span class="per">{{ share() }}% of their {{ money(price() ?? 0) }} profit</span></div>
+        } @else {
+          <div><small>Wage off the bill</small><b class="good">{{ money(p.wage) }}<span class="per">/wk</span></b></div>
+        }
       </div>
 
       <div class="buttons">
-        <span class="muted">{{ done() ? '' : '◀ ▶ price · ▲ ▼ faster' }}</span>
+        <span class="muted">{{ done() ? '' : '▲ ▼ choose · ◀ ▶ change' }}</span>
         @if (done()) {
           <button class="btn primary" type="button" data-close (click)="close()"><kbd>B</kbd>Close</button>
         } @else {
@@ -107,7 +119,11 @@ export interface HaggleData {
       </div>
     </div>
   `,
-  styles: POPUP_STYLES + SCALE_STYLES + REPLY_STYLES,
+  styles: POPUP_STYLES + SCALE_STYLES + REPLY_STYLES + `
+    .term { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 16px; align-items: center; color: var(--muted); font-size: 14px; }
+    .term + .term { margin-top: -8px; }
+    .term b.bad { color: var(--danger); font: 700 15px var(--heading); }
+  `,
 })
 export class HaggleDialog extends PadDialog {
   protected readonly d = inject<HaggleData>(MAT_DIALOG_DATA);
@@ -123,21 +139,35 @@ export class HaggleDialog extends PadDialog {
   /** The bid being answered, which they raise when they improve it. */
   protected readonly bid = signal<OfferView>(this.d.offer);
   protected readonly step = computed(() => stepFor(this.d.quote?.suggested || this.bid().value || this.bid().fee || 100_000));
-  /** Asking for more is asking over what they have offered. */
-  protected readonly floor = computed(() => this.bid().fee + this.step());
+  /** Asking for more is asking over what they have offered, unless it is the terms that are better. */
+  protected readonly floor = computed(() => this.bid().fee + (this.share() !== (this.bid().terms?.sellOn || null) || this.over() !== overOf(this.bid()) ? 0 : this.step()));
   protected readonly top = computed(() => Math.max((this.d.quote?.ceiling ?? this.bid().value * 2) * 1.5, this.bid().fee * 2, this.step() * 4));
-  protected readonly price = signal<number | null>(this.opening());
+  protected readonly price = signal<number | null>(null);
+  private readonly today = inject(CareerState).info()?.date;
+  /** Your share of what they make on him, in percent, and what they count it at (CareerGame.CountBidShare). */
+  protected readonly share = signal<number | null>(this.d.offer.terms?.sellOn || null);
+  protected readonly shareWorth = signal(0);
+  /** The seasons they pay over; null is all of it now. */
+  protected readonly over = signal<number | null>(overOf(this.d.offer));
+  protected readonly bidParts = computed(() => inParts(this.bid().fee, this.bid().terms, this.today));
+  protected readonly askParts = computed(() => inParts(this.price() ?? 0, this.terms(), this.today));
+  protected readonly terms = computed<DealTerms>(() => ({ ...PLAIN, seasons: this.over() ?? 1, sellOn: this.share() ?? 0 }));
+  protected readonly column = stepperColumn;
+  protected readonly ofProfit = (v: number) => `${v}% of the profit`;
+  protected readonly seasonsOf = (v: number) => `${v} seasons`;
   protected readonly reply = signal<Reply | null>(null);
   protected readonly busy = signal(false);
   protected readonly done = signal(false);
   protected changed = false;
 
   protected readonly verdict = computed(() => {
-    const v = this.price() ?? 0, q = this.d.quote;
+    // what they would be paying with your share counted in, which is how they weigh it
+    const v = (this.price() ?? 0) + this.shareWorth(), q = this.d.quote;
+    const counted = this.shareWorth() ? ', your share counted in' : '';
     if (!q) return { tone: 'wait', text: `A push over their ${money(this.bid().fee)}: they may meet you, or walk away.` };
     if (v > q.ceiling) return { tone: 'bad', text: `Nobody pays that for a player worth ${money(q.worth)}: they will walk away, and the bid goes with them.` };
-    if (v > q.suggested) return { tone: 'wait', text: 'Over the price that sells: they may meet you, or walk away with the bid.' };
-    return { tone: 'good', text: 'At or under the price that sells: a club that wants him will likely find that.' };
+    if (v > q.suggested) return { tone: 'wait', text: `Over the price that sells${counted}: they may meet you, or walk away with the bid.` };
+    return { tone: 'good', text: `At or under the price that sells${counted}: a club that wants him will likely find that.` };
   });
 
   constructor() {
@@ -145,7 +175,18 @@ export class HaggleDialog extends PadDialog {
     this.ref.disableClose = true;
     this.ref.keydownEvents().subscribe(e => { if (e.key === 'Escape') { e.preventDefault(); this.close(); } });
     this.ref.backdropClick().subscribe(() => this.close());
+    this.price.set(this.opening());
     this.focus();
+    // what they count the share at follows the price and the share, once the figure has settled
+    let wait: ReturnType<typeof setTimeout>;
+    effect(() => {
+      const fee = Math.round(this.price() ?? 0), share = this.share() ?? 0, id = this.bid().id;
+      clearTimeout(wait);
+      if (!share || this.done()) { this.shareWorth.set(0); return; }
+      wait = setTimeout(() => void this.api.bidShare(id, fee, share).then(w => {
+        if (share === this.share()) this.shareWorth.set(w);
+      }).catch(() => undefined), 150);
+    });
   }
 
   private opening(): number {
@@ -159,7 +200,7 @@ export class HaggleDialog extends PadDialog {
   }
 
   protected padHints() {
-    return this.done() ? 'B Close' : '◀ ▶ Price · ▲ ▼ Faster · X Ask for more · Y Accept the bid · B Back';
+    return this.done() ? 'B Close' : '▲ ▼ Choose · ◀ ▶ Change · X Ask for more · Y Accept the bid · B Back';
   }
 
   protected main() {
@@ -182,11 +223,11 @@ export class HaggleDialog extends PadDialog {
     if (this.busy()) return;
     const o = this.bid();
     await this.run(async () => {
-      const r = await this.api.counterOffer(o.id, Math.round(this.price() ?? this.floor()));
+      const r = await this.api.counterOffer(o.id, Math.round(this.price() ?? this.floor()), this.terms());
       this.changed = true;
       if (r.answer === 'improved') {
         this.reply.set({ who: o.buyer, text: r.message, tone: 'them' });
-        this.bid.set({ ...o, fee: r.fee });
+        this.bid.set({ ...o, fee: r.fee, terms: this.terms() });
         // ask again from above what is now on the table
         this.price.set(Math.max(this.price() ?? 0, r.fee + this.step()));
         return;
@@ -225,6 +266,11 @@ export class HaggleDialog extends PadDialog {
 }
 
 /** Opens the haggle over a bid for one of yours; true when the career moved on. */
+/** The seasons a bid is paid over, as the popup's row has it: null when it is all paid now. */
+function overOf(o: OfferView): number | null {
+  return (o.terms?.seasons ?? 1) > 1 ? o.terms!.seasons : null;
+}
+
 export async function haggleBid(dialog: MatDialog, api: CareerApi, state: CareerState, o: OfferView): Promise<boolean> {
   const [card, quote] = await Promise.all([api.player(o.playerId), api.saleQuote(o.playerId).catch(() => null)]);
   const ref = openCareerDialog<HaggleDialog, HaggleData, boolean>(dialog, HaggleDialog,

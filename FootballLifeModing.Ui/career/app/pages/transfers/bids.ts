@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Crest } from '@ui/shared/crest';
 import { day, money } from '../../core/format';
 import { AgreedDeal, OfferView, SentOffer, SquadRow } from '../../core/models';
+import { inParts, payNow } from '../../shared/deal-terms';
 import { padFocus } from '../../shared/pad-list';
 import { openSentOffer } from '../../shared/sent-offer';
 import { answerBid } from '../../shared/transfer-actions';
@@ -91,7 +92,7 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
                   <div class="who"><b>{{ o.buyer }}</b><small>bid {{ day(o.date) }}</small></div>
                   <span class="pill" [class.hot]="soon(o)" [class.mute]="!soon(o)">{{ left(o) ?? 'until ' + day(o.expires) }}</span>
                 </div>
-                <div class="amt">{{ money(o.fee) }}<small>for</small></div>
+                <div class="amt">{{ money(o.fee) }}<small>{{ inParts(o.fee, o.terms, state.info()?.date) || 'for' }}</small></div>
                 <div><div class="name">{{ o.player }}</div>
                   <div class="sub">{{ line(o) }}</div></div>
                 <div class="vb"><i [style.width.%]="bar(o)" [style.background]="o.fee >= o.value ? 'var(--good)' : 'var(--info)'"></i><u [style.left.%]="mark"></u></div>
@@ -136,6 +137,7 @@ export class TransfersBidsPage extends TransferStep {
   private readonly dialog = inject(MatDialog);
   protected readonly day = day;
   protected readonly abs = Math.abs;
+  protected readonly inParts = inParts;
   /** His value sits two thirds of the way along the bar, so a bid half as much again fills it. */
   protected readonly mark = 100 / 1.5;
   protected readonly offers = signal<OfferView[]>([]);
@@ -145,7 +147,7 @@ export class TransfersBidsPage extends TransferStep {
   protected readonly both = computed(() => this.sent().length > 0 && this.offers().length + this.sold().length > 0);
   protected readonly answered = computed(() => this.sent().filter(s => s.status === 'answered').length);
   protected readonly nextAnswer = computed(() => this.sent().find(s => s.status === 'waiting')?.due ?? null);
-  protected readonly cost = computed(() => this.sent().reduce((n, s) => n + s.fee, 0));
+  protected readonly cost = computed(() => this.sent().reduce((n, s) => n + payNow(s.fee, s.terms), 0));
   protected readonly squad = signal<SquadRow[]>([]);
   /** Your players sold out of a window, waiting for the next one to leave. */
   protected readonly sold = signal<AgreedDeal[]>([]);

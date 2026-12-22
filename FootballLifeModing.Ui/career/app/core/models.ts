@@ -602,7 +602,28 @@ export interface ContractView { wage: number; starts: string; ends: string; rele
 /** What he asks to sign: with you (a transfer) or again (a renewal). */
 export interface Terms { wage: number; maxYears: number; status: string; renewal: boolean }
 
-export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string; fans?: string | null }
+export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string; fans?: string | null;
+  /** How they would pay it and what comes with it, when it is not all at once. */
+  terms?: DealTerms | null }
+
+/** What a fee comes with (docs/transfer-deals-plan.md, 1): 1 season is all of it now, 0 is none of the rest. */
+export interface DealTerms { seasons: number; apps: number; appsAt: number; goals: number; goalsAt: number; trophy: number; sellOn: number }
+
+/** What his club counts an offer's terms at, and why, term by term (CareerGame.CountTerms). */
+export interface DealCountView {
+  fee: number; now: number;
+  count: { wait: number; apps: number; goals: number; trophy: number; sellOn: number; total: number; capped: boolean };
+  words: Record<string, string>;
+}
+
+/** One thing still to be paid on a transfer, or that may be (CareerGame.Owed). */
+export interface OwedRow {
+  id: number; kind: 'instalment' | 'apps' | 'goals' | 'trophy' | 'sell_on';
+  playerId: number; player: string; club: string; clubId: number;
+  /** The money; for a share of the profit, the fee he has to be sold over. */
+  amount: number; share: number | null; threshold: number | null; due: string | null; in: boolean; so: number | null; left: number;
+}
+export interface OwedView { owe: number; mayOwe: number; owed: number; nextSeason: number; nextDue: string | null; rows: OwedRow[] }
 
 /** What a bidding club said when you asked it for more (CareerGame.CounterOffer). */
 export interface CounterResult { answer: 'paid' | 'improved' | 'withdrawn'; fee: number; message: string }
@@ -1119,6 +1140,8 @@ export interface OfferResult {
   terms: Terms | null;
   talk: Negotiation | null;
   due?: string | null;
+  /** The terms his club would take your fee with, when it asked for some. */
+  ask?: DealTerms | null;
 }
 
 /** An offer of yours the other side has, or has answered and is waiting on you for (docs/transfer-deals-plan.md, 0b). */
@@ -1136,6 +1159,8 @@ export interface SentOffer {
   talk: Negotiation | null;
   /** The day a new offer sent today is answered by, when it is your move; the day they talk again, once broken off. */
   next: string | null;
+  /** What you offered beside the fee, and what they asked for with it. */
+  terms?: DealTerms | null; ask?: DealTerms | null;
 }
 
 export interface Finances {

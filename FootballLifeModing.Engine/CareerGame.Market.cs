@@ -26,14 +26,15 @@ public sealed partial class CareerGame
     /// A player joins <paramref name="to"/>: his club, a new contract, the fee paid (half of it
     /// added to the seller's transfer budget), and every list he was on brought up to date.
     /// </summary>
-    void Move(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d)
+    void Move(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d,
+              DealTerms? terms = null)
     {
         var c = Require();
         // a favourite of your supporters, read while he is still in the squad to be weighed (docs/fans.md)
         var favourite = from is { } seller && seller != to ? FavouriteLeaving(playerId, seller, d) : null;
         // and a man coming in, as they see him before he is part of the squad he joins
         var arriving = SigningSeen(playerId, from, to, fee, wage, d);
-        Moved(playerId, from, to, fee, wage, years, status, releaseClause, d, c);
+        Moved(playerId, from, to, fee, wage, years, status, releaseClause, d, c, terms);
         if (favourite != null) FansAfterDeparture(favourite, fee, free: false, d, to);
         if (arriving != null) FansOnSigning(arriving, d);
         // and what the paper makes of it: a record fee, one of yours sold, a homecoming (CareerGame.Paper)
@@ -42,11 +43,17 @@ public sealed partial class CareerGame
         SagaMoved(playerId, from, to, d);
     }
 
-    void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c)
+    void Moved(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d, Row c,
+               DealTerms? terms = null)
     {
+        // what the selling club owes the one it had him from, out of what it made on him (CareerGame.DealClauses)
+        var shares = from is { } sold ? SharesDue(playerId, sold, fee) : [];
+        // what changes hands today; the rest of a fee paid over seasons is written down below
+        var today = terms?.Now(fee) ?? fee;
+        var kept = Math.Max(0, today - shares.Sum(s => s.Money));
         // what of the fee reaches the seller's budgets: half, to transfers, unless it is your club
         // and you have said otherwise (CareerGame.MoneyRule). Read before the move's transaction opens.
-        var toBudgets = from is { } selling && selling == MyClub(c) && fee > 0 ? SaleToBudgets(selling, fee) : (fee / 2, 0L);
+        var toBudgets = from is { } selling && selling == MyClub(c) && kept > 0 ? SaleToBudgets(selling, kept) : (kept / 2, 0L);
         using var tx = _conn.BeginTransaction();
         // what he was on before he moved, which is what comes off his old club's wage bill
         // (a man with no contract is on what his place in his squad would pay, as his club's bill has him: Uncontracted)
@@ -71,11 +78,13 @@ public sealed partial class CareerGame
             VALUES (@date, @playerId, @from, @to, @fee, (SELECT level FROM player WHERE id = @playerId))
             """,
             new { date = Iso(d), playerId, from, to, fee }, tx);
-        MoveMoney(from, to, fee, wage, oldWage, toBudgets, tx);
+        MoveMoney(from, to, today, wage, oldWage, toBudgets, tx);
+        if (from is { } seller && terms is { Plain: false }) WriteClauses(playerId, seller, to, fee, years, terms, d, tx);
         if (to == c.ClubId) _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId }, tx);
         if (from == c.ClubId) _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
         _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);
         tx.Commit();
+        if (shares.Count > 0) PayShares(shares, fee, d);
     }
 
     (long Balance, long Transfer, long Wage) Budgets(long clubId) => _conn.Rows<(long, long, long)>(
@@ -246,11 +255,13 @@ public sealed partial class CareerGame
         _conn.Execute("""
             INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires) VALUES (@date, @player, @buyer, @bid, 'pending', @expires)
             """, new { date = Iso(d), player = player.Id, buyer, bid, expires = Iso(OfferExpires(d)) });
+        var offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()");
+        var parts = BidInParts(offerId, buyer, bid);
         Send(d, "offer", $"{ClubName(buyer)} bid for {player.Name}",
-            $"{ClubName(buyer)}{Whereabouts(buyer)} offer €{Money(bid)} for {player.Name} (valued at €{Money(value)}). "
+            $"{ClubName(buyer)}{Whereabouts(buyer)} offer €{Money(bid)}{InParts(bid, parts, d)} for {player.Name} (valued at €{Money(value)}). "
             + AnswerBy(d),
             "player", player.Id, Importance.Alert,
-            data: new { card = "bid", offerId = _conn.ExecuteScalar<long>("SELECT last_insert_rowid()"), buyer = CardClubOf(buyer), player = CardPlayerOf(player.Id, d), fee = bid, value,
+            data: new { card = "bid", offerId, buyer = CardClubOf(buyer), player = CardPlayerOf(player.Id, d), fee = bid, value,
                         asking = (long?)null, by = Iso(OfferExpires(d)) });
     }
 
@@ -455,7 +466,8 @@ public sealed partial class CareerGame
             .Select(o => new OfferView(o.Id, o.Date, o.Player, o.Name, o.Buyer, o.BuyerName, o.Fee,
                 FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires,
                 // what the crowd would make of it, when he is one of theirs (docs/fans.md)
-                MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date, o.Buyer) : null))
+                MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date, o.Buyer) : null,
+                TermsKept(TermsOf.Bid, o.Id)))
             .ToList();
     }
 
@@ -464,7 +476,7 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var o = OpenOffer(offerId, c);
-        return Sell(o, o.Fee, offerId, c);
+        return Sell(o, o.Fee, offerId, c, o.Terms);
     }
 
     /// <summary>
@@ -476,22 +488,50 @@ public sealed partial class CareerGame
     /// to think again.
     /// </summary>
     /// <param name="fee">What you want for him, which has to be more than they have offered.</param>
-    public CounterResult CounterOffer(long offerId, long fee)
+    /// <param name="ask">
+    /// The terms you want with it: the seasons they pay over and your share of the profit when they sell
+    /// him on (CareerGame.DealClauses). Left out, the terms of their bid stand.
+    /// </param>
+    public CounterResult CounterOffer(long offerId, long fee, DealTerms? ask = null)
     {
         var c = Require();
         var o = OpenOffer(offerId, c);
-        if (fee <= o.Fee)
+        var bid = o.Terms ?? DealTerms.None;
+        // what a buyer pays only if something happens is for you to offer when you buy, not to ask for here
+        var terms = new DealTerms(ask?.Seasons ?? bid.Seasons, SellOn: ask?.SellOn ?? bid.SellOn);
+        terms.Check();
+        if (fee < o.Fee || (fee == o.Fee && terms == bid))
             throw new InvalidOperationException($"ask for more than the €{Money(o.Fee)} {o.Buyer} have already offered");
 
-        var (answer, settled) = TransferRules.Counter(fee, o.Fee, CeilingFor(o, c));
+        // everything in what it costs them: a share of the next sale is money to them, and a year's
+        // wait is money saved
+        var outlook = OutlookFor(o.PlayerId, o.BuyerId, o.BuyerId, 4, c.Date);
+        long Cost(long f, DealTerms t) => f - DealCounting.WaitLoss(f, t, outlook.Need) + DealCounting.SellOnWorth(t.SellOn, f, outlook);
+        var (asked, offered) = (Cost(fee, terms), Cost(o.Fee, bid));
+        if (asked <= offered)
+            throw new InvalidOperationException($"that is no more than {o.Buyer} have already offered, for the longer they would have to pay it");
+        // what they can lay out this season is a limit of its own
+        var (answer, settled) = terms.Now(fee) > Budgets(o.BuyerId).Transfer ? (BidAnswer.WalkedAway, o.Fee)
+            : TransferRules.Counter(asked, offered, CeilingFor(o, c));
+        // back from what it costs them to the fee they would name with those terms
+        if (answer == BidAnswer.Paid) settled = fee;
+        else if (answer == BidAnswer.Improved)
+        {
+            settled = Economy.Round((long)(fee * (settled / (double)asked)));
+            if (settled <= o.Fee && terms == bid) answer = BidAnswer.WalkedAway;
+        }
         switch (answer)
         {
             case BidAnswer.Paid:
-                return new CounterResult("paid", settled, Sell(o, settled, offerId, c));
+                return new CounterResult("paid", settled, Sell(o, settled, offerId, c, terms));
             case BidAnswer.Improved:
                 _conn.Execute("UPDATE transfer_offer SET fee = @settled WHERE id = @offerId AND status = 'pending'",
                     new { settled, offerId });
-                var raised = $"{o.Buyer} will not go to €{Money(fee)} for {o.Player}, but they raise their bid to €{Money(settled)}.";
+                KeepTerms(TermsOf.Bid, offerId, terms);
+                var gives = terms.SellOn > bid.SellOn ? $" They would give you {terms.SellOn}% of the profit when they sell him on." : "";
+                var raised = settled > o.Fee
+                    ? $"{o.Buyer} will not go to €{Money(fee)} for {o.Player}, but they raise their bid to €{Money(settled)}{InParts(settled, terms, c.Date)}.{gives}"
+                    : $"{o.Buyer} will not go to €{Money(fee)} for {o.Player} on those terms: with them, they offer €{Money(settled)}{InParts(settled, terms, c.Date)}.{gives}";
                 // an ordinary message, not an alert: you are in the room when they say it, and a
                 // dialog telling you what you have just been told — after you have sold him — is noise
                 Send(c.Date, "offer", $"{o.Buyer} raise their bid for {o.Player}", raised, "player", o.PlayerId,
@@ -499,11 +539,38 @@ public sealed partial class CareerGame
                 return new CounterResult("improved", settled, raised);
             default:
                 _conn.Execute("UPDATE transfer_offer SET status = 'withdrawn' WHERE id = @offerId AND status = 'pending'", new { offerId });
-                var gone = $"{o.Buyer} will not pay €{Money(fee)} for {o.Player}. They have withdrawn their bid.";
+                var gone = $"{o.Buyer} will not pay €{Money(fee)} for {o.Player}{(terms == bid ? "" : " on those terms")}. They have withdrawn their bid.";
                 Send(c.Date, "offer", $"{o.Buyer} withdraw their bid for {o.Player}", gone, "player", o.PlayerId,
                     data: BidCard(o, o.Fee, fee, "withdrawn", c.Date));
                 return new CounterResult("withdrawn", o.Fee, gone);
         }
+    }
+
+    /// <summary>What a buyer counts a share of the next sale at, for the popup as you change it.</summary>
+    public long CountBidShare(long offerId, long fee, int sellOn)
+    {
+        var c = Require();
+        var o = OpenOffer(offerId, c);
+        return DealCounting.SellOnWorth(sellOn, fee, OutlookFor(o.PlayerId, o.BuyerId, o.BuyerId, 4, c.Date));
+    }
+
+    /// <summary>
+    /// A club for which the fee is more than half of what it has to spend asks to pay it over two
+    /// seasons: it has the rest of its window still to do.
+    /// </summary>
+    DealTerms? BidInParts(long offerId, long buyer, long bid)
+    {
+        if (bid * 2 <= Budgets(buyer).Transfer) return null;
+        var parts = new DealTerms(Seasons: 2);
+        KeepTerms(TermsOf.Bid, offerId, parts);
+        return parts;
+    }
+
+    /// <summary>", €7M now and €4M on 1 July": how a fee is paid, when it is not all at once.</summary>
+    static string InParts(long fee, DealTerms? t, DateOnly d)
+    {
+        if (t is not { Seasons: > 1 }) return "";
+        return $" (€{Money(t.Now(fee))} now, €{Money(t.Part(fee))} " + (t.Seasons == 2 ? $"on 1 July {ContractSeason(d) + 1})" : $"every 1 July after that, {(t.Seasons == 3 ? "twice" : "3 times")})");
     }
 
     /// <summary>
@@ -527,7 +594,7 @@ public sealed partial class CareerGame
     }
 
     /// <summary>He goes for this fee, which is what was bid or what they were talked up to.</summary>
-    string Sell(OfferView o, long fee, long offerId, Row c)
+    string Sell(OfferView o, long fee, long offerId, Row c, DealTerms? terms = null)
     {
         var club = AtWork(c);
         var buyerSquad = Squad(o.BuyerId, c.Date);
@@ -539,13 +606,13 @@ public sealed partial class CareerGame
         {
             _conn.Execute("UPDATE transfer_offer SET status = 'accepted' WHERE id = @offerId", new { offerId });
             var moves = Agree(p.Id, club, o.BuyerId, AgreedKinds.Transfer, fee, wage, Contracts.Years(p.Age, status), status,
-                Contracts.ReleaseClause(p.Value, status), null, null, false, c.Date);
-            var agreed = $"{p.Name} will join {o.Buyer} for €{Money(fee)} on {JoinsOn(moves)}, when the window opens.";
+                Contracts.ReleaseClause(p.Value, status), null, null, false, c.Date, terms);
+            var agreed = $"{p.Name} will join {o.Buyer} for €{Money(fee)}{InParts(fee, terms, c.Date)} on {JoinsOn(moves)}, when the window opens.";
             Send(c.Date, "transfer", $"{p.Name}: sale agreed", agreed, "player", p.Id);
             return agreed;
         }
-        Move(p.Id, club, o.BuyerId, fee, wage, Contracts.Years(p.Age, status), status, Contracts.ReleaseClause(p.Value, status), c.Date);
-        var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}.";
+        Move(p.Id, club, o.BuyerId, fee, wage, Contracts.Years(p.Age, status), status, Contracts.ReleaseClause(p.Value, status), c.Date, terms);
+        var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}{InParts(fee, terms, c.Date)}.";
         Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id, data: MoveCard("sold", p.Id, club, o.BuyerId, c.Date, fee: fee));
         return text;
     }

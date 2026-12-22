@@ -2,6 +2,8 @@ import { Component, ElementRef, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { day, money } from '../core/format';
 import { OfferView, SquadRow } from '../core/models';
+import { CareerState } from '../core/career-state';
+import { inParts } from './deal-terms';
 import { PadDialog } from './pad-dialog';
 import { padFocus } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
@@ -31,7 +33,7 @@ export type BidAnswer = 'accept' | 'more' | 'reject' | undefined;
         <h2>{{ d.offer.player }}</h2>
         @if (d.him; as h) { <p class="sub">{{ h.position }} · {{ h.age }} · level {{ h.level }}</p> }
       </div>
-      <div class="fee"><b>{{ money(d.offer.fee) }}</b><span>their offer · open until {{ day(d.offer.expires) }}</span></div>
+      <div class="fee"><b>{{ money(d.offer.fee) }}</b><span>their offer{{ parts ? ' · ' + parts : '' }} · open until {{ day(d.offer.expires) }}</span></div>
       <div class="facts">
         <div><small>Valued at</small><b>{{ money(d.offer.value) }}</b></div>
         @if (d.offer.fee === d.offer.value) {
@@ -71,6 +73,8 @@ export type BidAnswer = 'accept' | 'more' | 'reject' | undefined;
 })
 export class BidDialog extends PadDialog {
   protected readonly d = inject<BidData>(MAT_DIALOG_DATA);
+  /** "€6m now, €6m on 1 July", when it is not all paid today. */
+  protected readonly parts = inParts(this.d.offer.fee, this.d.offer.terms, inject(CareerState).info()?.date);
   protected readonly ref = inject(MatDialogRef<BidDialog, BidAnswer>);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly money = money;

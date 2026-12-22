@@ -211,7 +211,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         ForgetManagers();
         ForgetYourSeasonMarks();
         using var tx = _conn.BeginTransaction();
-        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
+        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "career_deal_terms", "career_deal_clause", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_nation_rating_season", "career_competition_season",
@@ -732,6 +732,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // marks taken on the 1st, so one skipped would make August's cover two months
                 PlayerOfTheMonth(d);
                 TurnTheYear();
+                // and the parts of your fees that fall due today, off the season's new budget (CareerGame.DealClauses)
+                DealClauses(d);
                 c = Require();
                 var turned = RaisedSince(mark);
                 if (turned.Count > 0 || Due(c, d)) return (d, played, turned);
@@ -886,6 +888,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             SettleNationalCampaigns(d);
             // and what the other side says to an offer of yours, on the day it said it would (CareerGame.Replies)
             AnswersComing(d);
+            // what your deals still owe: a part of a fee due, an add-on reached (CareerGame.DealClauses)
+            DealClauses(d);
 
             // What today raised is what decides whether the calendar goes on. There is no list of
             // special days here any more: a message says for itself whether it is worth stopping

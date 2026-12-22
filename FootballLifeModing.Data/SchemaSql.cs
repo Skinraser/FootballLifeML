@@ -832,6 +832,35 @@ static class SchemaSql
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_sent_open ON career_sent (status, player_id)";
 
+        // What an offer carries beside its fee (docs/transfer-deals-plan.md, 1): a DealTerms as JSON,
+        // for an offer of yours ('sent'), what his club asked for in its answer ('asked'), a deal
+        // waiting for the window ('agreed', by player) and a bid for one of yours ('bid').
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_deal_terms (of TEXT NOT NULL, ref_id INTEGER NOT NULL, terms TEXT NOT NULL,
+                                                       -- what of the fee is paid after the day he moves
+                                                       later INTEGER NOT NULL DEFAULT 0,
+                                                       PRIMARY KEY (of, ref_id))
+            WITHOUT ROWID
+            """;
+        // Every promise of money a deal of yours leaves behind: the parts of a fee still to pay, the
+        // add-ons, and the seller's share of the profit when he is sold on.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_deal_clause (id INTEGER PRIMARY KEY,
+                                                        player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                        -- 'instalment', 'apps', 'goals', 'trophy' or 'sell_on'
+                                                        kind TEXT NOT NULL,
+                                                        payer_club_id INTEGER NOT NULL, payee_club_id INTEGER NOT NULL,
+                                                        -- the money; for a share of the profit, the fee it is counted over
+                                                        amount INTEGER NOT NULL, share INTEGER, threshold INTEGER,
+                                                        -- his matches or goals for the club, or its titles, when he came
+                                                        base INTEGER NOT NULL DEFAULT 0,
+                                                        -- the day a part is due, or the last day an add-on can be reached
+                                                        due TEXT,
+                                                        -- 'open', 'paid' or 'lapsed'
+                                                        status TEXT NOT NULL, made TEXT NOT NULL, settled TEXT, paid INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_deal_clause_open ON career_deal_clause (status, player_id)";
+
         // What you know about a player, and the scouts out looking (docs/scouting.md). Until this
         // the transfer search handed you every player alive with his true level on it, so there
         // was nothing to find out and nothing to decide. Only players somebody has actually

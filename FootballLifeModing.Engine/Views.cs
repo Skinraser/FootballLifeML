@@ -1,3 +1,4 @@
+using FootballLifeModing.Engine.Sim;
 namespace FootballLifeModing.Engine;
 
 // What the career's screens show. Plain records; the API sends them as they are.
@@ -176,7 +177,7 @@ public sealed record TermsView(long Wage, int MaxYears, string Status, bool Rene
 
 /// <param name="Fans">What the supporters would make of the sale, when he is one of their favourites (docs/fans.md).</param>
 public sealed record OfferView(long Id, string Date, long PlayerId, string Player, long BuyerId, string Buyer, long Fee, long Value, string Expires,
-                               string? Fans = null);
+                               string? Fans = null, DealTerms? Terms = null);
 
 /// <summary>
 /// What came back when you asked a bidding club for more: "paid" (he has gone for it), "improved"
@@ -253,8 +254,9 @@ public sealed record TransferRecordView(long Id, string Date, long PlayerId, str
 /// <param name="Answer">accepted, countered, terms, refused or broken.</param>
 /// <param name="Asking">What the other side wants now, which moves as you argue (docs/negotiation.md).</param>
 /// <param name="Talk">The negotiation as it stands, when there is one on the table.</param>
+/// <param name="Ask">The terms his club would take your fee with, when it asked for some (CareerGame.DealClauses).</param>
 public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null, NegotiationView? Talk = null,
-                                 string? Due = null);
+                                 string? Due = null, DealTerms? Ask = null);
 
 /// <param name="Stadium">What the ground holds.</param>
 /// <param name="GateMatch">What a home match brings in.</param>

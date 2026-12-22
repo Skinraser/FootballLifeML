@@ -39,13 +39,14 @@ public sealed partial class CareerGame
 
     /// <summary>What a club has promised in deals that have not moved yet: the fees it holds, and the wages to come.</summary>
     internal (long Fees, long Wages) Pending(long club) => _conn.Rows<(long Fees, long Wages)>("""
-            SELECT coalesce(sum(fee), 0), coalesce(sum(CASE WHEN kind = 'transfer' THEN wage ELSE wage * coalesce(wage_share, 0) / 100 END), 0)
+            SELECT coalesce(sum(fee - coalesce((SELECT later FROM career_deal_terms WHERE of = 'agreed' AND ref_id = player_id), 0)), 0),
+                   coalesce(sum(CASE WHEN kind = 'transfer' THEN wage ELSE wage * coalesce(wage_share, 0) / 100 END), 0)
             FROM transfer_agreed WHERE to_club_id = @club
             """, new { club }).First();
 
     /// <summary>Puts a deal down to move when the next window opens, and holds its fee from the buyer's budget.</summary>
     internal DateOnly Agree(long playerId, long from, long to, string kind, long fee, long wage, int years, string? status,
-                            long? releaseClause, int? wageShare, long? optionFee, bool obligation, DateOnly d)
+                            long? releaseClause, int? wageShare, long? optionFee, bool obligation, DateOnly d, DealTerms? terms = null)
     {
         var moves = SeasonCalendar.NextWindowOpens(d);
         using var tx = _conn.BeginTransaction();
@@ -59,7 +60,10 @@ public sealed partial class CareerGame
             playerId, from, to, kind, fee, wage, years, status, releaseClause, wageShare, optionFee,
             obligation = obligation ? 1 : 0, agreed = Iso(d), moves = Iso(moves),
         }, tx);
-        _conn.Execute("UPDATE career_club SET transfer_budget = transfer_budget - @fee WHERE club_id = @to", new { fee, to }, tx);
+        // only what is paid on the day he moves is held: later parts come off later budgets (CareerGame.DealClauses)
+        var held = terms?.Now(fee) ?? fee;
+        KeepTerms(TermsOf.Agreed, playerId, terms, fee - held, tx);
+        _conn.Execute("UPDATE career_club SET transfer_budget = transfer_budget - @held WHERE club_id = @to", new { held, to }, tx);
         // nothing anybody was still arguing about him matters now: he has agreed
         CloseTalks(playerId, tx);
         _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);
@@ -71,7 +75,9 @@ public sealed partial class CareerGame
     void Unagree(AgreedRow a)
     {
         _conn.Execute("DELETE FROM transfer_agreed WHERE player_id = @PlayerId", a);
-        _conn.Execute("UPDATE career_club SET transfer_budget = transfer_budget + @Fee WHERE club_id = @ToClubId", a);
+        var later = _conn.ExecuteScalar<long?>("SELECT later FROM career_deal_terms WHERE of = 'agreed' AND ref_id = @PlayerId", a) ?? 0;
+        _conn.Execute("UPDATE career_club SET transfer_budget = transfer_budget + @held WHERE club_id = @ToClubId", new { held = a.Fee - later, a.ToClubId });
+        KeepTerms(TermsOf.Agreed, a.PlayerId, null);
     }
 
     /// <summary>
@@ -88,6 +94,7 @@ public sealed partial class CareerGame
         {
             var at = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @PlayerId", a);
             var lent = LoanOf(a.PlayerId) != null;
+            var terms = TermsKept(TermsOf.Agreed, a.PlayerId);
             Unagree(a);
             var name = PlayerName(a.PlayerId);
             if (at != a.FromClubId || lent)
@@ -108,7 +115,7 @@ public sealed partial class CareerGame
                             wage: a.Wage, wageShare: (int)(a.WageShare ?? 0), until: Iso(LoanEnd(d, a.ToClubId))));
                 continue;
             }
-            Move(a.PlayerId, a.FromClubId, a.ToClubId, a.Fee, a.Wage, (int)a.Years, a.Status ?? SquadStatus.Rotation, a.ReleaseClause, d);
+            Move(a.PlayerId, a.FromClubId, a.ToClubId, a.Fee, a.Wage, (int)a.Years, a.Status ?? SquadStatus.Rotation, a.ReleaseClause, d, terms);
             if (mine == a.ToClubId || mine == a.FromClubId)
                 Send(d, "transfer", mine == a.ToClubId ? $"{name} signs" : $"{name} sold",
                     $"The window is open: {name} has joined {ClubName(a.ToClubId)} from {ClubName(a.FromClubId)} for €{Money(a.Fee)}, "

@@ -1,11 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { day, money } from '../core/format';
-import { ClubView, FinanceMonth, FinanceOutlook, MoneyRuleView, SeasonBooks, SponsorDeal, SponsorOffer, SponsorsView } from '../core/models';
+import { ClubView, FinanceMonth, FinanceOutlook, MoneyRuleView, OwedView, SeasonBooks, SponsorDeal, SponsorOffer, SponsorsView } from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
 import { confirm, firstValue, openCareerDialog } from '../shared/dialogs';
 import { MoneyRuleDialog, MoneyRuleResult } from '../shared/money-rule-dialog';
+import { OwedDialog } from '../shared/owed-dialog';
 import { listKey, padFocus } from '../shared/pad-list';
 import { TabBar } from '../shared/tab-bar';
 
@@ -123,9 +125,10 @@ function signed(v: number) {
               <span>A season is reckoned to bring in <b>{{ money(f.income.total) }}</b></span>
             </div>
 
+            <div class="rules" data-pad-list>
             <!-- where money beyond the season's plan and sale fees go (docs/economy.md); A changes it -->
             @if (rule(); as r) {
-              <button type="button" class="rule" data-pad-row (click)="changeRule(r)">
+              <button type="button" class="rule" data-pad-row (keydown)="listKey($event)" (click)="changeRule(r)">
                 <span class="k">Money beyond the plan</span>
                 <span>Transfers <b>{{ r.toTransfers }}%</b></span>
                 <span>Wages <b>{{ r.toWages }}%</b></span>
@@ -136,6 +139,19 @@ function signed(v: number) {
                 <kbd>A</kbd>
               </button>
             }
+            <!-- fees paid over seasons, add-ons and shares of the next sale (docs/transfer-deals-plan.md); A lists them -->
+            @if (owed(); as o) {
+              <button type="button" class="rule" data-pad-row (keydown)="listKey($event)" (click)="openOwed(o)">
+                <span class="k">Owed on transfers</span>
+                <span>You owe <b>{{ money(o.owe) }}</b></span>
+                <span>You may owe <b>{{ money(o.mayOwe) }}</b></span>
+                <span>Owed to you <b>{{ money(o.owed) }}</b></span>
+                <span class="spacer"></span>
+                <span>{{ o.nextDue ? signed(o.nextSeason) + ' to the transfer budget on ' + day(o.nextDue) : 'nothing due' }}</span>
+                <kbd>A</kbd>
+              </button>
+            }
+            </div>
           }
 
           @case (1) {
@@ -385,6 +401,7 @@ function signed(v: number) {
     .er em { font: 800 16px var(--heading); font-style: normal; }
     .club-line { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); flex: none; }
     .club-line b { color: var(--muted); font: 700 13px var(--heading); }
+    .rules { display: flex; flex-direction: column; gap: 8px; flex: none; }
     .rule { display: flex; align-items: center; gap: 18px; flex: none; padding: 9px 16px; border-radius: 14px; background: var(--panel);
       border: 1px solid var(--line); color: var(--faint); font: 400 12.5px var(--body-font); cursor: pointer; text-align: left; }
     .rule .k { font: 600 10.5px var(--body-font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -478,6 +495,7 @@ export class ClubFinancesPage extends CareerPage {
   protected override readonly tabs = ['Overview', 'In and out', 'Seasons', 'Sponsors'];
   protected override readonly hints = 'LT / RT Overview, In and out, Seasons, Sponsors';
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
   protected readonly money = money;
   protected readonly day = day;
   protected readonly signed = signed;
@@ -490,6 +508,7 @@ export class ClubFinancesPage extends CareerPage {
   protected readonly books = signal<SeasonBooks[]>([]);
   protected readonly outlook = signal<FinanceOutlook | null>(null);
   protected readonly rule = signal<MoneyRuleView | null>(null);
+  protected readonly owed = signal<OwedView | null>(null);
   protected readonly pickedYear = signal<number | null>(null);
 
   protected override selectTab(i: number) {
@@ -672,15 +691,22 @@ export class ClubFinancesPage extends CareerPage {
   }
 
   protected async load() {
-    const [club, sponsors, books, outlook, rule] = await Promise.all([
+    const [club, sponsors, books, outlook, rule, owed] = await Promise.all([
       this.api.club(), this.api.sponsors(), this.api.clubFinanceSeasons(), this.api.financeOutlook().catch(() => null),
-      this.api.moneyRule().catch(() => null),
+      this.api.moneyRule().catch(() => null), this.api.owed().catch(() => null),
     ]);
     this.outlook.set(outlook);
     this.rule.set(rule);
+    this.owed.set(owed);
     this.club.set(club);
     this.books.set(books);
     this.sponsors.set(sponsors);
+  }
+
+  /** A on what is owed: the list of it, and the page of the player picked there. */
+  protected async openOwed(o: OwedView) {
+    const id = await firstValue(openCareerDialog<OwedDialog, OwedView, number>(this.dialog, OwedDialog, o, { width: 'min(1200px, 92vw)', maxHeight: '92vh', autoFocus: false }).afterClosed());
+    if (id) void this.router.navigate(['/transfers/player', id]);
   }
 
   /** A on the rule: the popup, and the rule kept as it closes. */

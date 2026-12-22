@@ -26,7 +26,7 @@ namespace FootballLifeModing.Engine;
 public sealed record SentView(long Id, string Kind, long PlayerId, string Player, string Position, int Age, string Level,
                               long? ClubId, string? Club, long Fee, long Wage, int Years, int? WageShare, long? OptionFee,
                               string Stage, string Sent, string Due, string Status, string? Answer, string? Message,
-                              long? Asking, long? WageAsked, NegotiationView? Talk, string? Next = null);
+                              long? Asking, long? WageAsked, NegotiationView? Talk, string? Next = null, DealTerms? Terms = null, DealTerms? Ask = null);
 
 public sealed partial class CareerGame
 {
@@ -60,10 +60,10 @@ public sealed partial class CareerGame
     // ---- sending ----
 
     /// <summary>Makes an offer for a player. His club has it from today, and answers on a day of its own.</summary>
-    public OfferResult SendOffer(long playerId, long fee, long? wage = null, int? years = null)
+    public OfferResult SendOffer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null)
     {
         NothingSent(playerId);
-        return Offer(playerId, fee, wage, years, LastDayOf(Require().Date) ? OfferStep.Now : OfferStep.Send);
+        return Offer(playerId, fee, wage, years, LastDayOf(Require().Date) ? OfferStep.Now : OfferStep.Send, deal);
     }
 
     /// <summary>Puts a new contract to one of yours: he sleeps on it.</summary>
@@ -113,26 +113,36 @@ public sealed partial class CareerGame
         new { playerId }).FirstOrDefault();
 
     DateOnly Post(string kind, long playerId, long? club, long fee, long wage, int years, int? wageShare, long? optionFee,
-                  string stage, int days, DateOnly d)
+                  string stage, int days, DateOnly d, DealTerms? deal = null)
     {
         var due = d.AddDays(days);
         using var tx = _conn.BeginTransaction();
         // an earlier answer you have now replied to is not waiting on you any more
         _conn.Execute("UPDATE career_sent SET status = 'closed' WHERE player_id = @playerId AND status = 'answered'", new { playerId }, tx);
-        _conn.Execute("""
+        var id = _conn.ExecuteScalar<long>("""
             INSERT INTO career_sent (kind, player_id, mine, club_id, fee, wage, years, wage_share, option_fee, stage, sent, due, status)
-            VALUES (@kind, @playerId, @mine, @club, @fee, @wage, @years, @wageShare, @optionFee, @stage, @sent, @due, 'waiting')
+            VALUES (@kind, @playerId, @mine, @club, @fee, @wage, @years, @wageShare, @optionFee, @stage, @sent, @due, 'waiting') RETURNING id
             """, new { kind, playerId, mine = MyClub(Require()), club, fee, wage, years, wageShare, optionFee, stage, sent = Iso(d), due = Iso(due) }, tx);
+        KeepTerms(TermsOf.Sent, id, deal, tx: tx);
         tx.Commit();
         return due;
     }
 
     /// <summary>Whether his club has already said yes to this much, so that only he is left to talk to.</summary>
-    bool SaidYes(long playerId, long seller, long fee, DateOnly d) => _conn.ExecuteScalar<long>("""
-        SELECT count(*) FROM career_sent
-        WHERE kind = 'offer' AND player_id = @playerId AND club_id = @seller AND mine = @mine AND stage = 'man'
-          AND fee <= @fee AND sent >= @since AND status <> 'withdrawn'
-        """, new { playerId, seller, fee, mine = MyClub(Require()), since = Iso(d.AddDays(-YesHolds)) }) > 0;
+    /// <remarks>This much is counted as they count it: the same fee with less beside it is less.</remarks>
+    bool SaidYes(long playerId, long seller, long fee, DealTerms deal, int years, DateOnly d)
+    {
+        var yes = _conn.Rows<(long Id, long Fee)>("""
+            SELECT id, fee FROM career_sent
+            WHERE kind = 'offer' AND player_id = @playerId AND club_id = @seller AND mine = @mine AND stage = 'man'
+              AND sent >= @since AND status <> 'withdrawn'
+            """, new { playerId, seller, mine = MyClub(Require()), since = Iso(d.AddDays(-YesHolds)) });
+        if (yes.Count == 0) return false;
+        var o = OutlookFor(playerId, seller, MyClub(Require())!.Value, years, d);
+        var offered = DealCounting.Count(fee, deal, o).Total;
+        // years of a contract are between you and him: both are counted over the same ones
+        return yes.Any(x => DealCounting.Count(x.Fee, TermsKept(TermsOf.Sent, x.Id) ?? DealTerms.None, o).Total <= offered);
+    }
 
     /// <summary>Takes back an offer they have not answered yet.</summary>
     public string WithdrawOffer(long id)
@@ -172,6 +182,7 @@ public sealed partial class CareerGame
         var mark = LastMessage();
         string answer, text;
         long? asking = null, wageAsked = null;
+        DealTerms? ask = null;
         try
         {
             var at = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @PlayerId", s);
@@ -193,7 +204,8 @@ public sealed partial class CareerGame
                     break;
                 default:
                     var step = s.Stage == "man" ? OfferStep.Man : LastDayOf(d) ? OfferStep.Now : OfferStep.Club;
-                    var r = Offer(s.PlayerId, s.Fee, s.Wage, (int)s.Years, step);
+                    var r = Offer(s.PlayerId, s.Fee, s.Wage, (int)s.Years, step, TermsKept(TermsOf.Sent, s.Id));
+                    ask = r.Ask;
                     if (r.Answer == "fee")
                     {
                         // his club says yes: now it is up to him, and he takes a day
@@ -216,6 +228,7 @@ public sealed partial class CareerGame
         }
         var yours = answer is "countered" or "rejected" or "terms" or "option";
         Settle(s with { Asking = asking ?? s.Asking, WageAsked = wageAsked }, yours ? "answered" : "closed", answer, text);
+        KeepTerms(TermsOf.Asked, s.Id, ask);
         // the answer is a warning, so the calendar stops on it and its card opens the talks where they stand
         var told = _conn.ExecuteScalar<long?>("SELECT max(id) FROM message WHERE id > @mark AND link_kind = 'player' AND link_id = @PlayerId",
             new { mark, s.PlayerId });
@@ -308,7 +321,8 @@ public sealed partial class CareerGame
             : Iso(d.AddDays(LastDayOf(d) ? 0 : talk.Kind == TalkKinds.Contract ? 1 : AnswerDays(talk, s.Kind == SentKinds.Offer ? s.Asking ?? s.Fee : 0, d)));
         return new SentView(s.Id, s.Kind, s.PlayerId, p.Name, p.Position, p.Age, p.LevelRead, s.ClubId,
             s.ClubId is { } k ? ClubName(k) : null, s.Fee, s.Wage, (int)s.Years, (int?)s.WageShare, s.OptionFee, s.Stage, s.Sent, s.Due,
-            broken ? "broken" : s.Status, s.Answer, s.Message, s.Asking, s.WageAsked, talk == null ? null : ViewOf(talk), next);
+            broken ? "broken" : s.Status, s.Answer, s.Message, s.Asking, s.WageAsked, talk == null ? null : ViewOf(talk), next,
+            TermsKept(TermsOf.Sent, s.Id), TermsKept(TermsOf.Asked, s.Id));
     }
 
     static string DayLong(string iso) => DateOnly.Parse(iso, System.Globalization.CultureInfo.InvariantCulture)

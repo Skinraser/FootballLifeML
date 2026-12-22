@@ -160,6 +160,39 @@ it for 21 days, so arguing on about his wage goes straight to him. **Nothing is 
 while offers wait.** One you can no longer pay for on the day, or for a man who has moved, falls through
 and says so. Leaving the club takes its offers with you.
 
+## What comes with a fee
+
+A fee can carry terms (`DealTerms`, `Engine/Sim/DealTerms.cs`): the seasons it is paid over (up to
+four), money that follows only if something happens (matches, goals, a trophy), and a share of the
+**profit** for the seller when he is sold on. His club turns the whole package into one figure and the
+haggling above weighs that, unchanged. The Terms step of the offer shows what it counts each at:
+
+| | Counted at |
+|---|---|
+| **Paid over seasons** | each later part loses 5% a season, up to 20% for a club short of money |
+| **Appearances** | the matches a man of his standing plays for you over his contract, against the number to reach |
+| **Goals** | the same matches, times what he has scored a match in his last two seasons |
+| **A trophy** | where your strength stands in your league, never under 2% a season |
+| **A share of the profit** | what he could be worth at 25 over the fee, less for the years until then; nothing for a man who will not be sold for more |
+
+Nothing is ever counted at more than 90%, add-ons together never at more than half the fee, and a
+club in need of money counts promises for as little as half. A release clause is met only by money
+paid on the day.
+
+A club selling a man of 23 or under who could be worth more, and whose price you are close to, answers
+with the share that would close the gap (10 to 30%) instead of only a higher price.
+
+On a **bid for your player** you can ask for a share and choose how they pay (`CounterOffer`). They
+weigh your price with the share in it, against the same ceiling as before. A bid worth more than half
+of what the club has left to spend comes in two parts.
+
+**Paying** (`CareerGame.DealClauses`, `career_deal_clause`, looked at once a day). Only what is due the
+day he moves leaves the transfer budget; later parts go on 1 July, off the new season's budget. An
+add-on is paid the day he gets there and lapses when he leaves or the contract he signed runs out. A
+share is paid out of whatever the club that owes it sells him for, to anyone. Each payment of yours is a
+line in the inbox, and **Finances → Owed on transfers** lists what is still to come. Only deals of yours
+have terms: the world's clubs still pay each other one fee.
+
 ## An insulting offer
 
 A fee under **half** of what his club would actually take ends the talks the first time, when the club
@@ -258,7 +291,7 @@ The three things you can do are the three things anybody can do: meet them, push
 ## What is not modelled
 
 Agents, and a player who wants a cut of the fee. Terms other than the money: minutes played, a loan
-fee, an option or obligation to buy argued over rather than named, bonuses, image rights. A side coming
+fee, an option or obligation to buy argued over rather than named, bonuses in his contract, image rights. A side coming
 back to *you* a week later with a better offer, rather than waiting to be asked. A bidding war for
 one of **your** players, where two clubs in for him should be worth money to you and currently is
 not. And the whole of the world's own transfers, where clubs still settle with each other in one

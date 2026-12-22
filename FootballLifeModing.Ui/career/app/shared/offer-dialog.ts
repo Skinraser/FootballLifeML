@@ -1,17 +1,18 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money, status } from '../core/format';
 import { Router } from '@angular/router';
-import { Negotiation, PlayerCard, SentOffer } from '../core/models';
+import { DealCountView, DealTerms, Negotiation, PlayerCard, SentOffer } from '../core/models';
+import { PLAIN, everyJuly, laterPart, payNow } from './deal-terms';
 import { answerDay } from './sent-day';
 import { PadDialog } from './pad-dialog';
-import { padFocus } from './pad-list';
+import { padFocus, stepperColumn } from './pad-list';
 import { POPUP_STYLES } from './squad-dialogs';
-import { Stepper, stepFor } from './stepper';
+import { Stepper, moneyLadder, stepFor } from './stepper';
 
-type Step = 'fee' | 'wage' | 'years' | 'share' | 'option' | 'send' | 'sent' | 'done';
+type Step = 'fee' | 'terms' | 'wage' | 'years' | 'share' | 'option' | 'send' | 'sent' | 'done';
 
 /** One thing the other side said. */
 interface Reply { who: string; text: string; tone: 'them' | 'him' | 'good' | 'bad' }
@@ -27,7 +28,8 @@ export interface OfferData {
 
 /**
  * An offer, one number at a time, as a popup over his profile (docs/mockups, Transfers on a pad):
- * the fee, then his wage, then the seasons, then a last look before it goes. Each step is one big
+ * the fee, then what comes with it (docs/mockups, 130: parts, add-ons, a share of the next sale; a row
+ * each, ▲ ▼ between them, all of them none unless you set them), then his wage, then the seasons, then a last look before it goes. Each step is one big
  * figure moved with ◀ ▶ (▲ ▼ for bigger jumps) over a bar that says where it sits against what
  * they want. Sent, it is with them until the day it says, and can be taken back with Y; their answer
  * comes to the inbox, and opened again the popup is at the step it is about. A loan is
@@ -64,6 +66,30 @@ export interface OfferData {
             <div class="scale"><div class="zones"></div><u [style.left.%]="mark(fee(), want())"></u></div>
             <div class="legend"><span>they'll laugh</span><span>they'll think about it</span><span>they'll take it</span></div>
             @if (nextBy(); as n) { <p class="hint">A new offer is answered by {{ answerDay(n) }}.</p> }
+          </div>
+        }
+        @case ('terms') {
+          <div class="terms" (keydown)="column($event)">
+            <div class="term"><fl-stepper label="Pay it over" anyLabel="all now" [min]="2" [max]="4" [format]="seasonsOf" [(value)]="over" (keydown.enter)="enter($event)" />
+              <span>@if (over()) { @if (count(); as c) { counts as <b class="bad">{{ money(-c.count.wait) }} less</b>, {{ c.words['seasons'] }} } }</span></div>
+            <div class="term"><fl-stepper label="More for appearances" anyLabel="none" [values]="extras()" [format]="fmt" [(value)]="apps" (keydown.enter)="enter($event)" />
+              <span>@if (apps()) { @if (count(); as c) { counts as <b class="good">{{ money(c.count.apps) }}</b>: {{ c.words['apps'] }} } }</span></div>
+            @if (apps()) {
+              <div class="term under"><fl-stepper label="once he has played" [nullable]="false" [min]="5" [max]="150" [step]="5" [format]="matches" [(value)]="appsAt" (keydown.enter)="enter($event)" /><span></span></div>
+            }
+            <div class="term"><fl-stepper label="More for goals" anyLabel="none" [values]="extras()" [format]="fmt" [(value)]="goals" (keydown.enter)="enter($event)" />
+              <span>@if (goals()) { @if (count(); as c) { counts as <b class="good">{{ money(c.count.goals) }}</b>: {{ c.words['goals'] }} } }</span></div>
+            @if (goals()) {
+              <div class="term under"><fl-stepper label="once he has scored" [nullable]="false" [min]="5" [max]="100" [step]="5" [format]="goalsOf" [(value)]="goalsAt" (keydown.enter)="enter($event)" /><span></span></div>
+            }
+            <div class="term"><fl-stepper label="More for a trophy" anyLabel="none" [values]="extras()" [format]="fmt" [(value)]="trophy" (keydown.enter)="enter($event)" />
+              <span>@if (trophy()) { @if (count(); as c) { counts as <b class="good">{{ money(c.count.trophy) }}</b>: {{ c.words['trophy'] }} } }</span></div>
+            <div class="term"><fl-stepper label="Their share if you sell him on" anyLabel="none" [min]="5" [max]="30" [step]="5" [format]="ofProfit" [(value)]="sellOn" (keydown.enter)="enter($event)" />
+              <span>@if (sellOn()) { @if (count(); as c) { counts as <b class="good">{{ money(c.count.sellOn) }}</b>: {{ c.words['sellOn'] }} } }</span></div>
+            @if (sellOn()) { <p class="hint">Sell him one day for {{ money((fee() ?? 0) * 2) }}, a profit of {{ money(fee()) }}, and {{ money((fee() ?? 0) * sellOn()! / 100) }} of it goes to {{ p.club }}.</p> }
+            <div class="all"><span class="k">{{ p.club }} count it all at</span><b class="gold">{{ money(count()?.count?.total ?? fee()) }}</b></div>
+            <div class="scale wide"><div class="zones"></div><u [style.left.%]="mark(count()?.count?.total ?? fee(), want())"></u></div>
+            <div class="legend wide"><span>they'll laugh</span><span>they'll think about it</span><span>they'll take it</span></div>
           </div>
         }
         @case ('wage') {
@@ -135,9 +161,14 @@ export interface OfferData {
         } @else {
           @if (p.clubId) {
             <div><small>Your fee</small><b class="gold">{{ money(fee()) }}</b><span class="per">they want {{ money(want()) }}</span></div>
+            @if (over()) { <div><small>You pay now</small><b>{{ money(now()) }}</b><span class="per">{{ laterWords() }}</span></div> }
+            @if (mayPay()) { <div><small>You may pay</small><b>{{ money(mayPay()) }}</b><span class="per">if the add-ons come in</span></div> }
+            @if (sellOn() && step() !== 'terms') { <div><small>Their share</small><b>{{ sellOn() }}%</b><span class="per">of the profit if you sell him</span></div> }
           }
+          @if (step() !== 'terms') {
           <div><small>His wage</small><b class="gold">{{ money(wage()) }}<span class="per">/wk</span></b><span class="per">he wants {{ money(heWants()) }}</span></div>
           <div><small>Seasons</small><b>{{ years() }}</b></div>
+          }
           @if (d.budget !== null && p.clubId) {
             <div><small>{{ step() === 'sent' ? 'Budget if they say yes' : 'Budget after' }}</small><b [class.bad]="budgetAfter() < 0">{{ money(budgetAfter()) }}</b></div>
           }
@@ -151,7 +182,7 @@ export interface OfferData {
       </div>
 
       <div class="buttons">
-        <span class="muted">{{ stepping() ? '◀ ▶ change · ▲ ▼ faster' : '' }}</span>
+        <span class="muted">{{ step() === 'terms' ? '▲ ▼ term · ◀ ▶ change' : stepping() ? '◀ ▶ change · ▲ ▼ faster' : '' }}</span>
         <button class="btn" type="button" (click)="backStep()"><kbd>B</kbd>{{ atFirst() ? 'Close' : 'Back a step' }}</button>
         @if (step() === 'sent') {
           <button class="btn" type="button" [disabled]="busy()" (click)="withdraw()"><kbd>Y</kbd>Withdraw the offer</button>
@@ -185,12 +216,21 @@ export interface OfferData {
     .scale u { position: absolute; top: -6px; width: 4px; height: 22px; border-radius: 2px; background: #fff; transform: translateX(-2px); transition: left .15s; }
     .legend { width: 80%; display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
     .hint { margin: 0; color: var(--muted); }
+    .terms { display: flex; flex-direction: column; gap: 9px; }
+    .term { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; align-items: center; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .term.under fl-stepper { margin-left: 32px; }
+    .term b { font: 700 15px var(--heading); } .term b.good { color: var(--good); } .term b.bad { color: var(--danger); }
+    .all { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; }
+    .all b { font: 800 24px var(--heading); color: var(--accent); }
+    .scale.wide, .legend.wide { width: 100%; }
     .review { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 18px 0; }
     .review h3 { margin: 0; font: 800 32px var(--heading); color: var(--text); }
     .send { height: 64px; min-width: 340px; padding: 0 28px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent);
       color: var(--accent-ink); font: 800 21px var(--heading); cursor: pointer; }
     .send:disabled { opacity: .6; }
-    .facts.four { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+    .facts.four { display: flex; }
+    .facts.four div { flex: 1 1 0; min-width: 0; }
+    .facts.four .mood { flex-grow: 1.7; }
     .facts .per { font: 500 12px var(--body-font); color: var(--faint); }
     .facts .mood b { font-size: 15px; line-height: 1.25; }
     .facts .mood.firm { border-color: var(--danger); }
@@ -206,14 +246,30 @@ export class OfferDialog extends PadDialog {
   private readonly state = inject(CareerState);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
   protected readonly answerDay = answerDay;
   protected readonly p = this.d.card;
   protected readonly money = money;
   protected readonly status = status;
-  protected readonly names: Record<Step, string> = { fee: 'Fee', wage: 'His wage', years: 'Seasons', share: 'His wages', option: 'Option', send: 'Send', sent: 'Sent', done: 'Answer' };
+  protected readonly names: Record<Step, string> = { fee: 'Fee', terms: 'Terms', wage: 'His wage', years: 'Seasons', share: 'His wages', option: 'Option', send: 'Send', sent: 'Sent', done: 'Answer' };
 
   protected readonly step = signal<Step>('fee');
   protected readonly fee = signal<number | null>(this.p.asking ?? this.p.value);
+  /** What comes with the fee: null is none of it, and all of the fee now. */
+  protected readonly over = signal<number | null>(null);
+  protected readonly apps = signal<number | null>(null);
+  protected readonly appsAt = signal<number | null>(PLAIN.appsAt);
+  protected readonly goals = signal<number | null>(null);
+  protected readonly goalsAt = signal<number | null>(PLAIN.goalsAt);
+  protected readonly trophy = signal<number | null>(null);
+  protected readonly sellOn = signal<number | null>(null);
+  protected readonly deal = computed<DealTerms>(() => ({ seasons: this.over() ?? 1, apps: this.apps() ?? 0, appsAt: this.appsAt() ?? PLAIN.appsAt,
+    goals: this.goals() ?? 0, goalsAt: this.goalsAt() ?? PLAIN.goalsAt, trophy: this.trophy() ?? 0, sellOn: this.sellOn() ?? 0 }));
+  /** What his club counts them at (CareerGame.CountTerms), asked again as you change them. */
+  protected readonly count = signal<DealCountView | null>(null);
+  protected readonly now = computed(() => payNow(this.fee() ?? 0, this.deal()));
+  protected readonly mayPay = computed(() => (this.apps() ?? 0) + (this.goals() ?? 0) + (this.trophy() ?? 0));
+  protected readonly laterWords = computed(() => `${money(laterPart(this.fee() ?? 0, this.deal()))} more ${everyJuly(this.deal(), this.state.info()?.date)}`);
   protected readonly wage = signal<number | null>(this.p.terms?.wage ?? this.p.wage);
   protected readonly years = signal<number | null>(Math.min(3, this.p.terms?.maxYears ?? 3));
   protected readonly share = signal<number | null>(50);
@@ -242,7 +298,7 @@ export class OfferDialog extends PadDialog {
   protected readonly loan = computed(() => this.d.kind === 'loan');
   protected readonly steps = computed<Step[]>(() => {
     if (this.loan()) return ['share', 'option', 'send'];
-    return this.p.clubId ? ['fee', 'wage', 'years', 'send'] : ['wage', 'years', 'send'];
+    return this.p.clubId ? ['fee', 'terms', 'wage', 'years', 'send'] : ['wage', 'years', 'send'];
   });
   protected readonly stepsDone = computed(() => {
     const all = this.steps();
@@ -263,10 +319,17 @@ export class OfferDialog extends PadDialog {
   /** Out of a window a deal is agreed now, and the move waits for the next one. */
   protected readonly windowShut = computed(() => !this.state.info()?.window);
   protected readonly wageStep = computed(() => stepFor(this.heWants() || 1000));
-  protected readonly budgetAfter = computed(() => (this.d.budget ?? 0) - (this.fee() ?? 0));
+  protected readonly budgetAfter = computed(() => (this.d.budget ?? 0) - this.now());
   protected readonly shareMoney = computed(() => Math.round((this.p.wage ?? 0) * (this.share() ?? 0) / 100));
   protected readonly fmt = (v: number) => money(v);
   protected readonly seasons = (v: number) => `${v}`;
+  protected readonly seasonsOf = (v: number) => `${v} seasons`;
+  protected readonly matches = (v: number) => `${v} matches`;
+  protected readonly goalsOf = (v: number) => `${v} goals`;
+  protected readonly ofProfit = (v: number) => `${v}% of the profit`;
+  /** Round figures an add-on steps through, up to half of what they want for him. */
+  protected readonly extras = computed(() => moneyLadder(this.want() / 60, Math.max(this.want() / 2, 1000)));
+  protected readonly column = stepperColumn;
   protected readonly pct = (v: number) => `${v}%`;
 
   constructor() {
@@ -283,11 +346,22 @@ export class OfferDialog extends PadDialog {
     this.focusStep();
     if (this.d.sent !== undefined) this.pickUp(this.d.sent);
     else void this.api.sentFor(this.p.id).then(s => this.pickUp(s)).catch(() => undefined);
+    // what they count it at follows what you change, once it has settled
+    let wait: ReturnType<typeof setTimeout>;
+    effect(() => {
+      const fee = Math.round(this.fee() ?? 0), deal = this.deal(), years = this.years() ?? 1;
+      const on = this.step() === 'terms';
+      clearTimeout(wait);
+      if (on) wait = setTimeout(() => void this.api.countTerms(this.p.id, fee, deal, years).then(c => {
+        if (deal === this.deal()) this.count.set(c);
+      }).catch(() => undefined), 120);
+    });
     if (this.loan()) void this.api.optionAsk(this.p.id).then(r => this.optionWant.set(r.fee)).catch(() => undefined);
   }
 
   protected padHints() {
     if (this.step() === 'done') return 'A / B Close';
+    if (this.step() === 'terms') return 'A / X Next · ◀ ▶ Change · ▲ ▼ Choose a term · B Back a step';
     return this.step() === 'sent' ? 'A Back to Transfers · Y Withdraw the offer · B Close' : 'A / X Next · ◀ ▶ Change · ▲ ▼ Faster · B Back a step';
   }
 
@@ -298,6 +372,7 @@ export class OfferDialog extends PadDialog {
       return;
     }
     this.fee.set(s.fee); this.wage.set(s.wage); this.years.set(s.years || 1);
+    this.setTerms(s.terms);
     if (this.loan()) { this.share.set(s.wageShare ?? 50); this.option.set(s.optionFee); }
     this.talk.set(s.talk);
     if (s.asking && !this.loan()) this.want.set(s.asking);
@@ -323,8 +398,17 @@ export class OfferDialog extends PadDialog {
       if (s.answer === 'option' && s.asking) { this.optionWant.set(s.asking); this.option.set(s.asking); this.step.set('option'); }
       else { if (s.asking) this.share.set(s.asking); this.step.set('share'); }
     } else if (his) { if (s.wageAsked) this.wage.set(s.wageAsked); this.step.set('wage'); }
+    else if (s.ask) { this.setTerms(s.ask); this.step.set('terms'); }
     else { if (s.asking) this.fee.set(Math.max(s.fee, s.asking)); this.step.set(this.p.clubId ? 'fee' : 'wage'); }
     this.focusStep();
+  }
+
+  private setTerms(t: DealTerms | null | undefined) {
+    const d = t ?? PLAIN;
+    this.over.set(d.seasons > 1 ? d.seasons : null);
+    this.apps.set(d.apps || null); this.appsAt.set(d.appsAt);
+    this.goals.set(d.goals || null); this.goalsAt.set(d.goalsAt);
+    this.trophy.set(d.trophy || null); this.sellOn.set(d.sellOn || null);
   }
 
   /** They have it: the day they answer, and Y takes it back. */
@@ -389,6 +473,7 @@ export class OfferDialog extends PadDialog {
     const at = all.indexOf(this.step());
     if (at < 0 || at >= all.length - 1) return;
     this.step.set(all[at + 1]);
+    this.claim();
     this.focusStep();
   }
 
@@ -397,11 +482,14 @@ export class OfferDialog extends PadDialog {
     if (this.atFirst()) { this.ref.close(this.agreed()); return; }
     const all = this.steps();
     this.step.set(all[all.indexOf(this.step()) - 1]);
+    this.claim();
     this.focusStep();
   }
 
   private focusStep() {
-    padFocus(['.dial .stepper', '[data-send]', '[data-done]'], { root: this.host.nativeElement, take: true });
+    // once the new step is drawn: before that the old one's control is still there to be found, and goes with it
+    afterNextRender(() => padFocus(['.dial .stepper', '.terms .stepper', '[data-send]', '[data-done]'], { root: this.host.nativeElement, take: true }),
+      { injector: this.injector });
   }
 
   protected async send() {
@@ -420,7 +508,7 @@ export class OfferDialog extends PadDialog {
 
   private async offer() {
     const p = this.p;
-    const r = await this.api.offer(p.id, Math.round(this.fee() ?? 0), Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1));
+    const r = await this.api.offer(p.id, Math.round(this.fee() ?? 0), Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1), p.clubId ? this.deal() : undefined);
     const them = p.club ?? 'His agent';
     this.talk.set(r.talk);
     switch (r.answer) {
@@ -439,6 +527,8 @@ export class OfferDialog extends PadDialog {
         // their price is in the answer: back to the fee, with it in front of you
         this.reply.set({ who: them, text: r.message, tone: r.answer === 'countered' ? 'them' : 'bad' });
         if (r.asking) this.want.set(r.asking);
+        // they would take the fee with a share of the next sale: that step, with it filled in
+        if (r.ask) { this.setTerms(r.ask); this.step.set('terms'); break; }
         this.fee.set(Math.max(this.fee() ?? 0, r.asking || 0));
         this.step.set(p.clubId ? 'fee' : 'wage');
         break;

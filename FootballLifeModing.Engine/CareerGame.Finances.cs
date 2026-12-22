@@ -222,7 +222,8 @@ public sealed partial class CareerGame
         // a fee agreed for a deal that has not moved yet is still held out of the new budget (CareerGame.Agreed)
         _conn.Execute("""
             UPDATE career_club SET transfer_budget = transfer_budget
-                - (SELECT coalesce(sum(fee), 0) FROM transfer_agreed WHERE to_club_id = career_club.club_id)
+                - (SELECT coalesce(sum(fee - coalesce((SELECT later FROM career_deal_terms WHERE of = 'agreed' AND ref_id = player_id), 0)), 0)
+                   FROM transfer_agreed WHERE to_club_id = career_club.club_id)
             WHERE club_id IN (SELECT to_club_id FROM transfer_agreed) AND club_id IN @turning
             """, new { turning = plans.Select(p => p.club).ToList() }, tx);
         tx.Commit();

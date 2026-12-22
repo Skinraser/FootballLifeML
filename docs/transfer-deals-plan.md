@@ -158,6 +158,12 @@ players.
 
 ## 1. Deal terms when you buy
 
+**1.1 to 1.3 built 2026-12-22**, from mockups 130–133; how they work now is in
+[negotiation.md](negotiation.md). Different from the plan below: terms are a step of their own after
+the fee, a trophy is any title (league, cup or continental) and its kind is `trophy`, later parts come
+off the new budget on 1 July rather than before it is handed out, and add-ons are only for you to
+offer when you buy. 1.4 to 1.6 are not built.
+
 ### 1.1 Add-ons (appearances, goals, a trophy)
 
 **What.** Part of the fee is paid only if something happens at your club: *€2m after 25

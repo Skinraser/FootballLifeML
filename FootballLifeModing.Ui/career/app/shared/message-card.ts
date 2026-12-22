@@ -10,6 +10,7 @@ import { CareerState } from '../core/career-state';
 import { money, shortDay } from '../core/format';
 import { CardClub, LoanRequest, Message, MessageCard, OfferView, SentOffer } from '../core/models';
 import { confirm } from './dialogs';
+import { inParts } from './deal-terms';
 import { haggleBid } from './price-talks';
 import { openSentOffer } from './sent-offer';
 import { CARD_STYLES } from './card-styles';
@@ -489,7 +490,7 @@ export class MessageCardView {
     if (!o) return;
     const yes = await confirm(this.dialog, {
       title: `Sell ${o.player} to ${o.buyer}?`,
-      text: `${o.buyer} pay ${money(o.fee)} for him, against a value of ${money(o.value)}. He leaves your squad today `
+      text: `${o.buyer} pay ${money(o.fee)} for him${inParts(o.fee, o.terms, this.state.info()?.date) ? ` (${inParts(o.fee, o.terms, this.state.info()?.date)})` : ''}, against a value of ${money(o.value)}. He leaves your squad today `
         + 'and the fee goes into your transfer budget.',
       confirm: `Accept ${money(o.fee)}`, cancel: 'Think about it',
     });

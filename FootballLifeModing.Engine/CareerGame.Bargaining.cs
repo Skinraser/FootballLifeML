@@ -481,7 +481,8 @@ public sealed partial class CareerGame
     /// out of it, and his club, with nobody else to wait for, is as keen as it was before them.
     /// </summary>
     /// <returns>The news, when he has gone; null when he is still there.</returns>
-    internal string? RivalTakes(TalkRow t, long offered, long wage, DateOnly d)
+    /// <param name="said">The fee you named, when what they weigh is more than that: its terms are in <paramref name="offered"/>.</param>
+    internal string? RivalTakes(TalkRow t, long offered, long wage, DateOnly d, long? said = null)
     {
         if (t.RivalClubId is not { } rival || t.ClubId is not { } seller) return null;
         var c = Require();
@@ -514,7 +515,7 @@ public sealed partial class CareerGame
         else
             Move(t.PlayerId, seller, rival, fee, pays, Contracts.Years(age, status), status, Contracts.ReleaseClause(value, status), d);
         var text = $"{ClubName(rival)} have " + (WindowShut(d) ? "agreed a deal for" : "signed") + $" {name} from {ClubName(seller)} for €{Money(fee)}. "
-                 + $"You offered €{Money(offered)}: they paid more, and he preferred to go there.";
+                 + $"You offered €{Money(said ?? offered)}: they paid more, and he preferred to go there.";
         Send(d, "transfer", $"{name} joins {ClubName(rival)}", text, "player", t.PlayerId, Importance.Alert,
             data: MoveCard("lost", t.PlayerId, seller, rival, d, fee: fee));
         return text;

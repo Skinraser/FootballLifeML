@@ -1,4 +1,5 @@
 using FootballLifeModing.Engine;
+using FootballLifeModing.Engine.Sim;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -219,7 +220,11 @@ static class CareerEndpoints
         g.MapGet("/shortlist", (World w) => Get(w, c => c.Shortlist()));
         g.MapPut("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, true); return true; }));
         g.MapDelete("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, false); return true; }));
-        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.SendOffer(r.PlayerId, r.Fee, r.Wage, r.Years)));
+        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.SendOffer(r.PlayerId, r.Fee, r.Wage, r.Years, r.Deal)));
+        // what his club would count the terms of an offer at, as you change them (CareerGame.DealClauses)
+        g.MapPost("/transfers/count", (World w, OfferRequest r) => Get(w, c => c.CountTerms(r.PlayerId, r.Fee, r.Deal ?? DealTerms.None, r.Years)));
+        g.MapGet("/offers/{id:long}/share", (World w, long id, long fee, int sellOn) => Get(w, c => new { worth = c.CountBidShare(id, fee, sellOn) }));
+        g.MapGet("/club/owed", (World w) => Get(w, c => c.Owed()));
         // your offers the other side has or has answered, one man's, and taking one back (CareerGame.Replies)
         g.MapGet("/sent", (World w) => Get(w, c => c.SentOffers()));
         g.MapGet("/sent/{player:long}", (World w, long player) => Get(w, c => new { sent = c.SentFor(player) }));
@@ -228,7 +233,7 @@ static class CareerEndpoints
         g.MapPost("/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptOffer(id) }));
         g.MapPost("/offers/{id:long}/reject", (World w, long id) => Run(w, c => { c.RejectOffer(id); return true; }));
         // asking a bidding club for more than it offered: it pays, it improves, or it walks away
-        g.MapPost("/offers/{id:long}/counter", (World w, long id, CounterRequest r) => Run(w, c => c.CounterOffer(id, r.Fee)));
+        g.MapPost("/offers/{id:long}/counter", (World w, long id, CounterRequest r) => Run(w, c => c.CounterOffer(id, r.Fee, r.Deal)));
         // everything being argued over right now, and walking away from one of them
         g.MapGet("/talks", (World w) => Get(w, c => c.Talking()));
         // scouts, and what they have sent back (docs/scouting.md)
@@ -450,10 +455,10 @@ public sealed record SidePlayRequest(bool You);
 public sealed record SideMoveRequest(long To);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);
-public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years);
+public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years, DealTerms? Deal = null);
 
 /// <summary>What you want for a player another club has bid for.</summary>
-public sealed record CounterRequest(long Fee);
+public sealed record CounterRequest(long Fee, DealTerms? Deal = null);
 public sealed record TicketRequest(long Price);
 public sealed record FriendlyPickRequest(long? OfferId);
 public sealed record SayRequest(string Choice);

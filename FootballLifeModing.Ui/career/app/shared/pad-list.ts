@@ -20,6 +20,18 @@ export function listKey(e: KeyboardEvent, onMove?: (row: HTMLElement) => void): 
   return true;
 }
 
+/** ▲ ▼ in a popup with a column of steppers: to the one before or after, stopping at the ends. */
+export function stepperColumn(e: KeyboardEvent) {
+  if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || e.defaultPrevented) return;
+  const all = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('.stepper'));
+  const at = all.indexOf(document.activeElement as HTMLElement);
+  if (at < 0 || all.length < 2) return;
+  e.preventDefault();
+  const next = all[Math.max(0, Math.min(all.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))];
+  next.focus();
+  next.scrollIntoView({ block: 'nearest' });
+}
+
 /**
  * Puts the focus on the first element the selectors find, as soon as it is drawn: at once when it
  * is there already, else on the next frames, for a screen still waiting on its data. Given several
