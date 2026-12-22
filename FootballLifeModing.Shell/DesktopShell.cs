@@ -59,7 +59,7 @@ public static class DesktopShell
         var pad = new PadEvents();
         var db = Environment.GetEnvironmentVariable("FL26_DB") ?? AppPaths.DefaultDatabase;
         // a world downloaded earlier goes in now, before anything has the database open
-        WorldUpdates.InstallPending(db, Path.GetDirectoryName(Path.GetFullPath(AppPaths.StructuresDir))!, AppPaths.BadgesDir, AppPaths.SnapshotsDir);
+        WorldUpdates.InstallPending(db, Path.GetDirectoryName(Path.GetFullPath(AppPaths.StructuresDir))!, AppPaths.BadgesDir, AppPaths.SnapshotsDir, AppPaths.KitsDir);
         // the updater closes the app to put a new version in place: the window when there is one, else the server
         PhotinoWindow? shownWindow = null;
         var created = false;

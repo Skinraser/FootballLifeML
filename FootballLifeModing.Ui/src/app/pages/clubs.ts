@@ -31,6 +31,8 @@ import { RecordEditor } from '../shared/record-editor';
           </mat-select></mat-form-field>
         <button matButton (click)="assignKits()" [disabled]="assigning()"
                 title="Gives every club the folder of the game's kit library that is named like it; kits already chosen are kept">Assign kits</button>
+        <button matButton (click)="extractKits()" [disabled]="assigning()"
+                title="Copies the game's kit library (Mod Studio's Megapack) into the world data, so kits can be assigned without the game; only new or changed files are copied">Extract kits</button>
         <span class="count">{{ count() }}</span>
       </div>
       <app-data-list [items]="items()" [columns]="columns" [idOf]="idOf" [selectedId]="selectedId()" (select)="select($event)" (open)="edit()" />
@@ -89,6 +91,19 @@ export class ClubsPage extends EntityPage<ClubItem> {
       const r = await this.api.assignKits();
       this.notify.info(`Kits: ${r.assigned} assigned, ${r.kept} kept, ${r.unmatched} not in the ${r.folders}-folder library, ${r.ambiguous} unclear`);
       await this.refresh();
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.assigning.set(false);
+    }
+  }
+  /** Copies the game's kit library into the world data; the copy is what "Assign kits" reads when the game isn't on this machine. */
+  protected async extractKits() {
+    this.assigning.set(true);
+    try {
+      const r = await this.api.extractKits();
+      const mb = (r.bytesCopied / 1048576).toFixed(1);
+      this.notify.info(`Kit library: ${r.folders} kit folders, ${r.filesCopied} files copied (${mb} MB), ${r.filesUnchanged} already there`);
     } catch (e) {
       this.notify.error(e);
     } finally {

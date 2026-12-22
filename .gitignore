@@ -17,6 +17,9 @@ FootballLifeModing.Ui/.angular/
 # to keep them in the repository instead.
 data/badges/
 
+# The game's kit library as copied out of Mod Studio's Megapack (Clubs → Extract kits): large .ftex pictures, rebuilt from the game.
+data/kits/
+
 # The NewLife distribution the world was imported from: third-party zips, not ours to carry.
 NewLife-1.5b7/
 

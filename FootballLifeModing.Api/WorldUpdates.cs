@@ -86,16 +86,18 @@ public sealed class WorldUpdates : BackgroundService
     readonly IWorldFeed _feed;
     readonly string _worldPath;
     readonly string? _badgesDir;
+    readonly string? _kitsDir;
     readonly SemaphoreSlim _checking = new(1, 1);
 
     public WorldUpdateStatus Status { get; private set; }
 
     /// <param name="enabled">False on the machine that publishes: it is where the world comes from.</param>
-    public WorldUpdates(IWorldFeed feed, string worldPath, string? badgesDir, bool enabled)
+    public WorldUpdates(IWorldFeed feed, string worldPath, string? badgesDir, bool enabled, string? kitsDir = null)
     {
         _feed = feed;
         _worldPath = worldPath;
         _badgesDir = badgesDir;
+        _kitsDir = kitsDir;
         Status = new WorldUpdateStatus(enabled, InstalledVersion(worldPath), "none");
         if (enabled && WorldPackage.ReadManifest(Path.Combine(PendingDir(worldPath), WorldPackage.ManifestFile)) is { } waiting)
             Status = Ready(waiting, LastInstallError(worldPath));
@@ -121,13 +123,13 @@ public sealed class WorldUpdates : BackgroundService
     /// Run as the app starts, before the database is opened: installs a downloaded world if there
     /// is one. A failure (the other app has the world open) leaves it waiting and is shown in the popup.
     /// </summary>
-    public static string? InstallPending(string worldPath, string dataRoot, string? badgesDir, string snapshotsDir)
+    public static string? InstallPending(string worldPath, string dataRoot, string? badgesDir, string snapshotsDir, string? kitsDir = null)
     {
         var pending = PendingDir(worldPath);
         if (!File.Exists(Path.Combine(pending, WorldPackage.ManifestFile)) || !EnabledHere) return null;
         try
         {
-            var version = WorldPackage.Install(pending, worldPath, dataRoot, badgesDir, snapshotsDir);
+            var version = WorldPackage.Install(pending, worldPath, dataRoot, badgesDir, snapshotsDir, kitsDir);
             Console.WriteLine($"Installed world {version}");
             return version;
         }
@@ -194,10 +196,14 @@ public sealed class WorldUpdates : BackgroundService
             if (Directory.Exists(incoming)) Directory.Delete(incoming, true);
             Directory.CreateDirectory(incoming);
             var badges = m.Badges is { } b && _badgesDir != null && ReadBadgesHash() != b.ContentHash ? b : null;
-            var size = m.World.Size + (badges?.Size ?? 0);
+            var kits = m.Kits is { Count: > 0 } k && _kitsDir != null && ReadKitsHash() != k[0].ContentHash ? k : null;
+            var wanted = new List<WorldAsset> { m.World };
+            if (badges != null) wanted.Add(badges);
+            if (kits != null) wanted.AddRange(kits);
+            var size = wanted.Sum(a => a.Size);
             Status = Status with { State = "downloading", Version = m.Version, Notes = m.Notes, Size = size, Progress = 0 };
             long done = 0;
-            foreach (var asset in badges == null ? [m.World] : new[] { m.World, badges })
+            foreach (var asset in wanted)
             {
                 var to = Path.Combine(incoming, asset.File);
                 var before = done;
@@ -205,9 +211,9 @@ public sealed class WorldUpdates : BackgroundService
                 if (WorldPackage.Sha256(to) != asset.Sha256) throw new InvalidDataException($"{asset.File} didn't download whole; it is tried again later");
                 done += asset.Size;
             }
-            // the crests the device already has are not downloaded, and not installed either
+            // the crests and kits the device already has are not downloaded, and not installed either
             File.WriteAllText(Path.Combine(incoming, WorldPackage.ManifestFile),
-                JsonSerializer.Serialize(badges == null ? m with { Badges = null } : m, WorldPackage.Json));
+                JsonSerializer.Serialize(m with { Badges = badges, Kits = kits }, WorldPackage.Json));
             if (Directory.Exists(pending)) Directory.Delete(pending, true);
             Directory.Move(incoming, pending);
             Status = Ready(m, null);
@@ -229,6 +235,9 @@ public sealed class WorldUpdates : BackgroundService
 
     string? ReadBadgesHash() =>
         _badgesDir != null && File.Exists(WorldPackage.BadgesHashFile(_badgesDir)) ? File.ReadAllText(WorldPackage.BadgesHashFile(_badgesDir)) : null;
+
+    string? ReadKitsHash() =>
+        _kitsDir != null && File.Exists(WorldPackage.KitsHashFile(_kitsDir)) ? File.ReadAllText(WorldPackage.KitsHashFile(_kitsDir)) : null;
 
     /// <summary>The edits made on this device since its world was published, which a new world replaces.</summary>
     int? LocalEdits()

@@ -24,6 +24,14 @@ public sealed record KitFolder(string League, string Club)
 public sealed record KitReport(string Library, int Folders, int Clubs, int Assigned, int Kept, int Ambiguous, int Unmatched,
                                List<string> AmbiguousSample, List<string> UnmatchedSample);
 
+/// <param name="From">The game's library that was read.</param>
+/// <param name="To">The world data's copy of it.</param>
+/// <param name="Folders">Complete kit folders in the library.</param>
+/// <param name="FilesCopied">Files written (new or changed since the last extraction).</param>
+/// <param name="FilesUnchanged">Files already in the copy, same size and not older than the original.</param>
+/// <param name="BytesCopied">Size of the files written.</param>
+public sealed record KitCopyReport(string From, string To, int Folders, int FilesCopied, int FilesUnchanged, long BytesCopied);
+
 /// <summary>
 /// The kit library of the game (the "Megapack" of Mod Studio, served by the kit server) and which of its folders each club of the
 /// world wears. The choice lives in the world (club.kit_folder), so the database app is where it is made and put right, and a
@@ -60,6 +68,43 @@ public static class KitLibrary
                     .Select(club => new KitFolder(Path.GetFileName(league), Path.GetFileName(club))))
                 .OrderBy(k => k.League, StringComparer.OrdinalIgnoreCase).ThenBy(k => k.Club, StringComparer.OrdinalIgnoreCase).ToList()
             : [];
+
+
+    /// <summary>
+    /// Copies every complete kit folder of the game's library (all of its files: config.txt and the .ftex pictures of g1, p1, p2, p3)
+    /// into <paramref name="destination"/>, which then has the same League\Club layout and can be read like the library itself
+    /// (<see cref="Find"/>, <see cref="Scan"/>, <see cref="Assign"/>), so kits can be assigned on a machine that has no game.
+    /// A second run copies only what is new or changed; nothing is ever deleted from the destination.
+    /// </summary>
+    public static KitCopyReport Extract(string library, string destination)
+    {
+        var from = Path.GetFullPath(library).TrimEnd('\\', '/');
+        var to = Path.GetFullPath(destination).TrimEnd('\\', '/');
+        if (string.Equals(from, to, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("the kit library and its copy are the same folder");
+        int folders = 0, copied = 0, unchanged = 0;
+        long bytes = 0;
+        foreach (var kit in Scan(from))
+        {
+            folders++;
+            var source = Path.Combine(from, kit.League, kit.Club);
+            foreach (var file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+            {
+                var target = Path.Combine(to, kit.League, kit.Club, Path.GetRelativePath(source, file));
+                var info = new FileInfo(file);
+                if (File.Exists(target))
+                {
+                    var have = new FileInfo(target);
+                    if (have.Length == info.Length && have.LastWriteTimeUtc >= info.LastWriteTimeUtc) { unchanged++; continue; }
+                }
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(file, target, overwrite: true);
+                File.SetLastWriteTimeUtc(target, info.LastWriteTimeUtc);
+                copied++;
+                bytes += info.Length;
+            }
+        }
+        return new KitCopyReport(from, to, folders, copied, unchanged, bytes);
+    }
 
     // ---- names ----
 

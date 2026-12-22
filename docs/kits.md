@@ -24,6 +24,22 @@ choice lives in the world database, on the club, so it is edited and kept like e
 - A career takes the field with the rest of the club's details when the world is synced into it
   (`CareerGame.WorldSync`).
 
+## The library in the world data
+
+**Clubs → Extract kits** (`POST /api/kits/extract`) copies the game's whole kit library, every complete folder with all of
+its files (`config.txt` and the `.ftex` pictures of `g1`, `p1`, `p2`, `p3`), into the world data:
+`data/kits/_FL26Megapack\{League}\{Club}` in a checkout, `kits` beside the database in an installed app (`AppPaths.KitsDir`).
+
+- The copy has the game's own layout, so it reads exactly like the library: **Assign kits** uses the game's library when the game
+  is on the machine and otherwise this copy, which is how kits are assigned on a Mac with no game.
+- A second run copies only files that are new or changed (size, modified time); nothing is ever deleted from the copy.
+- `data/kits/` is not committed (like `data/badges/`): it is large and is rebuilt from the game. It is part of the published
+  world instead: **Publish the world** packs it as `kits-<hash>-1.zip`, `-2.zip`, … (only when it changed): the library is about
+  3 GB and a release file must stay under 2 GB, so it is cut into parts of about 1 GB between kit folders, and a part still
+  over the limit leaves the whole library out, with a note in the log. A device installing the world writes every part installing the world writes it into its own `kits` folder
+  into its own `kits` folder (docs/world-updates.md). Nothing copies it back into a game folder.
+- Not tested in the game's real library (the extraction was written without the game or a .NET build at hand).
+
 ## In a match
 
 `RunnerSquad` writes `kit` (the club's `kit_folder`) next to `crest` for each side of `squad.json`.

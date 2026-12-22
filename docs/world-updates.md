@@ -34,8 +34,10 @@ Publishing (`Api.WorldPublishJob`):
    in its `meta` (`world_version`, `world_published_at`);
 2. copies it with `VACUUM INTO`, so the copy is one file, compact, with no log beside it;
 3. packs the copy with `data/structures`, `data/additions` and `nations.csv` into
-   `world-<version>.zip`, and the crests into `badges-<hash>.zip` — only when they changed since
-   the last world, told by a hash of the files themselves;
+   `world-<version>.zip`, the crests into `badges-<hash>.zip` and the extracted kit library
+   (`data/kits`, docs/kits.md) into `kits-<hash>-N.zip` (in parts of about 1 GB, cut between kit folders) — each only when it changed since the last
+   world, told by a hash of the files themselves. A kit part over GitHub's 2 GB limit for one
+   release file leaves the kit library out, and the publish log says so;
 4. writes `world.json`, the manifest: the version, the schema it was made with, the notes, and
    each file's name, size and SHA-256;
 5. uploads them to the repository's release tagged `world` (made the first time, never marked
@@ -57,7 +59,7 @@ Like the app's update (`Api.WorldUpdates`):
   in the background into `world-update.part` beside the world, each file checked against its
   SHA-256, and moved to `world-update` whole — a half-done or damaged download is never installed;
 - a world made by a newer app waits for that app: it is downloaded once the app has updated;
-- the crests are only downloaded when the device doesn't already have that set.
+- the crests and the kit library are only downloaded when the device doesn't already have that set.
 
 Then the **Updates ready** popup offers it, with the app's update when there is one. *Update and
 restart* closes the app and opens it again; *Later* leaves it for the next time the app opens.
@@ -66,7 +68,8 @@ Either way it is installed as the app starts, before anything opens the database
 
 1. the world the device has is kept as a snapshot (`snapshots/…-before-world-<version>.fl26db`);
 2. the database is replaced, and the structures, additions and `nations.csv` beside it;
-3. the crests are written over the device's own, keeping any it fetched that the world hasn't got.
+3. the crests are written over the device's own, keeping any it fetched that the world hasn't got;
+4. the kit library is written into the device's `kits` folder the same way.
 
 If the other app has the world open (Windows won't let the file be replaced), nothing is replaced:
 the download waits, and the popup says to close the other app.

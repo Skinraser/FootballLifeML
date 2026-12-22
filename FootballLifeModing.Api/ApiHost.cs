@@ -22,9 +22,10 @@ public enum ApiApp { Database, Career }
 /// <param name="WorldFeed">Where published worlds come from; the GitHub release when null.</param>
 /// <param name="WorldUpdates">Whether this copy takes published worlds; <see cref="Api.WorldUpdates.EnabledHere"/> when null.</param>
 /// <param name="BadgesDir">Where the crests are; <see cref="AppPaths.BadgesDir"/> when null.</param>
+/// <param name="KitsDir">Where the extracted kit library is; <see cref="AppPaths.KitsDir"/> when null.</param>
 public sealed record ApiOptions(string Database, string StructuresDir, string Url, string? UiDir, string? SnapshotsDir = null,
                                 ApiApp App = ApiApp.Database, string? SavesDir = null, IWorldFeed? WorldFeed = null,
-                                bool? WorldUpdates = null, string? BadgesDir = null);
+                                bool? WorldUpdates = null, string? BadgesDir = null, string? KitsDir = null);
 
 /// <summary>
 /// The local HTTP API the Angular UI talks to, plus the built UI itself. Every handler goes
@@ -64,7 +65,7 @@ public static class ApiHost
         // the world's own updates, on the devices that play it; on the machine that edits it, publishing
         builder.Services.AddSingleton(sp => new WorldUpdates(
             options.WorldFeed ?? new GithubWorldFeed(sp.GetRequiredService<IHttpClientFactory>().CreateClient(), GithubWorldFeed.DefaultRepository),
-            options.Database, options.BadgesDir ?? AppPaths.BadgesDir, options.WorldUpdates ?? WorldUpdates.EnabledHere));
+            options.Database, options.BadgesDir ?? AppPaths.BadgesDir, options.WorldUpdates ?? WorldUpdates.EnabledHere, options.KitsDir ?? AppPaths.KitsDir));
         builder.Services.AddHostedService(sp => sp.GetRequiredService<WorldUpdates>());
         builder.Services.AddSingleton<WorldPublishJob>();
         builder.Services.AddSingleton<ImportJob>();

@@ -696,3 +696,13 @@ export interface KitReport {
   ambiguousSample: string[];
   unmatchedSample: string[];
 }
+
+/** What "Extract kits" copied from the game's kit library into the world data. */
+export interface KitCopyReport {
+  from: string;
+  to: string;
+  folders: number;
+  filesCopied: number;
+  filesUnchanged: number;
+  bytesCopied: number;
+}

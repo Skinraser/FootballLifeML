@@ -41,6 +41,12 @@ public static class AppPaths
     /// </summary>
     public static string BadgesDir => Checkout is { } c ? Path.Combine(c, "data", "badges") : Path.Combine(DataDir, "badges");
 
+    /// <summary>
+    /// The game's kit library as copied out of Mod Studio's Megapack (Clubs → Extract kits): the checkout's data/kits, beside the
+    /// database otherwise. The copy itself is in its _FL26Megapack folder, laid out League\Club like the game's.
+    /// </summary>
+    public static string KitsDir => Checkout is { } c ? Path.Combine(c, "data", "kits") : Path.Combine(DataDir, "kits");
+
     /// <summary>Country names, codes and confederations by FL26 id, beside the structures.</summary>
     public static string NationsFile => Path.Combine(Path.GetDirectoryName(StructuresDir)!, "nations.csv");
 

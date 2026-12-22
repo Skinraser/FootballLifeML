@@ -125,11 +125,14 @@ public sealed class WorldPublishJob(IHttpClientFactory http)
 
         Log("Packing…");
         var dataRoot = Path.GetDirectoryName(Path.GetFullPath(world.Structures.Dir))!;
-        var manifest = WorldPackage.Pack(copy, dataRoot, AppPaths.BadgesDir, outDir, version, publishedAt, text.ToString(), previous);
+        var manifest = WorldPackage.Pack(copy, dataRoot, AppPaths.BadgesDir, outDir, version, publishedAt, text.ToString(), previous, AppPaths.KitsDir, Log);
         File.Delete(copy);
         Log($"World {Mb(manifest.World.Size)}" + (manifest.Badges is { } b
             ? b.File == previous?.Badges?.File ? ", crests unchanged" : $", crests {Mb(b.Size)}"
-            : ", no crests"));
+            : ", no crests")
+            + (manifest.Kits is { Count: > 0 } kitZips
+                ? kitZips[0].File == previous?.Kits?.FirstOrDefault()?.File ? ", kits unchanged" : $", kits {Mb(kitZips.Sum(z => z.Size))} in {kitZips.Count} files"
+                : ", no kits"));
 
         if (await gh.Try("release", "view", GithubWorldFeed.Tag, "-R", repo, "--json", "name") == null)
         {
@@ -141,6 +144,7 @@ public sealed class WorldPublishJob(IHttpClientFactory http)
         Log("Uploading…");
         var files = new List<string> { Path.Combine(outDir, manifest.World.File) };
         if (manifest.Badges is { } badges && File.Exists(Path.Combine(outDir, badges.File))) files.Add(Path.Combine(outDir, badges.File));
+        foreach (var kitFile in manifest.Kits ?? []) if (File.Exists(Path.Combine(outDir, kitFile.File))) files.Add(Path.Combine(outDir, kitFile.File));
         // the manifest last: a device reading it finds every file it names already there
         await gh.Run(["release", "upload", GithubWorldFeed.Tag, "-R", repo, "--clobber", .. files]);
         await gh.Run("release", "upload", GithubWorldFeed.Tag, "-R", repo, "--clobber", Path.Combine(outDir, WorldPackage.ManifestFile));
@@ -149,6 +153,7 @@ public sealed class WorldPublishJob(IHttpClientFactory http)
         // the files of older worlds go, but the one before stays: a device half way through downloading it can finish
         var keep = new HashSet<string> { WorldPackage.ManifestFile, manifest.World.File };
         if (manifest.Badges != null) keep.Add(manifest.Badges.File);
+        foreach (var kitFile in manifest.Kits ?? []) keep.Add(kitFile.File);
         if (previous != null) keep.Add(previous.World.File);
         var assets = await gh.Run("release", "view", GithubWorldFeed.Tag, "-R", repo, "--json", "assets", "-q", ".assets[].name") ?? "";
         foreach (var old in assets.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(a => !keep.Contains(a)))

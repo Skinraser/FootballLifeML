@@ -17,7 +17,8 @@ namespace FootballLifeModing.Api;
 /// <param name="PublishedAt">The publishing machine's local time, in edit_log's format, so a device can count the edits made on it since.</param>
 /// <param name="World">The database, the structures, the additions and nations.csv, in one zip.</param>
 /// <param name="Badges">The crests, in their own zip, uploaded again only when they changed.</param>
-public sealed record WorldManifest(string Version, int Schema, string PublishedAt, string? Notes, WorldAsset World, WorldAsset? Badges);
+/// <param name="Kits">The game's kit library as extracted into the world data (docs/kits.md), in zips of about <see cref="WorldPackage.KitPartBytes"/> each (a release file must stay under 2 GB, and the library is more than that), all carrying the whole library's content hash; uploaded again only when it changed. Worlds published before kits have none.</param>
+public sealed record WorldManifest(string Version, int Schema, string PublishedAt, string? Notes, WorldAsset World, WorldAsset? Badges, IReadOnlyList<WorldAsset>? Kits = null);
 
 /// <param name="ContentHash">For the crests: a hash of the files themselves, which says whether they changed without zipping them again.</param>
 public sealed record WorldAsset(string File, string Sha256, long Size, string? ContentHash = null);
@@ -37,6 +38,12 @@ public static class WorldPackage
     const string NationsFile = "nations.csv";
     const string Database = "world.fl26db";
 
+    /// <summary>GitHub refuses a release file of 2 GiB or more; a kit zip past this is left out of the world rather than failing the publish.</summary>
+    public const long MaxAssetBytes = 2000L * 1024 * 1024;
+
+    /// <summary>How much kit library goes into one zip: it is cut into parts of about this size, at kit-folder boundaries.</summary>
+    public const long KitPartBytes = 1024L * 1024 * 1024;
+
     public static string NewVersion(DateTime now) => now.ToString("yyyy.MM.dd.HHmm", CultureInfo.InvariantCulture);
     public static string EditLogTime(DateTime now) => now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
 
@@ -46,8 +53,11 @@ public static class WorldPackage
     /// (<paramref name="databaseCopy"/>, a VACUUM INTO of the live one, stamped with the version).
     /// </summary>
     /// <param name="dataRoot">The folder holding structures, additions and nations.csv.</param>
+    /// <param name="kitsDir">The extracted kit library (AppPaths.KitsDir); its zips are made only when the files changed.</param>
+    /// <param name="kitPartBytes">The size of a kit zip before the next one is started (the files themselves, before zipping).</param>
+    /// <param name="log">Told when something is left out.</param>
     public static WorldManifest Pack(string databaseCopy, string dataRoot, string? badgesDir, string outDir, string version,
-                                     string publishedAt, string? notes, WorldManifest? previous)
+                                     string publishedAt, string? notes, WorldManifest? previous, string? kitsDir = null, Action<string>? log = null, long kitPartBytes = KitPartBytes)
     {
         Directory.CreateDirectory(outDir);
         var worldZip = Path.Combine(outDir, $"world-{version}.zip");
@@ -77,9 +87,57 @@ public static class WorldPackage
             }
         }
 
-        var manifest = new WorldManifest(version, WorldDb.SchemaVersion, publishedAt, notes, Asset(worldZip), badges);
+        IReadOnlyList<WorldAsset>? kits = null;
+        if (kitsDir != null && Directory.Exists(kitsDir) && Directory.EnumerateFiles(kitsDir, "*", SearchOption.AllDirectories).Any(f => !Path.GetFileName(f).StartsWith('.')))
+        {
+            var hash = ContentHash(kitsDir);
+            if (previous?.Kits is { Count: > 0 } old && old.All(part => part.ContentHash == hash)) kits = old;
+            else kits = PackKits(kitsDir, outDir, hash, kitPartBytes, log);
+        }
+        var manifest = new WorldManifest(version, WorldDb.SchemaVersion, publishedAt, notes, Asset(worldZip), badges, kits);
         File.WriteAllText(Path.Combine(outDir, ManifestFile), JsonSerializer.Serialize(manifest, Json));
         return manifest;
+    }
+
+    /// <summary>
+    /// The kit library as zips of about <paramref name="partBytes"/> each, cut between kit folders (a folder is the pack, league and club:
+    /// its pictures stay together), every part carrying the whole library's <paramref name="hash"/>. Null, with a note, when a part
+    /// is still too big for one release file.
+    /// </summary>
+    static List<WorldAsset>? PackKits(string kitsDir, string outDir, string hash, long partBytes, Action<string>? log)
+    {
+        var groups = Directory.EnumerateFiles(kitsDir, "*", SearchOption.AllDirectories)
+            .Select(f => (Full: f, Name: Path.GetRelativePath(kitsDir, f).Replace('\\', '/')))
+            .Where(f => !Path.GetFileName(f.Name).StartsWith('.'))
+            .GroupBy(f => string.Join('/', f.Name.Split('/').Take(3)))      // pack/league/club
+            .OrderBy(g => g.Key, StringComparer.Ordinal)
+            .ToList();
+        var parts = new List<List<(string Full, string Name)>> { new() };
+        long inPart = 0;
+        foreach (var group in groups)
+        {
+            var size = group.Sum(f => new FileInfo(f.Full).Length);
+            if (inPart > 0 && inPart + size > partBytes) { parts.Add([]); inPart = 0; }
+            parts[^1].AddRange(group.OrderBy(f => f.Name, StringComparer.Ordinal));
+            inPart += size;
+        }
+
+        var made = new List<WorldAsset>();
+        for (var i = 0; i < parts.Count; i++)
+        {
+            var zipFile = Path.Combine(outDir, $"kits-{hash[..12]}-{i + 1}.zip");
+            using (var zip = ZipFile.Open(zipFile, ZipArchiveMode.Create))
+                foreach (var file in parts[i]) zip.CreateEntryFromFile(file.Full, file.Name, CompressionLevel.Fastest);   // the pictures are compressed already
+            var asset = Asset(zipFile) with { ContentHash = hash };
+            if (asset.Size >= MaxAssetBytes)
+            {
+                foreach (var f in made.Select(a => a.File).Append(asset.File)) File.Delete(Path.Combine(outDir, f));
+                log?.Invoke($"Kit zip {i + 1} is {asset.Size / 1024 / 1024:N0} MB, over GitHub's 2 GB limit for one file: the kit library is left out of this world.");
+                return null;
+            }
+            made.Add(asset);
+        }
+        return made;
     }
 
     /// <summary>Copies the live world into <paramref name="file"/>, a file on its own with no log beside it.</summary>
@@ -120,7 +178,9 @@ public static class WorldPackage
                      .OrderBy(f => f.Name, StringComparer.Ordinal))
         {
             hash.AppendData(Encoding.UTF8.GetBytes(file.Name + "\n"));
-            hash.AppendData(File.ReadAllBytes(file.Full));
+            using var stream = File.OpenRead(file.Full);     // streamed: a kit library is far too big to read file after file into memory
+            var buffer = new byte[81920];
+            for (int n; (n = stream.Read(buffer, 0, buffer.Length)) > 0;) hash.AppendData(buffer, 0, n);
         }
         return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
@@ -135,8 +195,9 @@ public static class WorldPackage
     /// waiting for the next start.
     /// </summary>
     /// <param name="dataRoot">Where the device keeps structures, additions and nations.csv.</param>
+    /// <param name="kitsDir">Where the device keeps the kit library copy (AppPaths.KitsDir).</param>
     /// <returns>The version installed.</returns>
-    public static string Install(string pendingDir, string worldPath, string dataRoot, string? badgesDir, string snapshotsDir)
+    public static string Install(string pendingDir, string worldPath, string dataRoot, string? badgesDir, string snapshotsDir, string? kitsDir = null)
     {
         var manifest = ReadManifest(Path.Combine(pendingDir, ManifestFile))
                        ?? throw new InvalidDataException("the downloaded world has no world.json");
@@ -178,9 +239,20 @@ public static class WorldPackage
             File.WriteAllText(BadgesHashFile(badgesDir), b.ContentHash);
         }
 
+        // the kit library: written over the device's own copy, which keeps any folder it extracted that the world hasn't got
+        if (kitsDir != null && manifest.Kits is { Count: > 0 } kitParts && kitParts.All(part => File.Exists(Path.Combine(pendingDir, part.File))))
+        {
+            Directory.CreateDirectory(kitsDir);
+            foreach (var part in kitParts) ZipFile.ExtractToDirectory(Path.Combine(pendingDir, part.File), kitsDir, overwriteFiles: true);
+            File.WriteAllText(KitsHashFile(kitsDir), kitParts[0].ContentHash);   // only once every part is in
+        }
+
         Directory.Delete(pendingDir, true);
         return manifest.Version;
     }
+
+    /// <summary>Which kit library a device has from the world, so the same one isn't downloaded again.</summary>
+    public static string KitsHashFile(string kitsDir) => Path.Combine(kitsDir, ".world-kits");
 
     /// <summary>Which crests a device has from the world, so the same ones aren't downloaded again.</summary>
     public static string BadgesHashFile(string badgesDir) => Path.Combine(badgesDir, ".world-badges");

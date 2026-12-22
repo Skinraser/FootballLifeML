@@ -68,4 +68,38 @@ public class KitTests
         Assert.Equal(1, KitLibrary.Assign(db, lib, overwrite: true).Assigned);
         Assert.Equal(Ref("Ukrainian Premier League", "Veres Rivne"), db.Row(Schemas.Club, veres)["kit_folder"]);
     }
+
+    [Fact]
+    public void Extract_copies_complete_kit_folders_whole_and_a_second_run_copies_nothing()
+    {
+        using var tmp = new TempDir();
+        var lib = tmp.Sub("lib");
+        var copy = Path.Combine(tmp.Path, "world", KitLibrary.PackName);
+        foreach (var kit in new[] { "g1", "p1", "p2", "p3" })
+        {
+            var dir = Path.Combine(lib, "Ukrainian Premier League", "Chornomorets Odesa", kit);
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "config.txt"), "x");
+            File.WriteAllBytes(Path.Combine(dir, "shirt.ftex"), [1, 2, 3]);
+        }
+        // a folder with no home kit is not a kit and is left behind
+        Directory.CreateDirectory(Path.Combine(lib, "Ukrainian Premier League", "Half Done", "g1"));
+        File.WriteAllText(Path.Combine(lib, "Ukrainian Premier League", "Half Done", "g1", "config.txt"), "x");
+
+        var first = KitLibrary.Extract(lib, copy);
+        Assert.Equal((1, 8, 0, 4 * (1 + 3L)), (first.Folders, first.FilesCopied, first.FilesUnchanged, first.BytesCopied));
+        Assert.True(File.Exists(Path.Combine(copy, "Ukrainian Premier League", "Chornomorets Odesa", "p3", "shirt.ftex")));
+        Assert.False(Directory.Exists(Path.Combine(copy, "Ukrainian Premier League", "Half Done")));
+        // the copy reads like the library itself
+        Assert.Equal(["Ukrainian Premier League\\Chornomorets Odesa"], KitLibrary.Scan(copy).Select(k => k.Ref));
+        Assert.Equal(copy, KitLibrary.Find(copy));
+
+        var second = KitLibrary.Extract(lib, copy);
+        Assert.Equal((0, 8), (second.FilesCopied, second.FilesUnchanged));
+
+        // a changed file is copied again, and a folder is never copied onto itself
+        File.WriteAllBytes(Path.Combine(lib, "Ukrainian Premier League", "Chornomorets Odesa", "p1", "shirt.ftex"), [1, 2, 3, 4]);
+        Assert.Equal(1, KitLibrary.Extract(lib, copy).FilesCopied);
+        Assert.Throws<InvalidOperationException>(() => KitLibrary.Extract(lib, lib));
+    }
 }
