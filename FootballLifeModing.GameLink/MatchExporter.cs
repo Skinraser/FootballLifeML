@@ -39,7 +39,7 @@ public sealed class NamesOnlyWriter : IPlayerRecordWriter
 /// reads, and the map from slot player ids back to ours for the result.
 /// </summary>
 /// <param name="gameFor">The career as the app reads it (with the structures its cups come from); a bare one when not given.</param>
-public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null, Func<long, string?>? crestOf = null, Func<WorldDb, CareerGame>? gameFor = null)
+public sealed class MatchExporter(WorldDb db, IPlayerRecordWriter? writer = null, Func<long, string, string?>? crestOf = null, Func<WorldDb, CareerGame>? gameFor = null)
 {
     readonly IPlayerRecordWriter _writer = writer ?? new NamesOnlyWriter();
 

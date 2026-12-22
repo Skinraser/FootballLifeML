@@ -71,7 +71,8 @@ static class GameLinkEndpoints
     }
 
     static MatchExporter Exporter(WorldDb db, BadgeStore badges, World w) =>
-        new(db, crestOf: club => badges.Has("clubs", club) ? badges.FileOf("clubs", club) : null,
+        new(db, // by id and name: an id can come to mean another club in an edited world, and that club's crest must not be put on this one
+        crestOf: (club, name) => badges.HasFor("clubs", club, name) ? badges.FileOf("clubs", club) : null,
             // the career as the rest of the app reads it, with the structures its cups come from (a cup's name and kind)
             gameFor: d => new CareerGame(d, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template));
 

@@ -36,7 +36,17 @@ function Set-Looks($sq) {
   Add-Type -AssemblyName System.Drawing
   foreach ($i in 0, 1) {
     $side = @($sq.home, $sq.away)[$i]; $team = @($sq.home_team, $sq.away_team)[$i]
-    if (-not $side.crest -or -not (Test-Path $side.crest)) { "no crest for $($side.name): the slot keeps the one it has"; continue }
+    if (-not $side.crest -or -not (Test-Path $side.crest)) {
+      # the slot must not keep the crest the previous match put there: back to the game's own (or none)
+      $back = 0
+      foreach ($suffix in '_r', '_r_l', '_r_ll') {
+        $file = Join-Path $flags ('e_{0:000000}{1}.png' -f [int]$team, $suffix)
+        if (-not (Test-Path "$file.ours")) { continue }
+        if (Test-Path "$file.original") { Copy-Item "$file.original" $file -Force } else { Remove-Item $file -Force -ErrorAction SilentlyContinue }
+        Remove-Item "$file.ours" -Force; $back++
+      }
+      "no crest for $($side.name): " + $(if ($back) { "the slot's own crest is back" } else { "the slot keeps its own" }); continue
+    }
     try {
       $source = [System.Drawing.Image]::FromFile($side.crest)
       try {
@@ -51,6 +61,7 @@ function Set-Looks($sq) {
           $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
           $g.DrawImage($source, [int](($px - $w) / 2), [int](($px - $h) / 2), $w, $h); $g.Dispose()
           $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+          Set-Content "$file.ours" 'written by launch_game.ps1' -Encoding ASCII    # so a later match with no crest knows to put the slot's own back
         }
       } finally { $source.Dispose() }
       "crest set for $($side.name)"
@@ -58,10 +69,8 @@ function Set-Looks($sq) {
   }
   # kits: the kit library's folders are named after their clubs
   $library = Join-Path $GameDir 'SiderAddons\content\kits\_FL26Megapack'
-  # each club on its own: the library writes some with a prefix ("NC Veres Rivne" for Veres Rivne)
   $folders = @(Get-ChildItem $library -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Directory } |
                Where-Object { Test-Path (Join-Path $_.FullName 'p1\config.txt') })
-  $plain = { param($n) ($n.ToLowerInvariant() -replace '\b(fc|fk|nc|sc|cf)\b', '' -replace '\s+', ' ').Trim() }
   # your own choices first: kit_overrides.txt in the runner folder, one "Club name = League\Kit folder" a line (the folder is one in the library)
   $overrides = @{}
   $ovFile = Join-Path $RunnerDir 'kit_overrides.txt'
@@ -78,16 +87,11 @@ function Set-Looks($sq) {
     }
     $chosen = $overrides[([string]$side.name).ToLowerInvariant()]
     if ($chosen) { if (Test-Path (Join-Path $library "$chosen\p1\config.txt")) { $chosen; continue } else { "kit_overrides.txt: no complete kit folder '$chosen' in the library" | Out-Host } }
-    $hit = $folders | Where-Object { $_.Name -eq $side.name } | Select-Object -First 1
-    if (-not $hit) { $want = & $plain $side.name; $hit = $folders | Where-Object { (& $plain $_.Name) -eq $want } | Select-Object -First 1 }
-    # spelling differs ("Epitsentr Kamianets-Podilskyi" is "Epicentr"): letters only, ts as c, and the folder's name may be the start of the club's
-    if (-not $hit) {
-      $letters = { param($n) ((& $plain $n) -replace 'ts', 'c' -replace '[^a-z0-9]', '') }
-      $want = & $letters $side.name
-      $hit = $folders | Where-Object { $k = & $letters $_.Name; $k.Length -ge 5 -and $want.StartsWith($k) } |
-             Sort-Object { (& $letters $_.Name).Length } -Descending | Select-Object -First 1
-    }
-    if ($hit) { "$($hit.Parent.Name)\$($hit.Name)" } else { '' }
+    # no world choice: a folder named exactly like the club, when only one is. Anything looser ("Arsenal Kyiv" took the English
+    # Arsenal) is the app's job, which knows the league and the country: Clubs > Assign kits, or kit_overrides.txt
+    $same = @($folders | Where-Object { $_.Name -eq $side.name })
+    $hit = if ($same.Count -eq 1) { $same[0] } else { $null }
+    if ($same.Count -gt 1) { "more than one kit folder is named $($side.name): give it one with Assign kits or kit_overrides.txt" | Out-Host }    if ($hit) { "$($hit.Parent.Name)\$($hit.Name)" } else { '' }
   })
   # called even with a club missing: its slot loses the previous match's line, so it never wears another club's kit
   $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$RunnerDir\set_kits.ps1`"", '-HomeId', $sq.home_team, '-AwayId', $sq.away_team,

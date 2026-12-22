@@ -141,9 +141,9 @@ public static class RunnerSquad
 
     static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
-    /// <param name="crestOf">A club's crest picture (a png), when there is one, for the runner to put on its slot.</param>
+    /// <param name="crestOf">A club's crest picture (a png) by its id and name, when there is one that fits, for the runner to put on its slot.</param>
     /// <param name="mark">The opponent to put tight marking on, by our player id; ignored when he does not start.</param>
-    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan, Func<long, string?>? crestOf = null, long? mark = null)
+    public static string Write(long fixtureId, GameLinkConfig config, MatchPlan plan, Func<long, string, string?>? crestOf = null, long? mark = null)
     {
         // marking is the user's side's alone: whom, and the place the game knows him by
         var (own, other, otherSlots) = plan.UserIsHome ? (plan.Home, plan.Away, config.AwayPlayers) : (plan.Away, plan.Home, config.HomePlayers);
@@ -160,7 +160,7 @@ public static class RunnerSquad
                 club_id = squad.ClubId,         // the app's club id (the runner's stadium lookup for the home side)
                 name = squad.Club,
                 code = Code(squad.ShortName),
-                crest = crestOf?.Invoke(squad.ClubId),
+                crest = crestOf?.Invoke(squad.ClubId, squad.Club),
                 // the kit folder the world has for the club (League\Club in the kit library); the runner checks it exists
                 kit = squad.KitFolder,
                 // the formation the game has to play: its places, written into the world before the game starts (row 0: nothing to set in the menus)
