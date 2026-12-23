@@ -44,13 +44,14 @@ export class PlayerActions {
         : [{ key: 'side', label: 'Send to the B team', short: 'To the B team', sub: `Games at ${this.state.info()?.reserve ?? 'the B team'}; same contract` }];
     return [
       ...side,
-      { key: 'renew', label: 'Offer a new contract', short: 'New contract', sub: k ? `Now ${money(k.wage)}/wk until ${monthYear(k.ends)}` : 'Talk terms with him' },
+      // he has agreed where he goes next, and will not sign again
+      ...(p.agreed ? [] : [{ key: 'renew', label: 'Offer a new contract', short: 'New contract', sub: k ? `Now ${money(k.wage)}/wk until ${monthYear(k.ends)}` : 'Talk terms with him' }]),
       listedAt !== null
         ? { key: 'sell', label: 'Change his price', short: 'Change price', sub: `Up for sale at ${money(listedAt)}; or take him off the list` }
         : { key: 'sell', label: 'Put up for sale', short: 'Sell', sub: 'Name a price; clubs that want a player of his kind come to you' },
-      { key: 'loan', label: 'Loan him out', short: 'Loan out', sub: 'Find him games somewhere else' },
+      ...(p.agreed ? [] : [{ key: 'loan', label: 'Loan him out', short: 'Loan out', sub: 'Find him games somewhere else' }]),
       { key: 'history', label: 'His history', short: 'History', sub: 'Every move he has made' },
-      { key: 'release', label: 'Release', short: 'Release', sub: 'He leaves today on a free; no fee', danger: true },
+      ...(p.agreed ? [] : [{ key: 'release', label: 'Release', short: 'Release', sub: 'He leaves today on a free; no fee', danger: true }]),
     ];
   }
 

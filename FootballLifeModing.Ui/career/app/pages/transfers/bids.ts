@@ -74,11 +74,11 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
                   <div class="who"><b>{{ a.toClub }}</b><small>agreed {{ day(a.agreedOn) }}</small></div>
                   <span class="pill info">agreed</span>
                 </div>
-                <div class="amt">{{ money(a.fee) }}<small>for</small></div>
+                <div class="amt">{{ a.kind === 'free' ? 'Free' : money(a.fee) }}<small>{{ a.kind === 'free' ? 'when his contract ends' : 'for' }}</small></div>
                 <div><div class="name">{{ a.player }}</div><div class="sub">{{ lineOf(a.playerId) }}</div></div>
                 <div class="agreedline">Agreed {{ day(a.agreedOn) }} · he leaves for {{ a.toClub }} on {{ day(a.movesOn) }}</div>
                 <div class="ft">
-                  @if (worthOf(a.playerId); as v) {
+                  @if (a.kind === 'transfer' && worthOf(a.playerId); as v) {
                     <span>{{ a.fee >= v ? 'Over' : 'Under' }} his value by <b [class.good]="a.fee >= v" [class.bad]="a.fee < v">{{ money(abs(a.fee - v)) }}</b></span>
                   }
                   <span class="sp"></span><kbd>A</kbd>His page
@@ -163,7 +163,7 @@ export class TransfersBidsPage extends TransferStep {
       this.api.sentOffers()]);
     this.sent.set(sent);
     this.offers.set([...offers].sort((a, b) => a.expires.localeCompare(b.expires)));
-    this.sold.set(agreed.filter(a => a.kind === 'transfer' && !a.in));
+    this.sold.set(agreed.filter(a => a.kind !== 'loan' && !a.in));
     this.squad.set(squad);
     this.focus('[data-first]');
   }
@@ -178,12 +178,13 @@ export class TransfersBidsPage extends TransferStep {
   }
 
   protected figure(s: SentOffer) {
-    return s.kind === 'loan' ? `${s.wageShare}%` : s.clubId ? money(s.fee) : money(s.wage);
+    return s.kind === 'loan' ? `${s.wageShare}%` : s.clubId && s.kind !== 'free' ? money(s.fee) : money(s.wage);
   }
 
   protected against(s: SentOffer) {
     if (s.kind === 'loan') return s.answer === 'countered' && s.asking ? `they want ${s.asking}%` : 'of his wages, on loan';
     if (!s.clubId) return 'a week';
+    if (s.kind === 'free') return 'a week, from the summer';
     if (s.stage === 'man' || s.answer === 'terms') return 'agreed';
     const wants = s.asking ?? s.talk?.wants;
     return wants ? `they want ${money(wants)}` : '';
@@ -198,7 +199,7 @@ export class TransfersBidsPage extends TransferStep {
       if (s.answer === 'option') return `The option: they want ${money(s.asking ?? 0)}`;
       return t?.moved && s.kind !== 'loan' ? `Down from ${money(t.opening)} · ${tries}` : tries;
     }
-    if (s.stage === 'man') return s.clubId ? `${s.club} said yes: it is up to him now` : 'He is thinking it over';
+    if (s.stage === 'man') return s.clubId && s.kind !== 'free' ? `${s.club} said yes: it is up to him now` : 'He is thinking it over';
     return t?.rival ? `${t.rival} are in for him too` : 'They are thinking it over';
   }
 

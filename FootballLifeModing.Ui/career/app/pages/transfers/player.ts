@@ -40,7 +40,12 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
             @if (p.agreed) {
               <button type="button" class="big-btn primary" data-first disabled><kbd>X</kbd>Deal agreed</button>
             } @else {
-              <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')"><kbd>X</kbd>Make an offer</button>
+              @if (p.summer) {
+                <button type="button" class="big-btn primary" data-first (click)="offer('free')"><kbd>X</kbd>Agree terms for the summer</button>
+                <button type="button" class="big-btn" data-buy [disabled]="!!p.unavailable" (click)="offer('sign')">Buy him now</button>
+              } @else {
+                <button type="button" class="big-btn primary" data-first [disabled]="!!p.unavailable" (click)="offer('sign')"><kbd>X</kbd>Make an offer</button>
+              }
             }
             <button type="button" class="big-btn" (click)="secondary()"><kbd>Y</kbd>{{ p.shortlisted ? '★ On your shortlist' : 'Shortlist' }}</button>
             @if (p.clubId && !p.agreed) { <button type="button" class="big-btn" data-loan (click)="offer('loan')">Loan him</button> }
@@ -55,9 +60,14 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
 
           @if (p.agreed; as a) {
             <div class="verdict info agreed"><span class="pill info">agreed</span>
-              <span>{{ a.in ? 'Joins you' : 'Joins ' + a.toClub }} on <b>{{ day(a.movesOn) }}</b>, when the window opens. Agreed {{ day(a.agreedOn) }}:
-                {{ a.kind === 'loan' ? 'on loan, ' + (a.wageShare ?? 0) + '% of his wages' : money(a.fee) + (a.in ? ', held from your budget' : '') }}{{ a.kind === 'transfer' && a.wage ? '; ' + money(a.wage) + ' a week for ' + a.years + ' season' + (a.years === 1 ? '' : 's') : '' }}.
+              <span>{{ a.in ? 'Joins you' : 'Joins ' + a.toClub }} on <b>{{ day(a.movesOn) }}</b>, when {{ a.kind === 'free' ? 'his contract ends' : 'the window opens' }}. Agreed {{ day(a.agreedOn) }}:
+                {{ a.kind === 'loan' ? 'on loan, ' + (a.wageShare ?? 0) + '% of his wages' : a.kind === 'free' ? 'no fee' : money(a.fee) + (a.in ? ', held from your budget' : '') }}{{ a.kind !== 'loan' && a.wage ? '; ' + money(a.wage) + ' a week for ' + a.years + ' season' + (a.years === 1 ? '' : 's') : '' }}.
                 Until then he plays for {{ a.fromClub }}.</span></div>
+          }
+
+          @if (!p.agreed && p.summer; as s) {
+            <div class="verdict info agreed"><span class="pill info">last six months</span>
+              <span>His contract ends on <b>{{ day(s.ends) }}</b>. You can agree terms with him now, without asking {{ p.club }}, and he joins you for free on {{ day(s.joins) }}.</span></div>
           }
 
           <div class="tabs" role="tablist">
@@ -91,8 +101,8 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
                   @if (p.agreed; as a) {
                   <h3>What was agreed</h3>
                   <div class="lines">
-                    @if (a.kind === 'transfer') {
-                      <div><span>Fee to {{ a.fromClub }}</span><b class="gold">{{ money(a.fee) }}</b></div>
+                    @if (a.kind !== 'loan') {
+                      <div><span>Fee to {{ a.fromClub }}</span><b class="gold">{{ a.kind === 'free' ? 'none' : money(a.fee) }}</b></div>
                       <div><span>His wage</span><b>{{ money(a.wage) }} /wk</b></div>
                       <div><span>Seasons</span><b>{{ a.years }}</b></div>
                     } @else {
@@ -105,13 +115,15 @@ import { TransferStep, TxBar, TX_STYLES, joinWord } from './common';
                   } @else {
                   <h3>What it would take</h3>
                   <div class="lines">
-                    <div><span>{{ p.clubId ? 'Fee his club would want' : 'Fee' }}</span><b class="gold">{{ p.clubId ? money(fit()?.fee ?? p.asking ?? p.value) : 'None, a free agent' }}</b></div>
+                    @if (p.summer) { <div><span>In the summer</span><b class="gold">no fee</b></div> }
+                    <div><span>{{ p.summer ? 'Now, ' + p.club + ' would want' : p.clubId ? 'Fee his club would want' : 'Fee' }}</span><b class="gold">{{ p.clubId ? money(fit()?.fee ?? p.asking ?? p.value) : 'None, a free agent' }}</b></div>
                     <div><span>Wage he would ask</span><b>{{ money(fit()?.wage ?? p.terms?.wage ?? p.wage) }} /wk</b></div>
-                    @if (purse(); as m) { <div><span>Left of your budget after</span><b [class.bad]="after() < 0">{{ money(after()) }}</b></div> }
+                    @if (purse() && !p.summer) { <div><span>Left of your budget after</span><b [class.bad]="after() < 0">{{ money(after()) }}</b></div> }
                     @if (fit(); as f) {
                       <div><span>Wages</span><b class="soft">{{ f.wageNote }}</b></div>
                       <div><span>Would he come?</span><b><span class="join" [attr.data-join]="f.join">{{ joinWord(f.join) }}</span></b></div>
                       @if (f.joinWhy) { <div><span>Why</span><b class="soft">he {{ f.joinWhy }}</b></div> }
+                      @if (p.summer; as s) { <div><span>{{ p.club }}</span><b class="soft">{{ s.ownClub }}</b></div> }
                       @if (f.personality) { <div><span>Staff say he is</span><b class="soft">{{ f.personality }}</b></div> }
                     }
                   </div>
@@ -292,7 +304,7 @@ export class TransfersPlayerPage extends TransferStep {
   protected reload() { void this.notify.guard(() => this.load()); }
 
   /** An offer or a loan, as a popup over him; a deal done goes back to Transfers. */
-  protected async offer(kind: 'sign' | 'loan') {
+  protected async offer(kind: 'sign' | 'loan' | 'free') {
     const p = this.card();
     if (!p || p.yours || (kind === 'sign' && p.unavailable)) return;
     const ref = openCareerDialog<OfferDialog, OfferData, boolean>(this.dialog, OfferDialog,
@@ -319,7 +331,7 @@ export class TransfersPlayerPage extends TransferStep {
     void this.router.navigate(['/transfers/player', id], { replaceUrl: true }).then(() => this.reload());
   }
 
-  protected override primary() { if (!this.card()?.agreed) this.offer('sign'); }
+  protected override primary() { const p = this.card(); if (p && !p.agreed) this.offer(p.summer ? 'free' : 'sign'); }
 
   protected override secondary() {
     const p = this.card();

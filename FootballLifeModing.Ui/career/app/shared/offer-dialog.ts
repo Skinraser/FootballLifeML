@@ -2,7 +2,7 @@ import { Component, ElementRef, Injector, afterNextRender, computed, effect, inj
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
-import { money, status } from '../core/format';
+import { day, money, status } from '../core/format';
 import { Router } from '@angular/router';
 import { ContractAsk, DealCountView, DealTerms, Negotiation, PlayerCard, SentOffer } from '../core/models';
 import { PLAIN, everyJuly, laterPart, payNow } from './deal-terms';
@@ -15,12 +15,15 @@ import { Stepper, moneyLadder, stepFor } from './stepper';
 
 type Step = 'fee' | 'terms' | 'contract' | 'share' | 'option' | 'send' | 'sent' | 'done';
 
+const kindOf = (s: SentOffer): OfferData['kind'] => s.kind === 'loan' || s.kind === 'free' ? s.kind : 'sign';
+
 /** One thing the other side said. */
 interface Reply { who: string; text: string; tone: 'them' | 'him' | 'good' | 'bad' }
 
 export interface OfferData {
   card: PlayerCard;
-  kind: 'sign' | 'loan';
+  /** 'free': terms with a man in his last six months, who joins when his contract ends. */
+  kind: 'sign' | 'loan' | 'free';
   /** The transfer budget as it stands. */
   budget: number | null;
   /** The offer already out for him or answered, when the caller has it; left out, the popup looks. */
@@ -46,8 +49,9 @@ export interface OfferData {
     <div class="pop">
       <div class="head">
         <div>
-          <span class="k">{{ loan() ? 'Loan from ' + (p.club ?? '') : p.clubId ? 'Offer to ' + p.club : 'Offer to a free agent' }}</span>
+          <span class="k">{{ summer() ? 'Terms for the summer' : loan() ? 'Loan from ' + (p.club ?? '') : p.clubId ? 'Offer to ' + p.club : 'Offer to a free agent' }}</span>
           <h2>{{ p.name }}</h2>
+          @if (p.summer && summer()) { <span class="k">Joins you on {{ dayOf(p.summer.joins) }}, no fee</span> }
         </div>
         <div class="steps">
           @for (s of steps(); track s; let i = $index) {
@@ -140,8 +144,8 @@ export interface OfferData {
         @case ('done') {
           <div class="review">
             <h3>{{ waits() ? 'Agreed.' : agreed() ? 'Done.' : 'That is the end of it.' }}</h3>
-            @if (waits()) { <p class="hint">He moves when the window opens. Until then the deal is in Transfers, and on his page.</p> }
-            @if (shutUntil(); as u) { <p class="hint">{{ p.club ?? 'He' }} will not {{ p.club ? 'discuss him' : 'sit down' }} again until {{ answerDay(u) }}.</p> }
+            @if (waits()) { <p class="hint">He moves when {{ summer() ? 'his contract ends' : 'the window opens' }}. Until then the deal is in Transfers, and on his page.</p> }
+            @if (shutUntil(); as u) { <p class="hint">{{ withHim() ? 'He' : p.club }} will not {{ withHim() ? 'sit down' : 'discuss him' }} again until {{ answerDay(u) }}.</p> }
             <button type="button" class="send" data-done (click)="ref.close(agreed())">{{ agreed() ? 'Back to Transfers' : 'Back to him' }}</button>
           </div>
         }
@@ -155,7 +159,9 @@ export interface OfferData {
             @if (option() !== null) { <span class="per">they want {{ money(optionWant()) }}</span> }</div>
           <div><small>{{ windowShut() ? 'He joins' : 'Until' }}</small><b>{{ windowShut() ? 'when the window opens' : 'end of season' }}</b></div>
         } @else {
-          @if (p.clubId) {
+          @if (summer()) {
+            <div><small>Transfer budget</small><b>untouched</b><span class="per">he comes for no fee</span></div>
+          } @else if (p.clubId) {
             <div><small>Your fee</small><b class="gold">{{ money(fee()) }}</b><span class="per">they want {{ money(want()) }}</span></div>
             @if (over()) { <div><small>You pay now</small><b>{{ money(now()) }}</b><span class="per">{{ laterWords() }}</span></div> }
             @if (mayPay()) { <div><small>You may pay</small><b>{{ money(mayPay()) }}</b><span class="per">if the add-ons come in</span></div> }
@@ -169,7 +175,7 @@ export interface OfferData {
           <div><small>His wage</small><b class="gold">{{ money(wage()) }}<span class="per">/wk</span></b><span class="per">he wants {{ money(heWants()) }}</span></div>
           <div><small>Seasons</small><b>{{ years() }}</b><span class="per">{{ status(extras().role) }}{{ clause() !== null ? ', clause ' + money(clause()) : '' }}</span></div>
           }
-          @if (d.budget !== null && p.clubId && step() !== 'contract') {
+          @if (d.budget !== null && p.clubId && !summer() && step() !== 'contract') {
             <div><small>{{ step() === 'sent' ? 'Budget if they say yes' : 'Budget after' }}</small><b [class.bad]="budgetAfter() < 0">{{ money(budgetAfter()) }}</b></div>
           }
         }
@@ -294,7 +300,7 @@ export class OfferDialog extends PadDialog {
   protected readonly due = signal<string | null>(null);
   /** When a new offer would be answered, once they have answered the last. */
   protected readonly nextBy = signal<string | null>(null);
-  protected readonly withHim = computed(() => !this.p.clubId || this.out()?.stage === 'man');
+  protected readonly withHim = computed(() => !this.p.clubId || this.summer() || this.out()?.stage === 'man');
   protected readonly agreed = signal(false);
   /** Agreed out of a window: the move waits for the next one. */
   protected readonly waits = signal(false);
@@ -303,10 +309,13 @@ export class OfferDialog extends PadDialog {
   protected readonly heWants = computed(() => this.ask()?.ask ?? this.wageAsked() ?? this.p.terms?.wage ?? this.p.wage);
   private readonly wageAsked = signal<number | null>(null);
 
+  /** He is in the last six months of his contract, and joins when it ends: only his contract to agree. */
+  protected readonly summer = computed(() => this.d.kind === 'free');
+  protected readonly dayOf = day;
   protected readonly loan = computed(() => this.d.kind === 'loan');
   protected readonly steps = computed<Step[]>(() => {
     if (this.loan()) return ['share', 'option', 'send'];
-    return this.p.clubId ? ['fee', 'terms', 'contract', 'send'] : ['contract', 'send'];
+    return this.p.clubId && !this.summer() ? ['fee', 'terms', 'contract', 'send'] : ['contract', 'send'];
   });
   protected readonly stepsDone = computed(() => {
     const all = this.steps();
@@ -373,8 +382,8 @@ export class OfferDialog extends PadDialog {
 
   /** An offer already out, or answered and waiting on you: the popup opens where that talk stands. */
   private pickUp(s: SentOffer | null) {
-    if (!s || this.busy() || (s.kind === 'loan') !== this.loan()) {
-      if (s?.status === 'waiting') this.reply.set({ who: s.club ?? s.player, text: `Your ${s.kind === 'loan' ? 'loan request' : 'offer'} is still with them; the answer comes by ${answerDay(s.due)}.`, tone: 'them' });
+    if (!s || this.busy() || kindOf(s) !== this.d.kind) {
+      if (s?.status === 'waiting') this.reply.set({ who: s.kind === 'free' ? s.player : s.club ?? s.player, text: `Your ${s.kind === 'loan' ? 'loan request' : 'offer'} is still with ${s.kind === 'free' ? 'him' : 'them'}; the answer comes by ${answerDay(s.due)}.`, tone: 'them' });
       return;
     }
     this.fee.set(s.fee); this.wage.set(s.wage); this.years.set(s.years || 1);
@@ -394,7 +403,7 @@ export class OfferDialog extends PadDialog {
       return;
     }
     if (s.status === 'waiting') {
-      this.isSent(s, s.stage === 'man' ? (s.clubId ? `${s.club} have said yes: it is up to him now.` : 'He has your offer.')
+      this.isSent(s, s.stage === 'man' ? (s.clubId && !this.summer() ? `${s.club} have said yes: it is up to him now.` : 'He has your offer.')
         : 'The offer is with them.' + (s.talk?.rival ? ` ${s.talk.rival} are in for him too, and they want to hear both before they answer.` : ''));
       return;
     }
@@ -522,8 +531,9 @@ export class OfferDialog extends PadDialog {
 
   private async offer() {
     const p = this.p;
-    const r = await this.api.offer(p.id, Math.round(this.fee() ?? 0), Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1), p.clubId ? this.deal() : undefined, this.extras());
-    const them = p.club ?? 'His agent';
+    const r = this.summer() ? await this.api.summerTerms(p.id, Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1), this.extras())
+      : await this.api.offer(p.id, Math.round(this.fee() ?? 0), Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1), p.clubId ? this.deal() : undefined, this.extras());
+    const them = this.summer() ? p.name : p.club ?? p.name;
     this.talk.set(r.talk);
     switch (r.answer) {
       case 'sent':

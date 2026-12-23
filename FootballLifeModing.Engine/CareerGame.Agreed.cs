@@ -17,7 +17,8 @@ public sealed partial class CareerGame
 {
     internal static class AgreedKinds
     {
-        public const string Transfer = "transfer", Loan = "loan";
+        /// <summary>Free: agreed in the last six months of his contract, and he moves when it ends (CareerGame.PreContracts).</summary>
+        public const string Transfer = "transfer", Loan = "loan", Free = "free";
     }
 
     internal sealed record AgreedRow(long PlayerId, long FromClubId, long ToClubId, string Kind, long Fee, long Wage, long Years,
@@ -46,10 +47,12 @@ public sealed partial class CareerGame
 
     /// <summary>Puts a deal down to move when the next window opens, and holds its fee from the buyer's budget.</summary>
     internal DateOnly Agree(long playerId, long from, long to, string kind, long fee, long wage, int years, string? status,
-                            long? releaseClause, int? wageShare, long? optionFee, bool obligation, DateOnly d, DealTerms? terms = null)
+                            long? releaseClause, int? wageShare, long? optionFee, bool obligation, DateOnly d, DealTerms? terms = null, DateOnly? on = null)
     {
-        var moves = SeasonCalendar.NextWindowOpens(d);
+        var moves = on ?? SeasonCalendar.NextWindowOpens(d);
         using var tx = _conn.BeginTransaction();
+        // sold before the contract he was leaving at the end of has run: that is the move he makes
+        _conn.Execute("DELETE FROM transfer_agreed WHERE player_id = @playerId AND kind = @free", new { playerId, free = AgreedKinds.Free }, tx);
         _conn.Execute("""
             INSERT INTO transfer_agreed (player_id, from_club_id, to_club_id, kind, fee, wage, years, status, release_clause,
                                          wage_share, option_fee, obligation, agreed_on, moves_on)
@@ -94,6 +97,8 @@ public sealed partial class CareerGame
         {
             var at = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @PlayerId", a);
             var lent = LoanOf(a.PlayerId) != null;
+            // he goes when his contract ends, with the men leaving on a free (JoinAgreed)
+            if (a.Kind == AgreedKinds.Free && at == a.FromClubId) continue;
             var terms = TermsKept(TermsOf.Agreed, a.PlayerId);
             Unagree(a);
             var name = PlayerName(a.PlayerId);

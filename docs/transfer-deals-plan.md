@@ -1,7 +1,7 @@
-# Transfer deals, agents and contract terms: plan
+# Transfer deals and contract terms: plan
 
-Status: **planned 2026-12-15, decisions taken 2026-12-22.** Of this plan only the first half of §5
-is built (your players answer a renewal by `Renewal.Answer`). It answers the gaps listed in
+Status: **planned 2026-12-15, decisions taken 2026-12-22.** Built so
+far: §0b, §1.1–1.5, §4, §5 and §8; §3 is cut; §1.6, §2, §6.2–6.3, §7 and §9 are not built. It answers the gaps listed in
 [gaffer-comparison.md](gaffer-comparison.md) under *Transfers (yours)* and *Contracts and agents*,
 plus items 9 (your bids are answered at once) and 11 (an insulting bid does not end the talks) of
 *may not work as wanted*.
@@ -40,8 +40,8 @@ Read with [negotiation.md](negotiation.md) (the stance, patience, clock and riva
   counts it* before it reaches `Haggling.Weigh`, so the haggling code itself never changes. A
   €10m fee with €4m of add-ons is not €14m to a seller. It is €10m plus what the seller expects
   the €4m to come to.
-- **No manager wages.** Nothing here touches your own pay. Player wages, bonuses and agents'
-  fees are club money (wage budget and transfer budget) and are in scope.
+- **No manager wages.** Nothing here touches your own pay. Player wages and bonuses
+  are club money (wage budget and transfer budget) and are in scope.
 - **Mockups first.** The screens that need one are listed at the end. None are drawn here, because
   other planning sessions are numbering artboards on the same canvas at the same time.
 
@@ -75,7 +75,7 @@ for the parts of a deal that live on after it is signed.
 
 ```
 DealTerms      fee now · instalments (seasons) · add-ons[] · sell-on % · loan option/obligation
-ContractTerms  wage · seasons · role · release clause · appearance bonus · goal bonus · agent fee
+ContractTerms  wage · seasons · role · release clause · appearance bonus · goal bonus
 ```
 
 ```sql
@@ -112,7 +112,7 @@ Where it differs from the design below: offers live in a table of their own, `ca
 schema bump was needed and the talk itself has no `waiting` status; the code is
 `Engine/CareerGame.Replies.cs`. The rival is settled on your answer day, not on a day of its own. On
 the window's last day everybody answers at once, until deadline day (§6) gives it rounds. The insulting
-bid is built with it. Not built yet: the agent's extra days (§3).
+bid is built with it.
 
 This is item 9. Your bid is answered inside the call that makes it, while a club's bid for your
 player waits seven days (`OfferDays`, `Engine/CareerGame.Market.cs:24`). That makes pushing a free
@@ -132,7 +132,6 @@ How long they take is read off why they would take long:
 | a firm club (`Stance.Firm`) | 3 |
 | the fee is more than a quarter of the seller's own transfer budget (a board decision) | +1 |
 | another club is in for him (`rival_club_id`) and the seller is waiting to hear from it | +2, the *stall* (§6) |
-| his agent drags it out to draw other offers (§3) | +1 or +2 |
 | the window's clock | never past its last day. Inside 3 days everything is answered the next day, and on deadline day in the next round (§6) |
 
 A player's answer to the wage follows the club's by one day, or comes on the same day on deadline
@@ -343,124 +342,28 @@ answers. A pass or a plain fail is an inbox line.
 
 ---
 
-## 3. Agents
+## 3. Agents (cut)
 
-**What.** Every player is represented. You never meet the agent as a screen. The agent is the voice
-in three moments that exist already: signing (a fee for the agent), renewal talks (pressure), and
-a conversation the player raises (a raise, or a client to offer).
-
-**Who he is.** No table of agents. A player's agent is worked out from the career's seed and the
-player's id, as `Personality.Of` is, so it costs nothing to keep. It has two traits:
-- **Greed**, 0–100, how hard he pushes for money and fees;
-- **Reach**, how many clubs he talks to, which follows the player's level (a star's agent knows
-  every big club).
-
-He has no name and belongs to no named agency (decided): he is always "his agent".
-
-### 3.1 The agent's fee
-
-Paid by the **buying** club from its transfer budget, on top of the fee:
-- on a transfer: a share of the fee, 3–10% by greed;
-- on a free transfer or a pre-contract: a larger sum, a number of weeks of the new wage
-  (8–26 by greed and his level), because there is no fee to take a share of;
-- on a renewal: a smaller sum, 4–12 weeks.
-
-The fee is **argued** in the wage step as a second figure, with the agent's own stance (base
-keenness from greed) so the wage and the agent's cut can be traded against each other. *"His agent
-wants €1.2m. He will take €900k if the wage goes to €48k."* That is two stances, not one sum,
-because the player and the agent are different people. A high-greed agent who is refused his cut
-can break off the whole talk even when the player was happy. That is the classic story, and here it
-comes from a trait the user can learn.
-
-**Engine.** `WageTalk` (`Engine/CareerGame.Bargaining.cs:372`) gets a sibling `AgentTalk`. The
-talk kind `"agent"` goes into `TalkKinds`. `MoveMoney` takes the agent fee off the buyer's balance
-and transfer budget.
-
-### 3.2 Pressure during renewals
-
-The agent hardens the player when there is something to harden him with, never otherwise:
-- clubs that could take him and are bigger than yours (the *interest* read in §5) give him a
-  rival to name: *"his agent tells you Atlético would pay him €60k"*. The rival is real, and the
-  figure is what that club's `Asks` would give him;
-- a greedy agent drags a renewal out (`answer_due` +1–2 days) when the clock is long, to see who
-  calls.
-
-This replaces nothing. The contract rival already hardens (`RivalHardens`), and the agent is the
-voice of it.
-
-### 3.3 In-form raise requests
-
-A new **player** topic in `Engine/CareerGame.ConversationTopics.cs` (`Topics.Raise`), raised by his
-agent when:
-- his average rating over the last ten rated appearances (`player_season.rating_sum/rated`, this
-  season) is clearly above what his level expects, **and**
-- he is paid under the going rate for the role he is now playing (`Contracts.Wage` for the
-  status his minutes show, against his contract's), **and**
-- he has two years or more left. With less, it is a renewal (`Topics.Contract`), which exists.
-
-Greed decides how far into a good run he asks, and ambition decides how much it stings to be told no.
-The answers are the usual shape of a conversation ([conversations.md](conversations.md)): open talks
-(the negotiation dialog, kind renew), promise it in the summer (a pledge judged then), or refuse.
-How he takes a no follows his personality and lands in `Renewal.Answer` and `Wishes.AsksToLeave`.
-
-### 3.4 Offering free-agent clients
-
-On a window Monday, or the week after a long injury in your squad, an agent whose client is a free
-agent and **fits one of your needs** (`SquadNeeds`, `Engine/CareerGame.TransferSearch.cs:289`) and
-**would come** (`Wishes.MoveScore` ≥ 0) offers him to you: one inbox message with the player card,
-*"his agent says he would sign for €18k and a €300k fee to the agent."* At most one a fortnight. An
-offer you ignore lapses in a week. Accepting opens the negotiation dialog at the wage step, already
-open.
-
-Agents offer only what exists, so this cannot invent players. On a fresh world there are few free
-agents, and most offers come in late summer when contracts have run out.
-
-**Decided:** no names. Agents offer free agents only, not players under contract who want out (the
-plan's own proposal; the user did not object).
+**Cut by the user, 2026-12-23:** no agents at all. That takes out the agent's fee, his pressure in a
+renewal, the raise he asks for and the free players he offers. A player speaks for himself, and a deal
+costs its fee and his wage. Mockups 138–141 were drawn for this and are off the canvas.
 
 ---
 
 ## 4. Pre-contracts and Bosman moves
 
-**What.** In the last six months of a player's contract you may agree terms with him directly, with
-no fee, and he joins you when it ends.
+**Built 2026-12-23**, from mockups 142–144; how it works now is in [negotiation.md](negotiation.md),
+"Terms for the summer". It is kept as a deal agreed (`transfer_agreed`, kind `free`) and not in
+`career_suitor` as first planned, so everything that already leaves an agreed man alone does so here.
 
-**Most of it exists.** `career_suitor` (`Engine/CareerGame.Suitors.cs`) already holds *"joins this
-club on this wage when his deal ends"* and `JoinSuitors` carries it out. Today it is written only
-when his club turned a bid down and he minded. A pre-contract is the same row, written because he
-**agreed**.
-
-**From factors.** Whether he talks to you at all is `Wishes.WantsMove` (a bigger club, more money,
-against what his club means to a loyal man), plus his club's own renewal stance: a man who has
-already turned down his club's renewal or is refused a new deal (`career_renewal`) is open; a man
-whose club is still talking to him and who is minded to stay is not. Then wage and agent fee are
-haggled as for a free agent (`WageTalk`, `AgentTalk`). He decides on his answer day like anybody.
-
-**Your own players.** The reverse holds. A man of yours inside his last six months who has not
-renewed, and whom a club wants (it has a need in his line and the money: the same read as
-`BidForYours` without the dice), may sign a pre-contract there. You get an alert, *"he has agreed
-to join Porto in the summer"*. From then on he will not renew, and you may still sell him in
-January for whatever a buyer pays for a man with months left (`FeeValue`).
-
-**Data.** `career_suitor` gains `agreed INTEGER DEFAULT 0`, `years INTEGER` and `agent_fee INTEGER`
-(schema 66 with §0). An agreed row cannot be overwritten by a later `Turned`.
-
-**Engine.** `Suitors.cs` (`Agree`, and `JoinSuitors` reading `years`). The offer path in
-`Club.cs:Offer` gets a `precontract` branch for a man with a club whose deal ends within six months
-and the window **closed or open**. A pre-contract needs no window, because nothing moves until the
-contract ends. The world's clubs doing the same among themselves belongs to the world-market plan.
-
-**UI.** On the player's card in Transfers, a man with six months or less shows **Talk to him now
-(pre-contract)** in place of *Make an offer*, opening the negotiation dialog at the wage step. The
-squad page marks your men who have agreed elsewhere.
-
-**Decided:** one six-month rule everywhere, between two clubs of the same country too.
+**Decided:** one six-month rule everywhere, between two clubs of the same country too. The world's
+clubs doing the same among themselves is not in it.
 
 ---
 
 ## 5. A star who will not renew while bigger clubs circle
 
-**Built 2026-12-22** (see §1.4), except the pre-contract, which is §4.
+**Built 2026-12-22** (see §1.4); the pre-contract is §4, also built.
 
 **What.** Today he refuses only after you turned a bid down (`Turned`, the suitor row). The world's
 players already weigh "other clubs would want him" in `Renewal.Answer`, but your own players do
@@ -472,7 +375,7 @@ not: their talks are the negotiation dialog with no reasons (contracts.md part 2
    haggled wage.
 2. A new read, **interest**: how many clubs bigger than yours could take him and have the money,
    the query `RivalFor` (`Bargaining.cs:442`) runs, without its dice. With one year or less left,
-   interest weighs on an ambitious man much more, and the agent names those clubs (§3.2).
+   interest weighs on an ambitious man much more.
 3. Then the story plays out from what you do. You can:
    - **meet him**: a role promise (§1.5), a **release clause** (§1.4: the compromise an ambitious
      man takes), or more money;
@@ -487,7 +390,7 @@ him, with Real Madrid able to pay, does not, unless you give him the clause.
 `Interest(playerId, d)` beside `RivalFor`.
 
 **UI.** No new screen. The renewal dialog's line from him says why, in words. An expiring-contract
-reminder (`People.cs:186-215`) names the man whose agent says he is waiting.
+reminder (`People.cs:186-215`) names the man who says he is waiting.
 
 ---
 
@@ -495,8 +398,8 @@ reminder (`People.cs:186-215`) names the man whose agent says he is waiting.
 
 ### 6.1 Stalling
 
-Covered by §0b. A seller with a rival in stalls (+2 days) to hear the rival's number, and a greedy
-agent drags it out. You see it as *"they have not come back to you yet: Benfica are in for him
+Covered by §0b. A seller with a rival in stalls (+2 days) to hear the rival's number.
+You see it as *"they have not come back to you yet: Benfica are in for him
 too."*
 
 **The rival, without the 16% roll.** The rival is still drawn from the clubs that could take him,
@@ -542,7 +445,7 @@ deals in your league. X advances to the next round. It replaces today's inbox me
 - **the seller's replacement fell through**: a seller with no cover for him (`Spare` is false,
   `Market.cs:230`) agrees only **subject to signing a replacement**. That is said when it agrees.
   It looks for one in the same rounds. If it does not find one by the last round, the deal is off;
-- **you cannot pay**: an add-on or agent fee agreed in one talk and another signing in the same day
+- **you cannot pay**: an add-on agreed in one talk and another signing in the same day
   that took the budget below it.
 
 **Data.** `career_bargain.status = 'conditional'` with `why` holding the condition.
@@ -645,7 +548,7 @@ club or league record (the Transfer Centre already works this out), or he is 80 
 else stays an inbox card.
 
 **What it shows.** The contract on paper: fee, instalments, add-ons, sell-on, wage, bonuses,
-seasons, role, release clause, agent's fee. Then what the world makes of it:
+seasons, role, release clause. Then what the world makes of it:
 - **the supporters**: a new small factor in [fans.md](fans.md) terms, read off facts. A signing
   well above the squad's level, or a record, lifts the crowd's mood a little. A man from a derby
   rival, or one who once refused you, splits it. Neutral for an ordinary signing, as every fan
@@ -670,13 +573,13 @@ A shirt number is not on the paper, because editable numbers belong to the match
 
 | From the list | Decision | Why |
 |---|---|---|
-| Stalling, and agents dragging talks out | **merged** into §0b (reply days) | they are the same thing: an answer that takes days, and why |
+| Stalling | **merged** into §0b (reply days) | they are the same thing: an answer that takes days, and why |
 | Rumour mill, journalists of varying reliability | **left to the news-stories plan** | this plan only posts the facts (a leak, a collapse, a record) as hooks |
 | Contract paper as its own screen | **merged** into the unveiling | one popup, not a document viewer |
 | Ceremony as an animation or press event | **cut** to a popup plus one press question | keep-features-small; nothing in FL26 to export it to |
-| Agent as a person you phone, agent screen, agent relationships | **cut** | the agent is a voice in the existing moments, with two traits; no screen, no relationship number |
-| Image rights, loyalty bonus, signing-on fee to the player | **cut** | more numbers that do the same job as the wage; the agent fee covers the free-transfer case |
-| A player taking a cut of the fee | **cut** | same reason; the agent fee is the cut |
+| Agents, in any form | **cut** | the user's decision, 2026-12-23 (§3) |
+| Image rights, loyalty bonus, signing-on fee to the player | **cut** | more numbers that do the same job as the wage |
+| A player taking a cut of the fee | **cut** | same reason |
 | Add-ons for *your* sales (you receiving them) | **kept, but second** | the same clause rows work both ways; the buyer's ceiling counts them as the seller's does |
 | Instalments for the world's own deals | **cut** | ten thousand moves a window would carry rows nobody reads (the same reason as negotiation.md) |
 | Deadline-day screen as a page | **a popup** | it lives for one day a window |
@@ -700,10 +603,9 @@ roll in `CeilingFor` (`Market.cs:449-456`) and `Contracts.ReleaseClause` (`Sim/P
 |---|---|
 | `career_deal_clause` | new table, `CREATE IF NOT EXISTS` |
 | `career_contract_bonus` | new table, `CREATE IF NOT EXISTS` (last) |
-| `career_bargain.answer_due`, `.terms`; statuses `waiting`, `medical`, `conditional`; kind `agent` | **schema 66**, `ALTER TABLE` |
+| `career_bargain.answer_due`, `.terms`; statuses `waiting`, `medical`, `conditional` | **schema 66**, `ALTER TABLE` |
 | `transfer_offer.terms` | schema 66 |
-| `career_suitor.agreed`, `.years`, `.agent_fee` | schema 66 |
-| Agents | none: derived from seed and player id |
+| `career_suitor.agreed`, `.years` | schema 66 |
 
 Old saves: open talks get `answer_due = touched` (answered on the next day they are looked at),
 old bids `terms = NULL` (fee only), and suitor rows `agreed = 0` (as today).
@@ -712,18 +614,17 @@ old bids `terms = NULL` (fee only), and suitor rows `agreed = 0` (as today).
 
 | File | What changes |
 |---|---|
-| `Engine/CareerGame.Club.cs` | `Offer` split into send/answer; terms; medical; pre-contract branch |
-| `Engine/CareerGame.Bargaining.cs` | `answer_due`; `AgentTalk`; rival without rolls; `Interest` |
+| `Engine/CareerGame.Club.cs` | `Offer` split into send/answer; terms; medical |
+| `Engine/CareerGame.Bargaining.cs` | `answer_due`; rival without rolls; `Interest` |
 | `Engine/Sim/Haggling.cs` | insulting bid ends a reluctant side's talk (§6.4); otherwise untouched |
 | `Engine/CareerGame.Market.cs` | several bids per player; tell them; leak; `CeilingFor` from factors; sell-on in `Moved`; deadline rounds' late bids |
-| `Engine/CareerGame.Suitors.cs` | pre-contracts (agreed rows) |
+| `Engine/CareerGame.PreContracts.cs` | pre-contracts, both ways (built) |
 | `Engine/CareerGame.People.cs` | your renewals through `Renewal.Answer`; role as a term; clause in the contract |
 | `Engine/Sim/Renewal.cs`, `Engine/Sim/Wishes.cs` | interest; clause and role as things he weighs |
 | `Engine/Sim/People.cs` | `Contracts.ReleaseClause` from leverage |
-| `Engine/CareerGame.ConversationTopics.cs` | `Topics.Raise`, agent client offers |
 | `Engine/CareerGame.TransferSearch.cs` | loan availability, club, value range |
 | `Engine/CareerGame.cs` | `AnswersComing(d)`; `DeadlineRound` ×3 on the last day |
-| new `Engine/Sim/DealTerms.cs`, `Engine/Sim/Medical.cs`, `Engine/Sim/Agents.cs`, `Engine/CareerGame.DealClauses.cs` | counting, medical read, agent traits, clause rows and triggers |
+| new `Engine/Sim/DealTerms.cs`, `Engine/Sim/Medical.cs`, `Engine/CareerGame.DealClauses.cs` | counting, medical read, clause rows and triggers |
 | `Engine/CareerGame.Finances.cs` | instalments owed come off next season's budget (club-money plan's hook) |
 | `Api` career endpoints, `UI/core/career-api.ts` | `Offer` takes `DealTerms`/`ContractTerms` and returns `sent` |
 
@@ -744,8 +645,8 @@ the rival and clause changes, which touch the world.
    (§1.1–1.3). One schema bump with step 1's columns.
 4. **Contract terms**: role and release clause (§1.4–1.5), and your renewals through
    `Renewal.Answer` with **interest** (§5).
-5. **Agents** (§3): fee, renewal pressure, raise topic, client offers.
-6. **Pre-contracts** (§4). It needs 4 and 5 (the clause compromise, the agent fee).
+5. ~~Agents~~ (§3): cut.
+6. **Pre-contracts** (§4), built. It needs 4 (the clause compromise).
 7. **Selling**: several bids, telling them, leaking (§7), and the sell-on when selling.
 8. **Medicals** (§2). Better once the player-past plan has injury history.
 9. **Deadline day**: rounds, late bids, collapses, the popup (§6.2–6.3). It needs 1, 2 and 7 to have
@@ -760,8 +661,7 @@ theirs:
 
 1. **Offer: the fee step with add-ons, instalments and sell-on** (the offer dialog, one more line
    each, steppers).
-2. **Offer: the contract step with role, release clause, bonuses and the agent's fee** (two stances
-   in one dialog).
+2. **Offer: the contract step with role, release clause and bonuses**.
 3. **The negotiation dialog while waiting** (a sent offer, the day it is due, the rival line) and
    Transfers → Bids with your waiting offers as a lane.
 4. **The medical** (popup).

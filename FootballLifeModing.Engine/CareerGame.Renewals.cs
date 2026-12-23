@@ -48,7 +48,7 @@ public sealed partial class CareerGame
               -- is not asked about it again
               AND (r.player_id IS NULL OR r.talked_on < @opened)
               AND NOT coalesce(r.club_id = k.club_id AND r.contract_ends = k.ends AND r.answer = @refused, 0)
-              AND k.player_id NOT IN (SELECT player_id FROM loan)
+              AND k.player_id NOT IN (SELECT player_id FROM loan) AND k.player_id NOT IN (SELECT player_id FROM transfer_agreed)
             """, new { yours, today = Iso(d), far = Iso(d.AddMonths(StarterRenewalMonths)), refused = RenewalAnswers.Refused, opened = Iso(opened) });
         if (due.Count == 0) return;
 

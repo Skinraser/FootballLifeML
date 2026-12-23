@@ -140,7 +140,7 @@ public sealed partial class CareerGame
         if (MyClub(c) is not { } mine) return;
         var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
         var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
-        var agreed = _conn.Rows<long>("SELECT player_id FROM transfer_agreed").ToHashSet();
+        var agreed = _conn.Rows<long>("SELECT player_id FROM transfer_agreed WHERE kind <> 'free'").ToHashSet();
         var listed = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_listed")
             .Where(x => !pending.Contains(x.Player) && !lent.Contains(x.Player) && !agreed.Contains(x.Player))
             .ToDictionary(x => x.Player, x => x.Asking);
@@ -198,7 +198,7 @@ public sealed partial class CareerGame
         {
             if (turned.Contains((p.Id, club))) continue;
             var squad = Squad(club, d).Select(x => (x.Position, x.Level)).ToList();
-            if (ListedPlace(squad, Formations.ByName(ShapeOf(club)), p.Position, p.Level)) return club;
+            if (ListedPlace(squad, Formations.ByName(ShapeOf(club)), p.Position, p.Level) && WouldRather(p.Id, p.Level, p.Age, club, d)) return club;
         }
         return null;
     }

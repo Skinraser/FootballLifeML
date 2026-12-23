@@ -151,11 +151,12 @@ public sealed partial class CareerGame
     /// The clubs bigger than yours that could take one of yours as it is: his level is one they play,
     /// they have a place for him and the money for his fee. The biggest first.
     /// </summary>
-    internal List<(long Club, bool Starts)> Interest(long playerId, DateOnly d, int most = 1)
+    /// <param name="free">He comes at the end of his contract, and nobody has to pay for him.</param>
+    internal List<(long Club, bool Starts)> Interest(long playerId, DateOnly d, int most = 1, bool free = false)
     {
         if (MyClub(Require()) is not { } mine) return [];
         var level = LevelOf(playerId);
-        var fee = FeeValue(Economy.Value(level, AgeOf(playerId, d)), ContractOf(playerId)?.Ends, d);
+        var fee = free ? 0 : FeeValue(Economy.Value(level, AgeOf(playerId, d)), ContractOf(playerId)?.Ends, d);
         var position = PositionOf(playerId);
         var able = _conn.Rows<long>("""
             SELECT s.club_id FROM career_strength s JOIN career_club k ON k.club_id = s.club_id JOIN club cl ON cl.id = s.club_id

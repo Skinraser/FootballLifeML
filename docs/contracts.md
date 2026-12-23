@@ -230,6 +230,10 @@ contract there (part 2, or your own talks), so his club can sell him or lose him
 ends he joins the club that wanted him on the wage it offered, as a free agent, if it can still pay
 it. Your players and your bids follow the same rule both ways.
 
+**Terms agreed before his deal ends** (`CareerGame.PreContracts`). In the last six months you can agree
+terms with another club's man, and a bigger club can with one of yours: [negotiation.md](negotiation.md),
+"Terms for the summer". When the deal ends that comes first, before a club that wanted him.
+
 **Past his prime** (`Contracts.PastPrime`, `Renewal.Keeps`). From 31 a man's pay comes down a range
 at a time — 95–100% of what he earns at 31 and 32, 85–90% at 33 and 34, 75–80% at 35 and 36, less
 after — he asks the top of the range and his club opens where its need of him puts it. A star (83 or

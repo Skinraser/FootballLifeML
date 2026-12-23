@@ -38,7 +38,7 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   if (m.kind === 'sponsor' || m.kind === 'finance') return { label: 'Club finances', path: '/club/finances' };
   if (d?.card === 'intake' || (d?.card === 'move' && (d.stage === 'promoted' || d.stage === 'youthReleased'))) return { label: 'Academy', path: '/academy' };
   // one of yours: his page is on the squad, not the market
-  if ((d?.card === 'clause' || d?.card === 'circling') && m.linkId) return { label: 'His page', path: '/squad', query: { player: m.linkId } };
+  if ((d?.card === 'clause' || d?.card === 'circling' || d?.card === 'leaving') && m.linkId) return { label: 'His page', path: '/squad', query: { player: m.linkId } };
   if (m.linkKind === 'player' && m.linkId) return { label: 'View player', path: '/transfers', query: { player: m.linkId } };
   switch (d?.card) {
     case 'draw': return { label: 'Fixtures', path: '/fixtures' };
@@ -49,7 +49,7 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
     case 'staff': return { label: 'Staff', path: '/staff' };
     case 'scout': return { label: 'Scouting', path: '/scouting' };
     case 'reputation': return { label: 'Manager', path: '/manager' };
-    case 'medical': case 'suitor': case 'circling': return { label: 'Squad', path: '/squad' };
+    case 'medical': case 'suitor': case 'circling': case 'leaving': return { label: 'Squad', path: '/squad' };
     case 'people': return d.tone === 'dev' ? { label: 'Development', path: '/development' } : { label: 'Squad', path: '/squad' };
   }
   if (m.kind === 'match') return { label: 'Fixtures', path: '/fixtures' };

@@ -202,6 +202,24 @@ his wages, pays it (`PayClauses`). You are told and cannot say no. He answers th
 until the next window. The world's clubs pay each other's clauses too, when the clause is no more than the
 price they would be asked.
 
+## Terms for the summer
+
+In the last six months of a man's contract you can agree terms with him without asking his club
+(`CareerGame.PreContracts`). There is no fee and no step about one: only his contract, haggled as
+always, and he answers the next day. It works on any day, window or not, because nothing moves until
+his contract ends; then he joins you with a new one. The rule is the same for every country. Buying
+him from his club now stays possible beside it, until he says yes. A yes is final.
+
+It is done to you too. On a Monday a man of yours in his last six months agrees with a bigger club when
+it has a place for him, can pay what he would ask there, and he wants to go. He was never a surprise:
+bigger clubs were named to you at least two weeks before, or he told you he would not sign again. Not
+while he has an offer of yours to answer. You get an alert, he won't sign with you any more, and the
+squad list says he is leaving. Until his contract ends you can still sell him in a window, for what a
+man with months left is worth, to the club he is going to or to one he likes better.
+
+What is agreed is a row of `transfer_agreed` with the kind `free`; `JoinAgreed` carries it out on the
+day contracts run out, before the men who go to a club that wanted them (`JoinSuitors`).
+
 ## An insulting offer
 
 A fee under **half** of what his club would actually take ends the talks the first time, when the club

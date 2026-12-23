@@ -162,6 +162,7 @@ public sealed partial class CareerGame
         var p = Player(playerId);
         if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
         if (Retiring(playerId)) throw new InvalidOperationException($"{p.Name} has said this season is his last");
+        NotAgreedYet(playerId, p.Name);
         var terms = p.Terms!;
         if (years < 1 || years > terms.MaxYears)
             throw new ArgumentException(
@@ -229,7 +230,7 @@ public sealed partial class CareerGame
         var end = ClubSeasonEnd(mine, SeasonCalendar.End(OnCalendarYear(mine) ? d.Year : c.SeasonYear));
         var ending = _conn.Rows<(long Id, string Name, string Ends)>("""
             SELECT p.id, p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
-            WHERE k.club_id = @club AND p.club_id = @club AND k.ends <= @end ORDER BY p.level DESC
+            WHERE k.club_id = @club AND p.club_id = @club AND k.ends <= @end AND p.id NOT IN (SELECT player_id FROM transfer_agreed) ORDER BY p.level DESC
             """, new { club = mine, end = Iso(end) });
         var when = end.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture);
         if (ending.Count > 0)
@@ -258,7 +259,7 @@ public sealed partial class CareerGame
         return _conn.Rows<(long Id, string Name, string Ends)>(
             """
             SELECT p.id, p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
-            WHERE k.club_id = @club AND p.club_id = @club AND k.ends IN @ends
+            WHERE k.club_id = @club AND p.club_id = @club AND k.ends IN @ends AND p.id NOT IN (SELECT player_id FROM transfer_agreed)
             ORDER BY p.level DESC, p.name
             """, new { club = MyClub(c) ?? 0, ends = beats.Keys.ToList() })
             .Select(x => (x.Id, x.Name, x.Ends, beats[x.Ends]))
@@ -298,7 +299,7 @@ public sealed partial class CareerGame
     /// intake, next season's money. The calendar-year countries' clubs have theirs on 31 December
     /// (<see cref="ClubsSeasonEnd"/>).
     /// </summary>
-    void Summer(DateOnly d)
+    internal void Summer(DateOnly d)
     {
         GrowthStep(d);
         WorldGrowthStep(d);
@@ -552,6 +553,8 @@ public sealed partial class CareerGame
             tx.Commit();
         }
         foreach (var gone in favourites) FansAfterDeparture(gone, 0, free: true, d);
+        // the men who had agreed where they go next join it (CareerGame.PreContracts)
+        JoinAgreed(ending.Select(e => (e.Player, e.Club)), d);
         // and a man whose club turned down the move he wanted goes to the club that wanted him
         JoinSuitors(ending.Select(e => (e.Player, e.Club)), d);
         if (left.Count > 0)

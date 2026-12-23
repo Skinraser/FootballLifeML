@@ -26,6 +26,8 @@ public sealed partial class CareerGame
     internal bool Turned(long player, long club, long suitor, long wage, DateOnly d)
     {
         var c = Require();
+        // he knows where he is going already
+        if (AgreedOf(player) != null) return false;
         if (ContractOf(player) is not { } deal || deal.ClubId != club) return false;
         if (string.CompareOrdinal(deal.Ends, Iso(d.AddMonths(SuitorMonths))) > 0) return false;
         var p = _conn.Rows<(long Level, string Birth)>("SELECT level, birth_date FROM player WHERE id = @player", new { player }).FirstOrDefault();

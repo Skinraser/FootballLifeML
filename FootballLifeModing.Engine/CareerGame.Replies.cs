@@ -15,7 +15,7 @@ namespace FootballLifeModing.Engine;
 // budget while an offer waits: an offer you can no longer pay for falls through on the day.
 
 /// <summary>An offer of yours the other side has, or has answered and is waiting on you for.</summary>
-/// <param name="Kind">"offer", "renew" or "loan".</param>
+/// <param name="Kind">"offer", "renew", "loan", or "free" for terms that begin when his contract ends.</param>
 /// <param name="Stage">Who it is with: "club" or "man".</param>
 /// <param name="Due">The day they answer by.</param>
 /// <param name="Status">"waiting", "answered" when it is your move, or "broken" while they will not talk about him.</param>
@@ -38,7 +38,7 @@ public sealed partial class CareerGame
 
     internal static class SentKinds
     {
-        public const string Offer = "offer", Renew = "renew", Loan = "loan";
+        public const string Offer = "offer", Renew = "renew", Loan = "loan", Free = "free";
     }
 
     /// <summary>A side at least this keen answers the next day.</summary>
@@ -207,6 +207,11 @@ public sealed partial class CareerGame
                 case SentKinds.Renew:
                     var said = Talk(s.PlayerId, s.Wage, (int)s.Years, ExtrasKept(TermsOf.SentContract, s.Id));
                     (answer, text, wageAsked, clause) = (said.Answer, said.Message, said.Terms?.Wage, said.Clause);
+                    break;
+                case SentKinds.Free:
+                    var agreed = ForSummer(s.PlayerId, s.Wage, (int)s.Years, OfferStep.Now, ExtrasKept(TermsOf.SentContract, s.Id));
+                    (answer, text) = (agreed.Answer, agreed.Message);
+                    wageAsked = answer == "terms" ? agreed.Terms?.Wage : null;
                     break;
                 default:
                     var step = s.Stage == "man" ? OfferStep.Man : LastDayOf(d) ? OfferStep.Now : OfferStep.Club;

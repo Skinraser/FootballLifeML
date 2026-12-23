@@ -278,6 +278,8 @@ public sealed partial class CareerGame
             FROM career_world_listed l JOIN player p ON p.id = l.player_id LEFT JOIN contract k ON k.player_id = l.player_id
             WHERE l.waiting = 0 AND p.club_id = l.club_id AND l.player_id NOT IN (SELECT player_id FROM loan)
               AND l.player_id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
+              -- nor a man who has agreed where he goes next (CareerGame.Agreed, CareerGame.PreContracts)
+              AND l.player_id NOT IN (SELECT player_id FROM transfer_agreed)
             """).Where(x => !settling.Contains(x.Player)).ToList();
         if (listed.Count == 0) return;
         // a listed man is bought on a day his own country trades (CareerGame.WindowPlan)

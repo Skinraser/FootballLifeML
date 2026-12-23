@@ -10,7 +10,7 @@ export async function openSentOffer(dialog: MatDialog, api: CareerApi, state: Ca
   const [card, sent, home] = await Promise.all([api.player(playerId), api.sentFor(playerId), api.home().catch(() => null)]);
   if (sent?.kind === 'renew') { await renewContract(dialog, card, state.info()?.club ?? null); return; }
   const ref = openCareerDialog<OfferDialog, OfferData, boolean>(dialog, OfferDialog,
-    { card, kind: sent?.kind === 'loan' ? 'loan' : 'sign', budget: home?.finances?.transferBudget ?? null, sent },
+    { card, kind: sent?.kind === 'loan' || sent?.kind === 'free' ? sent.kind : 'sign', budget: home?.finances?.transferBudget ?? null, sent },
     { width: 'min(980px, 94vw)', maxHeight: '92vh', autoFocus: false });
   await firstValue(ref.afterClosed());
 }

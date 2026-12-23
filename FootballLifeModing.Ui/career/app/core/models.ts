@@ -396,6 +396,7 @@ export type MessageCard =
   | { card: 'medical'; players: { player: CardPlayer | null; what: string | null; days: number; until: string | null; banned: number; fit?: boolean }[] }
   | { card: 'finance'; month: string; balance: number; taken: number; spent: number; wages: number; wageBudget: number; transferBudget: number }
   | { card: 'circling'; player: CardPlayer | null; clubs: { club: CardClub; starts: boolean; league: string | null }[]; says: string; ends: string; now: number; months: number }
+  | { card: 'leaving'; player: CardPlayer | null; club: CardClub; league: string | null; wage: number; years: number; ends: string; joins: string; why: string; now: number; open: boolean }
   | { card: 'clause'; buyer: CardClub; seller: CardClub; player: CardPlayer | null; fee: number; value: number; due: string; says: string }
   | { card: 'suitor'; player: CardPlayer | null; suitor: CardClub; wage: number; ends: string; value: number }
   | { card: 'intake'; boys: { id: number; name: string; pos: string; age: number; level: number; low: number; high: number }[] }
@@ -551,6 +552,8 @@ export interface SquadRow {
   unavailable: string | null;
   /** "On loan from Example FC", or "On loan at Example FC until …" for one of yours who is out. */
   loan: string | null;
+  /** "Joins Example FC on 1 July": he has agreed to leave. */
+  leaving?: string | null;
   /** A national squad's: the club he plays for, and its id. */
   club?: string | null;
   clubId?: number | null;
@@ -676,6 +679,8 @@ export interface PlayerCard {
   valueRead: number;
   /** The move he has agreed and is waiting for the window to make. */
   agreed: AgreedDeal | null;
+  /** Another club's man in the last six months of his contract: terms can be agreed with him now, for when it ends. */
+  summer?: { ends: string; joins: string; ownClub: string } | null;
 }
 
 export interface SlotView {
@@ -1156,7 +1161,7 @@ export interface OfferResult {
 
 /** An offer of yours the other side has, or has answered and is waiting on you for (docs/transfer-deals-plan.md, 0b). */
 export interface SentOffer {
-  id: number; kind: 'offer' | 'renew' | 'loan';
+  id: number; kind: 'offer' | 'renew' | 'loan' | 'free';
   playerId: number; player: string; position: string; age: number; level: string;
   clubId: number | null; club: string | null;
   fee: number; wage: number; years: number; wageShare: number | null; optionFee: number | null;
@@ -1201,7 +1206,8 @@ export interface LoanView {
 export interface AgreedDeal {
   playerId: number; player: string; position: string; age: number; level: number;
   fromClubId: number; fromClub: string; toClubId: number; toClub: string;
-  kind: 'transfer' | 'loan'; fee: number; wage: number; years: number; wageShare: number | null;
+  /** 'free': agreed in the last six months of his contract; he moves when it ends. */
+  kind: 'transfer' | 'loan' | 'free'; fee: number; wage: number; years: number; wageShare: number | null;
   optionFee: number | null; obligation: boolean; agreedOn: string; movesOn: string;
   /** He is coming to you; false when he is one of yours going. */
   in: boolean;

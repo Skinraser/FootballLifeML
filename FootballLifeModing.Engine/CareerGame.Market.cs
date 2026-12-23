@@ -83,6 +83,8 @@ public sealed partial class CareerGame
         if (to == c.ClubId) _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId }, tx);
         if (from == c.ClubId) _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
         _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);
+        // he had agreed to go somewhere when his contract ended, and has gone now instead (CareerGame.PreContracts)
+        _conn.Execute("DELETE FROM transfer_agreed WHERE player_id = @playerId AND kind = @free", new { playerId, free = AgreedKinds.Free }, tx);
         tx.Commit();
         if (shares.Count > 0) PayShares(shares, fee, d);
     }
@@ -197,7 +199,7 @@ public sealed partial class CareerGame
         var rng = Seeded.Rng(c.Seed, 10, d.DayNumber);
         if (MyClub(c) is not { } mine || !squads.TryGetValue(mine, out var yours)) return;
         var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
-        var lent = _conn.Rows<long>("SELECT player_id FROM loan UNION SELECT player_id FROM career_clause_paid WHERE status = 'open'").ToHashSet();
+        var lent = _conn.Rows<long>("SELECT player_id FROM loan UNION SELECT player_id FROM career_clause_paid WHERE status = 'open' UNION SELECT player_id FROM transfer_agreed WHERE kind <> 'free'").ToHashSet();
         var wanted = yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id)).ToList();
         if (wanted.Count == 0) return;
 
@@ -236,6 +238,7 @@ public sealed partial class CareerGame
         {
             if (turned.Contains((x.Player.Id, x.Club))) continue;
             if (!HasReason(x.Club, x.Player.Position, x.Player.Level, d)) continue;
+            if (!WouldRather(x.Player.Id, x.Player.Level, x.Player.Age, x.Club, d)) continue;
             pick = x;
             break;
         }
@@ -432,7 +435,7 @@ public sealed partial class CareerGame
               AND p.youth = 0
               AND (p.club_id IS NULL OR p.club_id <> @buyer)
               AND p.id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
-              AND p.id NOT IN (SELECT player_id FROM loan)
+              AND p.id NOT IN (SELECT player_id FROM loan) AND p.id NOT IN (SELECT player_id FROM transfer_agreed)
               AND (p.club_id IS NULL OR co.nation_id IS @home OR p.level >= @famous OR co.nation_id IN @countries)
             ORDER BY p.level DESC, p.id LIMIT 200
             """, new { positions, lo, hi, buyer, home, famous = KnownAbroad, countries });

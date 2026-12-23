@@ -278,6 +278,9 @@ export class CareerApi {
   setShortlisted = (id: number, on: boolean) => (on ? this.put<boolean>(`/shortlist/${id}`) : this.delete<boolean>(`/shortlist/${id}`));
   offer = (playerId: number, fee: number, wage: number, years: number, deal?: DealTerms, contract?: ContractExtras) =>
     this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years, deal, contract });
+  /** Terms with a man in the last six months of his contract: he joins for nothing when it ends. */
+  summerTerms = (playerId: number, wage: number, years: number, contract?: ContractExtras) =>
+    this.post<OfferResult>('/transfers/offer', { playerId, fee: 0, wage, years, contract, summer: true });
   /** What he asks a week with this role and this release clause in his contract. */
   countContract = (playerId: number, x: ContractExtras) => this.post<ContractAsk>(`/players/${playerId}/ask`, x);
   /** Your offers for other clubs' players still out, or answered and waiting on you. */

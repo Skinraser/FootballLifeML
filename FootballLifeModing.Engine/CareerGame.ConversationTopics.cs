@@ -240,7 +240,9 @@ public sealed partial class CareerGame
             .Select(p => (p, Contract: ContractOf(p.Id)))
             .Where(x => x.Contract is { } k && k.Status is SquadStatus.Key or SquadStatus.Regular
                         && DateOnly.TryParse(k.Ends, out var ends) && ends.DayNumber - d.DayNumber is > 0 and <= 270
-                        && !promised.Contains(x.p.Id) && !asking.Contains(x.p.Id))
+                        && !promised.Contains(x.p.Id) && !asking.Contains(x.p.Id)
+                        // he knows where he is going when it ends (CareerGame.PreContracts)
+                        && AgreedOf(x.p.Id) == null)
             .OrderBy(x => x.Contract!.Ends)
             .FirstOrDefault(x => !AskedLately(Topics.Contract, x.p.Id, d, 120));
         if (running.p != null)

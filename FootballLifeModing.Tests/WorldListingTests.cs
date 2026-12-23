@@ -234,6 +234,23 @@ public class WorldListingTests
         Assert.DoesNotContain(moves, m => m.To == abroad);
     }
 
+    [Fact]
+    public void A_listed_man_who_has_agreed_where_he_goes_next_is_not_sold_from_under_it()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var (men, _) = ListedAtMidLevel(db, clubs);
+        var agreed = men.Where((_, i) => i % 2 == 0).ToList();
+        db.Connection.Execute("""
+            INSERT INTO transfer_agreed (player_id, from_club_id, to_club_id, kind, agreed_on, moves_on) VALUES (@man, @from, @to, 'free', '2027-01-02', '2027-07-01')
+            """, agreed.Select(man => new { man, from = clubs[7], to = clubs[2] }));
+        foreach (var day in new[] { 4, 11, 18, 25 }) Week(game, new DateOnly(2027, 1, day));
+        var moved = db.Connection.Query<long>("SELECT player_id FROM transfer WHERE player_id IN @men", new { men }).ToList();
+        Assert.NotEmpty(moved);
+        Assert.Empty(moved.Intersect(agreed));
+    }
+
     /// <summary>The club abroad is made of its own country's men, and goes about the market the way the biggest clubs do.</summary>
     static void ShapedAbroad(WorldDb db, long abroad, long? scoutsIn)
     {

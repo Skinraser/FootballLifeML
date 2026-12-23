@@ -167,6 +167,7 @@ const RADAR: [string, string[]][] = [
                       @if (p.slot) { <span class="xi" title="In your starting XI">XI</span> }
                       @if (p.unavailable) { <span class="flag out" [title]="reason(p.unavailable)">{{ reasonTag(p.unavailable) }}</span> }
                       @if (p.loan) { <span class="flag loan" [title]="p.loan">LOAN</span> }
+                      @if (p.leaving) { <span class="flag loan" [title]="p.leaving">LEAVING</span> }
                       @if (p.overAge) { <span class="flag over" title="Over 23: one of the three over-age men the B team may field">23+</span> }
                       @if (p.picked) { <span class="flag first" title="Named for the first team's next match">1ST</span> }
                     </td>
@@ -284,6 +285,7 @@ const RADAR: [string, string[]][] = [
 
             <div class="man-foot">
               @if (listedAt(); as asking) { <div class="listed">Up for sale at <b>{{ money(asking) }}</b></div> }
+              @if (row()?.leaving; as leaving) { <div class="listed">{{ leaving }}.</div> }
               @if (row()?.loan?.startsWith('On loan from')) { <div class="listed">{{ row()!.loan }}: he isn't yours to sell or release.</div> }
               @if (acts().length) {
                 <div class="acts" role="group" aria-label="What you can do with him">
@@ -541,7 +543,7 @@ export class SquadPage extends CareerPage {
     const out: { text: string; sub: string; colour: string; halo: string }[] = [];
     const hurt = list.filter(r => r.unavailable);
     if (hurt.length) out.push({ text: `${hurt.length} unavailable`, sub: hurt.map(p => this.shortName(p.name)).slice(0, 3).join(', '), colour: '#FF5C6C', halo: 'rgba(255,92,108,.18)' });
-    const ending = list.filter(r => this.endingSoon(r));
+    const ending = list.filter(r => this.endingSoon(r) && !r.leaving);
     if (ending.length) out.push({ text: `${ending.length} contract${ending.length === 1 ? '' : 's'} ending`, sub: 'they leave on a free unless they sign', colour: '#F5B83D', halo: 'rgba(245,184,61,.18)' });
     const tired = list.filter(r => r.fitness < 70);
     if (tired.length) out.push({ text: `${tired.length} under 70% fit`, sub: 'rest them or risk a knock', colour: '#FFA27A', halo: 'rgba(255,162,122,.18)' });

@@ -38,7 +38,7 @@ import { TeamLink } from './team-link';
       </div>
       @if (p.unavailable) { <p class="note out">{{ reason(p.unavailable) }}</p> }
       @if (p.agreed; as a) {
-        <p class="note agreed">Agreed {{ day(a.agreedOn) }}: joins {{ a.toClub }} on {{ day(a.movesOn) }}{{ a.kind === 'loan' ? ', on loan' : a.fee ? ' for ' + money(a.fee) : '' }}. Nothing more can be agreed for him.</p>
+        <p class="note agreed">Agreed {{ day(a.agreedOn) }}: joins {{ a.toClub }} on {{ day(a.movesOn) }}{{ a.kind === 'loan' ? ', on loan' : a.kind === 'free' ? ', for free' : a.fee ? ' for ' + money(a.fee) : '' }}. {{ a.kind === 'free' && p.yours ? 'He won’t sign a new contract, but you can still sell him before then.' : 'Nothing more can be agreed for him.' }}</p>
       }
       <!-- what you know of him, which is the first thing to say about a man you have never
            watched: everything under it is read through this (docs/scouting.md) -->
@@ -93,15 +93,17 @@ import { TeamLink } from './team-link';
             @if (p.known < 92) { <button matButton (click)="scout(p.id)">Scout him</button> }
             @if (p.clubId && !p.agreed) { <button matButton (click)="talk('loan-in')">Loan him</button> }
           } @else {
-            @if (p.terms) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
+            @if (p.terms && !p.agreed) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
             @if (listedAt(); as asking) {
               <button matButton="tonal" (click)="sell()">For sale at {{ money(asking) }} · change</button>
               <button matButton (click)="unlist()">Take off the list</button>
             } @else {
               <button matButton="tonal" (click)="sell()">Put up for sale</button>
             }
-            <button matButton="tonal" (click)="talk('loan-out')">Loan out</button>
-            <button matButton class="danger-button" (click)="release()">Release</button>
+            @if (!p.agreed) {
+              <button matButton="tonal" (click)="talk('loan-out')">Loan out</button>
+              <button matButton class="danger-button" (click)="release()">Release</button>
+            }
           }
         </div>
         <p class="muted small">{{ hint(p) }}</p>

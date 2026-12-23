@@ -168,7 +168,9 @@ public sealed record SquadRow(long Id, string Name, string Position, string Line
                               /// <summary>A reserve side of yours: over the age limit, so one of the three it may field.</summary>
                               bool OverAge = false,
                               /// <summary>A reserve side of yours: named for your first team's next match.</summary>
-                              bool Picked = false);
+                              bool Picked = false,
+                              /// <summary>"Joins Example FC on 1 July": he has agreed to leave.</summary>
+                              string? Leaving = null);
 
 public sealed record ContractView(long Wage, string Starts, string Ends, long? ReleaseClause, string Status);
 
@@ -206,7 +208,9 @@ public sealed record PlayerCard(long Id, string Name, string Position, int Age, 
                                 /// <summary>What he is worth as you see him, which is what a screen shows; <see cref="Value"/> is the truth.</summary>
                                 long ValueRead = 0,
                                 /// <summary>The move he has agreed and is waiting for the window to make, if any.</summary>
-                                AgreedDealView? Agreed = null);
+                                AgreedDealView? Agreed = null,
+                                /// <summary>Another club's man in the last six months of his contract: terms can be agreed with him now.</summary>
+                                SummerView? Summer = null);
 
 /// <param name="Levels">What each man of the squad would be worth in this place, by id: who plays here, best first.</param>
 public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere,

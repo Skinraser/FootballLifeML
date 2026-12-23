@@ -68,7 +68,9 @@ public sealed partial class CareerGame
                              /// <summary>How wide a range the club's staff can put a potential in.</summary>
                              int Spread,
                              /// <summary>What the club pays a man it never wrote a contract for, by his level and age (Uncontracted).</summary>
-                             Func<int, int, long> Unwritten);
+                             Func<int, int, long> Unwritten,
+                             /// <summary>The men who have agreed to leave, and where and when they go (CareerGame.Agreed).</summary>
+                             Dictionary<long, string> Leaving);
 
     internal sealed record StateRow(long PlayerId, double Fitness, double Form, string? Injury, string? InjuredUntil, long Banned)
     {
@@ -111,7 +113,11 @@ public sealed partial class CareerGame
         // your reserve sides are yours to know as your first team is (CareerGame.Family)
         return new RowContext(SeasonStats(ClubSeason(clubId), players), ContractsAt(clubId), growth, state, c.GameDate,
             MyClub(c) is { } mine && FamilyRoot(clubId) == mine, loans,
-            TrainingRules.PotentialSpread(StaffAt(FamilyRoot(clubId))), Unwritten);
+            TrainingRules.PotentialSpread(StaffAt(FamilyRoot(clubId))), Unwritten,
+            _conn.Rows<(long Player, string Club, string On)>("""
+                SELECT a.player_id, t.name, a.moves_on FROM transfer_agreed a JOIN club t ON t.id = a.to_club_id
+                WHERE a.from_club_id = @clubId AND a.kind <> 'loan'
+                """, new { clubId }).ToDictionary(a => a.Player, a => $"Joins {a.Club} on {JoinsOn(OnDay(a.On))}"));
     }
 
     static SquadRow SquadRowOf(SquadPlayer p, RowContext x, string? slot)
@@ -125,7 +131,7 @@ public sealed partial class CareerGame
             k?.Wage ?? x.Unwritten(p.Level, p.Age), s.Goals, s.Assists, slot, k?.Ends, k?.Status,
             x.Yours && hasGrowth ? Growth.Range(Growth.Reachable((int)g.Potential, p.Level, p.Age), p.Level, x.Spread) : null, hasGrowth ? p.Level - (int)g.Start : 0,
             s.Apps, s.Minutes, s.Rating, s.Yellow, s.Red, (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(x.Today),
-            x.Loans.GetValueOrDefault(p.Id));
+            x.Loans.GetValueOrDefault(p.Id), Leaving: x.Leaving.GetValueOrDefault(p.Id));
     }
 
     /// <summary>Keeper first, forwards last, as a squad list reads.</summary>
@@ -307,7 +313,8 @@ public sealed partial class CareerGame
                 : null,
             growth.Potential > 0 ? level - (int)growth.Start : 0, growth.Retired != 0, stats.Apps, stats.Minutes, stats.Rating,
             (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate),
-            ReadLevel(level, id, known), reckon, known, WordOf(id, known), valueRead, AgreedViewOf(id, c.Date, mine));
+            ReadLevel(level, id, known), reckon, known, WordOf(id, known), valueRead, AgreedViewOf(id, c.Date, mine),
+            yours || clubId is not { } holder || mine == null || growth.Retired != 0 ? null : SummerOf(id, holder, k?.Ends, c.Date));
     }
 
     /// <summary>

@@ -220,7 +220,9 @@ static class CareerEndpoints
         g.MapGet("/shortlist", (World w) => Get(w, c => c.Shortlist()));
         g.MapPut("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, true); return true; }));
         g.MapDelete("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, false); return true; }));
-        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.SendOffer(r.PlayerId, r.Fee, r.Wage, r.Years, r.Deal, r.Contract)));
+        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => r.Summer
+            ? c.SendForSummer(r.PlayerId, r.Wage ?? 0, r.Years ?? 1, r.Contract)
+            : c.SendOffer(r.PlayerId, r.Fee, r.Wage, r.Years, r.Deal, r.Contract)));
         // what he asks with this role and this release clause, as you change them (CareerGame.ContractExtras)
         g.MapPost("/players/{id:long}/ask", (World w, long id, ContractExtras r) => Get(w, c => c.CountContract(id, r)));
         // what his club would count the terms of an offer at, as you change them (CareerGame.DealClauses)
@@ -457,7 +459,7 @@ public sealed record SidePlayRequest(bool You);
 public sealed record SideMoveRequest(long To);
 public sealed record ResultRequest(int Home, int Away);
 public sealed record SubRequest(long Off, long On);
-public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years, DealTerms? Deal = null, ContractExtras? Contract = null);
+public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years, DealTerms? Deal = null, ContractExtras? Contract = null, bool Summer = false);
 
 /// <summary>What you want for a player another club has bid for.</summary>
 public sealed record CounterRequest(long Fee, DealTerms? Deal = null);

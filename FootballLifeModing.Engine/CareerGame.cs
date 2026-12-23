@@ -798,6 +798,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 HalfwayReview(d);
                 // and a man of yours whose contract is running down, with bigger clubs able to take him
                 ClubsCircling(d);
+                // and one you were warned about, in his last six months, may agree to join them
+                AgreeElsewhere(d);
                 if (window != null)
                 {
                     // the clubs talk to the men whose deals are running down before anybody is

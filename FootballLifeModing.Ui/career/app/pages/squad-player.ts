@@ -129,7 +129,8 @@ interface Act { key: string; label: string; sub: string; danger?: boolean }
                   <div class="track"></div>
                   <div class="now" [style.left.%]="contractNow(k.starts, k.ends)"></div>
                 </div>
-                @if (ending()) { <p class="warn">His contract ends this season: he leaves on a free unless he signs again.</p> }
+                @if (row()?.leaving; as leaving) { <p class="warn">{{ leaving }}{{ p.agreed?.kind === 'free' ? ', for free. He won’t sign again, but you can still sell him before then' : '' }}.</p> }
+                @else if (ending()) { <p class="warn">His contract ends this season: he leaves on a free unless he signs again.</p> }
               } @else {
                 <p class="muted">No contract of yours.</p>
               }
