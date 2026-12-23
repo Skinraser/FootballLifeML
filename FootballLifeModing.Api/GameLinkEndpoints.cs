@@ -72,7 +72,14 @@ static class GameLinkEndpoints
 
     static MatchExporter Exporter(WorldDb db, BadgeStore badges, World w) =>
         new(db, // by id and name: an id can come to mean another club in an edited world, and that club's crest must not be put on this one
-        crestOf: (club, name) => badges.HasFor("clubs", club, name) ? badges.FileOf("clubs", club) : null,
+        crestOf: (club, name) =>
+        {
+            if (badges.HasFor("clubs", club, name)) return badges.FileOf("clubs", club);
+            // a national team is a row of the club table and plays under its country's flag
+            var nation = db.Connection.ExecuteScalar<long?>("SELECT nation_id FROM club WHERE id = @club AND kind = @kind",
+                new { club, kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation });
+            return nation is { } id && badges.Has("nations", id) ? badges.FileOf("nations", id) : null;
+        },
             // the career as the rest of the app reads it, with the structures its cups come from (a cup's name and kind)
             gameFor: d => new CareerGame(d, w.PlayingDir).FromGeneral(w.Structures.Dir).FromWorld(w.Template));
 
