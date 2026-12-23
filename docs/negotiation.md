@@ -193,6 +193,15 @@ share is paid out of whatever the club that owes it sells him for, to anyone. Ea
 line in the inbox, and **Finances → Owed on transfers** lists what is still to come. Only deals of yours
 have terms: the world's clubs still pay each other one fee.
 
+## A clause paid
+
+A clause binds both ways. On a Monday of a window, a club that would start your man, needs his line or
+would clearly gain, and would go as high as his clause (`TransferRules.Ceiling`) with the money for it and
+his wages, pays it (`PayClauses`). You are told and cannot say no. He answers the next day by the usual rules
+(`Goes`: the size of the club, the wage, what home is to him) and may stay; that club then leaves him alone
+until the next window. The world's clubs pay each other's clauses too, when the clause is no more than the
+price they would be asked.
+
 ## An insulting offer
 
 A fee under **half** of what his club would actually take ends the talks the first time, when the club
@@ -245,6 +254,18 @@ nothing to have, because it is a pure function of the career's seed and his id.
 | His deal has run down and nobody has come in | +0.20 |
 | He has no club at all | +0.30 — he wants to be playing |
 | He is 34 or over | +0.20; 32 or over +0.10; 20 or under +0.12 |
+
+**The role and the clause** (`Sim/ContractAsk.cs`, `CareerGame.ContractExtras`) change the figure he asks
+before anybody argues about it.
+
+- **Role.** Better than the place his level gives him, he asks about 6% less a step (12% at most); worse,
+  about 8% more a step (25% at most). An ambitious man minds both more. A better role is a promise: at the
+  first half-way point or season's end at least 90 days on, his last 15 matches are held against the
+  minutes that role expects, and being well short breaks your word to him (docs/dressing-room.md).
+- **Release clause.** Worth something only to an ambitious man better than your side: up to 18% less, the
+  lower the clause is against his value, and nothing at three times it. To anybody else it changes nothing.
+
+The talk itself is kept in his plain wage, so changing either does not start it again.
 
 A wage has far less air in it than a fee — a player who has named a figure has usually worked it
 out with somebody whose job it is to work it out — so the most he comes down is **18%**.

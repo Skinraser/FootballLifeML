@@ -3,11 +3,13 @@ import { NgTemplateOutlet } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
-import { day, money } from '../core/format';
-import { DealTerms, LoanRequest, Negotiation, OfferView, PlayerCard, SaleQuote, SentOffer } from '../core/models';
+import { day, money, status } from '../core/format';
+import { monthYear } from '../pages/squad-common';
+import { ContractAsk, DealTerms, LoanRequest, Negotiation, OfferView, PlayerCard, SaleQuote, SentOffer } from '../core/models';
 import { firstValue, openCareerDialog } from './dialogs';
 import { PadDialog } from './pad-dialog';
 import { PLAIN, inParts } from './deal-terms';
+import { ContractRows, extrasOf, placeOf } from './contract-rows';
 import { answerDay } from './sent-day';
 import { padFocus, stepperColumn } from './pad-list';
 import { POPUP_STYLES, SCALE_STYLES } from './squad-dialogs';
@@ -284,14 +286,13 @@ export interface RenewData {
 }
 
 /**
- * A new contract for a man of yours: his wage on the big stepper, starting at what he asks, over a
- * scale that marks what he is on now and what he asks; under it the seasons to add (▼ from the
- * wage). X offers it. His answer comes back in the popup; when he names a new figure it moves the
- * mark and the stepper. Closes with whether he signed.
+ * A new contract for a man of yours: four rows (docs/mockups, 136), the wage starting at what
+ * he asks, the seasons to add, the place you promise him and a release clause, ▲ ▼ between them. X offers it. His answer comes back in the popup; when he names a new figure the wage
+ * moves to it, and a man who will only sign with a clause names the one, filled in for you. Closes with whether he signed.
  */
 @Component({
   selector: 'fl-renew-dialog',
-  imports: [MatDialogModule, NgTemplateOutlet, Stepper],
+  imports: [ContractRows, MatDialogModule, NgTemplateOutlet],
   template: `
     <div class="pop">
       <div>
@@ -310,30 +311,28 @@ export interface RenewData {
         <ng-container [ngTemplateOutlet]="scale" />
         <div class="facts">
           <div><small>You offered</small><b class="gold">{{ money(w.wage) }}<span class="per">/wk</span></b><span class="per">he asks {{ money(wants()) }}</span></div>
-          <div><small>Seasons to add</small><b>{{ w.years }}</b></div>
+          <div><small>Seasons to add</small><b>{{ w.years }}</b><span class="per">{{ status(extras().role) }}{{ clause() !== null ? ', clause ' + money(clause()) : '' }}</span></div>
           <div><small>He answers</small><b>{{ answerDay(w.due) }}</b></div>
         </div>
       } @else if (!done()) {
-        <fl-stepper class="wage" label="His wage a week" [big]="true" [jumps]="false" [nullable]="false" [(value)]="wage"
-                    [min]="step()" [max]="top()" [step]="step()" [format]="fmt" (keydown.enter)="enter($event)" />
-
-        <ng-container [ngTemplateOutlet]="scale" />
+        <fl-contract-rows [card]="p" [maxYears]="maxYears" [onNow]="onNow" [ends]="until()" [asked]="clauseAsked()" [turn]="turn()"
+                          [(wage)]="wage" [(years)]="years" [(role)]="role" [(clause)]="clause" [(ask)]="ask" (keydown.enter)="enter($event)" />
         <p class="verdict" [class]="verdict().tone">{{ verdict().text }}</p>
-
-        <fl-stepper label="Seasons to add" [nullable]="false" [(value)]="years"
-                    [min]="1" [max]="maxYears" [step]="1" [format]="seasons" (keydown.enter)="enter($event)" />
       }
 
       <!-- what he asks and what he is on are on the scale; the talks get the one box -->
-      @if (done() || waiting() ? null : talk(); as t) {
-        <div class="facts one">
-          <div class="mood" [class.firm]="t.firm"><small>The talks{{ t.moved ? ' · he has come down from ' + money(t.opening) : '' }}</small><b>{{ t.why ?? t.mood }}</b>
-            <span class="per">{{ t.clock ? capital(t.clock) + '. ' : '' }}{{ patience(t) }}</span></div>
+      @if (!done() && !waiting()) {
+        <div class="facts">
+          <div><small>He is worth</small><b>{{ money(p.valueRead || p.value) }}</b></div>
+          @if (ask(); as a) { <div><small>Wage room after</small><b [class.bad]="a.room < (wage() ?? 0)">{{ money(a.room - (wage() ?? 0)) }}<span class="per">/wk</span></b><span class="per">of {{ money(a.roomAll) }}</span></div> }
+          @if (talk(); as t) { <div class="mood" [class.firm]="t.firm"><small>The talks{{ t.moved ? ' · he has come down from ' + money(t.opening) : '' }}</small><b>{{ t.why ?? t.mood }}</b>
+            <span class="per">{{ t.clock ? capital(t.clock) + '. ' : '' }}{{ patience(t) }}</span></div> }
+          @else { <div><small>On now</small><b>{{ money(onNow) }}<span class="per">/wk</span></b></div> }
         </div>
       }
 
       <div class="buttons">
-        <span class="muted">{{ done() || waiting() ? '' : '◀ ▶ change · ▲ ▼ wage or seasons' }}</span>
+        <span class="muted">{{ done() || waiting() ? '' : '◀ ▶ change · ▲ ▼ term' }}</span>
         @if (done()) {
           <button class="btn primary" type="button" data-close (click)="close()"><kbd>B</kbd>Close</button>
         } @else if (waiting()) {
@@ -356,7 +355,6 @@ export interface RenewData {
     </ng-template>
   `,
   styles: POPUP_STYLES + SCALE_STYLES + REPLY_STYLES + `
-    .facts.one { grid-template-columns: 1fr; }
     .track { background: var(--fill); }
     .track .ok { margin-left: auto; background: linear-gradient(90deg, var(--accent), var(--good)); }
   `,
@@ -365,22 +363,39 @@ export class RenewDialog extends PadDialog {
   protected readonly d = inject<RenewData>(MAT_DIALOG_DATA);
   protected readonly ref = inject(MatDialogRef<RenewDialog, boolean>);
   private readonly api = inject(CareerApi);
+  private readonly state = inject(CareerState);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly p = this.d.card;
   protected readonly money = money;
   protected readonly day = day;
   protected readonly patience = patience;
   protected readonly capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-  protected readonly fmt = (v: number) => money(v);
-  protected readonly seasons = (v: number) => `${v} season${v === 1 ? '' : 's'}`;
+  protected readonly status = status;
 
   protected readonly onNow = this.p.contract?.wage ?? this.p.wage;
   protected readonly maxYears = Math.max(1, this.p.terms?.maxYears ?? 5);
   /** What he asks, which his answers bring down. */
-  protected readonly wants = signal(this.p.terms?.wage ?? this.p.wage);
+  protected readonly wants = computed(() => this.ask()?.ask ?? this.wageAsked() ?? this.p.terms?.wage ?? this.p.wage);
+  private readonly wageAsked = signal<number | null>(null);
   protected readonly wage = signal<number | null>(this.p.terms?.wage ?? this.p.wage);
   // seasons are ADDED to the deal he has, so one is the sensible start
   protected readonly years = signal<number | null>(1);
+  /** The place you promise him, and the fee any club can have him for: both start as they are. */
+  protected readonly role = signal<number | null>(placeOf(this.p.terms?.status));
+  protected readonly clause = signal<number | null>(this.p.contract?.releaseClause ?? null);
+  protected readonly extras = computed(() => extrasOf(this.role(), this.clause(), this.p));
+  /** What he asks with both (CareerGame.CountContract), and how often he has spoken. */
+  protected readonly ask = signal<ContractAsk | null>(null);
+  protected readonly turn = signal(0);
+  /** The clause he said he would sign with. */
+  protected readonly clauseAsked = signal<number | null>(null);
+  /** When the contract would end with the seasons added. */
+  protected readonly until = computed(() => {
+    const k = this.p.contract, now = new Date(this.state.info()?.date ?? Date.now());
+    if (!k) return '';
+    const ends = new Date(k.ends);
+    return ends < now ? '' : 'to ' + monthYear(`${ends.getFullYear() + (this.years() ?? 1)}${k.ends.slice(4)}`);
+  });
   protected readonly talk = signal<Negotiation | null>(null);
   protected readonly reply = signal<Reply | null>(null);
   protected readonly busy = signal(false);
@@ -394,7 +409,8 @@ export class RenewDialog extends PadDialog {
   protected readonly top = computed(() => Math.max(this.wants() * 1.6, this.onNow * 1.3, this.step() * 4));
 
   protected readonly verdict = computed(() => {
-    const w = this.wage() ?? 0, ask = this.wants();
+    const w = this.wage() ?? 0, ask = this.wants(), his = this.clauseAsked();
+    if (his !== null && (this.clause() === null || this.clause()! > his)) return { tone: 'bad', text: `He will not sign without a release clause of ${money(his)} or less.` };
     if (w >= ask) return { tone: 'good', text: 'What he asks, or more: the money will not be what stops him.' };
     if (w >= ask * 0.85) return { tone: 'wait', text: 'Under what he asks: he may come down a little, or hold out.' };
     return { tone: 'bad', text: 'Well under what he asks: he will take it as a sign of what you think of him.' };
@@ -413,7 +429,8 @@ export class RenewDialog extends PadDialog {
   private pickUp(s: SentOffer | null) {
     if (s?.kind !== 'renew' || this.busy()) return;
     this.talk.set(s.talk);
-    if (s.wageAsked) this.wants.set(s.wageAsked);
+    if (s.contract) { if (s.contract.role) this.role.set(placeOf(s.contract.role)); this.clause.set(s.contract.clause); }
+    if (s.wageAsked) this.hears(s.wageAsked);
     this.years.set(s.years);
     if (s.status === 'broken') {
       this.wage.set(s.wage);
@@ -425,7 +442,21 @@ export class RenewDialog extends PadDialog {
     }
     if (s.status === 'waiting') { this.sleeps(s); return; }
     this.wage.set(Math.max(s.wage, s.wageAsked ?? 0));
+    if (s.clauseAsked) this.wantsClause(s.clauseAsked);
     this.reply.set({ who: `${this.p.name} · ${answerDay(s.due)}`, text: s.message ?? '', tone: 'him' });
+  }
+
+  /** He has named a figure: what he asks from now on is counted from it. */
+  private hears(wage: number) {
+    this.wageAsked.set(wage);
+    this.ask.set(null);
+    this.turn.update(n => n + 1);
+  }
+
+  /** He will sign, with this clause: filled in, and yours to take out again. */
+  private wantsClause(fee: number) {
+    this.clauseAsked.set(fee);
+    this.clause.set(fee);
   }
 
   private sleeps(s: SentOffer) {
@@ -454,7 +485,7 @@ export class RenewDialog extends PadDialog {
   }
 
   protected padHints() {
-    return this.waiting() ? 'Y Withdraw the offer · B Close' : this.done() ? 'B Close' : '◀ ▶ Change · ▲ ▼ Wage or seasons · X Offer · B Not now';
+    return this.waiting() ? 'Y Withdraw the offer · B Close' : this.done() ? 'B Close' : '◀ ▶ Change · ▲ ▼ Choose a term · X Offer · B Not now';
   }
 
   protected main() {
@@ -468,14 +499,14 @@ export class RenewDialog extends PadDialog {
   }
 
   private focus() {
-    padFocus(['fl-renew-dialog .wage .stepper', '[data-close]'], { root: this.host.nativeElement, take: true });
+    padFocus([this.clauseAsked() !== null ? 'fl-renew-dialog .clause .stepper' : 'fl-renew-dialog .wage .stepper', '[data-close]'], { root: this.host.nativeElement, take: true });
   }
 
   private async offer() {
     if (this.busy()) return;
     this.busy.set(true);
     try {
-      const r = await this.api.talkContract(this.p.id, Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1));
+      const r = await this.api.talkContract(this.p.id, Math.round(this.wage() ?? 0), Math.round(this.years() ?? 1), this.extras());
       if (r.answer === 'sent') {
         const s = await this.api.sentFor(this.p.id);
         if (s) this.sleeps(s);
@@ -492,8 +523,9 @@ export class RenewDialog extends PadDialog {
       // had enough (docs/negotiation.md); 'declined': he will not sign whatever the money (Sim/Renewal.cs)
       const over = r.answer === 'broken' || r.answer === 'declined';
       this.reply.set({ who: this.p.name, text: r.message, tone: over ? 'bad' : 'him' });
+      if (r.clause) this.wantsClause(r.clause);
       const ask = r.talk?.wants ?? r.terms?.wage;
-      if (ask) { this.wants.set(ask); this.wage.set(Math.max(this.wage() ?? 0, ask)); }
+      if (ask) { this.hears(ask); this.wage.set(Math.max(this.wage() ?? 0, ask)); }
       if (over) this.finish();
     } catch (e) {
       this.reply.set({ who: this.d.yourClub ?? 'Your club', text: e instanceof Error ? e.message : String(e), tone: 'bad' });
@@ -516,7 +548,7 @@ export class RenewDialog extends PadDialog {
 /** Opens the new-contract popup for a man of yours; true when he signed. */
 export async function renewContract(dialog: MatDialog, card: PlayerCard, yourClub: string | null): Promise<boolean> {
   const ref = openCareerDialog<RenewDialog, RenewData, boolean>(dialog, RenewDialog,
-    { card, yourClub }, { width: 'min(760px, 92vw)', maxHeight: '92vh', autoFocus: false });
+    { card, yourClub }, { width: 'min(900px, 92vw)', maxHeight: '92vh', autoFocus: false });
   return !!(await firstValue(ref.afterClosed()));
 }
 

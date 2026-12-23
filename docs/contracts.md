@@ -110,6 +110,16 @@ for this deal; he leaves when it ends unless you sell him). A man whose request 
 down refuses, as at any other club. The answer is kept in `career_renewal` like everybody else's.
 Before this, a player of yours signed whatever his situation if the wage was right.
 
+**A clause instead of a no** (2026-12-22). A man whom only a bigger club keeps from signing names the
+release clause he would sign with: 1.4 to 1.75 times his value, lower the more ambitious he is
+(`ContractAsk.HisClause`). At every other club he signs with it; yours asks you, and refuses without it.
+A better role you promise him counts for most of its minutes when he weighs how much he plays, less
+from a manager who has broken more promises than he kept.
+
+**Bigger clubs circling** (`ClubsCircling`). A man of yours with a year or less left, at least two levels
+above your side, ambitious and not loyal, whom up to three bigger clubs could take as they are (a place
+for him and his fee), is put in front of you once for each contract.
+
 Not yet: the world's players are judged on their role's share of minutes rather than the minutes
 they actually played, and nobody at another club has a mood that carries over between talks.
 

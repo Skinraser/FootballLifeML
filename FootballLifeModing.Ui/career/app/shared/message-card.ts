@@ -8,10 +8,11 @@ import { Crest } from '@ui/shared/crest';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money, shortDay } from '../core/format';
-import { CardClub, LoanRequest, Message, MessageCard, OfferView, SentOffer } from '../core/models';
+import { CardClub, LoanRequest, Message, MessageCard, OfferView, PlayerCard, SentOffer } from '../core/models';
 import { confirm } from './dialogs';
 import { inParts } from './deal-terms';
 import { haggleBid } from './price-talks';
+import { PlayerActions } from './player-actions';
 import { openSentOffer } from './sent-offer';
 import { CARD_STYLES } from './card-styles';
 import { MoreCards, MORE_CARDS, moreChipOf } from './more-cards';
@@ -36,6 +37,8 @@ export function chipOf(m: Message): { lead: string; strong: string; tail?: strin
       return { lead: d.players.length > 1 ? 'Longest out' : 'Out', strong: `${Math.max(...d.players.map(p => p.days))} days` };
     }
     case 'finance': return { lead: 'Balance', strong: money(d.balance) };
+    case 'circling': return { lead: 'Watched by', strong: d.clubs.length === 1 ? d.clubs[0].club.name : `${d.clubs.length} clubs`, tail: '' };
+    case 'clause': return { lead: 'Clause', strong: money(d.fee), tail: d.buyer.name };
     case 'suitor': return { lead: 'Leaves for', strong: d.suitor.name, tail: 'on a free' };
     case 'intake': return d.boys.length ? { lead: 'Best', strong: d.boys[0].name, tail: `could be ${d.boys[0].low}–${d.boys[0].high}` } : null;
     case 'draw': return { lead: d.yoursAtHome ? 'Home to' : 'Away at', strong: d.yoursAtHome ? d.away.name : d.home.name, tail: shortDay(d.date) };
@@ -242,6 +245,43 @@ const SHAPES: Record<string, [string, string]> = {
       </div>
     }
 
+    @if (circling(); as s) {
+      @if (s.player; as p) { <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p, tag: s.months + (s.months === 1 ? ' month left' : ' months left') }" /> }
+      <div class="panel-in">
+        <small class="caps">Clubs that could take him</small>
+        @for (x of s.clubs; track x.club.id) {
+          <div class="mc-row watching"><fl-crest kind="clubs" [id]="x.club.id" [name]="x.club.name" style="--crest-size: 36px" />
+            <div class="grow"><b class="h">{{ x.club.name }}</b><small>{{ x.league }}</small></div><span>{{ x.starts ? 'he would start there' : 'he would be in the rotation' }}</span></div>
+        }
+      </div>
+      <div class="panel-in"><small class="caps">What he says</small><span>{{ s.says }}</span></div>
+      <div class="mc-tiles two">
+        <div class="mc-tile good"><small>Sell him now</small><b class="h">≈ {{ money(s.now) }}</b><small>With {{ s.months }} month{{ s.months === 1 ? '' : 's' }} left on his contract</small></div>
+        <div class="mc-tile bad"><small>Do nothing</small><b class="h">€0</b><small>He can leave for free on {{ long(s.ends) }}</small></div>
+      </div>
+    }
+
+    @if (clausePaid(); as x) {
+      <div class="duel">
+        <div class="side">
+          <fl-crest kind="clubs" [id]="x.buyer.id" [name]="x.buyer.name" style="--crest-size: 46px" />
+          <div><b class="h">{{ x.buyer.name }}</b><small>Buying · {{ where(x.buyer) }}</small></div>
+        </div>
+        <svg class="arrow" width="56" height="16" viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M54 8H2M8 2 2 8l6 6"></path></svg>
+        <div class="side right">
+          <div><b class="h">{{ x.seller.name }}</b><small>You</small></div>
+          <fl-crest kind="clubs" [id]="x.seller.id" [name]="x.seller.name" style="--crest-size: 46px" />
+        </div>
+      </div>
+      @if (x.player; as p) { <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p }" /> }
+      <div class="mc-tiles three">
+        <div class="mc-tile blue"><small>They pay the clause</small><b class="h">{{ money(x.fee) }}</b><small>all of it now</small></div>
+        <div class="mc-tile"><small>His value</small><b class="h">{{ money(x.value) }}</b></div>
+        <div class="mc-tile"><small>He answers</small><b class="h">{{ short(x.due) }}</b><small>{{ x.due === m.date ? 'today' : 'tomorrow' }}</small></div>
+      </div>
+      <div class="panel-in"><small class="caps">It is up to him</small><span>{{ x.says }}</span></div>
+    }
+
     @if (suitor(); as s) {
       @if (s.player; as p) { <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p, tag: 'Won’t renew' }" /> }
       <div class="panel-in">
@@ -367,6 +407,10 @@ const SHAPES: Record<string, [string, string]> = {
 
     @if (actions(); as a) {
       <div class="mc-actions">
+        @if (a === 'circling') {
+          <button matButton="outlined" (click)="settle('sell')">Put him up for sale</button>
+          <button matButton="filled" (click)="settle('renew')">Offer a new contract</button>
+        }
         @if (a === 'bid') {
           <button matButton="outlined" class="danger" (click)="rejectBid()">Reject</button>
           <button matButton="outlined" (click)="askMore()">Ask for more</button>
@@ -407,6 +451,8 @@ export class MessageCardView {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
 
+  private readonly acts = inject(PlayerActions);
+
   readonly message = input.required<Message>();
   /** Every message, for the cards that draw a history: the balance month by month, confidence match by match. */
   readonly messages = input<Message[]>([]);
@@ -428,6 +474,8 @@ export class MessageCardView {
   protected readonly medical = this.pick('medical');
   protected readonly finance = this.pick('finance');
   protected readonly suitor = this.pick('suitor');
+  protected readonly circling = this.pick('circling');
+  protected readonly clausePaid = this.pick('clause');
   protected readonly intake = this.pick('intake');
   protected readonly draw = this.pick('draw');
   protected readonly results = this.pick('results');
@@ -440,7 +488,7 @@ export class MessageCardView {
     const k = this.data()?.card;
     if (!k) return true;
     const d = this.data()!;
-    if (d.card === 'move') return ['rejected', 'countered', 'talksOff', 'declined', 'loanRefused', 'renewWants', 'lost', 'agreed', 'wants', 'lapsed', 'loanWants'].includes(d.stage);
+    if (d.card === 'move') return ['rejected', 'countered', 'talksOff', 'declined', 'loanRefused', 'renewWants', 'renewClause', 'lost', 'agreed', 'wants', 'lapsed', 'loanWants'].includes(d.stage);
     if (d.card === 'dressing') return d.stage === 'unhappy' || d.stage === 'asked';
     return ['bid', 'loan', 'suitor', 'confidence', 'sponsor', 'season', 'reputation'].includes(k);
   });
@@ -457,7 +505,9 @@ export class MessageCardView {
   private readonly liveRequest = signal<LoanRequest | null>(null);
   /** An answer to an offer of yours that is still waiting on you. */
   private readonly liveSent = signal<SentOffer | null>(null);
-  protected readonly actions = computed(() => this.liveOffer() ? 'bid' : this.liveRequest() ? 'loan' : this.liveSent() ? 'sent' : null);
+  protected readonly actions = computed(() => this.liveOffer() ? 'bid' : this.liveRequest() ? 'loan' : this.liveSent() ? 'sent' : this.liveMan() ? 'circling' : null);
+  /** The man bigger clubs are watching, while his contract is still the one the card is about. */
+  private readonly liveMan = signal<PlayerCard | null>(null);
 
   constructor() {
     effect(() => {
@@ -471,12 +521,16 @@ export class MessageCardView {
     this.liveOffer.set(null);
     this.liveRequest.set(null);
     this.liveSent.set(null);
+    this.liveMan.set(null);
     if (d?.card === 'bid') {
       const offers = await this.api.offers().catch(() => []);
       if (this.data() === d) this.liveOffer.set(offers.find(o => o.id === d.offerId) ?? null);
     } else if (d?.card === 'loan') {
       const asking = await this.api.loanAsking().catch(() => null);
       if (this.data() === d) this.liveRequest.set(asking?.requests.find(r => r.id === d.requestId) ?? null);
+    } else if (d?.card === 'circling' && this.message().linkId) {
+      const p = await this.api.player(this.message().linkId!).catch(() => null);
+      if (this.data() === d) this.liveMan.set(p?.yours && p.contract?.ends === d.ends ? p : null);
     } else if (d?.card === 'move' && d.sentId && this.message().linkId) {
       const sent = await this.api.sentFor(this.message().linkId!).catch(() => null);
       if (this.data() === d) this.liveSent.set(sent?.id === d.sentId && sent.status === 'answered' ? sent : null);
@@ -508,6 +562,14 @@ export class MessageCardView {
     await this.notify.guard(async () => {
       if (await haggleBid(this.dialog, this.api, this.state, o)) { this.answered.emit(); await this.state.changed(); }
     });
+  }
+
+  /** What to do about the clubs watching him: a new contract, or up for sale. */
+  protected async settle(what: 'renew' | 'sell') {
+    const p = this.liveMan();
+    if (!p) return;
+    if (await this.acts.run(what, p, []) !== 'none') { this.answered.emit(); await this.state.changed(); }
+    await this.loadLive(this.data());
   }
 
   /** Their answer, in the popup the offer was made in. */

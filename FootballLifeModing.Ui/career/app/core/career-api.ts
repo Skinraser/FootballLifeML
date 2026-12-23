@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
   LowerSide, SideMove,
-  DealTerms, DealCountView, OwedView,
+  DealTerms, DealCountView, OwedView, ContractAsk, ContractExtras,
   ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, NewsFeed, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
   WatchingClub, PitchView, InterviewView, FriendliesView,
   AcademyScreen,
@@ -192,7 +192,7 @@ export class CareerApi {
   moveSide = (id: number, to: number) => this.post<SideMove>(`/players/${id}/side`, { to });
   renew = (id: number, wage: number, years: number) => this.post<PlayerCard>(`/players/${id}/renew`, { wage, years });
   /** The same offer, but giving back what he said rather than failing when he says no. */
-  talkContract = (id: number, wage: number, years: number) => this.post<OfferResult>(`/players/${id}/talk`, { wage, years });
+  talkContract = (id: number, wage: number, years: number, contract?: ContractExtras) => this.post<OfferResult>(`/players/${id}/talk`, { wage, years, contract });
 
   /** Your scouts, and the word they have sent back (docs/scouting.md). */
   scouting = () => this.get<ScoutingView>('/scouting');
@@ -276,7 +276,10 @@ export class CareerApi {
   deleteSearch = (id: number) => this.delete<boolean>(`/transfers/saved/${id}`);
   shortlist = () => this.get<TransferTarget[]>('/shortlist');
   setShortlisted = (id: number, on: boolean) => (on ? this.put<boolean>(`/shortlist/${id}`) : this.delete<boolean>(`/shortlist/${id}`));
-  offer = (playerId: number, fee: number, wage: number, years: number, deal?: DealTerms) => this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years, deal });
+  offer = (playerId: number, fee: number, wage: number, years: number, deal?: DealTerms, contract?: ContractExtras) =>
+    this.post<OfferResult>('/transfers/offer', { playerId, fee, wage, years, deal, contract });
+  /** What he asks a week with this role and this release clause in his contract. */
+  countContract = (playerId: number, x: ContractExtras) => this.post<ContractAsk>(`/players/${playerId}/ask`, x);
   /** Your offers for other clubs' players still out, or answered and waiting on you. */
   sentOffers = () => this.get<SentOffer[]>('/sent');
   sentFor = (playerId: number) => this.get<{ sent: SentOffer | null }>(`/sent/${playerId}`).then(r => r.sent);

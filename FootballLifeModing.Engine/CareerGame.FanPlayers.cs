@@ -110,14 +110,17 @@ public sealed partial class CareerGame
         var rival = !free && to is { } buyer && RivalOf(gone.Club) == buyer ? ClubName(buyer) : null;
         var after = Fans.AfterDeparture(was, gone.Love, gone.AskedToGo, gone.Age, fee, gone.Value, free, toRival: rival != null);
         if (after >= was) return;
+        // a clause is not a sale you agreed to, but it is one you signed
+        var sold = !free && _conn.ExecuteScalar<long>("SELECT count(*) FROM career_clause_paid WHERE player_id = @id AND club_id = @club AND status = 'gone' AND due >= @since",
+            new { id = gone.PlayerId, club = gone.Club, since = Iso(d.AddDays(-60)) }) > 0 ? "his contract let him go" : "you sold him";
         SetConfidence(gone.Club, after, d, "departure",
             free ? $"{gone.Name} left on a free" : rival != null ? $"Sold {gone.Name} to {rival}" : $"Sold {gone.Name}");
         Send(d, "news",
             free ? $"The supporters are sorry to see {gone.Name} go"
                  : rival != null ? $"The supporters are furious: {gone.Name} to {rival}" : $"The supporters are angry about {gone.Name}",
             (free ? $"{gone.Name} has gone at the end of his contract, and the ground will miss him. "
-                  : rival != null ? $"{gone.Name} was one of theirs, and you sold him to {rival}. "
-                  : $"{gone.Name} was one of theirs, and you sold him. ")
+                  : rival != null ? $"{gone.Name} was one of theirs, and {sold} to {rival}. "
+                  : $"{gone.Name} was one of theirs, and {sold}. ")
             + (rival != null ? "Of all the clubs in the world, that is the one they will hold against you." :
                gone.AskedToGo ? "They know he wanted to go, which takes the edge off it." :
                was - after >= 8 ? "It will be a while before they forgive it." : "They will get over it, but not this week."),

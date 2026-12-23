@@ -23,10 +23,13 @@ namespace FootballLifeModing.Engine;
 /// <param name="WageAsked">What he said he wants a week, when he has said.</param>
 /// <param name="Next">The day a new offer sent today would be answered by, when it is your move; the day they will talk again, once broken off.</param>
 /// <param name="Talk">Where the talks stand, when there are any.</param>
+/// <param name="Contract">The role and the clause you offered beside the wage.</param>
+/// <param name="ClauseAsked">The release clause he said he would sign with.</param>
 public sealed record SentView(long Id, string Kind, long PlayerId, string Player, string Position, int Age, string Level,
                               long? ClubId, string? Club, long Fee, long Wage, int Years, int? WageShare, long? OptionFee,
                               string Stage, string Sent, string Due, string Status, string? Answer, string? Message,
-                              long? Asking, long? WageAsked, NegotiationView? Talk, string? Next = null, DealTerms? Terms = null, DealTerms? Ask = null);
+                              long? Asking, long? WageAsked, NegotiationView? Talk, string? Next = null, DealTerms? Terms = null, DealTerms? Ask = null,
+                              ContractExtras? Contract = null, long? ClauseAsked = null);
 
 public sealed partial class CareerGame
 {
@@ -60,20 +63,21 @@ public sealed partial class CareerGame
     // ---- sending ----
 
     /// <summary>Makes an offer for a player. His club has it from today, and answers on a day of its own.</summary>
-    public OfferResult SendOffer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null)
+    public OfferResult SendOffer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null,
+                                 ContractExtras? extras = null)
     {
         NothingSent(playerId);
-        return Offer(playerId, fee, wage, years, LastDayOf(Require().Date) ? OfferStep.Now : OfferStep.Send, deal);
+        return Offer(playerId, fee, wage, years, LastDayOf(Require().Date) ? OfferStep.Now : OfferStep.Send, deal, extras);
     }
 
     /// <summary>Puts a new contract to one of yours: he sleeps on it.</summary>
-    public OfferResult SendTerms(long playerId, long wage, int years)
+    public OfferResult SendTerms(long playerId, long wage, int years, ContractExtras? extras = null)
     {
         NothingSent(playerId);
         var d = Require().Date;
         // a man whose deal is all but up has no tomorrow to answer on
         var ends = ParseDate(ContractOf(playerId)?.Ends);
-        return Talk(playerId, wage, years, LastDayOf(d) || ends <= d.AddDays(1) ? OfferStep.Now : OfferStep.Send);
+        return Talk(playerId, wage, years, LastDayOf(d) || ends <= d.AddDays(1) ? OfferStep.Now : OfferStep.Send, extras);
     }
 
     /// <summary>Asks a club to lend you a player.</summary>
@@ -113,7 +117,7 @@ public sealed partial class CareerGame
         new { playerId }).FirstOrDefault();
 
     DateOnly Post(string kind, long playerId, long? club, long fee, long wage, int years, int? wageShare, long? optionFee,
-                  string stage, int days, DateOnly d, DealTerms? deal = null)
+                  string stage, int days, DateOnly d, DealTerms? deal = null, ContractExtras? extras = null)
     {
         var due = d.AddDays(days);
         using var tx = _conn.BeginTransaction();
@@ -124,6 +128,7 @@ public sealed partial class CareerGame
             VALUES (@kind, @playerId, @mine, @club, @fee, @wage, @years, @wageShare, @optionFee, @stage, @sent, @due, 'waiting') RETURNING id
             """, new { kind, playerId, mine = MyClub(Require()), club, fee, wage, years, wageShare, optionFee, stage, sent = Iso(d), due = Iso(due) }, tx);
         KeepTerms(TermsOf.Sent, id, deal, tx: tx);
+        KeepExtras(TermsOf.SentContract, id, extras, tx);
         tx.Commit();
         return due;
     }
@@ -183,6 +188,7 @@ public sealed partial class CareerGame
         string answer, text;
         long? asking = null, wageAsked = null;
         DealTerms? ask = null;
+        long? clause = null;
         try
         {
             var at = _conn.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @PlayerId", s);
@@ -199,12 +205,13 @@ public sealed partial class CareerGame
                     asking = lent.Talk?.Wants;
                     break;
                 case SentKinds.Renew:
-                    var said = Talk(s.PlayerId, s.Wage, (int)s.Years);
-                    (answer, text, wageAsked) = (said.Answer, said.Message, said.Terms?.Wage);
+                    var said = Talk(s.PlayerId, s.Wage, (int)s.Years, ExtrasKept(TermsOf.SentContract, s.Id));
+                    (answer, text, wageAsked, clause) = (said.Answer, said.Message, said.Terms?.Wage, said.Clause);
                     break;
                 default:
                     var step = s.Stage == "man" ? OfferStep.Man : LastDayOf(d) ? OfferStep.Now : OfferStep.Club;
-                    var r = Offer(s.PlayerId, s.Fee, s.Wage, (int)s.Years, step, TermsKept(TermsOf.Sent, s.Id));
+                    var r = Offer(s.PlayerId, s.Fee, s.Wage, (int)s.Years, step, TermsKept(TermsOf.Sent, s.Id),
+                        ExtrasKept(TermsOf.SentContract, s.Id));
                     ask = r.Ask;
                     if (r.Answer == "fee")
                     {
@@ -226,9 +233,10 @@ public sealed partial class CareerGame
             answer = "lapsed";
             text = $"Your offer for {name} has fallen through: {e.Message}.";
         }
-        var yours = answer is "countered" or "rejected" or "terms" or "option";
+        var yours = answer is "countered" or "rejected" or "terms" or "option" or "clause";
         Settle(s with { Asking = asking ?? s.Asking, WageAsked = wageAsked }, yours ? "answered" : "closed", answer, text);
         KeepTerms(TermsOf.Asked, s.Id, ask);
+        KeepExtras(TermsOf.AskedContract, s.Id, clause is { } fee ? new ContractExtras(Clause: fee) : null);
         // the answer is a warning, so the calendar stops on it and its card opens the talks where they stand
         var told = _conn.ExecuteScalar<long?>("SELECT max(id) FROM message WHERE id > @mark AND link_kind = 'player' AND link_id = @PlayerId",
             new { mark, s.PlayerId });
@@ -264,7 +272,7 @@ public sealed partial class CareerGame
     {
         var stage = answer switch
         {
-            "terms" => "wants", "agreed" or "accepted" => s.Kind == SentKinds.Loan ? "loanIn" : "agreed",
+            "terms" or "clause" => "wants", "agreed" or "accepted" => s.Kind == SentKinds.Loan ? "loanIn" : "agreed",
             "countered" or "option" or "rejected" => s.Kind == SentKinds.Loan ? "loanWants" : "countered",
             "lapsed" => "lapsed", "declined" => "declined", _ => "talksOff",
         };
@@ -317,12 +325,15 @@ public sealed partial class CareerGame
         var talk = kinds.Select(k => TalkOn(k, s.PlayerId)).FirstOrDefault(t => t != null);
         var d = Require().Date;
         var broken = s.Status == "closed";
+        var extras = ExtrasKept(TermsOf.SentContract, s.Id);
+        var seen = talk == null ? null : ViewOf(talk);
+        if (seen?.Kind == TalkKinds.Contract) seen = WithTerms(seen, AskFactor(p, extras, d));
         var next = broken ? Iso(ParseDate(s.Due)!.Value.AddDays(TalkCoolOff)) : s.Status != "answered" || talk == null ? null
             : Iso(d.AddDays(LastDayOf(d) ? 0 : talk.Kind == TalkKinds.Contract ? 1 : AnswerDays(talk, s.Kind == SentKinds.Offer ? s.Asking ?? s.Fee : 0, d)));
         return new SentView(s.Id, s.Kind, s.PlayerId, p.Name, p.Position, p.Age, p.LevelRead, s.ClubId,
             s.ClubId is { } k ? ClubName(k) : null, s.Fee, s.Wage, (int)s.Years, (int?)s.WageShare, s.OptionFee, s.Stage, s.Sent, s.Due,
-            broken ? "broken" : s.Status, s.Answer, s.Message, s.Asking, s.WageAsked, talk == null ? null : ViewOf(talk), next,
-            TermsKept(TermsOf.Sent, s.Id), TermsKept(TermsOf.Asked, s.Id));
+            broken ? "broken" : s.Status, s.Answer, s.Message, s.Asking, s.WageAsked, seen, next,
+            TermsKept(TermsOf.Sent, s.Id), TermsKept(TermsOf.Asked, s.Id), extras, ExtrasKept(TermsOf.AskedContract, s.Id)?.Clause);
     }
 
     static string DayLong(string iso) => DateOnly.Parse(iso, System.Globalization.CultureInfo.InvariantCulture)

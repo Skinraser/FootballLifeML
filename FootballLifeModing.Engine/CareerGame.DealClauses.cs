@@ -48,7 +48,8 @@ public sealed partial class CareerGame
 
     // ---- the terms an offer carries while it is still an offer ----
 
-    static class TermsOf { public const string Sent = "sent", Asked = "asked", Agreed = "agreed", Bid = "bid"; }
+    static class TermsOf { public const string Sent = "sent", Asked = "asked", Agreed = "agreed", Bid = "bid",
+        SentContract = "sent-contract", AskedContract = "asked-contract"; }
 
     static readonly JsonSerializerOptions TermsJson = new(JsonSerializerDefaults.Web);
 

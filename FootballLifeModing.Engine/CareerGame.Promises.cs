@@ -30,6 +30,9 @@ public sealed partial class CareerGame
 
         /// <summary>That he will be offered a new contract (docs/conversations.md).</summary>
         public const string Contract = "contract";
+
+        /// <summary>The place in the side he signed for, above the one his level gives him (CareerGame.ContractExtras).</summary>
+        public const string Role = "role";
     }
 
     public static class PromiseStatus
@@ -190,6 +193,12 @@ public sealed partial class CareerGame
         foreach (var promise in due)
         {
             var mine = squad.FirstOrDefault(p => p.Id == promise.PlayerId);
+            // a place in the side is judged on his recent run, once he has had one; gone, it is nobody's
+            if (promise.Kind == PromiseKinds.Role)
+            {
+                if (mine == null) { _conn.Execute("DELETE FROM career_promise WHERE id = @Id", promise); continue; }
+                if (MatchesPlayed(club, YourSeason(c)) < PlayedLeast) continue;
+            }
             // a promise about playing time cannot be judged on a season nobody has played
             if (promise.Kind == PromiseKinds.PlayingTime && MatchesPlayed(club, YourSeason(c)) < MatchesBeforeItCounts) continue;
             var kept = promise.Kind switch
@@ -199,6 +208,7 @@ public sealed partial class CareerGame
                 // a new contract signed since the day you said it, whatever its terms
                 PromiseKinds.Contract => mine != null
                      && string.CompareOrdinal(ContractOf(mine.Id)?.Starts ?? "", promise.Made) >= 0,
+                PromiseKinds.Role => PlayedShare(promise.PlayerId, d) >= Morale.Expected(StatusOf(club, promise.PlayerId, d)) * 0.8,
                 // still here and playing as much as his standing asks
                 _ => mine != null
                      && shares.GetValueOrDefault(mine.Id) >= Morale.Expected(StatusOf(club, mine.Id, d)) * 0.8,

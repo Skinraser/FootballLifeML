@@ -255,8 +255,9 @@ public sealed record TransferRecordView(long Id, string Date, long PlayerId, str
 /// <param name="Asking">What the other side wants now, which moves as you argue (docs/negotiation.md).</param>
 /// <param name="Talk">The negotiation as it stands, when there is one on the table.</param>
 /// <param name="Ask">The terms his club would take your fee with, when it asked for some (CareerGame.DealClauses).</param>
+/// <param name="Clause">The release clause he would sign with, when he will not sign without one (CareerGame.ContractExtras).</param>
 public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null, NegotiationView? Talk = null,
-                                 string? Due = null, DealTerms? Ask = null);
+                                 string? Due = null, DealTerms? Ask = null, long? Clause = null);
 
 /// <param name="Stadium">What the ground holds.</param>
 /// <param name="GateMatch">What a home match brings in.</param>

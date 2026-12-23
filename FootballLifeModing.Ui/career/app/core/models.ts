@@ -395,6 +395,8 @@ export type MessageCard =
   | { card: 'confidence'; confidence: number; confidenceWas: number; mood: string; warningBelow: number }
   | { card: 'medical'; players: { player: CardPlayer | null; what: string | null; days: number; until: string | null; banned: number; fit?: boolean }[] }
   | { card: 'finance'; month: string; balance: number; taken: number; spent: number; wages: number; wageBudget: number; transferBudget: number }
+  | { card: 'circling'; player: CardPlayer | null; clubs: { club: CardClub; starts: boolean; league: string | null }[]; says: string; ends: string; now: number; months: number }
+  | { card: 'clause'; buyer: CardClub; seller: CardClub; player: CardPlayer | null; fee: number; value: number; due: string; says: string }
   | { card: 'suitor'; player: CardPlayer | null; suitor: CardClub; wage: number; ends: string; value: number }
   | { card: 'intake'; boys: { id: number; name: string; pos: string; age: number; level: number; low: number; high: number }[] }
   | { card: 'draw'; cupId: string; cup: string; round: string; legs: number; date: string; home: CardClub; away: CardClub; yoursAtHome: boolean }
@@ -444,7 +446,7 @@ export type MessageCard =
   | {
       card: 'move';
       stage: 'signed' | 'sold' | 'released' | 'loanIn' | 'loanOut' | 'recalled' | 'loanRefused' | 'rejected' | 'countered' | 'talksOff'
-        | 'declined' | 'lost' | 'agreed' | 'wants' | 'lapsed' | 'loanWants' | 'renewWants' | 'renewed' | 'promoted' | 'youthReleased';
+        | 'declined' | 'lost' | 'agreed' | 'wants' | 'lapsed' | 'loanWants' | 'renewWants' | 'renewClause' | 'renewed' | 'promoted' | 'youthReleased';
       player: CardPlayer | null; from: CardClub | null; to: CardClub | null;
       fee: number; wage: number; wageShare: number | null; until: string | null; asking: number | null; cost: number;
       /** The offer of yours this answers. */
@@ -1132,9 +1134,15 @@ export interface Negotiation {
   opened: string;
 }
 
+/** The place you promise him and the fee any club can have him for, beside the wage (CareerGame.ContractExtras). */
+export interface ContractExtras { role: string | null; clause: number | null }
+
+/** What he asks with them. `roleBy` and `clauseBy` are what each changes, below nothing when he asks less. */
+export interface ContractAsk { ask: number; plain: number; place: string; roleBy: number; clauseBy: number; promise: boolean; room: number; roomAll: number }
+
 export interface OfferResult {
   /** 'sent': they have it, and answer by `due` (CareerGame.Replies). */
-  answer: 'sent' | 'accepted' | 'agreed' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone' | 'declined';
+  answer: 'sent' | 'accepted' | 'agreed' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone' | 'declined' | 'clause';
   asking: number;
   message: string;
   terms: Terms | null;
@@ -1142,6 +1150,8 @@ export interface OfferResult {
   due?: string | null;
   /** The terms his club would take your fee with, when it asked for some. */
   ask?: DealTerms | null;
+  /** The release clause he would sign with, when he will not sign without one. */
+  clause?: number | null;
 }
 
 /** An offer of yours the other side has, or has answered and is waiting on you for (docs/transfer-deals-plan.md, 0b). */
@@ -1154,6 +1164,8 @@ export interface SentOffer {
   stage: 'club' | 'man';
   sent: string; due: string;
   status: 'waiting' | 'answered' | 'broken';
+  /** The role and the clause you offered with the wage, and the clause he said he would sign with. */
+  contract?: ContractExtras | null; clauseAsked?: number | null;
   answer: string | null; message: string | null;
   asking: number | null; wageAsked: number | null;
   talk: Negotiation | null;

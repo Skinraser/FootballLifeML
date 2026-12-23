@@ -151,10 +151,12 @@ public sealed partial class CareerGame
     /// names his figure and holds it however often you go back.
     /// </para>
     /// </summary>
-    public OfferResult Talk(long playerId, long wage, int years) => Talk(playerId, wage, years, OfferStep.Man);
+    /// <param name="extras">The role and the clause beside the wage; left out, both stay as they are.</param>
+    public OfferResult Talk(long playerId, long wage, int years, ContractExtras? extras = null) => Talk(playerId, wage, years, OfferStep.Man, extras);
 
-    OfferResult Talk(long playerId, long wage, int years, OfferStep step)
+    OfferResult Talk(long playerId, long wage, int years, OfferStep step, ContractExtras? extras = null)
     {
+        extras?.Check();
         var c = Require();
         AtWork(c);
         var p = Player(playerId);
@@ -174,17 +176,18 @@ public sealed partial class CareerGame
 
         // first whether he wants to stay at all, as every other club's players decide
         // (CareerGame.Renewals, Sim/Renewal.cs); then the money
-        if (YourRenewal(playerId, p, wage, c.Date, sending: step == OfferStep.Send) is { } no) return no;
+        var factor = AskFactor(p, extras, c.Date);
+        if (YourRenewal(playerId, p, factor == 1 ? wage : (long)(wage / factor), c.Date, sending: step == OfferStep.Send, extras) is { } no) return no;
         if (step == OfferStep.Send)
         {
             if (Frozen(TalkKinds.Contract, playerId, c.Date) == null)
             {
-                var due = Post(SentKinds.Renew, playerId, null, 0, wage, years, null, null, "man", 1, c.Date);
+                var due = Post(SentKinds.Renew, playerId, null, 0, wage, years, null, null, "man", 1, c.Date, extras: extras);
                 return new OfferResult("sent", terms.Wage, "He has your offer and wants the night to think it over.", terms, null, Iso(due));
             }
         }
 
-        if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk) is { } said)
+        if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk, factor) is { } said)
         {
             if (answer == Haggle.Countered)
                 Send(c.Date, "contract", $"{p.Name} wants more to stay", said, "player", playerId,
@@ -195,11 +198,14 @@ public sealed partial class CareerGame
 
         using (var tx = _conn.BeginTransaction())
         {
-            SignContract(playerId, c.ClubId, wage, years, terms.Status, c.SeasonYear, c.Date, p.Contract?.ReleaseClause, tx, after);
+            SignContract(playerId, c.ClubId, wage, years, extras?.Role ?? terms.Status, c.SeasonYear, c.Date,
+                extras == null ? p.Contract?.ReleaseClause : extras.Clause, tx, after);
             CloseTalks(playerId, tx);
             tx.Commit();
         }
-        var done = $"{p.Name} has signed until {ends} for €{Money(wage)} a week.";
+        PromiseRole(playerId, terms.Status, extras?.Role, c.Date);
+        var done = $"{p.Name} has signed until {ends} for €{Money(wage)} a week"
+                 + (extras?.Clause is { } fee ? $", with a release clause of €{Money(fee)}." : ".");
         Send(c.Date, "contract", $"{p.Name} signs a new contract", done, "player", playerId,
             data: MoveCard("renewed", playerId, null, c.ClubId, c.Date, wage: wage, until: ends));
         return new OfferResult("accepted", wage, done, terms, talk);

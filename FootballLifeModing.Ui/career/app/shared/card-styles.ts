@@ -60,6 +60,7 @@ export const CARD_STYLES = `
     .person b.h { font-size: 22px; }
     .duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px;
       background: var(--inset); border: 1px solid var(--line); }
+    .watching > span { color: var(--muted); font-size: 14px; }
     .duel .arrow { color: var(--faint); }
     .side { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .side.right { justify-content: flex-end; text-align: right; }

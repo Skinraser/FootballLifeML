@@ -881,7 +881,8 @@ public sealed partial class CareerGame
                 // a small club sells its best when a much bigger one comes (Sim/Stature.cs)
                 var (answer, asking) = TransferRules.Answer(fee, worth,
                     Stature.HoldsOut(Key(byClub, seller, p.Id), StatureOf(seller), StatureOf(club.Club)));
-                if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
+                if (AtHisClause(p.Id, asking, club.Transfer) is { } inFull) fee = inFull;
+                else if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
                 else if (answer != OfferAnswer.Accepted)
                 {
                     // his club kept him — it said no, or asked more than the buyer has — from a move

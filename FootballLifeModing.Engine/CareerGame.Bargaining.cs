@@ -383,10 +383,14 @@ public sealed partial class CareerGame
     /// second half of every transfer and the whole of every renewal, and he argues like anybody
     /// else: what he asked for is not always the least he would take.
     /// </summary>
-    string? WageTalk(long playerId, PlayerCard p, long offered, bool staying, out Haggle answer, out long wants,
-                     out NegotiationView? talk)
+    /// <param name="factor">What the role and the clause beside it do to what he asks (Sim/ContractAsk.cs): the talk is
+    /// kept in his plain wage, so changing them later does not start it again, and said in what he asks with them.</param>
+    string? WageTalk(long playerId, PlayerCard p, long offer, bool staying, out Haggle answer, out long wants,
+                     out NegotiationView? talk, double factor = 1)
     {
         var c = Require();
+        long Said(long plain) => factor == 1 ? plain : Economy.Round(plain * factor);
+        var offered = factor == 1 ? offer : (long)Math.Ceiling(offer / factor);
         answer = Haggle.Agreed;
         wants = p.Terms!.Wage;
         talk = null;
@@ -412,18 +416,21 @@ public sealed partial class CareerGame
             WageGiveaway, playerId * 3 + 1, why, c.Date,
             rival: staying ? RivalFor(playerId, p.Level, 0, MyClub(c) ?? 0, c.Date) : null);
         var insulted = Insulted(t, offered, c.Date);
+        // what he asked for with these terms is what he takes, however the sums round
+        if (factor != 1 && offer >= Said(t.Wants ?? t.Asking)) offered = Math.Max(offered, t.Wants ?? t.Asking);
         (answer, wants) = Push(t, offered, c.Date);
-        talk = ViewOf(TalkOn(TalkKinds.Contract, playerId) ?? t, c.Date);
+        wants = Said(wants);
+        talk = WithTerms(ViewOf(TalkOn(TalkKinds.Contract, playerId) ?? t, c.Date), factor);
         return answer switch
         {
             Haggle.Agreed => null,
-            Haggle.BrokenOff when insulted => $"{p.Name} is paid €{Money(ContractOf(playerId)?.Wage ?? 0)} a week and takes €{Money(offered)} as an insult. "
+            Haggle.BrokenOff when insulted => $"{p.Name} is paid €{Money(ContractOf(playerId)?.Wage ?? 0)} a week and takes €{Money(offer)} as an insult. "
                              + $"The talks are over, and he will not sit down again for {TalkCoolOff} days.",
             Haggle.BrokenOff => $"{p.Name} has broken off contract talks. He will not sit down again for {TalkCoolOff} days.",
-            Haggle.Rejected => $"{p.Name} will not look at €{Money(offered)} a week. He wants €{Money(wants)}, "
+            Haggle.Rejected => $"{p.Name} will not look at €{Money(offer)} a week. He wants €{Money(wants)}, "
                              + $"and another offer like that will end it — {t.Why}.",
             _ => $"{p.Name} wants €{Money(wants)} a week"
-                 + (wants < t.Asking ? $", down from the €{Money(t.Asking)} he opened at. " : ". ")
+                 + (wants < Said(t.Asking) ? $", down from the €{Money(Said(t.Asking))} he opened at. " : ". ")
                  + $"{Capital(t.Why)}"
                  + (talk.Clock is { } clock ? $", {clock}" : "")
                  + (talk.Rival is { } rival ? $". {rival} would take him" : "")

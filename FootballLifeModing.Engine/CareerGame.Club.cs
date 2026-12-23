@@ -413,14 +413,16 @@ public sealed partial class CareerGame
     /// counter-offer with its price, or no (a fee at his release clause can't be refused). Then
     /// he answers the contract: he signs if the wage and length suit him.
     /// </summary>
-    public OfferResult Offer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null) =>
-        Offer(playerId, fee, wage, years, OfferStep.Now, deal);
+    public OfferResult Offer(long playerId, long fee, long? wage = null, int? years = null, DealTerms? deal = null,
+                             ContractExtras? extras = null) =>
+        Offer(playerId, fee, wage, years, OfferStep.Now, deal, extras);
 
     /// <summary>The same, one step of it at a time (CareerGame.Replies): sending it, his club's answer, then his.</summary>
-    OfferResult Offer(long playerId, long fee, long? wage, int? years, OfferStep step, DealTerms? deal = null)
+    OfferResult Offer(long playerId, long fee, long? wage, int? years, OfferStep step, DealTerms? deal = null, ContractExtras? extras = null)
     {
         deal ??= DealTerms.None;
         deal.Check();
+        extras?.Check();
         var c = Require();
         AtWork(c);
         // a bid is any day; a man under contract moves only in a window (CareerGame.Agreed)
@@ -478,7 +480,7 @@ public sealed partial class CareerGame
                 c.Date, rival: RivalFor(playerId, p.Level, want, seller, c.Date));
             if (step == OfferStep.Send)
             {
-                var due = Post(SentKinds.Offer, playerId, seller, fee, w, y, null, null, "club", AnswerDays(t, fee, c.Date), c.Date, deal);
+                var due = Post(SentKinds.Offer, playerId, seller, fee, w, y, null, null, "club", AnswerDays(t, fee, c.Date), c.Date, deal, extras);
                 var waits = ViewOf(t, c.Date);
                 return new OfferResult("sent", want, "The offer is with them."
                     + (waits.Rival is { } other ? $" {other} are in for him too, and they want to hear both before they answer." : ""),
@@ -540,7 +542,7 @@ public sealed partial class CareerGame
         if (step == OfferStep.Send)
         {
             // nobody to ask but him: a free agent, a release clause met, or a club that has said yes
-            var due = Post(SentKinds.Offer, playerId, p.ClubId, fee, w, y, null, null, "man", 1, c.Date, deal);
+            var due = Post(SentKinds.Offer, playerId, p.ClubId, fee, w, y, null, null, "man", 1, c.Date, deal, extras);
             return new OfferResult("sent", 0, p.ClubId == null ? $"{p.Name} has your offer." : $"{p.Club} have said yes to that: it is up to him now.",
                 terms, null, Iso(due));
         }
@@ -568,7 +570,7 @@ public sealed partial class CareerGame
                 terms with { Wage = Math.Max(least, terms.Wage) }, talk);
         }
         // and now the man himself, who has a view of his own about the money
-        if (WageTalk(playerId, p, w, staying: false, out var wageAnswer, out var wageWants, out var wageTalk) is { } said)
+        if (WageTalk(playerId, p, w, staying: false, out var wageAnswer, out var wageWants, out var wageTalk, AskFactor(p, extras, c.Date)) is { } said)
         {
             var lead = p.ClubId == null ? "" : $"{p.Club} accept €{Money(fee)}, but ";
             // a wage he has not agreed to is a question of terms, whether he named a number of his
@@ -579,17 +581,19 @@ public sealed partial class CareerGame
 
         CloseTalk(TalkKinds.Transfer, playerId);
         CloseTalk(TalkKinds.Contract, playerId);
+        var role = extras?.Role ?? terms.Status;
         // out of a window a man with a club has agreed, and moves when the next one opens; a free
         // agent is nobody's and joins today
         if (p.ClubId is { } from && WindowShut(c.Date))
         {
-            var moves = Agree(playerId, from, c.ClubId, AgreedKinds.Transfer, fee, w, y, terms.Status, null, null, null, false, c.Date, deal);
+            var moves = Agree(playerId, from, c.ClubId, AgreedKinds.Transfer, fee, w, y, role, extras?.Clause, null, null, false, c.Date, deal);
             var agreed = $"{p.Club} accept €{Money(fee)} and {p.Name} has agreed €{Money(w)} a week: he joins you on {JoinsOn(moves)}, "
                        + "when the window opens.";
             Send(c.Date, "transfer", $"{p.Name}: deal agreed", agreed, "player", playerId);
             return new OfferResult("agreed", asking, agreed, terms);
         }
-        Move(playerId, p.ClubId, c.ClubId, fee, w, y, terms.Status, null, c.Date, deal);
+        Move(playerId, p.ClubId, c.ClubId, fee, w, y, role, extras?.Clause, c.Date, deal);
+        PromiseRole(playerId, terms.Status, extras?.Role, c.Date);
         var done = p.ClubId == null
             ? $"{p.Name} has joined you on a free transfer, on €{Money(w)} a week."
             : $"{p.Name} has joined you from {p.Club} for €{Money(fee)}, on €{Money(w)} a week.";

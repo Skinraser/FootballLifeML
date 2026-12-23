@@ -116,6 +116,8 @@ public sealed partial class CareerGame
                 continue;
             }
             Move(a.PlayerId, a.FromClubId, a.ToClubId, a.Fee, a.Wage, (int)a.Years, a.Status ?? SquadStatus.Rotation, a.ReleaseClause, d, terms);
+            // a place promised him above his level is a promise from the day he comes (CareerGame.ContractExtras)
+            if (mine == a.ToClubId) PromiseRole(a.PlayerId, StatusIn(Squad(a.ToClubId, d), a.PlayerId, LevelOf(a.PlayerId), AgeOf(a.PlayerId, d)), a.Status, d);
             if (mine == a.ToClubId || mine == a.FromClubId)
                 Send(d, "transfer", mine == a.ToClubId ? $"{name} signs" : $"{name} sold",
                     $"The window is open: {name} has joined {ClubName(a.ToClubId)} from {ClubName(a.FromClubId)} for €{Money(a.Fee)}, "

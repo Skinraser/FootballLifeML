@@ -842,6 +842,15 @@ static class SchemaSql
                                                        PRIMARY KEY (of, ref_id))
             WITHOUT ROWID
             """;
+        // The men of yours you have been told bigger clubs are watching, once for each contract, and the
+        // release clauses clubs have paid for them (CareerGame.ContractExtras): 'open' until he answers,
+        // then 'gone', 'stayed' or 'off'.
+        yield return "CREATE TABLE IF NOT EXISTS career_circled (player_id INTEGER NOT NULL, contract_ends TEXT NOT NULL, told TEXT NOT NULL, PRIMARY KEY (player_id, contract_ends)) WITHOUT ROWID";
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_clause_paid (id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                        club_id INTEGER NOT NULL, buyer_club_id INTEGER NOT NULL, clause INTEGER NOT NULL,
+                                                        wage INTEGER NOT NULL, paid TEXT NOT NULL, due TEXT NOT NULL, status TEXT NOT NULL)
+            """;
         // Every promise of money a deal of yours leaves behind: the parts of a fee still to pay, the
         // add-ons, and the seller's share of the profit when he is sold on.
         yield return """

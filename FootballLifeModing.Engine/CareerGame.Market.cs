@@ -150,6 +150,8 @@ public sealed partial class CareerGame
                     player = CardPlayerOf(x.Player, d), from = x.From is { } f ? CardClubOf(f) : null, to = CardClubOf(x.To), fee = x.Fee,
                     yourLeague = _conn.ExecuteScalar<long?>("SELECT competition_id FROM club WHERE id = @id", new { id = x.To }) == c.CompetitionId,
                 }).ToList() });
+        // a club that wants one of yours and can pay his release clause does, and need not ask you
+        PayClauses(d);
         BidForYours(d, squads);
         // and somebody comes in for one of the players you have put up for sale, which happens
         // a good deal more often than a bid out of the blue (docs/selling.md)
@@ -195,7 +197,7 @@ public sealed partial class CareerGame
         var rng = Seeded.Rng(c.Seed, 10, d.DayNumber);
         if (MyClub(c) is not { } mine || !squads.TryGetValue(mine, out var yours)) return;
         var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
-        var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
+        var lent = _conn.Rows<long>("SELECT player_id FROM loan UNION SELECT player_id FROM career_clause_paid WHERE status = 'open'").ToHashSet();
         var wanted = yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id)).ToList();
         if (wanted.Count == 0) return;
 
@@ -233,13 +235,7 @@ public sealed partial class CareerGame
         foreach (var x in bids.OrderByDescending(x => x.Strength - AgeWeight(x.Player.Age, x.Player.Position)).Take(Suitors * 3))
         {
             if (turned.Contains((x.Player.Id, x.Club))) continue;
-            var theirs = Squad(x.Club, d);
-            var shape = Formations.ByName(ShapeOf(x.Club));
-            var lines = theirs.Select(p => (p.Position, p.Level)).ToList();
-            if (!LineCover.WouldStart(lines, shape, x.Player.Position, x.Player.Level)) continue;
-            var line = LineCover.Of(x.Player.Position);
-            var hole = LineCover.Short(lines, shape).Contains(line) || StepUp(lines, shape, x.Player.Position, x.Player.Level) >= UpgradeGain;
-            if (!hole) continue;
+            if (!HasReason(x.Club, x.Player.Position, x.Player.Level, d)) continue;
             pick = x;
             break;
         }
@@ -371,7 +367,8 @@ public sealed partial class CareerGame
         var worth = FeeValue(value, ContractOf(p.Id)?.Ends, d);
         var fee = TransferRules.Opening(worth, needed: forShortLine || least != null, SeasonCalendar.ShutsNext(d).DayNumber - d.DayNumber, money.Transfer);
         var (answer, asking) = TransferRules.Answer(fee, worth, KeyPlayer(p.Club.Value, p.Id, d));
-        if (answer == OfferAnswer.Countered && asking <= money.Transfer) fee = asking;
+        if (AtHisClause(p.Id, asking, money.Transfer) is { } inFull) fee = inFull;
+        else if (answer == OfferAnswer.Countered && asking <= money.Transfer) fee = asking;
         else if (answer != OfferAnswer.Accepted)
         {
             // his club kept him from a move he may have wanted (CareerGame.Suitors)

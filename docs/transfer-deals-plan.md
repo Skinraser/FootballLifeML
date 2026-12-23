@@ -240,6 +240,9 @@ for €30m: the profit is €20m, so his old club gets €4m. Sold for €10m or
 
 ### 1.4 Setting a release clause
 
+**Built 2026-12-22**, with §1.5 and §5, from mockups 134–137; how it works now is in
+[negotiation.md](negotiation.md) and [contracts.md](contracts.md), part 2.
+
 **What.** When signing or renewing one of yours, you may write a release clause into his contract.
 Today you can only pay a clause (`Club.cs:423`), your signings get none (`Move(..., null, ...)`,
 `Club.cs:509`), and every other club's clause is a 35% roll of 2–4× value (`Contracts.ReleaseClause`,
@@ -267,6 +270,8 @@ above.
 **Decided:** no country writes a clause into every contract. Leverage is the only reason for one.
 
 ### 1.5 Squad role as a term
+
+**Built 2026-12-22** (see §1.4).
 
 **What.** You promise him a role when he signs or renews (key, regular, rotation, backup; youth
 for 20 and under). It is already stored, because `contract.status` exists, but it is computed
@@ -454,6 +459,8 @@ squad page marks your men who have agreed elsewhere.
 ---
 
 ## 5. A star who will not renew while bigger clubs circle
+
+**Built 2026-12-22** (see §1.4), except the pre-contract, which is §4.
 
 **What.** Today he refuses only after you turned a bid down (`Turned`, the suitor row). The world's
 players already weigh "other clubs would want him" in `Renewal.Answer`, but your own players do

@@ -117,12 +117,22 @@ public sealed partial class CareerGame
                     // time it is open long enough to sell him in: a deal ending in June is decided in
                     // January, not in a summer window that opens four weeks before he walks
                     var lastWindow = string.CompareOrdinal(deal.Ends, Iso(next.AddMonths(LastChanceMonths))) < 0;
+                    var clause = Contracts.ReleaseClause(value, status);
+                    RenewalTalk Terms(double above) => new(Renewal.Plays(role), expects, above, offer, demand,
+                        p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow);
                     var (answer, reason) = held.Contains((p.Id, club.Key))
                         ? (RenewalAnswer.Refuses, Wishes.Reason)
                         : turned.Contains((p.Id, club.Key))
                         ? (RenewalAnswer.Refuses, Wishes.Turned)
-                        : Renewal.Answer(who, new RenewalTalk(Renewal.Plays(role), expects, p.Level - eleven, offer, demand,
-                            p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
+                        : Renewal.Answer(who, Terms(p.Level - eleven));
+                    // a man only a bigger club keeps from signing does it for a clause that lets him go to
+                    // one, and his club would rather have that fee than nothing (as yours: YourRenewal)
+                    if (answer != RenewalAnswer.Signs && !held.Contains((p.Id, club.Key)) && !turned.Contains((p.Id, club.Key))
+                        && Renewal.Answer(who, Terms(0)).Answer == RenewalAnswer.Signs)
+                    {
+                        (answer, reason) = (RenewalAnswer.Signs, RenewalReason.Happy);
+                        clause = ContractAsk.HisClause(who, value);
+                    }
                     var kept = answer switch
                     {
                         RenewalAnswer.Signs => RenewalAnswers.Signed,
@@ -133,8 +143,7 @@ public sealed partial class CareerGame
                     if (answer == RenewalAnswer.Signs)
                     {
                         var rng = Seeded.Rng(c.Seed, 8, p.Id * 10_000 + d.DayNumber);
-                        renewed.Add((p.Id, club.Key, offer, deal.Wage, Contracts.Years(p.Age, status), status, deal.Ends,
-                            Contracts.ReleaseClause(value, status)));
+                        renewed.Add((p.Id, club.Key, offer, deal.Wage, Contracts.Years(p.Age, status), status, deal.Ends, clause));
                         bill += offer - deal.Wage;
                     }
                     else if (answer == RenewalAnswer.Refuses)
@@ -194,7 +203,8 @@ public sealed partial class CareerGame
     /// </para>
     /// </summary>
     /// <returns>His no, or that he is waiting; null when he is willing to talk terms.</returns>
-    internal OfferResult? YourRenewal(long playerId, PlayerCard p, long wage, DateOnly d, bool sending = false)
+    internal OfferResult? YourRenewal(long playerId, PlayerCard p, long wage, DateOnly d, bool sending = false,
+                                      ContractExtras? extras = null)
     {
         var c = Require();
         if (MyClub(c) is not { } mine || p.Contract is not { } deal || p.Terms is not { } terms) return null;
@@ -221,21 +231,40 @@ public sealed partial class CareerGame
         if (sending) return null;
 
         var who = Personality.Of(c.Seed, playerId);
-        var squad = Squad(mine, d);
-        if (squad.Count < 11) return null;
-        // the side as he sees it: everybody fit and in ordinary form, as other clubs judge theirs
-        var eleven = Selection.BestEleven(Formations.ByName(ShapeOf(mine)),
-            squad.Select(x => x with { Available = true, Fitness = 100, Form = 6.5, Morale = Sim.Morale.Settled }).ToList()).Strength;
+        if (ElevenOf(mine, d) is not { } eleven) return null;
         // a man you would not let go when he asked will not sign again, as at any club
         var held = _conn.ExecuteScalar<long>("SELECT count(*) FROM career_request WHERE player_id = @playerId AND status = @refused",
             new { playerId, refused = RequestStatus.Refused }) > 0;
         // the last window before his deal ends, or as good as: waiting is no longer an answer
         var lastWindow = string.CompareOrdinal(deal.Ends, Iso(NextWindowOpens(d).AddMonths(LastChanceMonths))) < 0;
-        var (answer, reason) = held
-            ? (RenewalAnswer.Refuses, Wishes.Reason)
-            : Renewal.Answer(who, new RenewalTalk(PlayedShare(playerId, d), Renewal.Expects(p.Level, eleven, p.Age), p.Level - eleven,
-                Math.Max(wage, terms.Wage), terms.Wage, p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
+        // who would have him: a man of his standing always has somewhere to go, any other when bigger clubs
+        // could take him as it is (Interest)
+        var talk = new RenewalTalk(Believed(playerId, extras?.Role, PlayedShare(playerId, d)), Renewal.Expects(p.Level, eleven, p.Age),
+            p.Level - eleven, Math.Max(wage, terms.Wage), terms.Wage, p.Age,
+            Wanted: p.Level >= KnownAbroad || p.Level > eleven || Interest(playerId, d).Count > 0, lastWindow);
+        // a clause no higher than he would settle for lets him go to the bigger club he wants, so being
+        // better than the side is no longer a reason not to sign
+        var his = ContractAsk.HisClause(who, p.Value);
+        var clause = extras == null ? deal.ReleaseClause : extras.Clause;
+        if (clause <= his) talk = talk with { AboveClub = 0 };
+        var (answer, reason) = held ? (RenewalAnswer.Refuses, Wishes.Reason) : Renewal.Answer(who, talk);
         if (answer == RenewalAnswer.Signs) return null;
+        // where it is only the bigger club that stops him, he names the clause he would sign with
+        // instead of a flat no, and nothing is settled yet
+        if (!held && Renewal.Answer(who, talk with { AboveClub = 0 }).Answer == RenewalAnswer.Signs)
+        {
+            if (Frozen(TalkKinds.Contract, playerId, d) is not null) return null;
+            var open = BeginTalk(TalkKinds.Contract, playerId, mine, null, terms.Wage, WageKeenness(playerId, p.Age, p.Level, true, d).Keenness,
+                WageGiveaway, playerId * 3 + 1, "he wants a bigger club", d);
+            // the wage stays where the talks have it: his terms move with the squad from one day to the next
+            var factor = AskFactor(p, extras, d);
+            var wants = Economy.Round((open.Wants ?? open.Asking) * factor);
+            var asks = $"{name} likes it here, but he wants to know he can go if a bigger club comes. Put in a release clause of €{Money(his)} "
+                     + "or less and he will sign. Without one he will not, whatever you pay.";
+            Send(d, "contract", $"{name} asks for a release clause", asks, "player", playerId,
+                data: MoveCard("renewClause", playerId, null, mine, d, wage: wage, asking: his, until: deal.Ends));
+            return new OfferResult("clause", wants, asks, terms with { Wage = wants }, WithTerms(ViewOf(open, d), factor), Clause: his);
+        }
 
         var kept = answer == RenewalAnswer.Refuses ? RenewalAnswers.Refused : RenewalAnswers.Waits;
         _conn.Execute("""
