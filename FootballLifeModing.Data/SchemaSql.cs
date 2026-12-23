@@ -316,6 +316,15 @@ static class SchemaSql
                                                        buyer_club_id INTEGER NOT NULL, fee INTEGER NOT NULL, status TEXT NOT NULL,
                                                        expires TEXT NOT NULL)
             """;
+        // what a bid was before the club raised it, the auction you are running over a man between the
+        // clubs that have bid for him, and a bid you told the papers about (CareerGame.Bidding)
+        yield return "CREATE TABLE IF NOT EXISTS career_bid_was (id INTEGER PRIMARY KEY, offer_id INTEGER NOT NULL, fee INTEGER NOT NULL, raised TEXT NOT NULL)";
+        yield return "CREATE INDEX IF NOT EXISTS career_bid_was_offer ON career_bid_was (offer_id)";
+        yield return "CREATE TABLE IF NOT EXISTS career_bid_round (player_id INTEGER PRIMARY KEY, told TEXT NOT NULL, due TEXT NOT NULL, status TEXT NOT NULL)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_leak (id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL, offer_id INTEGER NOT NULL, buyer_club_id INTEGER NOT NULL,
+                                                    fee INTEGER NOT NULL, leaked TEXT NOT NULL, due TEXT NOT NULL, status TEXT NOT NULL)
+            """;
         // schema 6: how a player is today (the daily state, kept apart from the player)
         yield return """
             CREATE TABLE IF NOT EXISTS player_state (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,

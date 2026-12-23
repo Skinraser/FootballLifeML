@@ -3,7 +3,7 @@ import { Notify } from '@ui/core/notify';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
 import { money } from '../core/format';
-import { OfferView, SquadRow } from '../core/models';
+import { SquadRow } from '../core/models';
 import { firstValue, openCareerDialog } from './dialogs';
 import { BidAnswer, BidData, BidDialog } from './inbox-dialogs';
 import { haggleBid } from './price-talks';
@@ -27,28 +27,32 @@ export function bidGap(squad: SquadRow[], h: SquadRow | null): string | null {
 }
 
 /**
- * A bid answered the same way wherever it is met (the inbox, Bids): the popup with its three
- * answers, then the answer given, or the haggle for more. True when the career moved on.
+ * The bids for a man answered the same way wherever they are met (the inbox, Bids): the popup with
+ * every club after him and the answers, then the answer given, or the haggle for more. True when the
+ * career moved on.
  */
-export async function answerBid(c: TransferContext, o: OfferView, squad: SquadRow[]): Promise<boolean> {
-  const him = squad.find(p => p.id === o.playerId) ?? null;
-  const ref = openCareerDialog<BidDialog, BidData, BidAnswer>(c.dialog, BidDialog,
-    { offer: o, him, gap: bidGap(squad, him) }, { width: 'min(900px, 92vw)', autoFocus: false });
-  const r = await firstValue(ref.afterClosed());
+export async function answerBid(c: TransferContext, playerId: number, squad: SquadRow[]): Promise<boolean> {
   let moved = false;
   await c.notify.guard(async () => {
-    if (r === 'accept') {
-      c.notify.info((await c.api.acceptOffer(o.id)).message);
-      await c.state.changed();
+    const [talk, offers] = await Promise.all([c.api.bidTalk(playerId), c.api.offers()]);
+    const him = squad.find(p => p.id === playerId) ?? null;
+    const ref = openCareerDialog<BidDialog, BidData, BidAnswer>(c.dialog, BidDialog,
+      { talk, him, gap: bidGap(squad, him) }, { width: 'min(960px, 92vw)', maxHeight: '94vh', autoFocus: false });
+    const r = await firstValue(ref.afterClosed());
+    const o = offers.find(x => x.id === r?.offerId);
+    if (!r || !o) return;
+    if (r.what === 'more') moved = await haggleBid(c.dialog, c.api, c.state, o);
+    else {
+      if (r.what === 'reject') {
+        await c.api.rejectOffer(o.id);
+        c.notify.info(`Bid from ${o.buyer} turned down at ${money(o.fee)}`);
+      } else {
+        const done = await (r.what === 'accept' ? c.api.acceptOffer(o.id) : r.what === 'leak' ? c.api.leakOffer(o.id) : c.api.tellBidders(playerId));
+        c.notify.info(done.message);
+      }
       moved = true;
-    } else if (r === 'reject') {
-      await c.api.rejectOffer(o.id);
-      c.notify.info(`Bid from ${o.buyer} turned down at ${money(o.fee)}`);
-      await c.state.changed();
-      moved = true;
-    } else if (r === 'more') {
-      if (await haggleBid(c.dialog, c.api, c.state, o)) { await c.state.changed(); moved = true; }
     }
+    if (moved) await c.state.changed();
   });
   return moved;
 }

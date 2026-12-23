@@ -468,6 +468,15 @@ not keen, ends it. This is one change in `Haggling.Weigh`, with a test per case.
 
 ## 7. Selling: a bidding war, and leaking a bid
 
+**Built.** `CareerGame.Bidding.cs`, `BiddingTests.cs`; how it works is in
+[negotiation.md](negotiation.md), "Several clubs for one of yours". Where it differs from the plan
+below:
+- **He can't be sold to a club he won't join.** The plan had him unsettled by the higher bid, which
+  costs you nothing once he is gone. Its bid still pushes the others up.
+- **A leak is only for a single bid**; with several, telling them does the same job openly.
+- **The best bidder does not bid against itself** when everybody else stops.
+- **At most three clubs** are in for one man.
+
 ### 7.1 A bidding war for your player
 
 **Today.** One pending bid per player (`BidForYours` skips a player with a pending bid,

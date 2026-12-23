@@ -211,7 +211,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         ForgetManagers();
         ForgetYourSeasonMarks();
         using var tx = _conn.BeginTransaction();
-        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "career_deal_terms", "career_deal_clause", "career_circled", "career_clause_paid", "contract",
+        foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "career_match_lineup", "message", "shortlist", "transfer", "transfer_offer", "career_bid_was", "career_bid_round", "career_leak", "career_deal_terms", "career_deal_clause", "career_circled", "career_clause_paid", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place", "career_cont_prize",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_nation_rating_season", "career_competition_season",
@@ -759,6 +759,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             played += PlayWorldMatches(d, c.SeasonYear);
             // and what the rest of the world did with its Saturday (docs/world-news.md)
             WorldNewsFor(d);
+            // the clubs you told about each other, and what a leak brought, before any bid lapses (CareerGame.Bidding)
+            BidRounds(d);
+            LeaksHeard(d);
             ExpireOffers(d);
             // and a bid or a loan request of yours on its last day is put to you again (CareerGame.AnswersDue)
             RemindAnswersDue(d);

@@ -396,6 +396,9 @@ export type MessageCard =
   | { card: 'medical'; players: { player: CardPlayer | null; what: string | null; days: number; until: string | null; banned: number; fit?: boolean }[] }
   | { card: 'finance'; month: string; balance: number; taken: number; spent: number; wages: number; wageBudget: number; transferBudget: number }
   | { card: 'circling'; player: CardPlayer | null; clubs: { club: CardClub; starts: boolean; league: string | null }[]; says: string; ends: string; now: number; months: number }
+  | { card: 'bids'; stage: 'leak' | 'round'; playerId: number; player: CardPlayer | null; value: number; leaked: string | null;
+      clubs: { club: CardClub; fee: number; league: string | null; was: number | null; fresh: boolean; gone: boolean }[];
+      mind: 'hurt' | 'tempted' | 'calm' | null; fans: 'angry' | 'calm' | null }
   | { card: 'leaving'; player: CardPlayer | null; club: CardClub; league: string | null; wage: number; years: number; ends: string; joins: string; why: string; now: number; open: boolean }
   | { card: 'clause'; buyer: CardClub; seller: CardClub; player: CardPlayer | null; fee: number; value: number; due: string; says: string }
   | { card: 'suitor'; player: CardPlayer | null; suitor: CardClub; wage: number; ends: string; value: number }
@@ -609,7 +612,21 @@ export interface Terms { wage: number; maxYears: number; status: string; renewal
 
 export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string; fans?: string | null;
   /** How they would pay it and what comes with it, when it is not all at once. */
-  terms?: DealTerms | null }
+  terms?: DealTerms | null;
+  /** What they had offered before they raised it, and the day you told the papers about him. */
+  was?: number | null; leaked?: string | null }
+
+/** One of the clubs after a man of yours (CareerGame.BidTalk): out is one that stopped when it heard of a better bid. */
+export interface BidClub {
+  offerId: number; clubId: number; club: string; fee: number; was: number | null; first: number; date: string; expires: string; terms: DealTerms | null;
+  goes: boolean; why: string; choice: boolean; out: boolean;
+}
+
+/** Everything about the clubs after a man of yours: the day they answer when you have told them, and the assistant's read. */
+export interface BidTalk {
+  playerId: number; player: string; value: number; clubs: BidClub[]; due: string | null;
+  tell: { who: string; text: string }[]; leak: { who: string; text: string }[]; leaked: string | null; leakDue: string | null;
+}
 
 /** What a fee comes with (docs/transfer-deals-plan.md, 1): 1 season is all of it now, 0 is none of the rest. */
 export interface DealTerms { seasons: number; apps: number; appsAt: number; goals: number; goalsAt: number; trophy: number; sellOn: number }

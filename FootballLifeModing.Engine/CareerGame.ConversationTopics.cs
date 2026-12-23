@@ -71,8 +71,10 @@ public sealed partial class CareerGame
             SELECT o.player_id, o.buyer_club_id, 1 FROM transfer_offer o JOIN player p ON p.id = o.player_id
             WHERE o.status = 'pending' AND p.club_id = @club
             UNION ALL
+            SELECT k.player_id, k.buyer_club_id, 1 FROM career_leak k JOIN player p ON p.id = k.player_id WHERE p.club_id = @club AND k.leaked > @lately
+            UNION ALL
             SELECT s.player_id, s.suitor_id, 0 FROM career_suitor s JOIN player p ON p.id = s.player_id WHERE p.club_id = @club
-            """, new { club }).FirstOrDefault(w => (w.Bid == 1 || nearWindow) && !RumourAnswered(w.Player, w.Buyer, w.Bid == 1, d));
+            """, new { club, lately = Iso(d.AddDays(-14)) }).FirstOrDefault(w => (w.Bid == 1 || nearWindow) && !RumourAnswered(w.Player, w.Buyer, w.Bid == 1, d));
         if (wanted.Player != 0)
         {
             Ask(c, d, club, Speaker.Press, Topics.Rumour,

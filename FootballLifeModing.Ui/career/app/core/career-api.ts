@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
-import {
+import { BidTalk,
   LowerSide, SideMove,
   DealTerms, DealCountView, OwedView, ContractAsk, ContractExtras,
   ClubRecords, SeasonReview, ReviewSeasonView, ReviewLeague, Edition, NewsFeed, Ticker, GameOfWeek, DiaryView, DiaryMonth, WorldAwards, PapersView,
@@ -289,6 +289,10 @@ export class CareerApi {
   withdrawSent = (id: number) => this.delete<{ message: string }>(`/sent/${id}`);
   offers = () => this.get<OfferView[]>('/offers');
   acceptOffer = (id: number) => this.post<{ message: string }>(`/offers/${id}/accept`);
+  /** The clubs after one of yours, telling them about each other, and telling the papers about a bid. */
+  bidTalk = (playerId: number) => this.get<BidTalk>(`/offers/player/${playerId}`);
+  tellBidders = (playerId: number) => this.post<{ message: string }>(`/offers/player/${playerId}/tell`);
+  leakOffer = (id: number) => this.post<{ message: string }>(`/offers/${id}/leak`);
   rejectOffer = (id: number) => this.post<boolean>(`/offers/${id}/reject`);
   /** Asks a bidding club for more than it offered: it pays, it improves its bid, or it walks away. */
   counterOffer = (id: number, fee: number, deal?: DealTerms) => this.post<CounterResult>(`/offers/${id}/counter`, { fee, deal });

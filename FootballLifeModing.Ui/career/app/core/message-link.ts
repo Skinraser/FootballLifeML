@@ -38,7 +38,7 @@ function whereTo(m: Message): { label: string; path: string; query?: Record<stri
   if (m.kind === 'sponsor' || m.kind === 'finance') return { label: 'Club finances', path: '/club/finances' };
   if (d?.card === 'intake' || (d?.card === 'move' && (d.stage === 'promoted' || d.stage === 'youthReleased'))) return { label: 'Academy', path: '/academy' };
   // one of yours: his page is on the squad, not the market
-  if ((d?.card === 'clause' || d?.card === 'circling' || d?.card === 'leaving') && m.linkId) return { label: 'His page', path: '/squad', query: { player: m.linkId } };
+  if ((d?.card === 'clause' || d?.card === 'circling' || d?.card === 'leaving' || d?.card === 'bids') && m.linkId) return { label: 'His page', path: '/squad', query: { player: m.linkId } };
   if (m.linkKind === 'player' && m.linkId) return { label: 'View player', path: '/transfers', query: { player: m.linkId } };
   switch (d?.card) {
     case 'draw': return { label: 'Fixtures', path: '/fixtures' };

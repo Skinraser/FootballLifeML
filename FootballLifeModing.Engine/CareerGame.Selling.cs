@@ -138,7 +138,8 @@ public sealed partial class CareerGame
     {
         var c = Require();
         if (MyClub(c) is not { } mine) return;
-        var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
+        // up for sale is up for sale: another club can come while one is waiting for your answer
+        var pending = NoMoreBids(d);
         var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
         var agreed = _conn.Rows<long>("SELECT player_id FROM transfer_agreed WHERE kind <> 'free'").ToHashSet();
         var listed = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_listed")
@@ -146,9 +147,7 @@ public sealed partial class CareerGame
             .ToDictionary(x => x.Player, x => x.Asking);
         if (listed.Count == 0) return;
         // a club you turned down this window does not come back for the same man
-        var turned = _conn.Rows<(long Player, long Buyer)>(
-            "SELECT player_id, buyer_club_id FROM transfer_offer WHERE date >= @since AND status IN ('rejected', 'expired', 'withdrawn')",
-            new { since = SettlingSince(d) }).ToHashSet();
+        var turned = DoneBidding(SettlingSince(d));
         foreach (var want in Squad(mine, d).Where(p => listed.ContainsKey(p.Id)))
         {
             var rng = Seeded.Rng(c.Seed, 26, want.Id * 100_000 + d.DayNumber);
@@ -198,7 +197,7 @@ public sealed partial class CareerGame
         {
             if (turned.Contains((p.Id, club))) continue;
             var squad = Squad(club, d).Select(x => (x.Position, x.Level)).ToList();
-            if (ListedPlace(squad, Formations.ByName(ShapeOf(club)), p.Position, p.Level) && WouldRather(p.Id, p.Level, p.Age, club, d)) return club;
+            if (ListedPlace(squad, Formations.ByName(ShapeOf(club)), p.Position, p.Level) && WouldJoin(p.Id, club, d).Goes) return club;
         }
         return null;
     }

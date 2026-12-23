@@ -179,7 +179,9 @@ public sealed record TermsView(long Wage, int MaxYears, string Status, bool Rene
 
 /// <param name="Fans">What the supporters would make of the sale, when he is one of their favourites (docs/fans.md).</param>
 public sealed record OfferView(long Id, string Date, long PlayerId, string Player, long BuyerId, string Buyer, long Fee, long Value, string Expires,
-                               string? Fans = null, DealTerms? Terms = null);
+                               string? Fans = null, DealTerms? Terms = null,
+                               /// <summary>What they had offered before they raised it, and the day you told the papers about him.</summary>
+                               long? Was = null, string? Leaked = null);
 
 /// <summary>
 /// What came back when you asked a bidding club for more: "paid" (he has gone for it), "improved"

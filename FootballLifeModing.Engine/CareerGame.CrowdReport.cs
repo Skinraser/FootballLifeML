@@ -89,6 +89,7 @@ public sealed partial class CareerGame
         "match" => detail ?? "a result",
         "week" => "where the table has you",
         "price" => "what you are charging them",
+        "leak" => detail is { Length: > 0 } ? detail : "a favourite offered around",
         "departure" => detail is { Length: > 0 } ? detail : "a favourite leaving",
         "signing" => detail is { Length: > 0 } ? detail : "a signing",
         "word" => detail is { Length: > 0 } ? detail : "something you said",

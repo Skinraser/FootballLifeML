@@ -202,6 +202,23 @@ his wages, pays it (`PayClauses`). You are told and cannot say no. He answers th
 until the next window. The world's clubs pay each other's clauses too, when the clause is no more than the
 price they would be asked.
 
+## Several clubs for one of yours
+
+`CareerGame.Bidding.cs`. Up to three clubs can bid for the same man. A second one comes when it knows
+he is available: he is listed, you have leaked a bid for him, or bigger clubs are circling him.
+
+- **Telling them.** Each club is told the best bid, and all of them answer two days later. A club
+  goes over it or stops, by its own ceiling and what it has to spend; the best bidder never bids
+  against itself. You tell them again for another round, ask one club for more, or accept.
+- **He has a say.** He is not sold to a club he will not join, though its bid still counts against
+  the others.
+- **Leaking.** With one club bidding, you can tell the papers. Three days later you hear what came
+  of it: up to two clubs that need a man like him and can pay bid; the bidder raises if it had more
+  to spend and withdraws if it was at its limit; a loyal man is hurt and an ambitious one tempted;
+  and a favourite costs you some of the supporters' goodwill. The papers ask you about it. Once per
+  man in a window. None of it is a roll, so the assistant's read before you press it is what happens
+  unless something changes in those three days.
+
 ## Terms for the summer
 
 In the last six months of a man's contract you can agree terms with him without asking his club
@@ -325,13 +342,12 @@ The three things you can do are the three things anybody can do: meet them, push
 | **A new contract** | `Talk` (and `Renew`, which throws instead of answering, for callers that want the old shape). |
 | **Borrowing** | `Borrow` — the share of his wages. Whether he would get a game is still **his** answer and is settled before any money is discussed. |
 | **A club asking for one of yours** | `CounterLoanRequest` — ask them to cover more than they offered. |
-| **A bid for your player** | unchanged: `CounterOffer` already worked this way, bounded by what the buyer would pay rather than by patience. |
+| **A bid for your player** | unchanged: `CounterOffer` already worked this way, bounded by what the buyer would pay rather than by patience. With several clubs in, see above. |
 
 ## What is not modelled
 
-Agents, and a player who wants a cut of the fee. Terms other than the money: minutes played, a loan
+A player who wants a cut of the fee. Terms other than the money: minutes played, a loan
 fee, an option or obligation to buy argued over rather than named, bonuses in his contract, image rights. A side coming
-back to *you* a week later with a better offer, rather than waiting to be asked. A bidding war for
-one of **your** players, where two clubs in for him should be worth money to you and currently is
-not. And the whole of the world's own transfers, where clubs still settle with each other in one
+back to *you* a week later with a better offer, rather than waiting to be asked.
+And the whole of the world's own transfers, where clubs still settle with each other in one
 step: the haggling is between you and them, not between them and each other.

@@ -58,5 +58,6 @@ contract running out, a release — or when you **take him off** yourself. It is
 
 Asking a club to take him rather than waiting to be asked, a deadline that forces the issue,
 loaning a listed player out instead of selling him, telling a player he can leave (and what that
-does to how he feels), clubs that come back with an improved offer a week later, and anything at
-all about the player's own say in where he goes.
+does to how he feels), and clubs that come back with an improved offer a week later unasked.
+Several clubs for one man, his say in where he goes and leaking a bid are in
+[negotiation.md](negotiation.md), "Several clubs for one of yours".

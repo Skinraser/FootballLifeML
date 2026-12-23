@@ -551,13 +551,13 @@ export class ClubSupportPage extends CareerPage {
 
   protected causeName(cause: string) {
     return cause === 'match' ? 'A result' : cause === 'week' ? 'The week' : cause === 'price' ? 'The ticket'
-      : cause === 'departure' ? 'A departure' : cause === 'signing' ? 'A signing' : cause === 'word' ? 'Something you said' : 'The mood';
+      : cause === 'departure' ? 'A departure' : cause === 'leak' ? 'A leak' : cause === 'signing' ? 'A signing' : cause === 'word' ? 'Something you said' : 'The mood';
   }
   /** Under a result, who was there to see it; under anything else, what kind of thing moved them. */
   private moveWhy(cause: string, date: string) {
     const g = cause === 'match' ? this.gateOn(date) : null;
     if (g) return `${this.crowd(g.crowd)} there, ${g.fill}% full`;
-    return cause === 'match' ? '' : cause === 'price' ? 'what you charge' : cause === 'departure' ? 'one of theirs left'
+    return cause === 'match' ? '' : cause === 'price' ? 'what you charge' : cause === 'departure' ? 'one of theirs left' : cause === 'leak' ? 'one of theirs, in the papers'
       : cause === 'signing' ? 'a new man in' : cause === 'word' ? 'what you said in public' : '';
   }
 

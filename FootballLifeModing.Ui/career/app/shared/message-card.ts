@@ -38,6 +38,7 @@ export function chipOf(m: Message): { lead: string; strong: string; tail?: strin
     }
     case 'finance': return { lead: 'Balance', strong: money(d.balance) };
     case 'circling': return { lead: 'Watched by', strong: d.clubs.length === 1 ? d.clubs[0].club.name : `${d.clubs.length} clubs`, tail: '' };
+    case 'bids': { const on = d.clubs.filter(k => !k.gone); return on.length ? { lead: 'Best bid', strong: money(on[0].fee), tail: on.length === 1 ? on[0].club.name : `of ${on.length}` } : null; }
     case 'leaving': return { lead: 'Leaves for', strong: d.club.name, tail: 'on a free' };
     case 'clause': return { lead: 'Clause', strong: money(d.fee), tail: d.buyer.name };
     case 'suitor': return { lead: 'Leaves for', strong: d.suitor.name, tail: 'on a free' };
@@ -260,6 +261,27 @@ const SHAPES: Record<string, [string, string]> = {
         <div class="mc-tile good"><small>Sell him now</small><b class="h">≈ {{ money(s.now) }}</b><small>With {{ s.months }} month{{ s.months === 1 ? '' : 's' }} left on his contract</small></div>
         <div class="mc-tile bad"><small>Do nothing</small><b class="h">€0</b><small>He can leave for free on {{ long(s.ends) }}</small></div>
       </div>
+    }
+
+    @if (bids(); as s) {
+      @if (s.player; as p) { <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ p, tag: s.leaked ? 'In the papers since ' + short(s.leaked) : 'Their answers' }" /> }
+      <div class="panel-in">
+        <small class="caps">{{ s.stage === 'leak' ? 'Since you leaked it' : 'Since you told them' }}</small>
+        @for (k of s.clubs; track k.club.id) {
+          <div class="mc-row watching"><fl-crest kind="clubs" [id]="k.club.id" [name]="k.club.name" style="--crest-size: 36px" />
+            <div class="grow"><b class="h">{{ k.club.name }}</b><small>{{ k.league }} · {{ k.gone ? (s.stage === 'leak' ? 'withdrew their bid' : 'stopped') : k.fresh ? 'new bid' : k.was ? 'raised their bid, from ' + money(k.was) : 'no change' }}</small></div>
+            <span>{{ money(k.fee) }}</span></div>
+        }
+      </div>
+      @if (s.stage === 'leak') {
+        <div class="mc-tiles three">
+          <div class="mc-tile"><small>He is worth</small><b class="h">{{ money(s.value) }}</b><small>as a fee today</small></div>
+          <div class="mc-tile" [class.bad]="s.mind === 'hurt'"><small>{{ s.player?.name }}</small><b class="h">{{ s.mind === 'hurt' ? 'Hurt' : s.mind === 'tempted' ? 'Tempted' : 'Calm' }}</b>
+            <small>{{ s.mind === 'hurt' ? 'he didn’t like being offered around' : s.mind === 'tempted' ? 'he would like a bigger club' : 'it hasn’t troubled him' }}</small></div>
+          <div class="mc-tile" [class.bad]="s.fans === 'angry'"><small>The supporters</small><b class="h">{{ s.fans === 'angry' ? 'Unhappy' : 'Calm' }}</b>
+            <small>{{ s.fans === 'angry' ? 'a favourite of theirs is being offered around' : 'he isn’t one of their favourites' }}</small></div>
+        </div>
+      }
     }
 
     @if (leaving(); as s) {
@@ -493,6 +515,7 @@ export class MessageCardView {
   protected readonly suitor = this.pick('suitor');
   protected readonly circling = this.pick('circling');
   protected readonly leaving = this.pick('leaving');
+  protected readonly bids = this.pick('bids');
   protected readonly clausePaid = this.pick('clause');
   protected readonly intake = this.pick('intake');
   protected readonly draw = this.pick('draw');

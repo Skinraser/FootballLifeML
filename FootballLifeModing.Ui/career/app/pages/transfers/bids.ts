@@ -29,7 +29,7 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
             @if (nextAnswer(); as n) { <div><span class="k">Next answer</span><b>{{ short(n) }}</b><small>{{ inDays(n) }}</small></div> }
             @if (cost()) { <div><span class="k">If they all say yes</span><b class="gold">{{ money(cost()) }}</b><small>in fees; nothing is held until then</small></div> }
           }
-          <div><span class="k">{{ sent().length ? 'Bids for yours' : 'Open bids' }}</span><b>{{ offers().length }}</b></div>
+          <div><span class="k">{{ sent().length ? 'Bids for yours' : 'Open bids' }}</span><b>{{ offers().length }}</b>@if (men().length < offers().length) { <small>for {{ men().length }} player{{ men().length === 1 ? '' : 's' }}</small> }</div>
           @if (!sent().length) { <div><span class="k">On the table</span><b class="gold">{{ money(total()) }}</b></div> }
           @if (offers().length) {
             <div><span class="k">Next to run out</span><b>{{ day(offers()[0].expires) }}</b>@if (left(offers()[0]); as n) { <small>{{ n }}</small> }</div>
@@ -85,7 +85,26 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
                 </div>
               </button>
             }
-            @for (o of offers(); track o.id; let i = $index) {
+            @for (g of men(); track g[0].playerId; let i = $index) {
+              @let o = g[0];
+              @if (g.length > 1) {
+              <button type="button" class="pc many" [attr.data-first]="i === 0 && !sold().length && !sent().length ? '' : null" [attr.data-bid]="o.id" (click)="answer(o)">
+                <div class="hd">
+                  <div class="who"><b>{{ o.player }}</b><small>{{ line(o) }}</small></div>
+                  <span class="pill hot">{{ g.length }} clubs</span>
+                </div>
+                @for (k of g; track k.id) {
+                  <div class="club">
+                    <fl-crest kind="clubs" [id]="k.buyerId" [name]="k.buyer" />
+                    <div class="who"><b>{{ k.buyer }}</b><small>bid {{ day(k.date) }} · until {{ day(k.expires) }}</small></div>
+                    <div class="fig"><b>{{ money(k.fee) }}</b><small>{{ k.was ? 'up from ' + money(k.was) : inParts(k.fee, k.terms, state.info()?.date) }}</small></div>
+                  </div>
+                }
+                @if (o.fans) { <p class="fans"><b>The supporters</b> {{ o.fans }}</p> }
+                <div class="ft"><span>His value is <b>{{ money(o.value) }}</b>{{ o.leaked ? ' · in the papers since ' + day(o.leaked) : '' }}</span>
+                  <span class="sp"></span><kbd>A</kbd>Answer</div>
+              </button>
+              } @else {
               <button type="button" class="pc" [attr.data-first]="i === 0 && !sold().length && !sent().length ? '' : null" [attr.data-bid]="o.id" (click)="answer(o)">
                 <div class="hd">
                   <fl-crest kind="clubs" [id]="o.buyerId" [name]="o.buyer" />
@@ -101,9 +120,11 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
                 <div class="ft">
                   @if (o.fee === o.value) { <span>Exactly his value</span> }
                   @else { <span>{{ o.fee > o.value ? 'Over' : 'Under' }} his value by <b [class.good]="o.fee > o.value" [class.bad]="o.fee < o.value">{{ money(abs(o.fee - o.value)) }}</b></span> }
+                  @if (o.leaked) { <span>In the papers since {{ day(o.leaked) }}</span> }
                   <span class="sp"></span><kbd>A</kbd>Answer
                 </div>
               </button>
+              }
             }
           </div>
         </div>
@@ -127,6 +148,11 @@ import { CARD_STYLES, TransferStep, TxBar, TX_STYLES, daysLeft } from './common'
     .sec h3 { margin: 0; font: 800 22px var(--heading); }
     .sec small { color: var(--faint); }
     .sum b.info { color: var(--info); }
+    .cards.two .pc.many { grid-column: 1 / -1; }
+    .club { display: flex; align-items: center; gap: 13px; padding: 9px 13px; border-radius: 12px; background: var(--fill); border: 1px solid var(--line); --crest-size: 36px; }
+    .club .who b { font-size: 18px; }
+    .club .fig { display: flex; flex-direction: column; text-align: right; } .club .fig b { font: 800 22px/1.1 var(--heading); color: var(--accent); }
+    .club .fig small { color: var(--faint); font-size: 12.5px; }
     .fans { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
     .fans b { margin-right: 4px; font: 600 10.5px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: #B3A8FF; }
   `],
@@ -141,6 +167,9 @@ export class TransfersBidsPage extends TransferStep {
   /** His value sits two thirds of the way along the bar, so a bid half as much again fills it. */
   protected readonly mark = 100 / 1.5;
   protected readonly offers = signal<OfferView[]>([]);
+  /** The bids a man at a time, the soonest to run out first, and the clubs after him by what they offer (docs/mockups, 147). */
+  protected readonly men = computed(() => [...new Set(this.offers().map(o => o.playerId))]
+    .map(id => this.offers().filter(o => o.playerId === id).sort((a, b) => b.fee - a.fee)));
   /** Your own offers: answered ones first, then by the day the answer comes (CareerGame.SentOffers). */
   protected readonly sent = signal<SentOffer[]>([]);
   /** Offers of yours and something of theirs: two lanes side by side. */
@@ -152,7 +181,7 @@ export class TransfersBidsPage extends TransferStep {
   /** Your players sold out of a window, waiting for the next one to leave. */
   protected readonly sold = signal<AgreedDeal[]>([]);
   protected readonly soldFees = computed(() => this.sold().reduce((s, a) => s + a.fee, 0));
-  protected readonly total = computed(() => this.offers().reduce((s, o) => s + o.fee, 0));
+  protected readonly total = computed(() => this.men().reduce((s, g) => s + g[0].fee, 0));
   protected readonly wages = computed(() => {
     const ids = new Set(this.offers().map(o => o.playerId));
     return this.squad().filter(p => ids.has(p.id)).reduce((s, p) => s + p.wage, 0);
@@ -235,7 +264,7 @@ export class TransfersBidsPage extends TransferStep {
   }
 
   protected async answer(o: OfferView) {
-    await answerBid({ dialog: this.dialog, api: this.api, notify: this.notify, state: this.state }, o, this.squad());
+    await answerBid({ dialog: this.dialog, api: this.api, notify: this.notify, state: this.state }, o.playerId, this.squad());
     await this.load();
     requestAnimationFrame(() => padFocus([`.tx [data-bid="${o.id}"]`, '.tx [data-first]'], { take: true }));
   }

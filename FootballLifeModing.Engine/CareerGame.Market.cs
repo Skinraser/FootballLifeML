@@ -198,7 +198,7 @@ public sealed partial class CareerGame
         var c = Require();
         var rng = Seeded.Rng(c.Seed, 10, d.DayNumber);
         if (MyClub(c) is not { } mine || !squads.TryGetValue(mine, out var yours)) return;
-        var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
+        var pending = NoMoreBids(d);
         var lent = _conn.Rows<long>("SELECT player_id FROM loan UNION SELECT player_id FROM career_clause_paid WHERE status = 'open' UNION SELECT player_id FROM transfer_agreed WHERE kind <> 'free'").ToHashSet();
         var wanted = yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id)).ToList();
         if (wanted.Count == 0) return;
@@ -230,15 +230,13 @@ public sealed partial class CareerGame
         // the man he would replace (UpgradeGain) — and not for a man it was turned down for
         // already this window. It used to be a roll, one Monday in seven, whoever he was
         var since = SettlingSince(d);
-        var turned = _conn.Rows<(long Player, long Buyer)>(
-            "SELECT player_id, buyer_club_id FROM transfer_offer WHERE date >= @since AND status IN ('rejected', 'expired', 'withdrawn')",
-            new { since }).ToHashSet();
+        var turned = DoneBidding(since);
         (long Club, double Strength, SquadPlayer Player)? pick = null;
         foreach (var x in bids.OrderByDescending(x => x.Strength - AgeWeight(x.Player.Age, x.Player.Position)).Take(Suitors * 3))
         {
             if (turned.Contains((x.Player.Id, x.Club))) continue;
             if (!HasReason(x.Club, x.Player.Position, x.Player.Level, d)) continue;
-            if (!WouldRather(x.Player.Id, x.Player.Level, x.Player.Age, x.Club, d)) continue;
+            if (!WouldJoin(x.Player.Id, x.Club, d).Goes) continue;
             pick = x;
             break;
         }
@@ -467,7 +465,7 @@ public sealed partial class CareerGame
                 FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires,
                 // what the crowd would make of it, when he is one of theirs (docs/fans.md)
                 MyClub(c) is { } mine ? FansOnSelling(o.Player, mine, c.Date, o.Buyer) : null,
-                TermsKept(TermsOf.Bid, o.Id)))
+                TermsKept(TermsOf.Bid, o.Id), WasBid(o.Id), LeakOf(o.Player, c.Date)?.Leaked))
             .ToList();
     }
 
@@ -476,6 +474,7 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var o = OpenOffer(offerId, c);
+        MustJoin(o, c.Date);
         return Sell(o, o.Fee, offerId, c, o.Terms);
     }
 
@@ -496,6 +495,7 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var o = OpenOffer(offerId, c);
+        MustJoin(o, c.Date);
         var bid = o.Terms ?? DealTerms.None;
         // what a buyer pays only if something happens is for you to offer when you buy, not to ask for here
         var terms = new DealTerms(ask?.Seasons ?? bid.Seasons, SellOn: ask?.SellOn ?? bid.SellOn);
@@ -525,6 +525,7 @@ public sealed partial class CareerGame
             case BidAnswer.Paid:
                 return new CounterResult("paid", settled, Sell(o, settled, offerId, c, terms));
             case BidAnswer.Improved:
+                if (settled > o.Fee) WriteRaise(offerId, o.Fee, c.Date);
                 _conn.Execute("UPDATE transfer_offer SET fee = @settled WHERE id = @offerId AND status = 'pending'",
                     new { settled, offerId });
                 KeepTerms(TermsOf.Bid, offerId, terms);
@@ -578,12 +579,13 @@ public sealed partial class CareerGame
     /// age, what they have to spend, how late in the window it is, and the club's own appetite,
     /// drawn once per bid so asking again does not reroll it (TransferRules.Ceiling).
     /// </summary>
-    long CeilingFor(OfferView o, Row c)
+    long CeilingFor(OfferView o, Row c) => CeilingOf(o.BuyerId, o.PlayerId, o.Value, c.Date);
+
+    long CeilingOf(long buyer, long playerId, long value, DateOnly d)
     {
-        var p = Player(o.PlayerId);
-        var strength = BestXi(o.BuyerId, Squad(o.BuyerId, c.Date)).Strength;
-        var daysLeft = SeasonCalendar.WindowEnds(c.Date) is { } ends ? Math.Max(0, ends.DayNumber - c.Date.DayNumber) : 0;
-        return TransferRules.Ceiling(o.Value, Budgets(o.BuyerId).Transfer, p.Level, (int)Math.Round(strength), p.Age, daysLeft);
+        var strength = BestXi(buyer, Squad(buyer, d)).Strength;
+        var daysLeft = SeasonCalendar.WindowEnds(d) is { } ends ? Math.Max(0, ends.DayNumber - d.DayNumber) : 0;
+        return TransferRules.Ceiling(value, Budgets(buyer).Transfer, LevelOf(playerId), (int)Math.Round(strength), AgeOf(playerId, d), daysLeft);
     }
 
     /// <summary>The bid as it stands, with the two things that stop any answer to it being possible.</summary>

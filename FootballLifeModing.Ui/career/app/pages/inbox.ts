@@ -299,7 +299,7 @@ export class InboxPage extends CareerPage {
   }
 
   private async answer(m: Message, o: OfferView) {
-    await answerBid({ dialog: this.dialog, api: this.api, notify: this.notify, state: this.state }, o, this.squad());
+    await answerBid({ dialog: this.dialog, api: this.api, notify: this.notify, state: this.state }, o.playerId, this.squad());
     padFocus([`.scroller [data-msg="${m.id}"]`, '.scroller [data-pad-row]'], { take: true });
   }
 

@@ -235,6 +235,10 @@ static class CareerEndpoints
         g.MapDelete("/sent/{id:long}", (World w, long id) => Run(w, c => new { message = c.WithdrawOffer(id) }));
         g.MapGet("/offers", (World w) => Get(w, c => c.Offers()));
         g.MapPost("/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptOffer(id) }));
+        // the clubs after one man, and telling them about each other or the papers about him (CareerGame.Bidding)
+        g.MapGet("/offers/player/{id:long}", (World w, long id) => Get(w, c => c.BidTalk(id)));
+        g.MapPost("/offers/player/{id:long}/tell", (World w, long id) => Run(w, c => new { message = c.TellBidders(id) }));
+        g.MapPost("/offers/{id:long}/leak", (World w, long id) => Run(w, c => new { message = c.LeakOffer(id) }));
         g.MapPost("/offers/{id:long}/reject", (World w, long id) => Run(w, c => { c.RejectOffer(id); return true; }));
         // asking a bidding club for more than it offered: it pays, it improves, or it walks away
         g.MapPost("/offers/{id:long}/counter", (World w, long id, CounterRequest r) => Run(w, c => c.CounterOffer(id, r.Fee, r.Deal)));
